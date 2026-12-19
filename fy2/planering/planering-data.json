@@ -172,12 +172,24 @@
       "chapter": 2,
       "items": [
         {
-          "title": "Harmoniska svängningar fortsätter"
+          "title": "Harmoniska svängningar fortsätter",
+          "tasks": "Läxa 154–163",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-2/harmoniska-svangningar-fortsattning/"
+            ]
+          ]
         },
         {
           "title": "Stationslaboration: pendlar och resonans",
-          "pages": "70–74",
-          "tasks": "Läxa 218–229"
+          "tasks": "Läxa 164–169",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-2/pendlar-och-resonans/"
+            ]
+          ]
         },
         {
           "title": "Veckokoll",

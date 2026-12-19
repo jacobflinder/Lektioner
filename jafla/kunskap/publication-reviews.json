@@ -310,7 +310,33 @@
       "kind": "technical-only",
       "sourceDigest": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4",
       "note": "Gemensam fokusresurs: kodgranskning visar tillägg för sandlådans Jafla-panel, ursprungsvaliderade meddelanden om fokusläge, inget elevsvar eller elevdata och ingen lokal lagring i inbäddad panel. Ordinarie fokusläge bevarat. 8/8 Jafla browser-matris godkänd på 2926e656; bred kursregression omkörs. Ingen ämnesändring eller slutlig visuell attest."
+    },
+    "fy2/kapitel-2/harmoniska-svangningar-fortsattning/modell.js": {
+      "sourceDigest": "bb77edd208eeb9f3f7ca0d92c579e8dcfe0d4c565056ca1e9127ecba771670d5",
+      "kind": "technical-only",
+      "note": "Local pendulum controls update the illustration and calculated period. They add no shared lesson cards or remote service."
+    },
+    "fy2/kapitel-2/pendlar-och-resonans/modell.js": {
+      "sourceDigest": "01ce8a9d28bf7cbbdf178910d1ef331a395882fad90c089ad0a975a8832335da",
+      "kind": "technical-only",
+      "note": "Local resonance controls update a qualitative response graph. They add no shared lesson cards or remote service."
+    },
+    "fy2/kapitel-2/qa/browser.cjs": {
+      "sourceDigest": "dd66b9e08b950b880bbf867907746e117c9ebf4f10e0ac1a636c82b3936810ef",
+      "kind": "technical-only",
+      "note": "Regression checks for lesson geometry, MathML, interactions, Focus and Jafla integration. Test code only; YouTube navigation is intercepted after verifying its lazy source assignment, so the browser matrix has no external video dependency."
     }
   },
-  "exclusions": {}
+  "exclusions": {
+    "fy2/kapitel-2/harmoniska-svangningar-fortsattning/index.html": {
+      "sourceDigest": "9bc59d3982d3dba95e566d653349f72fe73f4c48a1e0c76a67b961d12d671cc5",
+      "kind": "navigation-only",
+      "note": "This lesson is supported by its dedicated local week 40 Jafla package. Keep it linked from the plan, but do not publish its lesson body as shared knowledge cards. Figure labels were moved after browser geometry review; Jafla source bindings were updated."
+    },
+    "fy2/kapitel-2/pendlar-och-resonans/index.html": {
+      "sourceDigest": "47bccb7b54c4a600d6218ebb9ce6c300313a9b3329179d676d71d9cea41ac97f",
+      "kind": "navigation-only",
+      "note": "This lesson is supported by its dedicated local week 40 Jafla package. Keep it linked from the plan, but do not publish its lesson body as shared knowledge cards."
+    }
+  }
 }

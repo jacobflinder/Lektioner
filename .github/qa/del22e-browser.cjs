@@ -13,6 +13,24 @@ function restoreChapterOneBaseline(entry,released){
   note.remove();
   return;
  }
+ if(entry.id==='pass-2026-40-1'||entry.id==='pass-2026-40-2'){
+  const second=entry.id==='pass-2026-40-2';
+  const title=second?'Stationslaboration: pendlar och resonans':'Harmoniska svängningar fortsätter';
+  const href=second?'../kapitel-2/pendlar-och-resonans/':'../kapitel-2/harmoniska-svangningar-fortsattning/';
+  const tasks=second?'Läxa 164–169':'Läxa 154–163';
+  const heading=entry.querySelector('h3'),task=entry.querySelector('.tasks'),anchor=entry.querySelector('.links a');
+  if(heading?.textContent!==title||task?.textContent!=='Uppgifter: '+tasks||anchor?.getAttribute('href')!==href||entry.querySelector('.building, .pages')){
+   throw new Error('Unexpected published chapter 2 entry: '+entry.id);
+  }
+  const notice=document.createElement('span');notice.className='building';notice.textContent='Webblektion under produktion · lektionsmaterial finns tills vidare i Teams';
+  heading.textContent=title;task.remove();entry.querySelector('.links').replaceWith(notice);
+  if(second){
+   const pages=document.createElement('p');pages.className='pages';pages.innerHTML='<strong>Boksidor:</strong> 70–74';
+   const oldTasks=document.createElement('p');oldTasks.className='tasks';oldTasks.innerHTML='<strong>Uppgifter:</strong> Läxa 218–229';
+   heading.after(pages,oldTasks);
+  }
+  return;
+ }
  const checked={
   'pass-2026-35-1':['Cirkulär centralrörelse','Räkning av läxan och cirkulär centralrörelse','../kapitel-1/cirkular-centralrorelse/','101, 103, 106, 108–112 och 114'],
   'pass-2026-35-2':['Cirkulär centralrörelse fortsätter – Nisse-blad','Cirkulär centralrörelse fortsätter – Nisse-blad','../kapitel-1/fortsatt-cirkular-centralrorelse/','102, 104–105, 107, 109, 113 och 115–117'],
@@ -76,7 +94,7 @@ const check=loc=>loc.evaluate(el=>{
 (async()=>{await fs.mkdir(out,{recursive:true});const browser=await ({chromium,webkit}[engine]).launch();const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});const p=await ctx.newPage(),a=await ctx.newPage(),errors=[],reports=[];p.on('pageerror',e=>errors.push(e.message));try{
 for(const [page,port] of [[p,8123],[a,8124]]){await page.clock.install({time:new Date('2026-12-02T10:00:00+01:00')});assert.equal((await page.goto('http://127.0.0.1:'+port+'/fy2/planering/')).status(),200);await pause(page);}
 assert.deepEqual(await snap(p,true),await snap(a),'All original 72 entries preserved');
-assert.equal(await p.locator('.week').count(),40);assert.equal(await p.locator('.lesson').count(),72);assert.equal(await p.locator('.assessment-entry').count(),11);assert.equal(await p.locator('.lesson .building').count(),9);assert.equal(await p.locator('.links a').count(),36);
+assert.equal(await p.locator('.week').count(),40);assert.equal(await p.locator('.lesson').count(),72);assert.equal(await p.locator('.assessment-entry').count(),11);assert.equal(await p.locator('.lesson .building').count(),7);assert.equal(await p.locator('.links a').count(),38);
 assert.equal(await p.locator('math[data-del22e-inline]').count(),230);assert.equal(await p.locator('.review-math math').count(),179);assert.equal(await p.locator('svg').count(),33);
 assert.equal(await p.locator('.week.is-current').getAttribute('id'),'v2026-49');assert.match(await p.locator('#next-text').textContent(),/vecka 50/);assert.equal(await p.locator('.assessment-topic[open]').count(),0);
 await p.locator('.assessment-entry.is-next a').click();assert.equal(new URL(p.url()).hash,'#pass-2026-50-2');
