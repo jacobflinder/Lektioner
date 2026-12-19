@@ -46,3 +46,4 @@ function createWeek4Engine(){
  const preview=raw=>String(raw).includes('!')?'<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">'+markup(factorialTree(raw))+'</math>':base.preview(raw);
  return {...base,parse:raw=>base.parse(normal(raw)),preview,previewAnswer:(q,raw)=>String(raw).includes('!')&&!q.pairAngles?preview(raw):base.previewAnswer(q,raw),assess:(q,raw)=>{try{return base.assess(q,normal(raw))}catch{return {status:'unsupported',text:'Jag kan inte tolka uttrycket säkert. Använd tal, bråk och fakulteter av heltal mellan 0 och 100.'}}},factorialTree,evaluateFactorial:raw=>evaluate(factorialTree(raw))};
 }
+

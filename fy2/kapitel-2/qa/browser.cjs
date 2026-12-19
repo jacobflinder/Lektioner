@@ -7,7 +7,7 @@ const { checkGeometry } = require('../../kapitel-1/qa/centralrorelse-browser.cjs
 
 const root = path.resolve(__dirname, '../../..');
 const chapter = '/fy2/kapitel-2/';
-const lessonSlugs = ['hookes-lag', 'harmoniska-svangningar-introduktion', 'harmoniska-svangningar-fortsattning', 'pendlar-och-resonans'];
+const lessonSlugs = ['hookes-lag', 'harmoniska-svangningar-introduktion', 'harmoniska-svangningar-fortsattning', 'pendlar-och-resonans', 'vagrorelser-och-staende-vag-i-strang', 'ljudvagor-och-staende-vag-i-pipa'];
 const screenshots = process.env.FY2_SCREENSHOTS;
 const mediaType = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css' };
 const server = http.createServer(async (request, response) => {
@@ -35,9 +35,17 @@ async function checkLesson(page, base, slug, label, failures) {
     nodes.every(node => node.namespaceURI === 'http://www.w3.org/1998/Math/MathML' &&
       [...node.querySelectorAll('mfrac,msup,msub')].every(part => part.children.length === 2))), true);
   assert.equal(await page.locator('#goals-and-exercises + ul > li').count(), 3);
+  if (slug === 'pendlar-och-resonans') {
+    const lessonText = await page.locator('main').textContent();
+    assert.equal(await page.locator('h1').textContent(), 'Pendlar och resonans');
+    assert.match(lessonText, /Kunskapsmatrisen, quizkod 57gyEP/);
+    assert.doesNotMatch(lessonText, /57gyEP.*Socrative|Socrative.*57gyEP/i);
+    assert.doesNotMatch(lessonText, /station/i, 'the teacher source does not describe station rotation');
+  }
 
   const picker = page.locator('#slide-picker');
   const count = await picker.locator('option').count();
+  assert.equal(count, await page.locator('.slide').count(), slug + ' navigation must match the number of lesson slides');
   const measure = async (id) => {
     try {
       await checkGeometry(page, id);
@@ -126,7 +134,7 @@ async function checkFocusAndModel(page, base, label) {
   if (screenshots) await page.screenshot({path: path.join(screenshots, label + '-pendulum-model.png'), fullPage: true});
 
   await page.goto(base + chapter + 'pendlar-och-resonans/');
-  await page.locator('#slide-picker').selectOption('6');
+  await page.locator('#slide-picker').selectOption('4');
   await setRange(page, '#drive-ratio', '1.00');
   assert.match(await page.locator('[data-response-note]').textContent(), /nära egenfrekvensen|sammanfaller/);
   const lowDampingPeak = Number(await page.locator('[data-response-dot]').getAttribute('cy'));

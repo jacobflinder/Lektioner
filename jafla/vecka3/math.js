@@ -585,3 +585,4 @@ function mountJ15Diagnosis(engine,q,checks,host,onHelp){
   get active(){return active&&!box.hidden}
  };
 }
+

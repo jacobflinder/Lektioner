@@ -100,3 +100,4 @@ function mount({host,kind,rows,getIndex,request,display,openLesson,face,ready=()
 root.JaflaLocalGuide={rank,mount,protection,fold};
 if(typeof module!=='undefined'&&module.exports)module.exports=root.JaflaLocalGuide;
 })(globalThis);
+

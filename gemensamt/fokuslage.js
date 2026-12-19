@@ -3,30 +3,20 @@
   if (window.PedagogicalFocus) return;
   const root=document.documentElement, key='lektioner.pedagogiskt-fokus.v1';
   const nsMath='http://www.w3.org/1998/Math/MathML';
-  const jaflaPanel=root.dataset.focusPedagogical==='jafla-panel';
-  const jaflaEmbedded=jaflaPanel&&window.parent!==window;
   const state={enabled:false,visibility:20};
   try {
-    const saved=jaflaEmbedded?null:JSON.parse(localStorage.getItem(key)||'null');
+    const saved=JSON.parse(localStorage.getItem(key)||'null');
     if(saved&&typeof saved.enabled==='boolean') state.enabled=saved.enabled;
     if(saved&&Number.isFinite(saved.visibility)) state.visibility=Math.min(100,Math.max(5,saved.visibility));
   }catch(_){}
-  const save=()=>{if(jaflaEmbedded)return;try{localStorage.setItem(key,JSON.stringify(state))}catch(_){}};
-  // Only the already-sandboxed Jafla frame receives presentation state. No answers or pupil data.
-  const jaflaFrame=()=>document.querySelector('#jafla-drawer iframe[sandbox="allow-scripts"]');
-  function sendJaflaFocus(action='state'){
-    if(jaflaEmbedded)return;
-    const frame=jaflaFrame();if(frame?.contentWindow)frame.contentWindow.postMessage({type:'jafla:focus-state',enabled:state.enabled,visibility:state.visibility,action},'*');
-  }
+  const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch(_){}};
   const ma4workshop=root.dataset.focusPedagogical==='ma4-kap4-repetition';
   const ma4complex=root.dataset.focusPedagogical==='ma4-kap4'||ma4workshop;
-  const fy2tone=root.dataset.focusPedagogical==='fy2-toner';
-  const ma4combo=root.dataset.focusPedagogical==='ma4-kombinera';
-  const slideSelector=jaflaPanel?'main':fy2tone?'body':ma4workshop?'main':'.slide';
+  const slideSelector=ma4workshop?'main':'.slide';
   let workshopView='';
   const layout='.layout,.body-copy,.side,.split,.two,.grid,.cards,.columns,.card-grid,.grid-2,.grid-3,.goal-check,.steps,.steps-grid,.stack,.lesson-grid,.content,.row,.main-content,.grafpar';
   const group='[data-focus-block],figure,details,table,ul,ol,p,blockquote,pre,math,svg,img,canvas,video,iframe,object,.panel,.card,.question,.fraga,.task,.answer,.answer-body,.step,.reveal-step,.formula,.math-block,.model-root,.goal,.science-card,.lesson-action,.feedback-box,.ma5-grid';
-  const graphics='svg,img,canvas,video,iframe,object,[data-focus-graphic],.ma5-token'+(['fy2-kap4-diffraktion','fy2-kap3-ac','fy2-kap3-magnetism','fy2-kap3-efield','fy2-kap3-study','fy2-kap3-wire','fy2-kap3-coils','fy2-kap3-bundled','fy1-kap2','fy1-kap3','fy1-kap4','fy1-kap5','fy1-kap6-7','fy1-kap8','fy1-kap9','fy2-toner','ma4-kombinera'].includes(root.dataset.focusPedagogical)?',math':'')+(root.dataset.focusPedagogical==='fy2-kap3-magnetism'?',#domain-grid':'')+(root.dataset.focusPedagogical==='ma5-kap1'?',.sets-figure .venn,.sets-figure .nest,.single-set .set-ring,.sets-figure .hair-comparison':'');
+  const graphics='svg,img,canvas,video,iframe,object,[data-focus-graphic],.ma5-token'+(['fy2-kap4-diffraktion','fy2-kap3-ac','fy2-kap3-magnetism','fy2-kap3-efield','fy2-kap3-study','fy2-kap3-wire','fy2-kap3-coils','fy2-kap3-bundled','fy1-kap2','fy1-kap3','fy1-kap4','fy1-kap5','fy1-kap6-7','fy1-kap8','fy1-kap9'].includes(root.dataset.focusPedagogical)?',math':'')+(root.dataset.focusPedagogical==='fy2-kap3-magnetism'?',#domain-grid':'')+(root.dataset.focusPedagogical==='ma5-kap1'?',.sets-figure .venn,.sets-figure .nest,.single-set .set-ring,.sets-figure .hair-comparison':'');
   const interactive='button,input,select,textarea,summary,label,a[href],[role="button"],[role="slider"],[contenteditable],[data-focus-no-toggle]';
   const controls=interactive;
   const reveal='.step,.answer,.answer-body,.reveal-step,[data-seq-item],[data-step],[data-focus-reveal],.feedback,.figure-reveal,details';
@@ -63,7 +53,7 @@
   const bundledTargets='#coil-before,#coil-feedback-before,#coil-feedback-after,#particle-dynamic,#particle-note,#mag-conductor,#conductor-feedback,#double-visual,#double-feedback,#earth-proton-question,#earth-proton-feedback,#earth-components,#earth-components-result,#earth-compass,#earth-compass-result,#earth-vector,#earth-readout,#ind-rod-dynamic,#rod-result,#ind-flux-angle,#flux-angle-result,#ind-loop,#loop-result,#ind-flux-graph,#flux-time-result,#ind-tangent-graph,#ind-tangent-result,#lenz-compare,#lenz-feedback,#pass-scene,#pass-feedback,#pass-plots,#voltage-feedback-1,#voltage-feedback-2,#voltage-feedback-3,#transfer-feedback,#demo-force,#demo-force-text,#demo-compass,#demo-compass-text,#demo-induction,#demo-induction-text,#demo-ring,#demo-ring-text,#demo-pipe,#demo-pipe-text,#demo-voltage,#demo-voltage-text,.feedback';
   const feedbackSelector=ma5later?'.feedback,.practice-status,[data-feedback],output,figure[data-horses],figure[data-clock],figure[data-induction],figure[data-secant],figure[data-diff-graph]':(ma4chapter1||ma5chapter1)?'.feedback,.practice-status':'.feedback';
   const get=id=>document.getElementById(id);
-  function isLessonReveal(block){if(jaflaPanel&&block.closest('.solution-step,#explain,#feedback,#figures,#figure,#math,.j15-diagnosis'))return true;if(block.closest(lessonReveal))return true;if(ma4complex&&[...current.querySelectorAll('button[data-reveal],button[data-show]')].some(b=>get(b.dataset.reveal||b.dataset.show)?.contains(block)))return true;if(!chapter3)return false;return [...current.querySelectorAll('[data-reveal]')].some(b=>get(b.dataset.reveal)?.contains(block));}
+  function isLessonReveal(block){if(block.closest(lessonReveal))return true;if(ma4complex&&[...current.querySelectorAll('button[data-reveal],button[data-show]')].some(b=>get(b.dataset.reveal||b.dataset.show)?.contains(block)))return true;if(!chapter3)return false;return [...current.querySelectorAll('[data-reveal]')].some(b=>get(b.dataset.reveal)?.contains(block));}
   const visible=el=>{
     if(!el||el.closest('[hidden]'))return false;
     for(let ancestor=el;ancestor&&ancestor!==document.body;ancestor=ancestor.parentElement){
@@ -79,20 +69,6 @@
   }
   function collect(slide){
     const heading=slide.querySelector('.page-title,h1,h2'), result=[];
-    if(jaflaPanel){
-      // Same focus engine and ink rules, with natural Jafla content units.
-      // Keep navigation, context and inputs at full contrast; do not reveal hidden answers.
-      const skip='header,#actions,#nav,#follow,#followup,.nav,.followup,#tip,#local-term-tooltip,#heading,#context,#topic,#jafla-context,#step-status,script,style,[data-focus-exclude]';
-      function visit(el){
-        if(!(el instanceof Element)||el.matches(skip)||el.matches(interactive)||!visible(el))return;
-        if(el.matches('.solution-step,figure,svg,math,canvas,p,li,blockquote,table,[data-focus-block]')&&!el.querySelector('button,input,select,textarea,summary')){result.push(el);return;}
-        if(el.matches('#feedback')&&el.textContent.trim()&&!el.querySelector('button,input,select,textarea')){result.push(el);return;}
-        const children=[...el.children];
-        if(!children.length&&el.textContent.trim()&&!el.matches('h1,h2,h3,h4,label,small')){result.push(el);return;}
-        children.forEach(visit);
-      }
-      [...slide.children].forEach(visit);return result;
-    }
     function descend(el){
       if(!(el instanceof Element)||el.matches(excluded)||el===heading)return;
       if(fy1common&&el.matches('.page-head,.source-note,.steps-label'))return;
@@ -109,10 +85,6 @@
       // Course opt-in: the teacher's natural units, not arbitrary HTML containers.
       // Keep each figure/caption, question, paragraph, and calculation line together.
       // Lists are one item at a time; each existing solution line can be focused independently.
-      if((ma4combo||fy2tone)&&el.matches('.feedback,#gap-result,#status,.combo-math,math,figure,canvas,table,p,li')){result.push(el);return}
-      if((ma4combo||fy2tone)&&el.matches('.task,.practice,.solution-body,.mode,.graph,.toolbar,.settings,main,div,section,article')&&!el.hasAttribute('data-focus-block')){
-        if(![...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim())&&el.children.length){[...el.children].forEach(descend);return}
-      }
       if(fy1nuclear&&el.matches(fy1nuclearStable)){result.push(el);return}
       if(fy1electric&&el.matches(fy1electricStable)){result.push(el);return}
       if(fy1common){
@@ -249,7 +221,7 @@
     get('pf-block-toggle').disabled=!items.length;
   }
   function dockHandle(){
-    if(jaflaEmbedded||!ui||!current)return;
+    if(!ui||!current)return;
     const handle=get('pf-handle');
     ui.removeAttribute('data-pf-docked');ui.removeAttribute('data-pf-footer');ui.removeAttribute('data-pf-dock-failed');
     const slideRect=current.getBoundingClientRect(),floating=handle.getBoundingClientRect();
@@ -305,7 +277,7 @@
     const slideChanged=slide!==current||newView!==workshopView;workshopView=newView;
     if(slideChanged){current=slide;active=new WeakSet();previousVisible=new Set();blocks=[];closePanel()}
     if(!current){ui.hidden=true;return}
-    ui.hidden=jaflaEmbedded;
+    ui.hidden=false;
     root.removeAttribute('data-pf-enabled');
     const next=collect(current);
     for(const el of current.querySelectorAll('[data-pf-block]'))if(!next.includes(el)){
@@ -325,16 +297,16 @@
       // Some engines replace text in an already visible feedback element rather than revealing a new node.
       for(const block of nowVisible)if(block.matches(feedbackSelector)&&previousFeedback.has(block)&&previousFeedback.get(block)!==block.textContent){
         const toggle=block.closest('.quiz')?.querySelector('.feedback-toggle');
-        if(((jaflaPanel||chapter3||ma4chapter1||ma5chapter1||ma4combo)&&block.textContent.trim())||(toggle&&/^Dölj/.test(toggle.textContent.trim())))active.add(block);
+        if(((chapter3||ma4chapter1||ma5chapter1)&&block.textContent.trim())||(toggle&&/^Dölj/.test(toggle.textContent.trim())))active.add(block);
       }
     }
     for(const block of nowVisible)if(block.matches(feedbackSelector))previousFeedback.set(block,block.textContent);
     previousVisible=nowVisible;previousGraphReveal=graphReveal;
     if(state.enabled)blocks.forEach(markBlock);
-    else if(jaflaPanel||fy2shared||fy1common||ma4combo||fy2tone){
+    else if(fy2shared||fy1common){
       // WebKit can recalculate MathML table metrics when per-token inline styles persist.
       // Remove only focus-owned attributes/properties when the adapter is disabled.
-      for(const el of document.querySelectorAll(fy2tone||jaflaPanel?'[data-pf-block],[data-pf-ink],[data-pf-math-ink],[data-pf-graphic]':'.slide [data-pf-block],.slide [data-pf-ink],.slide [data-pf-graphic]')){
+      for(const el of document.querySelectorAll('.slide [data-pf-block],.slide [data-pf-ink],.slide [data-pf-graphic]')){
         for(const attr of ['data-pf-block','data-pf-active','data-pf-ink','data-pf-math-ink','data-pf-graphic'])el.removeAttribute(attr);
         for(const prop of ['--pf-ink','--pf-color','--pf-base-opacity'])el.style.removeProperty(prop);
         if(el.hasAttribute('style')&&!el.getAttribute('style').trim())el.removeAttribute('style');
@@ -354,8 +326,8 @@
     get('pf-range').value=String(state.visibility);
     get('pf-value').textContent=state.visibility+' %';
   }
-  function setEnabled(on){state.enabled=Boolean(on);active=new WeakSet();save();updateControls();refresh(false);sendJaflaFocus()}
-  function setVisibility(value){state.visibility=Math.min(100,Math.max(5,Number(value)));save();updateControls();applyVisibility();sendJaflaFocus()}
+  function setEnabled(on){state.enabled=Boolean(on);active=new WeakSet();save();updateControls();refresh(false)}
+  function setVisibility(value){state.visibility=Math.min(100,Math.max(5,Number(value)));save();updateControls();applyVisibility()}
   function setBlock(block,on){
     if(!block||!blocks.includes(block)||!visible(block))return;
     if(on)active.add(block);else active.delete(block);
@@ -368,7 +340,7 @@
       if(on&&visible(block))active.add(block);
       block.setAttribute('data-pf-active',String(active.has(block)));
     }
-    updatePicker();sendJaflaFocus(on?'all':'none');
+    updatePicker();
   }
   function blockFor(target){
     if(!state.enabled||!(target instanceof Element)||ui.contains(target)||target.closest(interactive)||fy1energy&&target.closest('#fall-track')||fy1thermal&&target.closest('[data-phase],[data-graph-point]'))return null;
@@ -382,24 +354,7 @@
     if(!document.querySelector(slideSelector))return;
     ui=document.createElement('div');ui.id='pf-ui';ui.setAttribute('data-focus-exclude','');
     ui.innerHTML='<button type="button" id="pf-handle" aria-label="Pedagogiskt fokusläge" aria-controls="pf-panel" aria-expanded="false">Fokus</button><div id="pf-panel" hidden aria-label="Inställningar för pedagogiskt fokusläge"><div class="pf-top"><strong>Pedagogiskt fokus</strong><button type="button" id="pf-close" aria-label="Stäng fokusinställningar">Stäng</button></div><div class="pf-row"><button type="button" id="pf-toggle" aria-pressed="false">Fokusläge: av</button></div><div id="pf-settings" hidden><label for="pf-range">Inaktiva block: <output id="pf-value">20 %</output></label><input id="pf-range" type="range" min="5" max="100" step="1" value="20"><div class="pf-row"><button type="button" id="pf-default">Återställ 20 %</button><button type="button" id="pf-all">Visa alla</button><button type="button" id="pf-none">Tona ned alla</button></div><label for="pf-block-picker">Välj innehållsblock</label><select id="pf-block-picker"></select><div class="pf-row"><button type="button" id="pf-block-toggle">Växla valt block</button></div><p class="pf-help">Klicka på text eller grafik för att växla block. Vanliga knappar och länkar fungerar som vanligt. Använd listan för interaktiva modeller.</p></div></div>';
-    document.body.append(ui);if(jaflaEmbedded)ui.hidden=true;
-    if(jaflaEmbedded){
-      const hostOrigin=new URL(location.href).origin;
-      window.addEventListener('message',e=>{
-        if(e.source!==parent||e.origin!==hostOrigin)return;
-        const d=e.data;
-        if(d?.type==='jafla:context'){active=new WeakSet();previousVisible=new Set();schedule();return;}
-        if(d?.type!=='jafla:focus-state'||typeof d.enabled!=='boolean'||!Number.isFinite(d.visibility)||d.visibility<5||d.visibility>100)return;
-        if(state.enabled!==d.enabled){state.enabled=d.enabled;active=new WeakSet();}
-        state.visibility=d.visibility;updateControls();refresh(false);
-        if(d.action==='all'||d.action==='none')all(d.action==='all');
-      });
-    }else{
-      window.addEventListener('message',e=>{
-        const frame=jaflaFrame();if(!frame||e.source!==frame.contentWindow||e.origin!=='null'||e.data?.type!=='jafla:focus-ready')return;
-        sendJaflaFocus();
-      });
-    }
+    document.body.append(ui);
     get('pf-handle').addEventListener('click',()=>{const open=get('pf-panel').hidden;get('pf-panel').hidden=!open;get('pf-handle').setAttribute('aria-expanded',String(open));if(open)updatePicker()});
     get('pf-close').addEventListener('click',closePanel);
     get('pf-toggle').addEventListener('click',()=>setEnabled(!state.enabled));
@@ -647,7 +602,6 @@
     window.addEventListener('pageshow',()=>{schedule();requestAnimationFrame(dockHandle)});
     window.addEventListener('resize',()=>{if(fy2outer||fy2bundled||fy1common){ui.removeAttribute('data-pf-docked');ui.removeAttribute('data-pf-footer');ui.style.removeProperty('--pf-dock-left');ui.style.removeProperty('--pf-dock-top');}requestAnimationFrame(dockHandle)});
     updateControls();refresh(false);
-    if(jaflaEmbedded)parent.postMessage({type:'jafla:focus-ready'},new URL(location.href).origin);else sendJaflaFocus();
     function stripExport(copy){
       copy.querySelector('#pf-ui')?.remove();
       copy.querySelectorAll('[data-focus-asset]').forEach(e=>e.remove());

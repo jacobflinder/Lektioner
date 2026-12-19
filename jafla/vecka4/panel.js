@@ -3,8 +3,9 @@ const $=id=>document.getElementById(id);
 const lessonId=new URL(location.href).searchParams.get('lesson');
 let current=null,mode=null,viewGeneration=0,serial=0,frame=null;
 const origin=location.origin;
+const messageTarget=location.protocol==='file:'?'*':origin;
 const shownTasks=new Set(),practiceViews=new Map();
-const send=(type,extra={})=>{if(parent!==window)parent.postMessage({type,...extra},origin)};
+const send=(type,extra={})=>{if(parent!==window)parent.postMessage({type,...extra},messageTarget)};
 function text(tag,value){const el=document.createElement(tag);if(tag==='p')el.innerHTML=value;else el.textContent=value;return el}
 function math(value){if(!value)return null;const el=document.createElement('div');el.className='math-lines';el.innerHTML=value;return el}
 function clear(){viewGeneration++;frame=null;$('practice-host').hidden=true;for(const entry of practiceViews.values())entry.view.hidden=true;$('message').replaceChildren();for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode))}
@@ -75,10 +76,11 @@ window.addEventListener('message',event=>{
  if(frame&&event.source===frame.contentWindow&&event.data?.type==='j15-practice-height'&&Number.isFinite(event.data.height))frame.style.height=Math.max(450,Math.min(8000,event.data.height))+'px';
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();send('j15-close')}});
-function setFace(n){document.querySelector('header img').src='../avatar/pose-'+n+'.jpg'}
+function setFace(n){const avatar=document.querySelector('header img');if(avatar)avatar.src='../avatar/pose-'+n+'.jpg'}
 const localGuide=JaflaLocalGuide.mount({host:document.querySelector('main'),kind:lessonId,rows:(J15Slides[lessonId]||[]).map(r=>({title:r.title,protected:r.protected,body:[r.focus,J15Models[r.model]?.explain,J15Models[r.model]?.summary,r.support?.explain,r.support?.summary].join(' ')})),getIndex:()=>current?.index??-1,ready:()=>!!current,request:index=>send('j15-guide-nav',{index}),display:(i,m)=>show(m==='practice'?'practice':m==='summary'?'summary':'explain'),openLesson:()=>send('j15-view-slide'),face:setFace});
 send('j15-ready');
 
 let heightQueued=false,lastPanelHeight=0;
 function reportHeight(){if(heightQueued)return;heightQueued=true;requestAnimationFrame(()=>{heightQueued=false;if(!document.body.getBoundingClientRect().width)return;const height=Math.ceil(document.querySelector('main').getBoundingClientRect().bottom+scrollY+18);if(height!==lastPanelHeight){lastPanelHeight=height;send('j15-height',{height})}})}
 new ResizeObserver(reportHeight).observe(document.querySelector('main'));new ResizeObserver(reportHeight).observe(document.querySelector('header'));window.addEventListener('resize',reportHeight);reportHeight();
+
