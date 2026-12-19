@@ -1,29 +1,31 @@
-# Källkarta – Stationslaboration: pendlar och resonans
+# Källkarta – Pendlar och resonans
 
 ## Underlag
 
-- Aktuell bok: `Gy25 Kap1 del2.pdf`, s. 52–57, uppgift 164–169; tillsammans med tidigare pendeluppgifter 157–163 som repetition.
+- Aktuell bok: `Gy25 Kap1 del2.pdf`, s. 52–57, uppgift 164–169. Föregående lektion tar upp uppgift 154–163.
 - Lärarens lektionsunderlag: `241001 Matematisk pendel, resonans Na22.pdf`.
 - Lärarens transkription: `231003 Matematisk pendel, resonans Fy2 2308.txt`.
-- Originalmaterialets filmer: matematisk pendel (`0fUy62TIQMM`), resonans (`UxPgjsXNALA`) och Tacoma Narrows (`j-zczJXSxnw`).
 - Originaldemonstrationer: två lika stämda stämgafflar med resonanslådor samt pingisboll som synliggör svag vibration.
+- Originalfilm: Tacoma Narrows (`j-zczJXSxnw`).
 
 ## Spårning till lektionen
 
 | Bild | Innehåll i boken/originalet | Genomförande i webblektionen |
 |---|---|---|
-| 1 | Repetition av den matematiska pendelns period | Startfråga efter föregående lektion med tänketid; formeln klickas fram tidigt. Mål återkommer på sista bilden. |
-| 2–3 | Mät period med pendel och jämför längder; uppgift 164 | Elevinstruktioner, mätstorheter och tabellstruktur. Tiden tas över flera hela svängningar och en faktor ändras i taget. |
-| 4 | Fysisk pendel och massfördelning; uppgift 169 | Mät kroppar runt en axel och jämför flera upphängningar. Ingen punktmassformel appliceras på en utsträckt kropp. |
-| 5 | Stämgafflar, resonanslådor och pingisboll | Bevarad demonstration med observation före förklaring. Lärarens resonansfilm öppnas vid klick. |
-| 6–7 | Egenfrekvens, tvångssvängning, resonans och dämpning; uppgift 168 | Förklarar gynnsam fas och energiöverföring. Interaktiv, kvalitativ kurva visar att dämpning sänker/breddar toppen; den märks uttryckligen som schematisk. |
-| 8 | Period-/frekvensberäkning samt exempel för pendel; uppgift 165–167 | Ny mätserie med givna värden i figuren och klickbar beräkning intill. Eleverna jämför med egna mätningar. |
-| 9 | Tacoma Narrows-film i originalet | Fråga först efter observerad rörelse. Eleverna ska pröva vilken förklaring som stöds; klippet används inte som ensam evidens för en ren resonansmodell. |
-| 10–11 | Bokens uppgifter 164–169 och lektionsåterblick | Elevriktat bokarbete. Sista bilden mappar alla mål till den aktuella bokens uppgifter utan att visa facit. |
+| 1 | Sambandet för matematisk pendel repeteras från föregående lektion. | Eleverna förutsäger hur perioden ändras när längden fyrdubblas; formeln klickas fram efter tänketid. Målen står på samma bild. |
+| 2 | Demonstration med stämgafflar och resonanslådor; pingisboll synliggör små vibrationer. | Förutsäg först vad som händer med den andra gaffeln. Förklaringen visas efteråt. |
+| 3 | Lärarens film om Tacoma Narrows. | Beskriv den observerade rörelsen innan ni prövar resonans som modell; filmen framställs inte som ensam evidens för drivmekanismen. |
+| 4 | Begreppen egenfrekvens, tvångssvängning och resonans från lärarens genomgång. | Begreppen kopplas till energiöverföring och dämpning. |
+| 5 | Sambandet mellan drivfrekvens, resonans och dämpning. | En tillagd kvalitativ modell gör det möjligt att förutsäga och sedan jämföra responsen. |
+| 6 | Bokfrågan om vad som påverkar en pendels period; matematisk pendel och småvinkelmodellen. | Figuren visar längd, vinkel och krafter. Härledningen från återförande kraft till periodformeln klickas fram. |
+| 7 | Lärarens gungaexempel: längd 3,2 m; beräkna tiden mellan knuffar efter 2, 3 och 4 perioder. Motsvarar uppgift 166 i den nya boken. | Alla givna värden står i figuren. Beräkningen visas steg för steg intill figuren. |
+| 8 | Fysisk pendel; uppgift 164 jämför arm och stav, uppgift 169 låter eleverna tolka mätdata. | En stav som svänger kring ena änden jämförs med en matematisk pendel. Eleverna använder bokens data för verkliga kroppar. |
+| 9 | Uppgift 164–169 och lärarens kunskapskontroll. | Elevriktade instruktioner. Koden 57GYEP anges som Kunskapsmatrisen. |
+| 10 | Lektionsåterblick och mål–uppgift-koppling. | Samma tre mål återkommer med uppgifterna 168; 165–167; 164 och 169. |
 
-## Metodbeslut och förbättringar
+## Metodbeslut
 
-- Bevarat: mätningar av matematiska och fysiska pendlar; tuningforkar, resonanslådor, pingisboll, Socrative-koden 57gyEP och lärarens filmklipp.
-- Förbättrat: eleverna beskriver observationen före förklaringen; mätningar skiljer uttryckligen på längd, antal svängningar, total tid och beräknad period; modellens begränsningar markeras.
-- Tillagt: en interaktiv, kvalitativ resonansbild samt nya mätvärden och egna övningar i Jafla. De är inte bok- eller Socrative-facit.
-- Avgränsning: Tacoma-klippet visar en rörelse men avgör inte ensamt vilken mekanism som förklarar den. Lektionen kräver att eleverna prövar modellens stöd innan de drar slutsats.
+- Lektionsunderlaget beskriver demonstrationer, film, begreppsgenomgång, bokexempel och uppgifter. Det beskriver ingen stationsrotation, så webblektionen påstår inte att eleverna arbetar vid stationer.
+- Bokhänvisningarna avser den aktuella `Gy25 Kap1 del2.pdf`, inte den äldre uppgiftsnumreringen i lärarens PDF.
+- Lektionsmålen får egna, synliga bokuppgifter på sista bilden. Uppgift 166:s exempelvärden följer lärarens genomgång.
+- Beräkningar visas först efter elevens försök. Jafla ger träning på begrepp och modeller, inte svar på bokens uppgifter eller Kunskapsmatrisens quiz.

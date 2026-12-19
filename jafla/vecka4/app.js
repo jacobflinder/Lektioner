@@ -1,18 +1,19 @@
 'use strict';
 const $=id=>document.getElementById(id),engine=createWeek4Engine();
 const params=new URLSearchParams(location.search),embedded=params.get('embedded')==='1';
+const messageTarget=location.protocol==='file:'?'*':location.origin;
 let initialRepeat=embedded&&params.get('repeat')==='1';
 let lesson,topic=0,serial=Math.max(0,Number(params.get('serial'))||0),q,shown=0,assisted=false,independent=false,repeated=false;
 const seenPrompts=new Set();
 const addOption=(el,text,value)=>{const o=document.createElement('option');o.textContent=text;o.value=value;el.append(o)};
 V4.forEach(x=>addOption($('lesson'),x.course+' · '+x.title,x.id));
-const setFace=n=>{document.querySelector(".avatar").src="../avatar/pose-"+n+".jpg"};
+const setFace=n=>{const avatar=document.querySelector(".avatar");if(avatar)avatar.src="../avatar/pose-"+n+".jpg"};
 function begin(solo=false){
  setFace(2);
  independent=solo;assisted=false;shown=0;q=task(lesson.id,topic,serial++);
  if(solo){for(let i=0;i<4&&seenPrompts.has(q.prompt);i++){const candidate=task(lesson.id,topic,serial++);if(!seenPrompts.has(candidate.prompt)){q=candidate;break}}}
  repeated=seenPrompts.has(q.prompt)||initialRepeat;initialRepeat=false;seenPrompts.add(q.prompt);
- if(embedded)parent.postMessage({type:'j15-practice-task',prompt:q.prompt},location.origin);
+ if(embedded)parent.postMessage({type:'j15-practice-task',prompt:q.prompt},messageTarget);
  if(q.pairExpected)q.pairAngles=q.pairExpected;
  $('prompt').innerHTML=promptMarkup(q);$('visual').innerHTML=q.figure;$('steps').replaceChildren();$('feedback').textContent='';$('reason').value='';$('answer').value='';$('preview').replaceChildren();$('options').replaceChildren();$('symbols').replaceChildren();$('diagnosis').hidden=true;$('cp-answer').value='';$('cp-feedback').textContent='';
  $('mode').textContent=solo&&repeated?'Den här uppgiften har redan visats. Pröva igen utan hjälp; det är återkallning av samma uppgift.':solo?'Egen prövning – hjälp och lösningssteg är dolda. Börja med ett eget försök.':'Öva med stöd – välj hjälp när du behöver den.';
@@ -54,8 +55,9 @@ if(embedded){
  document.documentElement.classList.add('embedded');
  $('topic').closest('label').hidden=true;
  let lastHeight=0,pending=false;
- const resize=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;const height=Math.ceil(document.querySelector('main').getBoundingClientRect().bottom+scrollY+18);if(height!==lastHeight){lastHeight=height;parent.postMessage({type:'j15-practice-height',height},location.origin)}})};
+ const resize=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;const height=Math.ceil(document.querySelector('main').getBoundingClientRect().bottom+scrollY+18);if(height!==lastHeight){lastHeight=height;parent.postMessage({type:'j15-practice-height',height},messageTarget)}})};
  new ResizeObserver(resize).observe(document.body);resize();
 }
 
-if(embedded)document.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();parent.postMessage({type:'j15-practice-close'},location.origin)}});
+if(embedded)document.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();parent.postMessage({type:'j15-practice-close'},messageTarget)}});
+

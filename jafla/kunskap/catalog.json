@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "sourceCommit": "de20a615cc5d943f630f95b66f863d57b9eda4a5",
+  "sourceCommit": "62729ff0af2bb261a217157a42fa17f05ac55dd7",
   "scope": "Navigation metadata from technical register and five plans; no lesson or assessment bodies.",
   "sources": {
-    "granskning/fokuslage-register.md": "481ea38c87b05f7836311239020ba92dbe5a3540",
+    "granskning/fokuslage-register.md": "6cb42c8446bf17ce48f0cbb3e7e11e93c996112e",
     "fy1/planering/index.html": "1a36b22843c441748f6ff117219eb815da1d0df4",
-    "fy2/planering/index.html": "b4366b28aa8418f0a331fddd83534a089118ad19",
+    "fy2/planering/index.html": "845164e6209f55440367cf303689660869d22e5c",
     "mato1c/planering/index.html": "7a7aea9abd208481c5e89463a73bf0599730589d",
     "ma4/planering/index.html": "0a762d4a8b389932a683daf6c463404555e532cb",
     "ma5/planering/index.html": "ef4b5269e0e5438a71629d3448e6b3382ef64ab2"
   },
-  "registerCount": 224,
+  "registerCount": 230,
   "excludedAssessmentPaths": 6,
   "lessons": [
     {
@@ -570,6 +570,60 @@
       "path": "fy2/kapitel-2/grundton-overtoner-klang/index.html",
       "url": "fy2/kapitel-2/grundton-overtoner-klang/",
       "source": "granskning/fokuslage-register.md"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Harmoniska svängningar fortsätter",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-2/harmoniska-svangningar-fortsattning/index.html",
+      "url": "fy2/kapitel-2/harmoniska-svangningar-fortsattning/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Harmoniska svängningar – introduktion",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-2/harmoniska-svangningar-introduktion/index.html",
+      "url": "fy2/kapitel-2/harmoniska-svangningar-introduktion/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Hookes lag",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-2/hookes-lag/index.html",
+      "url": "fy2/kapitel-2/hookes-lag/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Ljudvågor och stående våg i pipa",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-2/ljudvagor-och-staende-vag-i-pipa/index.html",
+      "url": "fy2/kapitel-2/ljudvagor-och-staende-vag-i-pipa/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Pendlar och resonans",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-2/pendlar-och-resonans/index.html",
+      "url": "fy2/kapitel-2/pendlar-och-resonans/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Vågrörelser och stående våg i sträng",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-2/vagrorelser-och-staende-vag-i-strang/index.html",
+      "url": "fy2/kapitel-2/vagrorelser-och-staende-vag-i-strang/",
+      "source": "fy2/planering/index.html"
     },
     {
       "kind": "lesson",
@@ -3010,7 +3064,7 @@
     {
       "kind": "plan",
       "course": "Fy2",
-      "title": "Stationslaboration: pendlar och resonans",
+      "title": "Pendlar och resonans",
       "date": null,
       "week": "2026-W40",
       "assessment": false,

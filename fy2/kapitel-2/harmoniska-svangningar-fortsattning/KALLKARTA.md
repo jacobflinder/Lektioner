@@ -21,7 +21,7 @@
 
 ## Metodbeslut och förbättringar
 
-- Bevarat: fjäderoscillatorn fortsätter från föregående pass; lärarens ordning med matematisk pendel, mätning, Socrative-kod och bokarbete; småvinkelvillkoret; lärarens pendelfilm.
+- Bevarat: fjäderoscillatorn fortsätter från föregående pass; lärarens ordning med matematisk pendel, mätning, quizkod för Kunskapsmatrisen och bokarbete; småvinkelvillkoret; lärarens pendelfilm.
 - Förbättrat: varje numeriskt exempel har givna värden och enheter i figuren; beräkningarna ligger bredvid figuren på bred skärm och under den på smal skärm; lösningar och härledningar börjar stängda och fungerar i pedagogiskt fokusläge.
-- Tillagt: en egen periodmätning, ett interaktivt längd-/vinkelreglage och tre exitfrågor. Dessa är kompletterande exempel, inte svar på bokens eller Socratives uppgifter.
+- Tillagt: en egen periodmätning, ett interaktivt längd-/vinkelreglage och tre exitfrågor. Dessa är kompletterande exempel, inte svar på bokens eller quizets uppgifter.
 - Avgränsning: perioden för den matematiska pendeln härleds endast under småvinkel- och punktmassantagandena. Ingen formel för fysisk pendel införs.

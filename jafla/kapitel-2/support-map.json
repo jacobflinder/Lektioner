@@ -1,0 +1,462 @@
+{
+  "hookes-law": {
+    "lesson": "Hookes lag",
+    "source": "../../fy2/kapitel-2/hookes-lag/index.html",
+    "slides": [
+      {
+        "index": 1,
+        "title": "Hookes lag",
+        "model": "hooke",
+        "practiceTopic": 0,
+        "focus": "Återkalla vad proportionalitet betyder och hitta kraftens riktning.",
+        "protected": false
+      },
+      {
+        "index": 2,
+        "title": "När börjar gummibandet dra?",
+        "model": "hooke",
+        "practiceTopic": 0,
+        "focus": "Undersök från vilket utslag gummibandet börjar ge en tydlig kraft.",
+        "protected": false
+      },
+      {
+        "index": 3,
+        "title": "Demo – lägg till en vikt",
+        "model": "hooke",
+        "practiceTopic": 0,
+        "focus": "Förutsäg vad som händer med kraften när en vikt läggs till.",
+        "protected": false
+      },
+      {
+        "index": 4,
+        "title": "Fjäderkraft, tyngd och jämvikt",
+        "model": "hooke",
+        "practiceTopic": 1,
+        "focus": "Rita fjäderkraft och tyngd i jämviktsläget och jämför beloppen.",
+        "protected": false
+      },
+      {
+        "index": 5,
+        "title": "Energin är arean under grafen",
+        "model": "energy",
+        "practiceTopic": 2,
+        "focus": "Kraft–förlängningsgrafens area motsvarar arbete och lagrad energi.",
+        "protected": false
+      },
+      {
+        "index": 6,
+        "title": "Socrative – hur mycket töjs fjädern?",
+        "model": "hooke",
+        "practiceTopic": 1,
+        "focus": "Lös den nya övningen med Hookes lag och kontrollera enheterna.",
+        "protected": false
+      },
+      {
+        "index": 7,
+        "title": "Arbeta vidare i boken",
+        "model": "hooke",
+        "practiceTopic": 0,
+        "focus": "Använd Jafla för begrepp och förkunskaper; lös bokens uppgifter själv.",
+        "protected": true
+      },
+      {
+        "index": 8,
+        "title": "Vad tar du med dig?",
+        "model": "hooke",
+        "practiceTopic": 0,
+        "focus": "Återge sambandet mellan kraft och förlängning och villkoren för det.",
+        "protected": true
+      }
+    ]
+  },
+  "harmonic-intro": {
+    "lesson": "Harmoniska svängningar – introduktion",
+    "source": "../../fy2/kapitel-2/harmoniska-svangningar-introduktion/index.html",
+    "slides": [
+      {
+        "index": 1,
+        "title": "Harmoniska svängningar – introduktion",
+        "model": "harmonic",
+        "practiceTopic": 0,
+        "focus": "Förutsäg hur kraftresultanten beror på avståndet till jämviktsläget.",
+        "protected": false
+      },
+      {
+        "index": 2,
+        "title": "Demo – vad är en hel svängning?",
+        "model": "harmonic",
+        "practiceTopic": 0,
+        "focus": "Beskriv vad som räknas som en hel svängning.",
+        "protected": false
+      },
+      {
+        "index": 3,
+        "title": "Kraftresultanten pekar mot jämviktsläget",
+        "model": "harmonic",
+        "practiceTopic": 0,
+        "focus": "Leta efter en kraft som blir större när utslaget ökar.",
+        "protected": false
+      },
+      {
+        "index": 4,
+        "title": "Läs av rörelsen i en sinusgraf",
+        "model": "harmonicGraph",
+        "practiceTopic": 0,
+        "focus": "Läs av läge, hastighet och period i grafen.",
+        "protected": false
+      },
+      {
+        "index": 5,
+        "title": "Vad bestämmer perioden?",
+        "model": "spring",
+        "practiceTopic": 2,
+        "focus": "Jämför hur massa och fjäderkonstant påverkar perioden.",
+        "protected": false
+      },
+      {
+        "index": 6,
+        "title": "Socrative – från graf till fjäderkonstant",
+        "model": "spring",
+        "practiceTopic": 2,
+        "focus": "Pröva en ny uppgift med egna värden.",
+        "protected": false
+      },
+      {
+        "index": 7,
+        "title": "Energin växlar under svängningen",
+        "model": "energy",
+        "practiceTopic": 0,
+        "focus": "Jämför energi i vändläget och jämviktsläget.",
+        "protected": false
+      },
+      {
+        "index": 8,
+        "title": "Arbeta vidare i boken",
+        "model": "harmonic",
+        "practiceTopic": 0,
+        "focus": "Använd Jafla för begrepp och förkunskaper; lös bokens uppgifter själv.",
+        "protected": true
+      },
+      {
+        "index": 9,
+        "title": "Vad tar du med dig?",
+        "model": "harmonic",
+        "practiceTopic": 0,
+        "focus": "Förklara återförande kraft, period och energiväxling.",
+        "protected": true
+      }
+    ]
+  },
+  "harmonic-continued": {
+    "lesson": "Harmoniska svängningar fortsätter",
+    "source": "../../fy2/kapitel-2/harmoniska-svangningar-fortsattning/index.html",
+    "slides": [
+      {
+        "index": 1,
+        "title": "Harmoniska svängningar fortsätter",
+        "model": "spring",
+        "practiceTopic": 0,
+        "focus": "Förutsäg vad som händer med perioden när massan ändras.",
+        "protected": false
+      },
+      {
+        "index": 2,
+        "title": "Fjäderoscillatorn: period och fart",
+        "model": "springSpeed",
+        "practiceTopic": 1,
+        "focus": "Skilj mellan vändläge och jämviktsläge.",
+        "protected": false
+      },
+      {
+        "index": 3,
+        "title": "Från svängningar till periodmätning",
+        "model": "measure",
+        "practiceTopic": 3,
+        "focus": "Mät flera hela perioder och dividera tiden med antalet.",
+        "protected": false
+      },
+      {
+        "index": 4,
+        "title": "Matematisk pendel: dra nedåt längs bågen",
+        "model": "pendulum",
+        "practiceTopic": 2,
+        "focus": "Tyngdkraftens tangentiella komponent återför massan mot jämviktsläget.",
+        "protected": false
+      },
+      {
+        "index": 5,
+        "title": "Varför gäller pendelns periodformel?",
+        "model": "pendulum",
+        "practiceTopic": 2,
+        "focus": "Följ approximationen sin θ ≈ θ och koppla till återförande acceleration.",
+        "protected": false
+      },
+      {
+        "index": 6,
+        "title": "Räkna med matematisk pendel",
+        "model": "pendulum",
+        "practiceTopic": 2,
+        "focus": "Mät längden till massans centrum och kontrollera småvinkelvillkoret.",
+        "protected": false
+      },
+      {
+        "index": 7,
+        "title": "Prova hur längden ändrar perioden",
+        "model": "pendulum",
+        "practiceTopic": 2,
+        "focus": "Förutsäg periodens ändring innan du använder reglaget.",
+        "protected": false
+      },
+      {
+        "index": 8,
+        "title": "Energi och verkliga pendlar",
+        "model": "energy",
+        "practiceTopic": 1,
+        "focus": "Jämför energi i vändläge och jämviktsläge.",
+        "protected": false
+      },
+      {
+        "index": 9,
+        "title": "Arbeta vidare i boken",
+        "model": "pendulum",
+        "practiceTopic": 2,
+        "focus": "Använd Jafla för modellval; lös bokens uppgifter själv.",
+        "protected": true
+      },
+      {
+        "index": 10,
+        "title": "Vad tar du med dig?",
+        "model": "pendulum",
+        "practiceTopic": 2,
+        "focus": "Förklara periodmodellerna och energins växling.",
+        "protected": true
+      }
+    ]
+  },
+  "pendulum-resonance": {
+    "lesson": "Pendlar och resonans",
+    "source": "../../fy2/kapitel-2/pendlar-och-resonans/index.html",
+    "slides": [
+      {
+        "index": 1,
+        "title": "Pendlar och resonans",
+        "model": "pendulum",
+        "practiceTopic": 2,
+        "focus": "Återkalla sambandet mellan pendellängd och period innan formeln visas.",
+        "protected": false
+      },
+      {
+        "index": 2,
+        "title": "Stämgafflar: en liten vibration kan ge utslag",
+        "model": "resonance",
+        "practiceTopic": 1,
+        "focus": "Förutsäg vad som händer med den andra gaffeln när den första dämpas.",
+        "protected": false
+      },
+      {
+        "index": 3,
+        "title": "Tacoma Narrows: beskriv innan ni förklarar",
+        "model": "resonance",
+        "practiceTopic": 1,
+        "focus": "Beskriv den observerade rörelsen och pröva resonans som förklaring.",
+        "protected": false
+      },
+      {
+        "index": 4,
+        "title": "Egenfrekvens, tvångssvängning och resonans",
+        "model": "resonance",
+        "practiceTopic": 1,
+        "focus": "Koppla egenfrekvens, drivfrekvens, energiöverföring och dämpning.",
+        "protected": false
+      },
+      {
+        "index": 5,
+        "title": "Prova drivfrekvensen",
+        "model": "resonance",
+        "practiceTopic": 1,
+        "focus": "Förutsäg när systemet tar upp energi effektivast och jämför dämpning.",
+        "protected": false
+      },
+      {
+        "index": 6,
+        "title": "Pendelns period beror på längden",
+        "model": "pendulum",
+        "practiceTopic": 0,
+        "focus": "Använd småvinkelmodellen och förutsäg hur längden ändrar perioden.",
+        "protected": false
+      },
+      {
+        "index": 7,
+        "title": "Hur ofta ska gungan knuffas?",
+        "model": "pendulum",
+        "practiceTopic": 0,
+        "focus": "Beräkna periodtiden och jämför knuffar efter flera hela perioder.",
+        "protected": false
+      },
+      {
+        "index": 8,
+        "title": "En arm är en fysisk pendel",
+        "model": "physical",
+        "practiceTopic": 2,
+        "focus": "Jämför en utsträckt kropp med en matematisk pendelmodell.",
+        "protected": false
+      },
+      {
+        "index": 9,
+        "title": "Arbeta vidare i boken",
+        "model": "physical",
+        "practiceTopic": null,
+        "focus": "Jafla tränar begrepp; gör uppgift 164–169 själv i den nya boken.",
+        "protected": true
+      },
+      {
+        "index": 10,
+        "title": "Vad tar du med dig?",
+        "model": "resonance",
+        "practiceTopic": 1,
+        "focus": "Återge resonansvillkoret, pendelmodellen och skillnaden mellan pendlarna.",
+        "protected": true
+      }
+    ]
+  },
+  "string-standing-wave": {
+    "lesson": "Vågrörelser och stående våg i sträng",
+    "source": "../../fy2/kapitel-2/vagrorelser-och-staende-vag-i-strang/index.html",
+    "slides": [
+      {
+        "index": 1,
+        "title": "Vågrörelser och stående våg i sträng",
+        "model": "wave",
+        "practiceTopic": 0,
+        "focus": "Förutsäg hur våglängden ändras om frekvensen ökar medan hastigheten är konstant.",
+        "protected": false
+      },
+      {
+        "index": 2,
+        "title": "När en puls reflekteras",
+        "model": "wave",
+        "practiceTopic": 0,
+        "focus": "Följ vad som händer med en puls när den reflekteras vid en fixerad ände.",
+        "protected": false
+      },
+      {
+        "index": 3,
+        "title": "Noder och bukar på en fixerad sträng",
+        "model": "string",
+        "practiceTopic": 1,
+        "focus": "Markera noderna vid ändarna och räkna hur många halva våglängder som ryms.",
+        "protected": false
+      },
+      {
+        "index": 4,
+        "title": "Vilka våglängder får plats?",
+        "model": "string",
+        "practiceTopic": 1,
+        "focus": "Räkna noder och bukar för att bestämma svängningsordningen. Använd sedan randvillkoret för att hitta våglängd och frekvens.",
+        "protected": false
+      },
+      {
+        "index": 5,
+        "title": "Lyssna på grundton och övertoner",
+        "model": "harmonics",
+        "practiceTopic": 1,
+        "focus": "Skilj grundton från överton genom hur många bukar som syns.",
+        "protected": false
+      },
+      {
+        "index": 6,
+        "title": "Räkna ut våglängd och frekvens",
+        "model": "wave",
+        "practiceTopic": 0,
+        "focus": "Koppla våglängd och frekvens till vågens hastighet.",
+        "protected": false
+      },
+      {
+        "index": 7,
+        "title": "Arbeta vidare i boken",
+        "model": "string",
+        "practiceTopic": 1,
+        "focus": "Använd Jafla för begrepp och förkunskaper; lös bokens uppgifter själv.",
+        "protected": true
+      },
+      {
+        "index": 8,
+        "title": "Vad tar du med dig?",
+        "model": "string",
+        "practiceTopic": 1,
+        "focus": "Återge villkoret för en stående våg på en fixerad sträng.",
+        "protected": true
+      }
+    ]
+  },
+  "pipe-standing-wave": {
+    "lesson": "Ljudvågor och stående våg i pipa",
+    "source": "../../fy2/kapitel-2/ljudvagor-och-staende-vag-i-pipa/index.html",
+    "slides": [
+      {
+        "index": 1,
+        "title": "Ljudvågor och stående våg i pipa",
+        "model": "wave",
+        "practiceTopic": 0,
+        "focus": "Förutsäg vad som kan röra sig vid en öppen respektive stängd ände.",
+        "protected": false
+      },
+      {
+        "index": 2,
+        "title": "Ljudvågen rör sig genom luften",
+        "model": "wave",
+        "practiceTopic": 0,
+        "focus": "Skilj luftpartiklarnas svängning från ljudvågens utbredning.",
+        "protected": false
+      },
+      {
+        "index": 3,
+        "title": "Pipans ändar bestämmer vågmönstret",
+        "model": "pipeCompare",
+        "practiceTopic": 1,
+        "focus": "Vid den öppna änden ligger förskjutningsbuken mitt i mynningen, inne mellan rörväggarna. Vid en stängd ände finns en nod.",
+        "protected": false
+      },
+      {
+        "index": 4,
+        "title": "Tillåtna resonansfrekvenser",
+        "model": "pipeCompare",
+        "practiceTopic": 1,
+        "focus": "Öppen–öppen rymmer helt antal halva våglängder; halvöppen rymmer udda antal kvarts våglängder.",
+        "protected": false
+      },
+      {
+        "index": 5,
+        "title": "Lyssna på toner i en pipa",
+        "model": "pipeOpen",
+        "practiceTopic": 2,
+        "focus": "Lyssna efter hur övertonerna beror på pipans ändvillkor.",
+        "protected": false
+      },
+      {
+        "index": 6,
+        "title": "Beräkna grundtonen",
+        "model": "pipeCompare",
+        "practiceTopic": 1,
+        "focus": "Jämför grundtonen i öppen–öppen med halvöppen pipa. Buken ligger inne i den öppna mynningen.",
+        "protected": false
+      },
+      {
+        "index": 7,
+        "title": "Arbeta vidare i boken",
+        "model": "pipeCompare",
+        "practiceTopic": 0,
+        "focus": "Använd Jafla för begrepp och förkunskaper; lös bokens uppgifter själv.",
+        "protected": true
+      },
+      {
+        "index": 8,
+        "title": "Vad tar du med dig?",
+        "model": "pipeCompare",
+        "practiceTopic": 0,
+        "focus": "Återge sambandet mellan ändvillkor, vågmönster och frekvens.",
+        "protected": true
+      }
+    ]
+  }
+}
