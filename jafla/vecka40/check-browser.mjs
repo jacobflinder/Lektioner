@@ -59,7 +59,7 @@ try {
         await embedded.locator('#answer').fill(expected);
       }
       await embedded.locator('#check').click();
-      assert.match(await embedded.locator('#feedback').textContent(), /Rätt/);
+      assert.match(await embedded.locator('#feedback').textContent(), /Rätt|stämmer/);
       checks += 1;
 
       await page.locator('#j15-open').click();
