@@ -8,7 +8,7 @@ import { chromium } from 'playwright';
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(directory, '../..');
 const lessons = [
-  { slug: 'harmoniska-svangningar-fortsattning', first: 'Harmoniska svängningar fortsätter', practice: '0' },
+  { slug: 'harmoniska-svangningar-fortsattning', first: 'Harmoniska svängningar fortsätter', practice: '1' },
   { slug: 'pendlar-och-resonans', first: 'Stationslaboration: pendlar och resonans', practice: '1' }
 ];
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.jpg': 'image/jpeg', '.json': 'application/json' };
