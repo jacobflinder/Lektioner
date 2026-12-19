@@ -138,7 +138,7 @@ root.JaflaLessonBridge={navigate,capture,render,boxFigure,watch};
 'use strict';
 const ids={'harmoniska-svangningar-fortsattning':'harmonic-continued','pendlar-och-resonans':'pendulum-resonance'};
 const slug=location.pathname.split('/').filter(Boolean).filter(x=>x!=='index.html').at(-1),id=ids[slug];if(!id)return;
-const versions={"harmonic-continued":[{"path":"fy2/kapitel-2/harmoniska-svangningar-fortsattning/index.html","sha256":"111cdd96192f570d7ff0a72cbad9f1cf5add7ca22156d1802ea3c8dcf4992310"},{"path":"fy2/kapitel-2/harmoniska-svangningar-fortsattning/modell.js","sha256":"bb77edd208eeb9f3f7ca0d92c579e8dcfe0d4c565056ca1e9127ecba771670d5"}],"pendulum-resonance":[{"path":"fy2/kapitel-2/pendlar-och-resonans/index.html","sha256":"de7eebe4ea45bab3c5125067e31832df74f8a4f86d4025a0c59d08281e40af23"},{"path":"fy2/kapitel-2/pendlar-och-resonans/modell.js","sha256":"01ce8a9d28bf7cbbdf178910d1ef331a395882fad90c089ad0a975a8832335da"}]};
+const versions={"harmonic-continued":[{"path":"fy2/kapitel-2/harmoniska-svangningar-fortsattning/index.html","sha256":"31eb7d6aca11f6298485da8ab58c96cef411a1b37b5e990000b3fc217150bd74"},{"path":"fy2/kapitel-2/harmoniska-svangningar-fortsattning/modell.js","sha256":"bb77edd208eeb9f3f7ca0d92c579e8dcfe0d4c565056ca1e9127ecba771670d5"}],"pendulum-resonance":[{"path":"fy2/kapitel-2/pendlar-och-resonans/index.html","sha256":"de7eebe4ea45bab3c5125067e31832df74f8a4f86d4025a0c59d08281e40af23"},{"path":"fy2/kapitel-2/pendlar-och-resonans/modell.js","sha256":"01ce8a9d28bf7cbbdf178910d1ef331a395882fad90c089ad0a975a8832335da"}]};
 'use strict';
 /* SHA-256 over UTF-8 bytes. Also works on a local HTTP LAN without SubtleCrypto. */
 function jaflaSourceHash(text){
