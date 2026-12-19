@@ -149,15 +149,14 @@ async function checkFocusAndModel(page, base, label) {
         const label = engine.name() + '-' + width;
         const page = await browser.newPage({viewport: {width, height}, hasTouch: width === 390});
         const errors = [];
-        page.on('pageerror', error => errors.push(error.message));
-        await page.route('https://www.youtube-nocookie.com/embed/**', route =>
-          route.fulfill({ contentType: 'text/html', body: '<title>Inbäddning i testet</title>' }));
+        page.on('pageerror', error => errors.push(error.stack || error.message));
+        await page.route('https://www.youtube-nocookie.com/embed/**', route => route.abort('blockedbyclient'));
         assert.equal((await page.goto(base + '/fy2/')).status(), 200);
         await page.locator('a[href="kapitel-2/"]').click();
         assert.equal(await page.locator('.chapter-list a').count(), lessonSlugs.length);
         for (const slug of lessonSlugs) await checkLesson(page, base, slug, label, failures);
         await checkFocusAndModel(page, base, label);
-        assert.deepEqual(errors, [], label);
+        assert.deepEqual(errors, [], label + ' page errors:\n' + errors.join('\n\n'));
         await page.close();
       }
     } finally {
