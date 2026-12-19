@@ -1653,7 +1653,8 @@ function capture(slide){
       if(a[i].closest(blocked)&&!a[i].closest('defs'))node.remove();
       for(const attr of [...node.attributes])if(/^on/i.test(attr.name)||/(?:href|src)$/i.test(attr.name)&&!attr.value.startsWith('#'))node.removeAttribute(attr.name);
     });
-    copy.querySelectorAll('script,style,foreignObject,iframe,object,a,animate,animateTransform,set').forEach(x=>x.remove());
+    // Keep inert XHTML/MathML labels in foreignObject; dropping them loses given values.
+    copy.querySelectorAll('script,style,iframe,object,embed,a,animate,animateTransform,set').forEach(x=>x.remove());
     copy.setAttribute('xmlns','http://www.w3.org/2000/svg');
     if(!copy.hasAttribute('viewBox')){const rect=src.getBoundingClientRect();copy.setAttribute('viewBox','0 0 '+rect.width+' '+rect.height)}
     copy.removeAttribute('width');copy.removeAttribute('height');
