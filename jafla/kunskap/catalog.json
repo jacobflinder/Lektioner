@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "sourceCommit": "de20a615cc5d943f630f95b66f863d57b9eda4a5",
+  "sourceCommit": "62729ff0af2bb261a217157a42fa17f05ac55dd7",
   "scope": "Navigation metadata from technical register and five plans; no lesson or assessment bodies.",
   "sources": {
     "granskning/fokuslage-register.md": "481ea38c87b05f7836311239020ba92dbe5a3540",
     "fy1/planering/index.html": "1a36b22843c441748f6ff117219eb815da1d0df4",
-    "fy2/planering/index.html": "b4366b28aa8418f0a331fddd83534a089118ad19",
+    "fy2/planering/index.html": "845164e6209f55440367cf303689660869d22e5c",
     "mato1c/planering/index.html": "7a7aea9abd208481c5e89463a73bf0599730589d",
     "ma4/planering/index.html": "0a762d4a8b389932a683daf6c463404555e532cb",
     "ma5/planering/index.html": "ef4b5269e0e5438a71629d3448e6b3382ef64ab2"
@@ -3010,7 +3010,7 @@
     {
       "kind": "plan",
       "course": "Fy2",
-      "title": "Stationslaboration: pendlar och resonans",
+      "title": "Pendlar och resonans",
       "date": null,
       "week": "2026-W40",
       "assessment": false,
