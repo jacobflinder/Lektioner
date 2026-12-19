@@ -377,7 +377,7 @@
     },
     "fy2/kapitel-2/qa/browser.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "4adb5b8ad80f3fbf9f1a9639e99833499691360468c1fb87b4116d174a898970",
+      "sourceDigest": "9469cdf347670e70edea5eca38859e91e67d336e8e95be6f46600919298db6c3",
       "note": "Riktade webbläsarkontroller för Fy2 kapitel 2, Jafla, MathML, figurer, disclosure och filvisning. Endast testkod; inget lektionsinnehåll eller elevsvar ändras."
     }
   },
