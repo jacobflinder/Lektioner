@@ -15,7 +15,7 @@ function restoreChapterOneBaseline(entry,released){
  }
  if(entry.id==='pass-2026-40-1'||entry.id==='pass-2026-40-2'){
   const second=entry.id==='pass-2026-40-2';
-  const title=second?'Stationslaboration: pendlar och resonans':'Harmoniska svängningar fortsätter';
+  const title=second?'Pendlar och resonans':'Harmoniska svängningar fortsätter';
   const href=second?'../kapitel-2/pendlar-och-resonans/':'../kapitel-2/harmoniska-svangningar-fortsattning/';
   const tasks=second?'Läxa 164–169':'Läxa 154–163';
   const heading=entry.querySelector('h3'),task=entry.querySelector('.tasks'),anchor=entry.querySelector('.links a');

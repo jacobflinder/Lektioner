@@ -76,7 +76,7 @@ assert.ok(week40Index>=0,'Week 40 exists in the review baseline');
 const originalWeek40=before.weeks[week40Index];
 assert.equal(originalWeek40.items.length,3);
 assert.equal(originalWeek40.items[0].title,'Harmoniska svängningar fortsätter');
-assert.equal(originalWeek40.items[1].title,'Stationslaboration: pendlar och resonans');
+assert.equal(originalWeek40.items[1].title,'Pendlar och resonans');
 assert.equal(originalWeek40.items[1].pages,'70–74');
 assert.equal(originalWeek40.items[1].tasks,'Läxa 218–229');
 const {pages:obsoletePages,...secondLesson}=originalWeek40.items[1];
