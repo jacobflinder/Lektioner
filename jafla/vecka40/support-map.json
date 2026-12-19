@@ -1,0 +1,342 @@
+{
+  "harmonic-continued": [
+    {
+      "index": 0,
+      "title": "Harmoniska svängningar fortsätter",
+      "model": "spring",
+      "practiceTopic": 0,
+      "focus": "Förutsäg vad som händer med perioden när massan ändras och håll fjäderkonstanten oförändrad.",
+      "protected": false,
+      "support": {
+        "stages": [
+          "Jämför vad som är oförändrat.",
+          "Skriv periodformeln och undersök hur massan förekommer.",
+          "Perioden skalar med kvadratroten ur massan."
+        ]
+      },
+      "sourcePath": "fy2/kapitel-2/harmoniska-svangningar-fortsattning/"
+    },
+    {
+      "index": 1,
+      "title": "Fjäderoscillatorn: period och fart",
+      "model": "springSpeed",
+      "practiceTopic": 1,
+      "focus": "Läs av m, k och amplitud i figuren. Skilj vändläge från jämviktsläge.",
+      "protected": false,
+      "support": {
+        "stages": [
+          "Markera amplituden i figuren.",
+          "Skriv om ω med m och k.",
+          "Använd v_max=Aω."
+        ]
+      },
+      "sourcePath": "fy2/kapitel-2/harmoniska-svangningar-fortsattning/"
+    },
+    {
+      "index": 2,
+      "title": "Från svängningar till periodmätning",
+      "model": "measure",
+      "practiceTopic": 3,
+      "focus": "Starta och stoppa vid samma läge och rörelseriktning. Dividera tiden med antalet hela svängningar.",
+      "protected": false,
+      "support": {
+        "stages": [
+          "Hitta total tid och antal hela perioder.",
+          "Dividera tiden med antalet.",
+          "Skriv perioden i sekunder och beräkna frekvens vid behov."
+        ]
+      },
+      "sourcePath": "fy2/kapitel-2/harmoniska-svangningar-fortsattning/"
+    },
+    {
+      "index": 3,
+      "title": "Matematisk pendel: dra nedåt längs bågen",
+      "model": "pendulum",
+      "practiceTopic": 2,
+      "focus": "Tyngdkraften har en komponent längs banan som pekar tillbaka mot jämviktsläget.",
+      "protected": false,
+      "support": {
+        "stages": [
+          "Identifiera längd, vinkel och tyngdacceleration.",
+          "Skriv sambandet mellan bågutslag och vinkel.",
+          "Jämför kraftresultanten med harmonisk acceleration."
+        ]
+      },
+      "sourcePath": "fy2/kapitel-2/harmoniska-svangningar-fortsattning/"
+    },
+    {
+      "index": 4,
+      "title": "Varför gäller pendelns periodformel?",
+      "model": "pendulum",
+      "practiceTopic": 2,
+      "focus": "Följ approximationen sin θ ≈ θ och jämför accelerationen med harmonisk rörelse.",
+      "protected": false,
+      "support": {
+        "stages": [
+          "Identifiera längd, vinkel och tyngdacceleration.",
+          "Skriv sambandet mellan bågutslag och vinkel.",
+          "Jämför kraftresultanten med harmonisk acceleration."
+        ]
+      },
+      "sourcePath": "fy2/kapitel-2/harmoniska-svangningar-fortsattning/"
+    },
+    {
+      "index": 5,
+      "title": "Räkna med matematisk pendel",
+      "model": "pendulum",
+      "practiceTopic": 2,
+      "focus": "Längden mäts från upphängningspunkten till massans centrum. Kontrollera småvinkelvillkoret.",
+      "protected": false,
+      "support": {
+        "stages": [
+          "Identifiera längd, vinkel och tyngdacceleration.",
+          "Skriv sambandet mellan bågutslag och vinkel.",
+          "Jämför kraftresultanten med harmonisk acceleration."
+        ]
+      },
+      "sourcePath": "fy2/kapitel-2/harmoniska-svangningar-fortsattning/"
+    },
+    {
+      "index": 6,
+      "title": "Prova hur längden ändrar perioden",
+      "model": "pendulum",
+      "practiceTopic": 2,
+      "focus": "Ändra längden och förutsäg periodens förändring innan du använder reglaget.",
+      "protected": false,
+      "support": {
+        "stages": [
+          "Identifiera längd, vinkel och tyngdacceleration.",
+          "Skriv sambandet mellan bågutslag och vinkel.",
+          "Jämför kraftresultanten med harmonisk acceleration."
+        ]
+      },
+      "sourcePath": "fy2/kapitel-2/harmoniska-svangningar-fortsattning/"
+    },
+    {
+      "index": 7,
+      "title": "Energi och verkliga pendlar",
+      "model": "energy",
+      "practiceTopic": 1,
+      "focus": "Jämför vändläget, jämviktsläget och kroppens tyngdpunkt.",
+      "protected": false,
+      "support": {
+        "stages": [
+          "Markera vändlägena och jämviktsläget.",
+          "Tänk på var hastigheten är noll respektive störst.",
+          "Knyt hastigheten till rörelseenergin."
+        ]
+      },
+      "sourcePath": "fy2/kapitel-2/harmoniska-svangningar-fortsattning/"
+    },
+    {
+      "index": 8,
+      "title": "Arbeta vidare i boken",
+      "model": "pendulum",
+      "practiceTopic": 2,
+      "focus": "Lös uppgift 154–163 i boken. Behåll facit stängt och använd stöd för modellval och förkunskaper.",
+      "protected": true,
+      "support": {
+        "stages": [
+          "Identifiera längd, vinkel och tyngdacceleration.",
+          "Skriv sambandet mellan bågutslag och vinkel.",
+          "Jämför kraftresultanten med harmonisk acceleration."
+        ]
+      },
+      "sourcePath": "fy2/kapitel-2/harmoniska-svangningar-fortsattning/"
+    },
+    {
+      "index": 9,
+      "title": "Vad tar du med dig?",
+      "model": "pendulum",
+      "practiceTopic": 2,
+      "focus": "Förklara fjädermassans period, den matematiska pendelns villkor och energins växling.",
+      "protected": true,
+      "support": {
+        "stages": [
+          "Identifiera längd, vinkel och tyngdacceleration.",
+          "Skriv sambandet mellan bågutslag och vinkel.",
+          "Jämför kraftresultanten med harmonisk acceleration."
+        ]
+      },
+      "sourcePath": "fy2/kapitel-2/harmoniska-svangningar-fortsattning/"
+    }
+  ],
+  "pendulum-resonance": [
+    {
+      "index": 0,
+      "title": "Stationslaboration: pendlar och resonans",
+      "model": "pendulum",
+      "practiceTopic": 2,
+      "focus": "Förutsäg periodens förändring när pendellängden fyrdubblas.",
+      "protected": false,
+      "support": {
+        "stages": [
+          "Identifiera längd, vinkel och tyngdacceleration.",
+          "Skriv sambandet mellan bågutslag och vinkel.",
+          "Jämför kraftresultanten med harmonisk acceleration."
+        ]
+      },
+      "sourcePath": "fy2/kapitel-2/pendlar-och-resonans/"
+    },
+    {
+      "index": 1,
+      "title": "Så arbetar ni vid stationerna",
+      "model": "measure",
+      "practiceTopic": 0,
+      "focus": "Ändra en faktor i taget och skriv ned vad som hålls konstant.",
+      "protected": false,
+      "support": {
+        "stages": [
+          "Hitta total tid och antal hela perioder.",
+          "Dividera tiden med antalet.",
+          "Skriv perioden i sekunder och beräkna frekvens vid behov."
+        ]
+      },
+      "sourcePath": "fy2/kapitel-2/pendlar-och-resonans/"
+    },
+    {
+      "index": 2,
+      "title": "Station 1 · Pendellängd och period",
+      "model": "measure",
+      "practiceTopic": 0,
+      "focus": "Mät längden till kulans centrum och dividera tiden med antalet hela svängningar.",
+      "protected": false,
+      "support": {
+        "stages": [
+          "Hitta total tid och antal hela perioder.",
+          "Dividera tiden med antalet.",
+          "Skriv perioden i sekunder och beräkna frekvens vid behov."
+        ]
+      },
+      "sourcePath": "fy2/kapitel-2/pendlar-och-resonans/"
+    },
+    {
+      "index": 3,
+      "title": "Station 2 · När är en pendel fysisk?",
+      "model": "physical",
+      "practiceTopic": null,
+      "focus": "En stav eller arm är en utsträckt kropp. Använd mätdata när punktmassmodellen inte passar.",
+      "protected": false,
+      "support": {
+        "stages": [
+          "Hitta upphängningsaxeln.",
+          "Hitta kroppens tyngdpunkt.",
+          "Jämför med en punktmassa på en masslös tråd."
+        ]
+      },
+      "sourcePath": "fy2/kapitel-2/pendlar-och-resonans/"
+    },
+    {
+      "index": 4,
+      "title": "Station 3 · Stämgafflar svarar på varandra",
+      "model": "resonance",
+      "practiceTopic": 1,
+      "focus": "Observera gaffeln som börjar svänga utan att ha slagits an.",
+      "protected": false,
+      "support": {
+        "stages": [
+          "Identifiera vad som driver systemet.",
+          "Jämför drivfrekvensen med egenfrekvensen.",
+          "Resonans ger stor energiöverföring; dämpning begränsar svängningen."
+        ]
+      },
+      "sourcePath": "fy2/kapitel-2/pendlar-och-resonans/"
+    },
+    {
+      "index": 5,
+      "title": "När växer en svängning?",
+      "model": "resonance",
+      "practiceTopic": 1,
+      "focus": "Jämför egenfrekvens och drivfrekvens. Förklara varför dämpning begränsar amplituden.",
+      "protected": false,
+      "support": {
+        "stages": [
+          "Identifiera vad som driver systemet.",
+          "Jämför drivfrekvensen med egenfrekvensen.",
+          "Resonans ger stor energiöverföring; dämpning begränsar svängningen."
+        ]
+      },
+      "sourcePath": "fy2/kapitel-2/pendlar-och-resonans/"
+    },
+    {
+      "index": 6,
+      "title": "Prova drivfrekvensen",
+      "model": "resonance",
+      "practiceTopic": 1,
+      "focus": "Undersök hur den kvalitativa responsen ändras när drivfrekvensen närmar sig egenfrekvensen.",
+      "protected": false,
+      "support": {
+        "stages": [
+          "Identifiera vad som driver systemet.",
+          "Jämför drivfrekvensen med egenfrekvensen.",
+          "Resonans ger stor energiöverföring; dämpning begränsar svängningen."
+        ]
+      },
+      "sourcePath": "fy2/kapitel-2/pendlar-och-resonans/"
+    },
+    {
+      "index": 7,
+      "title": "Mätperiod och avgör vad modellen säger",
+      "model": "measure",
+      "practiceTopic": 0,
+      "focus": "Dividera den totala tiden med antalet svängningar och jämför med mätosäkerheten.",
+      "protected": false,
+      "support": {
+        "stages": [
+          "Hitta total tid och antal hela perioder.",
+          "Dividera tiden med antalet.",
+          "Skriv perioden i sekunder och beräkna frekvens vid behov."
+        ]
+      },
+      "sourcePath": "fy2/kapitel-2/pendlar-och-resonans/"
+    },
+    {
+      "index": 8,
+      "title": "Broklippet: beskriv innan ni förklarar",
+      "model": "resonance",
+      "practiceTopic": 1,
+      "focus": "Beskriv den observerade rörelsen innan ni väljer en modell som förklarar den.",
+      "protected": false,
+      "support": {
+        "stages": [
+          "Identifiera vad som driver systemet.",
+          "Jämför drivfrekvensen med egenfrekvensen.",
+          "Resonans ger stor energiöverföring; dämpning begränsar svängningen."
+        ]
+      },
+      "sourcePath": "fy2/kapitel-2/pendlar-och-resonans/"
+    },
+    {
+      "index": 9,
+      "title": "Arbeta vidare i boken",
+      "model": "physical",
+      "practiceTopic": null,
+      "focus": "Lös uppgift 164–169 i boken. Jafla visar förkunskaper och sammanfattning men inga bokfacit.",
+      "protected": true,
+      "support": {
+        "stages": [
+          "Hitta upphängningsaxeln.",
+          "Hitta kroppens tyngdpunkt.",
+          "Jämför med en punktmassa på en masslös tråd."
+        ]
+      },
+      "sourcePath": "fy2/kapitel-2/pendlar-och-resonans/"
+    },
+    {
+      "index": 10,
+      "title": "Vad tar du med dig?",
+      "model": "resonance",
+      "practiceTopic": 1,
+      "focus": "Förklara periodmätningen, skillnaden mellan pendelmodellerna och villkoren för resonans.",
+      "protected": true,
+      "support": {
+        "stages": [
+          "Identifiera vad som driver systemet.",
+          "Jämför drivfrekvensen med egenfrekvensen.",
+          "Resonans ger stor energiöverföring; dämpning begränsar svängningen."
+        ]
+      },
+      "sourcePath": "fy2/kapitel-2/pendlar-och-resonans/"
+    }
+  ]
+}

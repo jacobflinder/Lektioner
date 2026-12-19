@@ -7,7 +7,7 @@ const { checkGeometry } = require('../../kapitel-1/qa/centralrorelse-browser.cjs
 
 const root = path.resolve(__dirname, '../../..');
 const chapter = '/fy2/kapitel-2/';
-const lessonSlugs = ['hookes-lag', 'harmoniska-svangningar-introduktion'];
+const lessonSlugs = ['hookes-lag', 'harmoniska-svangningar-introduktion', 'harmoniska-svangningar-fortsattning', 'pendlar-och-resonans'];
 const screenshots = process.env.FY2_SCREENSHOTS;
 const mediaType = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css' };
 const server = http.createServer(async (request, response) => {
@@ -64,6 +64,7 @@ async function checkLesson(page, base, slug, label, failures) {
       assert.equal(await panel.isVisible(), true);
       if (src) assert.equal(await iframe.getAttribute('src'), src);
       if (id === 'hook-forces-answer') assert.equal(await slide.locator('#hook-forces').isVisible(), true);
+      if (id === 'pendel-components') assert.equal(await slide.locator('#pendel-force').isVisible(), true);
       await measure(key + '-' + id);
       await button.click();
       assert.equal(await button.getAttribute('aria-expanded'), 'false');
@@ -100,6 +101,31 @@ async function checkFocusAndModel(page, base, label) {
   }
   await slider.fill('25');
   if (screenshots) await page.screenshot({path: path.join(screenshots, label + '-focus-model.png'), fullPage: true});
+
+  await page.goto(base + chapter + 'harmoniska-svangningar-fortsattning/');
+  await page.locator('#slide-picker').selectOption('6');
+  await page.locator('#pendulum-length').fill('1.20');
+  assert.equal(await page.locator('[data-model-length-output]').textContent(), '1,20 m');
+  assert.equal(await page.locator('[data-model-period]').textContent(), '2,20');
+  const pendulumBob = page.locator('[data-model-bob]');
+  const initialX = await pendulumBob.getAttribute('cx');
+  await page.locator('[data-model-play]').click();
+  await page.waitForFunction(value => document.querySelector('[data-model-bob]').getAttribute('cx') !== value, initialX);
+  assert.equal(await page.locator('[data-model-play]').getAttribute('aria-pressed'), 'true');
+  await page.locator('[data-model-play]').click();
+  assert.equal(await page.locator('[data-model-play]').getAttribute('aria-pressed'), 'false');
+  if (screenshots) await page.screenshot({path: path.join(screenshots, label + '-pendulum-model.png'), fullPage: true});
+
+  await page.goto(base + chapter + 'pendlar-och-resonans/');
+  await page.locator('#slide-picker').selectOption('6');
+  await page.locator('#drive-ratio').fill('1.00');
+  assert.match(await page.locator('[data-response-note]').textContent(), /nära egenfrekvensen|sammanfaller/);
+  const lowDampingPeak = Number(await page.locator('[data-response-dot]').getAttribute('cy'));
+  await page.locator('#damping').fill('2');
+  const highDampingPeak = Number(await page.locator('[data-response-dot]').getAttribute('cy'));
+  assert.ok(highDampingPeak > lowDampingPeak, 'damping lowers the qualitative resonance peak');
+  assert.equal(await page.locator('[data-damping-output]').textContent(), 'Stor');
+  if (screenshots) await page.screenshot({path: path.join(screenshots, label + '-resonance-model.png'), fullPage: true});
 }
 
 (async () => {
@@ -135,3 +161,4 @@ async function checkFocusAndModel(page, base, label) {
   console.error(error);
   process.exitCode = 1;
 }).finally(() => server.close());
+

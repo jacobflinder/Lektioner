@@ -1,0 +1,72 @@
+name: Fy2 chapter 2 week 40 lesson and Jafla QA
+
+on:
+  pull_request:
+    paths:
+      - 'fy2/kapitel-2/**'
+      - 'fy2/planering/**'
+      - 'fy2/kapitel-1/gemensamt/**'
+      - 'fy2/kapitel-1/qa/centralrorelse-browser.cjs'
+      - 'jafla/vecka40/**'
+      - 'jafla/vecka3/**'
+      - 'jafla/vecka4/**'
+      - 'jafla/pedagogik/**'
+      - 'gemensamt/fokuslage.*'
+      - '.github/qa/lesson-standard.py'
+      - '.github/workflows/fy2-kap2-week40-qa.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'fy2/kapitel-2/**'
+      - 'fy2/planering/**'
+      - 'fy2/kapitel-1/gemensamt/**'
+      - 'fy2/kapitel-1/qa/centralrorelse-browser.cjs'
+      - 'jafla/vecka40/**'
+      - 'jafla/vecka3/**'
+      - 'jafla/vecka4/**'
+      - 'jafla/pedagogik/**'
+      - 'gemensamt/fokuslage.*'
+      - '.github/qa/lesson-standard.py'
+      - '.github/workflows/fy2-kap2-week40-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lesson-and-support:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Check shared lesson standard
+        run: >-
+          python3 .github/qa/lesson-standard.py
+          fy2/kapitel-2/harmoniska-svangningar-fortsattning/index.html
+          fy2/kapitel-2/pendlar-och-resonans/index.html
+      - name: Build and verify the weekly plan
+        run: python3 fy2/planering/build.py
+      - name: Check Jafla mappings, practice and source hashes
+        run: node jafla/vecka40/check.cjs
+      - name: Install Chromium and WebKit
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+      - name: Check figures, MathML, disclosures and Focus
+        env:
+          FY2_SCREENSHOTS: fy2-kap2-week40-qa
+        run: node fy2/kapitel-2/qa/browser.cjs
+      - name: Check integrated Jafla support at three viewport widths
+        run: node jafla/vecka40/check-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fy2-kap2-week40-browser-evidence
+          path: fy2-kap2-week40-qa
+          if-no-files-found: warn
