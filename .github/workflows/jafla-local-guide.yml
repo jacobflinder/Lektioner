@@ -27,6 +27,10 @@ jobs:
         env:
           BROWSER: ${{ matrix.browser }}
           WIDTHS: '390,768,1280,1920'
+      - run: node jafla/tests/local-figures.cjs
+        env:
+          BROWSER: ${{ matrix.browser }}
+          WIDTHS: '390,768,1280,1920'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

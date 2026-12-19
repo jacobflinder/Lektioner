@@ -1,5 +1,5 @@
 
-let guideFigure=null,guideNavSerial=0;
+let guideFigure=null,guideNavSerial=0,stopGuideWatch=()=>{};
 function guideSnapshot(){
  if(!open||!ready||!frame||!guideFigure||guideFigure.index!==index)return;
  const figures=JaflaLessonBridge.capture(stage.querySelector('.slide.active'));
@@ -18,6 +18,6 @@ window.addEventListener('message',e=>{
   }));
  }
  if(d?.type==='jafla:guide-view')stage.querySelector('.slide.active')?.scrollIntoView({block:'start'});
- if(d?.type==='jafla:guide-figure'&&d.index===index&&Number.isInteger(d.generation)){guideFigure={index,generation:d.generation};guideSnapshot()}
+ if(d?.type==='jafla:guide-figure'&&d.index===index&&Number.isInteger(d.generation)){stopGuideWatch();guideFigure={index,generation:d.generation};stopGuideWatch=JaflaLessonBridge.watch(stage.querySelector('.slide.active'),guideSnapshot);guideSnapshot()}
 });
 for(const event of ['input','change','click'])stage.addEventListener(event,()=>{if(guideFigure)setTimeout(guideSnapshot,40)},true);
