@@ -1734,10 +1734,19 @@ function capture(slide){
     // Keep inert XHTML/MathML labels in foreignObject; dropping them loses given values.
     copy.querySelectorAll('script,style,iframe,object,embed,a,animate,animateTransform,set').forEach(x=>x.remove());
     if(src.tagName.toLowerCase()==='table'){
-     const bounds=src.getBoundingClientRect(),svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),fo=document.createElementNS('http://www.w3.org/2000/svg','foreignObject');
-     svg.setAttribute('viewBox','0 0 '+Math.ceil(bounds.width)+' '+Math.ceil(bounds.height+4));
-     fo.setAttribute('width',String(Math.ceil(bounds.width)));fo.setAttribute('height',String(Math.ceil(bounds.height+4)));
-     copy.style.width='100%';copy.setAttribute('xmlns','http://www.w3.org/1999/xhtml');fo.append(copy);svg.append(fo);copy=svg;
+     const targetWidth=Math.max(520,Math.min(680,src.getBoundingClientRect().width));
+     copy.style.width=targetWidth+'px';copy.setAttribute('xmlns','http://www.w3.org/1999/xhtml');
+     // Reflow the existing cells at a readable width. Measuring the inert clone
+     // avoids cropping wrapped headings or shrinking the entire desktop table.
+     for(const cell of [copy,...copy.querySelectorAll('th,td,math')])cell.style.fontSize=Math.max(18,parseFloat(cell.style.fontSize)||18)+'px';
+     const host=src.ownerDocument.createElement('div');
+     host.style.cssText='position:fixed;left:-100000px;top:0;width:'+targetWidth+'px;visibility:hidden;pointer-events:none';
+     host.append(copy);src.ownerDocument.body.append(host);
+     const height=Math.ceil(copy.getBoundingClientRect().height+8);copy.remove();host.remove();
+     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),fo=document.createElementNS('http://www.w3.org/2000/svg','foreignObject');
+     svg.setAttribute('viewBox','0 0 '+targetWidth+' '+height);
+     fo.setAttribute('width',String(targetWidth));fo.setAttribute('height',String(height));
+     fo.append(copy);svg.append(fo);copy=svg;
     }
     copy.setAttribute('xmlns','http://www.w3.org/2000/svg');
     if(!copy.hasAttribute('viewBox')){const rect=src.getBoundingClientRect();copy.setAttribute('viewBox','0 0 '+rect.width+' '+rect.height)}
@@ -1787,8 +1796,8 @@ function render(holder,figures){
   // Tables need readable formulas rather than shrinking a full desktop
   // table into a phone-width thumbnail. Keep their source scale and scroll.
   const table=f.svg?.includes('<table'),tableWidth=table?Math.max(520,Number(f.svg.match(/viewBox="[^\"]*?([0-9.]+) ([0-9.]+)"/)?.[1])||520):0;
-  if(table){img.style.width=(previous[index]?Math.max(850,tableWidth*1.5):tableWidth)+'px';img.style.maxWidth='none'}
-  caption.textContent=table?'Tabell från lektionsbilden. Dra i sidled för att se hela tabellen.':'Figur från lektionsbilden';zoom.type='button';zoom.textContent=previous[index]?'Återställ figur':'Förstora figur';zoom.onclick=()=>{const enlarged=box.classList.toggle('zoomed');zoom.textContent=enlarged?'Återställ figur':'Förstora figur';if(table)img.style.width=(enlarged?Math.max(850,tableWidth*1.5):tableWidth)+'px'};item.append(box,caption,zoom);holder.append(item);holder.hidden=false;if(index===focus)zoom.focus({preventScroll:true});
+  if(table){img.style.width=(previous[index]?Math.max(850,tableWidth*1.5):tableWidth)+'px';img.style.maxWidth=previous[index]?'none':'100%';img.style.minWidth='520px'}
+  caption.textContent=table?'Tabell från lektionsbilden. Kan rullas i sidled vid behov.':'Figur från lektionsbilden';zoom.type='button';zoom.textContent=previous[index]?'Återställ figur':'Förstora figur';zoom.onclick=()=>{const enlarged=box.classList.toggle('zoomed');zoom.textContent=enlarged?'Återställ figur':'Förstora figur';if(table){img.style.width=(enlarged?Math.max(850,tableWidth*1.5):tableWidth)+'px';img.style.maxWidth=enlarged?'none':'100%'}};item.append(box,caption,zoom);holder.append(item);holder.hidden=false;if(index===focus)zoom.focus({preventScroll:true});
  }
 }
 root.JaflaLessonBridge={navigate,capture,render,boxFigure,watch};

@@ -55,6 +55,17 @@ const cases=[
     const markup=await snapshot();assert.match(markup,/<table\b/);assert.match(markup,/<mfrac\b/);assert.match(markup,/Med hänsyn till ordning/);assert.match(markup,/Utan hänsyn till ordning/);
     const sourceMath=await page.locator('.slide:visible table math').evaluateAll(nodes=>nodes.map(n=>n.textContent));
     assert.ok(sourceMath.length>=6,'Actual four-field formulas present');
+    if(width>=768){
+     const fits=await imgs.first().evaluate(img=>img.getBoundingClientRect().width<=img.closest('.jafla-figure-window').getBoundingClientRect().width+1);
+     assert.ok(fits,'The complete four-field table must fit a wide view');
+     const readable=await imgs.first().evaluate(img=>{
+      const svg=new DOMParser().parseFromString(decodeURIComponent(img.src.split(',').slice(1).join(',')),'image/svg+xml');
+      const view=svg.documentElement.getAttribute('viewBox').split(/[ ,]+/).map(Number);
+      const scale=img.getBoundingClientRect().width/view[2];
+      const formulas=[...svg.querySelectorAll('table math')];
+      return formulas.length>=6&&formulas.every(math=>Number(math.getAttribute('style')?.match(/font-size:\s*([0-9.]+)px/)?.[1])*scale>=16);
+     });assert.ok(readable,'Table formulas keep a readable base size');
+    }
    }
    if(path.endsWith('ladprincipen')){
     const before=await snapshot();const controls=page.locator('#box-model button');

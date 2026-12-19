@@ -11,7 +11,7 @@ Bas: PR #598, `7fb92a7c9cc198aa2b875d9c0ed59f645ce81cac`. Uppdrag: fortsätt det
 | Synliga SVG-figurer med matematiska etiketter | Kopian kunde tas före den efterföljande MathML-formateringen | Didaktiskt förbättrat: kopian följer också senare mutationer. XHTML/MathML behålls; native MathML sköter fraktioners och indexens storlek. |
 | Vecka 3–4: ordinarie lektioner och källversioner | Versionsbundna webbunderlag | Bevarat: 87 respektive 98 uttryckliga bildkopplingar och bytekontroller passerar. Original-PDF/filmer är inte nygranskade. |
 | Ma5 Lådprincipen, bild 2 | Befintlig HTML-modell, tre föremål i två lådor | Bevarat och synkroniserat: samma antal, aktuell fördelning; samtliga tio fördelningar har ett enhetsprov. |
-| Ma5 Kombinatorik och sannolikhetslära, bild 6 | Befintlig fyrfältstabell med MathML syntes inte i Jaflas källkopia | Didaktiskt förbättrat: exakt synlig tabell återges inert, med samma fält och formler. Tabellen behåller läsbar skala och kan rullas i sidled i smal vy; förstoring finns kvar. |
+| Ma5 Kombinatorik och sannolikhetslära, bild 6 | Befintlig fyrfältstabell med MathML syntes inte i Jaflas källkopia | Didaktiskt förbättrat: exakt synlig tabell återges inert, med samma fält och formler. Tabellen radbryts till högst 680 px med minst 18 px grundstorlek. Hela tabellen ryms i bred vy; smal vy kan rullas i sidled och förstoring finns kvar. |
 | Inbäddade lokala modeller, exempelvis fission | Nuvarande synliga modell | Bevarat: observer följer även modellens egna dokument och senare laddning; ingen ny fysikmodell. Canvas fångas som ögonblicksbild vid befintliga händelser, inte löfte om varje animationsruta. |
 | Dolda lösningar, feedback, skyddade kontroller och lärarmaterial | Undantas från kopiering | Bevarat. Regression injicerar ett dolt provobjekt i testmiljön och verifierar att det aldrig når kopian. Inga bedömningssvar tillförs. |
 | Fokusläge | Källans nedtoning kunde bli permanent i kopian | Didaktiskt förbättrat: källans fokusnedtoning bakas inte in; Jaflas egen fokusmotor styr dess figur. Inga ändrade bakgrunder eller modellvärden. |
@@ -51,13 +51,19 @@ Testet `jafla/tests/local-guide-smoke.cjs` kontrollerar följande 25 frågor/bil
 | Kombinationer / kombination | Ingen fristående figur på denna begreppsbild; befintlig formel och förklaring behålls |
 | Kombinatorik och sannolikhetslära / fyrfältstabell | Befintlig tabell, samtliga formler och rubriker |
 
+## Utökad inventering av figurkopieringen
+
+Alla 259 lektionsbilder i de 24 berörda lektionerna inventerade i faktisk Chromium-rendering vid 1280×800. 115 bilder hade synliga direkta SVG/bild/canvas/tabell-resurser enligt samma synlighets- och skyddsfilter; ingen sådan bild gav noll kopior. Totalt 122 bilder gav en kopia, inklusive HTML-lådmodellen och figurer i lokala inbäddade modeller. Detta kontrollerar kopieringsluckor, inte att varje befintlig ämnesfigur är nyskapad eller fullständigt omgranskad mot originalfilm.
+
+84 faktiska källfigursskärmbilder från frågeguidens 21 fall med figur × fyra bredder granskade i kontaktkartor, med fullstorlek för triangelmått, areasats, fyrfältstabell, lådmodell och fission. Tre begreppsbilder saknar fristående källfigur; de är dokumenterade ovan. Induktion har två kontrollfall, så 25 frågor omfattar 24 lektioner.
+
 ## Nya regressionsprov och faktisk granskning
 
 `local-figures.cjs`: fem fall × fyra bredder. Kontrollerar sena SVG-/MathML-ändringar utan klick, skyddat innehåll, separat källfokus, tabellens rubriker och formler, tre bevarade föremål vid lådändring, faktisk bildavkodning, förstoring/återställning och sidbredd. Förstoring ska kvarstå även när källfiguren uppdateras. Skärmbilder sparas med `jafla-figure-*`; den bredare frågeguiden sparar `jafla-guide-*`.
 
 Lokalt Chromium: 20/20 nya figurfall PASS. Föregående omgång av frågeguiden efter observatörrättningen gav 100/100 PASS; slutlig kod inklusive tabell och läsbarhetsrättelser ska också köras i CI. 301 sök-/enhetsfall, navigation, dubbel kontextbekräftelse och alla tio lådfördelningar PASS. Vecka 3: 112 numeriska/vinkelfall PASS. Vecka 4: 456 numeriska/vinkelfall och 180 begreppsfall PASS. Befintliga versionbundna källkontroller PASS.
 
-Faktiska lokala renderingar inspekterade för triangelmått, areasatsens bokstäver, fyrfältstabell, lådfördelning och fissionsmodell i mobil och bred vy. Tidig tabellkopia blev för liten i bred vy; den rättades till läsbar källskala med rullning inom figurens ruta. GitHub-artifakterna ska ge slutliga WebKit- och fyrbreddsbelägg. Lokal WebKit-körning saknar systembibliotek; CI använder installerade beroenden. Ingen lokal WebKit-PASS hävdas.
+Faktiska lokala renderingar inspekterade för triangelmått, areasatsens bokstäver, fyrfältstabell, lådfördelning och fissionsmodell i mobil och bred vy. Tidig tabellkopia blev för liten i bred vy. En efterföljande kopia krävde sidrullning även på dator. Sluträttelsen radbryter den befintliga tabellen till högst 680 px och mäter höjden, med minst 18 px grundstorlek och intern rullning bara när bredden kräver det. Test verifierar att hela tabellen ryms från 768 px och att formlernas faktiskt skalade grundstorlek är minst 16 px. GitHub-artifakterna ska ge slutliga WebKit- och fyrbreddsbelägg. Lokal WebKit-körning saknar systembibliotek; CI använder installerade beroenden. CI-run 50467614757 på 8d9e724d gav PASS även i WebKit; den sista tabellradbrytningen kräver ny omkontroll. Ingen lokal WebKit-PASS hävdas.
 
 ## K01–K26 för den riktade ändringen
 
@@ -81,7 +87,7 @@ Faktiska lokala renderingar inspekterade för triangelmått, areasatsens bokstä
 | K16 | PASS, riktad dynamik – Nya prov för uppdatering utan klick och lådfördelning; inbäddade källdokument observeras. |
 | K17 | EJ TILLÄMPLIGT på ny animation – Ingen ny tidsstyrd animation; befintliga kontroller och modeller ändras inte. Canvas är ögonblicksbild vid händelse. |
 | K18 | PASS, riktat fokusprov – Källans nedtoning bakas inte in; Jaflas självständiga fokusmotor och kontroller behålls. |
-| K19 | Riktat granskat, CI-omkontroll återstår – Faktiska lokala figurer granskade; tabellens litenhet rättad till läsbar källskala, intern rullning och förstoring. |
+| K19 | Riktat granskat, CI-omkontroll återstår – Faktiska lokala figurer granskade; tabellens litenhet rättad med radbrytning, läsbar grundstorlek, full breddpassning på större skärm och intern rullning på mobil. |
 | K20 | Riktat Chromium granskat; WebKit återstår – Nya skärmbilder i fyra bredder; CI-artifakter krävs för båda motorerna. Ingen fysisk projektor-/klassrumsprövning. |
 | K21 | PASS, riktade funktioner – Navigation, generation/index, förstoring, återställning och bibehållet knappfokus vid ny kopia. |
 | K22 | PASS, före/efter – Exakt panel- och startarjämförelse, 87/98 bildkopplingar och bytekontroller; källfigurer bevarade. |
@@ -92,4 +98,4 @@ Faktiska lokala renderingar inspekterade för triangelmått, areasatsens bokstä
 
 ## Publicering
 
-På arbetsgrenen. Slutlig Actions-kontroll, renderad omkontroll och Pages-verifiering återstår. Stäng fynd JAF-LOCAL-FIG-001/002 först när den relevanta rättelsen är verifierad. Skilj teknisk publicering från tidigare kvarstående original-/didaktik-/klassrumskontroller.
+På arbetsgrenen. GitHub-run 50467614757 på 8d9e724d är godkänd i Chromium och WebKit för 100 frågefall och 20 nya figurfall per motor. Vecka 3/4 och sampublicering är också godkända på den revisionen. Slutlig omkontroll av den efterföljande tabellradbrytningen och Pages-verifiering återstår. Stäng fynd JAF-LOCAL-FIG-001/002 först när den relevanta rättelsen är verifierad. Skilj teknisk publicering från tidigare kvarstående original-/didaktik-/klassrumskontroller.
