@@ -1,4 +1,4 @@
-name: Fy2 chapter 2 week 40 lesson and Jafla QA
+name: Fy2 chapter 2 lesson and Jafla QA
 
 on:
   pull_request:
@@ -7,7 +7,7 @@ on:
       - 'fy2/planering/**'
       - 'fy2/kapitel-1/gemensamt/**'
       - 'fy2/kapitel-1/qa/centralrorelse-browser.cjs'
-      - 'jafla/vecka40/**'
+      - 'jafla/kapitel-2/**'
       - 'jafla/vecka3/**'
       - 'jafla/vecka4/**'
       - 'jafla/pedagogik/**'
@@ -21,7 +21,7 @@ on:
       - 'fy2/planering/**'
       - 'fy2/kapitel-1/gemensamt/**'
       - 'fy2/kapitel-1/qa/centralrorelse-browser.cjs'
-      - 'jafla/vecka40/**'
+      - 'jafla/kapitel-2/**'
       - 'jafla/vecka3/**'
       - 'jafla/vecka4/**'
       - 'jafla/pedagogik/**'
@@ -48,12 +48,16 @@ jobs:
       - name: Check shared lesson standard
         run: >-
           python3 .github/qa/lesson-standard.py
+          fy2/kapitel-2/hookes-lag/index.html
+          fy2/kapitel-2/harmoniska-svangningar-introduktion/index.html
           fy2/kapitel-2/harmoniska-svangningar-fortsattning/index.html
           fy2/kapitel-2/pendlar-och-resonans/index.html
+          fy2/kapitel-2/vagrorelser-och-staende-vag-i-strang/index.html
+          fy2/kapitel-2/ljudvagor-och-staende-vag-i-pipa/index.html
       - name: Build and verify the weekly plan
         run: python3 fy2/planering/build.py
       - name: Check Jafla mappings, practice and source hashes
-        run: node jafla/vecka40/check.cjs
+        run: node jafla/kapitel-2/check.cjs
       - name: Install Chromium and WebKit
         run: |
           npm install --no-save playwright@1.56.1
@@ -63,7 +67,7 @@ jobs:
           FY2_SCREENSHOTS: fy2-kap2-week40-qa
         run: node fy2/kapitel-2/qa/browser.cjs
       - name: Check integrated Jafla support at three viewport widths
-        run: node jafla/vecka40/check-browser.mjs
+        run: node jafla/kapitel-2/check-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

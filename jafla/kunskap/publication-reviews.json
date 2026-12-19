@@ -278,6 +278,60 @@
       "sourceDigest": "1fa94410b0e394d08de10a51af39cdcd66262f83a7b4b06396013cf5fa4f25d6",
       "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
       "cardIds": []
+    },
+    "fy2/kapitel-2/hookes-lag/index.html": {
+      "kind": "content",
+      "sourceDigest": "383d554a9cf7e356151067186cb81a8ae331f2d9736c9afa585cc8431b01fa1f",
+      "cardIds": [
+        "fy2-k2-hookes-lag"
+      ],
+      "note": "Innehållet granskades mot lärarens underlag, den nya bokens uppgiftsurval och källkartan. Kortet sammanfattar metod; inga quizsvar eller bokfacit tillförs. Lärarens slutliga godkännande inväntas.",
+      "coverage": "Täcker linjärt fjädermodellsamband, töjning, jämviktskrafter, arbete som grafarea samt elevuppgifter och bokkoppling."
+    },
+    "fy2/kapitel-2/harmoniska-svangningar-introduktion/index.html": {
+      "kind": "content",
+      "sourceDigest": "9429034d3ff71180d9c9f63031077d337841bd6c8abb3e05b8ee3e087a6efddb",
+      "cardIds": [
+        "fy2-k2-harmoniska-svangningar-introduktion"
+      ],
+      "note": "Innehållet granskades mot lärarens underlag, den nya bokens uppgiftsurval och källkartan. Kortet sammanfattar metod; inga quizsvar eller bokfacit tillförs. Lärarens slutliga godkännande inväntas.",
+      "coverage": "Täcker jämviktsläge, amplitud, period, frekvens, sinusmodell, kraftresultant och energi med figurer och återkallning."
+    },
+    "fy2/kapitel-2/harmoniska-svangningar-fortsattning/index.html": {
+      "kind": "content",
+      "sourceDigest": "08b51a4470106480114a6ab2c5907acd09e4d849e57e64d250afb922751d68a3",
+      "cardIds": [
+        "fy2-k2-harmoniska-svangningar-fortsattning"
+      ],
+      "note": "Innehållet granskades mot lärarens underlag, den nya bokens uppgiftsurval och källkartan. Kortet sammanfattar metod; inga quizsvar eller bokfacit tillförs. Lärarens slutliga godkännande inväntas.",
+      "coverage": "Täcker övergång från fjäderoscillator till matematisk pendel, småvinkelvillkor, periodhärledning, mätning och jämförelse med fysisk pendel."
+    },
+    "fy2/kapitel-2/pendlar-och-resonans/index.html": {
+      "kind": "content",
+      "sourceDigest": "3d4839cca973979e2b81f1b6080bb4fd3a86557146a801320f2e1e5688691bf2",
+      "cardIds": [
+        "fy2-k2-pendlar-och-resonans"
+      ],
+      "note": "Innehållet granskades mot lärarens underlag, den nya bokens uppgiftsurval och källkartan. Kortet sammanfattar metod; inga quizsvar eller bokfacit tillförs. Lärarens slutliga godkännande inväntas.",
+      "coverage": "Täcker egenfrekvens, tvångssvängning, resonans, stämgaffeldemo, Tacoma-exempel, pendel/gunga, mål och bokuppgifter."
+    },
+    "fy2/kapitel-2/vagrorelser-och-staende-vag-i-strang/index.html": {
+      "kind": "content",
+      "sourceDigest": "311a413ce5d14620ea8ce37a90a8e0a20fcd0f5dbb1db18d3c428b6db1845317",
+      "cardIds": [
+        "fy2-k2-vagrorelser-och-staende-vag-i-strang"
+      ],
+      "note": "Innehållet granskades mot lärarens underlag, den nya bokens uppgiftsurval och källkartan. Kortet sammanfattar metod; inga quizsvar eller bokfacit tillförs. Lärarens slutliga godkännande inväntas.",
+      "coverage": "Täcker vågrörelse och reflektion, nod/buk, randvillkor, harmoniska former, våglängd, frekvens, ljuddemo och bokkoppling."
+    },
+    "fy2/kapitel-2/ljudvagor-och-staende-vag-i-pipa/index.html": {
+      "kind": "content",
+      "sourceDigest": "df4e872fce5e9e64ae05bc5784809be140ec4c9826ef8f37b42742e4291d89f5",
+      "cardIds": [
+        "fy2-k2-ljudvagor-och-staende-vag-i-pipa"
+      ],
+      "note": "Innehållet granskades mot lärarens underlag, den nya bokens uppgiftsurval och källkartan. Kortet sammanfattar metod; inga quizsvar eller bokfacit tillförs. Lärarens slutliga godkännande inväntas.",
+      "coverage": "Täcker ljudvåg, rörens öppna/stängda ändvillkor, nod/buk, resonansfrekvenser, inbäddad ljuddemo och bokuppgifter."
     }
   },
   "shared": {
@@ -308,8 +362,8 @@
     },
     "gemensamt/fokuslage.js": {
       "kind": "technical-only",
-      "sourceDigest": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4",
-      "note": "Gemensam fokusresurs: kodgranskning visar tillägg för sandlådans Jafla-panel, ursprungsvaliderade meddelanden om fokusläge, inget elevsvar eller elevdata och ingen lokal lagring i inbäddad panel. Ordinarie fokusläge bevarat. 8/8 Jafla browser-matris godkänd på 2926e656; bred kursregression omkörs. Ingen ämnesändring eller slutlig visuell attest."
+      "sourceDigest": "5b195ea4dda43f540e0733fa1379e6be3ca0b1bb9c63ff2db302a6840fad6bfb",
+      "note": "Fokusläge delas med flera kurser. Ändringen möjliggör Jafla i lokal file-visning utan versionshash; HTTP/Pages behåller kontrollen. Ingen lektionskunskap, elevdata eller svarspresentation ändras."
     },
     "fy2/kapitel-2/harmoniska-svangningar-fortsattning/modell.js": {
       "sourceDigest": "bb77edd208eeb9f3f7ca0d92c579e8dcfe0d4c565056ca1e9127ecba771670d5",
@@ -322,9 +376,9 @@
       "note": "Local resonance controls update a qualitative response graph. They add no shared lesson cards or remote service."
     },
     "fy2/kapitel-2/qa/browser.cjs": {
-      "sourceDigest": "dd66b9e08b950b880bbf867907746e117c9ebf4f10e0ac1a636c82b3936810ef",
       "kind": "technical-only",
-      "note": "Regression checks for lesson geometry, MathML, interactions, Focus and Jafla integration. Test code only; YouTube navigation is intercepted after verifying its lazy source assignment, so the browser matrix has no external video dependency."
+      "sourceDigest": "4adb5b8ad80f3fbf9f1a9639e99833499691360468c1fb87b4116d174a898970",
+      "note": "Riktade webbläsarkontroller för Fy2 kapitel 2, Jafla, MathML, figurer, disclosure och filvisning. Endast testkod; inget lektionsinnehåll eller elevsvar ändras."
     }
   },
   "exclusions": {

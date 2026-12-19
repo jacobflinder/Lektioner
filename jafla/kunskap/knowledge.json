@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "de20a615cc5d943f630f95b66f863d57b9eda4a5",
+  "sourceCommit": "62729ff0af2bb261a217157a42fa17f05ac55dd7",
   "scope": "Selected source-reviewed pilot cards, teacher approval pending; full corpus not yet approved.",
   "cards": [
     {
@@ -14323,6 +14323,129 @@
       "location": "Lös problem på minst två hela nivåer",
       "url": "mato1c/kapitel-4/tillampningar-och-problemlosning/",
       "body": "S.246–247. Nivå 1 4357–4362, nivå 2 4363–4369, nivå 3 4370–4372. Alla uppgifter och deluppgifter på minst två hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-k2-hookes-lag",
+      "course": "Fy2",
+      "title": "Hookes lag: töjning, kraft och arbete",
+      "keywords": [
+        "Hookes lag",
+        "fjäderkraft",
+        "fjäderkonstant",
+        "töjning",
+        "kraftgraf"
+      ],
+      "path": "fy2/kapitel-2/hookes-lag/index.html",
+      "blob": "439be980ed100af38c4bfbf4a463e094653ff33a",
+      "location": "Övning och genomgång i lektionsbilden",
+      "body": "Från två längdavläsningar till fjäderkonstant och energin som arean under kraft–töjning-grafen.",
+      "kind": "knowledge",
+      "url": "fy2/kapitel-2/hookes-lag/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-k2-harmoniska-svangningar-introduktion",
+      "course": "Fy2",
+      "title": "Harmonisk svängning kring jämviktsläget",
+      "keywords": [
+        "harmonisk svängning",
+        "amplitud",
+        "period",
+        "frekvens",
+        "energi"
+      ],
+      "path": "fy2/kapitel-2/harmoniska-svangningar-introduktion/index.html",
+      "blob": "dba4e0e1ee660b64134e4bc5ba3928f93d75ede6",
+      "location": "Övning och genomgång i lektionsbilden",
+      "body": "Läs av amplitud, period och fas i svängningsmodellen. Vid ytterlägena är farten noll; kraftresultanten och accelerationen pekar mot jämviktsläget.",
+      "kind": "knowledge",
+      "url": "fy2/kapitel-2/harmoniska-svangningar-introduktion/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-k2-harmoniska-svangningar-fortsattning",
+      "course": "Fy2",
+      "title": "Matematisk pendel och period",
+      "keywords": [
+        "matematisk pendel",
+        "period",
+        "små vinklar",
+        "fysisk pendel",
+        "mätning"
+      ],
+      "path": "fy2/kapitel-2/harmoniska-svangningar-fortsattning/index.html",
+      "blob": "93847ef92460c19af11147e062e53d15f1bc9d89",
+      "location": "Övning och genomgång i lektionsbilden",
+      "body": "För små utslagsvinklar kan pendeln modelleras med T = 2π√(L/g). Skilj den matematiska modellen från en fysisk pendel och redovisa hur längd och tid mäts.",
+      "kind": "knowledge",
+      "url": "fy2/kapitel-2/harmoniska-svangningar-fortsattning/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-k2-pendlar-och-resonans",
+      "course": "Fy2",
+      "title": "Egenfrekvens, tvångssvängning och resonans",
+      "keywords": [
+        "pendel",
+        "resonans",
+        "egensvängning",
+        "tvångsfrekvens",
+        "gunga"
+      ],
+      "path": "fy2/kapitel-2/pendlar-och-resonans/index.html",
+      "blob": "7af3d3fb52350e171ecc011ec143adef911d233c",
+      "location": "Övning och genomgång i lektionsbilden",
+      "body": "En periodisk påverkan driver systemet med en tvångsfrekvens. Jämför den med systemets egenfrekvens och beskriv hur amplituden förändras kring resonans; koppla observationen till pendeln och gungan.",
+      "kind": "knowledge",
+      "url": "fy2/kapitel-2/pendlar-och-resonans/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-k2-vagrorelser-och-staende-vag-i-strang",
+      "course": "Fy2",
+      "title": "Stående våg: noder, bukar och randvillkor",
+      "keywords": [
+        "våg",
+        "stående våg",
+        "sträng",
+        "noder",
+        "bukar",
+        "övertoner"
+      ],
+      "path": "fy2/kapitel-2/vagrorelser-och-staende-vag-i-strang/index.html",
+      "blob": "6018a679991823e8288751045eb28e189caf2990",
+      "location": "Övning och genomgång i lektionsbilden",
+      "body": "En sträng som är fixerad i båda ändar har noder vid ändpunkterna. Randvillkoren bestämmer vilka våglängder som ryms; använd v = fλ när våglängd och frekvens kopplas.",
+      "kind": "knowledge",
+      "url": "fy2/kapitel-2/vagrorelser-och-staende-vag-i-strang/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-k2-ljudvagor-och-staende-vag-i-pipa",
+      "course": "Fy2",
+      "title": "Pipans randvillkor och stående ljudvåg",
+      "keywords": [
+        "ljudvåg",
+        "pipa",
+        "stående våg",
+        "öppen pipa",
+        "stängd pipa",
+        "buk",
+        "nod"
+      ],
+      "path": "fy2/kapitel-2/ljudvagor-och-staende-vag-i-pipa/index.html",
+      "blob": "cb6f0839ccf2a703ab020f43478285c05b8438b6",
+      "location": "Övning och genomgång i lektionsbilden",
+      "body": "Förskjutningen har buk vid öppen ände och nod vid stängd ände. Därför rymmer grundtonen en halv våglängd i öppen–öppen pipa och en kvarts våglängd i stängd–öppen pipa.",
+      "kind": "knowledge",
+      "url": "fy2/kapitel-2/ljudvagor-och-staende-vag-i-pipa/",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     }
