@@ -82,7 +82,7 @@ try {
       checks += 1;
       await page.locator('#j15-open').click();
     }
-    assert.deepEqual(errors, [], lesson.slug + ' browser errors at ' + width + ' px');
+    assert.deepEqual(errors, [], 'Browser errors at ' + width + ' px');
     await page.close();
   }
   console.log('Jafla vecka 40: ' + checks + ' integration checks passed at mobile, tablet and desktop widths.');
