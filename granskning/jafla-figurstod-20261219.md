@@ -63,7 +63,7 @@ Alla 259 lektionsbilder i de 24 berörda lektionerna inventerade i faktisk Chrom
 
 Lokalt Chromium: 20/20 nya figurfall PASS. Föregående omgång av frågeguiden efter observatörrättningen gav 100/100 PASS; slutlig kod inklusive tabell och läsbarhetsrättelser ska också köras i CI. 301 sök-/enhetsfall, navigation, dubbel kontextbekräftelse och alla tio lådfördelningar PASS. Vecka 3: 112 numeriska/vinkelfall PASS. Vecka 4: 456 numeriska/vinkelfall och 180 begreppsfall PASS. Befintliga versionbundna källkontroller PASS.
 
-Faktiska lokala renderingar inspekterade för triangelmått, areasatsens bokstäver, fyrfältstabell, lådfördelning och fissionsmodell i mobil och bred vy. Tidig tabellkopia blev för liten i bred vy. En efterföljande kopia krävde sidrullning även på dator. Sluträttelsen radbryter den befintliga tabellen till högst 680 px och mäter höjden, med minst 18 px grundstorlek och intern rullning bara när bredden kräver det. Test verifierar att hela tabellen ryms från 768 px och att formlernas faktiskt skalade grundstorlek är minst 16 px. GitHub-artifakterna ska ge slutliga WebKit- och fyrbreddsbelägg. Lokal WebKit-körning saknar systembibliotek; CI använder installerade beroenden. CI-run 50467614757 på 8d9e724d gav PASS även i WebKit; den sista tabellradbrytningen kräver ny omkontroll. Ingen lokal WebKit-PASS hävdas.
+Faktiska lokala renderingar inspekterade för triangelmått, areasatsens bokstäver, fyrfältstabell, lådfördelning och fissionsmodell i mobil och bred vy. Tidig tabellkopia blev för liten i bred vy. En efterföljande kopia krävde sidrullning även på dator. Sluträttelsen radbryter den befintliga tabellen till högst 680 px och mäter höjden, med minst 18 px grundstorlek och intern rullning bara när bredden kräver det. Test verifierar att hela tabellen ryms från 768 px och att formlernas faktiskt skalade grundstorlek är minst 16 px. GitHub-artifakterna från run 50468469370 ger slutliga WebKit- och fyrbreddsbelägg. Lokal WebKit-körning saknar systembibliotek; CI använder installerade beroenden. CI-run 50467614757 på 8d9e724d gav PASS även i WebKit; den sista tabellradbrytningen har också godkänts i run 50468469370 och dess faktiska WebKit-skärmbilder i samtliga fyra bredder har granskats. Ingen lokal WebKit-PASS hävdas.
 
 ## K01–K26 för den riktade ändringen
 
@@ -87,15 +87,19 @@ Faktiska lokala renderingar inspekterade för triangelmått, areasatsens bokstä
 | K16 | PASS, riktad dynamik – Nya prov för uppdatering utan klick och lådfördelning; inbäddade källdokument observeras. |
 | K17 | EJ TILLÄMPLIGT på ny animation – Ingen ny tidsstyrd animation; befintliga kontroller och modeller ändras inte. Canvas är ögonblicksbild vid händelse. |
 | K18 | PASS, riktat fokusprov – Källans nedtoning bakas inte in; Jaflas självständiga fokusmotor och kontroller behålls. |
-| K19 | Riktat granskat, CI-omkontroll återstår – Faktiska lokala figurer granskade; tabellens litenhet rättad med radbrytning, läsbar grundstorlek, full breddpassning på större skärm och intern rullning på mobil. |
-| K20 | Riktat Chromium granskat; WebKit återstår – Nya skärmbilder i fyra bredder; CI-artifakter krävs för båda motorerna. Ingen fysisk projektor-/klassrumsprövning. |
+| K19 | PASS inom riktad ändring – Faktiska lokala figurer granskade; tabellens litenhet rättad med radbrytning, läsbar grundstorlek, full breddpassning på större skärm och intern rullning på mobil. |
+| K20 | PASS inom riktad ändring – Faktiska skärmbilder i fyra bredder från båda motorerna granskade; slutlig WebKit-tabell också granskad. Ingen fysisk projektor-/klassrumsprövning. |
 | K21 | PASS, riktade funktioner – Navigation, generation/index, förstoring, återställning och bibehållet knappfokus vid ny kopia. |
 | K22 | PASS, före/efter – Exakt panel- och startarjämförelse, 87/98 bildkopplingar och bytekontroller; källfigurer bevarade. |
-| K23 | PASS lokalt; CI återstår – Sju tidigare digester verifierade innan uppdatering; inga kort/godkännanden ändrade; lokal synk PASS. |
-| K24 | ÅTGÄRDAD, slutomkontroll återstår – JAF-LOCAL-FIG-001/002 i felloggen. Stäng först efter slutlig renderad verifiering. |
-| K25 | VÄNTAR – Sammanhållet paket med kod/test; Actions och Pages ska verifieras för exakt slutrevision. |
-| K26 | PÅGÅR – Detta protokoll, fellogg och PR-status; ingen generell färdigattest eller klassrumsattest. |
+| K23 | PASS – Sju tidigare digester verifierade innan uppdatering; inga kort/godkännanden ändrade; lokal synk PASS. |
+| K24 | PASS, verifierade och stängda fynd – JAF-LOCAL-FIG-001/002 i felloggen. Rättelser stängda efter CI, faktisk rendering och publicerad UI-kontroll. |
+| K25 | PASS – 17 PR-arbetsflöden godkända på c0cd9e2f; Pages-run 50471047653 godkänd för merge f7ed2466. 31 ändrade publika resurser byteverifierade och två faktiska publicerade UI-flöden genomförda. |
+| K26 | PASS inom den riktade ändringen – protokoll, fellogg och PR slutredovisade. Ingen generell original-/bok-/klassrumsattest. |
 
 ## Publicering
 
-På arbetsgrenen. GitHub-run 50467614757 på 8d9e724d är godkänd i Chromium och WebKit för 100 frågefall och 20 nya figurfall per motor. Vecka 3/4 och sampublicering är också godkända på den revisionen. Slutlig omkontroll av den efterföljande tabellradbrytningen och Pages-verifiering återstår. Stäng fynd JAF-LOCAL-FIG-001/002 först när den relevanta rättelsen är verifierad. Skilj teknisk publicering från tidigare kvarstående original-/didaktik-/klassrumskontroller.
+**Publicerad och verifierad 2026-12-19.** [PR #598](https://github.com/jacobflinder/Lektioner/pull/598) är sammanslagen. Slutlig kodrevision `c0cd9e2fb71fdd5be1026ed40c54bcb8497881d1`; publiceringsrevision `f7ed2466203befd6b0fc62e52b2abe0654b8bc19`. Samtliga 17 PR-arbetsflöden godkända. Pages-run `50471047653` godkänd.
+
+31 ändrade publika HTML-/JS-/CSS-/bildresurser bytejämförda med den granskade koden efter publicering; alla stämmer. Faktiskt publicerade flöden öppnade och körda i webbläsaren: Ma5 fyrfältstabell via frågeguiden, rätt bild 6 och fungerande förstoring/återställning; Ma3c motstående katet, rätt bild 4, korrekt synlig figur med 36°, 9,0 cm och x, avatar, förstoring/återställning och ordinarie navigation.
+
+JAF-LOCAL-FIG-001/002 är **verifierade och stängda**. Befintliga undervisningsmetoder, uppgiftsbanker och lösningskedjor är bevarade. Detta avslutar den riktade figur- och kopplingsgranskningen. Tidigare kvarstående original-, bok-, didaktik- och klassrumsprövningar i det större projektet omfattas inte av en ny generell attest.
