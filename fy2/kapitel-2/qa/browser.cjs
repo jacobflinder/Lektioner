@@ -73,6 +73,15 @@ async function checkLesson(page, base, slug, label, failures) {
   }
 }
 
+async function setRange(page, selector, value) {
+  await page.locator(selector).evaluate((input, nextValue) => {
+    if (!(input instanceof HTMLInputElement) || input.type !== 'range') throw new Error('Expected range input: ' + input.id);
+    input.value = String(nextValue);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  }, value);
+}
+
 async function checkFocusAndModel(page, base, label) {
   await page.goto(base + chapter + 'hookes-lag/');
   await page.locator('#slide-picker').selectOption('3');
@@ -90,7 +99,7 @@ async function checkFocusAndModel(page, base, label) {
   await page.waitForFunction(() => document.querySelector('#osc-model figure').closest('[data-pf-block]')?.dataset.pfActive === 'true');
   const slider = page.locator('#osc-phase');
   for (const [phase, x, y, springEnd] of [[0, 153, 91, 83], [25, 200.25, 48, 50], [50, 247.5, 91, 83], [75, 294.75, 134, 116], [100, 342, 91, 83]]) {
-    await slider.fill(String(phase));
+    await setRange(page, '#osc-phase', phase);
     assert.equal(await slider.getAttribute('aria-valuetext'), phase + ' procent av perioden');
     assert.equal(await page.locator('[data-osc-percent]').textContent(), String(phase));
     const dot = page.locator('[data-osc-dot]');
@@ -99,12 +108,12 @@ async function checkFocusAndModel(page, base, label) {
     const weight = page.locator('[data-osc-weight]');
     assert.equal(Number(await weight.getAttribute('y')), springEnd);
   }
-  await slider.fill('25');
+  await setRange(page, '#osc-phase', 25);
   if (screenshots) await page.screenshot({path: path.join(screenshots, label + '-focus-model.png'), fullPage: true});
 
   await page.goto(base + chapter + 'harmoniska-svangningar-fortsattning/');
   await page.locator('#slide-picker').selectOption('6');
-  await page.locator('#pendulum-length').fill('1.20');
+  await setRange(page, '#pendulum-length', '1.2');
   assert.equal(await page.locator('[data-model-length-output]').textContent(), '1,20 m');
   assert.equal(await page.locator('[data-model-period]').textContent(), '2,20');
   const pendulumBob = page.locator('[data-model-bob]');
@@ -118,10 +127,10 @@ async function checkFocusAndModel(page, base, label) {
 
   await page.goto(base + chapter + 'pendlar-och-resonans/');
   await page.locator('#slide-picker').selectOption('6');
-  await page.locator('#drive-ratio').fill('1.00');
+  await setRange(page, '#drive-ratio', '1.00');
   assert.match(await page.locator('[data-response-note]').textContent(), /nära egenfrekvensen|sammanfaller/);
   const lowDampingPeak = Number(await page.locator('[data-response-dot]').getAttribute('cy'));
-  await page.locator('#damping').fill('2');
+  await setRange(page, '#damping', 2);
   const highDampingPeak = Number(await page.locator('[data-response-dot]').getAttribute('cy'));
   assert.ok(highDampingPeak > lowDampingPeak, 'damping lowers the qualitative resonance peak');
   assert.equal(await page.locator('[data-damping-output]').textContent(), 'Stor');

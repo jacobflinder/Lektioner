@@ -322,7 +322,7 @@
       "note": "Local resonance controls update a qualitative response graph. They add no shared lesson cards or remote service."
     },
     "fy2/kapitel-2/qa/browser.cjs": {
-      "sourceDigest": "9b8df384feb1895af46eafdcee7aa7dc4c2004318b56471cf5f35dccfac80d49",
+      "sourceDigest": "c1df4e9cdca7a160cc86d6f46cf037abe74feeb414280e4b62483037924f2a39",
       "kind": "technical-only",
       "note": "Regression checks for lesson geometry, MathML, interactions, Focus and Jafla integration. Test code only; no student content or answer key."
     }
