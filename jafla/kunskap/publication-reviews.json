@@ -335,7 +335,7 @@
     },
     "fy2/kapitel-1/vertikalt-och-horisontellt-kast/index.html": {
       "kind": "content",
-      "sourceDigest": "12d38a2e27db23c2aae7b07fb355c96dd263482e9b818f784a2d0cb83932647c",
+      "sourceDigest": "415fd35d6a8ee3800e5d318888dd37da7ecddd1bc6fda7f9c78bc09e6097db88",
       "cardIds": [
         "fy2-fallande-apa",
         "fy2-horizontal-kast",
@@ -416,12 +416,12 @@
     },
     "fy2/kapitel-2/qa/browser.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "9469cdf347670e70edea5eca38859e91e67d336e8e95be6f46600919298db6c3",
+      "sourceDigest": "cdbeea6fc3bc9d1480792282a8c891548379b09025ebcc79be61e2ebb79c126c",
       "note": "Riktade webbläsarkontroller för Fy2 kapitel 2, Jafla, MathML, figurer, disclosure och filvisning. Endast testkod; inget lektionsinnehåll eller elevsvar ändras."
     },
     "fy2/kapitel-1/qa/centralrorelse-browser.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "43e330819e295c01c76d0f104bda7f7c1775a07ba92a81c68c54242dcc63486e",
+      "sourceDigest": "024b69e60fea8361469bfd11c0f38c92a0f5d432a56bd548d0d1e85cfada6460",
       "note": "Endast kapitel-1-browserkontroll. Nya assertions täcker apans släpp, fallrörelse och återställning; ingen elevtext eller beräkning kommer från testfilen."
     },
     "fy2/kapitel-1/vertikalt-och-horisontellt-kast/fallmodell.css": {
