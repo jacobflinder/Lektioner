@@ -6,6 +6,7 @@
   <title>Vertikalt och horisontellt kast – Fysik nivå 2</title>
   <link rel="stylesheet" href="../gemensamt/lektion.css">
   <link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
+  <link rel="stylesheet" href="fallmodell.css">
   <script defer src="../gemensamt/lektion.js"></script>
   <script defer src="../../../gemensamt/fokuslage.js"></script>
   <script defer src="fallmodell.js"></script>
@@ -108,12 +109,93 @@
 <div><p>Kulan börjar röra sig vågrätt mot apan. Apan släpps när kulan lämnar startpunkten. Rita vad som händer med båda och förutsäg om kulan träffar.</p>
 <div class="disclosure">
 <button type="button" data-disclose data-figure-after="monkey-paths" aria-controls="monkey-answer" aria-expanded="false" data-hide-label="Dölj banorna">Visa banorna och förklaringen</button>
+</div>
+</div>
+</div>
 <div id="monkey-answer" class="answer" data-focus-reveal hidden>
 <p>Från samma startögonblick minskar bådas höjd lika mycket. När kulan når samma läge i sidled som apan har de också samma höjd, om ingen hunnit nå golvet.</p><div class="equations">
 <div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
 </div>
+<div class="monkey-simulation" data-monkey-simulation>
+  <div class="monkey-simulation__heading" data-focus-block>
+    <div>
+      <p class="monkey-simulation__eyebrow">Prova modellen</p>
+      <h3>Hinner kulan fram?</h3>
+    </div>
+    <p>Apan släpper taget när kulan skjuts vågrätt. Börja med 8 m/s: förutsäg om kulan hinner fram innan marken, spela sedan och öka farten.</p>
+  </div>
+  <div class="monkey-simulation__measurements" data-focus-block aria-label="Modellens mått">
+    <div data-figure-given><span>Sidledsavstånd i startläget</span><math><mn>40</mn><mtext> m</mtext></math></div>
+    <div data-figure-given><span>Gemensam starthöjd över marken</span><math><mn>30</mn><mtext> m</mtext></math></div>
+    <div data-figure-given><span>Tyngdacceleration</span><math><mi>g</mi><mo>=</mo><mn>9,82</mn><mtext> m/s²</mtext></math></div>
+    <span class="monkey-simulation__idealization">Schematisk modell · utan luftmotstånd</span>
+  </div>
+  <div class="monkey-simulation__layout">
+    <figure class="monkey-simulation__figure" data-focus-block>
+      <svg class="monkey-scene" viewBox="0 0 430 316" role="img" aria-labelledby="monkey-scene-title monkey-scene-description">
+        <title id="monkey-scene-title">Kula och apa faller samtidigt</title>
+        <desc id="monkey-scene-description">Kulan skjuts vågrätt mot apan. Apan släpper grenen samtidigt. Tidsreglaget flyttar båda föremålen; båda faller lika långt under samma tid.</desc>
+        <defs>
+          <marker id="monkey-motion-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#1475a6"/></marker>
+        </defs>
+        <rect class="monkey-scene__sky" x="16" y="20" width="398" height="270" rx="16"/>
+        <line class="monkey-scene__ground" x1="32" y1="286" x2="402" y2="286"/>
+        <text class="monkey-scene__label" x="366" y="281">Marken</text>
+        <line class="monkey-scene__aim" x1="66" y1="106" x2="306" y2="106" marker-end="url(#monkey-motion-tip)"/>
+        <text class="monkey-scene__hint" x="141" y="95">utan tyngdkraft</text>
+        <path class="monkey-scene__fall-guide" d="M306 106V286"/>
+        <path data-monkey-trajectory class="monkey-scene__monkey-trail" d="M306 106V106"/>
+        <path data-ball-trajectory class="monkey-scene__ball-trail" d="M66 106Q66 106 66 106"/>
+        <line class="monkey-scene__branch" x1="288" y1="50" x2="324" y2="50"/>
+          <line class="monkey-scene__branch" x1="306" y1="50" x2="306" y2="54"/>
+        <g class="monkey-scene__launcher" aria-hidden="true">
+          <rect x="27" y="81" width="34" height="11" rx="5.5"/>
+          <circle cx="39" cy="99" r="7"/>
+          <circle cx="39" cy="99" r="2"/>
+        </g>
+        <g data-monkey data-monkey-state="holding" class="monkey-scene__monkey" transform="translate(306 106)" aria-hidden="true">
+          <g transform="translate(0 -32)">
+            <path data-monkey-arm="left" class="monkey-scene__limb" d="M-5-7Q-15-14-10-25"/>
+            <path data-monkey-arm="right" class="monkey-scene__limb" d="M5-7Q15-14 10-25"/>
+            <path class="monkey-scene__limb" d="M-5 18Q-16 25-16 32M5 18Q16 25 16 32"/>
+            <circle class="monkey-scene__body" cx="0" cy="0" r="9"/>
+            <ellipse class="monkey-scene__body" cx="0" cy="15" rx="8" ry="10"/>
+            <circle class="monkey-scene__face" cx="-3" cy="-1" r="1.1"/>
+            <circle class="monkey-scene__face" cx="3" cy="-1" r="1.1"/>
+            <path class="monkey-scene__tail" d="M7 17Q21 20 17 10Q15 6 11 10"/>
+          </g>
+        </g>
+        <circle data-projectile class="monkey-scene__projectile" cx="66" cy="106" r="5"/>
+        <circle data-impact class="monkey-scene__impact" cx="306" cy="106" r="15" hidden/>
+        <line data-miss-gap class="monkey-scene__gap" x1="66" y1="286" x2="306" y2="286" hidden/>
+        <text class="monkey-scene__label" x="25" y="137">Kula</text>
+        <text data-monkey-label class="monkey-scene__label" x="336" y="102">Apa</text>
+      </svg>
+      <figcaption>Båda börjar på samma höjd. Vid samma tid är deras fallsträcka lika stor.</figcaption>
+    </figure>
+    <div class="monkey-simulation__controls">
+      <div class="monkey-simulation__speed-readout">
+        <span>Horisontell fart</span>
+        <output aria-live="off"><math><mrow><mi>v</mi><mo>=</mo><mn data-speed-value>8,0</mn><mtext> m/s</mtext></mrow></math></output>
+      </div>
+      <label for="monkey-speed">Ändra kulans fart</label>
+      <input id="monkey-speed" data-speed type="range" min="8" max="30" step="0.1" value="8" aria-label="Kulans horisontella fart">
+      <div class="monkey-simulation__range-labels"><span>8 m/s</span><span>30 m/s</span></div>
+      <div class="monkey-simulation__transport" aria-label="Styr rörelsen">
+        <button type="button" data-play aria-pressed="false">Starta</button>
+        <button type="button" data-step>Stega 0,10 s</button>
+        <button type="button" data-reset>Börja om</button>
+      </div>
+      <label for="monkey-time">Tid efter släpp</label>
+      <input id="monkey-time" data-time type="range" min="0" max="1.82" step="0.01" value="0" aria-label="Tid efter att kulan skjutits och apan släppt taget">
+      <output class="monkey-simulation__time-readout" aria-live="off"><math><mrow><mi>t</mi><mo>=</mo><mn data-time-value>0,00</mn><mtext> s</mtext></mrow></math></output>
+      <output class="monkey-simulation__x-readout" aria-live="off"><span>Kulans sidledsförflyttning</span><math><mrow><mn data-x-value>0,00</mn><mtext> m</mtext></mrow></math></output>
+      <output class="monkey-simulation__fall-readout" aria-live="off"><span>Gemensam fallsträcka nedåt</span><math><mrow><mn data-fall-value>0,00</mn><mtext> m</mtext></mrow></math></output>
+      <p class="monkey-simulation__status" data-sim-status role="status" aria-live="polite" aria-atomic="true">Gör din förutsägelse. Starta sedan rörelsen eller stega fram.</p>
+      <p class="monkey-simulation__note">Dra i tidsreglaget för att jämföra kulans och apans fall vid samma tid.</p>
+    </div>
+  </div>
 </div>
-</div></div>
 </div>
 </section>
 <section class="slide" hidden>

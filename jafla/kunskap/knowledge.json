@@ -14448,6 +14448,86 @@
       "url": "fy2/kapitel-2/ljudvagor-och-staende-vag-i-pipa/",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-vertical-kast",
+      "course": "Fy2",
+      "title": "Vertikalt kast och fritt fall",
+      "keywords": [
+        "vertikalt kast",
+        "fritt fall",
+        "acceleration",
+        "begynnelsehastighet",
+        "högsta punkten"
+      ],
+      "path": "fy2/kapitel-1/vertikalt-och-horisontellt-kast/index.html",
+      "blob": "35bb3b5c25abf088705570220aeed06719440fdb",
+      "location": "Bild 2: Vertikalt kast och fritt fall",
+      "body": "Med uppåt som positiv riktning är a_y=−g under hela rörelsen och v_y=v_0y−gt. Vid fritt fall från vila är v_0y=0; i högsta punkten är v_y=0 men a_y=−g. Utan luftmotstånd är farten lika stor på samma höjd på upp- och nedvägen.",
+      "kind": "knowledge",
+      "url": "fy2/kapitel-1/vertikalt-och-horisontellt-kast/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-horizontal-kast",
+      "course": "Fy2",
+      "title": "Horisontellt kast och samma tid",
+      "keywords": [
+        "horisontellt kast",
+        "x-led",
+        "y-led",
+        "samma tid",
+        "fritt fall"
+      ],
+      "path": "fy2/kapitel-1/vertikalt-och-horisontellt-kast/index.html",
+      "blob": "35bb3b5c25abf088705570220aeed06719440fdb",
+      "location": "Bild 5: Samma tid i x-led och y-led",
+      "body": "I x-led är a_x=0 och v_x=v_0x, så s_x=v_0x t. I y-led är v_0y=0 och a_y=−g, så s_y=−gt²/2. Båda rörelserna använder samma tid t. Två föremål som börjar på samma höjd samtidigt får samma vertikala förflyttning vid varje gemensam tid.",
+      "kind": "knowledge",
+      "url": "fy2/kapitel-1/vertikalt-och-horisontellt-kast/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-fallande-apa",
+      "course": "Fy2",
+      "title": "Fallande apa: samma fallsträcka",
+      "keywords": [
+        "fallande apa",
+        "horisontellt kast",
+        "fritt fall",
+        "samtidig rörelse",
+        "träff"
+      ],
+      "path": "fy2/kapitel-1/vertikalt-och-horisontellt-kast/index.html",
+      "blob": "35bb3b5c25abf088705570220aeed06719440fdb",
+      "location": "Bild 4: Demonstration med den fallande apan och interaktiv modell",
+      "body": "Kulan börjar röra sig vågrätt samtidigt som apan släpper grenen. De har samma vertikala begynnelsehastighet (noll) och samma tyngdacceleration, så s_y=−gt²/2 för båda. De faller lika långt under samma tid. Kulan träffar om den når apans sidledsläge innan de når marken; annars ser modellen hur de når marken utan träff. Luftmotstånd försummas.",
+      "kind": "knowledge",
+      "url": "fy2/kapitel-1/vertikalt-och-horisontellt-kast/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-kast-fran-bord",
+      "course": "Fy2",
+      "title": "Bordskast: y-led först, sedan x-led",
+      "keywords": [
+        "bordskast",
+        "falltid",
+        "kastvidd",
+        "y-led först",
+        "horisontellt kast"
+      ],
+      "path": "fy2/kapitel-1/vertikalt-och-horisontellt-kast/index.html",
+      "blob": "35bb3b5c25abf088705570220aeed06719440fdb",
+      "location": "Bild 6: Hur långt från bordet hamnar kulan?",
+      "body": "Bestäm falltiden i y-led från s_y=−gt²/2 och använd sedan samma tid i x-led med s_x=v_0x t. I lektionens exempel är v_0x=2,0 m/s och bordshöjden 1,0 m; falltiden blir ungefär 0,45 s och sidledsavståndet ungefär 0,90 m.",
+      "kind": "knowledge",
+      "url": "fy2/kapitel-1/vertikalt-och-horisontellt-kast/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     }
   ],
   "coverage": {
