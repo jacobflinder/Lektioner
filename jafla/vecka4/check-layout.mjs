@@ -6,8 +6,11 @@ try{let count=0;for(const width of [390,768,1280,1920]){
  for(const l of Object.entries(JSON.parse(fs.readFileSync(new URL('./support-map.json',import.meta.url)))).map(([id,slides])=>({id,path:slides[0].sourcePath,slides}))){
   await p.goto(origin+'/'+l.path);if(await p.locator('#jump').count())await p.locator('#jump').selectOption({index:cases[l.id]});else for(let i=0;i<cases[l.id];i++)await p.locator('#next').click();await p.locator('#j15-open').click();
   const panel=p.frameLocator('#j15-dialog>iframe');await panel.locator('#context').filter({hasText:'Bild '+(cases[l.id]+1)+' ·'}).waitFor();
+  const face=async expected=>{const avatar=panel.locator('header img');assert.match(await avatar.getAttribute('src'),new RegExp('pose-'+expected+'\\.jpg$'),'avatar pose '+l.id+' '+expected);assert.ok(await avatar.evaluate(img=>img.complete&&img.naturalWidth>0),'avatar image loaded '+l.id+' '+expected)};
+  await face(0);
   for(const mode of ['difficult','summary','prior','explain','example','practice','test','challenge']){
    await panel.locator('[data-mode='+mode+']').click();
+   await face(['practice','test','challenge'].includes(mode)?2:1);
    if(['example','practice','test'].includes(mode)){
     const child=panel.frameLocator('#practice-host .practice-view:not([hidden]) iframe');
     if(await panel.locator('#practice-host .practice-view:not([hidden]) iframe').count()){

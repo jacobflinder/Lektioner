@@ -45,6 +45,8 @@ try{
   const panel=page.frameLocator('#j15-dialog iframe');
   const input=panel.locator('#jafla-free-question');
   await input.waitFor({state:'visible'});
+  const face=async expected=>{const avatar=panel.locator('header img');assert.match(await avatar.getAttribute('src'),new RegExp('pose-'+expected+'\\.jpg$'),'avatar pose '+path+' '+expected);assert.ok(await avatar.evaluate(el=>el.complete&&el.naturalWidth>0),'avatar image loaded '+path+' '+expected)};
+  await face(0);
   const slideQuestions=panel.locator('#slide-questions button');
   assert.ok(await slideQuestions.count()>0,'No defined questions for '+path);
   const context=await panel.locator('#context').textContent();
@@ -53,7 +55,7 @@ try{
   const protectedCurrent=await panel.locator('#guard').isVisible();
   const fixed=slideQuestions.first();
   assert.equal(await fixed.isDisabled(),false,'The current slide question is unexpectedly disabled for '+path);
-  await fixed.click();
+  await fixed.click();await face(1);
   const fixedExplanation=panel.locator('.jafla-source-explanation');
   await fixedExplanation.waitFor({state:'visible',timeout:5000});
   assert.ok((await fixedExplanation.locator('h3').textContent())?.trim(),'Fixed question has no lesson slide title for '+path);
