@@ -80,15 +80,17 @@ function mountPractice(kind,model){
 function showSlideQuestion(question){
  if(!current||current.protected&&!question.requiresAttempt)return;
  mode='question';clear();setFace(1);const out=$('message');
- out.append(text('h2',question.label||'Fråga till bilden'));sourceFigure();out.append(plain('p',question.prompt||'Förklara innehållet på bilden.'));
- const stages=document.createElement('div');stages.className='stages';out.append(stages);
+ out.append(text('h2',question.label||'Fråga till bilden'));sourceFigure();
+ const explanation=document.createElement('div');explanation.className='jafla-source-explanation';
+ explanation.append(text('h3',current.title),plain('p',question.prompt||'Förklara innehållet på bilden.'));
+ const stages=document.createElement('div');stages.className='stages';explanation.append(stages);
  const button=text('button','Visa första steget');button.type='button';let index=0;
  if(question.requiresAttempt){
-  const label=text('label','Skriv ditt eget försök innan du öppnar lösningen.'),input=document.createElement('textarea');input.setAttribute('aria-label','Mitt första försök');label.append(input);out.append(label);button.disabled=true;
+  const label=text('label','Skriv ditt eget försök innan du öppnar lösningen.'),input=document.createElement('textarea');input.setAttribute('aria-label','Mitt första försök');label.append(input);explanation.append(label);button.disabled=true;
   input.addEventListener('input',()=>{button.disabled=!input.value.trim()});
  }
  button.onclick=()=>{if(index<question.steps.length){stages.append(plain('p','Steg '+(index+1)+': '+question.steps[index]));index++;button.disabled=index===question.steps.length;button.textContent=button.disabled?'Alla lösningssteg visas':'Visa nästa steg'}};
- out.append(button);
+ explanation.append(button);out.append(explanation);
 }
 function sourceFigure(){const fig=document.createElement('div');fig.id='source-figure';fig.hidden=true;$('message').insertBefore(fig,$('message').querySelector('h2')?.nextSibling||null);send('j15-request-figure',{index:current.index,generation:viewGeneration})}
 function show(kind){
@@ -131,7 +133,7 @@ window.addEventListener('message',event=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();send('j15-close')}});
 function setFace(n){const avatar=document.querySelector('header img');if(avatar)avatar.src='../avatar/pose-'+n+'.jpg'}
-const localGuide=JaflaLocalGuide.mount({host:document.querySelector('main'),kind:lessonId,rows:liveSource?liveGuideRows:(J15Slides[lessonId]||[]).map(r=>({title:r.title,protected:r.protected,body:[r.focus,J15Models[r.model]?.explain,J15Models[r.model]?.summary,r.support?.explain,r.support?.summary].join(' ')})),getIndex:()=>current?.index??-1,ready:()=>!!current,request:index=>send('j15-guide-nav',{index}),display:(i,m)=>show(m==='practice'?'practice':m==='summary'?'summary':'explain'),openLesson:()=>send('j15-view-slide'),face:setFace});
+const localGuide=JaflaLocalGuide.mount({host:document.querySelector('main'),kind:lessonId,rows:liveSource?liveGuideRows:(J15Slides[lessonId]||[]).map(r=>({title:r.title,protected:r.protected,body:[r.focus,J15Models[r.model]?.explain,J15Models[r.model]?.summary,r.support?.explain,r.support?.summary].join(' ')})),getIndex:()=>current?.index??-1,ready:()=>!!current,request:index=>send('j15-guide-nav',{index}),display:(i,m)=>{if(liveSource&&m==='explain'&&current?.questions?.[0])showSlideQuestion(current.questions[0]);else show(m==='practice'?'practice':m==='summary'?'summary':'explain')},openLesson:()=>send('j15-view-slide'),face:setFace});
 questionReady(!!current);
 send('j15-ready');
 
