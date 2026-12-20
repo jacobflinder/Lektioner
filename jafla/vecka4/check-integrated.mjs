@@ -6,7 +6,7 @@ try{
  for(const l of lessons){
   await p.goto(origin+'/'+l.path);await p.locator('#j15-open').click();
   const panel=p.frameLocator('#j15-dialog>iframe');await panel.locator('#context').filter({hasText:'Bild 1'}).waitFor();
-  const face=async expected=>{const avatar=panel.locator('header img');assert.match(await avatar.getAttribute('src'),new RegExp('pose-'+expected+'\\.jpg$'),'avatar pose '+l.id+' '+expected);assert.ok(await avatar.evaluate(img=>img.complete&&img.naturalWidth>0),'avatar image loaded '+l.id+' '+expected)};
+  const face=async expected=>{const avatar=panel.locator('header img');assert.match(await avatar.getAttribute('src'),new RegExp('pose-'+expected+'\\.jpg$'),'avatar pose '+l.id+' '+expected);assert.ok(await avatar.evaluate(async img=>{if(!img.complete)await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('avatar image load timeout')),10000);img.addEventListener('load',()=>{clearTimeout(timer);resolve()}, {once:true});img.addEventListener('error',()=>{clearTimeout(timer);reject(new Error('avatar image failed to load'))}, {once:true})});if(typeof img.decode==='function')await img.decode();return img.complete&&img.naturalWidth>0}),'avatar image loaded '+l.id+' '+expected)};
   await face(0);
   assert.equal(await panel.locator('[data-mode]').count(),8);
   await panel.getByRole('button',{name:'Förklara bilden',exact:true}).click();await face(1);assert.ok((await panel.locator('#response').textContent()).length>100);
