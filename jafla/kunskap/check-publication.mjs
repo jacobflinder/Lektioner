@@ -27,13 +27,13 @@ if(base){
  assert.match(base,/^[0-9a-f]{40}$/,"Base must be exact Git commit");
  const old=JSON.parse(git("show",base+":"+root+"catalog.json"));before=old.lessons.map(r=>r.path);
  changed=git("diff","--name-only","--no-renames","-z",base,"HEAD","--","fy1","fy2","mato1c","ma4","ma5","gemensamt").split("\0").filter(Boolean);
- // The exact launcher line exposes the separately tested Jafla panel without changing teaching content.
+ // The exact launcher tag only enables Jafla; compare lesson bytes after removing that tag.
  const isJaflaLoaderOnly=file=>{
   if(!lessonPattern.test(file))return false;
-  const patch=git("diff","--unified=0","--no-ext-diff",base,"HEAD","--",file).split("\n");
-  const added=patch.filter(line=>line.startsWith("+")&&!line.startsWith("+++")).map(line=>line.slice(1).trim());
-  const removed=patch.filter(line=>line.startsWith("-")&&!line.startsWith("---"));
-  return removed.length===0&&added.length===1&&added[0]==="<script defer src=\"../../../jafla/vecka4/launcher.js\" data-jafla-source-help></script>";
+  const tag='<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-source-help></script>';
+  const content=fs.readFileSync(file,"utf8");
+  const count=content.split(tag).length-1;
+  return count===1&&content.replace(tag,"")===git("show",base+":"+file);
  };
  changed=changed.filter(file=>!isJaflaLoaderOnly(file));
 }
