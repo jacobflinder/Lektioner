@@ -176,7 +176,7 @@ const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('
 const localCSS=document.createElement('link');localCSS.rel='stylesheet';localCSS.href=new URL('launcher.css',base);document.head.append(localCSS);
 const button=document.createElement('button');button.type='button';button.id='j15-open';button.setAttribute('data-focus-exclude','');button.setAttribute('aria-controls','j15-dialog');button.setAttribute('aria-expanded','false');
 const image=document.createElement('img');image.src=new URL('../vecka3/jafla.jpg',base);image.alt='';image.width=image.height=42;button.append(image,document.createTextNode('Jafla'));
-(document.querySelector('header')||document.body).append(button);
+const header=document.querySelector('header'),buttonHost=liveSource?(header?.querySelector('.wrap')||header):header;(buttonHost||document.body).append(button);
 button.disabled=true;
 const status=document.createElement('p');status.id='j15-source-status';status.className='j15-checking';status.setAttribute('role','status');status.textContent='Kontrollerar kopplingen till lektionen…';button.insertAdjacentElement('afterend',status);
 const dialog=document.createElement('section');dialog.hidden=true;dialog.tabIndex=-1;dialog.id='j15-dialog';dialog.setAttribute('aria-label','Jafla – hjälp till aktuell lektionsbild');dialog.setAttribute('data-focus-exclude','');
