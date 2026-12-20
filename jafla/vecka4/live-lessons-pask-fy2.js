@@ -1,4 +1,6 @@
 'use strict';
+(()=>{
+'use strict';
 const Q=globalThis.J15PaskRegister;
 Q('live-fy2-temperaturstralning',[
  ['Temperaturstrålning och ljus som partikel','Vad händer med strålningskurvans maximum när temperaturen ökar?',['Läs av våglängden där kurvan har sitt maximum.','När temperaturen ökar flyttas maximum mot kortare våglängd.','Våglängd och frekvens hänger ihop genom c=λf.']],
@@ -13,6 +15,7 @@ Q('live-fy2-temperaturstralning',[
  ['Arbeta vidare','Hur använder du sambanden när en uppgift frågar om topp, utstrålning eller en foton?',['Välj storheten: λmax använder Wien, emittansen använder Stefan–Boltzmann och fotonenergi använder E=hc/λ.','Sätt in absolut temperatur i kelvin och håll reda på våglängdens enhet.','Räkna, skriv enhet och kontrollera om riktningen stämmer med kurvan.'],false,['En foton har våglängden 600 nm. Bestäm energin med E=hc/λ.',['Omvandla 600 nm till 6,00·10⁻⁷ m.','Sätt in h=6,63·10⁻³⁴ Js och c=3,00·10⁸ m/s: E=hc/λ.','E≈3,32·10⁻¹⁹ J.'],'Bokens uppgifter 428–437 · eget exempel']],
  ['Visa vad du kan','Vilken svart kropp är varmare om dess kurva har maximum vid kortare våglängd?',['Använd Wiens förskjutningslag: λmaxT är konstant.','Kortare λmax innebär större T.','Om temperaturen fördubblas blir även M sexton gånger större enligt M=σT⁴.'],true]
 ]);
+})();
 Q('live-fy2-fotoelektrisk',[
  ['Fotoelektrisk effekt','Kan en högre intensitet alltid frigöra elektroner om frekvensen är under tröskeln?',['Energin per foton är E=hf och bestäms av frekvensen.','Under tröskelfrekvensen räcker inte en foton till utträdesarbetet.','Högre intensitet ger fler fotoner men inte större energi per foton.']],
  ['Från förra lektionen till nästa steg','Vad förklarar fotonmodellen i fotoelektriska effekten?',['Ljus består i modellen av fotoner med energi hf.','En elektron måste få minst metallens utträdesarbete för att lämna ytan.','Därför spelar frekvens och intensitet olika roller.']],
