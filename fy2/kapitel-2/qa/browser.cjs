@@ -150,6 +150,42 @@ async function checkFocusAndModel(page, base, label) {
   if (screenshots) await page.screenshot({path: path.join(screenshots, label + '-resonance-model.png'), fullPage: true});
 }
 
+async function checkInterference(page, base, label) {
+  await page.goto(base + chapter + 'vagor-och-interferens/');
+  const picker = page.locator('#slide-picker');
+  await picker.selectOption('1');
+  await page.locator('[aria-controls="sum-answer"]').click();
+  await page.locator('#sum-mode').selectOption('opposite');
+  for (const phase of [0, 25, 50, 75, 100]) {
+    await setRange(page, '#sum-time-range', phase);
+    assert.ok(Math.abs(Number(await page.locator('#sum-dot3').getAttribute('cy')) - 193) < 1e-8);
+  }
+  await page.locator('#sum-mode').selectOption('unequal');
+  await setRange(page, '#sum-time-range', 0);
+  assert.notEqual(Number(await page.locator('#sum-dot3').getAttribute('cy')), 193);
+  await picker.selectOption('3');
+  assert.equal(await page.locator('#compare-a').isVisible(), false);
+  await page.locator('[aria-controls="path-a"]').click();
+  assert.equal(await page.locator('#compare-a').isVisible(), true);
+  await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('.slide.active svg.diagram')).opacity) === 1);
+  await checkGeometry(page, label + '-path-comparison');
+  await page.locator('[aria-controls="path-a"]').click();
+  assert.equal(await page.locator('#compare-a').isVisible(), false);
+  await picker.selectOption('5');
+  await page.locator('[aria-controls="tank-answer"]').click();
+  await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('.slide.active svg.diagram')).opacity) === 1);
+  const before = await page.locator('#tank-lines path').count();
+  await setRange(page, '#tank-lambda', 42);
+  assert.ok(await page.locator('#tank-lines path').count() > before);
+  const pattern = await page.locator('#tank-lines').innerHTML();
+  const fronts = await page.locator('#tank-fronts').innerHTML();
+  await setRange(page, '#tank-time', 60);
+  assert.equal(await page.locator('#tank-lines').innerHTML(), pattern);
+  assert.notEqual(await page.locator('#tank-fronts').innerHTML(), fronts);
+  await checkGeometry(page, label + '-interference-pattern');
+  if (screenshots) await page.screenshot({path: path.join(screenshots, label + '-focus-interference.png'), fullPage: true});
+}
+
 (async () => {
   if (screenshots) await fs.mkdir(screenshots, {recursive: true});
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -169,6 +205,7 @@ async function checkFocusAndModel(page, base, label) {
         assert.equal(await page.locator('.chapter-list a').count(), lessonSlugs.length);
         for (const slug of lessonSlugs) await checkLesson(page, base, slug, label, failures);
         await checkFocusAndModel(page, base, label);
+        await checkInterference(page, base, label);
         assert.deepEqual(errors, [], label + ' page errors:\n' + errors.join('\n\n'));
         await page.close();
       }
