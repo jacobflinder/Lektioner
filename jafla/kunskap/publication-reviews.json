@@ -356,12 +356,12 @@
     },
     "fy2/kapitel-2/vagor-och-interferens/index.html": {
       "kind": "content",
-      "sourceDigest": "58f50f761d3f647a814d2a9e5e41f164b4347fea2053bb30229b74fd6a5a8c09",
+      "sourceDigest": "c9adeefd13bd8c6cb71e4c2b3dd353bb7e924d57e499e11460f2554eceab3d50",
       "cardIds": [
         "fy2-k2-vagor-interferens"
       ],
-      "note": "Lektionen och Jafla-kortet granskades mot Gy25 kapitel 2 s. 104–109, uppgift 244–247 samt lärarens PDF och transkription.",
-      "coverage": "Täcker superposition, samfasiga källor, vägskillnad, konstruktivt maximum, nodlinjer och villkoret om lika amplituder för fullständig utsläckning."
+      "note": "Interferenslektionen och Jafla-kortet granskades mot Gy25 kapitel 2 s. 104–108 (exempel 2.8–2.9, uppgift 244–247), lärarens PDF/transkription och Keynote.",
+      "coverage": "Täcker superposition, fas och gångtid, geometrisk vägskillnad Δs=|s₂−s₁|, maximum- och nodvillkor för samfasiga källor, lika amplituder för en bestående nod samt ljudfrekvens från två vägar med v=fλ."
     },
     "fy2/kapitel-2/vagor-aterblick/index.html": {
       "kind": "content",
