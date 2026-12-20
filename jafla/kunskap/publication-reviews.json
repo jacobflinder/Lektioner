@@ -416,8 +416,8 @@
     },
     "fy2/kapitel-2/qa/browser.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "cdbeea6fc3bc9d1480792282a8c891548379b09025ebcc79be61e2ebb79c126c",
-      "note": "Riktade webbläsarkontroller för Fy2 kapitel 2, Jafla, MathML, figurer, disclosure och filvisning. Endast testkod; inget lektionsinnehåll eller elevsvar ändras."
+      "sourceDigest": "6481384caf71f947ccd262d0124675e6113db31a1966fcba6c4309b104acc6bd",
+      "note": "Browser-QA-scriptet kontrollerar lektionslayout och interaktioner; det ändrar ingen elevsynlig undervisning eller Jafla-stöd."
     },
     "fy2/kapitel-1/qa/centralrorelse-browser.cjs": {
       "kind": "technical-only",
