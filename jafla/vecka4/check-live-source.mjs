@@ -35,18 +35,30 @@ try{
   const panel=page.frameLocator('#j15-dialog iframe');
   const input=panel.locator('#jafla-free-question');
   await input.waitFor({state:'visible'});
-  try{await panel.locator('#jafla-free-question:not(:disabled)').waitFor({state:'visible',timeout:8000});}catch(error){
-   const diagnostic={path,target,context:await panel.locator('#context').textContent().catch(()=>null),panelText:await panel.locator('body').textContent().catch(()=>null),questionDisabled:await input.isDisabled().catch(()=>null),activeTitle:await page.locator('.slide.active h1,.slide.active h2,.slide.active h3').first().textContent().catch(()=>null),slideCount:await page.locator('.slide').count(),loaderCount:await page.locator('script[data-jafla-source-help]').count(),iframeSrc:await page.locator('#j15-dialog iframe').getAttribute('src').catch(()=>null),panelLesson:await panel.locator('body').evaluate(()=>new URL(location.href).searchParams.get('lesson')).catch(()=>null),parentMessages:await page.evaluate(()=>window.__jaflaMessageTrace).catch(()=>null),panelMessages:await panel.locator('body').evaluate(()=>window.__jaflaMessageTrace).catch(()=>null),pageErrors};
-   console.error('Jafla readiness diagnostic',JSON.stringify(diagnostic));throw error;
+  const slideQuestions=panel.locator('#slide-questions button');
+  assert.ok(await slideQuestions.count()>0,'No defined questions for '+path);
+  const protectedCurrent=await panel.locator('#guard').isVisible();
+  if(protectedCurrent){
+   const question=slideQuestions.first();assert.equal(await question.isDisabled(),false,'Protected question must remain available with an attempt gate for '+path);
+   await question.click();
+   const attempt=panel.locator('#message textarea[aria-label="Mitt första försök"]');
+   await attempt.waitFor({state:'visible',timeout:5000});
+   const reveal=panel.getByRole('button',{name:'Visa första steget'});
+   assert.equal(await reveal.isDisabled(),true,'Protected solution opened before a student attempt for '+path);
+   await attempt.fill('Jag markerar storheterna i figuren och väljer ett samband.');
+   assert.equal(await reveal.isDisabled(),false,'A written attempt did not unlock the first step for '+path);
+   await reveal.click();
+   assert.equal(await panel.locator('#message .stages p').count(),1,'The first protected solution step did not appear for '+path);
+  }else{
+   await panel.locator('#jafla-free-question:not(:disabled)').waitFor({state:'visible',timeout:8000});
+   await input.fill(target.title);
+   await panel.getByRole('button',{name:'Hitta förklaring'}).click();
+   const explanation=panel.locator('.jafla-source-explanation');
+   try{await explanation.waitFor({state:'visible',timeout:8000});}catch(error){const feedback=await panel.locator('.jafla-query-results').textContent().catch(()=>'<no results>');const context=await panel.locator('#context').textContent().catch(()=>'<no context>');const active=await page.locator('.slide.active h1').textContent().catch(()=>'<no active slide>');console.error('Jafla live-source diagnostic',JSON.stringify({path,target,feedback,context,active}));throw error;}
+   const shown=await explanation.textContent();
+   assert.ok(shown&&shown.trim().length>10,'No lesson-specific explanation for '+path);
+   assert.ok(shown.includes(target.title),'Explanation did not come from the selected lesson slide for '+path);
   }
-  await input.fill(target.title);
-  await panel.getByRole('button',{name:'Hitta förklaring'}).click();
-  const explanation=panel.locator('.jafla-source-explanation');
-  try{await explanation.waitFor({state:'visible',timeout:8000});}catch(error){const feedback=await panel.locator('.jafla-query-results').textContent().catch(()=>'<no results>');const context=await panel.locator('#context').textContent().catch(()=>'<no context>');const active=await page.locator('.slide.active h1').textContent().catch(()=>'<no active slide>');console.error('Jafla live-source diagnostic',JSON.stringify({path,target,feedback,context,active}));throw error;}
-  const shown=await explanation.textContent();
-  assert.ok(shown&&shown.trim().length>10,'No lesson-specific explanation for '+path);
-  assert.ok(shown.includes(target.title),'Explanation did not come from the selected lesson slide for '+path);
-  if(target.hidden.length>20)assert.ok(!shown.includes(target.hidden.slice(0,20)),'Hidden answer leaked for '+path);
   const image=panel.locator('#source-figure img');await image.waitFor({state:'visible',timeout:5000});assert.ok(await image.evaluate(el=>el.complete&&el.naturalWidth>0),'Lesson picture did not render for '+path);
   const inputWidth=await input.evaluate(el=>({right:el.getBoundingClientRect().right,width:el.getBoundingClientRect().width,viewport:innerWidth}));
   assert.ok(inputWidth.right<=inputWidth.viewport+2,'Jafla question field overflows on mobile for '+path);
