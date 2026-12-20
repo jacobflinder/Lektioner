@@ -100,8 +100,9 @@ async function testModels(page,slug){
     assert.equal(await links.nth(i).getAttribute('href'),'../kapitel-2/talfoljder/'+link);
     if(i===1)await assessment.screenshot({path:path.join(output,'veckokoll-talfoljder-oppet-'+w+'.png')});
     await links.nth(i).click();
-    const proof=link.includes('motivering-summa');
-    assert.equal(await page.locator('.slide:visible').getAttribute('id'),proof?'summa':'formel');
+    const proof=link.includes('motivering-summa'),expectedSlide=proof?'summa':'formel';
+    await page.waitForFunction(id=>{const visible=[...document.querySelectorAll('.slide')].filter(s=>s.getClientRects().length&&getComputedStyle(s).display!=='none'&&getComputedStyle(s).visibility!=='hidden');return visible.length===1&&visible[0].id===id},expectedSlide,{timeout:10000});
+    const visibleSlides=page.locator('.slide:visible');assert.equal(await visibleSlides.count(),1);assert.equal(await visibleSlides.first().getAttribute('id'),expectedSlide);
     if(proof)assert(await page.locator('#motivering-summa .answer-body').isVisible());
     const lessonMath=await page.locator(proof?'#motivering-summa .seq-math math[display="block"]':'#formel > .seq-math math[display="block"]').evaluateAll(ms=>ms.map(m=>m.textContent));
     assert.deepEqual(inlineMath,proof?lessonMath:[lessonMath[1]]);
