@@ -76,7 +76,7 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
     const lesson=page.locator('#'+id);
     assert.equal(await lesson.locator('.tasks').textContent(),'Uppgifter: '+assignments);
     assert.equal(await lesson.locator('a').getAttribute('href'),'../kapitel-2/'+slug+'/');
-    assert.equal(await lesson.locator('.building, .pages').count(),2);
+    assert.equal(await lesson.locator('.building, .pages').count(),1);
    }
    for (const [id, slug, assignments, pages] of [
     ['pass-2026-41-1', 'vagrorelser-och-staende-vag-i-strang', '207–214', 's. 74–77'],

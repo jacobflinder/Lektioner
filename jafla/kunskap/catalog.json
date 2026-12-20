@@ -3,14 +3,14 @@
   "sourceCommit": "62729ff0af2bb261a217157a42fa17f05ac55dd7",
   "scope": "Navigation metadata from technical register and five plans; no lesson or assessment bodies.",
   "sources": {
-    "granskning/fokuslage-register.md": "579e62c6815b24f7969e39035d1a40776656732b",
+    "granskning/fokuslage-register.md": "ab1c7b0f3122ef7d5af65b80e5ff6fb10a7ca015",
     "fy1/planering/index.html": "1a36b22843c441748f6ff117219eb815da1d0df4",
     "fy2/planering/index.html": "ff06d8d8dc36b162d064923f801d4f77f583191b",
     "mato1c/planering/index.html": "7a7aea9abd208481c5e89463a73bf0599730589d",
     "ma4/planering/index.html": "0a762d4a8b389932a683daf6c463404555e532cb",
     "ma5/planering/index.html": "ef4b5269e0e5438a71629d3448e6b3382ef64ab2"
   },
-  "registerCount": 231,
+  "registerCount": 234,
   "excludedAssessmentPaths": 6,
   "lessons": [
     {
