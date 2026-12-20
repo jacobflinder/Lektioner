@@ -1,5 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
+function questionReady(ready){if(!liveSource)return;const input=$('jafla-free-question'),ask=input?.closest('.jafla-query')?.querySelector('button');if(input)input.disabled=!ready;if(ask)ask.disabled=!ready;}
 const lessonId=new URL(location.href).searchParams.get('lesson'),liveSource=lessonId?.startsWith('live-')===true;
 let current=null,mode=null,viewGeneration=0,serial=0,frame=null,sourceRows=[],sourceSignature='';const liveGuideRows=[];
 const origin=location.origin;
@@ -18,11 +19,11 @@ function setContext(index,reset=false,title=null,count=null,rows=null){
  const rowsNow=liveSource?sourceRows:J15Slides[lessonId],sourceRow=rowsNow?.[index];
  const norm=s=>typeof s==='string'?s.replace(/\s+/g,' ').trim():'';
  if(!sourceRow||count!==rowsNow.length||norm(title)!==norm(sourceRow.title)){
-  current=null;mode=null;practiceViews.clear();$('practice-host').replaceChildren();clear();$('context').textContent='Hjälpen behöver uppdateras för den här bilden.';$('guard').hidden=true;for(const b of document.querySelectorAll('[data-mode]'))b.disabled=true;$('message').append(text('p','Fortsätt med lektionsmaterialet. Den här bildens koppling till Jafla behöver kontrolleras.'));return;
+  current=null;mode=null;questionReady(false);practiceViews.clear();$('practice-host').replaceChildren();clear();$('context').textContent='Hjälpen behöver uppdateras för den här bilden.';$('guard').hidden=true;for(const b of document.querySelectorAll('[data-mode]'))b.disabled=true;$('message').append(text('p','Fortsätt med lektionsmaterialet. Den här bildens koppling till Jafla behöver kontrolleras.'));return;
  }
  if(current?.index===index&&!reset)return;
  const row=liveSource?{...sourceRow,index,focus:sourceRow.body,liveSource:true,protected:sourceRow.protected||JaflaLocalGuide.protection(sourceRow.title)}:sourceRow;
- current=row;mode=null;practiceViews.clear();$('practice-host').replaceChildren();clear();$('context').textContent='Bild '+(index+1)+' · '+row.title;$('guard').hidden=!row.protected;
+ current=row;mode=null;questionReady(true);practiceViews.clear();$('practice-host').replaceChildren();clear();$('context').textContent='Bild '+(index+1)+' · '+row.title;$('guard').hidden=!row.protected;
  for(const b of document.querySelectorAll('[data-mode]')){b.hidden=liveSource&&b.dataset.mode!=='explain';b.disabled=liveSource?row.protected:row.protected&&!['summary','prior'].includes(b.dataset.mode);}
  $('message').append(text('p',row.protected?'Jafla visar inte innehåll eller svar från den här kontrollbilden. Fråga i stället om ett begrepp på en annan lektionsbild.':'Skriv en fråga om innehållet, så visar jag lektionsbildens egen förklaring och figur.'));
 }
@@ -96,6 +97,7 @@ window.addEventListener('message',event=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();send('j15-close')}});
 function setFace(n){const avatar=document.querySelector('header img');if(avatar)avatar.src='../avatar/pose-'+n+'.jpg'}
 const localGuide=JaflaLocalGuide.mount({host:document.querySelector('main'),kind:lessonId,rows:liveSource?liveGuideRows:(J15Slides[lessonId]||[]).map(r=>({title:r.title,protected:r.protected,body:[r.focus,J15Models[r.model]?.explain,J15Models[r.model]?.summary,r.support?.explain,r.support?.summary].join(' ')})),getIndex:()=>current?.index??-1,ready:()=>!!current,request:index=>send('j15-guide-nav',{index}),display:(i,m)=>show(liveSource?'explain':m==='practice'?'practice':m==='summary'?'summary':'explain'),openLesson:()=>send('j15-view-slide'),face:setFace});
+questionReady(!!current);
 send('j15-ready');
 
 let heightQueued=false,lastPanelHeight=0;
