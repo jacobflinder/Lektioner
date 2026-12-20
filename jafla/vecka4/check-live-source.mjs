@@ -100,7 +100,7 @@ try{
  const mutationRoute=new RegExp(mutationPath.replace(/[.*+?^${}()|[\]\\]/gu,'\\$&')+'(?:index\\.html)?(?:\\?.*)?$','u');
  await page.route(mutationRoute,async route=>{const response=await route.fetch();const body=(await response.text()).replace('Talföljder','TalföljdeR');await route.fulfill({response,body})});
  await page.goto(origin+mutationPath,{waitUntil:'domcontentloaded'});
- await page.locator('#j15-source-status').waitFor({state:'visible',timeout:8000});
+ await page.locator('#j15-source-status').filter({hasText:'Jafla behöver uppdateras'}).waitFor({state:'visible',timeout:8000});
  assert.ok(await page.locator('#j15-open').isDisabled(),'A changed lesson source must disable stale Jafla help');
  await page.unroute(mutationRoute);
  console.log('PASS changed lesson source disables stale Jafla help');
