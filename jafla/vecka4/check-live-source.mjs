@@ -33,7 +33,10 @@ try{
   const panel=page.frameLocator('#j15-dialog iframe');
   const input=panel.locator('#jafla-free-question');
   await input.waitFor({state:'visible'});
-  await panel.locator('#jafla-free-question:not(:disabled)').waitFor({state:'visible',timeout:8000});
+  try{await panel.locator('#jafla-free-question:not(:disabled)').waitFor({state:'visible',timeout:8000});}catch(error){
+   const diagnostic={path,target,context:await panel.locator('#context').textContent().catch(()=>null),panelText:await panel.locator('body').textContent().catch(()=>null),questionDisabled:await input.isDisabled().catch(()=>null),activeTitle:await page.locator('.slide.active h1,.slide.active h2,.slide.active h3').first().textContent().catch(()=>null),slideCount:await page.locator('.slide').count(),loaderCount:await page.locator('script[data-jafla-source-help]').count()};
+   console.error('Jafla readiness diagnostic',JSON.stringify(diagnostic));throw error;
+  }
   await input.fill(target.title);
   await panel.getByRole('button',{name:'Hitta förklaring'}).click();
   const explanation=panel.locator('.jafla-source-explanation');
