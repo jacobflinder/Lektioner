@@ -48,6 +48,24 @@
         "path": "fy2/kapitel-2/ljudvagor-och-staende-vag-i-pipa/index.html",
         "sha256": "baa1d3f6336deb8127a50e6fdf40a54db4864aa6b54208c4a0b7f197eede33a6"
       }
+    ],
+    "refraction-huygens": [
+      {
+        "path": "fy2/kapitel-2/brytningslagen-och-huygens-princip/index.html",
+        "sha256": "7b5fda8928d61983c2f71e3db6059b65556452e6be0453bd14133c25b94f4461"
+      }
+    ],
+    "wave-interference": [
+      {
+        "path": "fy2/kapitel-2/vagor-och-interferens/index.html",
+        "sha256": "4107888cafa9b3a1149ad39763911e67cab4a8d753e2e756cf12b4262e4d447f"
+      }
+    ],
+    "wave-review": [
+      {
+        "path": "fy2/kapitel-2/vagor-aterblick/index.html",
+        "sha256": "2fd50af2638134e6c91142bc2c877b378a78a30b80421b9b5467b58700d38fe9"
+      }
     ]
   }
 }

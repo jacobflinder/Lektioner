@@ -18,7 +18,7 @@
 | 4 | Begreppen egenfrekvens, tvångssvängning och resonans från lärarens genomgång. | Begreppen kopplas till energiöverföring och dämpning. |
 | 5 | Sambandet mellan drivfrekvens, resonans och dämpning. | En tillagd kvalitativ modell gör det möjligt att förutsäga och sedan jämföra responsen. |
 | 6 | Bokfrågan om vad som påverkar en pendels period; matematisk pendel och småvinkelmodellen. | Figuren visar längd, vinkel och krafter. Härledningen från återförande kraft till periodformeln klickas fram. |
-| 7 | Lärarens gungaexempel: längd 3,2 m; beräkna tiden mellan knuffar efter 2, 3 och 4 perioder. Motsvarar uppgift 166 i den nya boken. | Alla givna värden står i figuren. Beräkningen visas steg för steg intill figuren. |
+| 7 | Lärarens gungaexempel: längd 3,2 m; beräkna tiden mellan knuffar efter 2, 3 och 4 perioder. Motsvarar uppgift 166 i den nya boken. | Varje periodprodukt visas på en egen formelrad så lösningen är läsbar även på smala skärmar. |
 | 8 | Fysisk pendel; uppgift 164 jämför arm och stav, uppgift 169 låter eleverna tolka mätdata. | En stav som svänger kring ena änden jämförs med en matematisk pendel. Eleverna använder bokens data för verkliga kroppar. |
 | 9 | Uppgift 164–169 och lärarens kunskapskontroll. | Elevriktade instruktioner. Koden 57GYEP anges som Kunskapsmatrisen. |
 | 10 | Lektionsåterblick och mål–uppgift-koppling. | Samma tre mål återkommer med uppgifterna 168; 165–167; 164 och 169. |

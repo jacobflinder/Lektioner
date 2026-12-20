@@ -13,7 +13,10 @@ const lessons = [
   { slug: 'harmoniska-svangningar-fortsattning', first: 'Harmoniska svängningar fortsätter', book: 'Arbeta vidare i boken', practice: 8 },
   { slug: 'pendlar-och-resonans', first: 'Pendlar och resonans', book: 'Arbeta vidare i boken', practice: 8 },
   { slug: 'vagrorelser-och-staende-vag-i-strang', first: 'Vågrörelser och stående våg i sträng', book: 'Arbeta vidare i boken', practice: 6 },
-  { slug: 'ljudvagor-och-staende-vag-i-pipa', first: 'Ljudvågor och stående våg i pipa', book: 'Arbeta vidare i boken', practice: 6 }
+  { slug: 'ljudvagor-och-staende-vag-i-pipa', first: 'Ljudvågor och stående våg i pipa', book: 'Arbeta vidare i boken', practice: 6 },
+  { slug: 'brytningslagen-och-huygens-princip', first: 'Ljud, brytningslagen och Huygens princip', book: 'Arbeta vidare i boken', practice: 6 },
+  { slug: 'vagor-och-interferens', first: 'Vågor och interferens', book: 'Arbeta vidare i boken', practice: 5 },
+  { slug: 'vagor-aterblick', first: 'Vågor och återkoppling på veckokollen', book: 'Arbeta vidare i boken', practice: 5 }
 ];
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.mjs': 'application/javascript', '.css': 'text/css', '.jpg': 'image/jpeg', '.json': 'application/json' };
 const server = http.createServer(async (request, response) => {

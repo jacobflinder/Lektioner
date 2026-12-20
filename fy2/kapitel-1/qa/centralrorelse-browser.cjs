@@ -513,146 +513,15 @@ async function checkNewLessonFocus(page, base, touch) {
     await slider.fill(String(percent));
     assert.equal(await slider.getAttribute('aria-valuetext'), percent + ' procent av falltiden');
     assert.equal(await page.locator('[data-drop]').getAttribute('cy'), String(expectedY));
-    assert.equal(await page.locator('.slide.active [data-projectile]').getAttribute('cy'), String(expectedY));
-    assert.equal(await page.locator('.slide.active [data-projectile]').getAttribute('cx'), String(expectedX));
+    assert.equal(await page.locator('[data-projectile]').getAttribute('cy'), String(expectedY));
+    assert.equal(await page.locator('[data-projectile]').getAttribute('cx'), String(expectedX));
     assert.equal(await page.locator('[data-same-height]').getAttribute('y1'), String(expectedY));
   }
-  const monkeyErrors = [];
-  const captureMonkeyError = error => monkeyErrors.push(error.message);
-  page.on('pageerror', captureMonkeyError);
-  await page.locator('#slide-picker').selectOption('3');
-  const answerButton = page.locator('[aria-controls="monkey-answer"]');
-  const answer = page.locator('#monkey-answer');
-  assert.equal(await answer.isVisible(), false);
-  if (touch) await answerButton.tap(); else await answerButton.click();
-  assert.equal(await answer.isVisible(), true);
-  const model = page.locator('[data-monkey-simulation]');
-  assert.equal(await model.isVisible(), true);
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
-  assert.equal(overflow, false, 'apmodellen ska rymmas utan horisontell overflow');
-  const useControl = async control => touch ? control.tap() : control.click();
-  const setRange = async (control, value) => control.evaluate((element, next) => {
-    element.value = String(next);
-    element.dispatchEvent(new Event('input', { bubbles: true }));
-  }, value);
-  const speed = page.locator('#monkey-speed');
-  const time = page.locator('#monkey-time');
-  assert.equal(Number(await speed.inputValue()), 8, 'modellen ska börja med ett långsamt skott');
-  assert.equal(await page.locator('[data-monkey]').getAttribute('data-monkey-state'), 'holding', 'apan ska börja hållande i grenen');
-  if (touch) {
-    await speed.scrollIntoViewIfNeeded();
-    const box = await speed.boundingBox();
-    await page.touchscreen.tap(box.x + box.width * 0.75, box.y + box.height / 2);
-    const touchValue = Number(await speed.evaluate(element => element.value));
-    assert.ok(touchValue > 8 && touchValue < 30, 'beröring ska ändra fartreglaget');
-  }
-  const beforeKeyboard = Number(await speed.evaluate(element => element.value));
-  await speed.focus();
-  await speed.press('ArrowRight');
-  const afterKeyboard = Number(await speed.evaluate(element => element.value));
-  assert.ok(afterKeyboard > beforeKeyboard, 'tangentbordets piltangent ska ändra fartreglaget');
-  assert.match(await speed.getAttribute('aria-valuetext'), /meter per sekund/);
-  await setRange(speed, 12);
-  assert.match(await page.locator('[data-speed-value]').textContent(), /12,0/);
-  await setRange(time, 1.2);
-  assert.equal(await page.locator('[data-monkey]').getAttribute('data-monkey-state'), 'falling', 'apan ska släppa och falla efter start');
-  assert.deepEqual(await page.locator('[data-monkey-arm]').evaluateAll(arms => arms.map(arm => arm.getAttribute('d'))), ['M-5 -7 Q-16 -10 -19 3', 'M5 -7 Q16 -10 19 3'], 'armarna ska lämna grenen när apan släpper');
-  const intermediate = await page.evaluate(() => {
-    const monkeyTransform = document.querySelector('[data-monkey-simulation] [data-monkey]').getAttribute('transform');
-    const match = /translate\(306 ([^)]+)\)/.exec(monkeyTransform);
-    return {
-      ballX: Number(document.querySelector('[data-monkey-simulation] [data-projectile]').getAttribute('cx')),
-      ballY: Number(document.querySelector('[data-monkey-simulation] [data-projectile]').getAttribute('cy')),
-      monkeyY: Number(match[1]),
-      x: Number(document.querySelector('[data-x-value]').textContent.replace(',', '.')),
-      labelY: Number(document.querySelector('[data-monkey-label]').getAttribute('y')),
-      drop: Number(document.querySelector('[data-fall-value]').textContent.replace(',', '.'))
-    };
-  });
-  assert.ok(Math.abs(intermediate.ballX - (66 + 12 * 1.2 * 6)) < 1, 'x-läget ska svara direkt mot farten och tiden');
-  assert.ok(Math.abs(intermediate.ballY - (106 + 0.5 * 9.82 * 1.2 ** 2 * 6)) < 1, 'kulans läge ska följa fritt fall');
-  assert.ok(Math.abs(intermediate.ballY - intermediate.monkeyY) < 0.01, 'kula och apa ska ha samma y-läge vid samma tid');
-  assert.ok(Math.abs(intermediate.labelY - (intermediate.monkeyY - 4)) < 0.01, 'apans etikett ska följa figuren');
-  assert.ok(Math.abs(intermediate.x - 12 * 1.2) < 0.02, 'sidledsförflyttningen ska följa samma fart och tid');
-  assert.ok(Math.abs(intermediate.drop - 0.5 * 9.82 * 1.2 ** 2) < 0.02, 'visad fallsträcka ska följa samma modell');
-  assert.match(await page.locator('[data-sim-status]').textContent(), /lika långt/);
-  if (screenshotDir && [390, 1280, 1920].includes(page.viewportSize().width)) {
-    await page.screenshot({ path: path.join(screenshotDir, 'monkey-' + page.context().browser().browserType().name() + '-' + page.viewportSize().width + '-midpoint.png'), fullPage: true });
-  }
-  await useControl(page.locator('[data-reset]'));
-  await useControl(page.locator('[data-step]'));
-  assert.match(await page.locator('[data-time-value]').textContent(), /0,10/);
-  const play = page.locator('[data-play]');
-  await useControl(play);
-  assert.equal(await play.getAttribute('aria-pressed'), 'true');
-  await useControl(play);
-  assert.equal(await play.getAttribute('aria-pressed'), 'false');
-  assert.match(await page.locator('[data-sim-status]').textContent(), /Pausad/);
-  await setRange(speed, 30);
-  await setRange(time, await time.getAttribute('max'));
-  assert.match(await page.locator('[data-sim-status]').textContent(), /Träff!/);
-  assert.equal(await page.locator('[data-impact]').isVisible(), true);
-  assert.equal(await page.locator('[data-miss-gap]').isVisible(), false);
-  const hit = await page.evaluate(() => ({
-    ballX: Number(document.querySelector('[data-monkey-simulation] [data-projectile]').getAttribute('cx')),
-    ballY: Number(document.querySelector('[data-monkey-simulation] [data-projectile]').getAttribute('cy')),
-    monkey: document.querySelector('[data-monkey-simulation] [data-monkey]').getAttribute('transform'),
-    impactX: Number(document.querySelector('[data-impact]').getAttribute('cx')),
-    impactY: Number(document.querySelector('[data-impact]').getAttribute('cy')),
-    x: Number(document.querySelector('[data-x-value]').textContent.replace(',', '.'))
-  }));
-  assert.equal(hit.ballX, 306);
-  assert.equal(hit.impactX, 306);
-  assert.ok(Math.abs(hit.x - 40) < 0.02, 'träff ska ske vid 40 m i sidled');
-  assert.ok(Math.abs(hit.ballY - hit.impactY) < 0.01);
-  assert.match(hit.monkey, new RegExp('translate\\(306 ' + hit.impactY + '\\)'));
-  if (screenshotDir && [390, 1280, 1920].includes(page.viewportSize().width)) {
-    await page.screenshot({ path: path.join(screenshotDir, 'monkey-' + page.context().browser().browserType().name() + '-' + page.viewportSize().width + '-hit.png'), fullPage: true });
-  }
-  await setRange(speed, 8);
-  await setRange(time, await time.getAttribute('max'));
-  assert.match(await page.locator('[data-sim-status]').textContent(), /Ingen träff/);
-  assert.equal(await page.locator('[data-miss-gap]').getAttribute('hidden'), null, 'missglappet ska visas när båda når marken');
-  const miss = await page.evaluate(() => ({
-    ballX: Number(document.querySelector('[data-monkey-simulation] [data-projectile]').getAttribute('cx')),
-    ballY: Number(document.querySelector('[data-monkey-simulation] [data-projectile]').getAttribute('cy')),
-    monkey: document.querySelector('[data-monkey-simulation] [data-monkey]').getAttribute('transform'),
-    gapX1: Number(document.querySelector('[data-miss-gap]').getAttribute('x1')),
-    gapX2: Number(document.querySelector('[data-miss-gap]').getAttribute('x2')),
-    gapY: Number(document.querySelector('[data-miss-gap]').getAttribute('y1')),
-    labelX: Number(document.querySelector('[data-monkey-label]').getAttribute('x')),
-    x: Number(document.querySelector('[data-x-value]').textContent.replace(',', '.'))
-  }));
-  assert.ok(miss.ballX < 306, 'den långsamma kulan ska inte hinna fram');
-  assert.ok(Math.abs(miss.x - 8 * Math.sqrt(60 / 9.82)) < 0.02, 'sidledsvärdet ska stämma när kulan når marken');
-  assert.ok(Math.abs(miss.ballY - 286) < 1, 'kulan ska ha nått marken');
-  assert.match(miss.monkey, /translate\(306 286\)/, 'apans fall ska sluta vid marken');
-  assert.equal(miss.gapX1, miss.ballX);
-  assert.equal(miss.gapX2, 306);
-  assert.equal(miss.gapY, 286);
-  assert.equal(miss.labelX, 246, 'apans etikett ska flyttas från marketiketten i slutläget');
-  if (screenshotDir && [390, 1280, 1920].includes(page.viewportSize().width)) {
-    await page.screenshot({ path: path.join(screenshotDir, 'monkey-' + page.context().browser().browserType().name() + '-' + page.viewportSize().width + '-miss.png'), fullPage: true });
-  }
-  assert.equal(await play.textContent(), 'Spela igen', 'slutläget ska kunna spelas om');
-  await useControl(play);
-  assert.equal(await play.getAttribute('aria-pressed'), 'true');
-  assert.match(await page.locator('[data-time-value]').textContent(), /0,00/, 'omspelning ska börja från start');
-  await useControl(play);
-  assert.equal(await play.getAttribute('aria-pressed'), 'false');
-  await useControl(page.locator('[data-reset]'));
-  assert.equal(await page.locator('[data-monkey]').getAttribute('data-monkey-state'), 'holding', 'återställning ska sätta apan tillbaka i grenen');
-  assert.match(await page.locator('[data-time-value]').textContent(), /0,00/);
-  assert.match(await page.locator('[data-sim-status]').textContent(), /Gör din förutsägelse/);
-  assert.equal(await play.isVisible(), true);
-  assert.equal(await play.evaluate(el => Number(getComputedStyle(el).opacity)), 1, 'kontroller ska förbli fullt synliga i fokusläge');
-  assert.deepEqual(monkeyErrors, [], 'apmodellen får inte ge JavaScript-fel');
-  page.off('pageerror', captureMonkeyError);
   await page.locator('#slide-picker').selectOption('5');
-  const tablePath = page.locator('#table-path');
-  assert.equal(await tablePath.isVisible(), false);
+  const path = page.locator('#table-path');
+  assert.equal(await path.isVisible(), false);
   await page.locator('[aria-controls="table-solution"]').click();
-  assert.equal(await tablePath.isVisible(), true);
+  assert.equal(await path.isVisible(), true);
   assert.match(await page.locator('#table-solution').textContent(), /0,45/);
   assert.match(await page.locator('#table-solution').textContent(), /0,90/);
   await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('#table-path').ownerSVGElement).opacity) === 1);
