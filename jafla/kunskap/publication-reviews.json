@@ -332,6 +332,18 @@
       ],
       "note": "Innehållet granskades mot lärarens underlag, den nya bokens uppgiftsurval och källkartan. Kortet sammanfattar metod; inga quizsvar eller bokfacit tillförs. Lärarens slutliga godkännande inväntas.",
       "coverage": "Täcker ljudvåg, rörens öppna/stängda ändvillkor, nod/buk, resonansfrekvenser, inbäddad ljuddemo och bokuppgifter."
+    },
+    "fy2/kapitel-1/vertikalt-och-horisontellt-kast/index.html": {
+      "kind": "content",
+      "sourceDigest": "eb0de8cd7414771a17781c2e68dbb9242226cf13959f6deb8b6f5f0c4c9fe24c",
+      "cardIds": [
+        "fy2-fallande-apa",
+        "fy2-horizontal-kast",
+        "fy2-kast-fran-bord",
+        "fy2-vertical-kast"
+      ],
+      "note": "Originallektionen är källgranskad vid skapandet, enligt lärarens bekräftelse. Tillägget följer bild 4: apan släpper när kulan skjuts vågrätt; fart och tid styr rörelsen och det gemensamma fallet. Övrig lektionsmetod, bordsexempel, mål och bokuppgifter är oförändrade.",
+      "coverage": "Källkartan täcker lektionens vertikala rörelse, samma tid i x-led och y-led, apan som släpper taget, bordsexemplet med y-led före x-led samt mål och bokuppgifter. Fyra kort sammanfattar dessa moment."
     }
   },
   "shared": {
@@ -379,6 +391,27 @@
       "kind": "technical-only",
       "sourceDigest": "9469cdf347670e70edea5eca38859e91e67d336e8e95be6f46600919298db6c3",
       "note": "Riktade webbläsarkontroller för Fy2 kapitel 2, Jafla, MathML, figurer, disclosure och filvisning. Endast testkod; inget lektionsinnehåll eller elevsvar ändras."
+    },
+    "fy2/kapitel-1/qa/centralrorelse-browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "43e330819e295c01c76d0f104bda7f7c1775a07ba92a81c68c54242dcc63486e",
+      "note": "Endast kapitel-1-browserkontroll. Nya assertions täcker apans släpp, fallrörelse och återställning; ingen elevtext eller beräkning kommer från testfilen."
+    },
+    "fy2/kapitel-1/vertikalt-och-horisontellt-kast/fallmodell.css": {
+      "kind": "technical-only",
+      "sourceDigest": "1b17d06231c857b3b0166268abe82f2094541497d61db9b9edd97fc678e47982",
+      "note": "Lokal CSS för apmodellen: figurlayout, reglage och responsiv ombrytning. CSS ändrar inga fysikaliska samband eller elevsvar."
+    },
+    "fy2/kapitel-1/vertikalt-och-horisontellt-kast/fallmodell.js": {
+      "kind": "content",
+      "sourceDigest": "1f01ee520a16b94c2f61f3cde7cbba826167b987d4fee3f07fa01632e01b67ff",
+      "note": "Lokal modellkod för lektionens apdemo. Synkroniserar kula, apa, gemensam fallsträcka, fart, tid samt träff/miss; innehållet påverkar endast den registrerade lektionen.",
+      "affectedLessons": [
+        "fy2/kapitel-1/vertikalt-och-horisontellt-kast/index.html"
+      ],
+      "reviewedLessons": [
+        "fy2/kapitel-1/vertikalt-och-horisontellt-kast/index.html"
+      ]
     }
   },
   "exclusions": {
