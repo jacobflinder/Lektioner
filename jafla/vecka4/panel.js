@@ -8,6 +8,7 @@ const messageTarget=location.protocol==='file:'?'*':origin;
 const shownTasks=new Set(),practiceViews=new Map();
 const send=(type,extra={})=>{if(parent!==window)parent.postMessage({type,...extra},messageTarget)};
 function text(tag,value){const el=document.createElement(tag);if(tag==='p')el.innerHTML=value;else el.textContent=value;return el}
+function plain(tag,value){const el=document.createElement(tag);el.textContent=value;return el}
 function math(value){if(!value)return null;const el=document.createElement('div');el.className='math-lines';el.innerHTML=value;return el}
 function clear(){viewGeneration++;frame=null;$('practice-host').hidden=true;for(const entry of practiceViews.values())entry.view.hidden=true;$('message').replaceChildren();for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode))}
 function renderQuestionBank(row){
@@ -15,7 +16,7 @@ function renderQuestionBank(row){
  if(!Array.isArray(row.questions)||!row.questions.length)return;
  host.hidden=false;
  host.append(text('h2',row.workLabel?'Stöd i eget arbete':'Frågor till den här bilden'));
- if(row.workLabel)host.append(text('p',row.workLabel));
+ if(row.workLabel)host.append(plain('p',row.workLabel));
  const list=document.createElement('div');list.className='jafla-slide-question-list';
  row.questions.forEach((question,i)=>{
   const button=text('button',(row.questions.length>1?'Fråga '+(i+1)+' · ':'')+(question.label||'Visa frågan'));
@@ -36,7 +37,7 @@ function setContext(index,reset=false,title=null,count=null,rows=null){
   }
  }
  const rowsNow=liveSource?(globalThis.J15LiveSlides?.[lessonId]||null):J15Slides[lessonId],sourceRow=rowsNow?.[index];
- const norm=s=>typeof s==='string'?s.replace(/\\s+/g,' ').trim():'';
+ const norm=s=>typeof s==='string'?s.replace(/\s+/g,' ').trim():'';
  const aligned=!liveSource||(Array.isArray(rowsNow)&&sourceRows.length===rowsNow.length&&norm(sourceRows[index]?.title)===norm(sourceRow?.title));
  if(!sourceRow||count!==rowsNow.length||norm(title)!==norm(sourceRow.title)||!aligned){
   current=null;mode=null;questionReady(false);practiceViews.clear();$('practice-host').replaceChildren();const questionHost=$('slide-questions');if(questionHost){questionHost.replaceChildren();questionHost.hidden=true}clear();$('context').textContent='Hjälpen behöver uppdateras för den här bilden.';$('guard').hidden=true;for(const b of document.querySelectorAll('[data-mode]'))b.disabled=true;$('message').append(text('p','Fortsätt med lektionsmaterialet. Den här bildens Jafla-frågor behöver kontrolleras.'));return;
@@ -58,14 +59,14 @@ function mountPractice(kind,model){
  if(model.topic===null){
   const exercise=row.worked||row.questions?.[0];
   if(!exercise){view.append(text('p',model.challenge||'Välj en fråga från den här bilden.'));return}
-  if(exercise.label)view.append(text('p',exercise.label));
-  view.append(text('p',exercise.prompt||model.challenge||'Lös uppgiften.'));
+  if(exercise.label)view.append(plain('p',exercise.label));
+  view.append(plain('p',exercise.prompt||model.challenge||'Lös uppgiften.'));
   const label=text('label',(kind==='test'||exercise.requiresAttempt)?'Skriv ditt eget första försök innan du visar lösningen.':'Skriv ett första steg om du vill.'),input=document.createElement('textarea');input.setAttribute('aria-label','Mitt första lösningsförsök');label.append(input);view.append(label);
   const stages=document.createElement('div');stages.className='stages';view.append(stages);
   const button=text('button','Visa första steget');button.type='button';let index=0;
   const locked=kind==='test'||exercise.requiresAttempt;button.disabled=locked;
   if(locked)input.addEventListener('input',()=>{button.disabled=!input.value.trim()});
-  button.onclick=()=>{if(index<exercise.steps.length){stages.append(text('p','Steg '+(index+1)+': '+exercise.steps[index]));index++;button.disabled=index===exercise.steps.length;button.textContent=button.disabled?'Alla lösningssteg visas':'Visa nästa steg'}};
+  button.onclick=()=>{if(index<exercise.steps.length){stages.append(plain('p','Steg '+(index+1)+': '+exercise.steps[index]));index++;button.disabled=index===exercise.steps.length;button.textContent=button.disabled?'Alla lösningssteg visas':'Visa nästa steg'}};
   view.append(button);return;
  }
  let version=kind==='example'?0:++serial;
@@ -78,14 +79,14 @@ function mountPractice(kind,model){
 function showSlideQuestion(question){
  if(!current||current.protected&&!question.requiresAttempt)return;
  mode='question';clear();setFace(1);const out=$('message');
- out.append(text('h2',question.label||'Fråga till bilden'));sourceFigure();out.append(text('p',question.prompt||'Förklara innehållet på bilden.'));
+ out.append(text('h2',question.label||'Fråga till bilden'));sourceFigure();out.append(plain('p',question.prompt||'Förklara innehållet på bilden.'));
  const stages=document.createElement('div');stages.className='stages';out.append(stages);
  const button=text('button','Visa första steget');button.type='button';let index=0;
  if(question.requiresAttempt){
   const label=text('label','Skriv ditt eget försök innan du öppnar lösningen.'),input=document.createElement('textarea');input.setAttribute('aria-label','Mitt första försök');label.append(input);out.append(label);button.disabled=true;
   input.addEventListener('input',()=>{button.disabled=!input.value.trim()});
  }
- button.onclick=()=>{if(index<question.steps.length){stages.append(text('p','Steg '+(index+1)+': '+question.steps[index]));index++;button.disabled=index===question.steps.length;button.textContent=button.disabled?'Alla lösningssteg visas':'Visa nästa steg'}};
+ button.onclick=()=>{if(index<question.steps.length){stages.append(plain('p','Steg '+(index+1)+': '+question.steps[index]));index++;button.disabled=index===question.steps.length;button.textContent=button.disabled?'Alla lösningssteg visas':'Visa nästa steg'}};
  out.append(button);
 }
 function sourceFigure(){const fig=document.createElement('div');fig.id='source-figure';fig.hidden=true;$('message').insertBefore(fig,$('message').querySelector('h2')?.nextSibling||null);send('j15-request-figure',{index:current.index,generation:viewGeneration})}
