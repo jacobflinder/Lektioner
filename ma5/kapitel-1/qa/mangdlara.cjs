@@ -167,7 +167,8 @@ async function run() {
       for (const [width, height] of sizes) {
         const page = await browser.newPage({ viewport: { width, height }, hasTouch: width < 800 });
         const errors = [];
-        page.on('pageerror', error => errors.push(error.message));
+        const pageErrorStacks = [];
+        page.on('pageerror', error => { errors.push(error.message); if (pageErrorStacks.length < 3) pageErrorStacks.push(error.stack || error.message); });
         page.on('requestfailed', req => errors.push(req.url() + ': ' + req.failure()?.errorText));
         const lesson = pathToFileURL(path.resolve(__dirname, '..', chapter.slug, 'index.html'));
         await page.goto(lesson.href);
@@ -194,6 +195,7 @@ async function run() {
           const prefix = path.join(screenshots, `${chapter.slug}-${width}-${classroom ? 'classroom' : 'standard'}`);
           for (const id of ids) await inspectSlide(page, prefix, id, width, height, classroom);
         }
+        if (pageErrorStacks.length) console.error('Ma5 page error stacks:', pageErrorStacks.join('\n---\n'));
         assert.deepEqual(errors, []);
         await page.close();
         console.log(`${chapter.slug}: ${width} × ${height} godkänd`);
