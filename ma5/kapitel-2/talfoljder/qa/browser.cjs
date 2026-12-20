@@ -106,8 +106,14 @@ async function testModels(page,slug){
     const lessonMath=await page.locator(proof?'#motivering-summa .seq-math math[display="block"]':'#formel > .seq-math math[display="block"]').evaluateAll(ms=>ms.map(m=>m.textContent));
     assert.deepEqual(inlineMath,proof?lessonMath:[lessonMath[1]]);
     if(i===3){assert.equal(await page.locator('#motivering-summa math[data-del20-notation][aria-label="k ≠ 1"]').count(),1);const plan=await browser.newPage({viewport:{width:w,height:h}});try{await plan.goto(planUrl+'#v2027-11');const condition=plan.locator('#pass-2027-11-4 .assessment-topic').nth(3).locator('math[aria-label="k ≠ 1"]');assert.equal(await condition.count(),1);assert.equal(await condition.textContent(),'k≠1');assert.equal(await page.locator('#motivering-summa math[data-del20-notation][aria-label="k ≠ 1"]').textContent(),await condition.textContent());}finally{await plan.close()}}
-    const viewport=await page.evaluate(()=>({width:window.innerWidth,scrollWidth:document.documentElement.scrollWidth}));
-    assert.equal(viewport.scrollWidth>viewport.width+1,false,link+' opened lesson overflowed at '+viewport.width+' px (scrollWidth '+viewport.scrollWidth+')');
+    const viewport=await page.evaluate(()=>({
+     width:window.innerWidth,scrollWidth:document.documentElement.scrollWidth,
+     overflow:[...document.querySelectorAll('body *')].map(element=>{
+      const rect=element.getBoundingClientRect(),style=getComputedStyle(element);
+      return {tag:element.tagName.toLowerCase(),id:element.id||null,className:typeof element.className==='string'?element.className:null,left:Math.round(rect.left),right:Math.round(rect.right),width:Math.round(rect.width),position:style.position,text:(element.innerText||'').replace(/\s+/gu,' ').slice(0,100)};
+     }).filter(element=>element.width>0&&element.right>innerWidth+2&&element.left<innerWidth-1).sort((a,b)=>b.right-a.right).slice(0,12)
+    }));
+    assert.equal(viewport.scrollWidth>viewport.width+1,false,link+' opened lesson overflowed at '+viewport.width+' px (scrollWidth '+viewport.scrollWidth+'); elements='+JSON.stringify(viewport.overflow));
    }
    assert.deepEqual(errors,[]);await page.close();
   }

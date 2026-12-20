@@ -80,9 +80,17 @@ try{
    await panel.getByRole('button',{name:'Hitta förklaring'}).click();
    const explanation=panel.locator('.jafla-source-explanation');
    try{await explanation.waitFor({state:'visible',timeout:8000});}catch(error){const feedback=await panel.locator('.jafla-query-results').textContent().catch(()=>'<no results>');const context=await panel.locator('#context').textContent().catch(()=>'<no context>');const active=await page.locator('.slide.active h1').textContent().catch(()=>'<no active slide>');console.error('Jafla live-source diagnostic',JSON.stringify({path,target,feedback,context,active}));throw error;}
+   const queryResults=panel.locator('.jafla-query-results');
+   const candidateTexts=await queryResults.locator('button').evaluateAll(buttons=>buttons.map(button=>button.textContent.trim()));
+   const candidateIndex=candidateTexts.findIndex(text=>/^Bild \d+ ·/u.test(text)&&text.endsWith(' · '+target.title));
+   if(candidateIndex>=0)await queryResults.locator('button').nth(candidateIndex).click();
+   await page.waitForFunction(({targetTitle})=>{
+    const iframe=document.querySelector('#j15-dialog iframe');
+    return iframe?.contentDocument?.querySelector('.jafla-source-explanation h3')?.textContent.trim()===targetTitle;
+   },{targetTitle:target.title},{timeout:5000});
    const shown=await explanation.textContent();
    assert.ok(shown&&shown.trim().length>10,'No lesson-specific explanation for '+path);
-   assert.ok(shown.includes(target.title),'Explanation did not come from the selected lesson slide for '+path);
+   assert.ok(shown.includes(target.title),'Explanation did not come from the selected lesson slide for '+path+': '+JSON.stringify({target,shown,context:await panel.locator('#context').textContent()}));
   }
   const image=panel.locator('#source-figure img');await image.waitFor({state:'visible',timeout:5000});assert.ok(await image.evaluate(el=>el.complete&&el.naturalWidth>0),'Lesson picture did not render for '+path);
   const inputWidth=await input.evaluate(el=>({right:el.getBoundingClientRect().right,width:el.getBoundingClientRect().width,viewport:innerWidth}));
