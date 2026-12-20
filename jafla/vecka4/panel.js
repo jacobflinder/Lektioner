@@ -31,7 +31,7 @@ function setContext(index,reset=false,title=null,count=null,rows=null){
    sourceRows=next;sourceSignature=signature;
    const authored=globalThis.J15LiveSlides?.[lessonId]||[];
    liveGuideRows.splice(0,liveGuideRows.length,...sourceRows.map((r,i)=>{
-    const a=authored[i];return {title:r.title,protected:a?.protected===true||r.protected===true,body:[r.body,a?.focus,...(a?.questions||[]).flatMap(q=>[q.prompt,...q.steps]),a?.worked?.prompt,...(a?.worked?.steps||[])].filter(Boolean).join(' ')};
+    const a=authored[i];return {title:r.title.replace(/\bSocrative\b/giu,'klassfråga'),protected:a?.protected===true||r.protected===true,body:[r.body,a?.focus,...(a?.questions||[]).flatMap(q=>[q.prompt,...q.steps]),a?.worked?.prompt,...(a?.worked?.steps||[])].filter(Boolean).join(' ')};
    }));
   }
  }
