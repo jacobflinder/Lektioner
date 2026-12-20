@@ -254,6 +254,51 @@ const J15Models = {
       "Placera förskjutningsbuk mitt i öppningen och nod vid väggen.",
       "Räkna vilka kvarts- eller halva våglängder som ryms."
     ]
+  },
+  "refraction": {
+    "summary": "Vid en gräns mellan medier ändras vågens hastighet och våglängd, men frekvensen består.",
+    "explain": "Vinklar mäts från normalen. Huygens konstruktion jämför sträckorna v₁Δt och v₂Δt under samma tid och ger brytningslagen.",
+    "prior": "Kunna använda v = fλ och skilja vågfront från utbredningsriktning.",
+    "topic": 0,
+    "formula": "<math display=\"block\"><mrow><mfrac><mrow><mi>sin</mi><msub><mi>α</mi><mn>1</mn></msub></mrow><mrow><mi>sin</mi><msub><mi>α</mi><mn>2</mn></msub></mrow></mfrac><mo>=</mo><mfrac><msub><mi>v</mi><mn>1</mn></msub><msub><mi>v</mi><mn>2</mn></msub></mfrac><mo>=</mo><mfrac><msub><mi>λ</mi><mn>1</mn></msub><msub><mi>λ</mi><mn>2</mn></msub></mfrac></mrow></math>",
+    "focus": "Mät vinklar från normalen. Frekvensen är samma på båda sidor av gränsen.",
+    "challenge": "Varför böjs vågen mot normalen när våghastigheten minskar?",
+    "answer": "Vågfrontens ena del hinner kortare sträcka under samma tid; den nya vågfronten vrids mot normalen.",
+    "stages": [
+      "Markera normalen och båda vinklarna.",
+      "Skriv vilka hastigheter eller våglängder som hör ihop.",
+      "Lös ut den sökta storheten och ange enheten."
+    ]
+  },
+  "interference": {
+    "summary": "För två samfasiga vågkällor avgör vägskillnaden om bidragen möts i fas eller motfas.",
+    "explain": "En hel våglängds vägskillnad ger samma fas. En udda halv våglängds vägskillnad ger motsatt fas.",
+    "prior": "Kunna känna igen vågtopp, vågdal, våglängd och två vägar till samma punkt.",
+    "topic": 0,
+    "formula": "<math display=\"block\"><mrow><mi>Δ</mi><mi>s</mi><mo>=</mo><mi>k</mi><mi>λ</mi><mspace width=\".3em\"/><mtext>maximum</mtext></mrow></math><math display=\"block\"><mrow><mi>Δ</mi><mi>s</mi><mo>=</mo><mrow><mo>(</mo><mi>k</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mi>λ</mi><mspace width=\".3em\"/><mtext>nod</mtext></mrow></math>",
+    "focus": "Fullständig utsläckning kräver lika stora vågbidrag och motsatt fas.",
+    "challenge": "Varför kan en punkt ha svagt utslag trots att båda vågorna var för sig är starka?",
+    "answer": "Om bidragen når punkten i motfas tar deras förskjutningar ut varandra.",
+    "stages": [
+      "Mät båda vägarna till samma punkt.",
+      "Beräkna vägskillnaden som positivt avstånd.",
+      "Jämför vägskillnaden med våglängden."
+    ]
+  },
+  "waveReview": {
+    "summary": "Vågsambandet, brytningslagen och vägskillnad ger olika sätt att analysera mekaniska vågor.",
+    "explain": "Skriv ut vad som är känt och vad som söks innan du väljer samband. Kontrollera enheten och tolkningen av svaret.",
+    "prior": "Kunna använda v = fλ och känna igen nod och maximum.",
+    "topic": 0,
+    "formula": "<math display=\"block\"><mrow><mi>v</mi><mo>=</mo><mi>f</mi><mi>λ</mi></mrow></math>",
+    "focus": "Håll isär vågens utbredningshastighet och partiklarnas svängningsrörelse.",
+    "challenge": "Hur märker du att ett svar är orimligt innan du lämnar in det?",
+    "answer": "Jämför storlek och enhet med sambandet och med vad som ändrades i situationen.",
+    "stages": [
+      "Skriv kända storheter och sökt storhet.",
+      "Välj ett samband som kopplar dem.",
+      "Sätt in värden, ange enhet och tolka resultatet."
+    ]
   }
 };
 
@@ -640,5 +685,33 @@ const J15Slides = {
       "focus": "Återge sambandet mellan ändvillkor, vågmönster och frekvens.",
       "protected": true
     }
+  ],
+  "refraction-huygens": [
+    {"title":"Ljud, brytningslagen och Huygens princip","model":"refraction","practiceTopic":0,"focus":"Återkalla vågsambandet och förutsäg vad som ändras när vågen byter medium.","protected":false},
+    {"title":"Ljud och hörsel: orientera dig i boken","model":"wave","practiceTopic":1,"focus":"Hitta ett exempel på ljud och formulera en fråga om sidorna i boken.","protected":false},
+    {"title":"En öppning sprider vågfronten","model":"refraction","practiceTopic":2,"focus":"Koppla öppningens bredd till våglängden och förutsäg hur vågfronten sprids.","protected":false},
+    {"title":"Brytningslagen","model":"refraction","practiceTopic":0,"focus":"Mät vinklar från normalen och koppla hastigheterna i de två medierna.","protected":false},
+    {"title":"Räkna ut hastigheten i grunt vatten","model":"refraction","practiceTopic":1,"focus":"Använd period, våglängd och vinklar för att hitta hastigheten i medium två.","protected":false},
+    {"title":"Se vågor brytas och spridas","model":"refraction","practiceTopic":2,"focus":"Förutsäg riktningen innan du öppnar demonstrationen och jämför vågfronterna.","protected":false},
+    {"title":"Arbeta vidare i boken","model":"refraction","practiceTopic":0,"focus":"Träna begrepp och modeller i Jafla; lös uppgift 240–242 själv i boken.","protected":true},
+    {"title":"Vad tar du med dig?","model":"refraction","practiceTopic":0,"focus":"Återge hur hastighet, våglängd, brytning och Huygens princip hänger ihop.","protected":true}
+  ],
+  "wave-interference": [
+    {"title":"Vågor och interferens","model":"interference","practiceTopic":0,"focus":"Återkalla Huygens princip och förutsäg när två vågor förstärker varandra.","protected":false},
+    {"title":"Två källor ger ett mönster","model":"interference","practiceTopic":1,"focus":"Följ toppar och dalar från två källor som svänger i fas.","protected":false},
+    {"title":"Vägskillnaden bestämmer fasen","model":"interference","practiceTopic":0,"focus":"Beräkna skillnaden mellan sträckorna från källorna till samma punkt.","protected":false},
+    {"title":"Bestäm en nod från två vägsträckor","model":"interference","practiceTopic":2,"focus":"Använd första nodens vägskillnad för att bestämma våglängden.","protected":false},
+    {"title":"Se interferens i vågtanken","model":"interference","practiceTopic":1,"focus":"Förutsäg maximum och nodlinjer före PhET-demon och lärarens genomgång.","protected":false},
+    {"title":"Arbeta vidare i boken","model":"interference","practiceTopic":3,"focus":"Träna resonemang och beräkning i Jafla; lös uppgift 244–247 själv i boken.","protected":true},
+    {"title":"Vad tar du med dig?","model":"interference","practiceTopic":2,"focus":"Förklara superposition och koppla vägskillnad till maximum eller nod.","protected":true}
+  ],
+  "wave-review": [
+    {"title":"Vågor och återkoppling på veckokollen","model":"waveReview","practiceTopic":0,"focus":"Återkalla vägskillnad och fas från interferenslektionen innan du öppnar återblicken.","protected":false},
+    {"title":"Samma våg har samma frekvens vid gränsen","model":"refraction","practiceTopic":0,"focus":"Förutsäg vad som händer med våglängden när våghastigheten ändras.","protected":false},
+    {"title":"Räkna våghastigheten efter gränsen","model":"refraction","practiceTopic":1,"focus":"Välj brytningslag och vågsamband, sätt in SI-enheter och tolka resultatet.","protected":false},
+    {"title":"Så tolkar ni interferens","model":"interference","practiceTopic":1,"focus":"Jämför vägskillnaden med våglängden för att skilja maximum från nod.","protected":false},
+    {"title":"Räkna ut våglängden vid första noden","model":"interference","practiceTopic":2,"focus":"Använd vägskillnaden vid första noden och lös ut våglängden.","protected":false},
+    {"title":"Arbeta vidare i boken","model":"waveReview","practiceTopic":0,"focus":"Återbesök uppgift 240–242 och 244–247 i boken och redovisa metodstegen.","protected":true},
+    {"title":"Vad tar du med dig?","model":"waveReview","practiceTopic":2,"focus":"Sammanfatta vågsamband, interferensvillkor och kontroll av beräkningar.","protected":true}
   ]
 };

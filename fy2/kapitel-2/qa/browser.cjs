@@ -7,7 +7,7 @@ const { checkGeometry } = require('../../kapitel-1/qa/centralrorelse-browser.cjs
 
 const root = path.resolve(__dirname, '../../..');
 const chapter = '/fy2/kapitel-2/';
-const lessonSlugs = ['hookes-lag', 'harmoniska-svangningar-introduktion', 'harmoniska-svangningar-fortsattning', 'pendlar-och-resonans', 'vagrorelser-och-staende-vag-i-strang', 'ljudvagor-och-staende-vag-i-pipa'];
+const lessonSlugs = ['hookes-lag', 'harmoniska-svangningar-introduktion', 'harmoniska-svangningar-fortsattning', 'pendlar-och-resonans', 'vagrorelser-och-staende-vag-i-strang', 'ljudvagor-och-staende-vag-i-pipa', 'brytningslagen-och-huygens-princip', 'vagor-och-interferens', 'vagor-aterkoppling-veckokoll'];
 const screenshots = process.env.FY2_SCREENSHOTS;
 const mediaType = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css' };
 const server = http.createServer(async (request, response) => {
@@ -42,7 +42,6 @@ async function checkLesson(page, base, slug, label, failures) {
     assert.doesNotMatch(lessonText, /57GYEP.*Socrative|Socrative.*57GYEP/i);
     assert.doesNotMatch(lessonText, /station/i, 'the teacher source does not describe station rotation');
   }
-
   if (slug === 'harmoniska-svangningar-fortsattning') {
     const lessonText = await page.locator('main').textContent();
     assert.match(lessonText, /Kunskapsmatrisen, quizkod 57GYEP/);

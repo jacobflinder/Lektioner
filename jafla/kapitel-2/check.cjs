@@ -8,7 +8,7 @@ const dir = __dirname;
 const root = path.resolve(dir, '../..');
 const lessonIds = [
   'hookes-law', 'harmonic-intro', 'harmonic-continued', 'pendulum-resonance',
-  'string-standing-wave', 'pipe-standing-wave'
+  'string-standing-wave', 'pipe-standing-wave', 'refraction-huygens', 'wave-interference', 'wave-review'
 ];
 const slugs = {
   'hookes-law': 'hookes-lag',
@@ -16,7 +16,10 @@ const slugs = {
   'harmonic-continued': 'harmoniska-svangningar-fortsattning',
   'pendulum-resonance': 'pendlar-och-resonans',
   'string-standing-wave': 'vagrorelser-och-staende-vag-i-strang',
-  'pipe-standing-wave': 'ljudvagor-och-staende-vag-i-pipa'
+  'pipe-standing-wave': 'ljudvagor-och-staende-vag-i-pipa',
+  'refraction-huygens': 'brytningslagen-och-huygens-princip',
+  'wave-interference': 'vagor-och-interferens',
+  'wave-review': 'vagor-aterkoppling-veckokoll'
 };
 const context = vm.createContext({ TextEncoder });
 for (const file of ['../vecka3/math.js', '../vecka4/arithmetic.js', 'data.js', 'support.js']) {

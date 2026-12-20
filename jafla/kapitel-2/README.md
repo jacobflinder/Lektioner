@@ -1,6 +1,6 @@
 # Jafla – Fy2 kapitel 2
 
-Bildnära Jafla-stöd för samtliga sex lektionssidor i kapitel 2: Hookes lag, introduktion och fortsättning på harmoniska svängningar, pendlar och resonans, stående vågor i sträng samt stående vågor i pipa.
+Bildnära Jafla-stöd för samtliga nio lektionssidor i kapitel 2: Hookes lag, harmoniska svängningar, pendlar och resonans, stående vågor i sträng och pipa, brytningslagen, Huygens princip, interferens och återkoppling.
 
 ## Innehåll
 
@@ -9,7 +9,7 @@ Bildnära Jafla-stöd för samtliga sex lektionssidor i kapitel 2: Hookes lag, i
 - Egna räkneuppgifter har särskilda värden och facit. De återger inte bokens facit eller svar från Kunskapsmatrisens quiz.
 - Boksidorna är skyddade från uppgiftsfacit; där går det att öppna sammanfattning och förkunskaper.
 - `sources.json` binder varje lektion till den verifierade versionen av sidan och eventuell modellfil. `launcher.js` visar Jafla först när hashkontrollen stämmer.
-- Jafla fungerar även vid direkt öppning som `file://`, men då kan lektionsversionen inte verifieras. Använd GitHub Pages eller en lokal webbserver för versionskontroll.
+- Jafla är aktiv när lektionen öppnas via GitHub Pages eller en lokal webbserver. Direkt öppning som `file://` kan inte verifiera lektionsversionen.
 - Ingen saknad Jafla-logotyp eller avatarbild används i paketets gränssnitt.
 
 ## Granskning

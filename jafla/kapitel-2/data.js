@@ -1,5 +1,5 @@
 'use strict';
-/* Small independent practice set for the two new Fy2 lessons. No book or quiz answers. */
+/* Independent practice for all Fy2 chapter 2 lessons. No book or quiz answers. */
 const V4 = [
   {
     id: 'harmonic-continued', course: 'Fy2', title: 'Harmoniska svängningar fortsätter',
@@ -16,10 +16,13 @@ const V4 = [
   { id: 'hookes-law', course: 'Fy2', title: 'Hookes lag', path: 'fy2/kapitel-2/hookes-lag/', summary: 'För en ideal fjäder är kraften proportionell mot förlängningen. Lutningen i kraft–förlängningsgrafen är fjäderkonstanten.', topics: ['Fjäderkraft', 'Förlängning', 'Elastisk energi'] },
   { id: 'harmonic-intro', course: 'Fy2', title: 'Harmoniska svängningar – introduktion', path: 'fy2/kapitel-2/harmoniska-svangningar-introduktion/', summary: 'En harmonisk svängning har en återförande kraft mot jämviktsläget. Period, frekvens och fjädermodell beskriver rörelsen.', topics: ['Period från mätning', 'Frekvens från period', 'Period för fjädermassa'] },
   { id: 'string-standing-wave', course: 'Fy2', title: 'Vågrörelser och stående våg i sträng', path: 'fy2/kapitel-2/vagrorelser-och-staende-vag-i-strang/', summary: 'En stående våg på en fixerad sträng får noder vid ändarna. Endast våglängder som passar mellan ändarna ger resonans.', topics: ['Våghastighet', 'Våglängd på sträng', 'Frekvens på sträng'] },
-  { id: 'pipe-standing-wave', course: 'Fy2', title: 'Ljudvågor och stående våg i pipa', path: 'fy2/kapitel-2/ljudvagor-och-staende-vag-i-pipa/', summary: 'Pipans öppna och stängda ändar bestämmer var det finns förskjutningsbuk och nod. Det avgör tillåtna våglängder och toner.', topics: ['Öppen pipa', 'Pipa med en stängd ände', 'Övertoner i pipa'] }
+  { id: 'pipe-standing-wave', course: 'Fy2', title: 'Ljudvågor och stående våg i pipa', path: 'fy2/kapitel-2/ljudvagor-och-staende-vag-i-pipa/', summary: 'Pipans öppna och stängda ändar bestämmer var det finns förskjutningsbuk och nod. Det avgör tillåtna våglängder och toner.', topics: ['Öppen pipa', 'Pipa med en stängd ände', 'Övertoner i pipa'] },
+  { id: 'refraction-huygens', course: 'Fy2', title: 'Ljud, brytningslagen och Huygens princip', path: 'fy2/kapitel-2/brytningslagen-och-huygens-princip/', summary: 'När en våg byter medium kan hastighet och våglängd ändras medan frekvensen består. Huygens princip förklarar brytning och spridning.', topics: ['Brytningshastighet', 'Våglängd i nytt medium', 'Huygens princip och diffraktion'] },
+  { id: 'wave-interference', course: 'Fy2', title: 'Vågor och interferens', path: 'fy2/kapitel-2/vagor-och-interferens/', summary: 'Vägskillnaden mellan samfasiga vågkällor avgör om vågorna förstärker eller försvagar varandra.', topics: ['Vägskillnad', 'Konstruktiv interferens', 'Våglängd vid första nod', 'Ljudfrekvens från våglängd'] },
+  { id: 'wave-review', course: 'Fy2', title: 'Vågor och återkoppling på veckokollen', path: 'fy2/kapitel-2/vagor-aterkoppling-veckokoll/', summary: 'Öva på vågsambandet, brytning, vägskillnad och tydlig redovisning av beräkningar.', topics: ['Våghastighet', 'Första noden', 'Frekvens från våglängd'] }
 ];
 
-const chapterOrder = ['hookes-law','harmonic-intro','harmonic-continued','pendulum-resonance','string-standing-wave','pipe-standing-wave'];
+const chapterOrder = ['hookes-law','harmonic-intro','harmonic-continued','pendulum-resonance','string-standing-wave','pipe-standing-wave','refraction-huygens','wave-interference','wave-review'];
 V4.sort((a,b)=>chapterOrder.indexOf(a.id)-chapterOrder.indexOf(b.id));
 
 function task(lessonId, topic, serial = 0) {
@@ -150,6 +153,77 @@ function task(lessonId, topic, serial = 0) {
     if(topic===0){q.prompt='En pipa är öppen i båda ändar och har längden '+decimal(L)+' m. Ljudhastigheten är '+v+' m/s. Beräkna grundtonens frekvens.';q.unit='Hz';q.expected=round(v/(2*L)).toFixed(2);q.hint='Öppen pipa har förskjutningsbuk vid båda ändarna; grundtonen rymmer en halv våglängd.';q.steps=[line('Bestäm våglängden','En halv våglängd ryms i pipan.','λ₁=2L'),line('Sätt in i vågsambandet','Ljudets hastighet är v=fλ.','f=v/(2L)'),line('Beräkna','Använd meter och m/s.','f≈'+q.expected+' Hz')];return q}
     if(topic===1){q.prompt='En pipa är stängd i ena änden och öppen i den andra. Längden är '+decimal(L)+' m och ljudhastigheten '+v+' m/s. Beräkna grundtonens frekvens.';q.unit='Hz';q.expected=round(v/(4*L)).toFixed(2);q.hint='Grundtonen har en förskjutningsnod vid den stängda änden och en buk vid den öppna.';q.steps=[line('Bestäm våglängden','En fjärdedels våglängd ryms i pipan.','λ₁=4L'),line('Använd vågsambandet','Ljudets hastighet är v=fλ.','f=v/(4L)'),line('Beräkna','Använd meter och m/s.','f≈'+q.expected+' Hz')];return q}
     const f1=round(v/(2*L));q.prompt='En pipa är öppen i båda ändar och grundtonen är '+f1+' Hz. Vilken frekvens har den andra harmoniska tonen?';q.unit='Hz';q.expected=String(2*f1);q.hint='I en pipa som är öppen i båda ändar är övertonerna heltalsmultiplar av grundtonen.';q.steps=[line('Identifiera övertonen','Den andra harmoniska tonen är två gånger grundtonen.','f₂=2f₁'),line('Sätt in grundtonen','Multiplicera med två.','f₂=2·'+f1),line('Skriv svaret','Ange frekvensen i hertz.','f₂='+q.expected+' Hz')];return q;
+  }
+  if (lessonId === 'refraction-huygens') {
+    if (topic === 0) {
+      const v1 = 0.18 + 0.02 * (index % 12), alpha1 = 40, alpha2 = 25;
+      q.prompt = 'En vattenvåg har v₁ = ' + decimal(v1) + ' m/s. Den bryts från vinkeln ' + alpha1 + '° till ' + alpha2 + '° från normalen. Bestäm v₂ i m/s.';
+      q.unit = 'm/s'; q.expected = round(v1 * Math.sin(alpha2 * Math.PI / 180) / Math.sin(alpha1 * Math.PI / 180)).toFixed(2);
+      q.hint = 'Vinklarna mäts från normalen. Använd sin α₁/sin α₂ = v₁/v₂.';
+      q.steps = [line('Välj brytningslagen', 'Jämför vinklarna från normalen.', 'sin α₁/sin α₂=v₁/v₂'), line('Lös ut v₂', 'Hastigheten i medium 2 multipliceras med sin α₂/sin α₁.', 'v₂=v₁ sin α₂/sin α₁'), line('Sätt in', 'Använd m/s och grader.', 'v₂≈' + q.expected + ' m/s')];
+      return q;
+    }
+    if (topic === 1) {
+      const v2 = 0.40 + 0.03 * (index % 12), f = 1.5 + 0.2 * (index % 12);
+      q.prompt = 'I medium 2 går vågen med hastigheten ' + decimal(v2) + ' m/s. Frekvensen är ' + decimal(f) + ' Hz. Bestäm våglängden i meter.';
+      q.unit = 'm'; q.expected = round(v2 / f).toFixed(2); q.hint = 'Frekvensen ändras inte vid gränsen. I medium 2 använder du λ₂ = v₂/f.';
+      q.steps = [line('Välj vågsambandet', 'Våghastighet, frekvens och våglängd hör ihop.', 'v=fλ'), line('Lös ut våglängden', 'Dividera hastigheten med frekvensen.', 'λ=v/f'), line('Sätt in', 'Använd m/s och Hz.', 'λ₂≈' + q.expected + ' m')];
+      return q;
+    }
+    q.prompt = 'En våg passerar genom en öppning som är ungefär en våglängd bred. Vilken beskrivning passar bäst?';
+    q.options = ['Vågen sprids tydligt bakom öppningen.', 'Vågen stannar helt vid öppningen.', 'Frekvensen blir noll i öppningen.', 'Partiklarna lämnar mediet och följer vågfronten.'];
+    q.correct = 0; q.hint = 'Tänk på hur stor öppningen är jämfört med våglängden.';
+    q.steps = [line('Jämför längdskalorna', 'Öppningen är inte mycket större än våglängden.'), line('Använd Huygens modell', 'Punkter på vågfronten bidrar till nästa front.'), line('Beskriv fenomenet', 'Vågfronten sprids in bakom öppningens kanter.')];
+    return q;
+  }
+  if (lessonId === 'wave-interference') {
+    if (topic === 0) {
+      const sA = 5.4 + 0.25 * (index % 12), sB = 3.8 + 0.10 * (index % 12);
+      q.prompt = 'Två vägar till samma punkt är sA = ' + decimal(sA) + ' m och sB = ' + decimal(sB) + ' m. Beräkna vägskillnaden.';
+      q.unit = 'm'; q.expected = round(Math.abs(sA - sB)).toFixed(2); q.hint = 'Ta det positiva beloppet av skillnaden mellan sträckorna.';
+      q.steps = [line('Skriv definitionen', 'Vägskillnaden är skillnaden mellan vägarna till samma punkt.', 'Δs=|sA−sB|'), line('Sätt in', 'Använd båda väglängderna i meter.', 'Δs=|' + decimal(sA) + '−' + decimal(sB) + '|'), line('Beräkna', 'Vägskillnaden anges som ett positivt avstånd.', 'Δs=' + q.expected + ' m')];
+      return q;
+    }
+    if (topic === 1) {
+      q.prompt = 'Vilken vägskillnad ger ett maximum för två vågkällor som svänger i fas?';
+      q.options = ['Δs = kλ, där k är ett heltal.', 'Δs = (k + 1/2)λ.', 'Δs = λ/4 för alla maximum.', 'Vägskillnaden påverkar inte fasen.'];
+      q.correct = 0; q.hint = 'En extra hel våglängd motsvarar ett helt varv i svängningen.';
+      q.steps = [line('Koppla väg till fas', 'En våglängd motsvarar ett helt varv.'), line('Bestäm villkoret', 'Samma fas uppstår vid helt antal våglängder.'), line('Känn igen maximum', 'Topp möter topp och dal möter dal.')];
+      return q;
+    }
+    if (topic === 2) {
+      const delta = 0.35 + 0.12 * (index % 12);
+      q.prompt = 'En punkt ligger i första noden. Vägskillnaden är ' + decimal(delta) + ' m. Bestäm våglängden.';
+      q.unit = 'm'; q.expected = round(2 * delta).toFixed(2); q.hint = 'Vid första noden är vägskillnaden en halv våglängd.';
+      q.steps = [line('Skriv nodvillkoret', 'För första noden är k = 0.', 'Δs=λ/2'), line('Lös ut våglängden', 'Multiplicera vägskillnaden med två.', 'λ=2Δs'), line('Sätt in', 'Använd meter.', 'λ=' + q.expected + ' m')];
+      return q;
+    }
+    const lambda = 0.70 + 0.04 * (index % 12), speed = 340;
+    q.prompt = 'Ljudets våglängd är ' + decimal(lambda) + ' m och ljudhastigheten är ' + speed + ' m/s. Bestäm frekvensen.';
+    q.unit = 'Hz'; q.expected = round(speed / lambda).toFixed(2); q.hint = 'Lös ut f ur v = fλ.';
+    q.steps = [line('Välj vågsambandet', 'Ljudhastighet, frekvens och våglängd hänger ihop.', 'v=fλ'), line('Lös ut frekvensen', 'Dividera hastigheten med våglängden.', 'f=v/λ'), line('Sätt in', 'Använd m/s och meter.', 'f≈' + q.expected + ' Hz')];
+    return q;
+  }
+  if (lessonId === 'wave-review') {
+    if (topic === 0) {
+      const f = 1.4 + 0.2 * (index % 12), lambda = 0.45 + 0.03 * (index % 12);
+      q.prompt = 'En våg har frekvensen ' + decimal(f) + ' Hz och våglängden ' + decimal(lambda) + ' m. Bestäm våghastigheten.';
+      q.unit = 'm/s'; q.expected = round(f * lambda).toFixed(2); q.hint = 'Använd v = fλ och kontrollera enheten.';
+      q.steps = [line('Välj samband', 'Hastigheten är frekvens gånger våglängd.', 'v=fλ'), line('Sätt in', 'Använd Hz och meter.', 'v=' + decimal(f) + '·' + decimal(lambda)), line('Beräkna', 'Skriv svaret i m/s.', 'v≈' + q.expected + ' m/s')];
+      return q;
+    }
+    if (topic === 1) {
+      const delta = 0.45 + 0.10 * (index % 12);
+      q.prompt = 'Vägskillnaden vid en första nod är ' + decimal(delta) + ' m. Beräkna våglängden.';
+      q.unit = 'm'; q.expected = round(2 * delta).toFixed(2); q.hint = 'Första noden betyder att vägskillnaden är λ/2.';
+      q.steps = [line('Skriv nodvillkoret', 'Första noden är en halv våglängds vägskillnad.', 'Δs=λ/2'), line('Lös ut λ', 'Multiplicera med två.', 'λ=2Δs'), line('Sätt in värdet', 'Avrunda till två decimaler.', 'λ=' + q.expected + ' m')];
+      return q;
+    }
+    const lambda = 0.82 + 0.04 * (index % 12), speed = 340;
+    q.prompt = 'Ljud rör sig med ' + speed + ' m/s och har våglängden ' + decimal(lambda) + ' m. Bestäm frekvensen.';
+    q.unit = 'Hz'; q.expected = round(speed / lambda).toFixed(2); q.hint = 'Frekvensen är ljudhastigheten dividerad med våglängden.';
+    q.steps = [line('Välj vågsambandet', 'Sambandet kopplar hastighet, frekvens och våglängd.', 'v=fλ'), line('Lös ut frekvensen', 'Dividera med våglängden.', 'f=v/λ'), line('Beräkna', 'Skriv svaret i hertz.', 'f≈' + q.expected + ' Hz')];
+    return q;
   }
   throw new Error('Unsupported Jafla topic: ' + lessonId + '/' + topic);
 }
