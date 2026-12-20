@@ -4,7 +4,8 @@ function questionReady(ready){if(!liveSource)return;const input=$('jafla-free-qu
 const lessonId=new URL(location.href).searchParams.get('lesson'),liveSource=lessonId?.startsWith('live-')===true;
 let current=null,mode=null,viewGeneration=0,serial=0,frame=null,sourceRows=[],sourceSignature='';const liveGuideRows=[];
 const origin=location.origin;
-const messageTarget=location.protocol==='file:'?'*':origin;
+const localFile=location.protocol==='file:';
+const messageTarget=localFile?'*':origin;
 const shownTasks=new Set(),practiceViews=new Map();
 const send=(type,extra={})=>{if(parent!==window)parent.postMessage({type,...extra},messageTarget)};
 function text(tag,value){const el=document.createElement(tag);if(tag==='p')el.innerHTML=value;else el.textContent=value;return el}
@@ -23,7 +24,7 @@ function setContext(index,reset=false,title=null,count=null,rows=null){
  }
  if(current?.index===index&&!reset)return;
  const row=liveSource?{...sourceRow,index,focus:sourceRow.body,liveSource:true,protected:sourceRow.protected||JaflaLocalGuide.protection(sourceRow.title)}:sourceRow;
- current=row;mode=null;questionReady(true);practiceViews.clear();$('practice-host').replaceChildren();clear();$('context').textContent='Bild '+(index+1)+' · '+row.title;$('guard').hidden=!row.protected;
+ current={...row,index};mode=null;questionReady(true);practiceViews.clear();$('practice-host').replaceChildren();clear();$('context').textContent='Bild '+(index+1)+' · '+row.title;$('guard').hidden=!row.protected;
  for(const b of document.querySelectorAll('[data-mode]')){b.hidden=liveSource&&b.dataset.mode!=='explain';b.disabled=liveSource?row.protected:row.protected&&!['summary','prior'].includes(b.dataset.mode);}
  $('message').append(text('p',row.protected?'Jafla visar inte innehåll eller svar från den här kontrollbilden. Fråga i stället om ett begrepp på en annan lektionsbild.':'Skriv en fråga om innehållet, så visar jag lektionsbildens egen förklaring och figur.'));
 }
@@ -86,7 +87,8 @@ function show(kind){
 for(const button of document.querySelectorAll('[data-mode]'))button.onclick=()=>show(button.dataset.mode);
 $('close').onclick=()=>send('j15-close');
 window.addEventListener('message',event=>{
- if(event.origin!==origin)return;
+ if(event.source!==parent&&(!frame||event.source!==frame.contentWindow))return;
+ if(event.origin!==origin&&!(localFile&&event.origin==='null'))return;
  if(event.source===parent&&event.data?.type==='j15-source-figure'&&event.data.index===current?.index&&event.data.generation===viewGeneration&&!current.protected){const fig=$('source-figure');if(fig)JaflaLessonBridge.render(fig,event.data.figures||(event.data.svg?[{svg:event.data.svg}]:[]))}
  if(event.source===parent&&event.data?.type==='j15-context'&&event.data.lesson===lessonId&&Number.isInteger(event.data.index)){const changed=current?.index!==event.data.index||event.data.reset===true;setContext(event.data.index,event.data.reset===true,event.data.title,event.data.count,event.data.rows);if(current){if(changed)setFace(0);localGuide.context(current.index)}else localGuide.failed()}
  if(event.source===parent&&event.data?.type==='j15-guide-nav-failed')localGuide.failed();
