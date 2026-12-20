@@ -45,6 +45,8 @@ try{
   const image=panel.locator('#source-figure img');await image.waitFor({state:'visible',timeout:5000});assert.ok(await image.evaluate(el=>el.complete&&el.naturalWidth>0),'Lesson picture did not render for '+path);
   const inputWidth=await input.evaluate(el=>({right:el.getBoundingClientRect().right,width:el.getBoundingClientRect().width,viewport:innerWidth}));
   assert.ok(inputWidth.right<=inputWidth.viewport+2,'Jafla question field overflows on mobile for '+path);
+  const buttonWidth=await page.locator('#j15-open').evaluate(el=>({right:el.getBoundingClientRect().right,viewport:innerWidth}));
+  assert.ok(buttonWidth.right<=buttonWidth.viewport+2,'Jafla button overflows on mobile for '+path);
   console.log('PASS '+path+' · image '+(target.figure?'shown':'not present on source slide'));
  }
 }finally{await browser.close()}
