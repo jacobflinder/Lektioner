@@ -84,10 +84,7 @@ try{
    const candidateTexts=await queryResults.locator('button').evaluateAll(buttons=>buttons.map(button=>button.textContent.trim()));
    const candidateIndex=candidateTexts.findIndex(text=>/^Bild \d+ ·/u.test(text)&&text.endsWith(' · '+target.title));
    if(candidateIndex>=0)await queryResults.locator('button').nth(candidateIndex).click();
-   await page.waitForFunction(({targetTitle})=>{
-    const iframe=document.querySelector('#j15-dialog iframe');
-    return iframe?.contentDocument?.querySelector('.jafla-source-explanation h3')?.textContent.trim()===targetTitle;
-   },{targetTitle:target.title},{timeout:5000});
+   await panel.getByRole('heading',{level:3,name:target.title,exact:true}).waitFor({state:'visible',timeout:5000});
    const shown=await explanation.textContent();
    assert.ok(shown&&shown.trim().length>10,'No lesson-specific explanation for '+path);
    assert.ok(shown.includes(target.title),'Explanation did not come from the selected lesson slide for '+path+': '+JSON.stringify({target,shown,context:await panel.locator('#context').textContent()}));
