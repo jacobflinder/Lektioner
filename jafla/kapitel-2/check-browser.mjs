@@ -68,10 +68,13 @@ try {
       await exercise.locator('#answer-form').waitFor();
       const options = exercise.locator('#options input[type="radio"]');
       if (await options.count()) {
-        const correct = await exercise.locator('#answer-form').evaluate(() => q.correct);
-        await options.nth(correct).check();
+        await options.first().check();
       } else {
-        const expected = await exercise.locator('#answer').evaluate(() => q.expected);
+        const stepButton = exercise.locator('#step');
+        while (!(await stepButton.isDisabled())) await stepButton.click();
+        const finalStep = await exercise.locator('#steps > section:last-child .math-lines').textContent();
+        const expected = finalStep?.match(/(?:≈|=)\s*(-?\d+(?:[.,]\d+)?)/)?.[1];
+        assert.ok(expected, lesson.slug + ' final worked step exposes a numeric answer');
         await exercise.locator('#answer').fill(expected);
       }
       await exercise.locator('#check').click();
