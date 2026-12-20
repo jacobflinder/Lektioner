@@ -18,7 +18,7 @@ function restoreChapterOneBaseline(entry,released){
   const title=second?'Pendlar och resonans':'Harmoniska svängningar fortsätter';
   const originalTitle=second?'Stationslaboration: pendlar och resonans':title;
   const href=second?'../kapitel-2/pendlar-och-resonans/':'../kapitel-2/harmoniska-svangningar-fortsattning/';
-  const tasks=second?'Läxa 164–169':'Läxa 154–163';
+  const tasks=second?'164–169':'154–163';
   const heading=entry.querySelector('h3'),task=entry.querySelector('.tasks'),anchor=entry.querySelector('.links a');
   if(heading?.textContent!==title||task?.textContent!=='Uppgifter: '+tasks||anchor?.getAttribute('href')!==href||entry.querySelector('.building, .pages')){
    throw new Error('Unexpected published chapter 2 entry: '+entry.id);
@@ -36,7 +36,7 @@ function restoreChapterOneBaseline(entry,released){
   const second=entry.id==='pass-2026-41-2';
   const title=second?'Ljudvågor och stående våg i pipa':'Vågrörelser och stående våg i sträng';
   const href=second?'../kapitel-2/ljudvagor-och-staende-vag-i-pipa/':'../kapitel-2/vagrorelser-och-staende-vag-i-strang/';
-  const tasks=second?'Läxa 215–216 och 219–223':'Läxa 207–214';
+  const tasks=second?'215–216 och 219–223':'207–214';
   const originalTasks=second?'Läxa 241–248':'Läxa 230–238; inte 239–240';
   const heading=entry.querySelector('h3'),task=entry.querySelector('.tasks'),anchor=entry.querySelector('.links a');
   if(heading?.textContent!==title||task?.textContent!=='Uppgifter: '+tasks||anchor?.getAttribute('href')!==href||entry.querySelector('.building, .pages')){
@@ -50,13 +50,13 @@ function restoreChapterOneBaseline(entry,released){
  const checked={
   'pass-2026-35-1':['Cirkulär centralrörelse','Räkning av läxan och cirkulär centralrörelse','../kapitel-1/cirkular-centralrorelse/','101, 103, 106, 108–112 och 114'],
   'pass-2026-35-2':['Cirkulär centralrörelse fortsätter – Nisse-blad','Cirkulär centralrörelse fortsätter – Nisse-blad','../kapitel-1/fortsatt-cirkular-centralrorelse/','102, 104–105, 107, 109, 113 och 115–117'],
-  'pass-2026-36-1':['Gravitation och Keplers lagar','Gravitation och Keplers lagar','../kapitel-1/gravitation-och-keplers-lagar/','Läxa 118–125'],
-  'pass-2026-36-2':['Gravitation och Keplers lagar fortsätter','Gravitation och Keplers lagar fortsätter','../kapitel-1/gravitation-och-keplers-lagar-fortsatter/','Läxa 121–125'],
-  'pass-2026-37-1':['Vertikalt och horisontellt kast','Vertikalt och horisontellt kast','../kapitel-1/vertikalt-och-horisontellt-kast/','Läxa 126, 128, 132, 135 och 137'],
-  'pass-2026-37-2':['Snett kast','Snett kast','../kapitel-1/snett-kast/','Läxa 127, 129–131, 133–134 och 136'],
+  'pass-2026-36-1':['Gravitation och Keplers lagar','Gravitation och Keplers lagar','../kapitel-1/gravitation-och-keplers-lagar/','118–125'],
+  'pass-2026-36-2':['Gravitation och Keplers lagar fortsätter','Gravitation och Keplers lagar fortsätter','../kapitel-1/gravitation-och-keplers-lagar-fortsatter/','121–125'],
+  'pass-2026-37-1':['Vertikalt och horisontellt kast','Vertikalt och horisontellt kast','../kapitel-1/vertikalt-och-horisontellt-kast/','126, 128, 132, 135 och 137'],
+  'pass-2026-37-2':['Snett kast','Snett kast','../kapitel-1/snett-kast/','127, 129–131, 133–134 och 136'],
   'pass-2026-38-1':['Gemensam laboration','Gemensam laboration','../kapitel-1/traffa-hinken/','Repetition 126, 127, 129 och 134 a'],
-  'pass-2026-39-1':['Hookes lag','Hookes lag','../kapitel-2/hookes-lag/','Läxa 138–145'],
-  'pass-2026-39-2':['Harmoniska svängningar – introduktion','Harmoniska svängningar – introduktion','../kapitel-2/harmoniska-svangningar-introduktion/','Läxa 146–153'],
+  'pass-2026-39-1':['Hookes lag','Hookes lag','../kapitel-2/hookes-lag/','138–145'],
+  'pass-2026-39-2':['Harmoniska svängningar – introduktion','Harmoniska svängningar – introduktion','../kapitel-2/harmoniska-svangningar-introduktion/','146–153'],
  }[entry.id];
  if(!checked)return;
  const [title,originalTitle,href,tasks]=checked;

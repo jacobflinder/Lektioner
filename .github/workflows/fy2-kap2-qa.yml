@@ -56,7 +56,7 @@ jobs:
           fy2/kapitel-2/ljudvagor-och-staende-vag-i-pipa/index.html
           fy2/kapitel-2/brytningslagen-och-huygens-princip/index.html
           fy2/kapitel-2/vagor-och-interferens/index.html
-          fy2/kapitel-2/vagor-aterkoppling-veckokoll/index.html
+          fy2/kapitel-2/vagor-aterblick/index.html
       - name: Build and verify the weekly plan
         run: python3 fy2/planering/build.py
       - name: Check Jafla mappings, practice and source hashes

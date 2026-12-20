@@ -30,7 +30,7 @@
     "pendulum-resonance": [
       {
         "path": "fy2/kapitel-2/pendlar-och-resonans/index.html",
-        "sha256": "7cd664d79e2525a183aa891fbc325a4f1de15354bfa84f309c9feefd99ae95b1"
+        "sha256": "78cca8548795caba42b5811f555661e812b3d8d2f1fb0f814a20c912c731204c"
       },
       {
         "path": "fy2/kapitel-2/pendlar-och-resonans/modell.js",
@@ -63,7 +63,7 @@
     ],
     "wave-review": [
       {
-        "path": "fy2/kapitel-2/vagor-aterkoppling-veckokoll/index.html",
+        "path": "fy2/kapitel-2/vagor-aterblick/index.html",
         "sha256": "2fd50af2638134e6c91142bc2c877b378a78a30b80421b9b5467b58700d38fe9"
       }
     ]

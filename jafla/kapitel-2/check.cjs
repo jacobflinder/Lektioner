@@ -19,7 +19,7 @@ const slugs = {
   'pipe-standing-wave': 'ljudvagor-och-staende-vag-i-pipa',
   'refraction-huygens': 'brytningslagen-och-huygens-princip',
   'wave-interference': 'vagor-och-interferens',
-  'wave-review': 'vagor-aterkoppling-veckokoll'
+  'wave-review': 'vagor-aterblick'
 };
 const context = vm.createContext({ TextEncoder });
 for (const file of ['../vecka3/math.js', '../vecka4/arithmetic.js', 'data.js', 'support.js']) {

@@ -7331,7 +7331,7 @@
         "gunga"
       ],
       "path": "fy2/kapitel-2/pendlar-och-resonans/index.html",
-      "blob": "c08d7f6878e6a2e187f79639cfea50d5b3cf4f48",
+      "blob": "de1b6840d77ad32a9cc946ed1099e02ec82ab257",
       "location": "Övning och genomgång i lektionsbilden",
       "body": "En periodisk påverkan driver systemet med en tvångsfrekvens. Jämför den med systemets egenfrekvens och beskriv hur amplituden förändras kring resonans; koppla observationen till pendeln och gungan.",
       "kind": "knowledge",
@@ -7352,12 +7352,12 @@
         "metod",
         "enheter"
       ],
-      "path": "fy2/kapitel-2/vagor-aterkoppling-veckokoll/index.html",
+      "path": "fy2/kapitel-2/vagor-aterblick/index.html",
       "blob": "ddeb17363fd29d16000c239b9360788a3cd33017",
       "location": "Återblick och metodexempel i lektionsbilden",
       "body": "Knyt samman vågsambandet v=fλ med brytning och interferens. Vid brytning mellan medier är frekvensen densamma, så våglängden ändras när hastigheten ändras; vinklar mäts från normalen. Vid interferens jämför du vågvägarnas skillnad med λ: helt antal våglängder ger maximum och ett udda antal halva våglängder ger utsläckning om amplituderna är lika. Skriv upp givna värden, välj samband, sätt in med enheter och kontrollera rimligheten.",
       "kind": "knowledge",
-      "url": "fy2/kapitel-2/vagor-aterkoppling-veckokoll/",
+      "url": "fy2/kapitel-2/vagor-aterblick/",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade repetition, Gy25 uppgifter 240–242 och 244–247; inga påståenden om veckokollens avgränsning."
     },

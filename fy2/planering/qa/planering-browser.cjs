@@ -83,7 +83,7 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
     ['pass-2026-41-2', 'ljudvagor-och-staende-vag-i-pipa', '215–216 och 219–223', 's. 78–83'],
     ['pass-2026-43-1', 'brytningslagen-och-huygens-princip', '240–242', 's. 91–106'],
     ['pass-2026-43-2', 'vagor-och-interferens', '244–247', 's. 104–109'],
-    ['pass-2026-45-1', 'vagor-aterkoppling-veckokoll', 'Återbesök uppgift 240–242 och 244–247', 's. 91–109']
+    ['pass-2026-45-1', 'vagor-aterblick', 'Återbesök uppgift 240–242 och 244–247', 's. 91–109']
    ]) {
     const lesson = page.locator('#' + id);
     assert.equal(await lesson.locator('.tasks').textContent(), 'Uppgifter: ' + assignments);

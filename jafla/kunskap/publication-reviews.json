@@ -308,11 +308,11 @@
     },
     "fy2/kapitel-2/pendlar-och-resonans/index.html": {
       "kind": "technical-only",
-      "sourceDigest": "484d9baa4c8f38ef806ccc584510c669b17d1689ab6210d1ced65952fb042a72",
+      "sourceDigest": "337e806dd8a4f33c8ff1172d5041d84b1956a71565098039b89918094cc267d2",
       "cardIds": [
         "fy2-k2-pendlar-och-resonans"
       ],
-      "note": "Omgranskad markupändring: tre oförändrade periodprodukter har samlats på en formelrad för att hålla lösningen samlad. Tal, samband och elevförklaringar är oförändrade.",
+      "note": "Omgranskad markupändring: periodprodukterna visas på tre separata formelrader för att hålla lösningen läsbar på smal skärm. Tal, samband och elevförklaringar är oförändrade.",
       "coverage": "Täcker egenfrekvens, tvångssvängning, resonans, stämgaffeldemo, Tacoma-exempel, pendel/gunga, mål och bokuppgifter."
     },
     "fy2/kapitel-2/vagrorelser-och-staende-vag-i-strang/index.html": {
@@ -363,9 +363,9 @@
       "note": "Lektionen och Jafla-kortet granskades mot Gy25 kapitel 2 s. 104–109, uppgift 244–247 samt lärarens PDF och transkription.",
       "coverage": "Täcker superposition, samfasiga källor, vägskillnad, konstruktivt maximum, nodlinjer och villkoret om lika amplituder för fullständig utsläckning."
     },
-    "fy2/kapitel-2/vagor-aterkoppling-veckokoll/index.html": {
+    "fy2/kapitel-2/vagor-aterblick/index.html": {
       "kind": "content",
-      "sourceDigest": "f48f3b821e3573fe52d13810cdab9034bc9ffdd5e629b64ebca16e6f01b5a192",
+      "sourceDigest": "47af58461f31ca8e69723499a92101f3a988d9eed35c49e1adadca758f6f40f0",
       "cardIds": [
         "fy2-k2-vagor-aterkoppling"
       ],
