@@ -24,13 +24,16 @@ const paths=[
  'fy2/kapitel-4/compton-parbildning-annihilation/'
 ];
 const browser=await engine.launch(),page=await browser.newPage({viewport:{width:390,height:844}});
-const pageErrors=[];page.on('pageerror',error=>{if(pageErrors.length<5)pageErrors.push(error.stack||error.message)});
+const pageErrors=[],requestFailures=[],consoleErrors=[];page.on('pageerror',error=>{if(pageErrors.length<5)pageErrors.push(error.stack||error.message)});page.on('requestfailed',request=>{if(requestFailures.length<8)requestFailures.push(request.url()+': '+(request.failure()?.errorText||'request failed'))});page.on('console',message=>{if(message.type()==='error'&&consoleErrors.length<5)consoleErrors.push(message.text())});
 await page.addInitScript(()=>{window.__jaflaMessageTrace=[];window.addEventListener('message',event=>{const type=event.data?.type;if(typeof type==='string'&&type.startsWith('j15-'))window.__jaflaMessageTrace.push({type,lesson:event.data.lesson||null,origin:event.origin})})});
 const blocked=/(?:^|[^\p{L}\p{N}])(?:socrative|självkontroll|veckokoll|slutkontroll|kontrollera (?:målen|vad du kan)|stäm av lektionsmålen|visa vad du kan|vad kan du nu|prov|examination|facit|bedömningsuppgift|bedömningsfacit|andra chansen|tredje chansen|avslut)(?=$|[^\p{L}\p{N}])/iu;
 try{
  for(const path of paths){
   await page.goto(origin+'/'+path,{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>{const b=document.querySelector('#j15-open');return b&&!b.disabled&&!document.querySelector('#j15-source-status')},null,{timeout:12000});
+  try{await page.waitForFunction(()=>{const b=document.querySelector('#j15-open');return b&&!b.disabled&&!document.querySelector('#j15-source-status')},null,{timeout:12000})}catch(error){
+   const details={path,url:page.url(),buttonCount:await page.locator('#j15-open').count(),buttonDisabled:await page.locator('#j15-open').isDisabled().catch(()=>null),sourceStatus:await page.locator('#j15-source-status').textContent().catch(()=>null),launcherTags:await page.locator('script[src*="/jafla/vecka4/launcher.js"]').evaluateAll(es=>es.map(e=>({src:e.src,sourceHelp:e.hasAttribute('data-jafla-source-help')}))),pageErrors:pageErrors.splice(0),requestFailures:requestFailures.splice(0),consoleErrors:consoleErrors.splice(0)};
+   console.error('Jafla live-source diagnostic',JSON.stringify(details));throw error;
+  }
   const candidates=await page.locator('.slide').evaluateAll(slides=>slides.map((slide,index)=>{
    const title=(slide.querySelector('h1,h2,h3')?.textContent||slide.dataset.title||'').replace(/\s+/g,' ').trim();
    const body=(slide.textContent||'').replace(/\s+/g,' ').trim();
