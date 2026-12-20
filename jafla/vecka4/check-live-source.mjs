@@ -36,7 +36,7 @@ try{
   await input.fill(target.title);
   await panel.getByRole('button',{name:'Hitta förklaring'}).click();
   const explanation=panel.locator('.jafla-source-explanation');
-  await explanation.waitFor({state:'visible',timeout:8000});
+  try{await explanation.waitFor({state:'visible',timeout:8000});}catch(error){const feedback=await panel.locator('.jafla-query-results').textContent().catch(()=>'<no results>');const context=await panel.locator('#context').textContent().catch(()=>'<no context>');const active=await page.locator('.slide.active h1').textContent().catch(()=>'<no active slide>');console.error('Jafla live-source diagnostic',JSON.stringify({path,target,feedback,context,active}));throw error;}
   const shown=await explanation.textContent();
   assert.ok(shown&&shown.trim().length>10,'No lesson-specific explanation for '+path);
   assert.ok(shown.includes(target.title),'Explanation did not come from the selected lesson slide for '+path);
