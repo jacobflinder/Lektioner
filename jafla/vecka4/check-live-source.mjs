@@ -14,6 +14,7 @@ const paths=[
  'fy2/kapitel-4/raknestuga-v7-v8/','fy2/kapitel-4/andra-chansen-em-vagor/'
 ];
 const browser=await engine.launch(),page=await browser.newPage({viewport:{width:390,height:844}});
+await page.addInitScript(()=>{window.__jaflaMessageTrace=[];window.addEventListener('message',event=>{const type=event.data?.type;if(typeof type==='string'&&type.startsWith('j15-'))window.__jaflaMessageTrace.push({type,lesson:event.data.lesson||null,origin:event.origin})})});
 const blocked=/(?:^|[^\p{L}\p{N}])(?:socrative|självkontroll|veckokoll|slutkontroll|kontrollera (?:målen|vad du kan)|stäm av lektionsmålen|visa vad du kan|vad kan du nu|prov|examination|facit|bedömningsuppgift|bedömningsfacit|andra chansen|tredje chansen|avslut)(?=$|[^\p{L}\p{N}])/iu;
 try{
  for(const path of paths){
@@ -34,7 +35,7 @@ try{
   const input=panel.locator('#jafla-free-question');
   await input.waitFor({state:'visible'});
   try{await panel.locator('#jafla-free-question:not(:disabled)').waitFor({state:'visible',timeout:8000});}catch(error){
-   const diagnostic={path,target,context:await panel.locator('#context').textContent().catch(()=>null),panelText:await panel.locator('body').textContent().catch(()=>null),questionDisabled:await input.isDisabled().catch(()=>null),activeTitle:await page.locator('.slide.active h1,.slide.active h2,.slide.active h3').first().textContent().catch(()=>null),slideCount:await page.locator('.slide').count(),loaderCount:await page.locator('script[data-jafla-source-help]').count()};
+   const diagnostic={path,target,context:await panel.locator('#context').textContent().catch(()=>null),panelText:await panel.locator('body').textContent().catch(()=>null),questionDisabled:await input.isDisabled().catch(()=>null),activeTitle:await page.locator('.slide.active h1,.slide.active h2,.slide.active h3').first().textContent().catch(()=>null),slideCount:await page.locator('.slide').count(),loaderCount:await page.locator('script[data-jafla-source-help]').count(),iframeSrc:await page.locator('#j15-dialog iframe').getAttribute('src').catch(()=>null),panelLesson:await panel.locator('body').evaluate(()=>new URL(location.href).searchParams.get('lesson')).catch(()=>null),parentMessages:await page.evaluate(()=>window.__jaflaMessageTrace).catch(()=>null),panelMessages:await panel.locator('body').evaluate(()=>window.__jaflaMessageTrace).catch(()=>null)};
    console.error('Jafla readiness diagnostic',JSON.stringify(diagnostic));throw error;
   }
   await input.fill(target.title);
