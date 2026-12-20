@@ -207,7 +207,8 @@ function send(reset=false){if(verified&&ready&&index>=0){
  if(liveSource)payload.rows=liveRows();
  frame.contentWindow.postMessage(payload,location.origin);
 }}
-function sync(){const slides=Array.from(document.querySelectorAll('.slide')),slide=current(),next=slides.indexOf(slide);const key=next+'|'+slides.length+'|'+slide?.querySelector('h1,h2,h3')?.textContent?.trim();if(key===lastContextKey)return;lastContextKey=key;index=next;stopFigureWatch();figureRequest=null;button.disabled=!verified||index<0;send()}
+function sync(){const slides=Array.from(document.querySelectorAll('.slide')),slide=current(),next=slides.indexOf(slide);button.disabled=!verified||!ready||next<0;const key=next+'|'+slides.length+'|'+slide?.querySelector('h1,h2,h3')?.textContent?.trim();if(key===lastContextKey)return;lastContextKey=key;index=next;stopFigureWatch();figureRequest=null;send()}
+frame.addEventListener('load',()=>{ready=true;sync();send()});
 function close(){stopFigureWatch();figureRequest=null;dialog.hidden=true;document.documentElement.classList.remove('j15-help-open','j15-help-in-view');button.setAttribute('aria-expanded','false');button.focus({preventScroll:true});current()?.scrollIntoView({block:'start',behavior:'instant'})}
 button.onclick=()=>{sync();if(!verified||index<0)return;if(!dialog.hidden){close();return}dialog.hidden=false;document.documentElement.classList.add('j15-help-open');button.setAttribute('aria-expanded','true');send();dialog.scrollIntoView({block:'start',behavior:'instant'});dialog.focus({preventScroll:true})};
 new IntersectionObserver(entries=>document.documentElement.classList.toggle('j15-help-in-view',!dialog.hidden&&entries.some(entry=>entry.isIntersecting))).observe(dialog);
