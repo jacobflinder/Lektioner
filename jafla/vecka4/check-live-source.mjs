@@ -33,6 +33,7 @@ try{
   const panel=page.frameLocator('#j15-dialog iframe');
   const input=panel.locator('#jafla-free-question');
   await input.waitFor({state:'visible'});
+  await panel.locator('#jafla-free-question:not(:disabled)').waitFor({state:'visible',timeout:8000});
   await input.fill(target.title);
   await panel.getByRole('button',{name:'Hitta förklaring'}).click();
   const explanation=panel.locator('.jafla-source-explanation');
