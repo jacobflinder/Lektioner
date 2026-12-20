@@ -667,7 +667,7 @@
     },
     "ma5/kapitel-2/talfoljder/qa/browser.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "cfe5801330c9ca5167b6877162ab46e4d50b4e4e",
+      "sourceDigest": "42a5cf0a8ca18244252d5dbb0052dce194c807146ef7e618ae236f368969eacb",
       "note": "Endast Browser-QA för Ma5 talföljder. Väntar in att lektionsnavigationen stabiliseras och kontrollerar sedan att exakt rätt bild visas; påverkar inte elevmaterial, Jafla-kort eller publicerade lektionsresurser."
     },
     "fy2/kapitel-4/_shared/models.js": {
