@@ -53,5 +53,5 @@ function render(){const lam=+lambda.value*1e-9,d=+width.value*1e-6,L=+distance.v
 }
 document.querySelector('#mark-min').onclick=()=>{marked=!marked;document.querySelector('#mark-min').textContent=marked?'Dölj markeringar':'Markera första minima';render()};for(let x of [lambda,width,distance])x.addEventListener('input',render);navigate(0);render();
 </script>
-</body>
+<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-source-help></script></body>
 </html>
