@@ -19,7 +19,7 @@ function renderQuestionBank(row){
  const list=document.createElement('div');list.className='jafla-slide-question-list';
  row.questions.forEach((question,i)=>{
   const button=text('button',(row.questions.length>1?'Fråga '+(i+1)+' · ':'')+(question.label||'Visa frågan'));
-  button.type='button';button.addEventListener('click',()=>showSlideQuestion(question));list.append(button);
+  button.type='button';button.disabled=!!row.protected&&!question.requiresAttempt;button.addEventListener('click',()=>showSlideQuestion(question));list.append(button);
  });
  host.append(list);
 }
@@ -31,7 +31,7 @@ function setContext(index,reset=false,title=null,count=null,rows=null){
    sourceRows=next;sourceSignature=signature;
    const authored=globalThis.J15LiveSlides?.[lessonId]||[];
    liveGuideRows.splice(0,liveGuideRows.length,...sourceRows.map((r,i)=>{
-    const a=authored[i];return {title:r.title,protected:a?.protected===true,body:[r.body,a?.focus,...(a?.questions||[]).flatMap(q=>[q.prompt,...q.steps]),a?.worked?.prompt,...(a?.worked?.steps||[])].filter(Boolean).join(' ')};
+    const a=authored[i];return {title:r.title,protected:a?.protected===true||r.protected===true,body:[r.body,a?.focus,...(a?.questions||[]).flatMap(q=>[q.prompt,...q.steps]),a?.worked?.prompt,...(a?.worked?.steps||[])].filter(Boolean).join(' ')};
    }));
   }
  }
@@ -42,7 +42,7 @@ function setContext(index,reset=false,title=null,count=null,rows=null){
   current=null;mode=null;questionReady(false);practiceViews.clear();$('practice-host').replaceChildren();$('slide-questions').replaceChildren();$('slide-questions').hidden=true;clear();$('context').textContent='Hjälpen behöver uppdateras för den här bilden.';$('guard').hidden=true;for(const b of document.querySelectorAll('[data-mode]'))b.disabled=true;$('message').append(text('p','Fortsätt med lektionsmaterialet. Den här bildens Jafla-frågor behöver kontrolleras.'));return;
  }
  if(current?.index===index&&!reset)return;
- const row=liveSource?{...sourceRow,index,protected:sourceRow.protected===true}:sourceRow;
+ const row=liveSource?{...sourceRow,index,protected:sourceRow.protected===true||sourceRows[index]?.protected===true}:sourceRow;
  current=row;mode=null;questionReady(true);practiceViews.clear();$('practice-host').replaceChildren();clear();$('context').textContent='Bild '+(index+1)+' · '+row.title;$('guard').hidden=!row.protected;
  renderQuestionBank(row);
  for(const b of document.querySelectorAll('[data-mode]')){b.hidden=false;b.disabled=row.protected&&!['summary','prior'].includes(b.dataset.mode);}
@@ -76,7 +76,7 @@ function mountPractice(kind,model){
  frame=document.createElement('iframe');frame.title=kind==='test'?'Eget försök utan hjälp':'Övning till '+current.title;frame.src=base.href;frame.dataset.generation=String(viewGeneration);saved.frame=frame;view.append(frame);
 }
 function showSlideQuestion(question){
- if(!current||current.protected)return;
+ if(!current||current.protected&&!question.requiresAttempt)return;
  mode='question';clear();setFace(1);const out=$('message');
  out.append(text('h2',question.label||'Fråga till bilden'));sourceFigure();out.append(text('p',question.prompt||'Förklara innehållet på bilden.'));
  const stages=document.createElement('div');stages.className='stages';out.append(stages);
@@ -120,7 +120,7 @@ for(const button of document.querySelectorAll('[data-mode]'))button.onclick=()=>
 $('close').onclick=()=>send('j15-close');
 window.addEventListener('message',event=>{
  if(event.origin!==origin)return;
- if(event.source===parent&&event.data?.type==='j15-source-figure'&&event.data.index===current?.index&&event.data.generation===viewGeneration&&!current.protected){const fig=$('source-figure');if(fig)JaflaLessonBridge.render(fig,event.data.figures||(event.data.svg?[{svg:event.data.svg}]:[]))}
+ if(event.source===parent&&event.data?.type==='j15-source-figure'&&event.data.index===current?.index&&event.data.generation===viewGeneration&&(!current.protected||mode==='question')){const fig=$('source-figure');if(fig)JaflaLessonBridge.render(fig,event.data.figures||(event.data.svg?[{svg:event.data.svg}]:[]))}
  if(event.source===parent&&event.data?.type==='j15-context'&&event.data.lesson===lessonId&&Number.isInteger(event.data.index)){const changed=current?.index!==event.data.index||event.data.reset===true;setContext(event.data.index,event.data.reset===true,event.data.title,event.data.count,event.data.rows);if(current){if(changed)setFace(0);localGuide.context(current.index)}else localGuide.failed()}
  if(event.source===parent&&event.data?.type==='j15-guide-nav-failed')localGuide.failed();
  if(frame&&event.source===frame.contentWindow&&event.data?.type==='j15-practice-close')send('j15-close');
