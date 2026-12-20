@@ -19,10 +19,12 @@ function restoreChapterOneBaseline(entry,released){
   const originalTitle=second?'Stationslaboration: pendlar och resonans':title;
   const href=second?'../kapitel-2/pendlar-och-resonans/':'../kapitel-2/harmoniska-svangningar-fortsattning/';
   const tasks=second?'164–169':'154–163';
-  const heading=entry.querySelector('h3'),task=entry.querySelector('.tasks'),anchor=entry.querySelector('.links a');
-  if(heading?.textContent!==title||task?.textContent!=='Uppgifter: '+tasks||anchor?.getAttribute('href')!==href||entry.querySelector('.building, .pages')){
+  const pages=second?'s. 52–57':'s. 50–57';
+  const heading=entry.querySelector('h3'),task=entry.querySelector('.tasks'),anchor=entry.querySelector('.links a'),page=entry.querySelector('.pages');
+  if(heading?.textContent!==title||task?.textContent!=='Uppgifter: '+tasks||anchor?.getAttribute('href')!==href||entry.querySelector('.building')||page?.textContent!=='Boksidor: '+pages){
    throw new Error('Unexpected published chapter 2 entry: '+entry.id);
   }
+  page.remove();
   const notice=document.createElement('span');notice.className='building';notice.textContent='Webblektion under produktion · lektionsmaterial finns tills vidare i Teams';
   heading.textContent=originalTitle;task.remove();entry.querySelector('.links').replaceWith(notice);
   if(second){
@@ -37,29 +39,30 @@ function restoreChapterOneBaseline(entry,released){
   const title=second?'Ljudvågor och stående våg i pipa':'Vågrörelser och stående våg i sträng';
   const href=second?'../kapitel-2/ljudvagor-och-staende-vag-i-pipa/':'../kapitel-2/vagrorelser-och-staende-vag-i-strang/';
   const tasks=second?'215–216 och 219–223':'207–214';
+  const pages=second?'s. 78–83':'s. 74–77';
   const originalTasks=second?'Läxa 241–248':'Läxa 230–238; inte 239–240';
-  const heading=entry.querySelector('h3'),task=entry.querySelector('.tasks'),anchor=entry.querySelector('.links a');
-  if(heading?.textContent!==title||task?.textContent!=='Uppgifter: '+tasks||anchor?.getAttribute('href')!==href||entry.querySelector('.building, .pages')){
+  const heading=entry.querySelector('h3'),task=entry.querySelector('.tasks'),anchor=entry.querySelector('.links a'),page=entry.querySelector('.pages');
+  if(heading?.textContent!==title||task?.textContent!=='Uppgifter: '+tasks||anchor?.getAttribute('href')!==href||entry.querySelector('.building')||page?.textContent!=='Boksidor: '+pages){
    throw new Error('Unexpected published chapter 2 entry: '+entry.id);
   }
-  task.lastChild.textContent=' '+originalTasks;
+  page.remove();task.lastChild.textContent=' '+originalTasks;
   const notice=document.createElement('span');notice.className='building';notice.textContent='Webblektion under produktion · lektionsmaterial finns tills vidare i Teams';
   entry.querySelector('.links').replaceWith(notice);
   return;
  }
  const checked={
-  'pass-2026-35-1':['Cirkulär centralrörelse','Räkning av läxan och cirkulär centralrörelse','../kapitel-1/cirkular-centralrorelse/','101, 103, 106, 108–112 och 114'],
-  'pass-2026-35-2':['Cirkulär centralrörelse fortsätter – Nisse-blad','Cirkulär centralrörelse fortsätter – Nisse-blad','../kapitel-1/fortsatt-cirkular-centralrorelse/','102, 104–105, 107, 109, 113 och 115–117'],
-  'pass-2026-36-1':['Gravitation och Keplers lagar','Gravitation och Keplers lagar','../kapitel-1/gravitation-och-keplers-lagar/','118–125'],
-  'pass-2026-36-2':['Gravitation och Keplers lagar fortsätter','Gravitation och Keplers lagar fortsätter','../kapitel-1/gravitation-och-keplers-lagar-fortsatter/','121–125'],
-  'pass-2026-37-1':['Vertikalt och horisontellt kast','Vertikalt och horisontellt kast','../kapitel-1/vertikalt-och-horisontellt-kast/','126, 128, 132, 135 och 137'],
-  'pass-2026-37-2':['Snett kast','Snett kast','../kapitel-1/snett-kast/','127, 129–131, 133–134 och 136'],
-  'pass-2026-38-1':['Gemensam laboration','Gemensam laboration','../kapitel-1/traffa-hinken/','Repetition 126, 127, 129 och 134 a'],
-  'pass-2026-39-1':['Hookes lag','Hookes lag','../kapitel-2/hookes-lag/','138–145'],
-  'pass-2026-39-2':['Harmoniska svängningar – introduktion','Harmoniska svängningar – introduktion','../kapitel-2/harmoniska-svangningar-introduktion/','146–153'],
+  'pass-2026-35-1':['Cirkulär centralrörelse','Räkning av läxan och cirkulär centralrörelse','../kapitel-1/cirkular-centralrorelse/','101, 103, 106, 108–112 och 114','s. 14–16'],
+  'pass-2026-35-2':['Cirkulär centralrörelse fortsätter – Nisse-blad','Cirkulär centralrörelse fortsätter – Nisse-blad','../kapitel-1/fortsatt-cirkular-centralrorelse/','102, 104–105, 107, 109, 113 och 115–117','s. 14–16'],
+  'pass-2026-36-1':['Gravitation och Keplers lagar','Gravitation och Keplers lagar','../kapitel-1/gravitation-och-keplers-lagar/','118–125','s. 22'],
+  'pass-2026-36-2':['Gravitation och Keplers lagar fortsätter','Gravitation och Keplers lagar fortsätter','../kapitel-1/gravitation-och-keplers-lagar-fortsatter/','121–125','s. 22'],
+  'pass-2026-37-1':['Vertikalt och horisontellt kast','Vertikalt och horisontellt kast','../kapitel-1/vertikalt-och-horisontellt-kast/','126, 128, 132, 135 och 137','s. 35–36'],
+  'pass-2026-37-2':['Snett kast','Snett kast','../kapitel-1/snett-kast/','127, 129–131, 133–134 och 136','s. 35–36'],
+  'pass-2026-38-1':['Gemensam laboration','Gemensam laboration','../kapitel-1/traffa-hinken/','Repetition 126, 127, 129 och 134 a','s. 35–36'],
+  'pass-2026-39-1':['Hookes lag','Hookes lag','../kapitel-2/hookes-lag/','138–145','s. 40–41'],
+  'pass-2026-39-2':['Harmoniska svängningar – introduktion','Harmoniska svängningar – introduktion','../kapitel-2/harmoniska-svangningar-introduktion/','146–153','s. 50–51'],
  }[entry.id];
  if(!checked)return;
- const [title,originalTitle,href,tasks]=checked;
+ const [title,originalTitle,href,tasks,pages]=checked;
  const heading=entry.querySelector('h3');
  const links=entry.querySelectorAll('.links');
  if(heading.textContent!==title||links.length!==1||entry.querySelector('.building')||entry.querySelectorAll('a').length!==1){
@@ -69,10 +72,11 @@ function restoreChapterOneBaseline(entry,released){
  if(links[0].childElementCount!==1||anchor?.tagName!=='A'||anchor.getAttribute('href')!==href||anchor.textContent!=='Öppna lektionen'){
   throw new Error('Unexpected published chapter 1 link: '+entry.id);
  }
- const task=entry.querySelector('.tasks');
- if(entry.querySelectorAll('.tasks').length!==1||task.textContent!=='Uppgifter: '+tasks){
+ const task=entry.querySelector('.tasks'),page=entry.querySelector('.pages');
+ if(entry.querySelectorAll('.tasks').length!==1||task.textContent!=='Uppgifter: '+tasks||page?.textContent!=='Boksidor: '+pages){
   throw new Error('Unexpected published chapter 1 assignments: '+entry.id);
  }
+ page.remove();
  if(entry.id==='pass-2026-35-1'){
   task.lastChild.textContent=' Läxa 112–122';
  }else if(entry.id==='pass-2026-36-1'){
