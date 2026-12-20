@@ -29,7 +29,7 @@
 - Bevarat: originalets vågtank, superposition, vägskillnad, nodlinjer, maximumlinje, Socrative och tänketid. Bokens uppgifter 244–247 och planeringen är oförändrade.
 - Förbättrat med Keynote: verkligt jämförda vägsträckor och Δs, tidsfördröjning, fasförskjutning i radianer, skillnaden mellan en nod och en tillfällig nollpassage samt successivt öppnade lösningar. Den lokala tankmodellen antar lika stora bidrag och samma frekvens; linjerna beräknas som konstant belopp av skillnaden mellan avstånden till två brännpunkter. Kurvornas matematiska form används endast i modellen, elevmetoden är fortfarande att jämföra vägskillnader.
 - Exempel 2.9 används som metodförebild med egna tal så att eleverna kan arbeta med bokens uppgifter självständigt. Inga quizsvar visas.
-- Jafla: 14 bildkopplingar med stöd för superposition, fas och vägskillnad. Manifestet `sources.json` kontrollerar lektionsversionen med hash, beräknad utan launcher-script-taggen. På GitHub Pages och lokal webbserver kontrolleras hash; vid `file://` visas status om att versionskontroll saknas.
+- Jafla: 14 bildkopplingar med stöd för superposition, fas och vägskillnad. Manifestet `sources.json` kontrollerar lektionsversionen med hash, beräknad utan launcher-script-taggen. Jaflas kunskapskort och publiceringsgranskning är omgranskade mot den nya lektionsversionen. På GitHub Pages och lokal webbserver kontrolleras hash; vid `file://` visas status om att versionskontroll saknas.
 
 ## Överlämning till publicering
 
@@ -39,6 +39,7 @@
 - `fy2/kapitel-2/qa/browser.cjs` (kontroller för summering, jämförelse av vägar, nodlinjer och fokus)
 - `jafla/kapitel-2/data.js`, `support.js`, `support-map.json`, `sources.json`, `launcher.js`, `check-browser.mjs`, `panel.html`, `index.html`, `README.md`, `GRANSKNING.md`
 - `jafla/vecka4/panel.js` (gemensam panel: stöd för lokalt filursprung och korrekt bildindex)
+- `jafla/kunskap/knowledge.json` och `jafla/kunskap/publication-reviews.json` (kortkälla och granskningsfingeravtryck)
 
 Lokala förkontroller: lektionsstandarden, Jaflas datakontroller, JavaScript-syntax och hashmatchningen mellan lektionen och manifestet. Den gemensamma panelen ändras också; därför är GitHub Actions-workflowen `fy2-kap2-qa.yml` slutkontrollen före publicering. Den kör lektionsstandarden, Jafla-mappningar och hashkontroll, lektions- och fokus-QA i Chromium och WebKit samt Jafla-integration vid flera skärmstorlekar och `file://`.
 
