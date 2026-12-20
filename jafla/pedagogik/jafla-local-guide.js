@@ -39,13 +39,12 @@ const aliases={
  combination:[[2,'permutation kombination skillnad'],[3,'kombination utan ordning n k'],[5,'symmetri komplement'],[6,'dela upp fall']],
  probability:[[3,'slantsingling'],[4,'strumpor urval'],[6,'fyrfaltstabell'],[7,'med repetition utan ordning'],[8,'cirkel rotation'],[9,'poker']]
 };
-function blocked(row){return !row||row.protected===true||(row.protected!==false&&protection(row.title))}
 function rank(kind,rows,question,current=-1){
  const q=fold(question),tokens=terms(question);
- const eligible=i=>!!rows[i]&&!blocked(rows[i]);
+ const eligible=i=>!!rows[i]&&!rows[i].protected&&!protection(rows[i].title);
  if(!q||q.length>350)return {hits:[],reason:'empty'};
  if(/\b(?:prov|veckokoll|facit|examination)\b/.test(q))return {hits:[],reason:'protected'};
- if(/^(?:jag )?(?:fattar inte|forstar inte|forklara(?: den har)? bilden|forklara detta|sammanfatta(?: bilden)?|ge mig en uppgift|visa ett enklare exempel|forklara varfor)$/.test(q)&&rows[current]&&!blocked(rows[current]))return {hits:[{i:current,score:100}],certain:true};
+ if(/^(?:jag )?(?:fattar inte|forstar inte|forklara(?: den har)? bilden|forklara detta|sammanfatta(?: bilden)?|ge mig en uppgift|visa ett enklare exempel|forklara varfor)$/.test(q)&&rows[current]&&!rows[current].protected)return {hits:[{i:current,score:100}],certain:true};
  if(kind==='nuclear'&&/\bbly(?: 206)?\b.*\buran(?: 238)?\b/.test(q)&&!/skillnad|jamfor/.test(q))return {hits:[],reason:'unsupported'};
  // These are directional/compound questions, explicitly matched to the actual concept.
  if(kind==='nuclear'&&eligible(11)&&/\buran(?: 238)?\b.*\bbly(?: 206)?\b/.test(q))return {hits:[{i:11,score:100}],certain:true};
@@ -57,7 +56,7 @@ function rank(kind,rows,question,current=-1){
  const indexed=rows.map((r,i)=>{
   const t=terms(r.title),a=terms((aliases[kind]||[]).filter(([n])=>n===i+1).map(([,s])=>s).join(' ')),b=terms(plain(r.body));
   return {i,t,a,b,r};
- }).filter(x=>!blocked(x.r));
+ }).filter(x=>!x.r.protected&&!protection(x.r.title));
  const frequency=t=>indexed.filter(x=>has([...x.t,...x.a,...x.b],t)).length;
  const hits=indexed.map(x=>{
   let score=0,strong=0,matched=0;
@@ -81,12 +80,12 @@ function mount({host,kind,rows,getIndex,request,display,openLesson,face,ready=()
  const ask=el('button','Hitta förklaring');ask.type='button';const controls=el('div');controls.className='jafla-query-controls';controls.append(input,ask);
  const feedback=el('div');feedback.className='jafla-query-results';feedback.setAttribute('aria-live','polite');group.append(label,controls,feedback);host.insertBefore(group,host.querySelector(':scope > nav,:scope > #actions')||host.firstChild);
  let pending=null,queryMode=null,question='',shownIndex=null;
- function show(i,mode){if(blocked(rows[i])||getIndex()!==i)return;
+ function show(i,mode){if(!rows[i]||rows[i].protected||protection(rows[i].title)||getIndex()!==i)return;
   pending=null;shownIndex=i;feedback.replaceChildren(el('p','Från bild '+(i+1)+' · '+rows[i].title));const b=el('button','Till lektionsbilden');b.type='button';b.onclick=openLesson;feedback.append(b);
   if(/\d/.test(question)&&/\b(?:berakna|hur mycket|hur stor|bestam|rakna)\b/.test(fold(question)))feedback.append(el('p','Här är lektionens metod. Jag räknar inte automatiskt med egna värden i en fri fråga.'));
   if(face)face(mode==='practice'?2:1);display(i,mode);
  }
- function select(i,mode){if(blocked(rows[i]))return;pending={i,mode};if(i===getIndex()){show(i,mode);return}feedback.replaceChildren(el('p','Öppnar bild '+(i+1)+' …'));request(i);}
+ function select(i,mode){if(!rows[i]||rows[i].protected||protection(rows[i].title))return;pending={i,mode};if(i===getIndex()){show(i,mode);return}feedback.replaceChildren(el('p','Öppnar bild '+(i+1)+' …'));request(i);}
  function run(){
   if(!ready()){feedback.replaceChildren(el('p','Öppna en giltig lektionsbild först.'));return}
   pending=null;question=input.value.trim();queryMode=modeOf(question);const r=rank(kind,rows,question,getIndex());feedback.replaceChildren();
