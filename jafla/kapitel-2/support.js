@@ -285,6 +285,36 @@ const J15Models = {
       "Jämför vägskillnaden med våglängden."
     ]
   },
+  "superposition": {
+    "summary": "Två vågor ger ett gemensamt utslag i varje punkt och vid varje tidpunkt.",
+    "explain": "Addera bidragen med tecken. En lika stor topp och dal ger noll just då. Om vågorna har samma frekvens, motsatt fas och lika stor amplitud vid punkten blir summan noll hela tiden. Vid en tillfällig nollpassage kan punkten däremot svänga igen.",
+    "prior": "Kunna skilja utslag från amplitud och känna igen topp och dal.",
+    "topic": 1,
+    "formula": "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>y</mi><mn>2</mn></msub></mrow></math>",
+    "focus": "Följ samma punkt över tid, och jämför lika stora respektive olika stora bidrag.",
+    "challenge": "Hur kan summan bli noll vid en tidpunkt i en punkt där amplituden ändå är stor?",
+    "answer": "Båda vågorna kan samtidigt passera jämviktsläget. För att avgöra om punkten är en nod behöver du följa summan under hela perioden.",
+    "stages": [
+      "Identifiera utslaget från vardera vågen.",
+      "Addera utslagen med tecken vid samma tidpunkt.",
+      "Kontrollera om summan är noll under hela perioden."
+    ]
+  },
+  "pathPhase": {
+    "summary": "Vägskillnaden är skillnaden mellan två färdvägars längd. Den extra gångtiden bestämmer fasförskjutningen från samfasiga källor.",
+    "explain": "En kopia av den längre vägen kan vridas kring observationspunkten utan att ändra längden. Då är överskottet vägskillnaden. Dividera extra gångtid med perioden: Δt/T = Δs/λ. En hel extra våglängd ger samma fas, en halv ger motfas.",
+    "prior": "Kunna använda v=fλ, T=1/f och vid behov Pythagoras sats.",
+    "topic": 0,
+    "formula": "<math display=\"block\"><mrow><mi>Δ</mi><mi>s</mi><mo>=</mo><mo>|</mo><msub><mi>s</mi><mn>2</mn></msub><mo>−</mo><msub><mi>s</mi><mn>1</mn></msub><mo>|</mo></mrow></math><math display=\"block\"><mrow><mi>Δ</mi><mi>φ</mi><mo>=</mo><mn>2</mn><mi>π</mi><mfrac><mrow><mi>Δ</mi><mi>s</mi></mrow><mi>λ</mi></mfrac></mrow></math>",
+    "focus": "Rita vägarna till samma punkt; vägskillnaden är överskottet vid längdjämförelsen.",
+    "challenge": "Hur förändras fasrelationen om vägskillnaden är konstant men våglängden fördubblas?",
+    "answer": "Kvoten mellan vägskillnad och våglängd halveras. Därmed halveras också fasförskjutningen. Ett helt varv kan till exempel bli ett halvt varv.",
+    "stages": [
+      "Beräkna eller avläs de båda sträckorna till samma punkt.",
+      "Beräkna vägskillnaden och jämför den med våglängden.",
+      "Tolka fasen; om frekvensen söks, bestäm först våglängden och använd v=fλ."
+    ]
+  },
   "waveReview": {
     "summary": "Vågsambandet, brytningslagen och vägskillnad ger olika sätt att analysera mekaniska vågor.",
     "explain": "Skriv ut vad som är känt och vad som söks innan du väljer samband. Kontrollera enheten och tolkningen av svaret.",
@@ -697,13 +727,20 @@ const J15Slides = {
     {"title":"Vad tar du med dig?","model":"refraction","practiceTopic":0,"focus":"Återge hur hastighet, våglängd, brytning och Huygens princip hänger ihop.","protected":true}
   ],
   "wave-interference": [
-    {"title":"Vågor och interferens","model":"interference","practiceTopic":0,"focus":"Återkalla Huygens princip och förutsäg när två vågor förstärker varandra.","protected":false},
-    {"title":"Två källor ger ett mönster","model":"interference","practiceTopic":1,"focus":"Följ toppar och dalar från två källor som svänger i fas.","protected":false},
-    {"title":"Vägskillnaden bestämmer fasen","model":"interference","practiceTopic":0,"focus":"Beräkna skillnaden mellan sträckorna från källorna till samma punkt.","protected":false},
-    {"title":"Bestäm en nod från två vägsträckor","model":"interference","practiceTopic":2,"focus":"Använd första nodens vägskillnad för att bestämma våglängden.","protected":false},
-    {"title":"Se interferens i vågtanken","model":"interference","practiceTopic":1,"focus":"Förutsäg maximum och nodlinjer före PhET-demon och lärarens genomgång.","protected":false},
-    {"title":"Arbeta vidare i boken","model":"interference","practiceTopic":3,"focus":"Träna resonemang och beräkning i Jafla; lös uppgift 244–247 själv i boken.","protected":true},
-    {"title":"Vad tar du med dig?","model":"interference","practiceTopic":2,"focus":"Förklara superposition och koppla vägskillnad till maximum eller nod.","protected":true}
+    {"title":"Vågor och interferens","model":"interference","practiceTopic":0,"focus":"Koppla Huygens princip och vågsambandet till frågan om en boj kan ligga stilla.","protected":false},
+    {"title":"En punkt, två bidrag","model":"superposition","practiceTopic":1,"focus":"Addera utslag med tecken vid samma ögonblick och jämför lika och olika amplitud.","protected":false},
+    {"title":"Extra väg ger en fördröjning","model":"pathPhase","practiceTopic":0,"focus":"Utgå från gångtid och period, dividera dem och koppla en extra väg till fas.","protected":false},
+    {"title":"Punkt A: två vägar till samma punkt","model":"pathPhase","practiceTopic":0,"focus":"Jämför sträckorna med en jämförande kopia, dividera vägskillnaden med våglängden och avgör fasen.","protected":false},
+    {"title":"Punkt B: två vägar till samma punkt","model":"pathPhase","practiceTopic":0,"focus":"Jämför sträckorna med en jämförande kopia, dividera vägskillnaden med våglängden och avgör fasen.","protected":false},
+    {"title":"Från vågfronter till nodlinjer","model":"interference","practiceTopic":1,"focus":"Följ toppar och dalar, jämför den lika långa mittlinjen med nodlinjernas konstanta vägskillnad.","protected":false},
+    {"title":"Vägskillnader som ger samma effekt","model":"pathPhase","practiceTopic":1,"focus":"Knyt heltal och udda halva våglängder till fasrelationen, även om källorna startar i motfas.","protected":false},
+    {"title":"Nod eller noll just nu?","model":"superposition","practiceTopic":1,"focus":"Skilj ett tillfälligt nollutslag från en bestående nod och förklara varför amplituderna måste vara lika.","protected":false},
+    {"title":"Bestäm våglängden vid första noden","model":"interference","practiceTopic":2,"focus":"Använd första nodens vägskillnad för att bestämma våglängden från kända sträckor.","protected":false},
+    {"title":"Från två högtalare till ljudets frekvens","model":"pathPhase","practiceTopic":3,"focus":"Beräkna två väglängder med Pythagoras, identifiera första maximum och använd vågsambandet för frekvens.","protected":false},
+    {"title":"Se interferens i vågtanken","model":"interference","practiceTopic":1,"focus":"Förutsäg mönstret och jämför med demon, en faktor i taget.","protected":false},
+    {"title":"Pröva själv","model":"pathPhase","practiceTopic":0,"focus":"Förklara och kontrollera egna vägskillnadsberäkningar samt förändringen när våglängden ändras.","protected":false},
+    {"title":"Arbeta vidare i boken","model":"interference","practiceTopic":3,"focus":"Träna resonemang och beräkning i Jafla och arbeta självständigt med uppgift 244–247 i boken.","protected":true},
+    {"title":"Vad tar du med dig?","model":"interference","practiceTopic":2,"focus":"Förklara superposition, vägskillnad och bestående noder, och kombinera interferens med vågsambandet.","protected":true}
   ],
   "wave-review": [
     {"title":"Vågor och återkoppling på veckokollen","model":"waveReview","practiceTopic":0,"focus":"Återkalla vägskillnad och fas från interferenslektionen innan du öppnar återblicken.","protected":false},
