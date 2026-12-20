@@ -45,7 +45,6 @@ function rank(kind,rows,question,current=-1){
  if(!q||q.length>350)return {hits:[],reason:'empty'};
  if(/\b(?:prov|veckokoll|facit|examination)\b/.test(q))return {hits:[],reason:'protected'};
  if(/^(?:jag )?(?:fattar inte|forstar inte|forklara(?: den har)? bilden|forklara detta|sammanfatta(?: bilden)?|ge mig en uppgift|visa ett enklare exempel|forklara varfor)$/.test(q)&&rows[current]&&!rows[current].protected)return {hits:[{i:current,score:100}],certain:true};
- if(kind.startsWith('live-')&&rows[current]&&!rows[current].protected&&/^(?:hur gor jag|hur raknar jag|hur borjar jag|kan du forklara|vad betyder det har|vad ar det har|vad hander|hjalp mig|visa hur jag borjar)$/.test(q))return {hits:[{i:current,score:100}],certain:true};
  if(kind==='nuclear'&&/\bbly(?: 206)?\b.*\buran(?: 238)?\b/.test(q)&&!/skillnad|jamfor/.test(q))return {hits:[],reason:'unsupported'};
  // These are directional/compound questions, explicitly matched to the actual concept.
  if(kind==='nuclear'&&eligible(11)&&/\buran(?: 238)?\b.*\bbly(?: 206)?\b/.test(q))return {hits:[{i:11,score:100}],certain:true};
@@ -74,8 +73,7 @@ function rank(kind,rows,question,current=-1){
  return {hits,certain};
 }
 const modeOf=q=>/\b(?:ova|uppgift|exempel|trana|testa)\b/.test(fold(q))?'practice':/\b(?:varfor|harledning|bevis)\b/.test(fold(q))?'why':/\bsammanfatta\b/.test(fold(q))?'summary':'explain';
-function mount({host,kind,rows:initialRows,getIndex,request,display,openLesson,face,ready=()=>true}){
- let rows=Array.isArray(initialRows)?initialRows:[];
+function mount({host,kind,rows,getIndex,request,display,openLesson,face,ready=()=>true}){
  const doc=host.ownerDocument,el=(tag,txt)=>{const x=doc.createElement(tag);if(txt)x.textContent=txt;return x};
  const group=el('div');group.className='jafla-query';group.setAttribute('data-focus-exclude','');
  const label=el('label','Fråga Jafla om lektionen');const input=el('input');input.type='search';input.id='jafla-free-question';input.placeholder='Skriv en fråga eller ett begrepp';input.maxLength=350;input.autocomplete='off';label.htmlFor=input.id;
@@ -97,7 +95,7 @@ function mount({host,kind,rows:initialRows,getIndex,request,display,openLesson,f
   for(const hit of r.hits){const b=el('button','Bild '+(hit.i+1)+' · '+rows[hit.i].title);b.type='button';b.onclick=()=>select(hit.i,queryMode);feedback.append(b);}
  }
  ask.onclick=run;input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();run()}});
- return {update(next){rows=Array.isArray(next)?next:[];pending=null;shownIndex=null;feedback.replaceChildren();},context(i){if(pending){if(i===pending.i)show(i,pending.mode);}else if(shownIndex!==null&&i!==shownIndex){shownIndex=null;feedback.replaceChildren();}},failed(){pending=null;feedback.replaceChildren(el('p','Bilden kunde inte öppnas. Använd lektionens bildväljare.'));}};
+ return {context(i){if(pending){if(i===pending.i)show(i,pending.mode);}else if(shownIndex!==null&&i!==shownIndex){shownIndex=null;feedback.replaceChildren();}},failed(){pending=null;feedback.replaceChildren(el('p','Bilden kunde inte öppnas. Använd lektionens bildväljare.'));}};
 }
 root.JaflaLocalGuide={rank,mount,protection,fold};
 if(typeof module!=='undefined'&&module.exports)module.exports=root.JaflaLocalGuide;
