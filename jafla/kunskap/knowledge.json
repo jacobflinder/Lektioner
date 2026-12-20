@@ -7374,13 +7374,13 @@
         "fas"
       ],
       "path": "fy2/kapitel-2/vagor-och-interferens/index.html",
-      "blob": "b6451f3ca27273db87d433468048ea57db21be17",
-      "location": "Övning och genomgång i lektionsbilden",
-      "body": "Två vågor överlagras enligt superpositionsprincipen. För två samfasiga källor fås konstruktiv interferens där vägskillnaden Δs är ett helt antal våglängder, Δs=nλ. Destruktiv interferens fås när Δs=(n+1/2)λ; fullständig utsläckning kräver lika stora amplituder. Centralt maximum ligger lika långt från båda källorna.",
+      "blob": "639d31e11ee173668fadf2820b57abf35e3dd78c",
+      "location": "En punkt, två bidrag; Extra väg ger en fördröjning; Vägskillnader som ger samma effekt",
+      "body": "Två vågors utslag adderas med tecken enligt superpositionsprincipen. För samfasiga källor ger vägskillnaden Δs=|s₂−s₁| konstruktivt maximum när Δs=nλ och destruktiv interferens när Δs=(n+1/2)λ. En bestående nod kräver lika stora amplituder; ett tillfälligt nollutslag räcker inte. Mittlinjen har Δs=0 och är centralmaximum.",
       "kind": "knowledge",
       "url": "fy2/kapitel-2/vagor-och-interferens/",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning och Gy25 uppgifter 244–247; metodsammandrag, inte provfacit eller quizsvar."
+      "scope": "Lärarens publicerade undervisning, Keynote, PDF/transkription och Gy25 kapitel 2 s. 104–108, uppgift 244–247; metodsammandrag, inte provfacit eller quizsvar."
     },
     {
       "id": "fy2-k2-vagrorelser-och-staende-vag-i-strang",

@@ -18,7 +18,7 @@ const V4 = [
   { id: 'string-standing-wave', course: 'Fy2', title: 'Vågrörelser och stående våg i sträng', path: 'fy2/kapitel-2/vagrorelser-och-staende-vag-i-strang/', summary: 'En stående våg på en fixerad sträng får noder vid ändarna. Endast våglängder som passar mellan ändarna ger resonans.', topics: ['Våghastighet', 'Våglängd på sträng', 'Frekvens på sträng'] },
   { id: 'pipe-standing-wave', course: 'Fy2', title: 'Ljudvågor och stående våg i pipa', path: 'fy2/kapitel-2/ljudvagor-och-staende-vag-i-pipa/', summary: 'Pipans öppna och stängda ändar bestämmer var det finns förskjutningsbuk och nod. Det avgör tillåtna våglängder och toner.', topics: ['Öppen pipa', 'Pipa med en stängd ände', 'Övertoner i pipa'] },
   { id: 'refraction-huygens', course: 'Fy2', title: 'Ljud, brytningslagen och Huygens princip', path: 'fy2/kapitel-2/brytningslagen-och-huygens-princip/', summary: 'När en våg byter medium kan hastighet och våglängd ändras medan frekvensen består. Huygens princip förklarar brytning och spridning.', topics: ['Brytningshastighet', 'Våglängd i nytt medium', 'Huygens princip och diffraktion'] },
-  { id: 'wave-interference', course: 'Fy2', title: 'Vågor och interferens', path: 'fy2/kapitel-2/vagor-och-interferens/', summary: 'Vägskillnaden mellan samfasiga vågkällor avgör om vågorna förstärker eller försvagar varandra.', topics: ['Vägskillnad', 'Konstruktiv interferens', 'Våglängd vid första nod', 'Ljudfrekvens från våglängd'] },
+  { id: 'wave-interference', course: 'Fy2', title: 'Vågor och interferens', path: 'fy2/kapitel-2/vagor-och-interferens/', summary: 'Vägskillnaden mellan samfasiga vågkällor avgör om vågorna förstärker eller försvagar varandra.', topics: ['Vägskillnad', 'Interferens och superposition', 'Våglängd vid första nod', 'Ljudfrekvens från våglängd'] },
   { id: 'wave-review', course: 'Fy2', title: 'Vågor och återkoppling på veckokollen', path: 'fy2/kapitel-2/vagor-aterblick/', summary: 'Öva på vågsambandet, brytning, vägskillnad och tydlig redovisning av beräkningar.', topics: ['Våghastighet', 'Första noden', 'Frekvens från våglängd'] }
 ];
 
@@ -185,10 +185,28 @@ function task(lessonId, topic, serial = 0) {
       return q;
     }
     if (topic === 1) {
-      q.prompt = 'Vilken vägskillnad ger ett maximum för två vågkällor som svänger i fas?';
-      q.options = ['Δs = kλ, där k är ett heltal.', 'Δs = (k + 1/2)λ.', 'Δs = λ/4 för alla maximum.', 'Vägskillnaden påverkar inte fasen.'];
-      q.correct = 0; q.hint = 'En extra hel våglängd motsvarar ett helt varv i svängningen.';
-      q.steps = [line('Koppla väg till fas', 'En våglängd motsvarar ett helt varv.'), line('Bestäm villkoret', 'Samma fas uppstår vid helt antal våglängder.'), line('Känn igen maximum', 'Topp möter topp och dal möter dal.')];
+      switch (index % 3) {
+        case 0:
+          q.prompt = 'Vilken vägskillnad ger ett maximum för två vågkällor som svänger i fas?';
+          q.options = ['Δs = kλ, där k är ett heltal.', 'Δs = (k + 1/2)λ.', 'Δs = λ/4 för alla maximum.', 'Vägskillnaden påverkar inte fasen.'];
+          q.correct = 0;
+          q.hint = 'En extra hel våglängd motsvarar ett helt varv i svängningen.';
+          q.steps = [line('Koppla väg till fas', 'En våglängd motsvarar ett helt varv.'), line('Bestäm villkoret', 'Samma fas uppstår vid helt antal våglängder.'), line('Känn igen maximum', 'Topp möter topp och dal möter dal.')];
+          break;
+        case 1:
+          q.prompt = 'Två vågor ger just nu sammanlagt noll utslag i en punkt. Hur avgör du om den är en bestående nod?';
+          q.options = ['Kontrollera att bidragen tar ut varandra under hela perioden.', 'Kontrollera att vågorna har samma frekvens; det räcker.', 'Nollutslag i ett ögonblick räcker alltid.', 'Kontrollera endast den ena vågens amplitud.'];
+          q.correct = 0;
+          q.hint = 'Även en svängande punkt passerar jämviktsläget.';
+          q.steps = [line('Jämför i tiden', 'Nollutslag vid en viss tidpunkt kan vara en nollpassage.'), line('Bestäm fasrelationen', 'En bestående nod kräver motsatt fas.'), line('Jämför amplituder', 'Bidragen måste vara lika stora vid punkten så att summan alltid är noll.')];
+          break;
+        default:
+          q.prompt = 'Vid en punkt är den första vågens utslag +3 mm och den andra vågens utslag −2 mm. Vilket är det sammanlagda utslaget just nu?';
+          q.options = ['+1 mm', '−1 mm', '+5 mm', '0 mm'];
+          q.correct = 0;
+          q.hint = 'Addera utslagen med tecken.';
+          q.steps = [line('Superposition', 'Utslagen vid samma punkt och tid adderas.'), line('Sätt in', 'Det sammanlagda utslaget är +3 mm plus −2 mm.'), line('Beräkna', 'Summan är +1 mm.')];
+      }
       return q;
     }
     if (topic === 2) {

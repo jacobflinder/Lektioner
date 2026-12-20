@@ -8,3 +8,5 @@
 - Versionsmanifestet innehåller HTML för alla nio lektioner och modellfiler där sådana finns. Hashen för HTML beräknas utan den självrefererande Jafla-script-taggen.
 - Jafla-knappen och panelen använder inget saknat bildmaterial.
 - På `file://` är Jafla tillgängligt med tydlig information om att lokal filöppning saknar versionskontroll. På Pages eller lokal webbserver gäller hashkontrollen.
+
+- Regressionstestet för direkt filöppning kontrollerar att panelen kopplar till rätt bild, visar stöd, låter eleven lösa en egen uppgift och skyddar bokarbetet. Interferenslektionen kontrollerar dessutom att den faktiska SVG-figuren återges och att en fri fråga öppnar rätt lektionsbild.

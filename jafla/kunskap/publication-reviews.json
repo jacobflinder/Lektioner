@@ -356,12 +356,12 @@
     },
     "fy2/kapitel-2/vagor-och-interferens/index.html": {
       "kind": "content",
-      "sourceDigest": "58f50f761d3f647a814d2a9e5e41f164b4347fea2053bb30229b74fd6a5a8c09",
+      "sourceDigest": "1583199fe29d08626dff68db4bb47c0ee695f9d8ddcaaebac7b56a47b0793117",
       "cardIds": [
         "fy2-k2-vagor-interferens"
       ],
-      "note": "Lektionen och Jafla-kortet granskades mot Gy25 kapitel 2 s. 104–109, uppgift 244–247 samt lärarens PDF och transkription.",
-      "coverage": "Täcker superposition, samfasiga källor, vägskillnad, konstruktivt maximum, nodlinjer och villkoret om lika amplituder för fullständig utsläckning."
+      "note": "Interferenslektionen och Jafla-kortet granskades mot Gy25 kapitel 2 s. 104–108 (exempel 2.8–2.9, uppgift 244–247), lärarens PDF/transkription och Keynote.",
+      "coverage": "Täcker superposition, fas och gångtid, geometrisk vägskillnad Δs=|s₂−s₁|, maximum- och nodvillkor för samfasiga källor, lika amplituder för en bestående nod samt ljudfrekvens från två vägar med v=fλ."
     },
     "fy2/kapitel-2/vagor-aterblick/index.html": {
       "kind": "content",
@@ -416,8 +416,8 @@
     },
     "fy2/kapitel-2/qa/browser.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "cdbeea6fc3bc9d1480792282a8c891548379b09025ebcc79be61e2ebb79c126c",
-      "note": "Riktade webbläsarkontroller för Fy2 kapitel 2, Jafla, MathML, figurer, disclosure och filvisning. Endast testkod; inget lektionsinnehåll eller elevsvar ändras."
+      "sourceDigest": "6481384caf71f947ccd262d0124675e6113db31a1966fcba6c4309b104acc6bd",
+      "note": "Browser-QA-scriptet kontrollerar lektionslayout och interaktioner; det ändrar ingen elevsynlig undervisning eller Jafla-stöd."
     },
     "fy2/kapitel-1/qa/centralrorelse-browser.cjs": {
       "kind": "technical-only",
