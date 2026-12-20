@@ -15,7 +15,6 @@ Q('live-ma5-talfoljd-intro',[
  ['Eget arbete i NOKflex','Hur känner du igen om en talföljdsregel är sluten eller rekursiv?',['En sluten regel beräknar aₙ direkt från n.','En rekursiv regel anger startvärde och hur tidigare element ger nästa.','Pröva formeln på ett element och kontrollera att den passar den valda följden.'],false,['Bestäm a₈ för följden 4, 7, 10, 13, … .',['Första elementet är 4 och differensen är 3.','aₙ=4+(n−1)·3=3n+1.','a₈=3·8+1=25.'],'NOKflex-övning med egna tal']],
  ['Kontrollera vad du kan','Hur kan du visa att en kort inledning inte räcker för att bestämma en hel talföljd?',['Beskriv en möjlig regel som passar de givna elementen.','Beskriv en annan regel som passar samma inledning men ger ett annat nästa element.','Kontrollera att båda reglerna stämmer med alla givna element.'],true]
 ]);
-})();
 Q('live-ma5-rekursion',[
  ['Vad är en rekursionsformel?','Vad behövs för att en rekursionsregel ska bestämma följden?',['Ange tillräckligt många startvärden.','Ange regeln som beräknar nästa element ur ett eller flera tidigare element.','Använd startvärdena och regeln i rätt ordning.']],
  ['Explicit och rekursiv formel','Hur skiljer sig aₙ=n² från a₁=1, aₙ₊₁=aₙ+2?',['Den första formeln ger elementet direkt från n.','Den andra behöver ett startvärde och använder föregående element.','Den rekursiva följden blir 1, 3, 5, 7, … .']],
@@ -92,3 +91,4 @@ Q('live-ma5-induktion',[
  ['Eget arbete','Visa med induktion att 1+2+…+n=n(n+1)/2 för n≥1.',['Basfall n=1: 1=1·2/2. Anta att summan till p är p(p+1)/2.','För p+1 blir summan p(p+1)/2+(p+1).','Faktorisera: (p+1)(p/2+1)=(p+1)(p+2)/2; formeln gäller för p+1.'],false,['Visa med induktion att 1+3+…+(2n−1)=n² för n≥1.',['Basfall n=1: 1=1². Anta att summan till p är p².','Nästa summa blir p²+(2p+1).','p²+2p+1=(p+1)², så formeln gäller för p+1.'],'NOKflex-arbete med egna tal']],
  ['Avslutning','Vad måste finnas med för att induktionssteget ska visa nästa fall?',['Skriv tydligt vilket uttryck som antas gälla för ett godtyckligt p.','Skriv uttrycket för p+1 och visa var antagandet används.','Förenkla till påståendets form vid p+1 och knyt ihop med basfallet.'],true]
 ]);
+})();

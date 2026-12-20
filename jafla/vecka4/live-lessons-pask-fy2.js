@@ -15,7 +15,6 @@ Q('live-fy2-temperaturstralning',[
  ['Arbeta vidare','Hur använder du sambanden när en uppgift frågar om topp, utstrålning eller en foton?',['Välj storheten: λmax använder Wien, emittansen använder Stefan–Boltzmann och fotonenergi använder E=hc/λ.','Sätt in absolut temperatur i kelvin och håll reda på våglängdens enhet.','Räkna, skriv enhet och kontrollera om riktningen stämmer med kurvan.'],false,['En foton har våglängden 600 nm. Bestäm energin med E=hc/λ.',['Omvandla 600 nm till 6,00·10⁻⁷ m.','Sätt in h=6,63·10⁻³⁴ Js och c=3,00·10⁸ m/s: E=hc/λ.','E≈3,32·10⁻¹⁹ J.'],'Bokens uppgifter 428–437 · eget exempel']],
  ['Visa vad du kan','Vilken svart kropp är varmare om dess kurva har maximum vid kortare våglängd?',['Använd Wiens förskjutningslag: λmaxT är konstant.','Kortare λmax innebär större T.','Om temperaturen fördubblas blir även M sexton gånger större enligt M=σT⁴.'],true]
 ]);
-})();
 Q('live-fy2-fotoelektrisk',[
  ['Fotoelektrisk effekt','Kan en högre intensitet alltid frigöra elektroner om frekvensen är under tröskeln?',['Energin per foton är E=hf och bestäms av frekvensen.','Under tröskelfrekvensen räcker inte en foton till utträdesarbetet.','Högre intensitet ger fler fotoner men inte större energi per foton.']],
  ['Från förra lektionen till nästa steg','Vad förklarar fotonmodellen i fotoelektriska effekten?',['Ljus består i modellen av fotoner med energi hf.','En elektron måste få minst metallens utträdesarbete för att lämna ytan.','Därför spelar frekvens och intensitet olika roller.']],
@@ -43,3 +42,4 @@ Q('live-fy2-compton',[
  ['Arbeta vidare','Hur motiverar du ett svar om en process med en egen figur?',['Rita partiklarna före och efter växelverkan och ange riktningarna.','Skriv vilket bevarandesamband eller vilken vilomassaenergi som används.','Knyt slutsatsen till figuren och kontrollera enheter och energiflöde.'],false,['Ett elektron och en positron i vila annihilerar. Vilken energi bär vardera fotonen?',['Vilomassaenergin före annihilation är 2mₑc².','Två fotoner i motsatta riktningar har lika energi när paret är i vila.','Varje foton får mₑc²≈0,511 MeV.'],'Bokens uppgifter 457–465 · eget exempel']],
  ['Visa vad du kan','Hur kan du klassificera en process genom att jämföra partiklarna före och efter?',['Rita in- och utgående partiklar med riktningar i samma skiss.','Kontrollera om en foton fortsätter efter växelverkan eller om nya partiklar skapas/försvinner.','Skriv energi- och rörelsemängdssamband som stöd för tolkningen.'],true]
 ]);
+})();

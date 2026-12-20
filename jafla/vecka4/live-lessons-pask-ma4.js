@@ -12,7 +12,6 @@ Q('live-ma4-trianglar',[
  ['Arbeta i boken','Hur visar du ett fullständigt trigonometriskt bokexempel?',['Rita eller läs av triangeln och markera vinkeln du utgår från.','Välj kvot från sidornas roller och skriv ekvationen före räknarsteget.','Visa omformningen, ange enhet och kontrollera att svaret är rimligt.'],false,['En rätvinklig triangel har motstående katet 5 cm och närliggande katet 12 cm. Bestäm v och hypotenusan.',['tan v=5/12, alltså v=arctan(5/12)≈22,6°.','Pythagoras ger c²=5²+12²=169.','c=13 cm. Kontrollera även att hypotenusan är längst.'],'bokarbetet']],
  ['Stäm av målen med dina lösningar','Hur kan du förklara ett kvotval med hjälp av en egen lösning?',['Peka ut vinkeln du utgår från.','Namnge de två sidor som ingår i kvoten.','Skriv kvoten och visa steget som ger sidan eller vinkeln.'],true]
 ]);
-})();
 Q('live-ma4-enhetscirkeln',[
  ['Enhetscirkeln','Vilka tecken har koordinaterna när P ligger i andra kvadranten?',['P ligger till vänster om y-axeln, så x-koordinaten är negativ.','P ligger ovanför x-axeln, så y-koordinaten är positiv.','Alltså är cos v<0 och sin v>0.']],
  ['Från triangelns sidor till koordinater','Varför är cos v punktens x-koordinat och sin v dess y-koordinat?',['Radien i enhetscirkeln är 1 och är triangelns hypotenusa.','cos v=x/1=x och sin v=y/1=y.','Tangens är y/x=sin v/cos v när x≠0.']],
@@ -99,3 +98,4 @@ Q('live-ma4-formler',[
  ['Arbeta i boken','Vilka kontroller skyddar dig mot att tappa trigonometriska lösningar?',['Kontrollera nämnaren före division.','Vid en produkt som är noll löser du varje faktor separat.','Vid substitution kontrollerar du att t ligger mellan −1 och 1 före vinkellösningen.'],false,['Lös sin2x=sin x för alla x.',['Använd sin2x=2sin x cos x och skriv 2sin x cos x−sin x=0.','Faktorisera: sin x(2cos x−1)=0.','x=180°n eller x=±60°+360°n.'],'bokarbetet']],
  ['Stäm av vad du kan och vad som återstår','Hur kan du visa att ett svar innehåller alla lösningar?',['Skriv ut varje faktor eller varje godkänd substitutionsrot.','Lös alla grundekvationer med rätt period och samtliga punkter per varv.','Kontrollera att inget dividerat uttryck var noll och att varje svar fungerar i ursprungsekvationen.'],true]
 ]);
+})();
