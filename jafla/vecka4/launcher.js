@@ -156,6 +156,7 @@ root.JaflaLessonBridge={navigate,capture,render,boxFigure,watch};
 
 (() => {
 'use strict';
+const blocked='[hidden],[aria-hidden="true"],details:not([open]),.step:not(.open),.solution,.answer,.feedback,.teacher-notes,.teacher-only,[data-jafla-protected]';
 const ids={'fusion-och-fission':'fusion','medicinska-metoder':'medical','avslutning-elektromagnetism':'ac','elektromagnetiska-vagor':'em','sinussatsen':'sine','sinussatsens-tva-fall':'ambiguous','cosinussatsen':'cosine','permutationer':'permutation','kombinationer':'combination','kombinatorik-och-sannolikhetslara':'probability'};
 const liveIds={'tillampningar-och-problemlosning':'live-ma3c-tillampningar','binomialsatsen':'live-ma5-binomialsatsen','mangder-grundbegrepp':'live-ma5-mangder','mangdoperatorer':'live-ma5-mangdoperatorer','venndiagram':'live-ma5-venndiagram','delbarhet-och-primtal':'live-ma5-delbarhet','gemensamma-och-icke-gemensamma-faktorer':'live-ma5-faktorer','kongruens-och-modulorakning':'live-ma5-kongruens','talsystem-med-olika-baser':'live-ma5-talsystem','interferens-spalt-gitter':'live-fy2-interferens','diffraktion':'live-fy2-diffraktion','cd-laboration':'live-fy2-cd','brytningslagen':'live-fy2-brytning','raknestuga-v7-v8':'live-fy2-raknestuga','andra-chansen-em-vagor':'live-fy2-andra-chansen'};
 const slug=location.pathname.split('/').filter(Boolean).filter(x=>x!=='index.html').at(-1),sourceScript=document.currentScript,liveSource=!!liveIds[slug]&&sourceScript?.hasAttribute('data-jafla-source-help')===true,id=liveSource?liveIds[slug]:ids[slug];if(!id)return;
