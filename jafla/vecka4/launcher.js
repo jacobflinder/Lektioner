@@ -28,7 +28,7 @@ function boxFigure(a,b){
  body+='<text x="195" y="258" text-anchor="middle" font-size="17" fill="#18384a">'+left+' föremål kvar att placera</text>';
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 280" role="img" aria-label="Aktuell fördelning av tre föremål i två lådor">'+body+'</svg>';
 }
-function capture(slide){
+function capture(slide,allowSlideSnapshot=false){
  if(!slide)return [];
  const results=[],scopes=[slide];
  const boxes=slide.querySelector('#box-model');
@@ -37,7 +37,7 @@ function capture(slide){
   if(svg)results.push({svg,alt:'Aktuell fördelning i lektionens lådmodell'});
  }
  for(const f of slide.querySelectorAll('iframe'))if(visible(f))try{if(f.contentDocument?.body)scopes.push(f.contentDocument.body)}catch{}
- const styleProps=['fill','stroke','stroke-width','stroke-dasharray','stroke-linecap','stroke-linejoin','font-family','font-size','font-weight','opacity','text-anchor','dominant-baseline','visibility','display','color','background-color','border-collapse','border-spacing','border','padding','text-align','vertical-align','white-space','line-height','box-sizing'];
+ const styleProps=['fill','stroke','stroke-width','stroke-dasharray','stroke-linecap','stroke-linejoin','font-family','font-size','font-weight','opacity','text-anchor','dominant-baseline','visibility','display','color','background-color','border-collapse','border-spacing','border','border-radius','padding','margin','text-align','vertical-align','white-space','line-height','box-sizing','width','height','max-width','max-height','min-width','min-height','position','top','right','bottom','left','flex','flex-direction','flex-wrap','align-items','justify-content','gap','grid-template-columns','grid-template-rows','overflow','letter-spacing'];
  for(const scope of scopes){
   for(const src of scope.querySelectorAll('svg,img,canvas,table')){
    if(results.length>=4)return results;
@@ -92,6 +92,26 @@ function capture(slide){
    }catch{}
   }
  }
+ if(!results.length&&allowSlideSnapshot&&visible(slide))try{
+  const copy=slide.cloneNode(true),originals=[slide,...slide.querySelectorAll('*')],clones=[copy,...copy.querySelectorAll('*')];
+  clones.forEach((node,i)=>{
+   const source=originals[i];if(!source)return;
+   const computed=source.ownerDocument.defaultView.getComputedStyle(source);
+   const props=node.namespaceURI==='http://www.w3.org/1998/Math/MathML'?(node.localName==='math'?['font-size','color']:[]):styleProps;
+   for(const prop of props){const value=computed.getPropertyValue(prop);if(!value.includes('url('))node.style?.setProperty(prop,value)}
+   for(const attr of [...node.attributes])if(/^on/i.test(attr.name)||/(?:href|src)$/i.test(attr.name)&&!attr.value.startsWith('#')&&!attr.value.startsWith('data:'))node.removeAttribute(attr.name);
+  });
+  copy.querySelectorAll(blocked+',button,input,textarea,select,script,style,nav,header,footer,iframe,object,embed,canvas,video,audio,form,.reveal,.teacher,.teacher-support,[data-focus-exclude]').forEach(node=>node.remove());
+  copy.querySelectorAll('a').forEach(node=>node.removeAttribute('href'));
+  const rect=slide.getBoundingClientRect(),width=Math.ceil(rect.width),height=Math.ceil(rect.height);
+  if(width>=90&&height>=45){
+   copy.style.width=width+'px';copy.style.height=height+'px';copy.style.maxWidth='none';copy.style.maxHeight='none';copy.style.margin='0';copy.style.overflow='hidden';
+   copy.setAttribute('xmlns','http://www.w3.org/1999/xhtml');
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),foreign=document.createElementNS('http://www.w3.org/2000/svg','foreignObject');
+   svg.setAttribute('viewBox','0 0 '+width+' '+height);foreign.setAttribute('width',String(width));foreign.setAttribute('height',String(height));foreign.append(copy);svg.append(foreign);
+   const serialized=new XMLSerializer().serializeToString(svg);if(serialized.length<=180000)results.push({svg:serialized,alt:'Lektionsbild med förklaring och matematik'});
+  }
+ }catch{}
  return results;
 }
 // A lesson may typeset its SVG labels on the next animation frame. Keep the
@@ -137,7 +157,8 @@ root.JaflaLessonBridge={navigate,capture,render,boxFigure,watch};
 (() => {
 'use strict';
 const ids={'fusion-och-fission':'fusion','medicinska-metoder':'medical','avslutning-elektromagnetism':'ac','elektromagnetiska-vagor':'em','sinussatsen':'sine','sinussatsens-tva-fall':'ambiguous','cosinussatsen':'cosine','permutationer':'permutation','kombinationer':'combination','kombinatorik-och-sannolikhetslara':'probability'};
-const slug=location.pathname.split('/').filter(Boolean).filter(x=>x!=='index.html').at(-1),id=ids[slug];if(!id)return;
+const liveIds={'tillampningar-och-problemlosning':'live-ma3c-tillampningar','binomialsatsen':'live-ma5-binomialsatsen','mangder-grundbegrepp':'live-ma5-mangder','mangdoperatorer':'live-ma5-mangdoperatorer','venndiagram':'live-ma5-venndiagram','delbarhet-och-primtal':'live-ma5-delbarhet','gemensamma-och-icke-gemensamma-faktorer':'live-ma5-faktorer','kongruens-och-modulorakning':'live-ma5-kongruens','talsystem-med-olika-baser':'live-ma5-talsystem','interferens-spalt-gitter':'live-fy2-interferens','diffraktion':'live-fy2-diffraktion','cd-laboration':'live-fy2-cd','brytningslagen':'live-fy2-brytning','raknestuga-v7-v8':'live-fy2-raknestuga','andra-chansen-em-vagor':'live-fy2-andra-chansen'};
+const slug=location.pathname.split('/').filter(Boolean).filter(x=>x!=='index.html').at(-1),sourceScript=document.currentScript,liveSource=!!liveIds[slug]&&sourceScript?.hasAttribute('data-jafla-source-help')===true,id=liveSource?liveIds[slug]:ids[slug];if(!id)return;
 const versions={"fusion":[{"path":"fy1/kapitel-9/fusion-och-fission/demo-autoheight.js","sha256":"69ce9a4b1455bab175d9816007d174285f7259861a694ad2c5c2ffd9bfc46988"},{"path":"fy1/kapitel-9/fusion-och-fission/elevvy.js","sha256":"d1e87a4934cab8cc01ceb60ca9f9970f68bb9134a9d9ed12763f6ab8c8e94489"},{"path":"fy1/kapitel-9/fusion-och-fission/index.html","sha256":"cfa0f3dd5e81e3298feaad6b46d90cd0aa6f667eb69b8579ef9176cbd7ce68a9"},{"path":"fy1/kapitel-9/fusion-och-fission/karnmodell.html","sha256":"b48d849cc132f8e5ecb71326e41c06f7415f09b6ec7616e92085288971690de3"},{"path":"fy1/kapitel-9/fusion-och-fission/lektion.js","sha256":"28bc995a2c020bf88ca7430e476735a74a8c024b608fe269acd738adc44e7764"},{"path":"fy1/kapitel-9/fusion-och-fission/val-aterkoppling.js","sha256":"3404ad765c8343e640f2558859c6033bbad8ba3a0f0df8c34a94e7cce57981eb"},{"path":"fy1/gemensamt/app.js","sha256":"972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"}],"medical":[{"path":"fy1/kapitel-9/medicinska-metoder/demo-autoheight.js","sha256":"69ce9a4b1455bab175d9816007d174285f7259861a694ad2c5c2ffd9bfc46988"},{"path":"fy1/kapitel-9/medicinska-metoder/dosmodell.html","sha256":"13d80d4666f469367a77eee8fbbd6ed21d93ac9e05b0ca73e70139f68f81418a"},{"path":"fy1/kapitel-9/medicinska-metoder/elevvy.js","sha256":"d1e87a4934cab8cc01ceb60ca9f9970f68bb9134a9d9ed12763f6ab8c8e94489"},{"path":"fy1/kapitel-9/medicinska-metoder/index.html","sha256":"c168483178e17dc08e4a2d4bcf19aa79d0117381abed584b3779bedbcb797aaa"},{"path":"fy1/kapitel-9/medicinska-metoder/lektion.js","sha256":"8442fca766c72bb7f9a5dac058dc220bcf2b6a5491140fa0c162d374313ac72b"},{"path":"fy1/kapitel-9/medicinska-metoder/medicinsk-modell.html","sha256":"092da482db44def5cc2f98780ba6c2d108f11c0646d9a9369e823c41f2aa126a"},{"path":"fy1/kapitel-9/medicinska-metoder/val-aterkoppling.js","sha256":"3404ad765c8343e640f2558859c6033bbad8ba3a0f0df8c34a94e7cce57981eb"},{"path":"fy1/gemensamt/app.js","sha256":"972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"}],"ac":[{"path":"fy2/kapitel-3/avslutning-elektromagnetism/index.html","sha256":"c47f7189d068b34c74e9319bebba12c181b0bc8f1aa6533d5131bf9b427b04ea"}],"em":[{"path":"fy2/kapitel-4/elektromagnetiska-vagor/index.html","sha256":"6e90c5095fdecdc80810f8bb998c122f8fa07262642c0d137bc4428a6de0d43b"}],"sine":[{"path":"mato1c/kapitel-4/sinussatsen/index.html","sha256":"991509800216fec907b561dbe36fbde4b1c5be75f821768215993e71ca366c3a"},{"path":"mato1c/kapitel-4/assets/del14-math.js","sha256":"5dbd1b97ab4e2d5f157d4b0d1c16c9e5b7015f23054d5f43c847382d16ad682a"},{"path":"mato1c/kapitel-4/assets/lesson.js","sha256":"ae412cf9d048c3f8883c370989575d990f20eebb0c2708ecb99bc7a1ac01082a"}],"ambiguous":[{"path":"mato1c/kapitel-4/sinussatsens-tva-fall/index.html","sha256":"c0caf3d33982437fdede8ac0d4887b13db76ff0bc263a68e13a324958a956970"},{"path":"mato1c/kapitel-4/assets/del14-math.js","sha256":"5dbd1b97ab4e2d5f157d4b0d1c16c9e5b7015f23054d5f43c847382d16ad682a"},{"path":"mato1c/kapitel-4/assets/lesson.js","sha256":"ae412cf9d048c3f8883c370989575d990f20eebb0c2708ecb99bc7a1ac01082a"},{"path":"mato1c/kapitel-4/assets/ssa-model.js","sha256":"1fd1ca41f407482b0e36beafe923b691bb66a30bf4adc623fd02251e4b172da0"}],"cosine":[{"path":"mato1c/kapitel-4/cosinussatsen/index.html","sha256":"9221410197f270c1619f817a457b56732d68ce96b8a085560fe1631b9f566909"},{"path":"mato1c/kapitel-4/assets/del14-math.js","sha256":"5dbd1b97ab4e2d5f157d4b0d1c16c9e5b7015f23054d5f43c847382d16ad682a"},{"path":"mato1c/kapitel-4/assets/lesson.js","sha256":"ae412cf9d048c3f8883c370989575d990f20eebb0c2708ecb99bc7a1ac01082a"}],"permutation":[{"path":"ma5/kapitel-1/permutationer/index.html","sha256":"44645d47aff4b2d4a3887931142eb775842356c5a3ce03ebe5bb72c2688f7e9e"},{"path":"ma4/kapitel-1/trigonometri-och-trianglar/lesson.js","sha256":"45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"}],"combination":[{"path":"ma5/kapitel-1/kombinationer/index.html","sha256":"9b1dbb853358b44b7f7c5a668a5d3b116a3571ea30deb86a0a1555528075557f"},{"path":"ma4/kapitel-1/trigonometri-och-trianglar/lesson.js","sha256":"45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"}],"probability":[{"path":"ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html","sha256":"fece450605e26af584118b011f5359002c9cccef9ece46ac7610282af807cf78"},{"path":"ma4/kapitel-1/trigonometri-och-trianglar/lesson.js","sha256":"45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"}]};
 'use strict';
 /* SHA-256 over UTF-8 bytes. Also works on a local HTTP LAN without SubtleCrypto. */
@@ -164,11 +185,28 @@ const url=new URL('panel.html',base);url.searchParams.set('lesson',id);frame.src
 let verified=false,index=-1,ready=false,figureRequest=null,lastContextKey=null,guideNavSerial=0,stopFigureWatch=()=>{};
 function snapshot(){
  if(!figureRequest||figureRequest.index!==index||dialog.hidden)return;
- const figures=JaflaLessonBridge.capture(current());
+ const figures=JaflaLessonBridge.capture(current(),liveSource);
  frame.contentWindow.postMessage({type:'j15-source-figure',index,generation:figureRequest.generation,figures,svg:figures[0]?.svg||null},location.origin);
 }
-function send(reset=false){if(verified&&ready&&index>=0)frame.contentWindow.postMessage({type:'j15-context',lesson:id,index,reset,title:current()?.querySelector('h1,h2,h3')?.textContent?.trim(),count:document.querySelectorAll('.slide').length},location.origin)}
 function current(){return document.querySelector('.slide.active')||Array.from(document.querySelectorAll('.slide')).find(x=>!x.hidden&&getComputedStyle(x).display!=='none')}
+function liveRows(){
+ return Array.from(document.querySelectorAll('.slide')).map((slide,i)=>{
+  const title=(slide.querySelector('h1,h2,h3')?.textContent||slide.dataset.title||'Bild '+(i+1)).replace(/\s+/g,' ').trim();
+  const copy=slide.cloneNode(true);
+  copy.querySelectorAll(blocked+',button,input,textarea,select,script,style,nav,.reveal,.teacher,.teacher-support,[data-focus-exclude]').forEach(node=>node.remove());
+  const fields=Array.from(copy.querySelectorAll('h1,h2,h3,p,li,blockquote,figcaption,summary'))
+   .map(node=>node.textContent.replace(/\s+/g,' ').trim()).filter(Boolean);
+  const body=(fields.length?[...new Set(fields)].join('\n'):copy.textContent.replace(/\s+/g,' ').trim()).slice(0,6000);
+  const protectedSlide=slide.matches('[data-assessment],.assessment,.final-goal-slide,[aria-labelledby="goals-and-exercises"]')||
+   /(?:socrative|veckokoll|slutkontroll|kontrollera (?:målen|vad du kan)|vad kan du nu|prov|examination|facit|bedömningsuppgift|bedömningsfacit|andra chansen|tredje chansen)/iu.test(title+' '+body);
+  return {title,body,protected:protectedSlide};
+ });
+}
+function send(reset=false){if(verified&&ready&&index>=0){
+ const payload={type:'j15-context',lesson:id,index,reset,title:current()?.querySelector('h1,h2,h3')?.textContent?.trim(),count:document.querySelectorAll('.slide').length};
+ if(liveSource)payload.rows=liveRows();
+ frame.contentWindow.postMessage(payload,location.origin);
+}}
 function sync(){const slides=Array.from(document.querySelectorAll('.slide')),slide=current(),next=slides.indexOf(slide);const key=next+'|'+slides.length+'|'+slide?.querySelector('h1,h2,h3')?.textContent?.trim();if(key===lastContextKey)return;lastContextKey=key;index=next;stopFigureWatch();figureRequest=null;button.disabled=!verified||index<0;send()}
 function close(){stopFigureWatch();figureRequest=null;dialog.hidden=true;document.documentElement.classList.remove('j15-help-open','j15-help-in-view');button.setAttribute('aria-expanded','false');button.focus({preventScroll:true});current()?.scrollIntoView({block:'start',behavior:'instant'})}
 button.onclick=()=>{sync();if(!verified||index<0)return;if(!dialog.hidden){close();return}dialog.hidden=false;document.documentElement.classList.add('j15-help-open');button.setAttribute('aria-expanded','true');send();dialog.scrollIntoView({block:'start',behavior:'instant'});dialog.focus({preventScroll:true})};
@@ -196,5 +234,5 @@ for(const event of ['input','change','click'])document.addEventListener(event,()
 new MutationObserver(sync).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','aria-hidden']});
 document.addEventListener('lesson:reset',e=>{if(e.target===current()){const before=index;sync();if(index===before)send(true)}},true);sync();
 const tag='<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-vecka4></script>';
-Promise.all(versions[id].map(async source=>{const response=await fetch(new URL('../../'+source.path,base),{cache:'no-store',credentials:'omit'});if(!response.ok)throw Error('source');const actual=(await response.text()).replace(tag,'');if(jaflaSourceHash(actual)!==source.sha256)throw Error('changed')})).then(()=>{verified=true;status.remove();lastContextKey=null;sync();send()}).catch(()=>{button.disabled=true;status.className='';status.textContent='Jafla behöver uppdateras till den här lektionsversionen. Du kan fortsätta använda lektionen.'});
+if(liveSource){verified=true;status.remove();lastContextKey=null;sync();send()}else Promise.all(versions[id].map(async source=>{const response=await fetch(new URL('../../'+source.path,base),{cache:'no-store',credentials:'omit'});if(!response.ok)throw Error('source');const actual=(await response.text()).replace(tag,'');if(jaflaSourceHash(actual)!==source.sha256)throw Error('changed')})).then(()=>{verified=true;status.remove();lastContextKey=null;sync();send()}).catch(()=>{button.disabled=true;status.className='';status.textContent='Jafla behöver uppdateras till den här lektionsversionen. Du kan fortsätta använda lektionen.'});
 })();
