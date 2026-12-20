@@ -9,7 +9,7 @@ Bildnära Jafla-stöd för samtliga nio lektionssidor i kapitel 2: Hookes lag, h
 - Egna räkneuppgifter har särskilda värden och facit. De återger inte bokens facit eller svar från Kunskapsmatrisens quiz.
 - Boksidorna är skyddade från uppgiftsfacit; där går det att öppna sammanfattning och förkunskaper.
 - `sources.json` binder varje lektion till den verifierade versionen av sidan och eventuell modellfil. `launcher.js` visar Jafla först när hashkontrollen stämmer.
-- Jafla är aktiv när lektionen öppnas via GitHub Pages eller en lokal webbserver. Direkt öppning som `file://` kan inte verifiera lektionsversionen.
+- Jafla är aktiv via GitHub Pages, lokal webbserver och direkt filöppning. Direkt öppning som `file://` kan inte verifiera lektionsversionens källhash, men det bildnära stödet fungerar även där.
 - Ingen saknad Jafla-logotyp eller avatarbild används i paketets gränssnitt.
 
 ## Granskning
