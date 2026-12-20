@@ -1,0 +1,57 @@
+import { chromium, webkit } from 'playwright';
+import assert from 'node:assert/strict';
+
+const origin=process.env.JAFLA_V4_ORIGIN||'http://127.0.0.1:8874';
+const engine=process.env.ENGINE==='webkit'?webkit:chromium;
+const paths=[
+ 'mato1c/kapitel-4/tillampningar-och-problemlosning/',
+ 'ma5/kapitel-1/binomialsatsen/','ma5/kapitel-1/mangder-grundbegrepp/',
+ 'ma5/kapitel-1/mangdoperatorer/','ma5/kapitel-1/venndiagram/',
+ 'ma5/kapitel-2/delbarhet-och-primtal/','ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/',
+ 'ma5/kapitel-2/kongruens-och-modulorakning/','ma5/kapitel-2/talsystem-med-olika-baser/',
+ 'fy2/kapitel-4/interferens-spalt-gitter/','fy2/kapitel-4/diffraktion/',
+ 'fy2/kapitel-4/cd-laboration/','fy2/kapitel-4/brytningslagen/',
+ 'fy2/kapitel-4/raknestuga-v7-v8/','fy2/kapitel-4/andra-chansen-em-vagor/'
+];
+const browser=await engine.launch(),page=await browser.newPage({viewport:{width:390,height:844}});
+const pageErrors=[];page.on('pageerror',error=>{if(pageErrors.length<5)pageErrors.push(error.stack||error.message)});
+await page.addInitScript(()=>{window.__jaflaMessageTrace=[];window.addEventListener('message',event=>{const type=event.data?.type;if(typeof type==='string'&&type.startsWith('j15-'))window.__jaflaMessageTrace.push({type,lesson:event.data.lesson||null,origin:event.origin})})});
+const blocked=/(?:^|[^\p{L}\p{N}])(?:socrative|självkontroll|veckokoll|slutkontroll|kontrollera (?:målen|vad du kan)|stäm av lektionsmålen|visa vad du kan|vad kan du nu|prov|examination|facit|bedömningsuppgift|bedömningsfacit|andra chansen|tredje chansen|avslut)(?=$|[^\p{L}\p{N}])/iu;
+try{
+ for(const path of paths){
+  await page.goto(origin+'/'+path,{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>{const b=document.querySelector('#j15-open');return b&&!b.disabled&&!document.querySelector('#j15-source-status')},null,{timeout:12000});
+  const candidates=await page.locator('.slide').evaluateAll(slides=>slides.map((slide,index)=>{
+   const title=(slide.querySelector('h1,h2,h3')?.textContent||slide.dataset.title||'').replace(/\s+/g,' ').trim();
+   const body=(slide.textContent||'').replace(/\s+/g,' ').trim();
+   const safe=!/(?:socrative|veckokoll|slutkontroll|kontrollera (?:målen|vad du kan)|vad kan du nu|prov|examination|facit|bedömningsuppgift|bedömningsfacit|andra chansen|tredje chansen|avslut)/iu.test(title+' '+body)&&!slide.matches('[data-assessment],.assessment,.final-goal-slide,[aria-labelledby="goals-and-exercises"]');
+   const figure=[...slide.querySelectorAll('svg,img,canvas,table')].some(el=>!el.closest('[hidden],[aria-hidden="true"],details:not([open]),.answer,.solution,.reveal,.teacher-notes,.teacher-only,[data-jafla-protected]'));
+   const hidden=[...slide.querySelectorAll('.answer,.solution,.teacher-notes,.teacher-only,[data-jafla-protected]')].map(e=>e.textContent).join(' ').replace(/\s+/g,' ').trim();
+   return {index,title,safe,figure,hidden};
+  }));
+  const target=candidates.find(x=>x.safe&&x.title&&x.figure)||candidates.find(x=>x.safe&&x.title);
+  assert.ok(target,'No safe source slide for '+path);
+  await page.locator('#j15-open').click();
+  const panel=page.frameLocator('#j15-dialog iframe');
+  const input=panel.locator('#jafla-free-question');
+  await input.waitFor({state:'visible'});
+  try{await panel.locator('#jafla-free-question:not(:disabled)').waitFor({state:'visible',timeout:8000});}catch(error){
+   const diagnostic={path,target,context:await panel.locator('#context').textContent().catch(()=>null),panelText:await panel.locator('body').textContent().catch(()=>null),questionDisabled:await input.isDisabled().catch(()=>null),activeTitle:await page.locator('.slide.active h1,.slide.active h2,.slide.active h3').first().textContent().catch(()=>null),slideCount:await page.locator('.slide').count(),loaderCount:await page.locator('script[data-jafla-source-help]').count(),iframeSrc:await page.locator('#j15-dialog iframe').getAttribute('src').catch(()=>null),panelLesson:await panel.locator('body').evaluate(()=>new URL(location.href).searchParams.get('lesson')).catch(()=>null),parentMessages:await page.evaluate(()=>window.__jaflaMessageTrace).catch(()=>null),panelMessages:await panel.locator('body').evaluate(()=>window.__jaflaMessageTrace).catch(()=>null),pageErrors};
+   console.error('Jafla readiness diagnostic',JSON.stringify(diagnostic));throw error;
+  }
+  await input.fill(target.title);
+  await panel.getByRole('button',{name:'Hitta förklaring'}).click();
+  const explanation=panel.locator('.jafla-source-explanation');
+  try{await explanation.waitFor({state:'visible',timeout:8000});}catch(error){const feedback=await panel.locator('.jafla-query-results').textContent().catch(()=>'<no results>');const context=await panel.locator('#context').textContent().catch(()=>'<no context>');const active=await page.locator('.slide.active h1').textContent().catch(()=>'<no active slide>');console.error('Jafla live-source diagnostic',JSON.stringify({path,target,feedback,context,active}));throw error;}
+  const shown=await explanation.textContent();
+  assert.ok(shown&&shown.trim().length>10,'No lesson-specific explanation for '+path);
+  assert.ok(shown.includes(target.title),'Explanation did not come from the selected lesson slide for '+path);
+  if(target.hidden.length>20)assert.ok(!shown.includes(target.hidden.slice(0,20)),'Hidden answer leaked for '+path);
+  const image=panel.locator('#source-figure img');await image.waitFor({state:'visible',timeout:5000});assert.ok(await image.evaluate(el=>el.complete&&el.naturalWidth>0),'Lesson picture did not render for '+path);
+  const inputWidth=await input.evaluate(el=>({right:el.getBoundingClientRect().right,width:el.getBoundingClientRect().width,viewport:innerWidth}));
+  assert.ok(inputWidth.right<=inputWidth.viewport+2,'Jafla question field overflows on mobile for '+path);
+  const buttonWidth=await page.locator('#j15-open').evaluate(el=>({right:el.getBoundingClientRect().right,viewport:innerWidth}));
+  assert.ok(buttonWidth.right<=buttonWidth.viewport+2,'Jafla button overflows on mobile for '+path);
+  console.log('PASS '+path+' · image '+(target.figure?'shown':'not present on source slide'));
+ }
+}finally{await browser.close()}

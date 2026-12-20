@@ -1,6 +1,8 @@
 import fs from "node:fs";import crypto from "node:crypto";import assert from "node:assert/strict";
 const courses={"fy1":"Fy1","fy2":"Fy2","mato1c":"Ma3c","ma4":"Ma4","ma5":"Ma5"};
 const paths=["granskning/fokuslage-register.md","fy1/planering/index.html","fy2/planering/index.html","mato1c/planering/index.html","ma4/planering/index.html","ma5/planering/index.html"];
+const sourceBytes=p=>{const bytes=fs.readFileSync(p);if(!p.endsWith('/index.html'))return bytes;const raw=bytes.toString('utf8'),count=raw.split("<script defer src=\"../../../jafla/vecka4/launcher.js\" data-jafla-source-help></script>").length-1;assert.ok(count<=1,'Duplicate Jafla source-help tag '+p);return count?Buffer.from(raw.replace("<script defer src=\"../../../jafla/vecka4/launcher.js\" data-jafla-source-help></script>",''),'utf8'):bytes;};
+const blobSha=bytes=>crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
 function buildCatalog(docs,courses,commit){
  const decode=s=>s.replace(/<[^>]*>/g," ").replace(/&shy;/g,"").replace(/&(?:nbsp|#160);/g," ").replace(/&amp;/g,"&").replace(/&ndash;/g,"–").replace(/&mdash;/g,"—").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g," ").trim();
  const attr=(s,k)=>s.match(new RegExp("\\b"+k+'=["\\\']([^"\\\']+)["\\\']',"i"))?.[1]||"";
@@ -59,7 +61,7 @@ if(process.argv.includes("--write")){fs.writeFileSync("jafla/kunskap/catalog.jso
 else{assert.deepEqual(current,baseline,"Catalog stale: regenerate and review. Do not silently use changed sources.");}
 for(const r of current.lessons){assert.ok(fs.existsSync(r.path),"Missing lesson "+r.path)}
 const knowledge=JSON.parse(fs.readFileSync("jafla/kunskap/knowledge.json","utf8"));
-for(const c of knowledge.cards){const bytes=fs.readFileSync(c.path);const sha=crypto.createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");assert.equal(sha,c.blob,"Reviewed content changed: re-review "+c.id);if(c.anchor)assert.ok(fs.readFileSync(c.path,"utf8").includes('id="'+c.anchor+'"'),"Missing source anchor "+c.id);}
+for(const c of knowledge.cards){const bytes=sourceBytes(c.path);const sha=blobSha(bytes);assert.equal(sha,c.blob,"Reviewed content changed: re-review "+c.id);if(c.anchor)assert.ok(fs.readFileSync(c.path,"utf8").includes('id="'+c.anchor+'"'),"Missing source anchor "+c.id);}
 console.log("PASS catalog "+current.lessons.length+" lessons, "+current.planning.length+" planning headings, "+knowledge.cards.length+" source-pinned cards");
 
 // Verify exact MathML fragments and explicit slide coverage against unchanged public source.
@@ -108,8 +110,8 @@ for(const ch of [8,9]){
  assert.deepEqual(b.lessons.map(l=>lessonPath(l.path)).sort(),current.lessons.filter(l=>l.path.startsWith("fy1/kapitel-"+ch+"/")).map(l=>l.path).sort());
  for(const l of [...b.lessons,...(b.supplements||[])]){
   const raw=fs.readFileSync(l.path,"utf8");
-  const bytes=fs.readFileSync(l.path);
-  assert.equal(crypto.createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex"),l.blob);
+  const bytes=sourceBytes(l.path);
+  assert.equal(blobSha(bytes),l.blob);
   for(const m of l.locations){assert.ok(raw.includes(m.title),"Missing source location "+m.title);for(const id of m.cardIds)assert.ok(knowledge.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob),"Unmapped card "+id);}
   if(ch===8){const data=JSON.parse(raw.match(/<script[^>]*id="lesson-data"[^>]*>([\s\S]*?)<\/script>/)[1]);assert.deepEqual(l.locations.map(m=>m.title),data.pages.map(page=>page.title),"Electric lesson page map stale "+l.path);}
  }
@@ -118,7 +120,7 @@ for(const ch of [8,9]){
 
 if(knowledge.fy2Backfill){
  for(const l of knowledge.fy2Backfill.lessons){
-  const bytes=fs.readFileSync(l.path),raw=bytes.toString("utf8");assert.equal(crypto.createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex"),l.blob);
+  const bytes=sourceBytes(l.path),raw=fs.readFileSync(l.path,"utf8");assert.equal(blobSha(bytes),l.blob);
   for(const m of l.locations){assert.ok(raw.includes(m.title),"Missing Fy2 location "+m.title);for(const id of m.cardIds)assert.ok(knowledge.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob),"Unmapped Fy2 card "+id);}
  }
  assert.ok(current.lessons.filter(l=>l.course==="Fy2").every(l=>knowledge.cards.some(c=>c.course==="Fy2"&&c.path.startsWith(l.path.replace(/index\.html$/,"")))),"Missing registered Fy2 lesson");
