@@ -14,7 +14,7 @@ const paths=[
  'fy2/kapitel-4/raknestuga-v7-v8/','fy2/kapitel-4/andra-chansen-em-vagor/'
 ];
 const browser=await engine.launch(),page=await browser.newPage({viewport:{width:390,height:844}});
-const blocked=/(?:socrative|veckokoll|slutkontroll|kontrollera (?:målen|vad du kan)|vad kan du nu|prov|examination|facit|bedömningsuppgift|bedömningsfacit|andra chansen|tredje chansen|avslut)/iu;
+const blocked=/(?:socrative|självkontroll|veckokoll|slutkontroll|kontrollera (?:målen|vad du kan)|stäm av lektionsmålen|visa vad du kan|vad kan du nu|prov|examination|facit|bedömningsuppgift|bedömningsfacit|andra chansen|tredje chansen|avslut)/iu;
 try{
  for(const path of paths){
   await page.goto(origin+'/'+path,{waitUntil:'domcontentloaded'});
