@@ -7,7 +7,7 @@ for(const [lesson,items] of Object.entries(authored)){J15LiveSlides[lesson]=item
  const questions=[first];
  if(workLabel&&workPrompt)questions.push({label:'Stegvis exempel',prompt:workPrompt,steps:workSteps,requiresAttempt});
  const worked=workLabel&&workPrompt?{label:'Jafla-exempel med egna tal',prompt:workPrompt,steps:workSteps,requiresAttempt}:first;
- return {index,title,model:'review',focus,protected:false,workLabel:workLabel||null,worked,questions,support:{topic:null,summary:focus,explain:steps.join(' '),prior:focus,challenge:prompt,answer:steps.join(' '),stages:steps}};
+ return {index,title,model:'review',focus,protected:requiresAttempt,workLabel:workLabel||null,worked,questions,support:{topic:null,summary:focus,explain:steps.join(' '),prior:focus,challenge:prompt,answer:steps.join(' '),stages:steps}};
 });}
 for(const [lesson,slides] of Object.entries(J15LiveSlides)){if(!Array.isArray(slides)||!slides.length||slides.some((slide,index)=>slide.index!==index||!slide.title||!Array.isArray(slide.questions)||!slide.questions.length))throw new Error('Ogiltiga Jafla-data för '+lesson)}
 globalThis.J15LiveSlides=J15LiveSlides;
