@@ -57,6 +57,7 @@ function mountPractice(kind,model){
  const row=current;
  const sourceLesson=lessonId;
  if(model.topic===null){
+  sourceFigure();
   const exercise=row.worked||row.questions?.[0];
   if(!exercise){view.append(text('p',model.challenge||'Välj en fråga från den här bilden.'));return}
   if(exercise.label)view.append(plain('p',exercise.label));
