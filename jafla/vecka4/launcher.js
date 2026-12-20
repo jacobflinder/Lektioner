@@ -174,7 +174,7 @@ function jaflaSourceHash(text){
 const base=new URL('../../../jafla/vecka4/',location.href);
 const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('../vecka3/launcher.css',base);document.head.append(css);
 const localCSS=document.createElement('link');localCSS.rel='stylesheet';localCSS.href=new URL('launcher.css',base);document.head.append(localCSS);
-const button=document.createElement('button');button.type='button';button.id='j15-open';button.setAttribute('data-focus-exclude','');button.setAttribute('aria-controls','j15-dialog');button.setAttribute('aria-expanded','false');
+const button=document.createElement('button');button.type='button';button.id='j15-open';if(liveSource)button.setAttribute('data-jafla-source-help','');button.setAttribute('data-focus-exclude','');button.setAttribute('aria-controls','j15-dialog');button.setAttribute('aria-expanded','false');
 const image=document.createElement('img');image.src=new URL('../vecka3/jafla.jpg',base);image.alt='';image.width=image.height=42;button.append(image,document.createTextNode('Jafla'));
 const header=document.querySelector('header'),buttonHost=liveSource?(header?.querySelector('.wrap')||header):header;(buttonHost||document.body).append(button);
 button.disabled=true;
