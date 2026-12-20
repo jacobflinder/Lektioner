@@ -3,7 +3,7 @@
   "lessons": {
     "fy1/kapitel-4/newtons-andra-lag/index.html": {
       "kind": "content",
-      "sourceDigest": "0d285badaf32fb392a458a78cd0979208324df101697696bd960ab1487645e3f",
+      "sourceDigest": "bfe9f58fc2ce43bd4ef6f5b6db41c12209bcd9625d2fd7a36008893e9082f628",
       "cardIds": [
         "fy1-force-newton2-book",
         "fy1-force-newton2-model",
@@ -11,12 +11,12 @@
         "fy1-force-system-cart",
         "newton2"
       ],
-      "note": "Befintlig lektionskälla oförändrad. Statisk Jafla-pilot återanvänder v7 efter källkontroll mot publicerad undervisningskod; ny hjälp och övningsvarianter, inte ändrad ordinarie metod. Ingen lärarattest för AI-kort, inga nya godkännanden. Originalfilm och PDF inte åtkomliga för slutgranskning. Visuellt förbättrad efter första browseromgången: figur i aktuellt steg och fokusknappen på lektionssidan. WebKit-regression åtgärdad: Fokus-kontrollen döljs tillfälligt under öppen Jafla, återställs vid stängning. Layout enligt Jacob: Jafla i normal dokumentordning under lektionen; ingen ändring av ämnesinnehåll eller godkännande. Lösningsstegen och figurerna bevaras kumulativt enligt Jacobs uttryckliga beslut; ny figur enbart vid förändring, tidigare matematik ligger kvar. Figur och beräkning sammanförda i kompakta par, tidigare lösning bevaras; inget ändrat ämnesinnehåll.\n2026-12-17: versionsbunden käll- och innehållsgranskning för Jafla 1.5 enligt lärarens uttryckliga beslut om tidigare granskad webblektion som baslinje vid saknat original. Jafla 1.5 browser-matris 49998418462 godkänd 8/8 och CAS godkänd på 2926e656ae31c03c19543803a7b3448194426a34. Koddiff, uppgiftskontroller och avgränsningar dokumenterade i granskning/jafla-v2027-02-utkast.md. Ingen ny original-/bokattest eller AI-kortattest. Denna post binder källversionen, inte slutlig visuell/didaktisk attest eller mergebeslut. Ny regression efter testsynk och full visuell kontroll kvarstår.\n2026-12-17: 63 faktiska WebKit 390-skärmbilder från run 49998418462, artifact 17093720031, visuellt genomgångna i kontaktkartor. Ett konkret högerklipp i arccos-ledet på enhetscirkelns bild 11; delat i två läsbara MathML-rader i samma steg. 36 varianter berörs, övriga generatorobjekt, facit, diagnostik och antal steg oförändrade. Sju inline-kopior versionsbundna. Ny faktisk rendering av rättelsen och återstående skärmbredder kvarstår. Ingen slutattest.\n2026-12-17: teknisk fokusreparation i gemensam stödordning. Fokus flyttas synkront när stöd väljs; uppskjuten scrollning sker enbart om rubriken fortfarande har fokus. Ingen förändring av undervisning, fråga, facit, mellanled eller källkort. Isolerad deterministisk händelse-/RAF-kontroll: tidigare kod stjäl nyare inmatningsfokus, korrigerad kod bevarar det och normal stödscrollning. Alla tidigare källdigester verifierade innan omräkning, panelernas syntax PASS. Full browserregression kvarstår.",
+      "note": "Befintlig lektionskälla oförändrad. Statisk Jafla-pilot återanvänder v7 efter källkontroll mot publicerad undervisningskod; ny hjälp och övningsvarianter, inte ändrad ordinarie metod. Ingen lärarattest för AI-kort, inga nya godkännanden. Originalfilm och PDF inte åtkomliga för slutgranskning. Visuellt förbättrad efter första browseromgången: figur i aktuellt steg och fokusknappen på lektionssidan. WebKit-regression åtgärdad: Fokus-kontrollen döljs tillfälligt under öppen Jafla, återställs vid stängning. Layout enligt Jacob: Jafla i normal dokumentordning under lektionen; ingen ändring av ämnesinnehåll eller godkännande. Lösningsstegen och figurerna bevaras kumulativt enligt Jacobs uttryckliga beslut; ny figur enbart vid förändring, tidigare matematik ligger kvar. Figur och beräkning sammanförda i kompakta par, tidigare lösning bevaras; inget ändrat ämnesinnehåll.\n2026-12-17: versionsbunden käll- och innehållsgranskning för Jafla 1.5 enligt lärarens uttryckliga beslut om tidigare granskad webblektion som baslinje vid saknat original. Jafla 1.5 browser-matris 49998418462 godkänd 8/8 och CAS godkänd på 2926e656ae31c03c19543803a7b3448194426a34. Koddiff, uppgiftskontroller och avgränsningar dokumenterade i granskning/jafla-v2027-02-utkast.md. Ingen ny original-/bokattest eller AI-kortattest. Denna post binder källversionen, inte slutlig visuell/didaktisk attest eller mergebeslut. Ny regression efter testsynk och full visuell kontroll kvarstår.\n2026-12-17: 63 faktiska WebKit 390-skärmbilder från run 49998418462, artifact 17093720031, visuellt genomgångna i kontaktkartor. Ett konkret högerklipp i arccos-ledet på enhetscirkelns bild 11; delat i två läsbara MathML-rader i samma steg. 36 varianter berörs, övriga generatorobjekt, facit, diagnostik och antal steg oförändrade. Sju inline-kopior versionsbundna. Ny faktisk rendering av rättelsen och återstående skärmbredder kvarstår. Ingen slutattest.\n2026-12-17: teknisk fokusreparation i gemensam stödordning. Fokus flyttas synkront när stöd väljs; uppskjuten scrollning sker enbart om rubriken fortfarande har fokus. Ingen förändring av undervisning, fråga, facit, mellanled eller källkort. Isolerad deterministisk händelse-/RAF-kontroll: tidigare kod stjäl nyare inmatningsfokus, korrigerad kod bevarar det och normal stödscrollning. Alla tidigare källdigester verifierade innan omräkning, panelernas syntax PASS. Full browserregression kvarstår.\n2026-12-18: teknisk rättelse JAFLA15-UNIT-001. Tidigare källdigester för samtliga sju lektionsmappar återberäknade och verifierade före ändring. Endast svarstolkning, förhandsvisning och neutral återkoppling ändrade; frågor, facit, metod, källkort och bedömningsnorm byteidentiska utanför den gemensamma panelkoden. Alla sju inline-kopior synkade; statisk regression PASS (1584 genererade uppgiftsfall och 4688 mellanled, inklusive enhetsvarianter, samt befintliga övningsbanker). Ingen ny innehålls-, original- eller AI-attest. Webbläsarmatris ska passera före sammanslagning.\n2026-12-18: gemensam lokal Jafla för v2–v4. Tidigare sju källdigester återberäknade och verifierade före versionsuppdatering. Oförändrade lektionskällor och uppgiftsbanker; endast additiv frågesökning bland befintligt stöd, navigation via befintliga bildkontroller, synliga källfigurer och avataruttryck. Sju inline-kopior synkade; 301 sök-/enhetskontroller samt regressioner för dubbel kontextbekräftelse och active/hidden-navigation passerar. Faktisk Chromium/WebKit-körning på 63444b919c83902787e894699316c05824c54720 bekräftar v2 bildbyten och figurer; den hittade fel i hidden-navigationen för v3/v4. Detta är rättat i ec4243d62fd217c90e217cc1c4ab740d45310e33 och kräver grön ny webbläsarkörning före merge. Ingen ny original-, betygs- eller AI-attest. Oförändrade ämneskort och bedömningssekretess. Lådprincipens befintliga HTML-modell har nu en synkron figur i Jafla: samma tre föremål, samma två lådor och exakt den aktuella fördelningen. Ingen lösning öppnas. Samtliga tio möjliga fördelningar har testats; SVG-layout granskad separat. Bekräftelse av bildbytet sker efter lektionens renderingscykel, så att en lyckad asynkron växling inte rapporteras som fel. Manuellt test i Chromium visade den korrekta jonisationsbilden och dess källfigur; tidsrättelsen ska regressionstestas. Senare faktisk Chromium-kontroll på 95f299bf88d2dddcc2e9d925b358098fe4ad22d1: frågan joniserar går direkt till fysikens bild 3 med befintlig förklaring och källfigur, och lådprincipen öppnar bild 2 med den nya aktuella fördelningsfiguren. Ett äldre 220px-höjdtak gjorde figurer små; explicit regel för läsbara figurer och fungerande förstoring har lagts till. Full fyrbreddsregression kvarstår. Avatarernas JPG är byteverifierade; förhandsvisningsproxyn omdirigerar JPG till annan domän och stoppas korrekt av CSP, vilket inte gäller ordinarie Pages-sammaursprung. 2026-12-19: figurkopiering bevarar nu inerta XHTML-/MathML-etiketter i SVG foreignObject; tidigare borttagning kunde utelämna givna beteckningar. Skript, inbäddade aktiva resurser, externa länkar och händelseattribut tas fortsatt bort. Ny browserassertion för bevarade etiketter. Tidigare sju källdigester verifierade innan denna ändring. Ingen ny metod eller ämnesuppgift.\n2026-12-19: JAF-LOCAL-FIG-001/002. Tidigare digest verifierad mot 7fb92a7 före omräkning. Endast källfigurens tekniska koppling ändrad: senare MathML-/modelländringar följs, tabeller återges från synlig källa och källans fokusnedtoning bakas inte in i kopian. Sju panelers uppgiftsbanker, lösningskedjor, facit och ordinarie lektionsfiler bevarade. Se granskning/jafla-figurstod-20261219.md. Ingen ny original-, innehålls- eller AI-attest.\n2026-12-19: JAF-LOCAL-FIG-001/002. Tidigare digest verifierad mot 8d9e724d före omräkning. Endast källfigurens tekniska koppling ändrad: senare MathML-/modelländringar följs, tabeller återges från synlig källa och källans fokusnedtoning bakas inte in i kopian. Sju panelers uppgiftsbanker, lösningskedjor, facit och ordinarie lektionsfiler bevarade. Se granskning/jafla-figurstod-20261219.md. Ingen ny original-, innehålls- eller AI-attest.",
       "coverage": "Samtliga tio bilder mappade i JAFLA-PILOT.md: start och PhET, kraftlag, demon, krafter längs linje och vinkelrätt, systemval, bokarbete, slutavstämning utan facit. Befintliga fem kort bibehålls, nytt statiskt stöd använder samma metoder med nya exempel.\nSamtliga tio bilder enligt befintlig JAFLA-PILOT.md: start/PhET, kraftlag, krafter längs linje/vinkelrätt, systemval, bokarbete, slutavstämning. 288 nya och 432 äldre generatorinstanser kontrollerade; ordinarie sida oförändrad."
     },
     "mato1c/kapitel-4/ratvinkliga-trianglar/index.html": {
       "kind": "content",
-      "sourceDigest": "ebedd0beae55887daafc3232ceae3ee462281be9968dc218ff2d571e19230301",
+      "sourceDigest": "0d399b15d61de50155de9b14a6b0c7f5d413acdd62a713ff85441921fd1bd159",
       "cardIds": [
         "ma3c-trig-ratvinkliga-trianglar-arcus",
         "ma3c-trig-ratvinkliga-trianglar-book",
@@ -24,12 +24,12 @@
         "ma3c-trig-ratvinkliga-trianglar-side",
         "ma3c-trig-ratvinkliga-trianglar-subtriangles"
       ],
-      "note": "2026-12-15, tidigare godkänd metodtrohet som baslinje enligt senare lärarbeslut. Konkret avvikelse bild 9 rättad mot original-PDF s.2: Pythagoras och arccos i stora triangeln, kompletterad med samma metod i lilla triangeln och vinkelsumma. Alla tre BCD-vinklar, tolv Jafla-varianter korrigerade; övriga nio bilder och övrigt Jafla-innehåll oförändrade. Fem kort källbundna till aktuell HTML. Elevkod 8340ddd7f6248e99f2c9babd01611b234ab0dd06. Specialmatris 49491404857 och 49507442048 gröna i båda lägen, Chromium/WebKit, 390/768/1280/1920. Faktiska skärmbilder inspekterade inklusive skalfaktor, sidroller, deltrianglar och öppnade slutled. Ma3c:s breda test justerat för avsiktligt dold skalkvot på bild 1; nu mäts kvoten vid tre skalvärden efter öppning. Ny full kursregression och sampubliceringskontroll krävs före merge. Ingen AI-attest, approvals.json oförändrad.\n2026-12-17: versionsbunden käll- och innehållsgranskning för Jafla 1.5 enligt lärarens uttryckliga beslut om tidigare granskad webblektion som baslinje vid saknat original. Jafla 1.5 browser-matris 49998418462 godkänd 8/8 och CAS godkänd på 2926e656ae31c03c19543803a7b3448194426a34. Koddiff, uppgiftskontroller och avgränsningar dokumenterade i granskning/jafla-v2027-02-utkast.md. Ingen ny original-/bokattest eller AI-kortattest. Denna post binder källversionen, inte slutlig visuell/didaktisk attest eller mergebeslut. Ny regression efter testsynk och full visuell kontroll kvarstår.\n2026-12-17: 63 faktiska WebKit 390-skärmbilder från run 49998418462, artifact 17093720031, visuellt genomgångna i kontaktkartor. Ett konkret högerklipp i arccos-ledet på enhetscirkelns bild 11; delat i två läsbara MathML-rader i samma steg. 36 varianter berörs, övriga generatorobjekt, facit, diagnostik och antal steg oförändrade. Sju inline-kopior versionsbundna. Ny faktisk rendering av rättelsen och återstående skärmbredder kvarstår. Ingen slutattest.\n2026-12-17: teknisk fokusreparation i gemensam stödordning. Fokus flyttas synkront när stöd väljs; uppskjuten scrollning sker enbart om rubriken fortfarande har fokus. Ingen förändring av undervisning, fråga, facit, mellanled eller källkort. Isolerad deterministisk händelse-/RAF-kontroll: tidigare kod stjäl nyare inmatningsfokus, korrigerad kod bevarar det och normal stödscrollning. Alla tidigare källdigester verifierade innan omräkning, panelernas syntax PASS. Full browserregression kvarstår.",
+      "note": "2026-12-15, tidigare godkänd metodtrohet som baslinje enligt senare lärarbeslut. Konkret avvikelse bild 9 rättad mot original-PDF s.2: Pythagoras och arccos i stora triangeln, kompletterad med samma metod i lilla triangeln och vinkelsumma. Alla tre BCD-vinklar, tolv Jafla-varianter korrigerade; övriga nio bilder och övrigt Jafla-innehåll oförändrade. Fem kort källbundna till aktuell HTML. Elevkod 8340ddd7f6248e99f2c9babd01611b234ab0dd06. Specialmatris 49491404857 och 49507442048 gröna i båda lägen, Chromium/WebKit, 390/768/1280/1920. Faktiska skärmbilder inspekterade inklusive skalfaktor, sidroller, deltrianglar och öppnade slutled. Ma3c:s breda test justerat för avsiktligt dold skalkvot på bild 1; nu mäts kvoten vid tre skalvärden efter öppning. Ny full kursregression och sampubliceringskontroll krävs före merge. Ingen AI-attest, approvals.json oförändrad.\n2026-12-17: versionsbunden käll- och innehållsgranskning för Jafla 1.5 enligt lärarens uttryckliga beslut om tidigare granskad webblektion som baslinje vid saknat original. Jafla 1.5 browser-matris 49998418462 godkänd 8/8 och CAS godkänd på 2926e656ae31c03c19543803a7b3448194426a34. Koddiff, uppgiftskontroller och avgränsningar dokumenterade i granskning/jafla-v2027-02-utkast.md. Ingen ny original-/bokattest eller AI-kortattest. Denna post binder källversionen, inte slutlig visuell/didaktisk attest eller mergebeslut. Ny regression efter testsynk och full visuell kontroll kvarstår.\n2026-12-17: 63 faktiska WebKit 390-skärmbilder från run 49998418462, artifact 17093720031, visuellt genomgångna i kontaktkartor. Ett konkret högerklipp i arccos-ledet på enhetscirkelns bild 11; delat i två läsbara MathML-rader i samma steg. 36 varianter berörs, övriga generatorobjekt, facit, diagnostik och antal steg oförändrade. Sju inline-kopior versionsbundna. Ny faktisk rendering av rättelsen och återstående skärmbredder kvarstår. Ingen slutattest.\n2026-12-17: teknisk fokusreparation i gemensam stödordning. Fokus flyttas synkront när stöd väljs; uppskjuten scrollning sker enbart om rubriken fortfarande har fokus. Ingen förändring av undervisning, fråga, facit, mellanled eller källkort. Isolerad deterministisk händelse-/RAF-kontroll: tidigare kod stjäl nyare inmatningsfokus, korrigerad kod bevarar det och normal stödscrollning. Alla tidigare källdigester verifierade innan omräkning, panelernas syntax PASS. Full browserregression kvarstår.\n2026-12-18: teknisk rättelse JAFLA15-UNIT-001. Tidigare källdigester för samtliga sju lektionsmappar återberäknade och verifierade före ändring. Endast svarstolkning, förhandsvisning och neutral återkoppling ändrade; frågor, facit, metod, källkort och bedömningsnorm byteidentiska utanför den gemensamma panelkoden. Alla sju inline-kopior synkade; statisk regression PASS (1584 genererade uppgiftsfall och 4688 mellanled, inklusive enhetsvarianter, samt befintliga övningsbanker). Ingen ny innehålls-, original- eller AI-attest. Webbläsarmatris ska passera före sammanslagning.\n2026-12-18: gemensam lokal Jafla för v2–v4. Tidigare sju källdigester återberäknade och verifierade före versionsuppdatering. Oförändrade lektionskällor och uppgiftsbanker; endast additiv frågesökning bland befintligt stöd, navigation via befintliga bildkontroller, synliga källfigurer och avataruttryck. Sju inline-kopior synkade; 301 sök-/enhetskontroller samt regressioner för dubbel kontextbekräftelse och active/hidden-navigation passerar. Faktisk Chromium/WebKit-körning på 63444b919c83902787e894699316c05824c54720 bekräftar v2 bildbyten och figurer; den hittade fel i hidden-navigationen för v3/v4. Detta är rättat i ec4243d62fd217c90e217cc1c4ab740d45310e33 och kräver grön ny webbläsarkörning före merge. Ingen ny original-, betygs- eller AI-attest. Oförändrade ämneskort och bedömningssekretess. Lådprincipens befintliga HTML-modell har nu en synkron figur i Jafla: samma tre föremål, samma två lådor och exakt den aktuella fördelningen. Ingen lösning öppnas. Samtliga tio möjliga fördelningar har testats; SVG-layout granskad separat. Bekräftelse av bildbytet sker efter lektionens renderingscykel, så att en lyckad asynkron växling inte rapporteras som fel. Manuellt test i Chromium visade den korrekta jonisationsbilden och dess källfigur; tidsrättelsen ska regressionstestas. Senare faktisk Chromium-kontroll på 95f299bf88d2dddcc2e9d925b358098fe4ad22d1: frågan joniserar går direkt till fysikens bild 3 med befintlig förklaring och källfigur, och lådprincipen öppnar bild 2 med den nya aktuella fördelningsfiguren. Ett äldre 220px-höjdtak gjorde figurer små; explicit regel för läsbara figurer och fungerande förstoring har lagts till. Full fyrbreddsregression kvarstår. Avatarernas JPG är byteverifierade; förhandsvisningsproxyn omdirigerar JPG till annan domän och stoppas korrekt av CSP, vilket inte gäller ordinarie Pages-sammaursprung. 2026-12-19: figurkopiering bevarar nu inerta XHTML-/MathML-etiketter i SVG foreignObject; tidigare borttagning kunde utelämna givna beteckningar. Skript, inbäddade aktiva resurser, externa länkar och händelseattribut tas fortsatt bort. Ny browserassertion för bevarade etiketter. Tidigare sju källdigester verifierade innan denna ändring. Ingen ny metod eller ämnesuppgift.\n2026-12-19: JAF-LOCAL-FIG-001/002. Tidigare digest verifierad mot 7fb92a7 före omräkning. Endast källfigurens tekniska koppling ändrad: senare MathML-/modelländringar följs, tabeller återges från synlig källa och källans fokusnedtoning bakas inte in i kopian. Sju panelers uppgiftsbanker, lösningskedjor, facit och ordinarie lektionsfiler bevarade. Se granskning/jafla-figurstod-20261219.md. Ingen ny original-, innehålls- eller AI-attest.\n2026-12-19: JAF-LOCAL-FIG-001/002. Tidigare digest verifierad mot 8d9e724d före omräkning. Endast källfigurens tekniska koppling ändrad: senare MathML-/modelländringar följs, tabeller återges från synlig källa och källans fokusnedtoning bakas inte in i kopian. Sju panelers uppgiftsbanker, lösningskedjor, facit och ordinarie lektionsfiler bevarade. Se granskning/jafla-figurstod-20261219.md. Ingen ny original-, innehålls- eller AI-attest.",
       "coverage": "JAFLA-KALLKARTA.md: samtliga 10 bilder, likformighet med skalmodell, sidroller, tre kvotdefinitioner och tan=sin/cos, tre sidfall, arcus, Pythagoras och arccos i två deltrianglar, differens och vinkelsumma för samtliga tre BCD-vinklar (bild 9), bokarbete alla uppgifter på minst två hela nivåer. Alla 108 Jafla-övningar bevarade till antal, bild 9:s tolv varianter korrigerade. Ingen ny aktivitet, film eller provfacit.\nSamtliga tio bilder enligt JAFLA-KALLKARTA.md: likformighet, sidroller, tre kvoter, sidfall, arcus, deltrianglar med Pythagoras/arccos och bokarbete. 108 äldre facit kontrollerade; ordinarie sida oförändrad."
     },
     "fy1/kapitel-9/karnreaktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "fc76768c9380d04f6cfa98b8afb94cd9920bfbcdbf09c60e4a7c16c0ed1ca943",
+      "sourceDigest": "63b71a48641846cc893364f0c2198d5a4e5c60296871a95b0ab4631fb10355ae",
       "cardIds": [
         "fy1-nuclear-alpha",
         "fy1-nuclear-atomic-mass",
@@ -41,7 +41,7 @@
         "fy1-nuclear-reaction-book",
         "fy1-nuclear-stability"
       ],
-      "note": "Granskning av statiskt Jafla-stöd mot publicerad lektion och dokumenterad originalkontroll i KALLKONTROLL.md. Inga nya originalattester; originalfilm/PDF finns inte i denna arbetsyta. Ordinarie index.html byteidentisk efter borttagning av exakt två additiva Jafla-taggar; karnreaktioner.js oförändrad (6c1ed9f8d8ad3550a8fa08645f878ba8007faa89). Nio befintliga källbundna kort bibehålls. 156 övningsposter genomgångna i föregående granskning, ny strukturkontroll samt 20 oberoende numeriska kontroller av massdefekt, kärnmassa, SI, betaenergi och bindningsenergi. 208 uppgiftsbyten kontrollerade föregående revision. Renderade utmanings-/avslutsvyer för alla 14 bilder granskade i WebKit 390 och Chromium 1280 (run 49333311201, artifacts 16783640963, 16783986814). Mobilfynd i två uttryckstyper åtgärdade med 19 radbrutna MathML-uttryck och lokal Chromium-kontroll av båda uttryckstypernas bredd. Ny fullständig browser- och sampubliceringskontroll samt renderad kontroll av rättelsen krävs före merge. Ingen AI-anslutning eller lärarattest för kort; approvals.json lämnas oförändrad.\n2026-12-15: senare lärarbeslut använder tidigare metod- och originalgranskning som baslinje vid oförändrat innehåll. Den nya visualiseringen är additiv; samtliga 14 lektionsbilder, karnreaktioner.js och 156 Jafla-poster är oförändrade, de nio korten fortsatt källbundna. Ny elevkod låst till e167a012ff5d77f53297c2edcb4877f369ceec82 (visualisering.js blob cdd22ebbc46498348c7aab46ee373db74b90f41b). Specialtest 49491174256: 8/8 gröna i Chromium/WebKit, 390/768/1280/1920, båda lägen. Full kapitelregression 49491174175 och December lesson review 49491174286 gröna. Renderade nya modeller inspekterade i båda lägen i samtliga storlekar/motorer; A/Z-axlarnas referenser nu läsbara med öppnade steg. Tecken i elektronmassfallen +1−1=0, −1−1=−2, −1+1=0; A: 238−206=32, 32/4=8; Z: 92−16=76, 82−76=6. Historisk originalattest ej ersatt. Ingen AI-attest. Sampubliceringskontroll på denna versionspost och publicerad Pages-version återstår.\n2026-12-17: versionsbunden käll- och innehållsgranskning för Jafla 1.5 enligt lärarens uttryckliga beslut om tidigare granskad webblektion som baslinje vid saknat original. Jafla 1.5 browser-matris 49998418462 godkänd 8/8 och CAS godkänd på 2926e656ae31c03c19543803a7b3448194426a34. Koddiff, uppgiftskontroller och avgränsningar dokumenterade i granskning/jafla-v2027-02-utkast.md. Ingen ny original-/bokattest eller AI-kortattest. Denna post binder källversionen, inte slutlig visuell/didaktisk attest eller mergebeslut. Ny regression efter testsynk och full visuell kontroll kvarstår.\n2026-12-17: 63 faktiska WebKit 390-skärmbilder från run 49998418462, artifact 17093720031, visuellt genomgångna i kontaktkartor. Ett konkret högerklipp i arccos-ledet på enhetscirkelns bild 11; delat i två läsbara MathML-rader i samma steg. 36 varianter berörs, övriga generatorobjekt, facit, diagnostik och antal steg oförändrade. Sju inline-kopior versionsbundna. Ny faktisk rendering av rättelsen och återstående skärmbredder kvarstår. Ingen slutattest.\n2026-12-17: teknisk fokusreparation i gemensam stödordning. Fokus flyttas synkront när stöd väljs; uppskjuten scrollning sker enbart om rubriken fortfarande har fokus. Ingen förändring av undervisning, fråga, facit, mellanled eller källkort. Isolerad deterministisk händelse-/RAF-kontroll: tidigare kod stjäl nyare inmatningsfokus, korrigerad kod bevarar det och normal stödscrollning. Alla tidigare källdigester verifierade innan omräkning, panelernas syntax PASS. Full browserregression kvarstår.",
+      "note": "Granskning av statiskt Jafla-stöd mot publicerad lektion och dokumenterad originalkontroll i KALLKONTROLL.md. Inga nya originalattester; originalfilm/PDF finns inte i denna arbetsyta. Ordinarie index.html byteidentisk efter borttagning av exakt två additiva Jafla-taggar; karnreaktioner.js oförändrad (6c1ed9f8d8ad3550a8fa08645f878ba8007faa89). Nio befintliga källbundna kort bibehålls. 156 övningsposter genomgångna i föregående granskning, ny strukturkontroll samt 20 oberoende numeriska kontroller av massdefekt, kärnmassa, SI, betaenergi och bindningsenergi. 208 uppgiftsbyten kontrollerade föregående revision. Renderade utmanings-/avslutsvyer för alla 14 bilder granskade i WebKit 390 och Chromium 1280 (run 49333311201, artifacts 16783640963, 16783986814). Mobilfynd i två uttryckstyper åtgärdade med 19 radbrutna MathML-uttryck och lokal Chromium-kontroll av båda uttryckstypernas bredd. Ny fullständig browser- och sampubliceringskontroll samt renderad kontroll av rättelsen krävs före merge. Ingen AI-anslutning eller lärarattest för kort; approvals.json lämnas oförändrad.\n2026-12-15: senare lärarbeslut använder tidigare metod- och originalgranskning som baslinje vid oförändrat innehåll. Den nya visualiseringen är additiv; samtliga 14 lektionsbilder, karnreaktioner.js och 156 Jafla-poster är oförändrade, de nio korten fortsatt källbundna. Ny elevkod låst till e167a012ff5d77f53297c2edcb4877f369ceec82 (visualisering.js blob cdd22ebbc46498348c7aab46ee373db74b90f41b). Specialtest 49491174256: 8/8 gröna i Chromium/WebKit, 390/768/1280/1920, båda lägen. Full kapitelregression 49491174175 och December lesson review 49491174286 gröna. Renderade nya modeller inspekterade i båda lägen i samtliga storlekar/motorer; A/Z-axlarnas referenser nu läsbara med öppnade steg. Tecken i elektronmassfallen +1−1=0, −1−1=−2, −1+1=0; A: 238−206=32, 32/4=8; Z: 92−16=76, 82−76=6. Historisk originalattest ej ersatt. Ingen AI-attest. Sampubliceringskontroll på denna versionspost och publicerad Pages-version återstår.\n2026-12-17: versionsbunden käll- och innehållsgranskning för Jafla 1.5 enligt lärarens uttryckliga beslut om tidigare granskad webblektion som baslinje vid saknat original. Jafla 1.5 browser-matris 49998418462 godkänd 8/8 och CAS godkänd på 2926e656ae31c03c19543803a7b3448194426a34. Koddiff, uppgiftskontroller och avgränsningar dokumenterade i granskning/jafla-v2027-02-utkast.md. Ingen ny original-/bokattest eller AI-kortattest. Denna post binder källversionen, inte slutlig visuell/didaktisk attest eller mergebeslut. Ny regression efter testsynk och full visuell kontroll kvarstår.\n2026-12-17: 63 faktiska WebKit 390-skärmbilder från run 49998418462, artifact 17093720031, visuellt genomgångna i kontaktkartor. Ett konkret högerklipp i arccos-ledet på enhetscirkelns bild 11; delat i två läsbara MathML-rader i samma steg. 36 varianter berörs, övriga generatorobjekt, facit, diagnostik och antal steg oförändrade. Sju inline-kopior versionsbundna. Ny faktisk rendering av rättelsen och återstående skärmbredder kvarstår. Ingen slutattest.\n2026-12-17: teknisk fokusreparation i gemensam stödordning. Fokus flyttas synkront när stöd väljs; uppskjuten scrollning sker enbart om rubriken fortfarande har fokus. Ingen förändring av undervisning, fråga, facit, mellanled eller källkort. Isolerad deterministisk händelse-/RAF-kontroll: tidigare kod stjäl nyare inmatningsfokus, korrigerad kod bevarar det och normal stödscrollning. Alla tidigare källdigester verifierade innan omräkning, panelernas syntax PASS. Full browserregression kvarstår.\n2026-12-18: teknisk rättelse JAFLA15-UNIT-001. Tidigare källdigester för samtliga sju lektionsmappar återberäknade och verifierade före ändring. Endast svarstolkning, förhandsvisning och neutral återkoppling ändrade; frågor, facit, metod, källkort och bedömningsnorm byteidentiska utanför den gemensamma panelkoden. Alla sju inline-kopior synkade; statisk regression PASS (1584 genererade uppgiftsfall och 4688 mellanled, inklusive enhetsvarianter, samt befintliga övningsbanker). Ingen ny innehålls-, original- eller AI-attest. Webbläsarmatris ska passera före sammanslagning.\n2026-12-18: gemensam lokal Jafla för v2–v4. Tidigare sju källdigester återberäknade och verifierade före versionsuppdatering. Oförändrade lektionskällor och uppgiftsbanker; endast additiv frågesökning bland befintligt stöd, navigation via befintliga bildkontroller, synliga källfigurer och avataruttryck. Sju inline-kopior synkade; 301 sök-/enhetskontroller samt regressioner för dubbel kontextbekräftelse och active/hidden-navigation passerar. Faktisk Chromium/WebKit-körning på 63444b919c83902787e894699316c05824c54720 bekräftar v2 bildbyten och figurer; den hittade fel i hidden-navigationen för v3/v4. Detta är rättat i ec4243d62fd217c90e217cc1c4ab740d45310e33 och kräver grön ny webbläsarkörning före merge. Ingen ny original-, betygs- eller AI-attest. Oförändrade ämneskort och bedömningssekretess. Lådprincipens befintliga HTML-modell har nu en synkron figur i Jafla: samma tre föremål, samma två lådor och exakt den aktuella fördelningen. Ingen lösning öppnas. Samtliga tio möjliga fördelningar har testats; SVG-layout granskad separat. Bekräftelse av bildbytet sker efter lektionens renderingscykel, så att en lyckad asynkron växling inte rapporteras som fel. Manuellt test i Chromium visade den korrekta jonisationsbilden och dess källfigur; tidsrättelsen ska regressionstestas. Senare faktisk Chromium-kontroll på 95f299bf88d2dddcc2e9d925b358098fe4ad22d1: frågan joniserar går direkt till fysikens bild 3 med befintlig förklaring och källfigur, och lådprincipen öppnar bild 2 med den nya aktuella fördelningsfiguren. Ett äldre 220px-höjdtak gjorde figurer små; explicit regel för läsbara figurer och fungerande förstoring har lagts till. Full fyrbreddsregression kvarstår. Avatarernas JPG är byteverifierade; förhandsvisningsproxyn omdirigerar JPG till annan domän och stoppas korrekt av CSP, vilket inte gäller ordinarie Pages-sammaursprung. 2026-12-19: figurkopiering bevarar nu inerta XHTML-/MathML-etiketter i SVG foreignObject; tidigare borttagning kunde utelämna givna beteckningar. Skript, inbäddade aktiva resurser, externa länkar och händelseattribut tas fortsatt bort. Ny browserassertion för bevarade etiketter. Tidigare sju källdigester verifierade innan denna ändring. Ingen ny metod eller ämnesuppgift.\n2026-12-19: JAF-LOCAL-FIG-001/002. Tidigare digest verifierad mot 7fb92a7 före omräkning. Endast källfigurens tekniska koppling ändrad: senare MathML-/modelländringar följs, tabeller återges från synlig källa och källans fokusnedtoning bakas inte in i kopian. Sju panelers uppgiftsbanker, lösningskedjor, facit och ordinarie lektionsfiler bevarade. Se granskning/jafla-figurstod-20261219.md. Ingen ny original-, innehålls- eller AI-attest.\n2026-12-19: JAF-LOCAL-FIG-001/002. Tidigare digest verifierad mot 8d9e724d före omräkning. Endast källfigurens tekniska koppling ändrad: senare MathML-/modelländringar följs, tabeller återges från synlig källa och källans fokusnedtoning bakas inte in i kopian. Sju panelers uppgiftsbanker, lösningskedjor, facit och ordinarie lektionsfiler bevarade. Se granskning/jafla-figurstod-20261219.md. Ingen ny original-, innehålls- eller AI-attest.",
       "coverage": "JAFLA-KALLKARTA.md: alla 14 bilder i ordinarie webblektion, nuklidnotation, stabilitet, alfa/beta/gamma/elektroninfångning, emission, A/Z-balans, massdefekt, full SI-kedja på bild 9, neutral atommassa på bild 10 med kortare omvandling först efter SI, bindningsenergi per nukleon, sönderfallskedja med A före Z, bokarbete 930–939 och slutbild endast generell repetition. Originalets metoder, bokuppgifter och aktiviteter oförändrade; inga kopior av bokuppgift 937 och inga bedömningsfacit. Nya stöd på bild 10 och 12: tre teckenriktiga bokföringsfall respektive tre steg på separata proportionella talaxlar; samma befintliga räkneled och metoder.\nAlla 14 bilder enligt JAFLA-KALLKARTA.md: nuklidnotation, stabilitet, sönderfall, reaktionsbalans, massdefekt/SI, atommassa, bindningsenergi, kedjor, bokarbete och avslut. 156 äldre facit kontrollerade, fem dubbletter ersatta inom samma stoff; ordinarie sida oförändrad."
     },
     "fy1/kapitel-4/lutande-plan/index.html": {
@@ -105,7 +105,7 @@
     },
     "fy2/kapitel-3/induktion/index.html": {
       "kind": "content",
-      "sourceDigest": "467e86d4ad8c47b85e33de7b5adf8575b88496ad13c62fde430a69270b3889f0",
+      "sourceDigest": "616f365d5e7edd159324edf72023fc3ffb2d3add2fa238d269128371808b837d",
       "cardIds": [
         "fy2-faraday",
         "fy2-indbook",
@@ -113,7 +113,7 @@
         "fy2-lenz",
         "fy2-motional"
       ],
-      "note": "Jafla vecka 3 tillagd som lokal deterministisk hjälp under lektionen. check-source.cjs verifierar bevarat lektionsinnehåll, figurer, motor och aktiviteter mot 9b5e92c. 87 bildkopplingar i support-map.json. Inga nya AI-godkännanden. Se jafla/vecka3/PROTOKOLL.md och PUBLICERINGSGRANSKNING.md. Två handregelstexter samordnade med lärarens beslut i PR571 på c0903d55. Tummen följer konventionell ström och kraften vänds inte ytterligare. Övriga 22 bilder och motor bevarade.\n2026-12-17: versionsbunden käll- och innehållsgranskning för Jafla 1.5 enligt lärarens uttryckliga beslut om tidigare granskad webblektion som baslinje vid saknat original. Jafla 1.5 browser-matris 49998418462 godkänd 8/8 och CAS godkänd på 2926e656ae31c03c19543803a7b3448194426a34. Koddiff, uppgiftskontroller och avgränsningar dokumenterade i granskning/jafla-v2027-02-utkast.md. Ingen ny original-/bokattest eller AI-kortattest. Denna post binder källversionen, inte slutlig visuell/didaktisk attest eller mergebeslut. Ny regression efter testsynk och full visuell kontroll kvarstår.\n2026-12-17: 63 faktiska WebKit 390-skärmbilder från run 49998418462, artifact 17093720031, visuellt genomgångna i kontaktkartor. Ett konkret högerklipp i arccos-ledet på enhetscirkelns bild 11; delat i två läsbara MathML-rader i samma steg. 36 varianter berörs, övriga generatorobjekt, facit, diagnostik och antal steg oförändrade. Sju inline-kopior versionsbundna. Ny faktisk rendering av rättelsen och återstående skärmbredder kvarstår. Ingen slutattest.\n2026-12-17: teknisk fokusreparation i gemensam stödordning. Fokus flyttas synkront när stöd väljs; uppskjuten scrollning sker enbart om rubriken fortfarande har fokus. Ingen förändring av undervisning, fråga, facit, mellanled eller källkort. Isolerad deterministisk händelse-/RAF-kontroll: tidigare kod stjäl nyare inmatningsfokus, korrigerad kod bevarar det och normal stödscrollning. Alla tidigare källdigester verifierade innan omräkning, panelernas syntax PASS. Full browserregression kvarstår.\n2026-12-17: samordnat två samtidiga integrationspaket. Ordinarie 24 sidobjekt och lektionsmotor byteidentiska efter borttagning av exakt tre integrationstaggar. Befintlig Jafla från vecka 3 bevaras; fördjupad träning från PR571 öppnas separat. Panelerna stängs ömsesidigt vid byte. Inga nya ämnesavvikelser eller AI-attester. Full browser- och visuell omkontroll återstår.",
+      "note": "Jafla vecka 3 tillagd som lokal deterministisk hjälp under lektionen. check-source.cjs verifierar bevarat lektionsinnehåll, figurer, motor och aktiviteter mot 9b5e92c. 87 bildkopplingar i support-map.json. Inga nya AI-godkännanden. Se jafla/vecka3/PROTOKOLL.md och PUBLICERINGSGRANSKNING.md. Två handregelstexter samordnade med lärarens beslut i PR571 på c0903d55. Tummen följer konventionell ström och kraften vänds inte ytterligare. Övriga 22 bilder och motor bevarade.\n2026-12-17: versionsbunden käll- och innehållsgranskning för Jafla 1.5 enligt lärarens uttryckliga beslut om tidigare granskad webblektion som baslinje vid saknat original. Jafla 1.5 browser-matris 49998418462 godkänd 8/8 och CAS godkänd på 2926e656ae31c03c19543803a7b3448194426a34. Koddiff, uppgiftskontroller och avgränsningar dokumenterade i granskning/jafla-v2027-02-utkast.md. Ingen ny original-/bokattest eller AI-kortattest. Denna post binder källversionen, inte slutlig visuell/didaktisk attest eller mergebeslut. Ny regression efter testsynk och full visuell kontroll kvarstår.\n2026-12-17: 63 faktiska WebKit 390-skärmbilder från run 49998418462, artifact 17093720031, visuellt genomgångna i kontaktkartor. Ett konkret högerklipp i arccos-ledet på enhetscirkelns bild 11; delat i två läsbara MathML-rader i samma steg. 36 varianter berörs, övriga generatorobjekt, facit, diagnostik och antal steg oförändrade. Sju inline-kopior versionsbundna. Ny faktisk rendering av rättelsen och återstående skärmbredder kvarstår. Ingen slutattest.\n2026-12-17: teknisk fokusreparation i gemensam stödordning. Fokus flyttas synkront när stöd väljs; uppskjuten scrollning sker enbart om rubriken fortfarande har fokus. Ingen förändring av undervisning, fråga, facit, mellanled eller källkort. Isolerad deterministisk händelse-/RAF-kontroll: tidigare kod stjäl nyare inmatningsfokus, korrigerad kod bevarar det och normal stödscrollning. Alla tidigare källdigester verifierade innan omräkning, panelernas syntax PASS. Full browserregression kvarstår.\n2026-12-17: samordnat två samtidiga integrationspaket. Ordinarie 24 sidobjekt och lektionsmotor byteidentiska efter borttagning av exakt tre integrationstaggar. Befintlig Jafla från vecka 3 bevaras; fördjupad träning från PR571 öppnas separat. Panelerna stängs ömsesidigt vid byte. Inga nya ämnesavvikelser eller AI-attester. Full browser- och visuell omkontroll återstår.\n2026-12-18: teknisk rättelse JAFLA15-UNIT-001. Tidigare källdigester för samtliga sju lektionsmappar återberäknade och verifierade före ändring. Endast svarstolkning, förhandsvisning och neutral återkoppling ändrade; frågor, facit, metod, källkort och bedömningsnorm byteidentiska utanför den gemensamma panelkoden. Alla sju inline-kopior synkade; statisk regression PASS (1584 genererade uppgiftsfall och 4688 mellanled, inklusive enhetsvarianter, samt befintliga övningsbanker). Ingen ny innehålls-, original- eller AI-attest. Webbläsarmatris ska passera före sammanslagning.\n2026-12-18: gemensam lokal Jafla för v2–v4. Tidigare sju källdigester återberäknade och verifierade före versionsuppdatering. Oförändrade lektionskällor och uppgiftsbanker; endast additiv frågesökning bland befintligt stöd, navigation via befintliga bildkontroller, synliga källfigurer och avataruttryck. Sju inline-kopior synkade; 301 sök-/enhetskontroller samt regressioner för dubbel kontextbekräftelse och active/hidden-navigation passerar. Faktisk Chromium/WebKit-körning på 63444b919c83902787e894699316c05824c54720 bekräftar v2 bildbyten och figurer; den hittade fel i hidden-navigationen för v3/v4. Detta är rättat i ec4243d62fd217c90e217cc1c4ab740d45310e33 och kräver grön ny webbläsarkörning före merge. Ingen ny original-, betygs- eller AI-attest. Oförändrade ämneskort och bedömningssekretess. Lådprincipens befintliga HTML-modell har nu en synkron figur i Jafla: samma tre föremål, samma två lådor och exakt den aktuella fördelningen. Ingen lösning öppnas. Samtliga tio möjliga fördelningar har testats; SVG-layout granskad separat. Bekräftelse av bildbytet sker efter lektionens renderingscykel, så att en lyckad asynkron växling inte rapporteras som fel. Manuellt test i Chromium visade den korrekta jonisationsbilden och dess källfigur; tidsrättelsen ska regressionstestas. Senare faktisk Chromium-kontroll på 95f299bf88d2dddcc2e9d925b358098fe4ad22d1: frågan joniserar går direkt till fysikens bild 3 med befintlig förklaring och källfigur, och lådprincipen öppnar bild 2 med den nya aktuella fördelningsfiguren. Ett äldre 220px-höjdtak gjorde figurer små; explicit regel för läsbara figurer och fungerande förstoring har lagts till. Full fyrbreddsregression kvarstår. Avatarernas JPG är byteverifierade; förhandsvisningsproxyn omdirigerar JPG till annan domän och stoppas korrekt av CSP, vilket inte gäller ordinarie Pages-sammaursprung. 2026-12-19: figurkopiering bevarar nu inerta XHTML-/MathML-etiketter i SVG foreignObject; tidigare borttagning kunde utelämna givna beteckningar. Skript, inbäddade aktiva resurser, externa länkar och händelseattribut tas fortsatt bort. Ny browserassertion för bevarade etiketter. Tidigare sju källdigester verifierade innan denna ändring. Ingen ny metod eller ämnesuppgift.\n2026-12-19: JAF-LOCAL-FIG-001/002. Tidigare digest verifierad mot 7fb92a7 före omräkning. Endast källfigurens tekniska koppling ändrad: senare MathML-/modelländringar följs, tabeller återges från synlig källa och källans fokusnedtoning bakas inte in i kopian. Sju panelers uppgiftsbanker, lösningskedjor, facit och ordinarie lektionsfiler bevarade. Se granskning/jafla-figurstod-20261219.md. Ingen ny original-, innehålls- eller AI-attest.\n2026-12-19: JAF-LOCAL-FIG-001/002. Tidigare digest verifierad mot 8d9e724d före omräkning. Endast källfigurens tekniska koppling ändrad: senare MathML-/modelländringar följs, tabeller återges från synlig källa och källans fokusnedtoning bakas inte in i kopian. Sju panelers uppgiftsbanker, lösningskedjor, facit och ordinarie lektionsfiler bevarade. Se granskning/jafla-figurstod-20261219.md. Ingen ny original-, innehålls- eller AI-attest.",
       "coverage": "Källkarta support-map.json induktion 24 bilder. Befintliga fem kort genomlästa mot deras oförändrade samband U=BLv, Faraday, Lenz, grafmetod och bokarbete. Handregeländringen gäller bild 1–2 och återges i reviewed-induction-start.json; inga kort innehöll den konkurrerande metoden. Inga skyddade prov- eller exitfrågor importerade. Webblektionen används som verifierad baslinje utan ny originalfilm-/bokattest.\nAlla 24 sidobjekt: start och handregel, laddningsseparation, rörelseinduktion, demonstrationer, flöde, Faraday, Lenz, grafens lutning och slutavstämning. Två sidobjekt rättade till lärarens strömriktning; samma rättelse i fristående content.js. Övriga 22 sidobjekt oförändrade; relativ flödesgraf i Jafla."
     },
     "ma5/kapitel-1/introduktion/index.html": {
@@ -136,7 +136,7 @@
     },
     "fy1/kapitel-9/aktivitet-och-halveringstid/index.html": {
       "kind": "content",
-      "sourceDigest": "5160d22f4a62eb464005c6a91c0e2c5fa106830283537d4f9ca0bf635b4b4493",
+      "sourceDigest": "36b7e754223d5ee0f8f08c2428e1b241e1b1fe94dc32666b250321e2747736ae",
       "cardIds": [
         "fy1-nuclear-activity",
         "fy1-nuclear-activity-book",
@@ -148,24 +148,24 @@
         "fy1-nuclear-half-life",
         "fy1-nuclear-potassium"
       ],
-      "note": "2026-12-17: versionsbunden käll- och innehållsgranskning för Jafla 1.5 enligt lärarens uttryckliga beslut om tidigare granskad webblektion som baslinje vid saknat original. Jafla 1.5 browser-matris 49998418462 godkänd 8/8 och CAS godkänd på 2926e656ae31c03c19543803a7b3448194426a34. Koddiff, uppgiftskontroller och avgränsningar dokumenterade i granskning/jafla-v2027-02-utkast.md. Ingen ny original-/bokattest eller AI-kortattest. Denna post binder källversionen, inte slutlig visuell/didaktisk attest eller mergebeslut. Ny regression efter testsynk och full visuell kontroll kvarstår.\n2026-12-17: 63 faktiska WebKit 390-skärmbilder från run 49998418462, artifact 17093720031, visuellt genomgångna i kontaktkartor. Ett konkret högerklipp i arccos-ledet på enhetscirkelns bild 11; delat i två läsbara MathML-rader i samma steg. 36 varianter berörs, övriga generatorobjekt, facit, diagnostik och antal steg oförändrade. Sju inline-kopior versionsbundna. Ny faktisk rendering av rättelsen och återstående skärmbredder kvarstår. Ingen slutattest.\n2026-12-17: teknisk fokusreparation i gemensam stödordning. Fokus flyttas synkront när stöd väljs; uppskjuten scrollning sker enbart om rubriken fortfarande har fokus. Ingen förändring av undervisning, fråga, facit, mellanled eller källkort. Isolerad deterministisk händelse-/RAF-kontroll: tidigare kod stjäl nyare inmatningsfokus, korrigerad kod bevarar det och normal stödscrollning. Alla tidigare källdigester verifierade innan omräkning, panelernas syntax PASS. Full browserregression kvarstår.",
+      "note": "2026-12-17: versionsbunden käll- och innehållsgranskning för Jafla 1.5 enligt lärarens uttryckliga beslut om tidigare granskad webblektion som baslinje vid saknat original. Jafla 1.5 browser-matris 49998418462 godkänd 8/8 och CAS godkänd på 2926e656ae31c03c19543803a7b3448194426a34. Koddiff, uppgiftskontroller och avgränsningar dokumenterade i granskning/jafla-v2027-02-utkast.md. Ingen ny original-/bokattest eller AI-kortattest. Denna post binder källversionen, inte slutlig visuell/didaktisk attest eller mergebeslut. Ny regression efter testsynk och full visuell kontroll kvarstår.\n2026-12-17: 63 faktiska WebKit 390-skärmbilder från run 49998418462, artifact 17093720031, visuellt genomgångna i kontaktkartor. Ett konkret högerklipp i arccos-ledet på enhetscirkelns bild 11; delat i två läsbara MathML-rader i samma steg. 36 varianter berörs, övriga generatorobjekt, facit, diagnostik och antal steg oförändrade. Sju inline-kopior versionsbundna. Ny faktisk rendering av rättelsen och återstående skärmbredder kvarstår. Ingen slutattest.\n2026-12-17: teknisk fokusreparation i gemensam stödordning. Fokus flyttas synkront när stöd väljs; uppskjuten scrollning sker enbart om rubriken fortfarande har fokus. Ingen förändring av undervisning, fråga, facit, mellanled eller källkort. Isolerad deterministisk händelse-/RAF-kontroll: tidigare kod stjäl nyare inmatningsfokus, korrigerad kod bevarar det och normal stödscrollning. Alla tidigare källdigester verifierade innan omräkning, panelernas syntax PASS. Full browserregression kvarstår.\n2026-12-18: teknisk rättelse JAFLA15-UNIT-001. Tidigare källdigester för samtliga sju lektionsmappar återberäknade och verifierade före ändring. Endast svarstolkning, förhandsvisning och neutral återkoppling ändrade; frågor, facit, metod, källkort och bedömningsnorm byteidentiska utanför den gemensamma panelkoden. Alla sju inline-kopior synkade; statisk regression PASS (1584 genererade uppgiftsfall och 4688 mellanled, inklusive enhetsvarianter, samt befintliga övningsbanker). Ingen ny innehålls-, original- eller AI-attest. Webbläsarmatris ska passera före sammanslagning.\n2026-12-18: gemensam lokal Jafla för v2–v4. Tidigare sju källdigester återberäknade och verifierade före versionsuppdatering. Oförändrade lektionskällor och uppgiftsbanker; endast additiv frågesökning bland befintligt stöd, navigation via befintliga bildkontroller, synliga källfigurer och avataruttryck. Sju inline-kopior synkade; 301 sök-/enhetskontroller samt regressioner för dubbel kontextbekräftelse och active/hidden-navigation passerar. Faktisk Chromium/WebKit-körning på 63444b919c83902787e894699316c05824c54720 bekräftar v2 bildbyten och figurer; den hittade fel i hidden-navigationen för v3/v4. Detta är rättat i ec4243d62fd217c90e217cc1c4ab740d45310e33 och kräver grön ny webbläsarkörning före merge. Ingen ny original-, betygs- eller AI-attest. Oförändrade ämneskort och bedömningssekretess. Lådprincipens befintliga HTML-modell har nu en synkron figur i Jafla: samma tre föremål, samma två lådor och exakt den aktuella fördelningen. Ingen lösning öppnas. Samtliga tio möjliga fördelningar har testats; SVG-layout granskad separat. Bekräftelse av bildbytet sker efter lektionens renderingscykel, så att en lyckad asynkron växling inte rapporteras som fel. Manuellt test i Chromium visade den korrekta jonisationsbilden och dess källfigur; tidsrättelsen ska regressionstestas. Senare faktisk Chromium-kontroll på 95f299bf88d2dddcc2e9d925b358098fe4ad22d1: frågan joniserar går direkt till fysikens bild 3 med befintlig förklaring och källfigur, och lådprincipen öppnar bild 2 med den nya aktuella fördelningsfiguren. Ett äldre 220px-höjdtak gjorde figurer små; explicit regel för läsbara figurer och fungerande förstoring har lagts till. Full fyrbreddsregression kvarstår. Avatarernas JPG är byteverifierade; förhandsvisningsproxyn omdirigerar JPG till annan domän och stoppas korrekt av CSP, vilket inte gäller ordinarie Pages-sammaursprung. 2026-12-19: figurkopiering bevarar nu inerta XHTML-/MathML-etiketter i SVG foreignObject; tidigare borttagning kunde utelämna givna beteckningar. Skript, inbäddade aktiva resurser, externa länkar och händelseattribut tas fortsatt bort. Ny browserassertion för bevarade etiketter. Tidigare sju källdigester verifierade innan denna ändring. Ingen ny metod eller ämnesuppgift.\n2026-12-19: JAF-LOCAL-FIG-001/002. Tidigare digest verifierad mot 7fb92a7 före omräkning. Endast källfigurens tekniska koppling ändrad: senare MathML-/modelländringar följs, tabeller återges från synlig källa och källans fokusnedtoning bakas inte in i kopian. Sju panelers uppgiftsbanker, lösningskedjor, facit och ordinarie lektionsfiler bevarade. Se granskning/jafla-figurstod-20261219.md. Ingen ny original-, innehålls- eller AI-attest.\n2026-12-19: JAF-LOCAL-FIG-001/002. Tidigare digest verifierad mot 8d9e724d före omräkning. Endast källfigurens tekniska koppling ändrad: senare MathML-/modelländringar följs, tabeller återges från synlig källa och källans fokusnedtoning bakas inte in i kopian. Sju panelers uppgiftsbanker, lösningskedjor, facit och ordinarie lektionsfiler bevarade. Se granskning/jafla-figurstod-20261219.md. Ingen ny original-, innehålls- eller AI-attest.",
       "coverage": "Tärningsdemo, halveringstid, aktivitet, sönderfallskonstant, exponentialform, beräkning av tid, kol-14 och kalium–argon samt bokarbete. Ordinarie kod oförändrad bortsett från additiva Jafla-taggar; två fristående frågor kompletterade med förgreningsandelen."
     },
     "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html": {
       "kind": "content",
-      "sourceDigest": "9b8f827c4ddd7f75f77b9b3754125544d25399434105cfd56ed2eb3bf528bdfd",
+      "sourceDigest": "659f20a915dc4c2585e974618ffa21f7c7d04aaaf27063bd91d2532b5509848f",
       "cardIds": [
         "ma3c-trig-exakta-trigonometriska-varden-30-60",
         "ma3c-trig-exakta-trigonometriska-varden-45",
         "ma3c-trig-exakta-trigonometriska-varden-book",
         "ma3c-trig-exakta-trigonometriska-varden-table"
       ],
-      "note": "2026-12-17: versionsbunden käll- och innehållsgranskning för Jafla 1.5 enligt lärarens uttryckliga beslut om tidigare granskad webblektion som baslinje vid saknat original. Jafla 1.5 browser-matris 49998418462 godkänd 8/8 och CAS godkänd på 2926e656ae31c03c19543803a7b3448194426a34. Koddiff, uppgiftskontroller och avgränsningar dokumenterade i granskning/jafla-v2027-02-utkast.md. Ingen ny original-/bokattest eller AI-kortattest. Denna post binder källversionen, inte slutlig visuell/didaktisk attest eller mergebeslut. Ny regression efter testsynk och full visuell kontroll kvarstår.\n2026-12-17: 63 faktiska WebKit 390-skärmbilder från run 49998418462, artifact 17093720031, visuellt genomgångna i kontaktkartor. Ett konkret högerklipp i arccos-ledet på enhetscirkelns bild 11; delat i två läsbara MathML-rader i samma steg. 36 varianter berörs, övriga generatorobjekt, facit, diagnostik och antal steg oförändrade. Sju inline-kopior versionsbundna. Ny faktisk rendering av rättelsen och återstående skärmbredder kvarstår. Ingen slutattest.\n2026-12-17: teknisk fokusreparation i gemensam stödordning. Fokus flyttas synkront när stöd väljs; uppskjuten scrollning sker enbart om rubriken fortfarande har fokus. Ingen förändring av undervisning, fråga, facit, mellanled eller källkort. Isolerad deterministisk händelse-/RAF-kontroll: tidigare kod stjäl nyare inmatningsfokus, korrigerad kod bevarar det och normal stödscrollning. Alla tidigare källdigester verifierade innan omräkning, panelernas syntax PASS. Full browserregression kvarstår.",
+      "note": "2026-12-17: versionsbunden käll- och innehållsgranskning för Jafla 1.5 enligt lärarens uttryckliga beslut om tidigare granskad webblektion som baslinje vid saknat original. Jafla 1.5 browser-matris 49998418462 godkänd 8/8 och CAS godkänd på 2926e656ae31c03c19543803a7b3448194426a34. Koddiff, uppgiftskontroller och avgränsningar dokumenterade i granskning/jafla-v2027-02-utkast.md. Ingen ny original-/bokattest eller AI-kortattest. Denna post binder källversionen, inte slutlig visuell/didaktisk attest eller mergebeslut. Ny regression efter testsynk och full visuell kontroll kvarstår.\n2026-12-17: 63 faktiska WebKit 390-skärmbilder från run 49998418462, artifact 17093720031, visuellt genomgångna i kontaktkartor. Ett konkret högerklipp i arccos-ledet på enhetscirkelns bild 11; delat i två läsbara MathML-rader i samma steg. 36 varianter berörs, övriga generatorobjekt, facit, diagnostik och antal steg oförändrade. Sju inline-kopior versionsbundna. Ny faktisk rendering av rättelsen och återstående skärmbredder kvarstår. Ingen slutattest.\n2026-12-17: teknisk fokusreparation i gemensam stödordning. Fokus flyttas synkront när stöd väljs; uppskjuten scrollning sker enbart om rubriken fortfarande har fokus. Ingen förändring av undervisning, fråga, facit, mellanled eller källkort. Isolerad deterministisk händelse-/RAF-kontroll: tidigare kod stjäl nyare inmatningsfokus, korrigerad kod bevarar det och normal stödscrollning. Alla tidigare källdigester verifierade innan omräkning, panelernas syntax PASS. Full browserregression kvarstår.\n2026-12-18: teknisk rättelse JAFLA15-UNIT-001. Tidigare källdigester för samtliga sju lektionsmappar återberäknade och verifierade före ändring. Endast svarstolkning, förhandsvisning och neutral återkoppling ändrade; frågor, facit, metod, källkort och bedömningsnorm byteidentiska utanför den gemensamma panelkoden. Alla sju inline-kopior synkade; statisk regression PASS (1584 genererade uppgiftsfall och 4688 mellanled, inklusive enhetsvarianter, samt befintliga övningsbanker). Ingen ny innehålls-, original- eller AI-attest. Webbläsarmatris ska passera före sammanslagning.\n2026-12-18: gemensam lokal Jafla för v2–v4. Tidigare sju källdigester återberäknade och verifierade före versionsuppdatering. Oförändrade lektionskällor och uppgiftsbanker; endast additiv frågesökning bland befintligt stöd, navigation via befintliga bildkontroller, synliga källfigurer och avataruttryck. Sju inline-kopior synkade; 301 sök-/enhetskontroller samt regressioner för dubbel kontextbekräftelse och active/hidden-navigation passerar. Faktisk Chromium/WebKit-körning på 63444b919c83902787e894699316c05824c54720 bekräftar v2 bildbyten och figurer; den hittade fel i hidden-navigationen för v3/v4. Detta är rättat i ec4243d62fd217c90e217cc1c4ab740d45310e33 och kräver grön ny webbläsarkörning före merge. Ingen ny original-, betygs- eller AI-attest. Oförändrade ämneskort och bedömningssekretess. Lådprincipens befintliga HTML-modell har nu en synkron figur i Jafla: samma tre föremål, samma två lådor och exakt den aktuella fördelningen. Ingen lösning öppnas. Samtliga tio möjliga fördelningar har testats; SVG-layout granskad separat. Bekräftelse av bildbytet sker efter lektionens renderingscykel, så att en lyckad asynkron växling inte rapporteras som fel. Manuellt test i Chromium visade den korrekta jonisationsbilden och dess källfigur; tidsrättelsen ska regressionstestas. Senare faktisk Chromium-kontroll på 95f299bf88d2dddcc2e9d925b358098fe4ad22d1: frågan joniserar går direkt till fysikens bild 3 med befintlig förklaring och källfigur, och lådprincipen öppnar bild 2 med den nya aktuella fördelningsfiguren. Ett äldre 220px-höjdtak gjorde figurer små; explicit regel för läsbara figurer och fungerande förstoring har lagts till. Full fyrbreddsregression kvarstår. Avatarernas JPG är byteverifierade; förhandsvisningsproxyn omdirigerar JPG till annan domän och stoppas korrekt av CSP, vilket inte gäller ordinarie Pages-sammaursprung. 2026-12-19: figurkopiering bevarar nu inerta XHTML-/MathML-etiketter i SVG foreignObject; tidigare borttagning kunde utelämna givna beteckningar. Skript, inbäddade aktiva resurser, externa länkar och händelseattribut tas fortsatt bort. Ny browserassertion för bevarade etiketter. Tidigare sju källdigester verifierade innan denna ändring. Ingen ny metod eller ämnesuppgift.\n2026-12-19: JAF-LOCAL-FIG-001/002. Tidigare digest verifierad mot 7fb92a7 före omräkning. Endast källfigurens tekniska koppling ändrad: senare MathML-/modelländringar följs, tabeller återges från synlig källa och källans fokusnedtoning bakas inte in i kopian. Sju panelers uppgiftsbanker, lösningskedjor, facit och ordinarie lektionsfiler bevarade. Se granskning/jafla-figurstod-20261219.md. Ingen ny original-, innehålls- eller AI-attest.\n2026-12-19: JAF-LOCAL-FIG-001/002. Tidigare digest verifierad mot 8d9e724d före omräkning. Endast källfigurens tekniska koppling ändrad: senare MathML-/modelländringar följs, tabeller återges från synlig källa och källans fokusnedtoning bakas inte in i kopian. Sju panelers uppgiftsbanker, lösningskedjor, facit och ordinarie lektionsfiler bevarade. Se granskning/jafla-figurstod-20261219.md. Ingen ny original-, innehålls- eller AI-attest.",
       "coverage": "45°, 30°/60°, tabell och ändpunkter, exakta värden, rationalisering, bokarbete. Fullständigt rotled tillagt i Jafla; ordinarie innehåll bevarat bortsett från additiva Jafla-taggar."
     },
     "mato1c/kapitel-4/enhetscirkeln/index.html": {
       "kind": "content",
-      "sourceDigest": "5082e49f287a57e8bdc51f8a50f68a38e0682c00a9c91747d6f5fc7261885ef1",
+      "sourceDigest": "1a6cca565a33070a96e88335e679f46289720a7fede569819e17983b2f98fea2",
       "cardIds": [
         "ma3c-trig-enhetscirkeln-book",
         "ma3c-trig-enhetscirkeln-circle",
@@ -173,8 +173,383 @@
         "ma3c-trig-enhetscirkeln-period",
         "ma3c-trig-enhetscirkeln-symmetry"
       ],
-      "note": "2026-12-17: versionsbunden käll- och innehållsgranskning för Jafla 1.5 enligt lärarens uttryckliga beslut om tidigare granskad webblektion som baslinje vid saknat original. Jafla 1.5 browser-matris 49998418462 godkänd 8/8 och CAS godkänd på 2926e656ae31c03c19543803a7b3448194426a34. Koddiff, uppgiftskontroller och avgränsningar dokumenterade i granskning/jafla-v2027-02-utkast.md. Ingen ny original-/bokattest eller AI-kortattest. Denna post binder källversionen, inte slutlig visuell/didaktisk attest eller mergebeslut. Ny regression efter testsynk och full visuell kontroll kvarstår.\n2026-12-17: 63 faktiska WebKit 390-skärmbilder från run 49998418462, artifact 17093720031, visuellt genomgångna i kontaktkartor. Ett konkret högerklipp i arccos-ledet på enhetscirkelns bild 11; delat i två läsbara MathML-rader i samma steg. 36 varianter berörs, övriga generatorobjekt, facit, diagnostik och antal steg oförändrade. Sju inline-kopior versionsbundna. Ny faktisk rendering av rättelsen och återstående skärmbredder kvarstår. Ingen slutattest.\n2026-12-17: teknisk fokusreparation i gemensam stödordning. Fokus flyttas synkront när stöd väljs; uppskjuten scrollning sker enbart om rubriken fortfarande har fokus. Ingen förändring av undervisning, fråga, facit, mellanled eller källkort. Isolerad deterministisk händelse-/RAF-kontroll: tidigare kod stjäl nyare inmatningsfokus, korrigerad kod bevarar det och normal stödscrollning. Alla tidigare källdigester verifierade innan omräkning, panelernas syntax PASS. Full browserregression kvarstår.",
+      "note": "2026-12-17: versionsbunden käll- och innehållsgranskning för Jafla 1.5 enligt lärarens uttryckliga beslut om tidigare granskad webblektion som baslinje vid saknat original. Jafla 1.5 browser-matris 49998418462 godkänd 8/8 och CAS godkänd på 2926e656ae31c03c19543803a7b3448194426a34. Koddiff, uppgiftskontroller och avgränsningar dokumenterade i granskning/jafla-v2027-02-utkast.md. Ingen ny original-/bokattest eller AI-kortattest. Denna post binder källversionen, inte slutlig visuell/didaktisk attest eller mergebeslut. Ny regression efter testsynk och full visuell kontroll kvarstår.\n2026-12-17: 63 faktiska WebKit 390-skärmbilder från run 49998418462, artifact 17093720031, visuellt genomgångna i kontaktkartor. Ett konkret högerklipp i arccos-ledet på enhetscirkelns bild 11; delat i två läsbara MathML-rader i samma steg. 36 varianter berörs, övriga generatorobjekt, facit, diagnostik och antal steg oförändrade. Sju inline-kopior versionsbundna. Ny faktisk rendering av rättelsen och återstående skärmbredder kvarstår. Ingen slutattest.\n2026-12-17: teknisk fokusreparation i gemensam stödordning. Fokus flyttas synkront när stöd väljs; uppskjuten scrollning sker enbart om rubriken fortfarande har fokus. Ingen förändring av undervisning, fråga, facit, mellanled eller källkort. Isolerad deterministisk händelse-/RAF-kontroll: tidigare kod stjäl nyare inmatningsfokus, korrigerad kod bevarar det och normal stödscrollning. Alla tidigare källdigester verifierade innan omräkning, panelernas syntax PASS. Full browserregression kvarstår.\n2026-12-18: teknisk rättelse JAFLA15-UNIT-001. Tidigare källdigester för samtliga sju lektionsmappar återberäknade och verifierade före ändring. Endast svarstolkning, förhandsvisning och neutral återkoppling ändrade; frågor, facit, metod, källkort och bedömningsnorm byteidentiska utanför den gemensamma panelkoden. Alla sju inline-kopior synkade; statisk regression PASS (1584 genererade uppgiftsfall och 4688 mellanled, inklusive enhetsvarianter, samt befintliga övningsbanker). Ingen ny innehålls-, original- eller AI-attest. Webbläsarmatris ska passera före sammanslagning.\n2026-12-18: gemensam lokal Jafla för v2–v4. Tidigare sju källdigester återberäknade och verifierade före versionsuppdatering. Oförändrade lektionskällor och uppgiftsbanker; endast additiv frågesökning bland befintligt stöd, navigation via befintliga bildkontroller, synliga källfigurer och avataruttryck. Sju inline-kopior synkade; 301 sök-/enhetskontroller samt regressioner för dubbel kontextbekräftelse och active/hidden-navigation passerar. Faktisk Chromium/WebKit-körning på 63444b919c83902787e894699316c05824c54720 bekräftar v2 bildbyten och figurer; den hittade fel i hidden-navigationen för v3/v4. Detta är rättat i ec4243d62fd217c90e217cc1c4ab740d45310e33 och kräver grön ny webbläsarkörning före merge. Ingen ny original-, betygs- eller AI-attest. Oförändrade ämneskort och bedömningssekretess. Lådprincipens befintliga HTML-modell har nu en synkron figur i Jafla: samma tre föremål, samma två lådor och exakt den aktuella fördelningen. Ingen lösning öppnas. Samtliga tio möjliga fördelningar har testats; SVG-layout granskad separat. Bekräftelse av bildbytet sker efter lektionens renderingscykel, så att en lyckad asynkron växling inte rapporteras som fel. Manuellt test i Chromium visade den korrekta jonisationsbilden och dess källfigur; tidsrättelsen ska regressionstestas. Senare faktisk Chromium-kontroll på 95f299bf88d2dddcc2e9d925b358098fe4ad22d1: frågan joniserar går direkt till fysikens bild 3 med befintlig förklaring och källfigur, och lådprincipen öppnar bild 2 med den nya aktuella fördelningsfiguren. Ett äldre 220px-höjdtak gjorde figurer små; explicit regel för läsbara figurer och fungerande förstoring har lagts till. Full fyrbreddsregression kvarstår. Avatarernas JPG är byteverifierade; förhandsvisningsproxyn omdirigerar JPG till annan domän och stoppas korrekt av CSP, vilket inte gäller ordinarie Pages-sammaursprung. 2026-12-19: figurkopiering bevarar nu inerta XHTML-/MathML-etiketter i SVG foreignObject; tidigare borttagning kunde utelämna givna beteckningar. Skript, inbäddade aktiva resurser, externa länkar och händelseattribut tas fortsatt bort. Ny browserassertion för bevarade etiketter. Tidigare sju källdigester verifierade innan denna ändring. Ingen ny metod eller ämnesuppgift.\n2026-12-19: JAF-LOCAL-FIG-001/002. Tidigare digest verifierad mot 7fb92a7 före omräkning. Endast källfigurens tekniska koppling ändrad: senare MathML-/modelländringar följs, tabeller återges från synlig källa och källans fokusnedtoning bakas inte in i kopian. Sju panelers uppgiftsbanker, lösningskedjor, facit och ordinarie lektionsfiler bevarade. Se granskning/jafla-figurstod-20261219.md. Ingen ny original-, innehålls- eller AI-attest.\n2026-12-19: JAF-LOCAL-FIG-001/002. Tidigare digest verifierad mot 8d9e724d före omräkning. Endast källfigurens tekniska koppling ändrad: senare MathML-/modelländringar följs, tabeller återges från synlig källa och källans fokusnedtoning bakas inte in i kopian. Sju panelers uppgiftsbanker, lösningskedjor, facit och ordinarie lektionsfiler bevarade. Se granskning/jafla-figurstod-20261219.md. Ingen ny original-, innehålls- eller AI-attest.",
       "coverage": "Cirkelns ekvation, koordinater, kvadranter och symmetrier, periodicitet, trigonometriska ekvationer och bokarbete. Ordinarie innehåll bevarat bortsett från additiva Jafla-taggar."
+    },
+    "fy1/kapitel-9/fusion-och-fission/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "2a3458a4e26852bac90df0fe32ecee996c485af9fb135356f94b5a8e15d6acfd",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "cardIds": [
+        "fy1-nuclear-fission",
+        "fy1-nuclear-fusion",
+        "fy1-nuclear-fusion-book",
+        "fy1-nuclear-fusion-energy",
+        "fy1-nuclear-reactor"
+      ]
+    },
+    "fy1/kapitel-9/medicinska-metoder/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "a10a7aca1a5d242825adb76a973dd168b6331b0da99195fe2de6c2536f9136bb",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "cardIds": [
+        "fy1-nuclear-ct",
+        "fy1-nuclear-gamma-camera",
+        "fy1-nuclear-medical-book",
+        "fy1-nuclear-mr",
+        "fy1-nuclear-pet",
+        "fy1-nuclear-therapy",
+        "fy1-nuclear-xray"
+      ]
+    },
+    "fy2/kapitel-3/avslutning-elektromagnetism/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "503c8b713cbe05ff496b8f20cfaa82048a290f07a21deb298b82161fa1669172",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "cardIds": [
+        "fy2-ac",
+        "fy2-acbook",
+        "fy2-generator",
+        "fy2-rms"
+      ]
+    },
+    "fy2/kapitel-4/elektromagnetiska-vagor/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "c157ba5490284a541b5fd8854bcbbf9d7f95d32c532bd4131bf87605f0664e14",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "cardIds": [
+        "fy2-em-book",
+        "fy2-em-intensity",
+        "fy2-em-polarization",
+        "fy2-em-speed",
+        "fy2-em-wave"
+      ]
+    },
+    "mato1c/kapitel-4/sinussatsen/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "9357c05165aabeaab61be396651658155e98374684cb6434dfcfc7abd4e66684",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "cardIds": [
+        "ma3c-trig-sinussatsen-book",
+        "ma3c-trig-sinussatsen-proof",
+        "ma3c-trig-sinussatsen-side"
+      ]
+    },
+    "mato1c/kapitel-4/sinussatsens-tva-fall/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "9e155d80af9758867a3ffaaff0f736d2322f257867a0267b0604f7928e0e781a",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "cardIds": [
+        "ma3c-trig-sinussatsens-tva-fall-book",
+        "ma3c-trig-sinussatsens-tva-fall-candidates",
+        "ma3c-trig-sinussatsens-tva-fall-cases",
+        "ma3c-trig-sinussatsens-tva-fall-height"
+      ]
+    },
+    "mato1c/kapitel-4/cosinussatsen/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "8e77dae4f3f4dc782940535d8ab412ec78e69668764861564eee4b50fd803c33",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "cardIds": [
+        "ma3c-trig-cosinussatsen-acute-proof",
+        "ma3c-trig-cosinussatsen-angle",
+        "ma3c-trig-cosinussatsen-book",
+        "ma3c-trig-cosinussatsen-formula",
+        "ma3c-trig-cosinussatsen-obtuse-proof",
+        "ma3c-trig-cosinussatsen-side"
+      ]
+    },
+    "ma5/kapitel-1/permutationer/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "7e8d4cac6b6ac39e7eb4ff9f86f8714a76f59b51befb4b2d0343b592dbc44c90",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "cardIds": []
+    },
+    "ma5/kapitel-1/kombinationer/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "e2274df01c20f7f8a7157c4e3233e39c0a53c087e460562dac6170d7bff9004c",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "cardIds": [
+        "choose"
+      ]
+    },
+    "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "1fa94410b0e394d08de10a51af39cdcd66262f83a7b4b06396013cf5fa4f25d6",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "cardIds": []
+    },
+    "fy2/kapitel-2/hookes-lag/index.html": {
+      "kind": "content",
+      "sourceDigest": "383d554a9cf7e356151067186cb81a8ae331f2d9736c9afa585cc8431b01fa1f",
+      "cardIds": [
+        "fy2-k2-hookes-lag"
+      ],
+      "note": "Innehållet granskades mot lärarens underlag, den nya bokens uppgiftsurval och källkartan. Kortet sammanfattar metod; inga quizsvar eller bokfacit tillförs. Lärarens slutliga godkännande inväntas.",
+      "coverage": "Täcker linjärt fjädermodellsamband, töjning, jämviktskrafter, arbete som grafarea samt elevuppgifter och bokkoppling."
+    },
+    "fy2/kapitel-2/harmoniska-svangningar-introduktion/index.html": {
+      "kind": "content",
+      "sourceDigest": "9429034d3ff71180d9c9f63031077d337841bd6c8abb3e05b8ee3e087a6efddb",
+      "cardIds": [
+        "fy2-k2-harmoniska-svangningar-introduktion"
+      ],
+      "note": "Innehållet granskades mot lärarens underlag, den nya bokens uppgiftsurval och källkartan. Kortet sammanfattar metod; inga quizsvar eller bokfacit tillförs. Lärarens slutliga godkännande inväntas.",
+      "coverage": "Täcker jämviktsläge, amplitud, period, frekvens, sinusmodell, kraftresultant och energi med figurer och återkallning."
+    },
+    "fy2/kapitel-2/harmoniska-svangningar-fortsattning/index.html": {
+      "kind": "content",
+      "sourceDigest": "eb1c57e8694a69d1373d935173fdfe076f04d332912651015dffb405868c90a9",
+      "cardIds": [
+        "fy2-k2-harmoniska-svangningar-fortsattning"
+      ],
+      "note": "Innehållet granskades mot lärarens underlag, den nya bokens uppgiftsurval och källkartan. Kortet sammanfattar metod; inga quizsvar eller bokfacit tillförs. Lärarens slutliga godkännande inväntas.",
+      "coverage": "Täcker övergång från fjäderoscillator till matematisk pendel, småvinkelvillkor, periodhärledning, mätning och jämförelse med fysisk pendel."
+    },
+    "fy2/kapitel-2/pendlar-och-resonans/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "337e806dd8a4f33c8ff1172d5041d84b1956a71565098039b89918094cc267d2",
+      "cardIds": [
+        "fy2-k2-pendlar-och-resonans"
+      ],
+      "note": "Omgranskad markupändring: periodprodukterna visas på tre separata formelrader för att hålla lösningen läsbar på smal skärm. Tal, samband och elevförklaringar är oförändrade.",
+      "coverage": "Täcker egenfrekvens, tvångssvängning, resonans, stämgaffeldemo, Tacoma-exempel, pendel/gunga, mål och bokuppgifter."
+    },
+    "fy2/kapitel-2/vagrorelser-och-staende-vag-i-strang/index.html": {
+      "kind": "content",
+      "sourceDigest": "311a413ce5d14620ea8ce37a90a8e0a20fcd0f5dbb1db18d3c428b6db1845317",
+      "cardIds": [
+        "fy2-k2-vagrorelser-och-staende-vag-i-strang"
+      ],
+      "note": "Innehållet granskades mot lärarens underlag, den nya bokens uppgiftsurval och källkartan. Kortet sammanfattar metod; inga quizsvar eller bokfacit tillförs. Lärarens slutliga godkännande inväntas.",
+      "coverage": "Täcker vågrörelse och reflektion, nod/buk, randvillkor, harmoniska former, våglängd, frekvens, ljuddemo och bokkoppling."
+    },
+    "fy2/kapitel-2/ljudvagor-och-staende-vag-i-pipa/index.html": {
+      "kind": "content",
+      "sourceDigest": "df4e872fce5e9e64ae05bc5784809be140ec4c9826ef8f37b42742e4291d89f5",
+      "cardIds": [
+        "fy2-k2-ljudvagor-och-staende-vag-i-pipa"
+      ],
+      "note": "Innehållet granskades mot lärarens underlag, den nya bokens uppgiftsurval och källkartan. Kortet sammanfattar metod; inga quizsvar eller bokfacit tillförs. Lärarens slutliga godkännande inväntas.",
+      "coverage": "Täcker ljudvåg, rörens öppna/stängda ändvillkor, nod/buk, resonansfrekvenser, inbäddad ljuddemo och bokuppgifter."
+    },
+    "fy2/kapitel-1/vertikalt-och-horisontellt-kast/index.html": {
+      "kind": "content",
+      "sourceDigest": "415fd35d6a8ee3800e5d318888dd37da7ecddd1bc6fda7f9c78bc09e6097db88",
+      "cardIds": [
+        "fy2-fallande-apa",
+        "fy2-horizontal-kast",
+        "fy2-kast-fran-bord",
+        "fy2-vertical-kast"
+      ],
+      "note": "Omgranskad version: två nedre kulor visas sida vid sida så pilarna får plats. Rörelsemodell, kraftinnehåll och verifierade beräkningsresultat är oförändrade; befintliga fyra kort täcker lektionens fysik.",
+      "coverage": "Källkartan täcker vertikal rörelse, samma tid i x- och y-led, apan som släpper taget, bordsexemplet och mål–uppgift-kopplingen. Den visuella ändringen flyttar bara kulornas lägen."
+    },
+    "fy2/kapitel-2/brytningslagen-och-huygens-princip/index.html": {
+      "kind": "content",
+      "sourceDigest": "ebf1745f81899e62b93063648530aaf91fab1d2e0587c178c17aec182dedc047",
+      "cardIds": [
+        "fy2-k2-brytningslagen-huygens"
+      ],
+      "note": "Lektionen och Jafla-kortet granskades mot Gy25 kapitel 2 s. 91–106, uppgift 240–242, lärarens PDF och transkription.",
+      "coverage": "Täcker vågfront, Huygens princip, öppning, brytning, våghastighet, oförändrad frekvens, v=fλ och lärarens räkneexempel; vinklar från normalen."
+    },
+    "fy2/kapitel-2/vagor-och-interferens/index.html": {
+      "kind": "content",
+      "sourceDigest": "1583199fe29d08626dff68db4bb47c0ee695f9d8ddcaaebac7b56a47b0793117",
+      "cardIds": [
+        "fy2-k2-vagor-interferens"
+      ],
+      "note": "Interferenslektionen och Jafla-kortet granskades mot Gy25 kapitel 2 s. 104–108 (exempel 2.8–2.9, uppgift 244–247), lärarens PDF/transkription och Keynote.",
+      "coverage": "Täcker superposition, fas och gångtid, geometrisk vägskillnad Δs=|s₂−s₁|, maximum- och nodvillkor för samfasiga källor, lika amplituder för en bestående nod samt ljudfrekvens från två vägar med v=fλ."
+    },
+    "fy2/kapitel-2/vagor-aterblick/index.html": {
+      "kind": "content",
+      "sourceDigest": "47af58461f31ca8e69723499a92101f3a988d9eed35c49e1adadca758f6f40f0",
+      "cardIds": [
+        "fy2-k2-vagor-aterkoppling"
+      ],
+      "note": "Repetitionslektionen och kortet granskades mot lärarens problemlösningsunderlag, våg-PDF:er och aktuella Gy25 uppgifter.",
+      "coverage": "Täcker metodkopplingen mellan v=fλ, brytning, vägskillnad och interferens samt uppgift 240–242 och 244–247. Inga provfrågor eller provavgränsningar återges."
+    },
+    "ma4/kapitel-1/trigonometri-och-trianglar/index.html": {
+      "kind": "content",
+      "sourceDigest": "eae1e8f30413adfb88d13cb7e6075a4a812c6f5eca2f8ebe43658a70113a8056",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma4.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma4-pask-trianglar"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma4.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Ma4-nivåkrav och hela nivåintervall bevaras. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma4/kapitel-1/enhetscirkeln/index.html": {
+      "kind": "content",
+      "sourceDigest": "a70c4df866a9fd96da119f060b90da4953a9f9aa5e9f0d617ec5891ab11e34ce",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma4.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma4-pask-enhetscirkeln"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma4.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Ma4-nivåkrav och hela nivåintervall bevaras. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma4/kapitel-1/trigonometriska-ekvationer/index.html": {
+      "kind": "content",
+      "sourceDigest": "de3da2fe595b1fe2413e0b6d3f9fd9c2c678c7ba6bdbdd638711c922280b2263",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma4.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma4-pask-trig-ekvationer"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma4.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Ma4-nivåkrav och hela nivåintervall bevaras. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma4/kapitel-1/enhetscirkeln-symmetrier/index.html": {
+      "kind": "content",
+      "sourceDigest": "9fca1bd086d50f58a9cbc774b8abe71a1e86ba6625d2a7f60638a47d9305d3da",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma4.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma4-pask-symmetrier"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma4.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Ma4-nivåkrav och hela nivåintervall bevaras. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma4/kapitel-1/trigonometriska-ettan/index.html": {
+      "kind": "content",
+      "sourceDigest": "0cba70e0b189dae3be0726ff48454d2cab80676a4a02411ae1271122103bed65",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma4.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma4-pask-ettan"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma4.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Ma4-nivåkrav och hela nivåintervall bevaras. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma4/kapitel-1/additions-och-subtraktionsformler/index.html": {
+      "kind": "content",
+      "sourceDigest": "945306ad8f78ff5842df72d053d4ac73b4b75a1b5f353555d9c521a2c0c8310d",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma4.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma4-pask-additionsformler"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma4.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Ma4-nivåkrav och hela nivåintervall bevaras. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma4/kapitel-1/formler-for-dubbla-vinkeln/index.html": {
+      "kind": "content",
+      "sourceDigest": "932a0d9c33445c433afccb62c79e391de5ee1bcf9cfb46aab0c0b97873c6ac77",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma4.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma4-pask-dubbla-vinkeln"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma4.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Ma4-nivåkrav och hela nivåintervall bevaras. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma4/kapitel-1/ekvationer-och-formler/index.html": {
+      "kind": "content",
+      "sourceDigest": "b45d657857212a6672cd7b31ee7e1d6072819f3e8b880c1728422c58350ba5de",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma4.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma4-pask-ekvationer-formler"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma4.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Ma4-nivåkrav och hela nivåintervall bevaras. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma5/kapitel-2/talfoljder/inledning/index.html": {
+      "kind": "content",
+      "sourceDigest": "cd10da27eb0b3ee9f66ad801b673dae248bc0e8648bba4b5b2d8e4f1e6f6a3fa",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma5.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma5-pask-talfoljd-intro"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma5.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Talföljds- och bevismetoder följer lektionens redovisade ordning. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma5/kapitel-2/talfoljder/rekursionsformler/index.html": {
+      "kind": "content",
+      "sourceDigest": "d021894cad601a7dcee4a10edc5311dcbfabeece773a3d96fd7fc7ac8308626c",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma5.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma5-pask-rekursion"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma5.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Talföljds- och bevismetoder följer lektionens redovisade ordning. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma5/kapitel-2/talfoljder/aritmetiska/index.html": {
+      "kind": "content",
+      "sourceDigest": "4b5eca8d1bd50a073cc43c4397c090cda7b6b40250600e201657312fa8bab08d",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma5.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma5-pask-aritmetisk"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma5.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Talföljds- och bevismetoder följer lektionens redovisade ordning. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma5/kapitel-2/talfoljder/geometriska/index.html": {
+      "kind": "content",
+      "sourceDigest": "ce0495a014021501d6b7e3ea63104a90118e601527664b6a45097a55edb709c9",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma5.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma5-pask-geometrisk"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma5.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Talföljds- och bevismetoder följer lektionens redovisade ordning. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma5/kapitel-2/talfoljder/tillampningar/index.html": {
+      "kind": "content",
+      "sourceDigest": "fb42246370fb7c953690b18ec6be2dd375234109f631463a16d7eafaf2e978d0",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma5.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma5-pask-tillampningar"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma5.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Talföljds- och bevismetoder följer lektionens redovisade ordning. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma5/kapitel-2/bevis/direkta/index.html": {
+      "kind": "content",
+      "sourceDigest": "36b1846c583d60c914127c97d6d91d7d1f04ae71a2b6adfb32c3e3adbf119c8e",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma5.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma5-pask-direkta"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma5.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Talföljds- och bevismetoder följer lektionens redovisade ordning. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma5/kapitel-2/bevis/indirekta/index.html": {
+      "kind": "content",
+      "sourceDigest": "de0c3378d9f7c67a850a930f9402b5fdfac916390003dcf34b8e1db25091cb3c",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma5.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma5-pask-indirekta"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma5.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Talföljds- och bevismetoder följer lektionens redovisade ordning. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma5/kapitel-2/bevis/induktion/index.html": {
+      "kind": "content",
+      "sourceDigest": "d93ad885dfedf94e40cf7932146afcf300de2778214b7752f31dc9bf56104287",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma5.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma5-pask-induktion"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma5.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Talföljds- och bevismetoder följer lektionens redovisade ordning. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "fy2/kapitel-4/temperaturstralning/index.html": {
+      "kind": "content",
+      "sourceDigest": "82eb3cdfe5424201096f7acf122ecd21361d94e02664a3c37a17691bbb0c6992",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-fy2.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "fy2-blackbody",
+        "fy2-blackbody-book",
+        "fy2-stefan",
+        "fy2-wien"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-fy2.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Fysikens modeller, figurer och samband bevaras; Socrative och slutkontroll skyddas. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "fy2/kapitel-4/fotoelektrisk-effekt/index.html": {
+      "kind": "content",
+      "sourceDigest": "689e1a9b0f7e3352d1ab7610ef2857bfddf06ed5d21762ae8bd7ed5beda6306c",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-fy2.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "fy2-photo-book",
+        "fy2-photoenergy",
+        "fy2-stopping",
+        "fy2-threshold"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-fy2.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Fysikens modeller, figurer och samband bevaras; Socrative och slutkontroll skyddas. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "fy2/kapitel-4/compton-parbildning-annihilation/index.html": {
+      "kind": "content",
+      "sourceDigest": "a7258ac614d40b090ee14cb97631db6503307ba0f027d7159314a4e392736d23",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-fy2.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "fy2-compton",
+        "fy2-compton-book",
+        "fy2-pair"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-fy2.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Fysikens modeller, figurer och samband bevaras; Socrative och slutkontroll skyddas. Kortens AI-godkännande är fortfarande väntande."
     }
   },
   "shared": {
@@ -207,7 +582,54 @@
       "kind": "technical-only",
       "sourceDigest": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4",
       "note": "Gemensam fokusresurs: kodgranskning visar tillägg för sandlådans Jafla-panel, ursprungsvaliderade meddelanden om fokusläge, inget elevsvar eller elevdata och ingen lokal lagring i inbäddad panel. Ordinarie fokusläge bevarat. 8/8 Jafla browser-matris godkänd på 2926e656; bred kursregression omkörs. Ingen ämnesändring eller slutlig visuell attest."
+    },
+    "fy2/kapitel-2/harmoniska-svangningar-fortsattning/modell.js": {
+      "sourceDigest": "bb77edd208eeb9f3f7ca0d92c579e8dcfe0d4c565056ca1e9127ecba771670d5",
+      "kind": "technical-only",
+      "note": "Local pendulum controls update the illustration and calculated period. They add no shared lesson cards or remote service."
+    },
+    "fy2/kapitel-2/pendlar-och-resonans/modell.js": {
+      "sourceDigest": "01ce8a9d28bf7cbbdf178910d1ef331a395882fad90c089ad0a975a8832335da",
+      "kind": "technical-only",
+      "note": "Local resonance controls update a qualitative response graph. They add no shared lesson cards or remote service."
+    },
+    "fy2/kapitel-2/qa/browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "6481384caf71f947ccd262d0124675e6113db31a1966fcba6c4309b104acc6bd",
+      "note": "Browser-QA-scriptet kontrollerar lektionslayout och interaktioner; det ändrar ingen elevsynlig undervisning eller Jafla-stöd."
+    },
+    "fy2/kapitel-1/qa/centralrorelse-browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "024b69e60fea8361469bfd11c0f38c92a0f5d432a56bd548d0d1e85cfada6460",
+      "note": "Endast kapitel-1-browserkontroll. Nya assertions täcker apans släpp, fallrörelse och återställning; ingen elevtext eller beräkning kommer från testfilen."
+    },
+    "fy2/kapitel-1/vertikalt-och-horisontellt-kast/fallmodell.css": {
+      "kind": "technical-only",
+      "sourceDigest": "1b17d06231c857b3b0166268abe82f2094541497d61db9b9edd97fc678e47982",
+      "note": "Lokal CSS för apmodellen: figurlayout, reglage och responsiv ombrytning. CSS ändrar inga fysikaliska samband eller elevsvar."
+    },
+    "fy2/kapitel-1/vertikalt-och-horisontellt-kast/fallmodell.js": {
+      "kind": "content",
+      "sourceDigest": "ca2ccdab1b744181dfcdc2dad357bb6794b3d32cf04c9d77ff0db8521d6ef1f7",
+      "note": "Omgranskad lokal modellkod: de två nedre bollarna placeras sida vid sida för att pilarna ska få plats. Tid, rörelseekvationer, gemensam fallsträcka och träff/miss-logik är oförändrade.",
+      "affectedLessons": [
+        "fy2/kapitel-1/vertikalt-och-horisontellt-kast/index.html"
+      ],
+      "reviewedLessons": [
+        "fy2/kapitel-1/vertikalt-och-horisontellt-kast/index.html"
+      ]
     }
   },
-  "exclusions": {}
+  "exclusions": {
+    "fy2/kapitel-2/harmoniska-svangningar-fortsattning/index.html": {
+      "sourceDigest": "9bc59d3982d3dba95e566d653349f72fe73f4c48a1e0c76a67b961d12d671cc5",
+      "kind": "navigation-only",
+      "note": "This lesson is supported by its dedicated local week 40 Jafla package. Keep it linked from the plan, but do not publish its lesson body as shared knowledge cards. Figure labels were moved after browser geometry review; Jafla source bindings were updated."
+    },
+    "fy2/kapitel-2/pendlar-och-resonans/index.html": {
+      "sourceDigest": "47bccb7b54c4a600d6218ebb9ce6c300313a9b3329179d676d71d9cea41ac97f",
+      "kind": "navigation-only",
+      "note": "This lesson is supported by its dedicated local week 40 Jafla package. Keep it linked from the plan, but do not publish its lesson body as shared knowledge cards."
+    }
+  }
 }

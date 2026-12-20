@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="sv" data-focus-pedagogical="fy2-kap2">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pendlar och resonans – Fysik nivå 2</title>
+  <link rel="stylesheet" href="../../kapitel-1/gemensamt/lektion.css">
+  <link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
+  <script defer src="../../kapitel-1/gemensamt/lektion.js"></script>
+  <script defer src="../../../gemensamt/fokuslage.js"></script>
+  <script defer src="../../../jafla/kapitel-2/launcher.js" data-jafla-kapitel-2></script>
+  <script defer src="modell.js"></script>
+</head>
+<body>
+<header class="top"><a href="../index.html">← Kapitel 2</a><span class="lesson-number">Kapitel 2 · Lektion 4</span></header>
+<main id="lektion">
+<section class="slide active">
+<h1 tabindex="-1">Pendlar och resonans</h1>
+<div data-start-question>
+<p class="intro">Om pendellängden blir fyra gånger större, hur förändras perioden? Tänk först utan att räkna.</p>
+<div class="disclosure"><button type="button" data-disclose aria-controls="start-recall" aria-expanded="false" data-hide-label="Dölj återblicken">Visa sambanden från förra lektionen</button><div id="start-recall" class="answer" data-start-recall data-focus-reveal hidden>
+<p>I förra lektionen använde ni småvinkelmodellen för en matematisk pendel:</p>
+<div class="equations"><div class="formula" data-focus-block><math display="block"><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mi>ℓ</mi><mi>g</mi></mfrac></msqrt></mrow></math></div></div>
+<p>Med oförändrat <math><mi>g</mi></math> blir perioden dubbelt så lång när <math><mi>ℓ</mi></math> fyrdubblas.</p>
+</div></div>
+<ol data-lesson-goals>
+<li>Förklara resonans med hjälp av egenfrekvens och tvångsfrekvens.</li>
+<li>Beräkna perioden för en matematisk pendel och använda den för att beskriva en gunga.</li>
+<li>Jämföra en matematisk pendel med en fysisk pendel och tolka mätdata.</li>
+</ol>
+</section>
+
+<section class="slide" hidden>
+<h2 tabindex="-1">Stämgafflar: en liten vibration kan ge utslag</h2>
+<p>Följ demonstrationen med två lika stämda stämgafflar och resonanslådor. Förutsäg vad den andra gaffeln gör när den första slås an och sedan dämpas.</p>
+<div class="split">
+<figure data-focus-block><svg class="diagram" viewBox="0 0 360 205" role="img" aria-label="Två lika stämda stämgafflar på resonanslådor. Den första ger ljudvågor som når den andra.">
+<path class="track" d="M65 70V27Q65 15 77 15H95Q107 15 107 27V70 M77 70V28 M95 70V28 M244 70V27Q244 15 256 15H274Q286 15 286 27V70 M256 70V28 M274 70V28"/>
+<path class="track" d="M43 72H129L121 127Q86 146 51 127Z M222 72H308L300 127Q265 146 230 127Z"/>
+<path class="guide" d="M123 42C158 22 192 22 227 42 M123 53C158 40 192 40 227 53 M123 64C158 58 192 58 227 64"/>
+<foreignObject x="35" y="153" width="145" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>f</mi><mn>1</mn></msub><mo>≈</mo><msub><mi>f</mi><mn>0</mn></msub></mrow></math></div></foreignObject>
+<foreignObject x="196" y="153" width="145" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>f</mi><mn>2</mn></msub><mo>≈</mo><msub><mi>f</mi><mn>0</mn></msub></mrow></math></div></foreignObject>
+</svg><figcaption>Ljudet från den första gaffeln driver den andra med nästan samma frekvens.</figcaption></figure>
+<div><div class="disclosure"><button type="button" data-disclose aria-controls="fork-explanation" aria-expanded="false" data-hide-label="Dölj förklaringen">Visa vad demonstrationen visar</button><div id="fork-explanation" class="answer" data-focus-reveal hidden><p>Den andra gaffeln börjar svänga när ljudvågorna driver den nära dess egenfrekvens. När läraren håller en pingisboll mot den vibrerande gaffeln blir den lilla rörelsen synlig.</p><p>Resonanslådan gör ljudet starkare. Det är frekvensen som avgör om den andra gaffeln svarar effektivt.</p></div></div></div>
+</div>
+</section>
+
+<section class="slide" hidden>
+<h2 tabindex="-1">Tacoma Narrows: beskriv innan ni förklarar</h2>
+<p>Titta på lärarens filmklipp. Beskriv först rörelsen ni faktiskt ser. Vilka mätningar eller uppgifter skulle behövas för att avgöra vilken modell som förklarar den?</p>
+<div class="disclosure"><button type="button" data-disclose data-video-toggle aria-controls="bridge-video" aria-expanded="false" data-hide-label="Stäng videon">Visa filmen om Tacoma Narrows</button><div id="bridge-video" class="answer" data-focus-reveal hidden><iframe class="video-frame" title="Filmklipp av Tacoma Narrows-bron" data-video-src="https://www.youtube-nocookie.com/embed/j-zczJXSxnw" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a href="https://youtu.be/j-zczJXSxnw" target="_blank" rel="noopener">Öppna filmen direkt på YouTube</a></p></div></div>
+<div class="panel"><h3>Pröva förklaringen</h3><p>Resonans kan ge stora utslag när en regelbunden påverkan ligger nära en egenfrekvens. Filmen visar rörelsen, men räcker inte ensam för att fastställa vilken mekanism i vinden och bron som drev den.</p></div>
+</section>
+
+<section class="slide" hidden>
+<h2 tabindex="-1">Egenfrekvens, tvångssvängning och resonans</h2>
+<p>Förklara demonstrationen med begreppen. Säg vad som svänger fritt, vad som driver och när amplituden blir stor.</p>
+<div class="cards">
+<article class="panel"><h3>Egenfrekvens</h3><p>Frekvensen hos ett system som får svänga fritt efter en störning.</p></article>
+<article class="panel"><h3>Tvångsfrekvens</h3><p>Frekvensen hos den yttre påverkan som driver systemet.</p></article>
+<article class="panel"><h3>Resonans</h3><p>Energi överförs effektivt när drivfrekvensen ligger nära systemets egenfrekvens.</p></article>
+</div>
+<div class="disclosure"><button type="button" data-disclose aria-controls="resonance-explanation" aria-expanded="false" data-hide-label="Dölj sambandet">Visa sambandet mellan frekvenserna</button><div id="resonance-explanation" class="answer" data-focus-reveal hidden><div class="equations"><div class="formula" data-focus-block><math display="block"><mrow><msub><mi>f</mi><mi mathvariant="normal">driv</mi></msub><mo>≈</mo><msub><mi>f</mi><mn>0</mn></msub><mo>⇒</mo><mtext>stor respons</mtext></mrow></math></div></div><p>Dämpning begränsar amplituden. Rörelsen växer alltså inte obegränsat.</p></div></div>
+</section>
+
+<section class="slide" hidden>
+<h2 tabindex="-1">Prova drivfrekvensen</h2>
+<p>Förutsäg när systemet tar upp energi effektivast. Ändra sedan drivfrekvensen och dämpningen och jämför den schematiska responsen.</p>
+<div class="panel" data-resonance-model>
+<figure data-focus-block><svg class="diagram" viewBox="0 0 360 210" role="img" aria-label="Schematisk resonanskurva med en topp när drivfrekvensen motsvarar egenfrekvensen. Reglagen ändrar drivfrekvens och dämpning.">
+<defs><marker id="res-axes" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#476b5d" d="M0 0L10 5 0 10Z"/></marker></defs>
+<line class="arrow force" x1="48" y1="172" x2="330" y2="172" marker-end="url(#res-axes)"/><line class="arrow force" x1="48" y1="172" x2="48" y2="26" marker-end="url(#res-axes)"/><path class="track" data-response-curve d="M50 153 C95 149 126 124 157 59 C177 24 198 24 218 59 C249 124 281 149 328 153"/><line class="guide" x1="189" y1="28" x2="189" y2="172" data-response-marker/><circle class="object" cx="189" cy="28" r="7" data-response-dot/>
+<text x="205" y="197">fdriv / f0</text><text x="53" y="25">amplitud</text><text x="171" y="193">1</text><text x="272" y="193">större</text>
+</svg><figcaption>Kurvan är kvalitativ: den visar hur responsen beror på drivfrekvens och dämpning, inte ett exakt amplitudvärde.</figcaption></figure>
+<div class="controls"><label for="drive-ratio">Drivfrekvens / egenfrekvens</label><input id="drive-ratio" type="range" min="0.5" max="1.5" step="0.01" value="1" data-drive-ratio><output data-drive-output>1,00</output></div>
+<div class="controls"><label for="damping">Dämpning</label><input id="damping" type="range" min="0" max="2" step="1" value="0" data-damping><output data-damping-output>Liten</output></div>
+<p data-response-note role="status">Drivfrekvens och egenfrekvens sammanfaller; systemet kan ta upp energi effektivt.</p>
+</div>
+</section>
+
+<section class="slide" hidden>
+<h2 tabindex="-1">Pendelns period beror på längden</h2>
+<p>Vilka storheter påverkar en matematisk pendels period? Rita krafterna och avgör varför pendelns massa inte finns i periodformeln.</p>
+<div class="split figure-work" data-figure-work>
+<div><figure data-focus-block><svg class="diagram" viewBox="0 0 360 205" role="img" aria-label="Matematisk pendel med längden ell och vinkeln theta. Tyngdkraftens tangentiella komponent pekar mot jämviktsläget.">
+<circle cx="125" cy="26" r="5" fill="#172f36"/><path class="track" d="M125 26V150 M125 26L158 146"/><path class="guide" d="M82 143A76 76 0 0 0 158 146"/><path d="M125 52A26 26 0 0 1 133 51" fill="none" stroke="#172f36" stroke-width="2"/><circle class="object" cx="158" cy="146" r="12"/>
+<line class="arrow weight" x1="158" y1="146" x2="158" y2="192"/><foreignObject x="169" y="164" width="58" height="30"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>m</mi><mi>g</mi></mrow></math></div></foreignObject>
+<line class="arrow result" x1="158" y1="146" x2="141" y2="164"/><foreignObject x="70" y="161" width="68" height="30"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><msub><mi>F</mi><mi mathvariant="normal">t</mi></msub></math></div></foreignObject>
+<foreignObject x="177" y="61" width="90" height="30" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mi>ℓ</mi></math></div></foreignObject>
+<foreignObject x="75" y="49" width="65" height="30" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mi>θ</mi></math></div></foreignObject>
+</svg><figcaption>Längden mäts från upphängningspunkten till massans centrum. Den röda komponenten drar tillbaka massan mot jämviktsläget.</figcaption></figure></div>
+<div><p>Vid små vinklar är <math><mi>sin</mi><mi>θ</mi><mo>≈</mo><mi>θ</mi></math>. Då blir återföringen proportionell mot pendelns utslag.</p><div class="equations"><div class="formula" data-focus-block><math display="block"><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mi>ℓ</mi><mi>g</mi></mfrac></msqrt></mrow></math></div></div>
+<div class="disclosure"><button type="button" data-disclose aria-controls="pendulum-proof" aria-expanded="false" data-hide-label="Dölj härledningen">Visa varför formeln gäller</button><div id="pendulum-proof" class="answer" data-focus-reveal hidden><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">t</mi></msub><mo>=</mo><mo>−</mo><mi>m</mi><mi>g</mi><mi>sin</mi><mi>θ</mi><mo>≈</mo><mo>−</mo><mi>m</mi><mi>g</mi><mi>θ</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>y</mi><mo>=</mo><mi>ℓ</mi><mi>θ</mi><mo>⇒</mo><mi>a</mi><mo>≈</mo><mo>−</mo><mfrac><mi>g</mi><mi>ℓ</mi></mfrac><mi>y</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msup><mi>ω</mi><mn>2</mn></msup><mo>=</mo><mfrac><mi>g</mi><mi>ℓ</mi></mfrac><mo>⇒</mo><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mi>ℓ</mi><mi>g</mi></mfrac></msqrt></mrow></math></div>
+</div><p>Massan förkortas bort. Modellen kräver liten vinkel, masslös och ostretchbar tråd samt liten friktion.</p></div></div></div>
+</div></div>
+</section>
+
+<section class="slide" hidden>
+<h2 tabindex="-1">Hur ofta ska gungan knuffas?</h2>
+<p>En gunga har längden 3,2 m. Bestäm perioden och jämför tiden mellan knuffar som ges efter 2, 3 eller 4 hela svängningar.</p>
+<div class="split figure-work" data-figure-work>
+<div><figure data-focus-block><svg class="diagram" viewBox="0 0 360 205" role="img" aria-label="Gunga med längden 3,2 meter. Använd tyngdaccelerationen 9,82 meter per sekundkvadrat för att beräkna perioden.">
+<path class="track" d="M55 35H291 M112 35L143 150 M233 35L202 150"/><path class="guide" d="M125 145H220"/><circle class="object" cx="183" cy="151" r="25"/>
+<foreignObject x="63" y="68" width="122" height="30" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>ℓ</mi><mo>=</mo><mn>3,2</mn><mspace width=".2em"/><mi mathvariant="normal">m</mi></mrow></math></div></foreignObject>
+<foreignObject x="185" y="92" width="158" height="30" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>g</mi><mo>=</mo><mn>9,82</mn><mspace width=".2em"/><mi mathvariant="normal">m/s²</mi></mrow></math></div></foreignObject>
+</svg><figcaption>En knuff efter en hel period återkommer när gungan är tillbaka i samma läge och rör sig åt samma håll.</figcaption></figure></div>
+<div><p>Beräkna först perioden. Multiplicera sedan med antalet hela perioder mellan knuffarna.</p><div class="equations"><div class="formula" data-focus-block><math display="block"><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mi>ℓ</mi><mi>g</mi></mfrac></msqrt></mrow></math></div></div>
+<div class="disclosure"><button type="button" data-disclose aria-controls="swing-solution" aria-expanded="false" data-hide-label="Dölj lösningen">Visa lösningen steg för steg</button><div id="swing-solution" class="answer" data-focus-reveal hidden><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mn>3,2</mn><mn>9,82</mn></mfrac></msqrt><mspace width=".2em"/><mi mathvariant="normal">s</mi><mo>≈</mo><mn>3,6</mn><mspace width=".2em"/><mi mathvariant="normal">s</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mn>2</mn><mi>T</mi><mo>≈</mo><mn>7,2</mn><mspace width=".2em"/><mi mathvariant="normal">s</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mn>3</mn><mi>T</mi><mo>≈</mo><mn>10,8</mn><mspace width=".2em"/><mi mathvariant="normal">s</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mn>4</mn><mi>T</mi><mo>≈</mo><mn>14,4</mn><mspace width=".2em"/><mi mathvariant="normal">s</mi></mrow></math></div>
+</div><p>Detta är samma räknesätt som i uppgift 166. Perioden är en hel svängning tillbaka till samma läge och riktning.</p></div></div></div>
+</div></div>
+</section>
+
+<section class="slide" hidden>
+<h2 tabindex="-1">En arm är en fysisk pendel</h2>
+<p>En utsträckt kropp är inte en punktmassa. Jämför därför inte dess period med den matematiska pendelns formel utan att ta hänsyn till kroppens form och massfördelning.</p>
+<div class="split figure-work" data-figure-work>
+<div><figure data-focus-block><svg class="diagram" viewBox="0 0 360 205" role="img" aria-label="En jämntjock stav med längden L svänger kring en axel i ena änden. Tyngdpunkten ligger mitt på staven.">
+<circle cx="96" cy="33" r="6" fill="#172f36"/><path class="track" d="M96 33V160" stroke-width="12"/><circle class="object" cx="96" cy="98" r="7"/><line class="arrow weight" x1="96" y1="98" x2="96" y2="152"/>
+<foreignObject x="114" y="83" width="140" height="30" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>r</mi><mo>=</mo><mfrac><mi>L</mi><mn>2</mn></mfrac></mrow></math></div></foreignObject>
+<foreignObject x="208" y="130" width="92" height="30" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mi>m</mi><mi>g</mi></math></div></foreignObject>
+<foreignObject x="120" y="39" width="116" height="30" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mi>L</mi></math></div></foreignObject>
+</svg><figcaption>För en jämntjock stav som svänger kring ena änden beror perioden på hela stavens massfördelning.</figcaption></figure></div>
+<div><p>Boken jämför bland annat en arm med en jämntjock stav. För staven gäller:</p><div class="equations"><div class="formula" data-focus-block><math display="block"><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mrow><mn>2</mn><mi>L</mi></mrow><mrow><mn>3</mn><mi>g</mi></mrow></msqrt></mrow></math></div></div>
+<div class="panel"><h3>Jämför med mätdata</h3><p>En arm har inte jämn massfördelning som en stav. I uppgift 164 jämför ni upprepade mätningar; i uppgift 169 undersöker ni hur periodtiden ändras med pendelns längd och tvärsnitt.</p></div></div>
+</div></div>
+</section>
+
+<section class="slide" hidden>
+<h2 tabindex="-1">Arbeta vidare i boken</h2>
+<p>Arbeta med uppgift 164–169 i den nya boken. Välj modell innan du räknar och skriv ut vilka värden som är givna, uppmätta eller beräknade.</p>
+<ul><li><strong>164 och 169:</strong> jämför fysisk pendel, modell och mätdata.</li><li><strong>165–167:</strong> använd pendelns längd och period, bland annat för en gunga.</li><li><strong>168:</strong> tolka vad en resonansfrekvens betyder.</li></ul>
+<p>Kunskapsmatrisen, quizkod <strong class="code">57GYEP</strong>: återkalla egenfrekvens, tvångsfrekvens och resonans enligt lärarens instruktion.</p>
+</section>
+
+<section class="slide" hidden>
+<h2 tabindex="-1">Vad tar du med dig?</h2>
+<ol><li>Vad behöver stämma för att en yttre påverkan ska ge stor resonans?</li><li>Hur ändras perioden när en matematisk pendels längd fyrdubblas?</li><li>Varför används olika periodmodeller för en arm och en matematisk pendel?</li></ol>
+<p>Svara först själv och jämför sedan med facit.</p><div class="disclosure"><button type="button" data-disclose aria-controls="exit-facts" aria-expanded="false" data-hide-label="Dölj facit">Visa facit</button><div id="exit-facts" class="answer" data-focus-reveal hidden><ul><li>Drivfrekvensen ska ligga nära systemets egenfrekvens. Dämpning begränsar utslaget.</li><li>Perioden blir dubbelt så lång eftersom <math><mi>T</mi><mo>∝</mo><msqrt><mi>ℓ</mi></msqrt></math>.</li><li>En arm är en utsträckt kropp med massan fördelad över sin längd; en matematisk pendel modelleras som en punktmassa.</li></ul></div></div>
+<section aria-labelledby="goals-and-exercises" style="margin-block-start:.8rem"><h3 id="goals-and-exercises">Lektionsmål och uppgifter i boken</h3><ul>
+<li>Förklara resonans med hjälp av egenfrekvens och tvångsfrekvens.<br><span class="annotation">Uppgift 168.</span></li>
+<li>Beräkna perioden för en matematisk pendel och använda den för att beskriva en gunga.<br><span class="annotation">Uppgift 165–167.</span></li>
+<li>Jämföra en matematisk pendel med en fysisk pendel och tolka mätdata.<br><span class="annotation">Uppgift 164 och 169.</span></li>
+</ul></section>
+<p><a href="../../planering/index.html#v2026-40">Gå till planeringen</a></p>
+</section>
+</main>
+<nav class="navigation" aria-label="Lektionsbilder"><button id="previous" type="button">← Föregående</button><select id="slide-picker" aria-label="Välj lektionsbild">
+<option value="0">1. Pendlar och resonans</option><option value="1">2. Stämgafflar: en liten vibration kan ge utslag</option><option value="2">3. Tacoma Narrows: beskriv innan ni förklarar</option><option value="3">4. Egenfrekvens, tvångssvängning och resonans</option><option value="4">5. Prova drivfrekvensen</option><option value="5">6. Pendelns period beror på längden</option><option value="6">7. Hur ofta ska gungan knuffas?</option><option value="7">8. En arm är en fysisk pendel</option><option value="8">9. Arbeta vidare i boken</option><option value="9">10. Vad tar du med dig?</option>
+</select><span id="slide-position" aria-live="polite"></span><button id="next" type="button">Nästa →</button></nav>
+</body></html>

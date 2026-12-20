@@ -31,6 +31,10 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ### MA5-002-203 – Induktionsbevis: för bred matematik i mobilt klassrumsläge
 - Upptäckt 2026-12-17, bild 5, samma PR, revision och körning som MA5-002-201. P2. WebKit 390: högerkant 392,20 px. Lokal mobiltypografi i öppnade matematikblock, inga uttryck eller led borttagna. Status: Åtgärdad (ny faktisk rendering och livekontroll återstår).
+### JAFLA15-UNIT-001 – Rätt tal med angiven enhet tolkades inte
+- Upptäckt 2026-12-18 på lärarens skärmbild av Fy1 kapitel 9, Kärnreaktioner, bild 8, Jafla 1.5 (även inbäddad i 1.6-piloten). Gäller sju moduler med samma svarsmotor. Prioritet P2. Status: Åtgärdad (ändring sparad, full kontroll återstår).
+- Belägg: 2 u − 1,998 u = 0,002 u; svaret `0,002u` gav neutral tolkningsvarning trots korrekt tal och rätt enhet. Källfil `jafla/pedagogik/jafla15-runtime.js`, bas 5ddd9c14abfe7fe3155a933f5e437592f98d538e.
+- Åtgärd: godta uttryck med eller utan exakt efterfrågad enhet, inklusive gradtecken och explicita exponentvarianter. Ingen automatisk enhetsomvandling; okänd/fel enhet bedöms inte. Samma regel för förhandsvisning, mellanled och Newton. Regression i befintlig testmatris; inga ändringar i övningarnas innehåll, facit eller metoder.
 
 ### JAFLA15-BASE-002 – Ämnesnotation, enheter och explicita villkor i nya basövningar
 - Upptäckt vid genomläsning av de 201 nya uppgifternas frågor, facitalternativ och avslutande lösningsled. Prioritet P2. Status: Åtgärdad (ändring sparad, full kontroll återstår).
@@ -307,3 +311,24 @@ Alla fyra utkast är blockerade för publicering tills K01–K26 är verifierade
 
 ### MA4-004-201 – Två polära uttryck för breda på mobil
 - 2026-12-17, 50161311012, 8d26c75d, deep-review-ma4-07.cjs, självständigt arbete i polär multiplikation/division, 390 px. Prioritet P2. Status Åtgärdad (omtest återstår). w₁-rad 320/295 px och u₁-rad 312/298 px. Lokal mobilanpassning av just bildens marginaler och ekvationsblock, 16 px matematik. Inga uttryck, beräkningar eller interaktioner ändrade. Samma fullMath-krav och tidigare regressionskontroller kvar. Separat från påsklektionernas ämnesändringar.
+### JAF-LOCAL-FIG-001 – Källfigur kan tas före matematisk etikettering
+- Upptäckt 2026-12-19 på PR #598, källrevision 7fb92a7c9cc198aa2b875d9c0ed59f645ce81cac. Prioritet P2. Status: Verifierad och stängd, 2026-12-19. Rättelse och publicerad adress kontrollerade; se slutbelägg nedan.
+- Belägg: Chromium-jobb 155700678880 underkänner 23 av 100 fall: synliga MathML-etiketter saknas i den tidigare tagna figuren. Lokal reproduktion visar att en ny capture innehåller foreignObject medan panelen behåller föregående SVG. Lektionsformateraren skapar etiketter i requestAnimationFrame efter bildbyte; Jafla tog en engångsbild före det steget.
+- Berört: gemensam figurkopiering, sju referenspaneler och vecka 3–4. Synliga originalfigurer och lektionsmatematik ändras inte.
+- Åtgärd: observera aktuell källbild och tillåtna inbäddade modeller; samordna uppdatering till nästa renderingsram. Koppla bort föregående observer vid ny bild/förklaring. Befintliga skydd för dolda lösningar, generation och bildindex behålls.
+- Verifiering: befintliga enhetskontroller PASS; komplett Chromium/WebKit, nya regressioner, visuell kontroll och sampublicering återstår.
+
+### JAF-LOCAL-FIG-002 – Synlig fyrfältstabell saknas i källförklaringen
+- Upptäckt 2026-12-19, PR #598 på 7fb92a7. Prioritet P2. Status: Verifierad och stängd, 2026-12-19. Rättelse och publicerad adress kontrollerade; se slutbelägg nedan.
+- Plats: Ma5 Kombinatorik och sannolikhetslära, bild 6. Belägg: lokal fyrbreddskontroll ger noll figurer trots att den synliga fyrfältstabellen är den centrala representationen.
+- Orsak: gemensam capture hämtade endast svg/img/canvas. Åtgärd: återge även synliga befintliga HTML-tabeller med samma celler, MathML och layout i en inert SVG-kopia. Dolda facit fortsätter att undantas. Ingen ny tabell, formel, metod eller bokuppgift införs.
+- Verifiering: aktuell fyrfältstabell samt regressionsprov för dolda tabellceller, fokus, förstoring och Chromium/WebKit återstår.
+
+- JAF-LOCAL-FIG-002, fortsatt visuell rättelse: källstorlek ensam krävde sidrullning även på dator. Den befintliga tabellen radbryts nu till högst 680 px, minst 18 px grundstorlek; höjden mäts så inga rader klipps. Hela tabellen ska rymmas från 768 px och faktisk skalad formelgrundstorlek ska vara minst 16 px. Nya regressioner behåller sidbreddskontrollen och förstoring.
+
+#### Slutbelägg för JAF-LOCAL-FIG-001 och JAF-LOCAL-FIG-002, 2026-12-19
+- Rättelse: [PR #598](https://github.com/jacobflinder/Lektioner/pull/598), slutlig kodrevision `c0cd9e2fb71fdd5be1026ed40c54bcb8497881d1`, publicerad genom `f7ed2466203befd6b0fc62e52b2abe0654b8bc19`.
+- Samtliga 17 PR-arbetsflöden godkända. Run `50468469370`: 100 frågefall och 20 riktade figurfall per motor, Chromium och WebKit, fyra skärmbredder. Tabellens fullständiga bredd och läsbara formelstorlek ingår.
+- Pages-run `50471047653` godkänd. 31 ändrade publika resurser bytejämförda med den granskade koden; samtliga stämmer.
+- Faktisk publicerad UI-kontroll: frågan fyrfältstabell öppnar Ma5 bild 6 med tabell och fungerande förstoring/återställning. Frågan motstående katet öppnar Ma3c bild 4 med korrekt figur, 36°, 9,0 cm och x; etiketter och förstoring kontrollerade visuellt. Avatar och ordinarie lektionsnavigation fungerar.
+- Protokoll: [Jafla – figurstöd](jafla-figurstod-20261219.md). Riktad figur- och kopplingsgranskning; ingen ny fullständig original-/bok-/klassrumsattest. Övriga fynds status ändras inte.

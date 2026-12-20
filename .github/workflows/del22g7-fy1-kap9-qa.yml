@@ -3,6 +3,8 @@ on:
   push:
     branches: [main, qa/del22g7-fy1-karnfysik, qa/del22g7-main-publicering]
     paths:
+      - '.github/qa/jafla-v4-compat.cjs'
+      - '.github/qa/jafla-v4-compat.test.cjs'
       - 'fy1/kapitel-9/**'
       - 'gemensamt/fokuslage.*'
       - '.github/qa/del22g7-fy1-kap9.cjs'
@@ -10,6 +12,8 @@ on:
       - '.github/workflows/del22g7-fy1-kap9-qa.yml'
   pull_request:
     paths:
+      - '.github/qa/jafla-v4-compat.cjs'
+      - '.github/qa/jafla-v4-compat.test.cjs'
       - 'fy1/kapitel-9/**'
       - 'gemensamt/fokuslage.*'
       - '.github/qa/del22g7-fy1-kap9.cjs'

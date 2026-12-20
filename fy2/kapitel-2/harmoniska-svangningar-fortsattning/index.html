@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="sv" data-focus-pedagogical="fy2-kap2">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harmoniska svängningar fortsätter – Fysik nivå 2</title>
+  <link rel="stylesheet" href="../../kapitel-1/gemensamt/lektion.css">
+  <link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
+  <script defer src="../../kapitel-1/gemensamt/lektion.js"></script>
+  <script defer src="../../../gemensamt/fokuslage.js"></script>
+  <script defer src="../../../jafla/kapitel-2/launcher.js" data-jafla-kapitel-2></script>
+  <script defer src="modell.js"></script>
+</head>
+<body>
+<header class="top"><a href="../index.html">← Kapitel 2</a><span class="lesson-number">Kapitel 2 · Lektion 3</span></header>
+<main id="lektion">
+<section class="slide active">
+<h1 tabindex="-1">Harmoniska svängningar fortsätter</h1>
+<div data-start-question>
+<p class="intro">Om samma fjäder får bära fyra gånger så stor massa, hur förändras perioden? Tänk först utan att räkna.</p>
+<div class="disclosure"><button type="button" data-disclose aria-controls="start-recall" aria-expanded="false" data-hide-label="Dölj återblicken">Visa sambanden från förra lektionen</button>
+<div id="start-recall" class="answer" data-start-recall data-focus-reveal hidden>
+<p>Fjäderoscillatorn uppfyller <math><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mi>m</mi><mi>k</mi></mfrac></msqrt></mrow></math>. Med samma fjäder är <math><mi>k</mi></math> oförändrad. Fyra gånger större massa ger därför två gånger längre period.</p>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">res</mi></msub><mo>=</mo><mo>−</mo><mi>k</mi><mi>y</mi><mo>=</mo><mi>m</mi><mi>a</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>a</mi><mo>=</mo><mo>−</mo><mfrac><mi>k</mi><mi>m</mi></mfrac><mi>y</mi><mo>=</mo><mo>−</mo><msup><mi>ω</mi><mn>2</mn></msup><mi>y</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>ω</mi><mo>=</mo><msqrt><mfrac><mi>k</mi><mi>m</mi></mfrac></msqrt><mo>,</mo><mspace width=".4em"/><mi>T</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mi>ω</mi></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mi>m</mi><mi>k</mi></mfrac></msqrt></mrow></math></div>
+</div>
+</div></div>
+<ol data-lesson-goals>
+<li>Använd fjäderns period och energi för att analysera en massa i harmonisk svängning.</li>
+<li>Förklara den matematiska pendelns period och använda modellen vid små vinklar.</li>
+<li>Bestäm period från mätningar och beskriva hur energi växlar i en pendel.</li>
+</ol>
+</section>
+
+<section class="slide" hidden>
+<h2 tabindex="-1">Fjäderoscillatorn: period och fart</h2>
+<p>Massan rör sig mellan två vändlägen. Använd modellen utan dämpning och låt utslaget mätas från jämviktsläget.</p>
+<div class="split figure-work" data-figure-work>
+<div><figure data-focus-block>
+<svg class="diagram" viewBox="0 0 360 190" role="img" aria-label="Massa i en fjäder med massan 0,300 kilogram, fjäderkonstanten 12 newton per meter och amplituden 4,0 centimeter.">
+<path class="track" d="M45 25H125 M45 165H125" data-label-obstacle/><path class="track" d="M85 26V34L73 41L97 48L73 55L97 62L73 69L97 76L73 83L97 90L73 97L97 104L85 111" data-label-obstacle/><rect class="object" x="66" y="111" width="38" height="26" rx="4"/><path class="guide" d="M130 112V137 M124 112H136 M124 137H136" data-label-obstacle/>
+<foreignObject x="145" y="32" width="182" height="32" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>m</mi><mo>=</mo><mn>0,300</mn><mspace width=".2em"/><mi mathvariant="normal">kg</mi></mrow></math></div></foreignObject>
+<foreignObject x="145" y="70" width="180" height="32" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>k</mi><mo>=</mo><mn>12</mn><mspace width=".2em"/><mi mathvariant="normal">N/m</mi></mrow></math></div></foreignObject>
+<foreignObject x="145" y="115" width="182" height="32" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>A</mi><mo>=</mo><mn>4,0</mn><mspace width=".2em"/><mi mathvariant="normal">cm</mi></mrow></math></div></foreignObject>
+</svg><figcaption>Amplituden är avståndet från jämviktsläget till ett vändläge.</figcaption></figure></div>
+<div><p>Bestäm först perioden och största farten. Sätt amplituden i meter när du räknar.</p>
+<div class="equations"><div class="formula" data-focus-block><math display="block"><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mi>m</mi><mi>k</mi></mfrac></msqrt></mrow></math></div><div class="formula" data-focus-block><math display="block"><mrow><msub><mi>v</mi><mi mathvariant="normal">max</mi></msub><mo>=</mo><mi>A</mi><mi>ω</mi><mo>=</mo><mi>A</mi><msqrt><mfrac><mi>k</mi><mi>m</mi></mfrac></msqrt></mrow></math></div></div>
+<div class="disclosure"><button type="button" data-disclose aria-controls="spring-example" aria-expanded="false" data-hide-label="Dölj beräkningen">Visa beräkningen nära figuren</button><div id="spring-example" class="answer" data-focus-reveal hidden><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mn>0,300</mn><mn>12</mn></mfrac></msqrt><mspace width=".2em"/><mi mathvariant="normal">s</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>T</mi><mo>≈</mo><mn>0,99</mn><mspace width=".2em"/><mi mathvariant="normal">s</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>v</mi><mi mathvariant="normal">max</mi></msub><mo>=</mo><mn>0,040</mn><msqrt><mfrac><mn>12</mn><mn>0,300</mn></mfrac></msqrt><mspace width=".2em"/><mi mathvariant="normal">m/s</mi><mo>≈</mo><mn>0,25</mn><mspace width=".2em"/><mi mathvariant="normal">m/s</mi></mrow></math></div>
+</div><p>Farten är störst i jämviktsläget. I vändlägena är farten noll.</p></div></div>
+</div></div>
+</section>
+
+<section class="slide" hidden>
+<h2 tabindex="-1">Från svängningar till periodmätning</h2>
+<p>Starta och stoppa klockan vid samma rörelseläge och samma riktning. Mät flera hela svängningar för att minska reaktionstidens betydelse.</p>
+<div class="split figure-work" data-figure-work>
+<div><figure data-focus-block><svg class="diagram" viewBox="0 0 360 180" role="img" aria-label="En pendel genomgår åtta hela svängningar under 14,4 sekunder.">
+<circle class="track" cx="93" cy="42" r="4"/><path class="guide" d="M93 42L58 112 M93 42L128 112"/><path class="track" d="M58 112A80 80 0 0 0 128 112"/><circle class="object" cx="93" cy="122" r="13"/>
+<foreignObject x="160" y="47" width="190" height="33" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>N</mi><mo>=</mo><mn>8</mn><mspace width=".2em"/><mi mathvariant="normal">svängningar</mi></mrow></math></div></foreignObject>
+<foreignObject x="160" y="91" width="190" height="33" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>Δ</mi><mi>t</mi><mo>=</mo><mn>14,4</mn><mspace width=".2em"/><mi mathvariant="normal">s</mi></mrow></math></div></foreignObject>
+</svg><figcaption>Räkna hela svängningar mellan två identiska lägen.</figcaption></figure></div>
+<div><div class="equations"><div class="formula" data-focus-block><math display="block"><mrow><mi>T</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>t</mi></mrow><mi>N</mi></mfrac></mrow></math></div><div class="formula" data-focus-block><math display="block"><mrow><mi>f</mi><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac></mrow></math></div></div>
+<div class="disclosure"><button type="button" data-disclose aria-controls="measure-example" aria-expanded="false" data-hide-label="Dölj mätberäkningen">Visa mätberäkningen</button><div id="measure-example" class="answer" data-focus-reveal hidden><div class="equations"><div class="formula" data-focus-block><math display="block"><mrow><mi>T</mi><mo>=</mo><mfrac><mn>14,4</mn><mn>8</mn></mfrac><mspace width=".2em"/><mi mathvariant="normal">s</mi><mo>=</mo><mn>1,80</mn><mspace width=".2em"/><mi mathvariant="normal">s</mi></mrow></math></div><div class="formula" data-focus-block><math display="block"><mrow><mi>f</mi><mo>=</mo><mfrac><mn>1</mn><mn>1,80</mn></mfrac><mspace width=".2em"/><mi mathvariant="normal">Hz</mi><mo>≈</mo><mn>0,56</mn><mspace width=".2em"/><mi mathvariant="normal">Hz</mi></mrow></math></div></div><p>Perioden är tiden för en svängning. Frekvensen anger antal svängningar per sekund.</p></div></div>
+</div></div>
+</section>
+
+<section class="slide" hidden>
+<h2 tabindex="-1">Matematisk pendel: dra nedåt längs bågen</h2>
+<p>En matematisk pendel modelleras som en liten massa i änden av en masslös, ostretchbar tråd. Rita tyngdkraften och dela den i en komponent längs tråden och en längs banan.</p>
+<div class="split figure-work" data-figure-work>
+<div><figure data-focus-block><svg class="diagram" viewBox="0 0 360 205" role="img" aria-label="Pendel med längden 0,80 meter i vinkeln 8 grader. Tyngden verkar lodrätt nedåt. Den tangentiella återförande kraftkomponenten pekar mot jämviktsläget.">
+<defs><marker id="pendel-weight" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#654482" d="M0 0L10 5 0 10Z"/></marker><marker id="pendel-return" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#aa3828" d="M0 0L10 5 0 10Z"/></marker><marker id="pendel-tension" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker></defs>
+<circle cx="145" cy="28" r="5" fill="#172f36"/><path class="track" d="M145 28L145 142 M145 28L174 139"/><path class="guide" d="M145 142A115 115 0 0 0 174 139"/><path d="M145 54A26 26 0 0 1 152 53" fill="none" stroke="#172f36" stroke-width="2"/><circle class="object" cx="174" cy="139" r="12"/>
+<line class="arrow weight" x1="174" y1="139" x2="174" y2="187" marker-end="url(#pendel-weight)" data-label-obstacle/><foreignObject x="186" y="166" width="54" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>m</mi><mi>g</mi></mrow></math></div></foreignObject>
+<line class="arrow result" x1="174" y1="139" x2="154" y2="161" marker-end="url(#pendel-return)" data-label-obstacle/><foreignObject x="87" y="158" width="74" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>F</mi><mi mathvariant="normal">∥</mi></msub></mrow></math></div></foreignObject>
+<g id="pendel-force" data-force-overlay hidden><line class="arrow force" x1="174" y1="139" x2="149" y2="52" marker-end="url(#pendel-tension)" data-label-obstacle/><foreignObject x="176" y="81" width="55" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>F</mi><mi mathvariant="normal">s</mi></msub></mrow></math></div></foreignObject></g>
+<foreignObject x="203" y="73" width="132" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>ℓ</mi><mo>=</mo><mn>0,80</mn><mspace width=".2em"/><mi mathvariant="normal">m</mi></mrow></math></div></foreignObject>
+<foreignObject x="64" y="52" width="72" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>θ</mi><mo>=</mo><mn>8</mn><mo>°</mo></mrow></math></div></foreignObject>
+</svg><figcaption>Den streckade bågen är banan. Den röda komponenten pekar tillbaka mot jämviktsläget.</figcaption></figure></div>
+<div><p>Vad händer med återförande kraft när vinkeln blir mindre? Vid små vinklar kan sinus approximeras med vinkeln i radianer.</p><div class="disclosure"><button type="button" data-disclose data-figure-after="pendel-force" aria-controls="pendel-components" aria-expanded="false" data-hide-label="Dölj snörkraften">Visa snörkraften i samma figur</button><div id="pendel-components" class="answer" data-focus-reveal hidden><p>Tyngdkraften är lodrät. Tråden ger den radiella snörkraften; den tangentiella komponenten från tyngden är den återförande kraften.</p></div></div>
+</div></div>
+</section>
+
+<section class="slide" hidden>
+<h2 tabindex="-1">Varför gäller pendelns periodformel?</h2>
+<p>Formeln gäller för en matematisk pendel med liten utslagsvinkel. Den gäller inte oförändrad för en kropp som svänger runt en axel långt från sin tyngdpunkt.</p>
+<div class="split">
+<div class="panel"><p>Om tråden har längden <math><mi>ℓ</mi></math> och pendeln vinkeln <math><mi>θ</mi></math>, blir utslaget längs bågen ungefär <math><mi>y</mi><mo>=</mo><mi>ℓ</mi><mi>θ</mi></math>. Tyngdkraftens tangentiella komponent drar tillbaka massan.</p>
+<div class="equations"><div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">∥</mi></msub><mo>=</mo><mo>−</mo><mi>m</mi><mi>g</mi><mi>sin</mi><mi>θ</mi></mrow></math></div><div class="formula" data-focus-block><math display="block"><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mi>ℓ</mi><mi>g</mi></mfrac></msqrt></mrow></math></div></div>
+<div class="disclosure"><button type="button" data-disclose aria-controls="pendel-proof" aria-expanded="false" data-hide-label="Dölj härledningen">Visa hela härledningen</button><div id="pendel-proof" class="answer" data-focus-reveal hidden><p>Newton II längs banan och approximationen för små vinklar ger en harmonisk rörelse:</p><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>m</mi><mi>a</mi><mo>=</mo><mo>−</mo><mi>m</mi><mi>g</mi><mi>sin</mi><mi>θ</mi><mo>≈</mo><mo>−</mo><mi>m</mi><mi>g</mi><mi>θ</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>y</mi><mo>=</mo><mi>ℓ</mi><mi>θ</mi><mo>⇒</mo><mi>a</mi><mo>≈</mo><mo>−</mo><mfrac><mi>g</mi><mi>ℓ</mi></mfrac><mi>y</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>a</mi><mo>=</mo><mo>−</mo><msup><mi>ω</mi><mn>2</mn></msup><mi>y</mi><mo>⇒</mo><msup><mi>ω</mi><mn>2</mn></msup><mo>=</mo><mfrac><mi>g</mi><mi>ℓ</mi></mfrac></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>T</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mi>ω</mi></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mi>ℓ</mi><mi>g</mi></mfrac></msqrt></mrow></math></div>
+</div><p>Massan förkortas bort. Därför påverkar den inte perioden i denna modell. Approximationen kräver små vinklar; större utslag ger en något längre period.</p></div></div></div>
+<div class="panel"><h3>Modellens villkor</h3><ul><li>Utslagsvinkeln är liten och mäts i radianer i approximationen.</li><li>Tråden är masslös och ostretchbar; massan kan ses som en punkt.</li><li>Friktion och luftmotstånd är små.</li></ul><p>För en fysisk pendel beror perioden också på kroppens form och var massan är fördelad.</p></div>
+</div>
+</section>
+
+<section class="slide" hidden>
+<h2 tabindex="-1">Räkna med matematisk pendel</h2>
+<p>En liten pendel har längden 0,80 m. Bestäm den uppskattade perioden nära jordytan. Använd formeln först när villkoren passar.</p>
+<div class="split figure-work" data-figure-work>
+<div><figure data-focus-block><svg class="diagram" viewBox="0 0 360 185" role="img" aria-label="Matematisk pendel med längden 0,80 meter och liten vinkel. Tyngdaccelerationen är 9,82 meter per sekundkvadrat.">
+<circle cx="98" cy="28" r="4" fill="#172f36"/><path class="track" d="M98 28V133 M98 28L119 131"/><path class="guide" d="M98 126A105 105 0 0 0 119 124"/><circle class="object" cx="119" cy="131" r="11"/>
+<foreignObject x="154" y="48" width="170" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>ℓ</mi><mo>=</mo><mn>0,80</mn><mspace width=".2em"/><mi mathvariant="normal">m</mi></mrow></math></div></foreignObject>
+<foreignObject x="154" y="91" width="184" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mi>g</mi><mo>=</mo><mn>9,82</mn><mspace width=".2em"/><mi mathvariant="normal">m/s²</mi></math></div></foreignObject>
+</svg><figcaption>Längden mäts från upphängningspunkten till massans centrum.</figcaption></figure></div>
+<div><div class="equations"><div class="formula" data-focus-block><math display="block"><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mi>ℓ</mi><mi>g</mi></mfrac></msqrt></mrow></math></div></div>
+<div class="disclosure"><button type="button" data-disclose aria-controls="pendel-example" aria-expanded="false" data-hide-label="Dölj beräkningen">Visa beräkningen</button><div id="pendel-example" class="answer" data-focus-reveal hidden><div class="equations"><div class="formula" data-focus-block><math display="block"><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mn>0,80</mn><mn>9,82</mn></mfrac></msqrt><mspace width=".2em"/><mi mathvariant="normal">s</mi></mrow></math></div><div class="formula" data-focus-block><math display="block"><mrow><mi>T</mi><mo>≈</mo><mn>1,79</mn><mspace width=".2em"/><mi mathvariant="normal">s</mi></mrow></math></div></div><p>Perioden ökar med pendellängden. En lika lång pendel har samma period oavsett vilken liten massa som hänger i änden.</p></div></div>
+<div class="disclosure"><button type="button" data-disclose data-video-toggle aria-controls="pendel-video" aria-expanded="false" data-hide-label="Stäng videon">Visa lärarens demonstration av matematisk pendel</button><div id="pendel-video" class="answer" data-focus-reveal hidden><iframe class="video-frame" title="Lärarens film om matematisk pendel" data-video-src="https://www.youtube-nocookie.com/embed/0fUy62TIQMM" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a href="https://youtu.be/0fUy62TIQMM" target="_blank" rel="noopener">Öppna filmen direkt på YouTube</a></p></div></div>
+</div></div>
+</section>
+
+<section class="slide" hidden>
+<h2 tabindex="-1">Prova hur längden ändrar perioden</h2>
+<p>Ändra längden. Förutsäg perioden innan du läser av den. Ändra därefter massan i klassrummets jämförelse och diskutera vad modellen säger.</p>
+<div class="panel" data-pendulum-model>
+<figure data-focus-block><svg class="diagram" viewBox="0 0 360 230" role="img" aria-label="Interaktiv matematisk pendel. En reglage ändrar pendellängden, och en punkt rör sig längs en båge.">
+<circle cx="175" cy="28" r="5" fill="#172f36"/><path class="track" d="M175 28V178" data-model-string/><path class="guide" d="M163 170A150 150 0 0 0 187 170" data-model-arc/><line class="arrow weight" x1="175" y1="178" x2="175" y2="207"/><circle class="object" cx="175" cy="178" r="13" data-model-bob/>
+<foreignObject x="18" y="32" width="125" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>ℓ</mi><mo>=</mo><mn data-model-length>0,80</mn><mspace width=".2em"/><mi mathvariant="normal">m</mi></mrow></math></div></foreignObject>
+<foreignObject x="202" y="64" width="144" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>T</mi><mo>≈</mo><mn data-model-period>1,79</mn><mspace width=".2em"/><mi mathvariant="normal">s</mi></mrow></math></div></foreignObject>
+</svg><figcaption>Rörelsen är schematisk. Perioden räknas med småvinkelmodellen.</figcaption></figure>
+<div class="controls"><label for="pendulum-length">Pendellängd</label><input id="pendulum-length" type="range" min="0.30" max="1.80" step="0.05" value="0.80" data-model-length-slider><output data-model-length-output>0,80 m</output></div>
+<div class="controls"><label for="pendulum-angle">Startvinkel</label><input id="pendulum-angle" type="range" min="4" max="20" step="1" value="8" data-model-angle-slider><output data-model-angle-output>8°</output></div>
+<button type="button" data-model-play aria-pressed="false">Starta pendeln</button>
+<p data-model-note role="status">Liten vinkel: perioden påverkas knappt av amplituden.</p>
+</div>
+</section>
+
+<section class="slide" hidden>
+<h2 tabindex="-1">Energi och verkliga pendlar</h2>
+<div class="cards">
+<article class="panel"><h3>En svängande pendel</h3><p>I vändläget är farten tillfälligt noll och lägesenergin störst. I det lägsta läget är farten störst. Utan märkbar dämpning växlar energin mellan dessa former.</p></article>
+<article class="panel"><h3>Fysisk pendel</h3><p>En arm eller en pinne är inte en punktmassa. Massan är utspridd runt axeln, så periodformeln för en matematisk pendel kan inte användas direkt. Mät i stället perioden.</p></article>
+<article class="panel"><h3>Stå eller sitta på gungan?</h3><p>När en person ställer sig upp flyttas kroppens tyngdpunkt närmare upphängningen. Den effektiva längden minskar och perioden blir kortare. Jämför med uppgift 163.</p></article>
+</div>
+<div class="disclosure"><button type="button" data-disclose aria-controls="clock-note" aria-expanded="false" data-hide-label="Dölj sambandet">Visa hur en pendelklocka påverkas av platsen</button><div id="clock-note" class="answer" data-focus-reveal hidden><p>Om tyngdaccelerationen på den nya platsen är mindre blir perioden längre. En klocka vars pendel är för långsam tappar tid. Bedöm uppgift 159 genom att jämföra <math><mi>g</mi></math> på platserna.</p><div class="equations"><div class="formula" data-focus-block><math display="block"><mrow><mi>T</mi><mo>∝</mo><mfrac><mn>1</mn><msqrt><mi>g</mi></msqrt></mfrac></mrow></math></div></div></div></div>
+</section>
+
+<section class="slide" hidden>
+<h2 tabindex="-1">Arbeta vidare i boken</h2>
+<p>Arbeta med uppgift 154–163. Börja med att markera vilken modell uppgiften beskriver: fjäderoscillator, matematisk pendel eller fysisk pendel. Skriv upp givna storheter och mät flera hela svängningar när en period ska bestämmas.</p>
+<div class="panel"><h3>Kontrollfrågor</h3><ol><li>Vilka villkor använder du när du använder pendelns periodformel?</li><li>Vad gör du när pendeln inte kan modelleras som en punktmassa?</li><li>Var i en svängning är farten störst?</li></ol></div>
+<p>Kunskapsmatrisen, quizkod <strong class="code">57GYEP</strong>: genomför återkallningen enligt lärarens instruktion.</p>
+</section>
+
+<section class="slide" hidden>
+<h2 tabindex="-1">Vad tar du med dig?</h2>
+<ol><li>Hur ändras perioden när massan på samma fjäder fyrdubblas?</li><li>Varför beror en matematisk pendels period på längd och tyngdacceleration?</li><li>Hur växlar energi mellan vändläget och det lägsta läget?</li></ol>
+<p>Svara först själv och jämför sedan med facit.</p><div class="disclosure"><button type="button" data-disclose aria-controls="exit-facts" aria-expanded="false" data-hide-label="Dölj facit">Visa facit</button><div id="exit-facts" class="answer" data-focus-reveal hidden><ul><li>Perioden fördubblas eftersom den är proportionell mot kvadratroten ur massan.</li><li>Tyngdkraftens tangentiella komponent ger en återförande kraft. Vid liten vinkel blir accelerationen proportionell mot utslaget, vilket ger periodformeln.</li><li>Lägesenergi är störst i vändlägena; rörelseenergi är störst vid jämviktsläget.</li></ul></div></div>
+<section aria-labelledby="goals-and-exercises" style="margin-block-start:.8rem"><h3 id="goals-and-exercises">Lektionsmål och uppgifter i boken</h3><ul>
+<li>Använd fjäderns period och energi för att analysera en massa i harmonisk svängning.<br><span class="annotation">Uppgift 154–156.</span></li>
+<li>Förklara den matematiska pendelns period och använda modellen vid små vinklar.<br><span class="annotation">Uppgift 157–160 och 163.</span></li>
+<li>Bestäm period från mätningar och beskriva hur energi växlar i en pendel.<br><span class="annotation">Uppgift 161–162.</span></li>
+</ul></section>
+<p><a href="../pendlar-och-resonans/index.html">Gå till nästa lektion: pendlar och resonans</a></p>
+</section>
+</main>
+<nav class="navigation" aria-label="Lektionsbilder"><button id="previous" type="button">← Föregående</button><select id="slide-picker" aria-label="Välj lektionsbild">
+<option value="0">1. Harmoniska svängningar fortsätter</option><option value="1">2. Fjäderoscillatorn: period och fart</option><option value="2">3. Från svängningar till periodmätning</option><option value="3">4. Matematisk pendel: dra nedåt längs bågen</option><option value="4">5. Varför gäller pendelns periodformel?</option><option value="5">6. Räkna med matematisk pendel</option><option value="6">7. Prova hur längden ändrar perioden</option><option value="7">8. Energi och verkliga pendlar</option><option value="8">9. Arbeta vidare i boken</option><option value="9">10. Vad tar du med dig?</option>
+</select><span id="slide-position" aria-live="polite"></span><button id="next" type="button">Nästa →</button></nav>
+</body></html>

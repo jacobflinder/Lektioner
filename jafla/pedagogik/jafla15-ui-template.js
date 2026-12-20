@@ -42,7 +42,7 @@ function ownAnswer(){
   input.addEventListener('input',refresh);
   $('choices').append(tools,preview);
 
-  const format=document.createElement('details');format.className='j15-input-help';format.style.cssText='font-size:14px;color:#405962;min-width:0';const summary=document.createElement('summary');summary.textContent='Hjälp med att skriva svaret';const info=document.createElement('p');info.textContent=q.pairAngles?'Skriv två vinklar i grader utan gradtecken, med semikolon mellan. Ordningen spelar ingen roll.':'Skriv talet eller uttrycket i den angivna enheten. Använd tangentbordet eller symbolknapparna.';format.append(summary,info);$('choices').append(format);
+  const format=document.createElement('details');format.className='j15-input-help';format.style.cssText='font-size:14px;color:#405962;min-width:0';const summary=document.createElement('summary');summary.textContent='Hjälp med att skriva svaret';const info=document.createElement('p');info.textContent=q.pairAngles?'Skriv två vinklar i grader, med eller utan gradtecken, med semikolon mellan. Ordningen spelar ingen roll.':'Skriv talet eller uttrycket i den angivna enheten. Du kan även skriva den angivna enheten efter uttrycket. Använd tangentbordet eller symbolknapparna.';format.append(summary,info);$('choices').append(format);
   let attempts=0,wrongAttempts=0,usedHelp=false,correct=false,revealed=0,lowered=false;
   const feedback=(s)=>{$('feedback').setAttribute('role','status');$('feedback').setAttribute('aria-live','polite');$('feedback').textContent=s;$('feedback').hidden=false};
   const diagnosis=mountJ15Diagnosis(J15,q,J15.diagnose(q,J15Kind,slide,taskSerial,taskLevel),$('choices'),()=>{usedHelp=true;streak=0});

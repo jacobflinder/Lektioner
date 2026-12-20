@@ -25,12 +25,28 @@ function syncFocus(html){
  else{const i=html.lastIndexOf('</script>');html=html.slice(0,i)+'\n'+script+'\n'+html.slice(i)}
  return syncSupport(html);
 }
+
+const localGuide=fs.readFileSync('jafla/pedagogik/jafla-local-guide.js','utf8');
+const localBridge=fs.readFileSync('jafla/pedagogik/jafla-lesson-bridge.js','utf8');
+const localCSS=fs.readFileSync('jafla/pedagogik/jafla-local-guide.css','utf8');
+const localAdapter=fs.readFileSync('jafla/pedagogik/jafla-local-panel-adapter.js','utf8');
+function syncLocal(html,kind){
+ const newton=kind==='newton';
+ const rows=newton?"[...topics.map(t=>({title:t.title,body:[t.basic,t.why,t.intro].join(' '),protected:false})),{title:'Avslut',body:'',protected:true}]":"data.map((t,i)=>({title:t.title,body:[t.basic,t.alt,t.why,t.summary,t.prereq].join(' '),protected:i===data.length-1}))";
+ const adapter=localAdapter.replace('__NEWTON__',String(newton)).replace('__KIND__',JSON.stringify(kind)).replace('__ROWS__',rows).replace('__INDEX__',newton?'embeddedIndex':'index').replace('__PRACTICE__',newton?'practice.supported.includes(i)':'J15.map[J15Kind]?.[i]');
+ const js='/* Jafla local guide begin */\n'+localGuide+'\n'+localBridge+'\n'+adapter+'\n/* Jafla local guide end */';
+ const css='/* Jafla local CSS begin */\n'+localCSS+'\n/* Jafla local CSS end */';
+ function replaceBlock(h,start,end,value,closing){const a=h.indexOf(start);if(a>=0){const b=h.indexOf(end,a)+end.length;return h.slice(0,a)+value+h.slice(b)}const i=h.lastIndexOf(closing);return h.slice(0,i)+'\n'+value+'\n'+h.slice(i)}
+ html=replaceBlock(html,'/* Jafla local CSS begin */','/* Jafla local CSS end */',css,'</style>');
+ return replaceBlock(html,'/* Jafla local guide begin */','/* Jafla local guide end */',js,'</script>');
+}
+
 const panels=[["fy1/kapitel-9/karnreaktioner/jafla-panel.html","nuclear"],["mato1c/kapitel-4/ratvinkliga-trianglar/jafla-panel.html","triangle"],["mato1c/kapitel-4/exakta-trigonometriska-varden/jafla-v2-veckostart-utkast.html","exact"],["mato1c/kapitel-4/enhetscirkeln/jafla-v2-veckostart-utkast.html","circle"],["fy1/kapitel-9/aktivitet-och-halveringstid/jafla-v2-veckostart-utkast.html","decay"],["fy2/kapitel-3/induktion/jafla-v2-veckostart-utkast.html","flux"]];
 for(const [path,kind] of panels){
  const html=fs.readFileSync(path,'utf8');
  const start=html.indexOf('/* Jafla 1.5:'),end=html.indexOf('function context(',start);
  if(start<0||end<=start)throw Error('Missing Jafla runtime anchors: '+path);
- const out=syncFocus(html.slice(0,start)+runtime+'\n'+ui.replace('__J15_LESSON_KIND__',JSON.stringify(kind))+html.slice(end));
+ const out=syncLocal(syncFocus(html.slice(0,start)+runtime+'\n'+ui.replace('__J15_LESSON_KIND__',JSON.stringify(kind))+html.slice(end)),kind);
  if(process.argv.includes('--check')){if(out!==html)throw Error('Outdated Jafla inline copy: '+path)}
  else if(out!==html)fs.writeFileSync(path,out);
 }
@@ -40,7 +56,7 @@ const newtonUI=fs.readFileSync('jafla/pedagogik/jafla15-newton-ui.js','utf8');
 const newtonHTML=fs.readFileSync(newtonPath,'utf8');
 const start=newtonHTML.indexOf('/* Jafla 1.5:'),focusStart=newtonHTML.indexOf(focusMarker,start),end=focusStart>=0?focusStart:newtonHTML.lastIndexOf('</script>');
 if(start<0||end<=start)throw Error('Missing Newton integration');
-const out=syncFocus(newtonHTML.slice(0,start)+runtime+'\n'+newtonModule+'\n'+newtonUI+'\n'+(focusStart>=0?'\n':'')+newtonHTML.slice(end));
+const out=syncLocal(syncFocus(newtonHTML.slice(0,start)+runtime+'\n'+newtonModule+'\n'+newtonUI+'\n'+(focusStart>=0?'\n':'')+newtonHTML.slice(end)),'newton');
 if(process.argv.includes('--check')){if(out!==newtonHTML)throw Error('Outdated Newton inline copy')}
 else if(out!==newtonHTML)fs.writeFileSync(newtonPath,out);
 console.log('PASS seven inline runtime/UI and shared focus copies');

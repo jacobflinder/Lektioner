@@ -28,11 +28,11 @@
       "items": [
         {
           "title": "Kraftmoment och vad väger påsen?",
-          "tasks": "Läxa 101–111"
+          "note": "Lektionsmaterial och uppgifter finns tills vidare i Teams."
         },
         {
           "title": "Tyngdpunkt och laboration om moment",
-          "note": "Fortsätt med uppgifterna från föregående lektion."
+          "note": "Lektionsmaterial och uppgifter finns tills vidare i Teams."
         }
       ]
     },
@@ -49,7 +49,8 @@
               "Öppna lektionen",
               "kapitel-1/cirkular-centralrorelse/"
             ]
-          ]
+          ],
+          "pages": "s. 14–16"
         },
         {
           "title": "Cirkulär centralrörelse fortsätter – Nisse-blad",
@@ -59,7 +60,8 @@
               "Öppna lektionen",
               "kapitel-1/fortsatt-cirkular-centralrorelse/"
             ]
-          ]
+          ],
+          "pages": "s. 14–16"
         }
       ]
     },
@@ -70,23 +72,25 @@
       "items": [
         {
           "title": "Gravitation och Keplers lagar",
-          "tasks": "Läxa 118–125",
+          "tasks": "118–125",
           "links": [
             [
               "Öppna lektionen",
               "kapitel-1/gravitation-och-keplers-lagar/"
             ]
-          ]
+          ],
+          "pages": "s. 22"
         },
         {
           "title": "Gravitation och Keplers lagar fortsätter",
-          "tasks": "Läxa 121–125",
+          "tasks": "121–125",
           "links": [
             [
               "Öppna lektionen",
               "kapitel-1/gravitation-och-keplers-lagar-fortsatter/"
             ]
-          ]
+          ],
+          "pages": "s. 22"
         }
       ]
     },
@@ -97,23 +101,25 @@
       "items": [
         {
           "title": "Vertikalt och horisontellt kast",
-          "tasks": "Läxa 126, 128, 132, 135 och 137",
+          "tasks": "126, 128, 132, 135 och 137",
           "links": [
             [
               "Öppna lektionen",
               "kapitel-1/vertikalt-och-horisontellt-kast/"
             ]
-          ]
+          ],
+          "pages": "s. 35–36"
         },
         {
           "title": "Snett kast",
-          "tasks": "Läxa 127, 129–131, 133–134 och 136",
+          "tasks": "127, 129–131, 133–134 och 136",
           "links": [
             [
               "Öppna lektionen",
               "kapitel-1/snett-kast/"
             ]
-          ]
+          ],
+          "pages": "s. 35–36"
         }
       ]
     },
@@ -130,7 +136,8 @@
               "Öppna lektionen",
               "kapitel-1/traffa-hinken/"
             ]
-          ]
+          ],
+          "pages": "s. 35–36"
         },
         {
           "title": "Veckokoll – kast",
@@ -146,23 +153,25 @@
       "items": [
         {
           "title": "Hookes lag",
-          "tasks": "Läxa 138–145",
+          "tasks": "138–145",
           "links": [
             [
               "Öppna lektionen",
               "kapitel-2/hookes-lag/"
             ]
-          ]
+          ],
+          "pages": "s. 40–41"
         },
         {
           "title": "Harmoniska svängningar – introduktion",
-          "tasks": "Läxa 146–153",
+          "tasks": "146–153",
           "links": [
             [
               "Öppna lektionen",
               "kapitel-2/harmoniska-svangningar-introduktion/"
             ]
-          ]
+          ],
+          "pages": "s. 50–51"
         }
       ]
     },
@@ -172,12 +181,26 @@
       "chapter": 2,
       "items": [
         {
-          "title": "Harmoniska svängningar fortsätter"
+          "title": "Harmoniska svängningar fortsätter",
+          "tasks": "154–163",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-2/harmoniska-svangningar-fortsattning/"
+            ]
+          ],
+          "pages": "s. 50–57"
         },
         {
-          "title": "Stationslaboration: pendlar och resonans",
-          "pages": "70–74",
-          "tasks": "Läxa 218–229"
+          "title": "Pendlar och resonans",
+          "tasks": "164–169",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-2/pendlar-och-resonans/"
+            ]
+          ],
+          "pages": "s. 52–57"
         },
         {
           "title": "Veckokoll",
@@ -192,11 +215,25 @@
       "items": [
         {
           "title": "Vågrörelser och stående våg i sträng",
-          "tasks": "Läxa 230–238; inte 239–240"
+          "tasks": "207–214",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-2/vagrorelser-och-staende-vag-i-strang/"
+            ]
+          ],
+          "pages": "s. 74–77"
         },
         {
           "title": "Ljudvågor och stående våg i pipa",
-          "tasks": "Läxa 241–248"
+          "tasks": "215–216 och 219–223",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-2/ljudvagor-och-staende-vag-i-pipa/"
+            ]
+          ],
+          "pages": "s. 78–83"
         }
       ]
     },
@@ -221,14 +258,27 @@
       "chapter": 2,
       "items": [
         {
-          "title": "Ljud och hörsel; brytningslagen och Huygens princip",
-          "pages": "91–106",
-          "note": "Ljud och hörsel s. 91–103 är en orienterande del."
+          "title": "Ljud, brytningslagen och Huygens princip",
+          "pages": "s. 91–106",
+          "tasks": "240–242",
+          "note": "Ljud och hörsel s. 91–103 är en orienterande del.",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-2/brytningslagen-och-huygens-princip/"
+            ]
+          ]
         },
         {
           "title": "Vågor och interferens",
-          "pages": "106–115",
-          "tasks": "Uppgift 268"
+          "pages": "s. 104–109",
+          "tasks": "244–247",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-2/vagor-och-interferens/"
+            ]
+          ]
         }
       ]
     },
@@ -250,7 +300,14 @@
       "items": [
         {
           "title": "Vågor och återkoppling på veckokollen",
-          "pages": "104–115"
+          "pages": "s. 91–109",
+          "tasks": "Återbesök uppgift 240–242 och 244–247",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-2/vagor-aterblick/"
+            ]
+          ]
         },
         {
           "title": "Veckokoll 1 – mekaniska vågor",
