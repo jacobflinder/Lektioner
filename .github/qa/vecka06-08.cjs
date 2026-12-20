@@ -1,6 +1,8 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),{execFileSync}=require('node:child_process'),{chromium,webkit}=require('playwright');
 const journal=require('../../granskning/vecka06-08-edits.json');
+const jaflaTag='<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-source-help></script>';
+const stripJafla=s=>{assert.ok(s.split(jaflaTag).length<=2,'duplicate Jafla source-help tag');return s.replace(jaflaTag,'')};
 const files=Object.keys(journal.edits),lessons=files.filter(p=>!p.includes('/planering/'));
 const engine=process.env.QA_BROWSER||'chromium',width=Number(process.env.QA_WIDTH||390),height={390:844,768:1024,1280:800,1920:1080}[width],out='spring-week06-08/'+engine+'-'+width;
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024});
@@ -10,7 +12,7 @@ const shot=async(p,name)=>p.screenshot({path:out+'/'+name+'.png',fullPage:true,a
 const active=p=>p.locator('.slide:visible').first();
 async function panel(p,id){if(await p.locator('#pf-panel').isHidden())await p.locator('#pf-handle').click();await p.locator('#'+id).click();await pause(p);if(await p.locator('#pf-panel').isVisible())await p.locator('#pf-close').click()}
 async function select(p,i){const j=p.locator('#jump');if(await j.count())await j.selectOption({index:i});else if(i>0)await p.locator('#next').click();await pause(p)}
-async function source(){for(const path of files){let before=git('show',journal.baseline+':'+path);for(const edit of journal.edits[path]){assert.equal(before.split(edit.before).length,2,path+' exact edit anchor');before=before.replace(edit.before,()=>edit.after)}assert.equal(await fs.readFile(path,'utf8'),before,path+' exact documented changes only')}}
+async function source(){for(const path of files){let before=git('show',journal.baseline+':'+path);for(const edit of journal.edits[path]){assert.equal(before.split(edit.before).length,2,path+' exact edit anchor');before=before.replace(edit.before,()=>edit.after)}assert.equal(stripJafla(await fs.readFile(path,'utf8')),stripJafla(before),path+' exact documented changes only')}}
 function subset(before,after,label){const counts=new Map();for(const x of after)counts.set(x,(counts.get(x)||0)+1);for(const x of before){assert.ok(counts.get(x)>0,label+' missing original '+x.slice(0,200));counts.set(x,counts.get(x)-1)}}
 async function expressions(p){return p.locator('.slide math').evaluateAll(ms=>ms.map(m=>{const c=m.cloneNode(true);for(const e of [c,...c.querySelectorAll('*')]){for(const a of [...e.attributes])if(a.name.startsWith('data-pf-')||a.name==='style')e.removeAttribute(a.name)}return c.outerHTML}))}
 async function figures(p){return p.locator('.slide svg').evaluateAll(es=>es.map(m=>{const c=m.cloneNode(true);for(const e of [c,...c.querySelectorAll('*')]){for(const a of [...e.attributes])if(a.name.startsWith('data-pf-')||a.name==='style')e.removeAttribute(a.name)}return c.outerHTML}))}
