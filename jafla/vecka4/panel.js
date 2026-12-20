@@ -11,7 +11,7 @@ function text(tag,value){const el=document.createElement(tag);if(tag==='p')el.in
 function math(value){if(!value)return null;const el=document.createElement('div');el.className='math-lines';el.innerHTML=value;return el}
 function clear(){viewGeneration++;frame=null;$('practice-host').hidden=true;for(const entry of practiceViews.values())entry.view.hidden=true;$('message').replaceChildren();for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode))}
 function renderQuestionBank(row){
- const host=$('slide-questions');host.replaceChildren();host.hidden=true;
+ const host=$('slide-questions');if(!host)return;host.replaceChildren();host.hidden=true;
  if(!Array.isArray(row.questions)||!row.questions.length)return;
  host.hidden=false;
  host.append(text('h2',row.workLabel?'Stöd i eget arbete':'Frågor till den här bilden'));
@@ -39,7 +39,7 @@ function setContext(index,reset=false,title=null,count=null,rows=null){
  const norm=s=>typeof s==='string'?s.replace(/\\s+/g,' ').trim():'';
  const aligned=!liveSource||(Array.isArray(rowsNow)&&sourceRows.length===rowsNow.length&&norm(sourceRows[index]?.title)===norm(sourceRow?.title));
  if(!sourceRow||count!==rowsNow.length||norm(title)!==norm(sourceRow.title)||!aligned){
-  current=null;mode=null;questionReady(false);practiceViews.clear();$('practice-host').replaceChildren();$('slide-questions').replaceChildren();$('slide-questions').hidden=true;clear();$('context').textContent='Hjälpen behöver uppdateras för den här bilden.';$('guard').hidden=true;for(const b of document.querySelectorAll('[data-mode]'))b.disabled=true;$('message').append(text('p','Fortsätt med lektionsmaterialet. Den här bildens Jafla-frågor behöver kontrolleras.'));return;
+  current=null;mode=null;questionReady(false);practiceViews.clear();$('practice-host').replaceChildren();const questionHost=$('slide-questions');if(questionHost){questionHost.replaceChildren();questionHost.hidden=true}clear();$('context').textContent='Hjälpen behöver uppdateras för den här bilden.';$('guard').hidden=true;for(const b of document.querySelectorAll('[data-mode]'))b.disabled=true;$('message').append(text('p','Fortsätt med lektionsmaterialet. Den här bildens Jafla-frågor behöver kontrolleras.'));return;
  }
  if(current?.index===index&&!reset)return;
  const row=liveSource?{...sourceRow,index,protected:sourceRow.protected===true||sourceRows[index]?.protected===true}:sourceRow;
