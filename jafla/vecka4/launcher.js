@@ -179,7 +179,7 @@ const button=document.createElement('button');button.type='button';button.id='j1
 const image=document.createElement('img');image.src=new URL('../vecka3/jafla.jpg',base);image.alt='';image.width=image.height=42;button.append(image,document.createTextNode('Jafla'));
 const header=document.querySelector('header'),buttonHost=liveSource?(header?.querySelector('.wrap')||header):header;(buttonHost||document.body).append(button);
 button.disabled=true;
-const status=document.createElement('p');status.id='j15-source-status';status.className='j15-checking';status.setAttribute('role','status');status.textContent='Kontrollerar kopplingen till lektionen…';button.insertAdjacentElement('afterend',status);
+const status=document.createElement('p');status.id='j15-source-status';status.className='j15-checking';status.setAttribute('role','status');status.textContent='Kontrollerar kopplingen till lektionen…';status.style.minWidth='0';status.style.maxWidth='100%';status.style.overflowWrap='anywhere';button.insertAdjacentElement('afterend',status);
 const dialog=document.createElement('section');dialog.hidden=true;dialog.tabIndex=-1;dialog.id='j15-dialog';dialog.setAttribute('aria-label','Jafla – hjälp till aktuell lektionsbild');dialog.setAttribute('data-focus-exclude','');
 const frame=document.createElement('iframe');frame.title='Jafla – förklaring och övningar till aktuell bild';frame.referrerPolicy='no-referrer';
 const url=new URL('panel.html',base);url.searchParams.set('lesson',id);frame.src=url;dialog.append(frame);const lessonRoot=document.querySelector('main');if(lessonRoot)lessonRoot.insertAdjacentElement('afterend',dialog);else document.body.append(dialog);
