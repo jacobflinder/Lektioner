@@ -117,7 +117,7 @@ const currentIds=await p.locator('.lesson').evaluateAll(es=>es.map(e=>e.id));
 const baselineIds=await a.locator('.lesson').evaluateAll(es=>es.map(e=>e.id));
 assert.deepEqual(currentIds,baselineIds,'All original 72 entries preserved');
 const initialEntries=await snap(p);
-assert.equal(await p.locator('.week').count(),40);assert.equal(await p.locator('.lesson').count(),72);assert.equal(await p.locator('.assessment-entry').count(),11);assert.equal(await p.locator('.lesson .building').count(),5);assert.equal(await p.locator('.links a').count(),40);
+assert.equal(await p.locator('.week').count(),40);assert.equal(await p.locator('.lesson').count(),72);assert.equal(await p.locator('.assessment-entry').count(),11);assert.equal(await p.locator('.lesson .building').count(),2);assert.equal(await p.locator('.links a').count(),43);
 assert.equal(await p.locator('math[data-del22e-inline]').count(),230);assert.equal(await p.locator('.review-math math').count(),179);assert.equal(await p.locator('svg').count(),33);
 assert.equal(await p.locator('.week.is-current').getAttribute('id'),'v2026-49');assert.match(await p.locator('#next-text').textContent(),/vecka 50/);assert.equal(await p.locator('.assessment-topic[open]').count(),0);
 await p.locator('.assessment-entry.is-next a').click();assert.equal(new URL(p.url()).hash,'#pass-2026-50-2');
