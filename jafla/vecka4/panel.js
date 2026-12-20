@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const lessonId=new URL(location.href).searchParams.get('lesson'),liveSource=lessonId?.startsWith('live-')===true;
-let current=null,mode=null,viewGeneration=0,serial=0,frame=null,sourceRows=[],sourceSignature='';
+let current=null,mode=null,viewGeneration=0,serial=0,frame=null,sourceRows=[],sourceSignature='';const liveGuideRows=[];
 const origin=location.origin;
 const messageTarget=location.protocol==='file:'?'*':origin;
 const shownTasks=new Set(),practiceViews=new Map();
@@ -13,7 +13,7 @@ function setContext(index,reset=false,title=null,count=null,rows=null){
  if(liveSource&&Array.isArray(rows)){
   const next=rows.slice(0,60).map(r=>({title:String(r?.title||'').slice(0,250),body:String(r?.body||'').slice(0,6000),protected:r?.protected===true}));
   const signature=JSON.stringify(next);
-  if(signature!==sourceSignature){sourceRows=next;sourceSignature=signature;localGuide?.update(sourceRows.map(r=>({title:r.title,protected:r.protected,body:r.body})));}
+  if(signature!==sourceSignature){sourceRows=next;sourceSignature=signature;liveGuideRows.splice(0,liveGuideRows.length,...sourceRows.map(r=>({title:r.title,protected:r.protected,body:r.body})));}
  }
  const rowsNow=liveSource?sourceRows:J15Slides[lessonId],sourceRow=rowsNow?.[index];
  const norm=s=>typeof s==='string'?s.replace(/\s+/g,' ').trim():'';
@@ -95,7 +95,7 @@ window.addEventListener('message',event=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();send('j15-close')}});
 function setFace(n){const avatar=document.querySelector('header img');if(avatar)avatar.src='../avatar/pose-'+n+'.jpg'}
-const localGuide=JaflaLocalGuide.mount({host:document.querySelector('main'),kind:lessonId,rows:liveSource?[]:(J15Slides[lessonId]||[]).map(r=>({title:r.title,protected:r.protected,body:[r.focus,J15Models[r.model]?.explain,J15Models[r.model]?.summary,r.support?.explain,r.support?.summary].join(' ')})),getIndex:()=>current?.index??-1,ready:()=>!!current,request:index=>send('j15-guide-nav',{index}),display:(i,m)=>show(liveSource?'explain':m==='practice'?'practice':m==='summary'?'summary':'explain'),openLesson:()=>send('j15-view-slide'),face:setFace});
+const localGuide=JaflaLocalGuide.mount({host:document.querySelector('main'),kind:lessonId,rows:liveSource?liveGuideRows:(J15Slides[lessonId]||[]).map(r=>({title:r.title,protected:r.protected,body:[r.focus,J15Models[r.model]?.explain,J15Models[r.model]?.summary,r.support?.explain,r.support?.summary].join(' ')})),getIndex:()=>current?.index??-1,ready:()=>!!current,request:index=>send('j15-guide-nav',{index}),display:(i,m)=>show(liveSource?'explain':m==='practice'?'practice':m==='summary'?'summary':'explain'),openLesson:()=>send('j15-view-slide'),face:setFace});
 send('j15-ready');
 
 let heightQueued=false,lastPanelHeight=0;
