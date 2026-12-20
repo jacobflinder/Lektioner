@@ -198,7 +198,7 @@ function liveRows(){
    .map(node=>node.textContent.replace(/\s+/g,' ').trim()).filter(Boolean);
   const body=(fields.length?[...new Set(fields)].join('\n'):copy.textContent.replace(/\s+/g,' ').trim()).slice(0,6000);
   const protectedSlide=slide.matches('[data-assessment],.assessment,.final-goal-slide,[aria-labelledby="goals-and-exercises"]')||
-   /(?:socrative|självkontroll|veckokoll|slutkontroll|kontrollera (?:målen|vad du kan)|stäm av lektionsmålen|visa vad du kan|vad kan du nu|prov|examination|facit|bedömningsuppgift|bedömningsfacit|andra chansen|tredje chansen|avslut)/iu.test(title+' '+body);
+   /(?:^|[^\p{L}\p{N}])(?:socrative|självkontroll|veckokoll|slutkontroll|kontrollera (?:målen|vad du kan)|stäm av lektionsmålen|visa vad du kan|vad kan du nu|prov|examination|facit|bedömningsuppgift|bedömningsfacit|andra chansen|tredje chansen|avslut)(?=$|[^\p{L}\p{N}])/iu.test(title+' '+body);
   return {title,body,protected:protectedSlide};
  });
 }
