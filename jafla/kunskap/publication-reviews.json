@@ -667,8 +667,8 @@
     },
     "ma5/kapitel-2/talfoljder/qa/browser.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "bf13db1dc78a381cf00afbb93976cc937e149ef65f6cd1e83c7ea3c66427ea74",
-      "note": "Testselektorerna avgränsas till MathML-rader i lektionshärledningen och planeringen, så att inbäddade Jafla-block inte räknas som ordinarie matematik. Inget elevinnehåll ändras."
+      "sourceDigest": "cfe5801330c9ca5167b6877162ab46e4d50b4e4e",
+      "note": "Endast Browser-QA för Ma5 talföljder. Väntar in att lektionsnavigationen stabiliseras och kontrollerar sedan att exakt rätt bild visas; påverkar inte elevmaterial, Jafla-kort eller publicerade lektionsresurser."
     },
     "fy2/kapitel-4/_shared/models.js": {
       "kind": "content",
