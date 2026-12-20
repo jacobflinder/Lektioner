@@ -172,7 +172,8 @@ function jaflaSourceHash(text){
  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
 }
 
-const base=new URL('../../../jafla/vecka4/',location.href);
+const launcherScript=document.currentScript;
+const base=launcherScript?.src?new URL('.',launcherScript.src):new URL('../../../jafla/vecka4/',location.href);
 const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('../vecka3/launcher.css',base);document.head.append(css);
 const localCSS=document.createElement('link');localCSS.rel='stylesheet';localCSS.href=new URL('launcher.css',base);document.head.append(localCSS);
 const button=document.createElement('button');button.type='button';button.id='j15-open';if(liveSource)button.setAttribute('data-jafla-source-help','');button.setAttribute('data-focus-exclude','');button.setAttribute('aria-controls','j15-dialog');button.setAttribute('aria-expanded','false');
