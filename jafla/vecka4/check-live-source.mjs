@@ -88,4 +88,12 @@ try{
   assert.ok(buttonWidth.right<=buttonWidth.viewport+2,'Jafla button overflows on mobile for '+path);
   console.log('PASS '+path+' · image '+(target.figure?'shown':'not present on source slide'));
  }
+ const mutationPath='/ma5/kapitel-2/talfoljder/inledning/';
+ const mutationRoute=new RegExp(mutationPath.replace(/[.*+?^${}()|[\]\\]/gu,'\\$&')+'(?:index\\.html)?(?:\\?.*)?$','u');
+ await page.route(mutationRoute,async route=>{const response=await route.fetch();const body=(await response.text()).replace('Talföljder','TalföljdeR');await route.fulfill({response,body})});
+ await page.goto(origin+mutationPath,{waitUntil:'domcontentloaded'});
+ await page.locator('#j15-source-status').waitFor({state:'visible',timeout:8000});
+ assert.ok(await page.locator('#j15-open').isDisabled(),'A changed lesson source must disable stale Jafla help');
+ await page.unroute(mutationRoute);
+ console.log('PASS changed lesson source disables stale Jafla help');
 }finally{await browser.close()}
