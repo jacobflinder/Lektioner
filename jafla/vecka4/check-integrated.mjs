@@ -14,9 +14,9 @@ try{
   const frames=await panel.locator('#practice-host .practice-view:not([hidden]) iframe').count();
   if(frames){const practice=panel.frameLocator('#practice-host .practice-view:not([hidden]) iframe');await practice.locator('#prompt').waitFor();console.log(l.id,await practice.locator('#prompt').textContent());}
   for(let i=0;i<l.slides.length;i++){
-   if(await p.locator('#jump').count())await p.locator('#jump').selectOption({index:i});else if(i>0)await p.locator('#next').click();
+   if(i>0){if(await p.locator('#jump').count())await p.locator('#jump').selectOption({index:i});else await p.locator('#next').click();}
    await p.waitForTimeout(35);await panel.locator('#context').filter({hasText:'Bild '+(i+1)+' ·'}).waitFor();
-   await face(0);
+   await face(i===0?2:0);
    if(i>0)assert.equal(await panel.locator('#practice-host .practice-view:not([hidden]) iframe').count(),0,'old exercise removed on navigation');
    const protectedSlide=l.slides[i].protected;await panel.locator('#guard').waitFor({state:protectedSlide?'visible':'hidden'});
    if(protectedSlide){assert.ok(await panel.locator('[data-mode=practice]').isDisabled());await panel.locator('[data-mode=summary]').click();await face(1);assert.equal(await panel.locator('#practice-host .practice-view:not([hidden]) iframe').count(),0)}
