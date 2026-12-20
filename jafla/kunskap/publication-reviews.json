@@ -307,12 +307,12 @@
       "coverage": "Täcker övergång från fjäderoscillator till matematisk pendel, småvinkelvillkor, periodhärledning, mätning och jämförelse med fysisk pendel."
     },
     "fy2/kapitel-2/pendlar-och-resonans/index.html": {
-      "kind": "content",
-      "sourceDigest": "337e806dd8a4f33c8ff1172d5041d84b1956a71565098039b89918094cc267d2",
+      "kind": "technical-only",
+      "sourceDigest": "484d9baa4c8f38ef806ccc584510c669b17d1689ab6210d1ced65952fb042a72",
       "cardIds": [
         "fy2-k2-pendlar-och-resonans"
       ],
-      "note": "Innehållet granskades mot lärarens underlag, den nya bokens uppgiftsurval och källkartan. Kortet sammanfattar metod; inga quizsvar eller bokfacit tillförs. Lärarens slutliga godkännande inväntas.",
+      "note": "Omgranskad markupändring: tre oförändrade periodprodukter har samlats på en formelrad för att hålla lösningen samlad. Tal, samband och elevförklaringar är oförändrade.",
       "coverage": "Täcker egenfrekvens, tvångssvängning, resonans, stämgaffeldemo, Tacoma-exempel, pendel/gunga, mål och bokuppgifter."
     },
     "fy2/kapitel-2/vagrorelser-och-staende-vag-i-strang/index.html": {
@@ -335,15 +335,42 @@
     },
     "fy2/kapitel-1/vertikalt-och-horisontellt-kast/index.html": {
       "kind": "content",
-      "sourceDigest": "eb0de8cd7414771a17781c2e68dbb9242226cf13959f6deb8b6f5f0c4c9fe24c",
+      "sourceDigest": "12d38a2e27db23c2aae7b07fb355c96dd263482e9b818f784a2d0cb83932647c",
       "cardIds": [
         "fy2-fallande-apa",
         "fy2-horizontal-kast",
         "fy2-kast-fran-bord",
         "fy2-vertical-kast"
       ],
-      "note": "Originallektionen är källgranskad vid skapandet, enligt lärarens bekräftelse. Tillägget följer bild 4: apan släpper när kulan skjuts vågrätt; fart och tid styr rörelsen och det gemensamma fallet. Övrig lektionsmetod, bordsexempel, mål och bokuppgifter är oförändrade.",
-      "coverage": "Källkartan täcker lektionens vertikala rörelse, samma tid i x-led och y-led, apan som släpper taget, bordsexemplet med y-led före x-led samt mål och bokuppgifter. Fyra kort sammanfattar dessa moment."
+      "note": "Omgranskad version: två nedre kulor visas sida vid sida så pilarna får plats. Rörelsemodell, kraftinnehåll och verifierade beräkningsresultat är oförändrade; befintliga fyra kort täcker lektionens fysik.",
+      "coverage": "Källkartan täcker vertikal rörelse, samma tid i x- och y-led, apan som släpper taget, bordsexemplet och mål–uppgift-kopplingen. Den visuella ändringen flyttar bara kulornas lägen."
+    },
+    "fy2/kapitel-2/brytningslagen-och-huygens-princip/index.html": {
+      "kind": "content",
+      "sourceDigest": "ebf1745f81899e62b93063648530aaf91fab1d2e0587c178c17aec182dedc047",
+      "cardIds": [
+        "fy2-k2-brytningslagen-huygens"
+      ],
+      "note": "Lektionen och Jafla-kortet granskades mot Gy25 kapitel 2 s. 91–106, uppgift 240–242, lärarens PDF och transkription.",
+      "coverage": "Täcker vågfront, Huygens princip, öppning, brytning, våghastighet, oförändrad frekvens, v=fλ och lärarens räkneexempel; vinklar från normalen."
+    },
+    "fy2/kapitel-2/vagor-och-interferens/index.html": {
+      "kind": "content",
+      "sourceDigest": "58f50f761d3f647a814d2a9e5e41f164b4347fea2053bb30229b74fd6a5a8c09",
+      "cardIds": [
+        "fy2-k2-vagor-interferens"
+      ],
+      "note": "Lektionen och Jafla-kortet granskades mot Gy25 kapitel 2 s. 104–109, uppgift 244–247 samt lärarens PDF och transkription.",
+      "coverage": "Täcker superposition, samfasiga källor, vägskillnad, konstruktivt maximum, nodlinjer och villkoret om lika amplituder för fullständig utsläckning."
+    },
+    "fy2/kapitel-2/vagor-aterkoppling-veckokoll/index.html": {
+      "kind": "content",
+      "sourceDigest": "f48f3b821e3573fe52d13810cdab9034bc9ffdd5e629b64ebca16e6f01b5a192",
+      "cardIds": [
+        "fy2-k2-vagor-aterkoppling"
+      ],
+      "note": "Repetitionslektionen och kortet granskades mot lärarens problemlösningsunderlag, våg-PDF:er och aktuella Gy25 uppgifter.",
+      "coverage": "Täcker metodkopplingen mellan v=fλ, brytning, vägskillnad och interferens samt uppgift 240–242 och 244–247. Inga provfrågor eller provavgränsningar återges."
     }
   },
   "shared": {
@@ -404,8 +431,8 @@
     },
     "fy2/kapitel-1/vertikalt-och-horisontellt-kast/fallmodell.js": {
       "kind": "content",
-      "sourceDigest": "1f01ee520a16b94c2f61f3cde7cbba826167b987d4fee3f07fa01632e01b67ff",
-      "note": "Lokal modellkod för lektionens apdemo. Synkroniserar kula, apa, gemensam fallsträcka, fart, tid samt träff/miss; innehållet påverkar endast den registrerade lektionen.",
+      "sourceDigest": "ca2ccdab1b744181dfcdc2dad357bb6794b3d32cf04c9d77ff0db8521d6ef1f7",
+      "note": "Omgranskad lokal modellkod: de två nedre bollarna placeras sida vid sida för att pilarna ska få plats. Tid, rörelseekvationer, gemensam fallsträcka och träff/miss-logik är oförändrade.",
       "affectedLessons": [
         "fy2/kapitel-1/vertikalt-och-horisontellt-kast/index.html"
       ],

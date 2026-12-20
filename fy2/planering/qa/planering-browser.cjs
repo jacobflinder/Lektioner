@@ -18,8 +18,8 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    assert.equal(await page.locator('.week').count(),40);
    assert.equal(await page.locator('.lesson').count(),72);
    assert.equal(await page.locator('.assessment-entry').count(),11);
-   assert.equal(await page.locator('.lesson .building').count(),5);
-   assert.equal(await page.locator('.links a').count(),40);
+   assert.equal(await page.locator('.lesson .building').count(),2);
+   assert.equal(await page.locator('.links a').count(),43);
    assert.equal(await page.locator('.week.is-current').count(),1);
    assert.match(await page.locator('#now-title').innerText(),/Vecka 49/);
    assert.equal(await page.locator('#v2026-49').getAttribute('open'),'');
@@ -27,7 +27,8 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    assert.equal(await page.locator('.assessment-entry.is-next').count(),1);
    assert.match(await page.locator('#v2026-34').textContent(),/under produktion[\s\S]*Teams/);
    const week35=page.locator('#v2026-35');
-   assert.equal(await week35.locator('.building, .pages').count(),0);
+   assert.equal(await week35.locator('.building, .pages').count(),2);
+   assert.deepEqual(await week35.locator('.pages').allTextContents(),['Boksidor: s. 14–16','Boksidor: s. 14–16']);
    assert.deepEqual(await week35.locator('.links a').evaluateAll(anchors=>anchors.map(a=>a.getAttribute('href'))),[
     '../kapitel-1/cirkular-centralrorelse/',
     '../kapitel-1/fortsatt-cirkular-centralrorelse/'
@@ -37,22 +38,25 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
     'Uppgifter: 102, 104–105, 107, 109, 113 och 115–117'
    ]);
    const gravity = page.locator('#pass-2026-36-1');
-   assert.equal(await gravity.locator('.tasks').textContent(), 'Uppgifter: Läxa 118–125');
+   assert.equal(await gravity.locator('.tasks').textContent(), 'Uppgifter: 118–125');
    assert.equal(await gravity.locator('a').getAttribute('href'), '../kapitel-1/gravitation-och-keplers-lagar/');
+   assert.equal(await gravity.locator('.pages').textContent(),'Boksidor: s. 22');
    for (const [id, slug, assignments] of [
     ['pass-2026-36-2', 'gravitation-och-keplers-lagar-fortsatter', '121–125'],
     ['pass-2026-37-1', 'vertikalt-och-horisontellt-kast', '126, 128, 132, 135 och 137'],
     ['pass-2026-37-2', 'snett-kast', '127, 129–131, 133–134 och 136']
    ]) {
     const lesson = page.locator('#' + id);
-    assert.equal(await lesson.locator('.tasks').textContent(), 'Uppgifter: Läxa ' + assignments);
+    assert.equal(await lesson.locator('.tasks').textContent(), 'Uppgifter: ' + assignments);
     assert.equal(await lesson.locator('a').getAttribute('href'), '../kapitel-1/' + slug + '/');
     assert.equal(await lesson.locator('.building').count(), 0);
+    assert.equal(await lesson.locator('.pages').count(),1);
    }
    const lab = page.locator('#pass-2026-38-1');
    assert.equal(await lab.locator('.tasks').textContent(), 'Uppgifter: Repetition 126, 127, 129 och 134 a');
    assert.equal(await lab.locator('a').getAttribute('href'), '../kapitel-1/traffa-hinken/');
    assert.equal(await lab.locator('.building').count(), 0);
+   assert.equal(await lab.locator('.pages').textContent(),'Boksidor: s. 35–36');
    assert.match(await page.locator('#pass-2026-38-2 h3').textContent(), /Veckokoll – kast/);
    assert.match(await page.locator('#pass-2026-38-2 .source-note').textContent(), /Börja med hinkförsöket/);
    for (const [id, slug, assignments] of [
@@ -60,19 +64,33 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
     ['pass-2026-39-2', 'harmoniska-svangningar-introduktion', '146–153']
    ]) {
     const lesson = page.locator('#' + id);
-    assert.equal(await lesson.locator('.tasks').textContent(), 'Uppgifter: Läxa ' + assignments);
+    assert.equal(await lesson.locator('.tasks').textContent(), 'Uppgifter: ' + assignments);
     assert.equal(await lesson.locator('a').getAttribute('href'), '../kapitel-2/' + slug + '/');
     assert.equal(await lesson.locator('.building').count(), 0);
+    assert.equal(await lesson.locator('.pages').count(),1);
    }
    for(const [id,slug,assignments] of [
     ['pass-2026-40-1','harmoniska-svangningar-fortsattning','154–163'],
     ['pass-2026-40-2','pendlar-och-resonans','164–169']
    ]){
     const lesson=page.locator('#'+id);
-    assert.equal(await lesson.locator('.tasks').textContent(),'Uppgifter: Läxa '+assignments);
+    assert.equal(await lesson.locator('.tasks').textContent(),'Uppgifter: '+assignments);
     assert.equal(await lesson.locator('a').getAttribute('href'),'../kapitel-2/'+slug+'/');
-    assert.equal(await lesson.locator('.building, .pages').count(),0);
+    assert.equal(await lesson.locator('.building, .pages').count(),2);
    }
+   for (const [id, slug, assignments, pages] of [
+    ['pass-2026-41-1', 'vagrorelser-och-staende-vag-i-strang', '207–214', 's. 74–77'],
+    ['pass-2026-41-2', 'ljudvagor-och-staende-vag-i-pipa', '215–216 och 219–223', 's. 78–83'],
+    ['pass-2026-43-1', 'brytningslagen-och-huygens-princip', '240–242', 's. 91–106'],
+    ['pass-2026-43-2', 'vagor-och-interferens', '244–247', 's. 104–109'],
+    ['pass-2026-45-1', 'vagor-aterkoppling-veckokoll', 'Återbesök uppgift 240–242 och 244–247', 's. 91–109']
+   ]) {
+    const lesson = page.locator('#' + id);
+    assert.equal(await lesson.locator('.tasks').textContent(), 'Uppgifter: ' + assignments);
+    assert.equal(await lesson.locator('.pages').textContent(), 'Boksidor: ' + pages);
+    assert.equal(await lesson.locator('a').getAttribute('href'), '../kapitel-2/' + slug + '/');
+   }
+   assert.doesNotMatch(await page.locator('#v2026-43').textContent(), /268|106–115|110–115/);
    assert.equal(await page.locator('#v2026-46 .building').count(),0);
    assert.match(await page.locator('#v2027-5').textContent(),/doppler på s\. 231 ingår inte[\s\S]*inte 424–427/);
    assert.match(await page.locator('#v2027-14').textContent(),/inte s\. 266[\s\S]*inte 468, 470, 471/);
