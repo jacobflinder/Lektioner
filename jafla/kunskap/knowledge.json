@@ -9565,7 +9565,7 @@
         "polynom"
       ],
       "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
-      "blob": "c0b676d3bf50560edcd48a7f3771fe83d9161e31",
+      "blob": "13ffa6312ecd4eb41b31291b564789e7de207eb4",
       "location": "Bokarbete – faktorisera polynom",
       "url": "mato1c/kapitel-1/polynom-och-rakneregler/",
       "body": "S.19. Nivå 1 1145–1151, nivå 2 1152–1156, nivå 3 1157–1159. Alla uppgifter och deluppgifter på minst två hela nivåer.",
@@ -9585,7 +9585,7 @@
         "faktorisering"
       ],
       "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
-      "blob": "c0b676d3bf50560edcd48a7f3771fe83d9161e31",
+      "blob": "13ffa6312ecd4eb41b31291b564789e7de207eb4",
       "location": "Behåll faktorn framför parenteserna",
       "url": "mato1c/kapitel-1/polynom-och-rakneregler/",
       "body": "Bryt ut ledande koefficient före pq-formeln och behåll framför faktorerna. Exempel: 2x²−4x−6=2(x²−2x−3); x²−2x−3=0 ⇒ x=1±√(1²+3)=1±2, rötter −1,3; 2(x+1)(x−3).",
@@ -9707,7 +9707,7 @@
         "pq-formeln"
       ],
       "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
-      "blob": "c0b676d3bf50560edcd48a7f3771fe83d9161e31",
+      "blob": "13ffa6312ecd4eb41b31291b564789e7de207eb4",
       "location": "Faktorisera med pq-formeln",
       "url": "mato1c/kapitel-1/polynom-och-rakneregler/",
       "body": "Sätt polynom lika med noll. För x²+px+q=0: x=−p/2±√((p/2)²−q). Rötterna x₁,x₂ ger (x−x₁)(x−x₂). Källans x²−x−6=0 ger x=0,5±√(0,5²+6)=0,5±2,5, rötter −2,3, faktorform (x+2)(x−3).",
@@ -9741,7 +9741,7 @@
         "faktoriseringsregel"
       ],
       "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
-      "blob": "c0b676d3bf50560edcd48a7f3771fe83d9161e31",
+      "blob": "13ffa6312ecd4eb41b31291b564789e7de207eb4",
       "location": "Se en faktor direkt",
       "url": "mato1c/kapitel-1/polynom-och-rakneregler/",
       "body": "Bryt ut gemensam faktor; använd konjugatregeln a²−b²=(a+b)(a−b) eller kvadreringsreglerna baklänges. Kontrollera genom att utveckla produkten.",
