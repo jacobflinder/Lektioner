@@ -146,16 +146,12 @@ async function runLesson(page, base, slug, name) {
   assert.equal(await page.getByText(/hävarm|kraftmoment/i).count(), 0);
   const openingSlide = page.locator('.slide.active');
   const start = openingSlide.locator('[data-start-question]');
-  if (slug === lessons[0]) {
-    assert.equal(await openingSlide.getAttribute('data-course-opening'), '');
-    assert.equal(await start.count(), 0);
-  } else {
-    assert.equal(await start.count(), 1);
-    assert.match(await start.locator('p').first().textContent(), /\?/);
-    const recall = start.locator('[data-start-recall]');
-    assert.equal(await recall.isVisible(), false);
-    assert.equal(await start.locator('button').first().getAttribute('aria-controls'), await recall.getAttribute('id'));
-  }
+  if (slug === lessons[0]) assert.equal(await openingSlide.getAttribute('data-course-opening'), '');
+  assert.equal(await start.count(), 1);
+  assert.match(await start.locator('p').first().textContent(), /\?/);
+  const recall = start.locator('[data-start-recall]');
+  assert.equal(await recall.isVisible(), false);
+  assert.equal(await start.locator('button').first().getAttribute('aria-controls'), await recall.getAttribute('id'));
   const count = await page.locator('.slide').count();
   for (let i = 0; i < count; i++) {
     await page.locator('#slide-picker').selectOption(String(i));
