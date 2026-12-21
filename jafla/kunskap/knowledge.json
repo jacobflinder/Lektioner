@@ -37,7 +37,7 @@
         "kraftresultant"
       ],
       "path": "fy2/kapitel-1/cirkular-centralrorelse/index.html",
-      "blob": "747e2024f2df77ee3bfeb9d50036c088bc19cb51",
+      "blob": "2b52000c1c6abcbd5d2d89532b0e81978533579d",
       "location": "Hastighet och acceleration; härledning av centripetalaccelerationen",
       "body": "Vid likformig cirkelrörelse är farten konstant men hastighetens riktning ändras. Hastigheten är tangent till cirkeln, centripetalaccelerationen är riktad in mot centrum och vinkelrät mot hastigheten. Den inåtriktade resultanten kan utgöras av en eller flera krafter. Rita pilar i föremålets aktuella läge.",
       "kind": "knowledge",
@@ -14933,7 +14933,7 @@
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
       "workedMath": [
-        "<math><mrow><mi>D</mi><mo>(</mo><mi>f</mi><mi>g</mi><mo>)</mo><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mi>g</mi><mo>+</mo><mi>f</mi><msup><mi>g</mi><mo>′</mo></msup></mrow></math>"
+        "<math display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><mi>f</mi><mo>·</mo><mi>g</mi><mo>)</mo></mrow><mo>=</mo><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><mi>f</mi><mo>)</mo></mrow><mo>·</mo><mi>g</mi><mo>+</mo><mi>f</mi><mo>·</mo><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><mi>g</mi><mo>)</mo></mrow></mrow></math>"
       ]
     },
     {
@@ -14955,7 +14955,12 @@
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
       "workedMath": [
-        "<math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>"
+        "<math display=\"block\"><mrow><msup><mi>y</mi><mo>′</mo></msup><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>·</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>·</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>·</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>·</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>+</mo><mfrac><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>·</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>·</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac><mo>·</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>+</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>·</mo><mfrac><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>y</mi><mo>′</mo></msup><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>·</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>·</mo><msup><mi>g</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>"
       ]
     },
     {
@@ -14975,7 +14980,11 @@
       "kind": "knowledge",
       "url": "ma4/kapitel-2/produktregeln/",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest."
+      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msup><mi>h</mi><mo>′</mo></msup><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mn>2</mn><mo>)</mo><mo>·</mo><mi>g</mi><mo>(</mo><mn>2</mn><mo>)</mo><mo>+</mo><mi>f</mi><mo>(</mo><mn>2</mn><mo>)</mo><mo>·</mo><msup><mi>g</mi><mo>′</mo></msup><mo>(</mo><mn>2</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>h</mi><mo>′</mo></msup><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>1</mn><mo>·</mo><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo><mo>+</mo><mn>3</mn><mo>·</mo><mn>4</mn><mo>=</mo><mn>10</mn></mrow></math>"
+      ]
     },
     {
       "id": "ma4-aug-quotient-rule",
@@ -14996,7 +15005,7 @@
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
       "workedMath": [
-        "<math><mrow><mi>D</mi><mo>(</mo><mfrac><mi>f</mi><mi>g</mi></mfrac><mo>)</mo><mo>=</mo><mfrac><mrow><msup><mi>f</mi><mo>′</mo></msup><mi>g</mi><mo>−</mo><mi>f</mi><msup><mi>g</mi><mo>′</mo></msup></mrow><msup><mi>g</mi><mn>2</mn></msup></mfrac></mrow></math>"
+        "<math display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><mfrac><mrow><mi>f</mi></mrow><mrow><mi>g</mi></mrow></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><mi>f</mi><mo>)</mo></mrow><mo>·</mo><mi>g</mi><mo>−</mo><mi>f</mi><mo>·</mo><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><mi>g</mi><mo>)</mo></mrow></mrow><mrow><msup><mrow><mi>g</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>"
       ]
     },
     {
@@ -15018,8 +15027,9 @@
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
       "workedMath": [
-        "<math><mrow><mfrac><mi>f</mi><mi>g</mi></mfrac><mo>=</mo><mi>f</mi><msup><mi>g</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>",
-        "<math><mrow><mi>D</mi><mo>(</mo><msup><mi>g</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>)</mo><mo>=</mo><mo>−</mo><msup><mi>g</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><msup><mi>g</mi><mo>′</mo></msup></mrow></math>"
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">cos</mi><mo>⁡</mo><mspace width=\"0.12em\"/><mi>x</mi></mrow><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mi mathvariant=\"normal\">cos</mi><mo>⁡</mo><mspace width=\"0.12em\"/><mi>x</mi><mo>·</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>y</mi><mo>′</mo></msup><mo>=</mo><mo>−</mo><mi mathvariant=\"normal\">sin</mi><mo>⁡</mo><mspace width=\"0.12em\"/><mi>x</mi><mo>·</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>−</mo><mi mathvariant=\"normal\">cos</mi><mo>⁡</mo><mspace width=\"0.12em\"/><mi>x</mi><mo>·</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow></math>"
       ]
     },
     {
@@ -15060,8 +15070,8 @@
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
       "workedMath": [
-        "<math><mrow><mi>D</mi><mo>(</mo><msup><mi>e</mi><mi>x</mi></msup><mo>)</mo><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup></mrow></math>",
-        "<math><mrow><mi>D</mi><mo>(</mo><msup><mi>a</mi><mi>u</mi></msup><mo>)</mo><mo>=</mo><msup><mi>a</mi><mi>u</mi></msup><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mo>(</mo><mi>a</mi><mo>)</mo><mo>·</mo><msup><mi>u</mi><mo>′</mo></msup></mrow></math>"
+        "<math display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><msup><mrow><mi>e</mi></mrow><mrow><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>=</mo><msup><mrow><mi>e</mi></mrow><mrow><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><msup><mrow><mi>a</mi></mrow><mrow><mi>u</mi></mrow></msup><mo>)</mo></mrow><mo>=</mo><msup><mrow><mi>a</mi></mrow><mrow><mi>u</mi></mrow></msup><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mo>&#x2061;</mo><mspace width=\"0.12em\"/><mi>a</mi><mo>·</mo><msup><mi>u</mi><mo>′</mo></msup></mrow></math>"
       ]
     },
     {
@@ -15083,7 +15093,8 @@
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
       "workedMath": [
-        "<math><mrow><mi>D</mi><mo>(</mo><mi mathvariant=\"normal\">ln</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>)</mo><mo>=</mo><mfrac><msup><mi>u</mi><mo>′</mo></msup><mi>u</mi></mfrac></mrow></math>"
+        "<math><mrow><mi>u</mi><mo>&gt;</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><mi mathvariant=\"normal\">ln</mi><mo>&#x2061;</mo><mspace width=\"0.12em\"/><mo>(</mo><mi>u</mi><mo>)</mo><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>u</mi></mrow></mfrac><mo>·</mo><msup><mi>u</mi><mo>′</mo></msup></mrow></math>"
       ]
     },
     {
@@ -15105,8 +15116,9 @@
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
       "workedMath": [
-        "<math><mrow><mi>x</mi><mo>=</mo><msup><mi>e</mi><mrow><mi mathvariant=\"normal\">ln</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></msup></mrow></math>",
-        "<math><mrow><mn>1</mn><mo>=</mo><mi>x</mi><mo>·</mo><mi>D</mi><mo>(</mo><mi mathvariant=\"normal\">ln</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo></mrow></math>"
+        "<math display=\"block\"><mrow><mi>x</mi><mo>=</mo><msup><mrow><mi>e</mi></mrow><mrow><mi mathvariant=\"normal\">ln</mi><mo>&#x2061;</mo><mspace width=\"0.12em\"/><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mn>1</mn><mo>=</mo><mi>x</mi><mo>·</mo><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><mi mathvariant=\"normal\">ln</mi><mo>&#x2061;</mo><mspace width=\"0.12em\"/><mi>x</mi><mo>)</mo></mrow></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><mi mathvariant=\"normal\">ln</mi><mo>&#x2061;</mo><mspace width=\"0.12em\"/><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math>"
       ]
     },
     {
@@ -15128,8 +15140,8 @@
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
       "workedMath": [
-        "<math><mrow><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>&gt;</mo><mn>0</mn></mrow></math>",
-        "<math><mrow><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>&lt;</mo><mn>0</mn></mrow></math>"
+        "<math display=\"block\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>&gt;</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>&lt;</mo><mn>0</mn></mrow></math>"
       ]
     },
     {
@@ -15151,7 +15163,7 @@
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
       "workedMath": [
-        "<math><mrow><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>"
+        "<math display=\"block\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0</mn></mrow></math>"
       ]
     },
     {
@@ -15190,7 +15202,12 @@
       "kind": "knowledge",
       "url": "ma4/kapitel-2/derivator-och-tillampningar/",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest."
+      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>|</mo><msup><mi>s</mi><mo>′</mo></msup><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>|</mo></mrow></math>"
+      ]
     },
     {
       "id": "ma4-aug-app-fastest",
@@ -15209,7 +15226,13 @@
       "kind": "knowledge",
       "url": "ma4/kapitel-2/derivator-och-tillampningar/",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest."
+      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>Q</mi><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>30</mn><mo>+</mo><mn>12</mn><msup><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><msup><mrow><mi>t</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>Q</mi><mo>′</mo></msup><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>24</mn><mi>t</mi><mo>−</mo><mn>6</mn><msup><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>6</mn><mi>t</mi><mo>·</mo><mo>(</mo><mn>4</mn><mo>−</mo><mi>t</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>Q</mi><mo>″</mo></msup><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0</mn><mo>⇔</mo><mi>t</mi><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>Q</mi><mo>′</mo></msup><mo stretchy=\"false\">(</mo><mn>2</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>48</mn><mo>−</mo><mn>24</mn><mo>=</mo><mn>24</mn></mrow></math>"
+      ]
     },
     {
       "id": "ma4-aug-app-model-extreme",
@@ -15249,7 +15272,8 @@
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
       "workedMath": [
-        "<math><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>·</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></math>"
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>·</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>·</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></math>"
       ]
     },
     {
