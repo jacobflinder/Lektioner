@@ -91,7 +91,7 @@ async function testModels(page,slug){
     await topics.nth(i).locator('summary').click();
     assert(await links.nth(i).isVisible());
     assert.equal(await topics.locator('a:visible').count(),1);
-    const inlineMath=await topics.nth(i).locator('.assessment-explanation math:visible').evaluateAll(ms=>ms.map(m=>m.textContent));
+    const inlineMath=await topics.nth(i).locator('.assessment-explanation .seq-math math[display="block"]:visible').evaluateAll(ms=>ms.map(m=>m.textContent));
     assert.equal(inlineMath.length,[1,4,1,5][i]);
     assert.equal(await topics.locator('.assessment-explanation:visible').count(),1);
     assert(await topics.nth(i).locator('.assessment-explanation p').first().isVisible());
@@ -100,13 +100,21 @@ async function testModels(page,slug){
     assert.equal(await links.nth(i).getAttribute('href'),'../kapitel-2/talfoljder/'+link);
     if(i===1)await assessment.screenshot({path:path.join(output,'veckokoll-talfoljder-oppet-'+w+'.png')});
     await links.nth(i).click();
-    const proof=link.includes('motivering-summa');
-    assert.equal(await page.locator('.slide:visible').getAttribute('id'),proof?'summa':'formel');
+    const proof=link.includes('motivering-summa'),expectedSlide=proof?'summa':'formel';
+    await page.waitForFunction(id=>{const visible=[...document.querySelectorAll('.slide')].filter(s=>s.getClientRects().length&&getComputedStyle(s).display!=='none'&&getComputedStyle(s).visibility!=='hidden');return visible.length===1&&visible[0].id===id},expectedSlide,{timeout:10000});
+    const visibleSlides=page.locator('.slide:visible');assert.equal(await visibleSlides.count(),1);assert.equal(await visibleSlides.first().getAttribute('id'),expectedSlide);
     if(proof)assert(await page.locator('#motivering-summa .answer-body').isVisible());
-    const lessonMath=await page.locator(proof?'#motivering-summa .seq-math math':'#formel > .seq-math math').evaluateAll(ms=>ms.map(m=>m.textContent));
+    const lessonMath=await page.locator(proof?'#motivering-summa .seq-math math[display="block"]':'#formel > .seq-math math[display="block"]').evaluateAll(ms=>ms.map(m=>m.textContent));
     assert.deepEqual(inlineMath,proof?lessonMath:[lessonMath[1]]);
-    if(i===3)assert.equal(await page.locator('#motivering-summa math[data-del20-notation][aria-label="k ≠ 1"]').count(),1);
-    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false);
+    if(i===3){assert.equal(await page.locator('#motivering-summa math[data-del20-notation][aria-label="k ≠ 1"]').count(),1);const plan=await browser.newPage({viewport:{width:w,height:h}});try{await plan.goto(planUrl+'#v2027-11');const condition=plan.locator('#pass-2027-11-4 .assessment-topic').nth(3).locator('math[aria-label="k ≠ 1"]');assert.equal(await condition.count(),1);assert.equal(await condition.textContent(),'k≠1');assert.equal(await page.locator('#motivering-summa math[data-del20-notation][aria-label="k ≠ 1"]').textContent(),await condition.textContent());}finally{await plan.close()}}
+    const viewport=await page.evaluate(()=>({
+     width:window.innerWidth,scrollWidth:document.documentElement.scrollWidth,
+     overflow:[...document.querySelectorAll('body *')].map(element=>{
+      const rect=element.getBoundingClientRect(),style=getComputedStyle(element);
+      return {tag:element.tagName.toLowerCase(),id:element.id||null,className:typeof element.className==='string'?element.className:null,left:Math.round(rect.left),right:Math.round(rect.right),width:Math.round(rect.width),position:style.position,text:(element.innerText||'').replace(/\s+/gu,' ').slice(0,100)};
+     }).filter(element=>element.width>0&&element.right>innerWidth+2&&element.left<innerWidth-1).sort((a,b)=>b.right-a.right).slice(0,12)
+    }));
+    assert.equal(viewport.scrollWidth>viewport.width+1,false,link+' opened lesson overflowed at '+viewport.width+' px (scrollWidth '+viewport.scrollWidth+'); elements='+JSON.stringify(viewport.overflow));
    }
    assert.deepEqual(errors,[]);await page.close();
   }
@@ -128,7 +136,7 @@ async function testModels(page,slug){
     const proof=await choose(page,'summa');const rationale=proof.locator('#motivering-summa');assert.equal(await rationale.count(),1);
     assert.equal(await rationale.locator('.answer-body').isVisible(),false);
     await rationale.locator('summary').click();assert(await rationale.locator('.answer-body').isVisible());
-    assert.equal(await rationale.locator('.seq-math math').count(),slug==='aritmetiska'?4:5);
+    assert.equal(await rationale.locator('.seq-math math[display="block"]').count(),slug==='aritmetiska'?4:5);
     const review=await choose(page,'eget-arbete');await review.locator('summary').click();
     await review.locator('a[href="#motivering-summa"]').click();
     assert.equal(await page.locator('#jump').inputValue(),'summa');

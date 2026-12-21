@@ -1,0 +1,722 @@
+{
+  "live-ma3c-tillampningar": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "mato1c/kapitel-4/assets/del14-math.js",
+      "sha256": "5dbd1b97ab4e2d5f157d4b0d1c16c9e5b7015f23054d5f43c847382d16ad682a"
+    },
+    {
+      "path": "mato1c/kapitel-4/assets/lesson.js",
+      "sha256": "ae412cf9d048c3f8883c370989575d990f20eebb0c2708ecb99bc7a1ac01082a"
+    },
+    {
+      "path": "mato1c/kapitel-4/tillampningar-och-problemlosning/index.html",
+      "sha256": "82b929c84e4b7e07884c8212b57f7ef0fa24465bfc49ef1fd4a3b692f941f297"
+    }
+  ],
+  "live-ma5-binomialsatsen": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma5/kapitel-1/binomialsatsen/index.html",
+      "sha256": "c099881fcce4428536520d10b711adcb74862171e7a6eb54aa854920cf4a9e9c"
+    }
+  ],
+  "live-ma5-mangder": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+      "sha256": "fe999ac56173726a3eacbab46b781a0252ab48f22c7fac28cd796d4d7ee41d9c"
+    },
+    {
+      "path": "ma5/kapitel-1/mangdlara.js",
+      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+    }
+  ],
+  "live-ma5-mangdoperatorer": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma5/kapitel-1/mangdlara.js",
+      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+    },
+    {
+      "path": "ma5/kapitel-1/mangdoperatorer/index.html",
+      "sha256": "530949e88176850b594a8f79065a4d959ed57ad38be434dda896f5033d763012"
+    }
+  ],
+  "live-ma5-venndiagram": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma5/kapitel-1/mangdlara.js",
+      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+    },
+    {
+      "path": "ma5/kapitel-1/venndiagram/index.html",
+      "sha256": "c98bf104d62a682ce57173aa3a654ad0fddb43b188e443c22b824ab6f991918d"
+    }
+  ],
+  "live-ma5-delbarhet": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma5/assets/model-math.js",
+      "sha256": "e79bed02e91ffec92c75ae2fad656ab392e051d0275b76bfd4fa466473f9ffd2"
+    },
+    {
+      "path": "ma5/kapitel-1/mangdlara.js",
+      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+    },
+    {
+      "path": "ma5/kapitel-2/delbarhet-och-primtal/index.html",
+      "sha256": "ceb6364c407f3a77a5a84059924d1e13af7d7d76a78eba97cae08c7397306d9b"
+    },
+    {
+      "path": "ma5/kapitel-2/talteori.js",
+      "sha256": "1596e2274c69a741c56d8e8e77088324f6df50c58b5d215f496bc18f02ffb9bf"
+    }
+  ],
+  "live-ma5-faktorer": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma5/assets/model-math.js",
+      "sha256": "e79bed02e91ffec92c75ae2fad656ab392e051d0275b76bfd4fa466473f9ffd2"
+    },
+    {
+      "path": "ma5/kapitel-1/mangdlara.js",
+      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+    },
+    {
+      "path": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html",
+      "sha256": "da44881fb18b58229badabef9ddddc3a3b0772938fa494ac5c32b58effe3f170"
+    },
+    {
+      "path": "ma5/kapitel-2/talteori.js",
+      "sha256": "1596e2274c69a741c56d8e8e77088324f6df50c58b5d215f496bc18f02ffb9bf"
+    }
+  ],
+  "live-ma5-kongruens": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma5/assets/model-math.js",
+      "sha256": "e79bed02e91ffec92c75ae2fad656ab392e051d0275b76bfd4fa466473f9ffd2"
+    },
+    {
+      "path": "ma5/kapitel-1/mangdlara.js",
+      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+    },
+    {
+      "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+      "sha256": "404e9edf06e3dba3a7fb1ea69a8149070f22fb6b75ca765d39afc6cb540a1982"
+    },
+    {
+      "path": "ma5/kapitel-2/talteori.js",
+      "sha256": "1596e2274c69a741c56d8e8e77088324f6df50c58b5d215f496bc18f02ffb9bf"
+    }
+  ],
+  "live-ma5-talsystem": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma5/assets/model-math.js",
+      "sha256": "e79bed02e91ffec92c75ae2fad656ab392e051d0275b76bfd4fa466473f9ffd2"
+    },
+    {
+      "path": "ma5/kapitel-1/mangdlara.js",
+      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+    },
+    {
+      "path": "ma5/kapitel-2/talsystem-med-olika-baser/index.html",
+      "sha256": "2b9ca35d4475850a8a293cd97392ab6a635f90b54baaf7951faf7eb794b5ec02"
+    },
+    {
+      "path": "ma5/kapitel-2/talteori.js",
+      "sha256": "1596e2274c69a741c56d8e8e77088324f6df50c58b5d215f496bc18f02ffb9bf"
+    }
+  ],
+  "live-fy2-interferens": [
+    {
+      "path": "fy2/kapitel-4/interferens-spalt-gitter/index.html",
+      "sha256": "fe4958d6563745700adf51972f36d5657c04bfc09b0914690e6bbc694252e89e"
+    },
+    {
+      "path": "fy2/kapitel-4/interferens-spalt-gitter/lesson.js",
+      "sha256": "d562cfb7838687195fbff3313f9359b970a7c20878d31c529eee491713dcf125"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    }
+  ],
+  "live-fy2-diffraktion": [
+    {
+      "path": "fy2/kapitel-4/diffraktion/index.html",
+      "sha256": "02d5937e46fa6f35ca5a0548b555fd65d7c7c3cc144c9816fa1885a81aafb30b"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    }
+  ],
+  "live-fy2-cd": [
+    {
+      "path": "fy2/kapitel-4/_shared/lesson.js",
+      "sha256": "9c14fb8e37181f8a27dad340940bd64a5b3325589264e10eb7cca73921aa4bfc"
+    },
+    {
+      "path": "fy2/kapitel-4/cd-laboration/index.html",
+      "sha256": "81ce1c1d086bf633a9f5a96730e561602d414d3f238bc84738933a69b801cb30"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    }
+  ],
+  "live-fy2-brytning": [
+    {
+      "path": "fy2/kapitel-4/_shared/lesson.js",
+      "sha256": "9c14fb8e37181f8a27dad340940bd64a5b3325589264e10eb7cca73921aa4bfc"
+    },
+    {
+      "path": "fy2/kapitel-4/_shared/models.js",
+      "sha256": "b9f2d992cbb5094b89576feafdfea9111667675ee757253350aaaf47ea29bbc6"
+    },
+    {
+      "path": "fy2/kapitel-4/brytningslagen/index.html",
+      "sha256": "d535ca81e6c7a93ffb1724a781822fa93653c55b96ec517860c77ac0276c9f05"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    }
+  ],
+  "live-fy2-raknestuga": [
+    {
+      "path": "fy2/kapitel-4/_shared/lesson.js",
+      "sha256": "9c14fb8e37181f8a27dad340940bd64a5b3325589264e10eb7cca73921aa4bfc"
+    },
+    {
+      "path": "fy2/kapitel-4/raknestuga-v7-v8/index.html",
+      "sha256": "38e737d3cebdc7c1605d6483915c7ade89551b7b6d87c34df0624c20894fc625"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    }
+  ],
+  "live-fy2-andra-chansen": [
+    {
+      "path": "fy2/kapitel-4/_shared/lesson.js",
+      "sha256": "9c14fb8e37181f8a27dad340940bd64a5b3325589264e10eb7cca73921aa4bfc"
+    },
+    {
+      "path": "fy2/kapitel-4/andra-chansen-em-vagor/index.html",
+      "sha256": "24d3298ec6503e2b6d13bf27878effa3a008be7235e1526177c70f5c47fb022b"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    }
+  ],
+  "live-ma4-trianglar": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/del15-math.js",
+      "sha256": "d48bde0ddd9abcbe1357e4561fb7e104265afbd89666b20110ceeccc25c097fa"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/index.html",
+      "sha256": "0577c72bd131973c67e00e0d57efdc48e637c13101b9f958e19bad8f46e20bc2"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    }
+  ],
+  "live-ma4-enhetscirkeln": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/del15-math.js",
+      "sha256": "d48bde0ddd9abcbe1357e4561fb7e104265afbd89666b20110ceeccc25c097fa"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/enhetscirkeln/index.html",
+      "sha256": "f0b548c2093cdd5e35365607dc326597e5abc48beab5785abe3a94d7327adde7"
+    },
+    {
+      "path": "ma4/kapitel-1/enhetscirkeln/period.js",
+      "sha256": "a44f711a90e39cc3d313e6b140ea25d7c47f46f1520c255932b7808ca287317f"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    }
+  ],
+  "live-ma4-trigekvationer": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/del15-math.js",
+      "sha256": "d48bde0ddd9abcbe1357e4561fb7e104265afbd89666b20110ceeccc25c097fa"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometriska-ekvationer/index.html",
+      "sha256": "7f4d267885463428da78a3e9f3fb729e1bb61354c0767e03c7dbbeae39f70504"
+    }
+  ],
+  "live-ma4-symmetrier": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/del15-math.js",
+      "sha256": "d48bde0ddd9abcbe1357e4561fb7e104265afbd89666b20110ceeccc25c097fa"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/enhetscirkeln-symmetrier/exakta-varden.js",
+      "sha256": "b4ee2360f1392723b4f09dbdc83cb412ac7ece821944aa16e5fa031ea95320da"
+    },
+    {
+      "path": "ma4/kapitel-1/enhetscirkeln-symmetrier/index.html",
+      "sha256": "27de1f88fef40a9a4b62af9110f9ceb237de70fc221e0b6744b6bafa3ba4bc6a"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    }
+  ],
+  "live-ma4-ettan": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/del15-math.js",
+      "sha256": "d48bde0ddd9abcbe1357e4561fb7e104265afbd89666b20110ceeccc25c097fa"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometriska-ettan/index.html",
+      "sha256": "7342f97677e9340881dba1e662ecc5d8f69e7ecc125174fa42d990e944143e2b"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometriska-ettan/stod.js",
+      "sha256": "89cb6f4142260cae80c977e0f4798d1609138019b7fdfa8c7a525a9d007686b9"
+    }
+  ],
+  "live-ma4-additionsformler": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/additions-och-subtraktionsformler/index.html",
+      "sha256": "9246279264f17d2e8a081f0334d415ea9a6a111363fc02ab0ca605163ffea6ef"
+    },
+    {
+      "path": "ma4/kapitel-1/additions-och-subtraktionsformler/korda.js",
+      "sha256": "b3ed86c99434a4ac641b481dd785760252ae075d49a1e9701ea5b5be5fa21653"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/del15-math.js",
+      "sha256": "d48bde0ddd9abcbe1357e4561fb7e104265afbd89666b20110ceeccc25c097fa"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    }
+  ],
+  "live-ma4-dubbla-vinkeln": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/del15-math.js",
+      "sha256": "d48bde0ddd9abcbe1357e4561fb7e104265afbd89666b20110ceeccc25c097fa"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/formler-for-dubbla-vinkeln/index.html",
+      "sha256": "8847cb9a2a39b4d2cba87f7392812ab3cba8bdca9b37a94f7b2db56c048266bb"
+    },
+    {
+      "path": "ma4/kapitel-1/formler-for-dubbla-vinkeln/vinklar.js",
+      "sha256": "142a679d65e534c7f259a744c8b8207c0824f53fa1e4a77c7bbd4e02cfa644a5"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    }
+  ],
+  "live-ma4-formler": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/del15-math.js",
+      "sha256": "d48bde0ddd9abcbe1357e4561fb7e104265afbd89666b20110ceeccc25c097fa"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/ekvationer-och-formler/index.html",
+      "sha256": "ad5561f03d7da0fbcc0d9ec8ff6dec3e32ca0234d65b91dad62c1b0ef9e92f67"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    }
+  ],
+  "live-ma5-talfoljd-intro": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma5/assets/model-math.js",
+      "sha256": "e79bed02e91ffec92c75ae2fad656ab392e051d0275b76bfd4fa466473f9ffd2"
+    },
+    {
+      "path": "ma5/kapitel-1/mangdlara.js",
+      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+    },
+    {
+      "path": "ma5/kapitel-2/talfoljder/inledning/index.html",
+      "sha256": "a518c528df22b0e5c7027dcbaf0daa55b0dabc02f54510d6a398d59e606d7f6d"
+    },
+    {
+      "path": "ma5/kapitel-2/talfoljder/talföljder.js",
+      "sha256": "873575bcf3866e71762aee4c936fab4e547c4e35f53249641cfce8b3a8adc451"
+    }
+  ],
+  "live-ma5-rekursion": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma5/assets/model-math.js",
+      "sha256": "e79bed02e91ffec92c75ae2fad656ab392e051d0275b76bfd4fa466473f9ffd2"
+    },
+    {
+      "path": "ma5/kapitel-1/mangdlara.js",
+      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+    },
+    {
+      "path": "ma5/kapitel-2/talfoljder/rekursionsformler/index.html",
+      "sha256": "600ab05f86054eca14a2009500b104d2306f12c052ced4b0e4be5f3f9960da58"
+    },
+    {
+      "path": "ma5/kapitel-2/talfoljder/talföljder.js",
+      "sha256": "873575bcf3866e71762aee4c936fab4e547c4e35f53249641cfce8b3a8adc451"
+    }
+  ],
+  "live-ma5-aritmetisk": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma5/assets/model-math.js",
+      "sha256": "e79bed02e91ffec92c75ae2fad656ab392e051d0275b76bfd4fa466473f9ffd2"
+    },
+    {
+      "path": "ma5/kapitel-1/mangdlara.js",
+      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+    },
+    {
+      "path": "ma5/kapitel-2/talfoljder/aritmetiska/index.html",
+      "sha256": "65b787c070d5e701dcda8d560afd274c428e1eac631c26f5d335c54d6d4dd42d"
+    },
+    {
+      "path": "ma5/kapitel-2/talfoljder/talföljder.js",
+      "sha256": "873575bcf3866e71762aee4c936fab4e547c4e35f53249641cfce8b3a8adc451"
+    }
+  ],
+  "live-ma5-geometrisk": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma5/assets/model-math.js",
+      "sha256": "e79bed02e91ffec92c75ae2fad656ab392e051d0275b76bfd4fa466473f9ffd2"
+    },
+    {
+      "path": "ma5/kapitel-1/mangdlara.js",
+      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+    },
+    {
+      "path": "ma5/kapitel-2/talfoljder/geometriska/index.html",
+      "sha256": "4b98fa1360d2c6cad5165057e630d5d3b701dd669f36483b5406c6f06c36ecdb"
+    },
+    {
+      "path": "ma5/kapitel-2/talfoljder/talföljder.js",
+      "sha256": "873575bcf3866e71762aee4c936fab4e547c4e35f53249641cfce8b3a8adc451"
+    }
+  ],
+  "live-ma5-tillampningar": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma5/assets/model-math.js",
+      "sha256": "e79bed02e91ffec92c75ae2fad656ab392e051d0275b76bfd4fa466473f9ffd2"
+    },
+    {
+      "path": "ma5/kapitel-1/mangdlara.js",
+      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+    },
+    {
+      "path": "ma5/kapitel-2/talfoljder/talföljder.js",
+      "sha256": "873575bcf3866e71762aee4c936fab4e547c4e35f53249641cfce8b3a8adc451"
+    },
+    {
+      "path": "ma5/kapitel-2/talfoljder/tillampningar/index.html",
+      "sha256": "ba3036e6463fc7270c0f2dfd7df150617d128da397c115567e9f5c115932dabd"
+    }
+  ],
+  "live-ma5-direkta-bevis": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma5/assets/model-math.js",
+      "sha256": "e79bed02e91ffec92c75ae2fad656ab392e051d0275b76bfd4fa466473f9ffd2"
+    },
+    {
+      "path": "ma5/kapitel-2/bevis/bevis.js",
+      "sha256": "d836f8da43b9147cdad3d821892ab3cfae4e16c1f91dc78e1cb553736ea994e0"
+    },
+    {
+      "path": "ma5/kapitel-2/bevis/direkta/index.html",
+      "sha256": "85fc1010f33d6236a820697e77ceed4b1db4d6c93896c7c8dfa63b6337912a94"
+    }
+  ],
+  "live-ma5-indirekta-bevis": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma5/assets/model-math.js",
+      "sha256": "e79bed02e91ffec92c75ae2fad656ab392e051d0275b76bfd4fa466473f9ffd2"
+    },
+    {
+      "path": "ma5/kapitel-2/bevis/bevis.js",
+      "sha256": "d836f8da43b9147cdad3d821892ab3cfae4e16c1f91dc78e1cb553736ea994e0"
+    },
+    {
+      "path": "ma5/kapitel-2/bevis/indirekta/index.html",
+      "sha256": "8e2fd2d9c4a3afed08471d76ac8a0a2001a41cb9ed50a4547800e003dcc9822b"
+    }
+  ],
+  "live-ma5-induktion": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma5/assets/model-math.js",
+      "sha256": "e79bed02e91ffec92c75ae2fad656ab392e051d0275b76bfd4fa466473f9ffd2"
+    },
+    {
+      "path": "ma5/kapitel-2/bevis/bevis.js",
+      "sha256": "d836f8da43b9147cdad3d821892ab3cfae4e16c1f91dc78e1cb553736ea994e0"
+    },
+    {
+      "path": "ma5/kapitel-2/bevis/induktion/index.html",
+      "sha256": "35346928a0bd6f0b55f97f61b4af92195090382891585383b7f6f54fb3495f37"
+    }
+  ],
+  "live-fy2-temperaturstralning": [
+    {
+      "path": "fy2/kapitel-4/_shared/lesson.js",
+      "sha256": "9c14fb8e37181f8a27dad340940bd64a5b3325589264e10eb7cca73921aa4bfc"
+    },
+    {
+      "path": "fy2/kapitel-4/_shared/models.js",
+      "sha256": "b9f2d992cbb5094b89576feafdfea9111667675ee757253350aaaf47ea29bbc6"
+    },
+    {
+      "path": "fy2/kapitel-4/temperaturstralning/index.html",
+      "sha256": "4f98a60cf18a405848f7f5fd834a3047d51437fcc7667615ed1f8d39a3b8d8d0"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    }
+  ],
+  "live-fy2-fotoelektrisk": [
+    {
+      "path": "fy2/kapitel-4/_shared/lesson.js",
+      "sha256": "9c14fb8e37181f8a27dad340940bd64a5b3325589264e10eb7cca73921aa4bfc"
+    },
+    {
+      "path": "fy2/kapitel-4/_shared/models.js",
+      "sha256": "b9f2d992cbb5094b89576feafdfea9111667675ee757253350aaaf47ea29bbc6"
+    },
+    {
+      "path": "fy2/kapitel-4/fotoelektrisk-effekt/index.html",
+      "sha256": "c6492c33a6d278846a13c6819576f12249868ff34b1fdec50988bc26f7deb739"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    }
+  ],
+  "live-fy2-compton": [
+    {
+      "path": "fy2/kapitel-4/_shared/lesson.js",
+      "sha256": "9c14fb8e37181f8a27dad340940bd64a5b3325589264e10eb7cca73921aa4bfc"
+    },
+    {
+      "path": "fy2/kapitel-4/_shared/models.js",
+      "sha256": "b9f2d992cbb5094b89576feafdfea9111667675ee757253350aaaf47ea29bbc6"
+    },
+    {
+      "path": "fy2/kapitel-4/compton-parbildning-annihilation/index.html",
+      "sha256": "5c4477fccb9a389f9ab5d4c2583fee0d5c3fc70cda6baee3ab6278aa7e79ca15"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    }
+  ]
+}

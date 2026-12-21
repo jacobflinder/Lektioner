@@ -140,10 +140,10 @@ async function main() {
           assert.match(text, /alla uppgifter och deluppgifter på båda dina valda nivåer/);
         }
         await save(`${id}-fore`);
-        const solution = slide.locator('.answer-body');
+        const solution = slide.locator('details:not([data-spring-added]) > .answer-body');
         if (await solution.count()) {
           assert.equal(await solution.isVisible(), false);
-          await slide.locator('summary').press('Enter');
+          await slide.locator('details:not([data-spring-added]) > summary').press('Enter');
           assert.equal(await solution.isVisible(), true);
           if (await overlay.count()) {
             assert.equal(await overlay.isVisible(), true);
@@ -159,7 +159,7 @@ async function main() {
       const factors = page.locator('#produkt');
       assert.equal(await factors.locator('select').inputValue(), '');
       assert.equal(await factors.locator('.figure-reveal').isVisible(), false);
-      await factors.locator('summary').click();
+      await factors.locator('details:not([data-spring-added]) > summary').click();
       assert.equal(await factors.locator('.figure-reveal').isVisible(), true);
       await page.locator('#mode').click();
       assert.equal(await factors.locator('.figure-reveal').isVisible(), false);

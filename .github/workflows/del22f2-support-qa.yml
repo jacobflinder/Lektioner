@@ -9,6 +9,8 @@ on:
       - '.github/workflows/del22f2-support-qa.yml'
   pull_request:
     paths:
+      - 'fy2/kapitel-4/_shared/**'
+      - 'granskning/vecka10-12-fy2-model-edits.json'
       - 'fy2/kapitel-4/cd-laboration/**'
       - '.github/qa/del22f2-support.cjs'
       - 'granskning/vecka06-08-edits.json'

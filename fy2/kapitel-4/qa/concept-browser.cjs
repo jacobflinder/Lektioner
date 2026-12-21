@@ -62,6 +62,17 @@ const expected=Number(process.env.SLIDE_COUNT||12);
       if(await model.locator('output math mn').textContent()!=='500')throw Error('Fotoeffektreglagets MathML-värde fel');
       await model.locator('input').fill('750');
       if(!(await model.locator('.model-result').innerText()).includes('ingen fotoemission')||!(await ms.locator('mn').allTextContents()).includes('620'))throw Error('Tröskelvillkor eller MathML fel');
+      // Verify the three nearest wavelengths on both sides of the model threshold.
+      for(const [wavelength,energy,kinetic,emitted] of [['619','2,003','0,003',true],['620','2,000','0,000',true],['621','1,997',null,false]]){
+        await model.locator('input').fill(wavelength);
+        const shown=await ms.locator('mn').allTextContents();
+        if(shown[0]!==energy||(kinetic!==null&&!shown.includes(kinetic)))throw Error('Felaktigt avrundad tröskelenergi: '+wavelength+' '+JSON.stringify(shown));
+        if((await model.locator('[data-photoelectron]').count()===1)!==emitted)throw Error('Figuren motsäger tröskelvillkoret: '+wavelength);
+        const feedback=await model.locator('.model-result').innerText();
+        if(wavelength==='620'&&!feedback.includes('precis vid modellens tröskel'))throw Error('Tröskelfallet saknas');
+        if(!emitted&&!feedback.includes('ingen fotoemission'))throw Error('Fel återkoppling under tröskeln');
+        await checkMathBounds();
+      }
       await model.locator('input').fill('500');
     }
     if(slug==='partiklars-vagegenskaper'){

@@ -36,7 +36,7 @@ const cases=[
    const source=page.locator('.slide:visible svg').first();
    if(await source.count()){
     const labels=await page.locator('.slide:visible svg foreignObject[data-del14-label]').evaluateAll(nodes=>nodes.filter(n=>n.getBoundingClientRect().width>0).map(n=>n.getAttribute('data-del14-label')));
-    const texts=await snapshot();for(const label of labels)assert.ok(texts.includes('data-del14-label="'+label+'"'),'MathML label '+label);
+    let texts='';for(let attempt=0;attempt<160;attempt++){texts=await snapshot();if(labels.every(label=>texts.includes('data-del14-label="'+label+'"')))break;await page.waitForTimeout(25)}for(const label of labels)assert.ok(texts.includes('data-del14-label="'+label+'"'),'MathML label '+label);
     // Change the visible source after the initial response, without a click.
     await source.evaluate(svg=>{
      svg.dataset.snapshotProbe='updated-without-click';

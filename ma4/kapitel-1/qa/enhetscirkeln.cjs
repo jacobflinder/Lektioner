@@ -130,10 +130,10 @@ async function run() {
           await checkForm(page, id, ['−4/5', '0,6', '-3/4'], /Det stämmer/);
         }
         if (['riktning', 'helvarv', 'halvvarv', 'las-av', 'intervall'].includes(id)) {
-          assert.equal(await section.locator('.answer-body').isVisible(), false);
+          assert.equal(await section.locator('details:not([data-spring-added]) > .answer-body').isVisible(), false);
           await save(`${id}-fore`);
-          await section.locator('summary').press('Enter');
-          assert.equal(await section.locator('.answer-body').isVisible(), true);
+          await section.locator('details:not([data-spring-added]) > summary').press('Enter');
+          assert.equal(await section.locator('details:not([data-spring-added]) > .answer-body').isVisible(), true);
           if (id === 'helvarv') {
             await checkTurn(page, 0);
             await checkTurn(page, 1);
@@ -150,7 +150,7 @@ async function run() {
           }
           if (id === 'intervall') {
             const angles = Array.from({ length: 9 }, (_, i) => 40 + i * 360).filter(angle => angle >= 1080 && angle <= 1500);
-            for (const angle of angles) assert.match(await semanticText(section.locator('.answer-body')), new RegExp(`${angle}°`));
+            for (const angle of angles) assert.match(await semanticText(section.locator('details:not([data-spring-added]) > .answer-body')), new RegExp(`${angle}°`));
             assert.equal(angles.length, 2);
           }
           await layout(page, id, width >= 1280, true);
@@ -167,10 +167,10 @@ async function run() {
       await page.locator('#jump').selectOption('helvarv');
       assert.equal(await page.locator('#helvarv input').first().inputValue(), '');
       assert.equal(await page.locator('[data-turn-arc]').isVisible(), false);
-      await page.locator('#helvarv summary').click();
+      await page.locator('#helvarv details:not([data-spring-added]) > summary').click();
       assert.equal(await page.locator('[data-turn="0"]').getAttribute('aria-pressed'), 'true');
       await page.locator('#mode').click();
-      assert.equal(await page.locator('#helvarv .answer-body').isVisible(), false);
+      assert.equal(await page.locator('#helvarv details:not([data-spring-added]) > .answer-body').isVisible(), false);
       assert.deepEqual(errors, []);
       await page.close();
       console.log(`PASS ${width}×${height}: nio bilder, koordinater, vridningar, elevsvar och återställning`);

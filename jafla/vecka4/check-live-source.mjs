@@ -11,16 +11,29 @@ const paths=[
  'ma5/kapitel-2/kongruens-och-modulorakning/','ma5/kapitel-2/talsystem-med-olika-baser/',
  'fy2/kapitel-4/interferens-spalt-gitter/','fy2/kapitel-4/diffraktion/',
  'fy2/kapitel-4/cd-laboration/','fy2/kapitel-4/brytningslagen/',
- 'fy2/kapitel-4/raknestuga-v7-v8/','fy2/kapitel-4/andra-chansen-em-vagor/'
+ 'fy2/kapitel-4/raknestuga-v7-v8/','fy2/kapitel-4/andra-chansen-em-vagor/',
+ 'ma4/kapitel-1/trigonometri-och-trianglar/','ma4/kapitel-1/enhetscirkeln/',
+ 'ma4/kapitel-1/trigonometriska-ekvationer/','ma4/kapitel-1/enhetscirkeln-symmetrier/',
+ 'ma4/kapitel-1/trigonometriska-ettan/','ma4/kapitel-1/additions-och-subtraktionsformler/',
+ 'ma4/kapitel-1/formler-for-dubbla-vinkeln/','ma4/kapitel-1/ekvationer-och-formler/',
+ 'ma5/kapitel-2/talfoljder/inledning/','ma5/kapitel-2/talfoljder/rekursionsformler/',
+ 'ma5/kapitel-2/talfoljder/aritmetiska/','ma5/kapitel-2/talfoljder/geometriska/',
+ 'ma5/kapitel-2/talfoljder/tillampningar/','ma5/kapitel-2/bevis/direkta/',
+ 'ma5/kapitel-2/bevis/indirekta/','ma5/kapitel-2/bevis/induktion/',
+ 'fy2/kapitel-4/temperaturstralning/','fy2/kapitel-4/fotoelektrisk-effekt/',
+ 'fy2/kapitel-4/compton-parbildning-annihilation/'
 ];
 const browser=await engine.launch(),page=await browser.newPage({viewport:{width:390,height:844}});
-const pageErrors=[];page.on('pageerror',error=>{if(pageErrors.length<5)pageErrors.push(error.stack||error.message)});
+const pageErrors=[],requestFailures=[],consoleErrors=[];page.on('pageerror',error=>{if(pageErrors.length<5)pageErrors.push(error.stack||error.message)});page.on('requestfailed',request=>{if(requestFailures.length<8)requestFailures.push(request.url()+': '+(request.failure()?.errorText||'request failed'))});page.on('console',message=>{if(message.type()==='error'&&consoleErrors.length<5)consoleErrors.push(message.text())});
 await page.addInitScript(()=>{window.__jaflaMessageTrace=[];window.addEventListener('message',event=>{const type=event.data?.type;if(typeof type==='string'&&type.startsWith('j15-'))window.__jaflaMessageTrace.push({type,lesson:event.data.lesson||null,origin:event.origin})})});
 const blocked=/(?:^|[^\p{L}\p{N}])(?:socrative|självkontroll|veckokoll|slutkontroll|kontrollera (?:målen|vad du kan)|stäm av lektionsmålen|visa vad du kan|vad kan du nu|prov|examination|facit|bedömningsuppgift|bedömningsfacit|andra chansen|tredje chansen|avslut)(?=$|[^\p{L}\p{N}])/iu;
 try{
  for(const path of paths){
   await page.goto(origin+'/'+path,{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>{const b=document.querySelector('#j15-open');return b&&!b.disabled&&!document.querySelector('#j15-source-status')},null,{timeout:12000});
+  try{await page.waitForFunction(()=>{const b=document.querySelector('#j15-open');return b&&!b.disabled&&!document.querySelector('#j15-source-status')},null,{timeout:12000})}catch(error){
+   const details={path,url:page.url(),buttonCount:await page.locator('#j15-open').count(),buttonDisabled:await page.locator('#j15-open').isDisabled().catch(()=>null),sourceStatus:await page.locator('#j15-source-status').textContent().catch(()=>null),launcherTags:await page.locator('script[src*="/jafla/vecka4/launcher.js"]').evaluateAll(es=>es.map(e=>({src:e.src,sourceHelp:e.hasAttribute('data-jafla-source-help')}))),pageErrors:pageErrors.splice(0),requestFailures:requestFailures.splice(0),consoleErrors:consoleErrors.splice(0)};
+   console.error('Jafla live-source diagnostic',JSON.stringify(details));throw error;
+  }
   const candidates=await page.locator('.slide').evaluateAll(slides=>slides.map((slide,index)=>{
    const title=(slide.querySelector('h1,h2,h3')?.textContent||slide.dataset.title||'').replace(/\s+/g,' ').trim();
    const body=(slide.textContent||'').replace(/\s+/g,' ').trim();
@@ -35,29 +48,46 @@ try{
   const panel=page.frameLocator('#j15-dialog iframe');
   const input=panel.locator('#jafla-free-question');
   await input.waitFor({state:'visible'});
+  const face=async expected=>{const avatar=panel.locator('header img');assert.match(await avatar.getAttribute('src'),new RegExp('pose-'+expected+'\\.jpg$'),'avatar pose '+path+' '+expected);assert.ok(await avatar.evaluate(async img=>{if(!img.complete)await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('avatar image load timeout')),10000);img.addEventListener('load',()=>{clearTimeout(timer);resolve()}, {once:true});img.addEventListener('error',()=>{clearTimeout(timer);reject(new Error('avatar image failed to load'))}, {once:true})});if(typeof img.decode==='function')await img.decode();return img.complete&&img.naturalWidth>0}),'avatar image loaded '+path+' '+expected)};
+  await face(0);
   const slideQuestions=panel.locator('#slide-questions button');
   assert.ok(await slideQuestions.count()>0,'No defined questions for '+path);
+  const context=await panel.locator('#context').textContent();
+  const activeTitle=await page.locator('.slide.active h1').textContent().catch(()=>null);
+  if(activeTitle)assert.ok(context.includes(activeTitle.trim()),'Jafla context is not aligned with the visible slide for '+path);
   const protectedCurrent=await panel.locator('#guard').isVisible();
+  const fixed=slideQuestions.first();
+  assert.equal(await fixed.isDisabled(),false,'The current slide question is unexpectedly disabled for '+path);
+  await fixed.click();await face(1);
+  const fixedExplanation=panel.locator('.jafla-source-explanation');
+  await fixedExplanation.waitFor({state:'visible',timeout:5000});
+  assert.ok((await fixedExplanation.locator('h3').textContent())?.trim(),'Fixed question has no lesson slide title for '+path);
+  const fixedReveal=panel.getByRole('button',{name:'Visa första steget'});
   if(protectedCurrent){
-   const question=slideQuestions.first();assert.equal(await question.isDisabled(),false,'Protected question must remain available with an attempt gate for '+path);
-   await question.click();
    const attempt=panel.locator('#message textarea[aria-label="Mitt första försök"]');
    await attempt.waitFor({state:'visible',timeout:5000});
-   const reveal=panel.getByRole('button',{name:'Visa första steget'});
-   assert.equal(await reveal.isDisabled(),true,'Protected solution opened before a student attempt for '+path);
+   assert.equal(await fixedReveal.isDisabled(),true,'Protected fixed solution opened before a student attempt for '+path);
    await attempt.fill('Jag markerar storheterna i figuren och väljer ett samband.');
-   assert.equal(await reveal.isDisabled(),false,'A written attempt did not unlock the first step for '+path);
-   await reveal.click();
-   assert.equal(await panel.locator('#message .stages p').count(),1,'The first protected solution step did not appear for '+path);
+   assert.equal(await fixedReveal.isDisabled(),false,'A written attempt did not unlock the fixed solution for '+path);
+  }
+  await fixedReveal.click();
+  assert.equal(await fixedExplanation.locator('.stages p').count(),1,'The fixed slide question did not reveal its first step for '+path);
+  if(protectedCurrent){
+   assert.ok(await fixedExplanation.locator('textarea').count(),'Protected fixed question needs an attempt field for '+path);
   }else{
    await panel.locator('#jafla-free-question:not(:disabled)').waitFor({state:'visible',timeout:8000});
    await input.fill(target.title);
    await panel.getByRole('button',{name:'Hitta förklaring'}).click();
    const explanation=panel.locator('.jafla-source-explanation');
    try{await explanation.waitFor({state:'visible',timeout:8000});}catch(error){const feedback=await panel.locator('.jafla-query-results').textContent().catch(()=>'<no results>');const context=await panel.locator('#context').textContent().catch(()=>'<no context>');const active=await page.locator('.slide.active h1').textContent().catch(()=>'<no active slide>');console.error('Jafla live-source diagnostic',JSON.stringify({path,target,feedback,context,active}));throw error;}
+   const queryResults=panel.locator('.jafla-query-results');
+   const candidateTexts=await queryResults.locator('button').evaluateAll(buttons=>buttons.map(button=>button.textContent.trim()));
+   const candidateIndex=candidateTexts.findIndex(text=>/^Bild \d+ ·/u.test(text)&&text.endsWith(' · '+target.title));
+   if(candidateIndex>=0)await queryResults.locator('button').nth(candidateIndex).click();
+   await panel.getByRole('heading',{level:3,name:target.title,exact:true}).waitFor({state:'visible',timeout:5000});
    const shown=await explanation.textContent();
    assert.ok(shown&&shown.trim().length>10,'No lesson-specific explanation for '+path);
-   assert.ok(shown.includes(target.title),'Explanation did not come from the selected lesson slide for '+path);
+   assert.ok(shown.includes(target.title),'Explanation did not come from the selected lesson slide for '+path+': '+JSON.stringify({target,shown,context:await panel.locator('#context').textContent()}));
   }
   const image=panel.locator('#source-figure img');await image.waitFor({state:'visible',timeout:5000});assert.ok(await image.evaluate(el=>el.complete&&el.naturalWidth>0),'Lesson picture did not render for '+path);
   const inputWidth=await input.evaluate(el=>({right:el.getBoundingClientRect().right,width:el.getBoundingClientRect().width,viewport:innerWidth}));
@@ -66,4 +96,12 @@ try{
   assert.ok(buttonWidth.right<=buttonWidth.viewport+2,'Jafla button overflows on mobile for '+path);
   console.log('PASS '+path+' · image '+(target.figure?'shown':'not present on source slide'));
  }
+ const mutationPath='/ma5/kapitel-2/talfoljder/inledning/';
+ const mutationRoute=new RegExp(mutationPath.replace(/[.*+?^${}()|[\]\\]/gu,'\\$&')+'(?:index\\.html)?(?:\\?.*)?$','u');
+ await page.route(mutationRoute,async route=>{const response=await route.fetch();const body=(await response.text()).replace('Talföljder','TalföljdeR');await route.fulfill({response,body})});
+ await page.goto(origin+mutationPath,{waitUntil:'domcontentloaded'});
+ await page.locator('#j15-source-status').filter({hasText:'Jafla behöver uppdateras'}).waitFor({state:'visible',timeout:8000});
+ assert.ok(await page.locator('#j15-open').isDisabled(),'A changed lesson source must disable stale Jafla help');
+ await page.unroute(mutationRoute);
+ console.log('PASS changed lesson source disables stale Jafla help');
 }finally{await browser.close()}

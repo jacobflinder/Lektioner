@@ -6283,7 +6283,7 @@
         "energikvanta"
       ],
       "path": "fy2/kapitel-4/temperaturstralning/index.html",
-      "blob": "723596fd9e406a82f33e933bc2c7383088e1fadc",
+      "blob": "c41c35a55cc847fa0917e98364b6896436d571fe",
       "location": "Plancks energikvanta",
       "url": "fy2/kapitel-4/temperaturstralning/",
       "body": "Kroppar över 0 K avger temperaturstrålning. Uppmätta svartkroppskurvor har maximum och avtar mot korta våglängder, till skillnad från klassisk förutsägelse. Planck: energi utbyts i kvanta. E=hf=hc/λ.",
@@ -6300,7 +6300,7 @@
         "temperaturstrålning"
       ],
       "path": "fy2/kapitel-4/temperaturstralning/index.html",
-      "blob": "723596fd9e406a82f33e933bc2c7383088e1fadc",
+      "blob": "c41c35a55cc847fa0917e98364b6896436d571fe",
       "location": "Bokarbete och läxa",
       "url": "fy2/kapitel-4/temperaturstralning/",
       "body": "Läs s. 235–240, uppgifter 428–437. Nästa fotoelektrisk effekt s. 252–257. Socrative enligt källan, utan frågor/svar.",
@@ -6520,7 +6520,7 @@
         "rörelsemängd"
       ],
       "path": "fy2/kapitel-4/compton-parbildning-annihilation/index.html",
-      "blob": "ce9255316e78608740101b9c4d102e67cd98090e",
+      "blob": "7e7acdde8b408fc68df8bd13a8952ff7f87bf514",
       "location": "Energibalans",
       "url": "fy2/kapitel-4/compton-parbildning-annihilation/",
       "body": "Fotonens E=hf=hc/λ, p=h/λ. Vid spridning mot elektron i vila: hf₁=hf₂+W_k,elektron, p⃗₁=p⃗₂+p⃗_e. Fotonen tappar energi, f₂<f₁ och λ₂>λ₁ vid icke-noll energiöverföring. Rörelsemängd bevaras som vektor.",
@@ -6540,7 +6540,7 @@
         "annihilation"
       ],
       "path": "fy2/kapitel-4/compton-parbildning-annihilation/index.html",
-      "blob": "ce9255316e78608740101b9c4d102e67cd98090e",
+      "blob": "7e7acdde8b408fc68df8bd13a8952ff7f87bf514",
       "location": "Bokarbete och läxa",
       "url": "fy2/kapitel-4/compton-parbildning-annihilation/",
       "body": "Läs s. 258–263. Arbeta tillsammans med instuderingsuppgifterna på s. 263 och 457–465 enligt aktuell planering. Figur och bevarandelagar.",
@@ -7639,7 +7639,7 @@
         "annihilation"
       ],
       "path": "fy2/kapitel-4/compton-parbildning-annihilation/index.html",
-      "blob": "ce9255316e78608740101b9c4d102e67cd98090e",
+      "blob": "7e7acdde8b408fc68df8bd13a8952ff7f87bf514",
       "location": "Energi blir massa",
       "url": "fy2/kapitel-4/compton-parbildning-annihilation/",
       "body": "Nära kärna kan foton bilda elektron och positron; kärnan tar upp rekyl. Minsta sammanlagda viloenergi 2m_ec²≈1,022 MeV. Överskott går till rörelseenergi och rekyl. Vid annihilation av elektron och positron i vila kan två motriktade fotoner bevara både energi och rörelsemängd. En ensam foton skulle inte bevara rörelsemängden.",
@@ -7713,7 +7713,7 @@
         "effekt"
       ],
       "path": "fy2/kapitel-4/fotoelektrisk-effekt/index.html",
-      "blob": "cdd991470c7c5602126ee31f2c21d798f3dc5b1c",
+      "blob": "b83d703aedf47aee0b9fc6a5131cbaffeda78330",
       "location": "Bokarbete och läxa",
       "url": "fy2/kapitel-4/fotoelektrisk-effekt/",
       "body": "Läs s. 252–257, uppgifter 449–456 på s. 257. Socrative enligt källan, utan frågor/svar.",
@@ -7731,7 +7731,7 @@
         "energibalans"
       ],
       "path": "fy2/kapitel-4/fotoelektrisk-effekt/index.html",
-      "blob": "cdd991470c7c5602126ee31f2c21d798f3dc5b1c",
+      "blob": "b83d703aedf47aee0b9fc6a5131cbaffeda78330",
       "location": "Energins väg",
       "url": "fy2/kapitel-4/fotoelektrisk-effekt/",
       "body": "hf=W_u+W_k,max, alltså W_k,max=hf−W_u=h(f−f₀). W_k,max=mv_max²/2. Vid tröskeln är max rörelseenergi noll. Skriv energibalansen först, kontrollera enheter och villkor.",
@@ -7977,7 +7977,7 @@
         "lag"
       ],
       "path": "fy2/kapitel-4/temperaturstralning/index.html",
-      "blob": "723596fd9e406a82f33e933bc2c7383088e1fadc",
+      "blob": "c41c35a55cc847fa0917e98364b6896436d571fe",
       "location": "Stefan–Boltzmanns lag",
       "url": "fy2/kapitel-4/temperaturstralning/",
       "body": "Emittans M=P/A i W/m², arean under svartkroppens spektralkurva. M=σT⁴, σ=5,67·10⁻⁸ W/(m²K⁴), T i K. M₂/M₁=(T₂/T₁)⁴, dubbelt T ger 16 gånger M.",
@@ -7994,7 +7994,7 @@
         "graf"
       ],
       "path": "fy2/kapitel-4/fotoelektrisk-effekt/index.html",
-      "blob": "cdd991470c7c5602126ee31f2c21d798f3dc5b1c",
+      "blob": "b83d703aedf47aee0b9fc6a5131cbaffeda78330",
       "location": "Bromsspänning och graf",
       "url": "fy2/kapitel-4/fotoelektrisk-effekt/",
       "body": "eU_stopp=W_k,max=hf−W_u. U_stopp=(h/e)f−W_u/e. Lutning i U(f)-grafen är h/e, för eU(f) är lutningen h. Bytt metall ändrar utträdesarbete och tröskelfrekvens, inte lutning. Fotonens rörelsemängd p=h/λ.",
@@ -8012,7 +8012,7 @@
         "tröskelfrekvens"
       ],
       "path": "fy2/kapitel-4/fotoelektrisk-effekt/index.html",
-      "blob": "cdd991470c7c5602126ee31f2c21d798f3dc5b1c",
+      "blob": "b83d703aedf47aee0b9fc6a5131cbaffeda78330",
       "location": "Utträdesarbete",
       "url": "fy2/kapitel-4/fotoelektrisk-effekt/",
       "body": "W_u=hf₀. Vid f<f₀ sker ingen emission i idealmodellen oavsett intensitet. Över tröskeln kan ökad intensitet ge fler emitterade elektroner, men höjer inte deras maximala rörelseenergi vid samma f.",
@@ -8067,7 +8067,7 @@
         "förskjutningslag"
       ],
       "path": "fy2/kapitel-4/temperaturstralning/index.html",
-      "blob": "723596fd9e406a82f33e933bc2c7383088e1fadc",
+      "blob": "c41c35a55cc847fa0917e98364b6896436d571fe",
       "location": "Wiens förskjutningslag",
       "url": "fy2/kapitel-4/temperaturstralning/",
       "body": "λ_max T=2,90·10⁻³ mK ⇒ λ_max=2,90·10⁻³ mK/T. λ_max är kurvans maximum, inte längsta utsända våglängden. Dubbelt T i kelvin ger halva λ_max. Normaliserad webbmodell visar toppläge, inte emittans; använd PhET för area.",
@@ -14593,6 +14593,326 @@
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "anchor": "foundation-panel"
+    },
+    {
+      "id": "ma4-pask-trianglar",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Trigonometri i rätvinkliga trianglar",
+      "keywords": [
+        "trigonometri",
+        "sinus",
+        "cosinus",
+        "tangens",
+        "arcus",
+        "rätvinklig triangel"
+      ],
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/index.html",
+      "blob": "4272b1105e6d332bf98b2b42ac1cc1647161947f",
+      "location": "Tre kvoter i en rätvinklig triangel; Arbeta i boken",
+      "url": "ma4/kapitel-1/trigonometri-och-trianglar/",
+      "body": "Tre trigonometriska kvoter kopplar vinkel och sidroller: sin v=motstående katet/hypotenusa, cos v=närliggande katet/hypotenusa och tan v=motstående/närliggande katet. Pythagoras bestämmer hypotenusan från kateter; arcsin, arccos och arctan används när vinkeln söks. Bokarbete s. 10–11: samtliga uppgifter och deluppgifter på båda nivåerna 1102–1105 och 1106–1107. Jafla-exemplen använder egna tal.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma4-pask-enhetscirkeln",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Enhetscirkeln: koordinater och perioder",
+      "keywords": [
+        "enhetscirkel",
+        "sinus",
+        "cosinus",
+        "tangens",
+        "koordinater",
+        "period"
+      ],
+      "path": "ma4/kapitel-1/enhetscirkeln/index.html",
+      "blob": "547bd99560c6489bac40ff4657860e379c0bf713",
+      "location": "Från triangelns sidor till koordinater; Arbeta i boken",
+      "url": "ma4/kapitel-1/enhetscirkeln/",
+      "body": "På enhetscirkeln har punkten vid vinkeln v koordinaterna (cos v,sin v). Sinus och cosinus har perioden 360°; tangens har perioden 180° där cos v≠0. Vinklar med samma slutpunkt skiljer sig med hela varv och intervallvillkor avgör tillåtna heltal n. Bokarbete s. 12–15: gör alla uppgifter på två hela valda nivåer ur 1110–1124.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma4-pask-trig-ekvationer",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Trigonometriska ekvationer och lösningsfamiljer",
+      "keywords": [
+        "trigonometriska ekvationer",
+        "sinus",
+        "cosinus",
+        "tangens",
+        "arcus",
+        "period"
+      ],
+      "path": "ma4/kapitel-1/trigonometriska-ekvationer/index.html",
+      "blob": "ec9bb8d633beefe021a03b7527e2fbad605eb62d",
+      "location": "Sinus · två punkter på samma höjd; Arbeta i boken",
+      "url": "ma4/kapitel-1/trigonometriska-ekvationer/",
+      "body": "Lös trigonometriska grundekvationer med enhetscirkelns skärningar och rätt period. För sinus/cosinus finns två vinklar under ett varv i allmänhet; tangens återkommer efter 180°. När vinkeln är linjär, lös först för hela vinkeln och isolera sedan x, med periodtermen kvar. Bokarbete s. 16–19: samtliga uppgifter på två hela valda nivåer ur 1129–1145.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma4-pask-symmetrier",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Enhetscirkelns symmetrier och exakta värden",
+      "keywords": [
+        "enhetscirkel",
+        "symmetrier",
+        "exakta värden",
+        "sinus",
+        "cosinus",
+        "Pythagoras"
+      ],
+      "path": "ma4/kapitel-1/enhetscirkeln-symmetrier/index.html",
+      "blob": "03ed2e7b8ce4f442d3d078da35bfb22a27840004",
+      "location": "Spegla punkten i x-axeln; Arbeta i boken",
+      "url": "ma4/kapitel-1/enhetscirkeln-symmetrier/",
+      "body": "Speglingar i axlarna, halvvarv och komplementvinklar kopplar koordinater och trigonometriska värden: cos(−v)=cos v, sin(−v)=−sin v och sin(90°−v)=cos v. Pythagoras i 30°–60°–90°- och 45°–45°–90°-trianglar ger exakta värden; kvadranten bestämmer tecknet. Bokarbete s. 20–24: alla uppgifter på två hela valda nivåer ur 1148–1162.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma4-pask-ettan",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Trigonometriska ettan och identiteter",
+      "keywords": [
+        "trigonometriska ettan",
+        "identitet",
+        "sinus",
+        "cosinus",
+        "förenkla"
+      ],
+      "path": "ma4/kapitel-1/trigonometriska-ettan/index.html",
+      "blob": "db68f2c24994c9f66b8eb5b8bba17eae11be1ecb",
+      "location": "Trigonometriska ettan; Arbeta i boken",
+      "url": "ma4/kapitel-1/trigonometriska-ettan/",
+      "body": "Enhetscirkelns radie 1 och Pythagoras ger sin²x+cos²x=1. Identiteter förenklas genom att ersätta sin²x eller cos²x, faktorisera och jämföra leden; kontrollera definieringsvillkor innan division eller förkortning. Tecken på en rot bestäms av kvadranten. Bokarbete s. 25–28: alla uppgifter på två hela valda nivåer ur 1206–1224.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma4-pask-additionsformler",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Additions- och subtraktionsformler",
+      "keywords": [
+        "additionsformler",
+        "subtraktionsformler",
+        "sinus",
+        "cosinus",
+        "exakta värden"
+      ],
+      "path": "ma4/kapitel-1/additions-och-subtraktionsformler/index.html",
+      "blob": "ffa670ef5a4e10e70b96a166328c4cb06e62134f",
+      "location": "Additions- och subtraktionsformler; Socrative; Arbeta i boken",
+      "url": "ma4/kapitel-1/additions-och-subtraktionsformler/",
+      "body": "Additionsformlerna uttrycker sinus och cosinus av u±v med sinus- och cosinusvärden för delvinklarna. Tecknen i cos(u±v) skiljer sig; parenteser behöver hanteras noggrant. Exakta värden för särskilda vinklar används när vinkeln delas upp. Socrative 402 ingår som egen aktivitet utan att dess frågor eller svar kopieras till Jafla. Bokarbete s. 29–32: alla uppgifter på två hela valda nivåer ur 1227–1243.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma4-pask-dubbla-vinkeln",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Formler för dubbla vinkeln",
+      "keywords": [
+        "dubbla vinkeln",
+        "sin2v",
+        "cos2v",
+        "identitet"
+      ],
+      "path": "ma4/kapitel-1/formler-for-dubbla-vinkeln/index.html",
+      "blob": "96bfb90dbcf89ffce50118ab0910d9d2f66887d9",
+      "location": "Formler för dubbla vinkeln; Socrative; Arbeta i boken",
+      "url": "ma4/kapitel-1/formler-for-dubbla-vinkeln/",
+      "body": "Sätt u=v i additionsformlerna: sin 2v=2 sin v cos v och cos 2v=cos²v−sin²v. Med trigonometriska ettan fås också cos 2v=1−2sin²v=2cos²v−1. Välj form efter känt värde och använd kvadranten innan tecknet väljs ur en kvadratrot. Socrative 403 ingår utan att dess frågor eller svar kopieras. Bokarbete s. 33–34: två hela valda nivåer ur 1245–1262.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma4-pask-ekvationer-formler",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Trigonometriska ekvationer och algebraiska metoder",
+      "keywords": [
+        "trigonometriska ekvationer",
+        "nollprodukt",
+        "dubbla vinkeln",
+        "substitution",
+        "lösningsmängd"
+      ],
+      "path": "ma4/kapitel-1/ekvationer-och-formler/index.html",
+      "blob": "971e323e22e2f1a9dd7fb9eb5794c5500325c953",
+      "location": "Ekvationer och formler; Arbeta i boken",
+      "url": "ma4/kapitel-1/ekvationer-och-formler/",
+      "body": "Omskrivning av trigonometriska ekvationer använder nollproduktregeln, dubbelvinkelformler och substitutionen t=sin x eller cos x. Kontrollera divisionens nämnare före division, lös varje faktor separat och pröva om substitutionsrötter ligger inom −1≤t≤1. Behåll alla vinkelfamiljer och använd intervallet sist. Bokarbete s. 35–37: två hela valda nivåer ur 1268–1279.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-pask-talfoljd-intro",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Talföljder: element, mönster och formler",
+      "keywords": [
+        "talföljd",
+        "sluten formel",
+        "rekursion",
+        "Hanoi",
+        "Fibonacci",
+        "aritmetisk"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/inledning/index.html",
+      "blob": "9813865317e5a819ce9ae434732c302b0c8c707d",
+      "location": "Från spel till talföljd; Eget arbete i NOKflex",
+      "url": "ma5/kapitel-2/talfoljder/inledning/",
+      "body": "En talföljd är ordnad och aₙ är dess n:te element. En sluten formel använder n direkt; en rekursiv regel behöver startvärden och tidigare element. En kort inledning kan passa flera regler. I Hanoi flyttas tornet med n−1 brickor två gånger och den största brickan en gång: N₁=1, Nₙ=2Nₙ₋₁+1. NOKflex 2201–2215: samtliga uppgifter på minst tre av fem nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-pask-rekursion",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Rekursionsformler för talföljder",
+      "keywords": [
+        "rekursionsformel",
+        "explicit formel",
+        "Fibonacci",
+        "fakultet",
+        "triangeltal"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/rekursionsformler/index.html",
+      "blob": "5f6c6067042816a57030d48010a2a8afa2f55825",
+      "location": "Explicit och rekursiv formel; Eget arbete i NOKflex",
+      "url": "ma5/kapitel-2/talfoljder/rekursionsformler/",
+      "body": "En rekursionsformel anger startvärde och hur nästa element beräknas ur tidigare element; en explicit/sluten formel räknar elementet direkt från index. Exempel i lektionen omfattar addition, fakultet, triangeltal och Fibonacci med två föregående element. Räkna rekursivt i ordning och behåll angivna startvärden. NOKflex 2216–2234: minst tre hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-pask-aritmetisk",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Aritmetiska talföljder och summor",
+      "keywords": [
+        "aritmetisk talföljd",
+        "differens",
+        "summaformel",
+        "Gauss"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/aritmetiska/index.html",
+      "blob": "f8cf8af901c99ec4d4c46d2ecfdd8c0b5a702ab9",
+      "location": "Konstant differens; Summan av en aritmetisk talföljd",
+      "url": "ma5/kapitel-2/talfoljder/aritmetiska/",
+      "body": "En aritmetisk talföljd har konstant differens d=aₙ₊₁−aₙ. Elementformeln är aₙ=a₁+(n−1)d; från första till n:te elementet finns n−1 steg. Summan av de n första elementen är sₙ=n(a₁+aₙ)/2, motiverad genom att para ihop första och sista termen. NOKflex 2235–2246: minst tre hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-pask-geometrisk",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Geometriska talföljder och summor",
+      "keywords": [
+        "geometrisk talföljd",
+        "kvot",
+        "geometrisk summa",
+        "gränsvärde"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/geometriska/index.html",
+      "blob": "691fae3bad6402f42f437ad3024f80ea7cbdc4f2",
+      "location": "Konstant kvot; Geometrisk summa; Eget arbete i NOKflex",
+      "url": "ma5/kapitel-2/talfoljder/geometriska/",
+      "body": "En geometrisk talföljd har konstant kvot k och aₙ=a₁kⁿ⁻¹. För k≠1 gäller sₙ=a₁(kⁿ−1)/(k−1), eller den likvärdiga formen a₁(1−kⁿ)/(1−k); för k=1 summeras n lika termer. Vid startindex p till q är antalet termer q−p+1. Lektionen visar gränsvärdet för kvoten 1/2. NOKflex 2247–2261: minst tre hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-pask-tillampningar",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Tillämpningar av talföljder",
+      "keywords": [
+        "sparande",
+        "halvering",
+        "annuitetslån",
+        "geometrisk summa",
+        "ränta"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/tillampningar/index.html",
+      "blob": "bb90242d467b623676a74dbf42b7f0a92c22a818",
+      "location": "Sparande; Betalningarnas slutvärde; Eget arbete i NOKflex",
+      "url": "ma5/kapitel-2/talfoljder/tillampningar/",
+      "body": "Geometriska summor modellerar insättningar med ränta och kumulativa mängder vid halvering. En tidslinje visar hur många ränteperioder varje belopp får. För annuitetsmodellen räknas lånets och betalningarnas värde till samma tidpunkt; likställ sedan slutvärdena och lös ut den lika betalningen. NOKflex 2262–2276: minst tre hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-pask-direkta",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Direkta bevis med jämna och udda heltal",
+      "keywords": [
+        "direkt bevis",
+        "jämna tal",
+        "udda tal",
+        "heltal"
+      ],
+      "path": "ma5/kapitel-2/bevis/direkta/index.html",
+      "blob": "089bb36e691d1c4913d968a325bc1575a7c76c88",
+      "location": "Vad gör ett bevis direkt?; Jämna och udda heltal",
+      "url": "ma5/kapitel-2/bevis/direkta/",
+      "body": "Ett direkt bevis utgår från en förutsättning och härleder slutsatsen i logiska steg. Skriv ett godtyckligt jämnt heltal som 2k och ett udda som 2n+1 med heltalsparametrar. Förenkla uttrycket och visa att det får formen 2m eller 2m+1; motivera att parametern är ett heltal och knyt formen till definitionen. NOKflex 2301–2311: minst tre hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-pask-indirekta",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Kontraposition och motsägelsebevis",
+      "keywords": [
+        "indirekt bevis",
+        "kontraposition",
+        "motsägelsebevis",
+        "negation"
+      ],
+      "path": "ma5/kapitel-2/bevis/indirekta/index.html",
+      "blob": "07648f6f7040b63e80e352faf67cc4779d3bb788",
+      "location": "Kontraposition; Motsägelsebevis; roten ur två",
+      "url": "ma5/kapitel-2/bevis/indirekta/",
+      "body": "Kontrapositionen till P⇒Q är ¬Q⇒¬P; visa att negationen av slutsatsen medför negationen av förutsättningen. Vid motsägelsebevis antar du negationen av påståendet och härleder en motsägelse. I beviset om √2 antas ett förkortat bråk; algebra visar att täljare och nämnare båda är jämna, i strid med att bråket är förkortat. NOKflex 2312–2324: minst tre hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-pask-induktion",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Induktionsbevis",
+      "keywords": [
+        "induktionsbevis",
+        "basfall",
+        "induktionsantagande",
+        "induktionssteg",
+        "delbarhet"
+      ],
+      "path": "ma5/kapitel-2/bevis/induktion/index.html",
+      "blob": "af8498a312b77c20bfa6d03d1a5a3a0f479f88c8",
+      "location": "Induktionsprincipen; Exempel 1–3; Eget arbete",
+      "url": "ma5/kapitel-2/bevis/induktion/",
+      "body": "Ett induktionsbevis innehåller basfall för första tillåtna n, antagande för ett godtyckligt p, steg från p till p+1 och en slutsats enligt induktionsprincipen. I rekursion byts aₚ ut mot antagandets uttryck; i en summa läggs nästa term till och den gamla summan ersätts av antagandet; i delbarhetsbevis skrivs nästa uttryck så att antagen delbar del syns. NOKflex 2401–2413: minst tre hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     }
   ],
   "coverage": {
@@ -19878,7 +20198,7 @@
       },
       {
         "path": "fy2/kapitel-4/temperaturstralning/index.html",
-        "blob": "723596fd9e406a82f33e933bc2c7383088e1fadc",
+        "blob": "c41c35a55cc847fa0917e98364b6896436d571fe",
         "locations": [
           {
             "title": "Plancks energikvanta",
@@ -19915,7 +20235,7 @@
       },
       {
         "path": "fy2/kapitel-4/fotoelektrisk-effekt/index.html",
-        "blob": "cdd991470c7c5602126ee31f2c21d798f3dc5b1c",
+        "blob": "b83d703aedf47aee0b9fc6a5131cbaffeda78330",
         "locations": [
           {
             "title": "Utträdesarbete",
@@ -19952,7 +20272,7 @@
       },
       {
         "path": "fy2/kapitel-4/compton-parbildning-annihilation/index.html",
-        "blob": "ce9255316e78608740101b9c4d102e67cd98090e",
+        "blob": "7e7acdde8b408fc68df8bd13a8952ff7f87bf514",
         "locations": [
           {
             "title": "Energibalans",

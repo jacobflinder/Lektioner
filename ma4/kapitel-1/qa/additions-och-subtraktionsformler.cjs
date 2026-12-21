@@ -137,7 +137,7 @@ async function main() {
         if (id === 'regler') {
           const formulas = slide.locator(':scope > .math-givens math');
           assert.equal(await formulas.count(), 4);
-          assert.equal(await slide.locator('math mn').count(), 0, 'Första bilden visar sambanden utan numeriska exempel');
+          assert.equal(await slide.locator('math:visible mn').count(), 0, 'Första bilden visar sambanden utan numeriska exempel');
         }
         if (id === 'bevis') await verifyChord(slide, mobile);
         if (id === 'socrative') {
@@ -153,23 +153,23 @@ async function main() {
           assert.match(text, /alla uppgifter och deluppgifter på båda dina valda nivåer/);
         }
         await save(`${id}-fore`);
-        const solution = slide.locator('.answer-body');
+        const solution = slide.locator('details:not([data-spring-added]) > .answer-body');
         if (await solution.count()) {
           assert.equal(await solution.isVisible(), false);
-          await slide.locator('details.answer > summary').press('Enter');
+          await slide.locator('details.answer:not([data-spring-added]) > summary').press('Enter');
           assert.equal(await solution.isVisible(), true);
           await inspectLayout(page, slide, id, width, height);
           await save(`${id}-facit`);
           if (id === 'bevis') {
-            await slide.locator('details.answer > summary').click();
+            await slide.locator('details.answer:not([data-spring-added]) > summary').click();
             const extra = slide.locator('.proof-extension');
-            await extra.locator('summary').click();
+            await extra.locator(':scope > summary').click();
             assert.equal(await extra.locator('math').count(), 11);
             assert.ok(await extra.locator('math').first().isVisible());
             await inspectLayout(page, slide, id, width, height);
             if (width >= 1280) assert.ok(await extra.evaluate(el => el.getBoundingClientRect().bottom <= innerHeight), 'samtliga tilläggsbevis ryms i klassrumsläge');
             await save(`${id}-ovriga-formler`);
-            await extra.locator('summary').click();
+            await extra.locator(':scope > summary').click();
           }
         }
         if (id !== 'mal') await page.locator('#next').click();

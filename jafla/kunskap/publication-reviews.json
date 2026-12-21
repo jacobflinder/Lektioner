@@ -371,6 +371,191 @@
       ],
       "note": "Repetitionslektionen och kortet granskades mot lärarens problemlösningsunderlag, våg-PDF:er och aktuella Gy25 uppgifter.",
       "coverage": "Täcker metodkopplingen mellan v=fλ, brytning, vägskillnad och interferens samt uppgift 240–242 och 244–247. Inga provfrågor eller provavgränsningar återges."
+    },
+    "ma4/kapitel-1/trigonometri-och-trianglar/index.html": {
+      "kind": "content",
+      "sourceDigest": "eae1e8f30413adfb88d13cb7e6075a4a812c6f5eca2f8ebe43658a70113a8056",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma4.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma4-pask-trianglar"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma4.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Ma4-nivåkrav och hela nivåintervall bevaras. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma4/kapitel-1/enhetscirkeln/index.html": {
+      "kind": "content",
+      "sourceDigest": "a70c4df866a9fd96da119f060b90da4953a9f9aa5e9f0d617ec5891ab11e34ce",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma4.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma4-pask-enhetscirkeln"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma4.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Ma4-nivåkrav och hela nivåintervall bevaras. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma4/kapitel-1/trigonometriska-ekvationer/index.html": {
+      "kind": "content",
+      "sourceDigest": "de3da2fe595b1fe2413e0b6d3f9fd9c2c678c7ba6bdbdd638711c922280b2263",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma4.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma4-pask-trig-ekvationer"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma4.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Ma4-nivåkrav och hela nivåintervall bevaras. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma4/kapitel-1/enhetscirkeln-symmetrier/index.html": {
+      "kind": "content",
+      "sourceDigest": "9fca1bd086d50f58a9cbc774b8abe71a1e86ba6625d2a7f60638a47d9305d3da",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma4.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma4-pask-symmetrier"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma4.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Ma4-nivåkrav och hela nivåintervall bevaras. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma4/kapitel-1/trigonometriska-ettan/index.html": {
+      "kind": "content",
+      "sourceDigest": "0cba70e0b189dae3be0726ff48454d2cab80676a4a02411ae1271122103bed65",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma4.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma4-pask-ettan"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma4.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Ma4-nivåkrav och hela nivåintervall bevaras. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma4/kapitel-1/additions-och-subtraktionsformler/index.html": {
+      "kind": "content",
+      "sourceDigest": "945306ad8f78ff5842df72d053d4ac73b4b75a1b5f353555d9c521a2c0c8310d",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma4.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma4-pask-additionsformler"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma4.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Ma4-nivåkrav och hela nivåintervall bevaras. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma4/kapitel-1/formler-for-dubbla-vinkeln/index.html": {
+      "kind": "content",
+      "sourceDigest": "932a0d9c33445c433afccb62c79e391de5ee1bcf9cfb46aab0c0b97873c6ac77",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma4.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma4-pask-dubbla-vinkeln"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma4.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Ma4-nivåkrav och hela nivåintervall bevaras. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma4/kapitel-1/ekvationer-och-formler/index.html": {
+      "kind": "content",
+      "sourceDigest": "b45d657857212a6672cd7b31ee7e1d6072819f3e8b880c1728422c58350ba5de",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma4.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma4-pask-ekvationer-formler"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma4.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Ma4-nivåkrav och hela nivåintervall bevaras. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma5/kapitel-2/talfoljder/inledning/index.html": {
+      "kind": "content",
+      "sourceDigest": "cd10da27eb0b3ee9f66ad801b673dae248bc0e8648bba4b5b2d8e4f1e6f6a3fa",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma5.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma5-pask-talfoljd-intro"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma5.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Talföljds- och bevismetoder följer lektionens redovisade ordning. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma5/kapitel-2/talfoljder/rekursionsformler/index.html": {
+      "kind": "content",
+      "sourceDigest": "d021894cad601a7dcee4a10edc5311dcbfabeece773a3d96fd7fc7ac8308626c",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma5.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma5-pask-rekursion"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma5.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Talföljds- och bevismetoder följer lektionens redovisade ordning. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma5/kapitel-2/talfoljder/aritmetiska/index.html": {
+      "kind": "content",
+      "sourceDigest": "02a6a75b7197b9bd3bd273f680ab1fc3e40320c1e30ce6e4048ee00eeff35f9e",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma5.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in. Den delade härledningskontrollen kompletterad med Visa hela härledningen; alla fyra ursprungliga matematiska led och deras ordning är oförändrade.",
+      "cardIds": [
+        "ma5-pask-aritmetisk"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma5.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Talföljds- och bevismetoder följer lektionens redovisade ordning. Kortens AI-godkännande är fortfarande väntande. Kontroll av hela härledningen: framåtsteg, Visa hela härledningen och återställning, med fyra oförändrade algebraiska led."
+    },
+    "ma5/kapitel-2/talfoljder/geometriska/index.html": {
+      "kind": "content",
+      "sourceDigest": "69c1621f43794957bed1914511b114bd1e825dd7942e1fbc746487f381acd020",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma5.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in. Den delade härledningskontrollen kompletterad med Visa hela härledningen; alla fem ursprungliga matematiska led och deras ordning är oförändrade.",
+      "cardIds": [
+        "ma5-pask-geometrisk"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma5.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Talföljds- och bevismetoder följer lektionens redovisade ordning. Kortens AI-godkännande är fortfarande väntande. Kontroll av hela härledningen: framåtsteg, Visa hela härledningen och återställning, med fem oförändrade algebraiska led."
+    },
+    "ma5/kapitel-2/talfoljder/tillampningar/index.html": {
+      "kind": "content",
+      "sourceDigest": "fb42246370fb7c953690b18ec6be2dd375234109f631463a16d7eafaf2e978d0",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma5.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma5-pask-tillampningar"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma5.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Talföljds- och bevismetoder följer lektionens redovisade ordning. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma5/kapitel-2/bevis/direkta/index.html": {
+      "kind": "content",
+      "sourceDigest": "36b1846c583d60c914127c97d6d91d7d1f04ae71a2b6adfb32c3e3adbf119c8e",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma5.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma5-pask-direkta"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma5.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Talföljds- och bevismetoder följer lektionens redovisade ordning. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma5/kapitel-2/bevis/indirekta/index.html": {
+      "kind": "content",
+      "sourceDigest": "de0c3378d9f7c67a850a930f9402b5fdfac916390003dcf34b8e1db25091cb3c",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma5.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma5-pask-indirekta"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma5.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Talföljds- och bevismetoder följer lektionens redovisade ordning. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma5/kapitel-2/bevis/induktion/index.html": {
+      "kind": "content",
+      "sourceDigest": "d93ad885dfedf94e40cf7932146afcf300de2778214b7752f31dc9bf56104287",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-ma5.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "ma5-pask-induktion"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-ma5.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Talföljds- och bevismetoder följer lektionens redovisade ordning. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "fy2/kapitel-4/temperaturstralning/index.html": {
+      "kind": "content",
+      "sourceDigest": "82eb3cdfe5424201096f7acf122ecd21361d94e02664a3c37a17691bbb0c6992",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-fy2.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "fy2-blackbody",
+        "fy2-blackbody-book",
+        "fy2-stefan",
+        "fy2-wien"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-fy2.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Fysikens modeller, figurer och samband bevaras; Socrative och slutkontroll skyddas. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "fy2/kapitel-4/fotoelektrisk-effekt/index.html": {
+      "kind": "content",
+      "sourceDigest": "278adfd273977a00f85696ecf6fd46b7cb40e6b899181c3134aed6d6e5e65a44",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-fy2.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in. Tröskelmodellen granskad mot den delade fysikmodellen: 619 nm ligger över modellens bindningsenergi, 620 nm är precis på idealiserad tröskel och 621 nm under. Inmatning, energi, rörelseenergi och figurens elektronmarkör kontrolleras tillsammans.",
+      "cardIds": [
+        "fy2-photo-book",
+        "fy2-photoenergy",
+        "fy2-stopping",
+        "fy2-threshold"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-fy2.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Fysikens modeller, figurer och samband bevaras; Socrative och slutkontroll skyddas. Kortens AI-godkännande är fortfarande väntande. Närliggande tröskelfall 619/620/621 nm verifierade; samma energi- och fotoemissionsvillkor används i återkoppling och figur."
+    },
+    "fy2/kapitel-4/compton-parbildning-annihilation/index.html": {
+      "kind": "content",
+      "sourceDigest": "a7258ac614d40b090ee14cb97631db6503307ba0f027d7159314a4e392736d23",
+      "note": "Innehållet granskades mot aktuell lektionsbild och ändringskarta granskning/vecka10-12-fy2.md. Bildbundna Jafla-frågor följer samma metod; bok- och bedömningsfacit har inte lagts in.",
+      "cardIds": [
+        "fy2-compton",
+        "fy2-compton-book",
+        "fy2-pair"
+      ],
+      "coverage": "Källkarta granskning/vecka10-12-fy2.md; en Jafla-fråga och tre lösningssteg per aktuell bild, med egna tal i bokstödet. Fysikens modeller, figurer och samband bevaras; Socrative och slutkontroll skyddas. Kortens AI-godkännande är fortfarande väntande."
+    },
+    "ma4/kapitel-4/polar-multiplikation-division/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "0744ccdf0585714c7afa9306f62511a5c050c5a6a8292c431b97578825c77714",
+      "cardIds": [],
+      "note": "Endast mobil CSS justerad på egen-arbete-bilden: innehållet får använda tillgänglig bredd utan att krympa MathML under 480 px. Lektionens text, matematik, exempel och ordningsföljd är oförändrade."
     }
   },
   "shared": {
@@ -439,6 +624,68 @@
       "reviewedLessons": [
         "fy2/kapitel-1/vertikalt-och-horisontellt-kast/index.html"
       ]
+    },
+    "fy2/kapitel-4/qa/concept-browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "9f4996149ba4199261feb5553ccab9f707602aa79b2ba4098d466bf58d55f4e2",
+      "note": "Endast webbläsarkontroller ändrade: fotoeffektens 619, 620 och 621 nm kontrolleras på vardera sidan om den idealiserade tröskeln. Lektion och modell påverkas inte av testfilen."
+    },
+    "ma4/kapitel-1/qa/additions-och-subtraktionsformler.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "32a32a3ca1fa3e8632dfd1c5880d7779a473480292edde82a6e9721761847495",
+      "note": "Testselektorerna riktas mot ordinarie lösningsblock när Jafla har egna tilläggsblock. Assertions för originallektionens fyra samband, lösningar och tilläggsbevis bevaras."
+    },
+    "ma4/kapitel-1/qa/ekvationer-och-formler.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "0fa50b16182b1ad842470a45da27b559792b74be17c645d51ac911412d096b94",
+      "note": "Testselektorerna riktas mot ordinarie lektionslösning och den ursprungliga faktoriseringens figur. Ämnessida och elevinnehåll är oförändrade."
+    },
+    "ma4/kapitel-1/qa/enhetscirkeln.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "953a5725c6c48d8529ea9199714fe2a458d1ce81affcc054eb1bbd0f0c87ebc8",
+      "note": "Testselektorerna avgränsas till ordinarie lektionslösning när Jafla-stöd finns på samma sida. Kontrollerna för vinkelvarv, intervall och återställning bevaras."
+    },
+    "ma4/kapitel-1/qa/formler-for-dubbla-vinkeln.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "94ca8e105fc8f2563fde125961136c6cc6ffc56f010cccf3233ecd5f6a37f3d5",
+      "note": "Testselektorerna avgränsas till ordinarie lösningsblock. Kontrollerna för kvadrantval, formel och återställning bevaras; ingen elevsida ändras."
+    },
+    "ma4/kapitel-1/qa/trigonometri-och-trianglar.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "cdd0d7c1ba665fb8113710c38f5fcc589ba3afbe7eb568be82fb93c6aff5724f",
+      "note": "Testselektorerna avgränsas till den ordinarie lösningen så att extra Jafla-detaljer inte blandas in. Testet fortsätter kontrollera triangelvärden, lösning och layout."
+    },
+    "ma4/kapitel-1/qa/trigonometriska-ekvationer.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "d189dfdbb7c8807c6b90a8c51f0b6d0f42ac96d4351df686b6cc94f829387cae",
+      "note": "Testselektorerna riktas mot ordinarie lösningsblock och bokarbete trots Jafla-tillägg. Tester av återkoppling, figurer, perioder och uppgiftsintervall bevaras."
+    },
+    "ma4/kapitel-1/qa/trigonometriska-ettan.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "decd49fa27864135045b8ca085e5baafca236495ba12dc6ff6a59ab50d6c5815",
+      "note": "Navigationsprovet följer nu den faktiska ordningen där målsidan är sist och kontrollerar att framåtknappen stängs där. Testet verifierar även korslänken till avslutningen; ingen lektionsfil ändras."
+    },
+    "ma5/kapitel-2/talfoljder/qa/browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "42a5cf0a8ca18244252d5dbb0052dce194c807146ef7e618ae236f368969eacb",
+      "note": "Endast Browser-QA för Ma5 talföljder. Väntar in att lektionsnavigationen stabiliseras och kontrollerar sedan att exakt rätt bild visas; påverkar inte elevmaterial, Jafla-kort eller publicerade lektionsresurser."
+    },
+    "fy2/kapitel-4/_shared/models.js": {
+      "kind": "content",
+      "sourceDigest": "b9f2d992cbb5094b89576feafdfea9111667675ee757253350aaaf47ea29bbc6",
+      "affectedLessons": [
+        "fy2/kapitel-4/fotoelektrisk-effekt/index.html"
+      ],
+      "note": "Innehållspåverkande rättelse i den befintliga fotoelektriska modellen. Visad energi och rörelseenergi får tre decimaler endast nära 620 nm; 619, 620 och 621 nm ger skilda, korrekta fall. Figuren markerar fotoelektron vid och över idealiserad tröskel; 620 nm anges som precis vid tröskeln. Övriga modellgrenar och lektionssidor påverkas inte."
+    },
+    "ma5/kapitel-2/talfoljder/talföljder.js": {
+      "kind": "content",
+      "sourceDigest": "873575bcf3866e71762aee4c936fab4e547c4e35f53249641cfce8b3a8adc451",
+      "affectedLessons": [
+        "ma5/kapitel-2/talfoljder/aritmetiska/index.html",
+        "ma5/kapitel-2/talfoljder/geometriska/index.html"
+      ],
+      "note": "Innehållspåverkande stöd för de två härledningarna av summaformler. Befintliga steg visas ett i taget; knappen Visa hela härledningen öppnar samtliga led, återställningen börjar om och knapparna spärras vid slutet. Matematiska led och ordningsföljd ändras inte."
     }
   },
   "exclusions": {

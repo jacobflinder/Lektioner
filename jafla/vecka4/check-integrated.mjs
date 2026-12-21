@@ -5,19 +5,22 @@ try{
  const lessons=Object.entries(JSON.parse(fs.readFileSync(new URL('./support-map.json',import.meta.url)))).map(([id,slides])=>({id,path:slides[0].sourcePath,slides}));let count=0;
  for(const l of lessons){
   await p.goto(origin+'/'+l.path);await p.locator('#j15-open').click();
-  const panel=p.frameLocator('#j15-dialog>iframe');await panel.locator('#context').filter({hasText:'Bild 1'}).waitFor();
+  const panel=p.frameLocator('#j15-dialog>iframe');await panel.locator('#context').filter({hasText:'Bild 1 · '+l.slides[0].title}).waitFor();
+  const face=async expected=>{const avatar=panel.locator('header img');assert.match(await avatar.getAttribute('src'),new RegExp('pose-'+expected+'\\.jpg$'),'avatar pose '+l.id+' '+expected);assert.ok(await avatar.evaluate(async img=>{if(!img.complete)await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('avatar image load timeout')),10000);img.addEventListener('load',()=>{clearTimeout(timer);resolve()}, {once:true});img.addEventListener('error',()=>{clearTimeout(timer);reject(new Error('avatar image failed to load'))}, {once:true})});if(typeof img.decode==='function')await img.decode();return img.complete&&img.naturalWidth>0}),'avatar image loaded '+l.id+' '+expected)};
+  await face(0);
   assert.equal(await panel.locator('[data-mode]').count(),8);
-  await panel.getByRole('button',{name:'Förklara bilden',exact:true}).click();assert.ok((await panel.locator('#response').textContent()).length>100);
-  await panel.getByRole('button',{name:'Egen uppgift',exact:true}).click();
+  await panel.getByRole('button',{name:'Förklara bilden',exact:true}).click();await face(1);assert.ok((await panel.locator('#response').textContent()).length>100);
+  await panel.getByRole('button',{name:'Egen uppgift',exact:true}).click();await face(2);
   const frames=await panel.locator('#practice-host .practice-view:not([hidden]) iframe').count();
   if(frames){const practice=panel.frameLocator('#practice-host .practice-view:not([hidden]) iframe');await practice.locator('#prompt').waitFor();console.log(l.id,await practice.locator('#prompt').textContent());}
   for(let i=0;i<l.slides.length;i++){
-   if(await p.locator('#jump').count())await p.locator('#jump').selectOption({index:i});else if(i>0)await p.locator('#next').click();
+   if(i>0){if(await p.locator('#jump').count())await p.locator('#jump').selectOption({index:i});else await p.locator('#next').click();}
    await p.waitForTimeout(35);await panel.locator('#context').filter({hasText:'Bild '+(i+1)+' ·'}).waitFor();
+   await face(i===0?2:0);
    if(i>0)assert.equal(await panel.locator('#practice-host .practice-view:not([hidden]) iframe').count(),0,'old exercise removed on navigation');
    const protectedSlide=l.slides[i].protected;await panel.locator('#guard').waitFor({state:protectedSlide?'visible':'hidden'});
-   if(protectedSlide){assert.ok(await panel.locator('[data-mode=practice]').isDisabled());await panel.locator('[data-mode=summary]').click();assert.equal(await panel.locator('#practice-host .practice-view:not([hidden]) iframe').count(),0)}
-   else {await panel.locator('[data-mode=explain]').click();assert.ok((await panel.locator('#response').textContent()).length>80)}
+   if(protectedSlide){assert.ok(await panel.locator('[data-mode=practice]').isDisabled());await panel.locator('[data-mode=summary]').click();await face(1);assert.equal(await panel.locator('#practice-host .practice-view:not([hidden]) iframe').count(),0)}
+   else {await panel.locator('[data-mode=explain]').click();await face(1);assert.ok((await panel.locator('#response').textContent()).length>80)}
    count++;
   }
   await panel.locator('#close').click();await p.locator('#j15-dialog').waitFor({state:'hidden'});

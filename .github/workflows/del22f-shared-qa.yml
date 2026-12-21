@@ -9,6 +9,12 @@ on:
       - '.github/workflows/del22f-shared-qa.yml'
   pull_request:
     paths:
+      - 'fy2/kapitel-4/temperaturstralning/**'
+      - 'fy2/kapitel-4/fotoelektrisk-effekt/**'
+      - 'fy2/kapitel-4/compton-parbildning-annihilation/**'
+      - 'granskning/vecka10-12-fy2-edits.json'
+      - 'fy2/kapitel-4/_shared/**'
+      - 'granskning/vecka10-12-fy2-model-edits.json'
       - 'fy2/kapitel-4/brytningslagen/**'
       - '.github/qa/del22f-shared.cjs'
       - 'granskning/vecka06-08-edits.json'

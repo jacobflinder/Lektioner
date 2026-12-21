@@ -5,3 +5,9 @@
 #j15-open{margin-block:-2px}
 
 #j15-open[data-jafla-source-help]{flex:0 0 auto}@media(max-width:600px){#j15-open[data-jafla-source-help]{width:48px;min-width:48px;padding:2px;gap:0;justify-content:center;font-size:0;line-height:0}#j15-open[data-jafla-source-help] img{width:36px;height:36px}}
+/* Keep stale-source status readable without pushing the mobile page wider. */
+@media(max-width:600px){
+  header:has(> #j15-open[data-jafla-source-help]),
+  .lesson-header .wrap:has(> #j15-open[data-jafla-source-help]){flex-wrap:wrap}
+  #j15-open[data-jafla-source-help]+#j15-source-status:not(.j15-checking){flex:0 0 100%;width:100%;max-width:100%;min-width:0;margin:.15rem 0;overflow-wrap:anywhere;line-height:1.3}
+}

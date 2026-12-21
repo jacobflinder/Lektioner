@@ -4,6 +4,11 @@ on:
     paths:
       - 'ma5/kapitel-2/talfoljder/**'
       - '.github/workflows/ma5-talfoljder-browser-qa.yml'
+  pull_request:
+    paths:
+      - 'ma5/kapitel-2/talfoljder/**'
+      - 'ma5/planering/**'
+      - '.github/workflows/ma5-talfoljder-browser-qa.yml'
   workflow_dispatch:
 permissions:
   contents: read
