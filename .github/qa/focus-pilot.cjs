@@ -66,6 +66,7 @@ async function navigate(page,index){const j=page.locator('#jump');assert.ok(awai
     }
     await button(page,'pf-all');assert.equal(await slide(page).locator('[data-pf-block][data-pf-active="false"]:visible').count(),0);
     assert.deepEqual(await hiddenState(page),hiddenBefore,'Visa alla must not reveal hidden content');
+    // Close the focus panel before clicking lesson content underneath it.
     await button(page,'pf-none');assert.equal(await active(page).count(),0);await closePanel(page);
     if(await page.locator('script[data-start-bridge-ht]').count()){
       const recall=slide(page).locator('.lesson-start-bridge-recall');
