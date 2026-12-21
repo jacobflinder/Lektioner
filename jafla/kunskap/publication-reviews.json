@@ -808,8 +808,8 @@
     },
     "fy2/kapitel-1/qa/centralrorelse-browser.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "024b69e60fea8361469bfd11c0f38c92a0f5d432a56bd548d0d1e85cfada6460",
-      "note": "Endast kapitel-1-browserkontroll. Nya assertions täcker apans släpp, fallrörelse och återställning; ingen elevtext eller beräkning kommer från testfilen."
+      "sourceDigest": "4257920eb0ce7e3a9bd504acfc2c818cf7d185e3078d6ae9e119dc372f98497f",
+      "note": "Regression check now verifies the added first slide question and hidden recall; lesson method and content remain source-bound."
     },
     "fy2/kapitel-1/vertikalt-och-horisontellt-kast/fallmodell.css": {
       "kind": "technical-only",
@@ -888,6 +888,11 @@
         "ma5/kapitel-2/talfoljder/geometriska/index.html"
       ],
       "note": "Innehållspåverkande stöd för de två härledningarna av summaformler. Befintliga steg visas ett i taget; knappen Visa hela härledningen öppnar samtliga led, återställningen börjar om och knapparna spärras vid slutet. Matematiska led och ordningsföljd ändras inte."
+    },
+    "ma4/kapitel-2/qa/verify-lesson.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "3ff814424da253cda38a80cd01c86e5d4c97b9ad1c421b775baaf2dd46c93200",
+      "note": "QA helper now checks the new shared goals slide and exercises the existing lesson controls; lesson source content is unchanged."
     }
   },
   "exclusions": {
