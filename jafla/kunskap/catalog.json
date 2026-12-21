@@ -3,14 +3,14 @@
   "sourceCommit": "62729ff0af2bb261a217157a42fa17f05ac55dd7",
   "scope": "Navigation metadata from technical register and five plans; no lesson or assessment bodies.",
   "sources": {
-    "granskning/fokuslage-register.md": "4fd3c8c1335612544a25c672d4f5d26448bd4094",
+    "granskning/fokuslage-register.md": "5e953b65862038671b6b0f2414154c171d0adee4",
     "fy1/planering/index.html": "1a36b22843c441748f6ff117219eb815da1d0df4",
     "fy2/planering/index.html": "1beb688153dbf138fa18452ce5dc02ceda15dce2",
     "mato1c/planering/index.html": "7a7aea9abd208481c5e89463a73bf0599730589d",
     "ma4/planering/index.html": "0a762d4a8b389932a683daf6c463404555e532cb",
     "ma5/planering/index.html": "ef4b5269e0e5438a71629d3448e6b3382ef64ab2"
   },
-  "registerCount": 234,
+  "registerCount": 238,
   "excludedAssessmentPaths": 6,
   "lessons": [
     {
@@ -560,6 +560,42 @@
       "titleStatus": "planering",
       "path": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html",
       "url": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Gravitation och Keplers lagar fortsätter",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-1/gravitation-och-keplers-lagar-fortsatter/index.html",
+      "url": "fy2/kapitel-1/gravitation-och-keplers-lagar-fortsatter/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Gravitation och Keplers lagar",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-1/gravitation-och-keplers-lagar/index.html",
+      "url": "fy2/kapitel-1/gravitation-och-keplers-lagar/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Snett kast",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-1/snett-kast/index.html",
+      "url": "fy2/kapitel-1/snett-kast/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Gemensam laboration",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-1/traffa-hinken/index.html",
+      "url": "fy2/kapitel-1/traffa-hinken/",
       "source": "fy2/planering/index.html"
     },
     {

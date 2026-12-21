@@ -18,7 +18,7 @@ fs.mkdirSync(output,{recursive:true});
    page.on('pageerror',e=>problems.push('Javascript: '+e.message));
    page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:8123/'))problems.push('Extern resurs: '+r.url())});
    try{
-    const res=await page.goto(base+slug+'/',{waitUntil:'networkidle'});
+    const res=await page.goto(base+slug+'/',{waitUntil:'load'});
     assert.equal(res.status(),200);
     assert.ok(await page.locator('script[src*="math-solutions.js"]').count(),'Lektionen laddar egna korrekturlästa lösningar');
     assert.ok(await page.locator('.slide .math[data-math-presentation="true"] math').count()>=12,'Grundformler och mellanled är satta med MathML');

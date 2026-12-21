@@ -11,7 +11,7 @@ try{for(const [w,h] of [[390,844],[768,900],[1280,800],[1920,1080]]){
 const page=await browser.newPage({viewport:{width:w,height:h}}),errs=[],external=[];
 page.on('pageerror',e=>errs.push(e.message));
 page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1'))external.push(r.url())});
-ok((await page.goto(url,{waitUntil:'networkidle'})).status()===200,'loaded '+w);
+ok((await page.goto(url,{waitUntil:'load'})).status()===200,'loaded '+w);
 const ids=await page.locator('.slide').evaluateAll(es=>es.map(e=>e.id));
 ok(JSON.stringify(ids)===JSON.stringify(slides),'all 8 original slides '+w);
 const go=async n=>{await page.selectOption('#jump',String(n));ok(await page.locator('.slide.active').getAttribute('id')===slides[n],'slide '+n+' at '+w)};

@@ -58,7 +58,7 @@ async function gap(page,selector,min=2){
   assert.deepEqual(clipped,[],'Oläslig MathML-rad i '+label);
  };
  try{
-  const response=await page.goto(URL,{waitUntil:'networkidle',timeout:30000});assert.equal(response.status(),200);
+  const response=await page.goto(URL,{waitUntil:'load',timeout:30000});assert.equal(response.status(),200);
   assert.equal(await page.locator('.u-step').count(),6,'Sex oförändrade didaktiska steg');
   assert.equal(await page.locator('.unit-math-block math').count(),12,'Tolv matematiska påståenden som semantisk MathML');
   assert.equal(await page.locator('[data-tab]').count(),4,'Fyra ursprungliga lärvägar');

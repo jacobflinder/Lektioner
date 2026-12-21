@@ -1,0 +1,79 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {chromium,webkit} from 'playwright';
+
+const origin=process.env.JAFLA_V4_ORIGIN||'http://127.0.0.1:8874';
+const engine=process.env.ENGINE==='webkit'?webkit:chromium;
+const manifest=JSON.parse(fs.readFileSync(new URL('./live-source-versions.json',import.meta.url)));
+const routes=Object.entries(manifest).filter(([id])=>id.startsWith('live-ht-')).map(([id,files])=>{
+ const index=files.find(file=>file.path.endsWith('/index.html'))?.path;
+ assert.ok(index,'Missing HT entry page for '+id);
+ return {id,path:index.replace(/\/index\.html$/u,'')};
+}).sort((a,b)=>a.path.localeCompare(b.path));
+assert.equal(routes.length,51,'Every newly connected HT route must get a browser check');
+
+const browser=await engine.launch();
+const page=await browser.newPage({viewport:{width:390,height:844}});
+const errors=[];
+page.on('pageerror',error=>errors.push(error.stack||String(error)));
+let checks=0;
+try{
+ for(const width of [390,1280]){
+  await page.setViewportSize({width,height:width===390?844:800});
+  for(const route of routes){
+   await page.goto(origin+'/'+route.path+'/',{waitUntil:'domcontentloaded'});
+   await page.waitForFunction(()=>{const button=document.querySelector('#j15-open');return button&&!button.disabled&&!document.querySelector('#j15-source-status')},null,{timeout:15000});
+   if(await page.locator('script[data-start-bridge-ht]').count()){
+    const bridge=page.locator('.lesson-start-bridge');
+    await bridge.waitFor({state:'visible'});
+    assert.ok((await bridge.textContent()).includes('Visa återblicken från'),'Missing previous-lesson recall for '+route.path);
+    assert.equal(await bridge.locator('details').evaluate(element=>element.open),false,'Recall should stay closed until requested');
+   }
+   await page.locator('#j15-open').click();
+   const panel=page.frameLocator('#j15-dialog>iframe');
+   await panel.locator('#slide-questions button').first().waitFor({state:'visible'});
+   const context=await panel.locator('#context').textContent();
+   assert.match(context,/Bild 1 ·/,'Jafla context did not follow the first lesson image for '+route.path);
+   const activeMath=await page.evaluate(()=>{
+    const slide=document.querySelector('.slide.active')||Array.from(document.querySelectorAll('.slide')).find(el=>!el.hidden&&getComputedStyle(el).display!=='none');
+    if(!slide)return false;
+    const scopes=[slide];for(const frame of slide.querySelectorAll('iframe'))try{if(frame.contentDocument?.body)scopes.push(frame.contentDocument.body)}catch{}
+    return scopes.some(scope=>Array.from(scope.querySelectorAll('math')).some(node=>{
+     const box=node.getBoundingClientRect(),style=getComputedStyle(node);
+     return box.width>0&&box.height>0&&style.display!=='none'&&style.visibility!=='hidden'&&!node.closest('[hidden],[aria-hidden="true"],details:not([open]),.answer,.solution,.teacher-notes,.teacher-only,[data-jafla-protected]');
+    }));
+   });
+   const fixed=panel.locator('#slide-questions button').first();
+   await fixed.click();
+   const explanation=panel.locator('.jafla-source-explanation');
+   await explanation.waitFor({state:'visible'});
+   const attempt=explanation.locator('textarea').first();
+   const reveal=explanation.locator('button[type="button"]');
+   assert.ok(await attempt.isVisible(),'The learner needs an attempt field for '+route.path);
+   assert.equal(await reveal.isDisabled(),true,'Steps must wait for an attempt on '+route.path);
+   await attempt.fill('Jag markerar det som är givet och väljer ett samband.');
+   assert.equal(await reveal.isDisabled(),false,'A written attempt should unlock step one on '+route.path);
+   let shown=0;
+   for(let i=0;i<8;i++){
+    let disabled;
+    try{disabled=await reveal.isDisabled({timeout:5000})}catch(error){
+     console.error('HT staged-help diagnostic',JSON.stringify({route:route.path,width,context:await panel.locator('#context').textContent().catch(()=>null),questionButtons:await panel.locator('#slide-questions button').allTextContents().catch(()=>[]),message:await panel.locator('#message').textContent().then(text=>text?.slice(0,600)).catch(()=>null),messageButtons:await panel.locator('#message button').allTextContents().catch(()=>[]),revealCount:await reveal.count().catch(()=>null)}));
+     throw error;
+    }
+    if(disabled)break;
+    await reveal.click();shown++;
+    assert.equal(await explanation.locator('.stages p').count(),shown,'One explanation step should appear at a time for '+route.path);
+   }
+   assert.ok(shown>=4,'At least four explanation stages should be available for '+route.path);
+   assert.equal(await reveal.isDisabled(),true,'Every explanation stage should stop after the final step for '+route.path);
+   if(activeMath)assert.ok(await explanation.locator('.stages .math-lines math').count()>0,'Visible lesson MathML should appear in staged help for '+route.path);
+   const figure=panel.locator('#source-figure img').first();
+   await figure.waitFor({state:'visible'});
+   assert.ok(await figure.evaluate(async image=>{if(typeof image.decode==='function')await image.decode();return image.complete&&image.naturalWidth>0}),'The current lesson figure should render for '+route.path);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Jafla should fit viewport width '+width+' on '+route.path);
+   checks++;
+  }
+ }
+ assert.deepEqual(errors,[]);
+ console.log('PASS',checks,'HT live-source browser checks across 51 lesson routes at 390 px and 1280 px; staged help, MathML, source figures and start recalls verified where present.');
+}finally{await browser.close()}

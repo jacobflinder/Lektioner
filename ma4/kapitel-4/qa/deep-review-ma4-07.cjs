@@ -60,7 +60,7 @@ assert.throws(()=>div(a,{x:0,y:0}),RangeError,'Division med noll förbjuden');
   near(Math.atan2(dy,dx)*180/Math.PI,expectedAngle,1e-6);
  };
  try{
-  const resp=await page.goto(URL,{waitUntil:'networkidle',timeout:30000});
+  const resp=await page.goto(URL,{waitUntil:'load',timeout:30000});
   assert.equal(resp.status(),200);
   assert.deepEqual(await page.locator('.slide').evaluateAll(es=>es.map(e=>e.id)),order,'Sju oförändrade lektionsbilder');
   assert.equal(await page.locator('#jump option').count(),7,'Alla sju navigeringspunkter');

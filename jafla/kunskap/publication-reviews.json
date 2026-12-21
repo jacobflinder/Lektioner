@@ -335,7 +335,7 @@
     },
     "fy2/kapitel-1/vertikalt-och-horisontellt-kast/index.html": {
       "kind": "content",
-      "sourceDigest": "415fd35d6a8ee3800e5d318888dd37da7ecddd1bc6fda7f9c78bc09e6097db88",
+      "sourceDigest": "a15162bd1d3eeb197e088c9e62353b4c1afac403a3dc3eb77ceb4f96d257e971",
       "cardIds": [
         "fy2-fallande-apa",
         "fy2-horizontal-kast",
@@ -758,6 +758,542 @@
       ],
       "note": "K05: öppningsfråga/återblick och mål kontrollerade mot webblektionen; avslutningen knyter målen till uppgifter. Befintliga Jafla-kort är bevarade; ingen AI-attest.",
       "coverage": "Underlag: lektionens KALLKARTA.md samt befintlig webblektion. K05 granskar startfråga, klickbar återblick, mål och avslutande uppgiftskoppling; befintliga Jafla-kort och innehåll bevaras."
+    },
+    "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/index.html": {
+      "kind": "content",
+      "sourceDigest": "f216a41b599e6c946ba4a6b6fa02c2e0a40d145e8fb2bee78e73ee9ca4ec3d7b",
+      "cardIds": [
+        "fy1-energy-lab-bag-error",
+        "fy1-energy-lab-bag-mass",
+        "fy1-energy-lab-bag-measure",
+        "fy1-energy-lab-collision-method",
+        "fy1-energy-lab-momentum-report",
+        "ht26-fy1-impuls"
+      ],
+      "coverage": "Startfråga kopplar till Elastiska och oelastiska stötar. Jafla-kort: Bestäm påsens massa med rörelsemängd. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "fy1/kapitel-6/arkimedes-princip/index.html": {
+      "kind": "content",
+      "sourceDigest": "84c4ca82485d5441b622c6e7877118c6d18c3857dfe78c8801446428e42cb6c8",
+      "cardIds": [
+        "fy1-thermal-buoyancy-book",
+        "fy1-thermal-buoyancy-demo",
+        "fy1-thermal-buoyancy-derivation",
+        "fy1-thermal-buoyancy-equilibrium",
+        "fy1-thermal-buoyancy-hull",
+        "ht26-fy1-arkimedes"
+      ],
+      "coverage": "Startfråga kopplar till Tryck. Jafla-kort: Lyftkraft från undanträngd vätska. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "fy1/kapitel-6/extra-tryck-och-gaser/index.html": {
+      "kind": "content",
+      "sourceDigest": "afc8989dd3f2a63417b52be9d51a69704d88f8ca9b39c0334554c389d360a893",
+      "cardIds": [
+        "fy1-thermal-pressure-extra-book",
+        "fy1-thermal-pressure-gas-link",
+        "fy1-thermal-pressure-lab",
+        "fy1-thermal-pressure-slope",
+        "ht26-fy1-extra-tryck"
+      ],
+      "coverage": "Startfråga kopplar till Ideala gaslagen. Jafla-kort: Läs tryckgrafen och skilj på tryckslag. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "fy1/kapitel-6/ideala-gaslagen/index.html": {
+      "kind": "content",
+      "sourceDigest": "12be43b85c387460d6730e385b5ff8c1f12dd689776e1e4f83f6df4f84bc2822",
+      "cardIds": [
+        "fy1-thermal-gas-book",
+        "fy1-thermal-gas-boyle",
+        "fy1-thermal-gas-constraints",
+        "fy1-thermal-gas-kelvin",
+        "fy1-thermal-gas-model",
+        "fy1-thermal-gas-pressure-volume",
+        "ht26-fy1-idealgas"
+      ],
+      "coverage": "Startfråga kopplar till Arkimedes princip. Jafla-kort: Använd ideala gaslagen med rätt tryck och temperatur. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "fy1/kapitel-6/tryck/index.html": {
+      "kind": "content",
+      "sourceDigest": "1ba822893c87d6576d40d2b53694db188a08f32859347088e3eb37cf13260f3b",
+      "cardIds": [
+        "fy1-thermal-barometer",
+        "fy1-thermal-hydraulics",
+        "fy1-thermal-hydrostatic",
+        "fy1-thermal-pressure",
+        "fy1-thermal-pressure-book",
+        "ht26-fy1-tryck"
+      ],
+      "coverage": "Startfråga kopplar till Laboration – impuls och rörelsemängd. Jafla-kort: Tryck från kraft, area och djup. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "fy1/kapitel-7/laboration-specifik-varmekapacitet/index.html": {
+      "kind": "content",
+      "sourceDigest": "68e55c62aa9df2f6adee069e67cf25160f3944de6c3d3239fde7b8ebf5000459",
+      "cardIds": [
+        "fy1-thermal-calorimetry-derive",
+        "fy1-thermal-calorimetry-errors",
+        "fy1-thermal-calorimetry-report",
+        "fy1-thermal-calorimetry-setup",
+        "ht26-fy1-varmekapacitet"
+      ],
+      "coverage": "Startfråga kopplar till Smälta och stelna. Jafla-kort: Bestäm värmekapacitet från temperaturgrafens lutning. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "fy1/kapitel-7/repetition-tryck-och-varme/index.html": {
+      "kind": "content",
+      "sourceDigest": "7b492bedd96e7a78caf3d9ed94663d9816565013a925e63e658786a69adcd6f6",
+      "cardIds": [
+        "fy1-thermal-repeat-condensation",
+        "fy1-thermal-repeat-gas-buoyancy",
+        "fy1-thermal-repeat-heating-curve",
+        "fy1-thermal-repeat-pressure",
+        "fy1-thermal-repeat-pressure-heat-book",
+        "ht26-fy1-repetition-tryck-varme"
+      ],
+      "coverage": "Startfråga kopplar till Laborationsuppgifter och labbrapport. Jafla-kort: Knyt ihop tryck, uppvärmning och fasövergångar. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "fy1/kapitel-7/smalta-och-stelna/index.html": {
+      "kind": "content",
+      "sourceDigest": "4c539fda52ab2b2c7e1446aa66df6abae903fca16b14058459ccff7cb40c4bf1",
+      "cardIds": [
+        "fy1-thermal-phase-balance",
+        "fy1-thermal-phase-book",
+        "fy1-thermal-phase-curve",
+        "fy1-thermal-phase-energy",
+        "fy1-thermal-phase-three-steps",
+        "ht26-fy1-smalta-stelna"
+      ],
+      "coverage": "Startfråga kopplar till Värme och temperatur 1. Jafla-kort: Följ energin när is smälter i saft. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "fy1/kapitel-7/uppgifter-och-labbrapport/index.html": {
+      "kind": "content",
+      "sourceDigest": "46dac70c8a01565b6252e8748bca20f947fd5d4926ee2bc32b7a476d1c09ea00",
+      "cardIds": [
+        "fy1-thermal-heat-coast",
+        "fy1-thermal-report-book",
+        "fy1-thermal-report-calc",
+        "fy1-thermal-report-discussion",
+        "fy1-thermal-report-slope",
+        "ht26-fy1-rapport"
+      ],
+      "coverage": "Startfråga kopplar till Smälta och stelna. Jafla-kort: Från grafens lutning till rapporterat c-värde. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "ma4/kapitel-2/asymptoter/index.html": {
+      "kind": "content",
+      "sourceDigest": "98957465f1cd840a40f576372e4526b75932373e825169d508ee668ce553065b",
+      "cardIds": [
+        "ht26-ma4-asymptoter"
+      ],
+      "coverage": "Startfråga kopplar till Olika typer av grafer och dominerande term. Jafla-kort: Bestäm lodrät och vågrät asymptot. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/index.html": {
+      "kind": "content",
+      "sourceDigest": "7357100d9ecc8ba8354454634f2a6607f3645008f707da6d5937db7f77cb3915",
+      "cardIds": [
+        "ht26-ma4-dominerande-term"
+      ],
+      "coverage": "Startfråga kopplar till Tillämpningar med kedjeregeln. Jafla-kort: Jämför dominerande termer nära noll och långt bort. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/index.html": {
+      "kind": "content",
+      "sourceDigest": "c9956b78cd02722694b7cd3c30cfc21ab4d6c866d565bd3cf28c0a8fd84e980f",
+      "cardIds": [
+        "ht26-ma4-skissa-derivata"
+      ],
+      "coverage": "Startfråga kopplar till Asymptoter. Jafla-kort: Bygg en grafskiss från asymptoter och derivator. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "ma4/kapitel-3/area-under-x-axeln/index.html": {
+      "kind": "content",
+      "sourceDigest": "2e2a588a892aad6e44d1b774eab94c93971bee46989f54579b9476ac0bbcb6c1",
+      "cardIds": [
+        "ht26-ma4-area-under"
+      ],
+      "coverage": "Startfråga kopplar till Integralberäkningar. Jafla-kort: Skilj integralsumma från geometrisk area. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "ma4/kapitel-3/arean-mellan-tva-kurvor/index.html": {
+      "kind": "content",
+      "sourceDigest": "5de1c88b4ba1f1c8d28ffc2fd6331fa23bbf25608836cd9723f445976589c078",
+      "cardIds": [
+        "ht26-ma4-area-between"
+      ],
+      "coverage": "Startfråga kopplar till Area under x-axeln. Jafla-kort: Beräkna arean mellan två kurvor. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "ma4/kapitel-3/integralberakningar/index.html": {
+      "kind": "content",
+      "sourceDigest": "79512971b04c56691bc65a171457766231e119004e472e2c060bbb6dc4e07c6c",
+      "cardIds": [
+        "ht26-ma4-integralberakningar"
+      ],
+      "coverage": "Startfråga kopplar till Primitiva funktioner. Jafla-kort: Beräkna integralen och kontrollera uppskattningen. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "ma4/kapitel-3/integraler-och-storheter/index.html": {
+      "kind": "content",
+      "sourceDigest": "d3af19da99d877149a5218a0ce5a4bf80a08c35fb9fa93b83125f2f17804bd86",
+      "cardIds": [
+        "ht26-ma4-integraler-storheter"
+      ],
+      "coverage": "Startfråga kopplar till Arean mellan två kurvor. Jafla-kort: Tolka integralens storhet och enhet. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "ma4/kapitel-3/primitiva-funktioner/index.html": {
+      "kind": "content",
+      "sourceDigest": "2a4da49d02ddc3caef0ac94c3b9a5af3ac28a88add75d89b8bded7577c2aface",
+      "cardIds": [
+        "ht26-ma4-primitiva"
+      ],
+      "coverage": "Startfråga kopplar till Skissa grafer med derivata och asymptoter. Jafla-kort: Kontrollera en primitiv funktion och konstanten. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "ma4/kapitel-3/rotationsvolymer/index.html": {
+      "kind": "content",
+      "sourceDigest": "af4656ec4dcfd78a57669e1dc8f20654933baaad969319cea1e5a58dd11b0469",
+      "cardIds": [
+        "ht26-ma4-rotationsvolymer"
+      ],
+      "coverage": "Startfråga kopplar till Sannolikhetsfördelning. Jafla-kort: Bygg rotationsvolym med cirkelskivor. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "ma4/kapitel-3/sannolikhetsfordelning/index.html": {
+      "kind": "content",
+      "sourceDigest": "721f8f4c772d0299061392deb24648255a08b159c515567f917351e0ce733e6f",
+      "cardIds": [
+        "ht26-ma4-sannolikhetsfordelning"
+      ],
+      "coverage": "Startfråga kopplar till Integraler och storheter. Jafla-kort: Tolkar täthetskurvans area som sannolikhet. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "ma4/kapitel-4/komplexa-tal-och-i/index.html": {
+      "kind": "content",
+      "sourceDigest": "2a3fcba17bd47058ffa786f460824b18349562035b6f6a0fa895d225cf6d2e01",
+      "cardIds": [
+        "ht26-ma4-komplexa-i"
+      ],
+      "coverage": "Startfråga kopplar till Rotationsvolymer. Jafla-kort: Använd i²=−1 i komplexa beräkningar. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "ma4/kapitel-4/komplexa-tal-som-vektorer/index.html": {
+      "kind": "content",
+      "sourceDigest": "132cce893304b4cc1ada54c801157a7374859a6c5681fc6bde41fd35ebd776b6",
+      "cardIds": [
+        "ht26-ma4-komplexa-vektorer"
+      ],
+      "coverage": "Startfråga kopplar till Multiplikation och division med komplexa tal. Jafla-kort: Addera komplexa tal som positionsvektorer. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "ma4/kapitel-4/konjugat-och-absolutbelopp/index.html": {
+      "kind": "content",
+      "sourceDigest": "3dd8c2cd3800e30fdd83c5b4cec046a4028ed9f4399f3421c8fea7a728e78179",
+      "cardIds": [
+        "complex"
+      ],
+      "coverage": "Startfråga kopplar till Komplexa tal och den imaginära enheten i. Jafla-kort: Konjugat och absolutbelopp. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "ma4/kapitel-4/multiplikation-division-komplexa/index.html": {
+      "kind": "content",
+      "sourceDigest": "02e29af0db458dcac66df4e714405514143cc38dc1338e988e437e7fdb0ec666",
+      "cardIds": [
+        "ht26-ma4-komplexdivision"
+      ],
+      "coverage": "Startfråga kopplar till Konjugat och absolutbelopp. Jafla-kort: Gör nämnaren reell med konjugatet. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "ma4/kapitel-4/polar-form/index.html": {
+      "kind": "content",
+      "sourceDigest": "aaff2ed127d69b647bcebfaebdbff083de8ab607180c3528dd9f03c4cc291e17",
+      "cardIds": [
+        "ht26-ma4-polar"
+      ],
+      "coverage": "Startfråga kopplar till Komplexa tal som vektorer. Jafla-kort: Byt mellan rektangulär och polär form. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html": {
+      "kind": "content",
+      "sourceDigest": "a4c3fff6870cc712048375024dc259b83d4695b9ebdd9e70e93dff9a1c00f8f7",
+      "cardIds": [
+        "ma3c-algebra-mgn",
+        "ma3c-algebra-mgn-book",
+        "ma3c-algebra-rational-equation",
+        "ma3c-algebra-reject-root",
+        "ma3c-algebra-subtract"
+      ],
+      "coverage": "Startfråga kopplar till Förkorta rationella uttryck. Jafla-kort: Minsta gemensamma nämnare; Bokarbete: ekvationer och rationella uttryck; Multiplicera alla termer i ekvationen med MGN; Uteslut otillåtna rötter efter MGN; Subtrahera hela täljaren. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "mato1c/kapitel-1/forkorta-rationella-uttryck/index.html": {
+      "kind": "content",
+      "sourceDigest": "442e45a0b2cc0713a045aff1f13f89b4f6621202c468b43afb4b61164ce17168",
+      "cardIds": [
+        "ma3c-algebra-cancel",
+        "ma3c-algebra-cancel-book",
+        "ma3c-algebra-cancel-negative",
+        "ma3c-algebra-cancel-roots",
+        "ma3c-algebra-extend"
+      ],
+      "coverage": "Startfråga kopplar till Rationella uttryck. Jafla-kort: Förkorta gemensamma faktorer, inte termer; Bokarbete: förkorta rationella uttryck; Konjugatregel och minustecken vid förkortning; Förkorta efter faktorisering med rötter; Förläng täljare och nämnare. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "mato1c/kapitel-1/funktioner/index.html": {
+      "kind": "content",
+      "sourceDigest": "42f36badf8b909acdca39df4421575bdac7400d4f124e5c8c68d0cea44a75685",
+      "cardIds": [
+        "ma3c-algebra-function-argument",
+        "ma3c-algebra-function-book",
+        "ma3c-algebra-function-def",
+        "ma3c-algebra-function-root"
+      ],
+      "coverage": "Startfråga kopplar till Absolutbelopp. Jafla-kort: Sätt in hela funktionsargumentet; Bokarbete: funktioner; Funktion, definitionsmängd och värdemängd; Definitionsmängd och värdemängd för rot. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "mato1c/kapitel-1/gransvarde/index.html": {
+      "kind": "content",
+      "sourceDigest": "5129234d340c297076b36efbebd8e47a7f9843d901a87606fb21113fdf01cff8",
+      "cardIds": [
+        "ma3c-algebra-limit-book",
+        "ma3c-algebra-limit-cancel",
+        "ma3c-algebra-limit-def",
+        "ma3c-algebra-limit-infinity"
+      ],
+      "coverage": "Startfråga kopplar till Tangent, sekant och gränsvärde. Jafla-kort: Bokarbete: gränsvärde; Gränsvärde: förkorta före insättning; Tvåsidigt gränsvärde; Gränsvärde vid oändligheten. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "mato1c/kapitel-1/kontinuerliga-funktioner/index.html": {
+      "kind": "content",
+      "sourceDigest": "e5dde1b950e5e325261f8499ed94ed4723370906fd08a492818393145d269499",
+      "cardIds": [
+        "ma3c-algebra-continuous",
+        "ma3c-algebra-continuous-book",
+        "ma3c-algebra-continuous-piece"
+      ],
+      "coverage": "Startfråga kopplar till Gränsvärde. Jafla-kort: Kontinuitet och definitionsmängd; Bokarbete: kontinuerliga funktioner; Kontinuitet i en skarv. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html": {
+      "kind": "content",
+      "sourceDigest": "30bc25bdf8f57dd3d0b57eb8b8d7f03091a7979a251d671c2eb3c58d5010f71a",
+      "cardIds": [
+        "ma3c-algebra-inverse-power",
+        "ma3c-algebra-multiply-book",
+        "ma3c-algebra-rational-divide",
+        "ma3c-algebra-rational-divide-factors",
+        "ma3c-algebra-rational-multiply"
+      ],
+      "coverage": "Startfråga kopplar till Ekvationer och rationella uttryck. Jafla-kort: Negativ exponent −1 och invers; Bokarbete: multiplicera och dividera; Dividera genom att multiplicera med inversen; Faktorisera före förkortning vid division; Multiplicera rationella uttryck. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "mato1c/kapitel-1/polynomfunktioner/index.html": {
+      "kind": "content",
+      "sourceDigest": "b9d11a08b47c85586830309b71c58cec4f7b89a93d296439b7ea46afe273936f",
+      "cardIds": [
+        "ma3c-algebra-poly-book",
+        "ma3c-algebra-poly-construct",
+        "ma3c-algebra-poly-degree",
+        "ma3c-algebra-poly-vertex",
+        "ma3c-algebra-poly-zero"
+      ],
+      "coverage": "Startfråga kopplar till Funktioner. Jafla-kort: Bokarbete: polynomfunktioner; Bygg funktion från nollställen och punkt; Graden begränsar nollställena; Parabelns symmetrilinje och vertex; Polynomfunktion och nollställen. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "mato1c/kapitel-1/rationella-uttryck/index.html": {
+      "kind": "content",
+      "sourceDigest": "1ea0cb837db9646b0888de95a0743c459c7ec643cdd62ecd52626ce3b3b8ba7c",
+      "cardIds": [
+        "ma3c-algebra-rational-book",
+        "ma3c-algebra-rational-construct",
+        "ma3c-algebra-rational-domain",
+        "ma3c-algebra-rational-excluded"
+      ],
+      "coverage": "Startfråga kopplar till Polynomfunktioner. Jafla-kort: Bokarbete: rationella uttryck; Bygg rationellt uttryck från villkor; Rationellt uttryck och definitionsmängd; Bestäm uteslutna x med nollprodukt och pq. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "mato1c/kapitel-1/tangent-och-sekant/index.html": {
+      "kind": "content",
+      "sourceDigest": "0ded320b6ad7a71c5d7c0584a1833994b502b72bf963162acce8a0583904d9c2",
+      "cardIds": [
+        "ma3c-algebra-difference-h",
+        "ma3c-algebra-secant",
+        "ma3c-algebra-secant-book",
+        "ma3c-algebra-tangent-equation"
+      ],
+      "coverage": "Startfråga kopplar till Multiplicera och dividera rationella uttryck. Jafla-kort: Differenskvot med h; Tangent, sekant och medellutning; Bokarbete: tangent och sekant; Tangentens ekvation via parallell linje. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "mato1c/kapitel-2/andringskvoter/index.html": {
+      "kind": "content",
+      "sourceDigest": "856207f436dc00e9e32b51a6e2a7f1f0d7f26b3180d66c77512ba2777909e0af",
+      "cardIds": [
+        "ma3c-deriv-andringskvoter-1",
+        "ma3c-deriv-andringskvoter-2",
+        "ma3c-deriv-andringskvoter-3",
+        "ma3c-deriv-andringskvoter-4",
+        "ma3c-deriv-book-andringskvoter"
+      ],
+      "coverage": "Startfråga kopplar till Repetition inför gruppkoll. Jafla-kort: Ändringskvot och enhet; Sekantens lutning; Ändringskvot med h; Tolka ändringskvot; Bokarbete – andringskvoter. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "mato1c/kapitel-2/begreppet-derivata/index.html": {
+      "kind": "content",
+      "sourceDigest": "8987614e06dc0751242cbfe7db09f617e547a3f782551c33940da5049db76cc2",
+      "cardIds": [
+        "ma3c-deriv-begreppet-derivata-1",
+        "ma3c-deriv-begreppet-derivata-2",
+        "ma3c-deriv-begreppet-derivata-3",
+        "ma3c-deriv-begreppet-derivata-4",
+        "ma3c-deriv-book-begreppet-derivata"
+      ],
+      "coverage": "Startfråga kopplar till Ändringskvoter. Jafla-kort: Derivata som tangentens lutning; Beräkna derivata grafiskt; Funktionsvärde och derivata; Momentan och genomsnittlig ändring; Bokarbete – begreppet derivata. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "mato1c/kapitel-2/derivatans-definition/index.html": {
+      "kind": "content",
+      "sourceDigest": "ff04cad0fd3e65cedc41467dac3090b838fba9bcaf6c9604786118123450f445",
+      "cardIds": [
+        "ma3c-deriv-book-derivatans-definition",
+        "ma3c-deriv-derivatans-definition-1",
+        "ma3c-deriv-derivatans-definition-2",
+        "ma3c-deriv-derivatans-definition-3"
+      ],
+      "coverage": "Startfråga kopplar till Numerisk derivering. Jafla-kort: Bokarbete – derivatans definition; Derivatans definition; Exakt derivatavärde med definitionen; Definitionen för linjär och konstant funktion. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "mato1c/kapitel-2/deriveringsregler/index.html": {
+      "kind": "content",
+      "sourceDigest": "bd552aae3c0d62342859586eb5d62b7f7eab9c5e0b24460a2fa78de21a92216c",
+      "cardIds": [
+        "ma3c-deriv-book-deriveringsregler",
+        "ma3c-deriv-deriveringsregler-1",
+        "ma3c-deriv-deriveringsregler-2",
+        "ma3c-deriv-deriveringsregler-3",
+        "ma3c-deriv-deriveringsregler-4",
+        "ma3c-deriv-deriveringsregler-5"
+      ],
+      "coverage": "Startfråga kopplar till Derivatans definition. Jafla-kort: Bokarbete – deriveringsregler; Potensregeln och konstant faktor; Härledning av derivatan av kx²; Tangentens ekvation: punkt, lutning, ekvation; Höjd, hastighet och vändpunkt; Hastighet vid landning. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html": {
+      "kind": "content",
+      "sourceDigest": "b3fc6f2dac0f7ffcb32ba496fcada01d4b461c874f92a03788348286f72c1bc2",
+      "cardIds": [
+        "ma3c-deriv-book-exponentialfunktioner-och-logaritmer",
+        "ma3c-deriv-exponentialfunktioner-och-logaritmer-1",
+        "ma3c-deriv-exponentialfunktioner-och-logaritmer-2",
+        "ma3c-deriv-exponentialfunktioner-och-logaritmer-3",
+        "ma3c-deriv-exponentialfunktioner-och-logaritmer-4",
+        "ma3c-deriv-exponentialfunktioner-och-logaritmer-5",
+        "ma3c-deriv-exponentialfunktioner-och-logaritmer-6"
+      ],
+      "coverage": "Startfråga kopplar till Tangenter och derivata. Jafla-kort: Bokarbete – exponentialfunktioner och logaritmer; Derivata med bas e; Naturlig logaritm; Logaritmlagar; Skriv a upphöjt till x med bas e; Härled exponentialfunktionens derivata med annan bas; Lös exponentialekvation med annan bas. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "mato1c/kapitel-2/mer-om-polynom/index.html": {
+      "kind": "content",
+      "sourceDigest": "647037ff60b257986b67814dd4cdc158021543520210a40a50910ebba07d7ff4",
+      "cardIds": [
+        "ma3c-deriv-book-mer-om-polynom",
+        "ma3c-deriv-mer-om-polynom-1",
+        "ma3c-deriv-mer-om-polynom-2",
+        "ma3c-deriv-mer-om-polynom-3",
+        "ma3c-deriv-mer-om-polynom-4",
+        "ma3c-deriv-mer-om-polynom-5"
+      ],
+      "coverage": "Startfråga kopplar till Deriveringsregler. Jafla-kort: Bokarbete – mer om polynom; Derivera flera polynomtermer; Utveckla parenteser före derivering; Horisontell tangent; Derivatabeteckningar; Bråk och konstanta faktorer. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "mato1c/kapitel-2/numerisk-derivering/index.html": {
+      "kind": "content",
+      "sourceDigest": "e9f1b9858030e92af51ad4f9e2289cf80a5fa0c379e722da0687e233f209d3ff",
+      "cardIds": [
+        "ma3c-deriv-book-numerisk-derivering",
+        "ma3c-deriv-numerisk-derivering-1",
+        "ma3c-deriv-numerisk-derivering-2",
+        "ma3c-deriv-numerisk-derivering-3"
+      ],
+      "coverage": "Startfråga kopplar till Begreppet derivata. Jafla-kort: Bokarbete – numerisk derivering; Framåt, bakåt och central differenskvot; Central differenskvot ur tabell; Minska steget och kontrollera i GeoGebra. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "mato1c/kapitel-2/potensfunktioner/index.html": {
+      "kind": "content",
+      "sourceDigest": "786550ea823fa8209d324ffa19d8e9672bb402acfb6a62d6f21336c70b9a9eb4",
+      "cardIds": [
+        "ma3c-deriv-book-potensfunktioner",
+        "ma3c-deriv-potensfunktioner-1",
+        "ma3c-deriv-potensfunktioner-2",
+        "ma3c-deriv-potensfunktioner-3",
+        "ma3c-deriv-potensfunktioner-4"
+      ],
+      "coverage": "Startfråga kopplar till Mer om derivatan av polynomfunktioner. Jafla-kort: Bokarbete – potensfunktioner; Härledning av kvadratrotens derivata; Potensregel för reella exponenter; Bråk som negativa potenser; Derivera rot i nämnaren. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "mato1c/kapitel-2/tangenter-och-derivata/index.html": {
+      "kind": "content",
+      "sourceDigest": "68ad60250b899ce2b74ea027d442c6c2630f97a8bd9da4cdb75149a89179db5a",
+      "cardIds": [
+        "ma3c-deriv-book-tangenter-och-derivata",
+        "ma3c-deriv-tangenter-och-derivata-1",
+        "ma3c-deriv-tangenter-och-derivata-2",
+        "ma3c-deriv-tangenter-och-derivata-3"
+      ],
+      "coverage": "Startfråga kopplar till Derivatan av potensfunktioner. Jafla-kort: Bokarbete – tangenter och derivata; Enpunktsform och k-form; Tangent till funktion med rot; Hitta punkter med given tangentlutning. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "mato1c/kapitel-2/tillampningar/index.html": {
+      "kind": "content",
+      "sourceDigest": "6aa1fa4de3e6a44eba09086ba2b0b1df30315fd5686d1a557b653cce92182c64",
+      "cardIds": [
+        "ma3c-deriv-book-tillampningar",
+        "ma3c-deriv-tillampningar-1",
+        "ma3c-deriv-tillampningar-2"
+      ],
+      "coverage": "Startfråga kopplar till Exponentialfunktioner och naturliga logaritmer. Jafla-kort: Bokarbete – tillampningar; Exponentialmodell från två värden; Exponentiell tillväxt och förändringshastighet. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "fy2/kapitel-1/gravitation-och-keplers-lagar-fortsatter/index.html": {
+      "kind": "content",
+      "sourceDigest": "9689544df811f494310a433104582c49ec38dffa7b9e75c5479fcf7d6a0b79af",
+      "cardIds": [
+        "ht26-fy2-kepler-forts"
+      ],
+      "coverage": "Startfråga kopplar till Gravitation och Keplers lagar. Jafla-kort: Beräkna Jupiters massa från Ganymedes bana. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "fy2/kapitel-1/gravitation-och-keplers-lagar/index.html": {
+      "kind": "content",
+      "sourceDigest": "cc0918ae90aac60b1462f65d0227a2ca59dfa9ec17561aa72b6b077360b8a406",
+      "cardIds": [
+        "ht26-fy2-gravitation"
+      ],
+      "coverage": "Startfråga kopplar till Likformig cirkelrörelse. Jafla-kort: Använd Keplers lag för Uranus omloppstid. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "fy2/kapitel-1/snett-kast/index.html": {
+      "kind": "content",
+      "sourceDigest": "904b350be11708f3908c6a4395b013e1d9e0ef182022014f05115d2357167b40",
+      "cardIds": [
+        "ht26-fy2-snett-kast"
+      ],
+      "coverage": "Startfråga kopplar till Vertikalt och horisontellt kast. Jafla-kort: Dela upp hastigheten i x- och y-led. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "fy2/kapitel-1/traffa-hinken/index.html": {
+      "kind": "content",
+      "sourceDigest": "c9accf3d37369e0499778002cc99f68856b2c1696e83736638046c47ee27c01f",
+      "cardIds": [
+        "ht26-fy2-hinken"
+      ],
+      "coverage": "Startfråga kopplar till Snett kast. Jafla-kort: Räkna hinkens läge från höjdskillnaden. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
     }
   },
   "shared": {
@@ -967,8 +1503,323 @@
     },
     "jafla/tests/local-guide-smoke.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "65a0bd68d6797891ddb45a5b34e08e44af545cfdb2bee2fe06e425cd95b5f62a",
-      "note": "Browser-QA väntar in avataren via Playwrights iframe-context. Testet testar bildladdningen inifrån den sandboxade v2/v1.5-ramen och ändrar inte tillåtelselistan eller sandboxskyddet."
+      "sourceDigest": "f7be2d4accad5f19aae188f85b2970634488c9043f42e9587d49e4c01c4a7c80",
+      "note": "Browser-QA väntar in avataren via Playwrights iframe-context. Testet testar bildladdningen inifrån den sandboxade v2/v1.5-ramen och ändrar inte tillåtelselistan eller sandboxskyddet.\nRegressionstest: lokalt sökprov väntar nu 10 sekunder i stället för 4,5 efter en enstaka tidsgräns vid surfplattebredd. Endast testets väntetid ändrad; ingen elevresurs eller lektionskod ändrad."
+    },
+    "gemensamt/start-brygga-ht.js": {
+      "kind": "content",
+      "sourceDigest": "4d28f29ec8c4fcd7100c235db782a006cf1ea0c47a6350879beee28a3d9d57c7",
+      "affectedLessons": [
+        "mato1c/kapitel-1/funktioner/index.html",
+        "mato1c/kapitel-1/polynomfunktioner/index.html",
+        "mato1c/kapitel-1/rationella-uttryck/index.html",
+        "mato1c/kapitel-1/forkorta-rationella-uttryck/index.html",
+        "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html",
+        "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html",
+        "mato1c/kapitel-1/tangent-och-sekant/index.html",
+        "mato1c/kapitel-1/gransvarde/index.html",
+        "mato1c/kapitel-1/kontinuerliga-funktioner/index.html",
+        "mato1c/kapitel-2/andringskvoter/index.html",
+        "mato1c/kapitel-2/begreppet-derivata/index.html",
+        "mato1c/kapitel-2/numerisk-derivering/index.html",
+        "mato1c/kapitel-2/derivatans-definition/index.html",
+        "mato1c/kapitel-2/deriveringsregler/index.html",
+        "mato1c/kapitel-2/mer-om-polynom/index.html",
+        "mato1c/kapitel-2/potensfunktioner/index.html",
+        "mato1c/kapitel-2/tangenter-och-derivata/index.html",
+        "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
+        "mato1c/kapitel-2/tillampningar/index.html",
+        "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/index.html",
+        "ma4/kapitel-2/asymptoter/index.html",
+        "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/index.html",
+        "ma4/kapitel-3/primitiva-funktioner/index.html",
+        "ma4/kapitel-3/area-under-x-axeln/index.html",
+        "ma4/kapitel-3/integralberakningar/index.html",
+        "ma4/kapitel-3/arean-mellan-tva-kurvor/index.html",
+        "ma4/kapitel-3/integraler-och-storheter/index.html",
+        "ma4/kapitel-3/sannolikhetsfordelning/index.html",
+        "ma4/kapitel-3/rotationsvolymer/index.html",
+        "ma4/kapitel-4/komplexa-tal-och-i/index.html",
+        "ma4/kapitel-4/konjugat-och-absolutbelopp/index.html",
+        "ma4/kapitel-4/komplexa-tal-som-vektorer/index.html",
+        "ma4/kapitel-4/multiplikation-division-komplexa/index.html",
+        "ma4/kapitel-4/polar-form/index.html",
+        "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/index.html",
+        "fy1/kapitel-6/arkimedes-princip/index.html",
+        "fy1/kapitel-6/ideala-gaslagen/index.html",
+        "fy1/kapitel-6/extra-tryck-och-gaser/index.html",
+        "fy1/kapitel-6/tryck/index.html",
+        "fy1/kapitel-7/laboration-specifik-varmekapacitet/index.html",
+        "fy1/kapitel-7/smalta-och-stelna/index.html",
+        "fy1/kapitel-7/uppgifter-och-labbrapport/index.html",
+        "fy1/kapitel-7/repetition-tryck-och-varme/index.html"
+      ],
+      "reviewedLessons": [
+        "mato1c/kapitel-1/funktioner/index.html",
+        "mato1c/kapitel-1/polynomfunktioner/index.html",
+        "mato1c/kapitel-1/rationella-uttryck/index.html",
+        "mato1c/kapitel-1/forkorta-rationella-uttryck/index.html",
+        "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html",
+        "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html",
+        "mato1c/kapitel-1/tangent-och-sekant/index.html",
+        "mato1c/kapitel-1/gransvarde/index.html",
+        "mato1c/kapitel-1/kontinuerliga-funktioner/index.html",
+        "mato1c/kapitel-2/andringskvoter/index.html",
+        "mato1c/kapitel-2/begreppet-derivata/index.html",
+        "mato1c/kapitel-2/numerisk-derivering/index.html",
+        "mato1c/kapitel-2/derivatans-definition/index.html",
+        "mato1c/kapitel-2/deriveringsregler/index.html",
+        "mato1c/kapitel-2/mer-om-polynom/index.html",
+        "mato1c/kapitel-2/potensfunktioner/index.html",
+        "mato1c/kapitel-2/tangenter-och-derivata/index.html",
+        "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
+        "mato1c/kapitel-2/tillampningar/index.html",
+        "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/index.html",
+        "ma4/kapitel-2/asymptoter/index.html",
+        "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/index.html",
+        "ma4/kapitel-3/primitiva-funktioner/index.html",
+        "ma4/kapitel-3/area-under-x-axeln/index.html",
+        "ma4/kapitel-3/integralberakningar/index.html",
+        "ma4/kapitel-3/arean-mellan-tva-kurvor/index.html",
+        "ma4/kapitel-3/integraler-och-storheter/index.html",
+        "ma4/kapitel-3/sannolikhetsfordelning/index.html",
+        "ma4/kapitel-3/rotationsvolymer/index.html",
+        "ma4/kapitel-4/komplexa-tal-och-i/index.html",
+        "ma4/kapitel-4/konjugat-och-absolutbelopp/index.html",
+        "ma4/kapitel-4/komplexa-tal-som-vektorer/index.html",
+        "ma4/kapitel-4/multiplikation-division-komplexa/index.html",
+        "ma4/kapitel-4/polar-form/index.html",
+        "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/index.html",
+        "fy1/kapitel-6/arkimedes-princip/index.html",
+        "fy1/kapitel-6/ideala-gaslagen/index.html",
+        "fy1/kapitel-6/extra-tryck-och-gaser/index.html",
+        "fy1/kapitel-6/tryck/index.html",
+        "fy1/kapitel-7/laboration-specifik-varmekapacitet/index.html",
+        "fy1/kapitel-7/smalta-och-stelna/index.html",
+        "fy1/kapitel-7/uppgifter-och-labbrapport/index.html",
+        "fy1/kapitel-7/repetition-tryck-och-varme/index.html"
+      ],
+      "note": "PR #610: de 43 publika HT-startfrågorna jämförda med lektionsordning och föregående ämnessteg. Fyra tidigare länkar rättade mot planeringen. Tre prov-/veckokollvägar hålls utanför den publika granskningsomfattningen."
+    },
+    "mato1c/kapitel-2/qa.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "ea3bb3d75cb803a3df7c9375cde338a0aaec64bb578295962253e0a11a4fe72c",
+      "note": "Endast regressionskontrollens selectors och bildantal; filen ändrar inte lektion, startfråga eller Jafla-innehåll."
+    },
+    "ma4/kapitel-4/qa/browser-smoke.cjs": {
+      "sourceDigest": "e8fadf7ef508843927bb6428acc7a4c5d0f314fc03776168e3828d74b9f8fb7c",
+      "kind": "technical-only",
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-01.cjs": {
+      "sourceDigest": "27caea9afdb7ddf40ca9bd9ee0388317a97a790cd7828e4811f8b6c372a4e516",
+      "kind": "technical-only",
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-02.cjs": {
+      "sourceDigest": "874953732eeb558486a10016c6829a7c40389de1c9406330a39c953089496564",
+      "kind": "technical-only",
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/equation-spacing-ma4-01-03.cjs": {
+      "sourceDigest": "9dc087267f3a011e1294b9a6cdfd289b166617aa6b231c213562e66f6e72bec5",
+      "kind": "technical-only",
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-mult-division-v23.cjs": {
+      "sourceDigest": "260e2c90d92cb14da4ab93163e99a8ca46bd3970daeb210dfc1f8df3bc3a22d9",
+      "kind": "technical-only",
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-polar-form-v23.cjs": {
+      "sourceDigest": "053ac6e475eb8d3c4ee32a50b840a56db0ca88284fea58d205eb66781eb3d1c5",
+      "kind": "technical-only",
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-03.cjs": {
+      "sourceDigest": "d5cd99e21aba20c8536286456ca805cb7e0ea9477951242c86934da7c5ab122e",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-04.cjs": {
+      "sourceDigest": "4a1201d1733f9706083e0d4327105d5e4d39fb1c8b2b82b63838048d79c02503",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-05.cjs": {
+      "sourceDigest": "09fe47074057fc49531b4f0fb0c2bb4de1d6b57313e83fc85922f2bbbadf3870",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-06.cjs": {
+      "sourceDigest": "5b64da810de1c089206d473e14f917e8b5662081db50017954f14f116643e5a3",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-07.cjs": {
+      "sourceDigest": "dfe76e4ae12241b211fa1eeb57f78025d5f51c094d16e2d8e9dcdaec1374ccd8",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-08.cjs": {
+      "sourceDigest": "699f0fc13972897d8359fefa70314af2314d1b77c536004beb3c588c35c576fd",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-09.cjs": {
+      "sourceDigest": "507ccae85af595832b9c18329a96915215c5faa74be54c19b5cb2dde43863cef",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-10.cjs": {
+      "sourceDigest": "48c5764f09b5a687c3d591c393e05d1c296b2e2bbf89b9d036b26558a2cf5f16",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-11.cjs": {
+      "sourceDigest": "edb989076149a267df74b9627c896c26ecbdca79896a75ca9106217aed184cf0",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-12.cjs": {
+      "sourceDigest": "f4c7594aae958798d1fba41a4f892281efeefd71bf4b5b0d938d2f71794212d2",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-13.cjs": {
+      "sourceDigest": "403196d6c496dd64fab1732330468bf5ed48418490a170b251d09ed6846ca86f",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-14.cjs": {
+      "sourceDigest": "b92748b50f2d6f40f25414c4a199ad803e22a05aa4cd4d99da76443d36de9537",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-15.cjs": {
+      "sourceDigest": "2b6e2454f532f099bd43cdbc82bc8fc79526ce6f5bf9bbb81e5cd74faee30618",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/faktorsatsen-visibility-regression.cjs": {
+      "sourceDigest": "bf043ef7bacb114710f5c9338d197182636ac45bcc8ad1b144004e2dab4a9c01",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-de-moivre-v23.cjs": {
+      "sourceDigest": "04647430bba1cea497fb4e06c5ba7f702df18bfdef222b044f434909fce89565",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-enhetscirkeln-v23.cjs": {
+      "sourceDigest": "25556fce8832d72880ba0df1b959b9035196eee910fa5ddddc6d624f1ddd9ee8",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-euler-v23.cjs": {
+      "sourceDigest": "18855fec5887a5f9360c3c05ee096eed200dc6fc0d1d9925dab11b1f0c94fa49",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-faktorsatsen-v23.cjs": {
+      "sourceDigest": "8dc92f95dc4eaed80aa011520982db04b6147bbd8faa488f52c818ae35f1a9f5",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-hogre-grad-v23.cjs": {
+      "sourceDigest": "2150036ee49fe83c5c4cf6f1d78efd488392f6bff25786cbcbd4223540201859",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-komplexa-i-v23.cjs": {
+      "sourceDigest": "e910959995e1e5749e81f55891c5a1f2116fb52452743fdaa56d8272c7e8dfe7",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-konjugat-v23.cjs": {
+      "sourceDigest": "610fcc736b7f575721afab48ae1085e6b98e0f979c09d92cec3ea79cb69e7a66",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-polar-mul-div-v23.cjs": {
+      "sourceDigest": "63ac5d15a0973425892f5edcc8f644a30145bb706e037d525e0c50c876e286c7",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-polynomdivision-v23.cjs": {
+      "sourceDigest": "660ade794b2c6a29bf1d700c78d734b4dfa4f00d1041f48ca274e7a17f62c334",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-polynomdivision.cjs": {
+      "sourceDigest": "7d2e21316cf9d5ad84b41a203cfecb0315b73b3d2121a09b7a3c36e31b93bc6d",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-quadratic-v23.cjs": {
+      "sourceDigest": "2e21b6f5e8e1612f67e718ef820dae435819acc92103263551c071f711a62f7f",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-roots-zn-a-v23.cjs": {
+      "sourceDigest": "11bd052b16ed553f67faeaf34c25470e1e94fbd15251c7b6cb6f78c089ad19a2",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-rotation-i-v23.cjs": {
+      "sourceDigest": "aa04e3a52530d3f071c79ef46f72519b30613aa47380a38bfddb36c84e900007",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-vektorer-v23.cjs": {
+      "sourceDigest": "c612a4eb16553d103c396293ac1214fa0574f366779c502ddfa4feeccfce7ce4",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/math-typography-pair-01.cjs": {
+      "sourceDigest": "ab1524032d55984a872150a2f9221bd1a735cdb84a64bd96e1f2df8cf16af7ea",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/math-typography-pair-02.cjs": {
+      "sourceDigest": "6d7b20767a84e3102e842555492f5028bdb1b0fec1846a1f873c7c9595c9db1c",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/math-typography-pair-03.cjs": {
+      "sourceDigest": "fbc53a052ee4e9f7ca227bd8ff508a5778631b62ad6648c39289bfa9c9a8b6f3",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/math-typography-pair-04.cjs": {
+      "sourceDigest": "574226138062a48fbf1693817c207a2eeb846ce64bb3459df7b82de1baabcadb",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/math-typography-pair-05.cjs": {
+      "sourceDigest": "63a3b36e05df121ed6d5fa3a006e149690474f401f9021f84b0de950e10929fe",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/math-typography-pair-06.cjs": {
+      "sourceDigest": "e010882ba685c145449edb91f06ccad4d74d6394b7a96874b61b92d2c452b9c6",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/math-typography-pair-07.cjs": {
+      "sourceDigest": "1f8a50c96f4ba1f83c383e465d29cbe5c31695f40e68cd693a0f7c9400ede19f",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/understand-browser.cjs": {
+      "sourceDigest": "11a8eb0321642ed43d4bb7134f70830d9618dd61d9bd06dee7ae6e0a5ffc9a32",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/unit-circle-browser.cjs": {
+      "sourceDigest": "51364950888d60bc37a4d1b9121ff195aa7e5aebbe79d3400de1eebcd180361e",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
     }
   },
   "exclusions": {

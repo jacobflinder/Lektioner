@@ -69,7 +69,7 @@ near(exit.x,0,'Exit realdel');near(exit.y,-64,'Exit imaginärdel');
   near(p[1],200-radius*Math.sin(theta)*scale,'Grafisk imaginärdel '+svg,1e-3);
  };
  try{
-  const resp=await page.goto(URL,{waitUntil:'networkidle',timeout:30000});
+  const resp=await page.goto(URL,{waitUntil:'load',timeout:30000});
   assert.equal(resp.status(),200,'Lektionssidan går att ladda');
   assert.deepEqual(await page.locator('.slide').evaluateAll(xs=>xs.map(x=>x.id)),ids,'Nio fokusbilder bevarade');
   assert.equal(await page.locator('#jump option').count(),9,'Nio navigeringspunkter');

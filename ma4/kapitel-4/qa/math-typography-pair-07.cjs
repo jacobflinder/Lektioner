@@ -15,7 +15,7 @@ const OUT='ma4-qa-screenshots';fs.mkdirSync(OUT,{recursive:true});
    page.on('pageerror',e=>errors.push('JS '+e.message));
    page.on('requestfailed',r=>errors.push('Failed '+r.url()));
    try{
-    const response=await page.goto(ROOT+slug+'/',{waitUntil:'networkidle',timeout:30000});
+    const response=await page.goto(ROOT+slug+'/',{waitUntil:'load',timeout:30000});
     assert.equal(response.status(),200);
     assert.equal(await page.locator('script[src$="math-solutions.js"]').count(),1,'Särskilda typograferade lösningar laddas');
     assert.equal(await page.locator('script[src$="math-presentation.js"]').count(),1,'Lokalt MathML-stöd laddas');

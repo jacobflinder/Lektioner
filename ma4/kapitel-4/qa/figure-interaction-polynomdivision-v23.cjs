@@ -60,7 +60,7 @@ for(const [name,c] of Object.entries(CASES)){
   check(a.some(label=>normalize(label)===normalize(formula)),`semantic MathML expression ${formula}: ${JSON.stringify(a)}`);
  };
  try{
-  const response=await page.goto(BASE,{waitUntil:'networkidle'});
+  const response=await page.goto(BASE,{waitUntil:'load'});
   check(response.status()===200,'lesson is reachable');
   check(await slides.count()===10,'all ten slides');
   check(await page.locator('[data-division]').count()===7,'seven original interactive engines');

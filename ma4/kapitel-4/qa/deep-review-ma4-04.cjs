@@ -35,7 +35,7 @@ for(let k=1;k<rows.length;k++)assert.ok(rows[k].top-rows[k-1].bottom>=15,'Minst 
 assert.ok(rows.every(r=>r.scroll<=r.client+2),'Inga oläsbara uttryck med sidscroll: '+sel);
 };
 try{
- const response=await page.goto(base,{waitUntil:'networkidle',timeout:30000});
+ const response=await page.goto(base,{waitUntil:'load',timeout:30000});
  assert.equal(response.status(),200,'Lektionswebben svarar');
  assert.deepEqual(await page.locator('.slide').evaluateAll(x=>x.map(n=>n.id)),order,'Exakt åtta bilder');
  assert.equal(await page.locator('#jump option').count(),8,'Alla bilder i navigeringen');

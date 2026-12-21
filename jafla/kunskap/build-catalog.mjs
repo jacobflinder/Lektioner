@@ -1,7 +1,17 @@
 import fs from "node:fs";import crypto from "node:crypto";import assert from "node:assert/strict";
 const courses={"fy1":"Fy1","fy2":"Fy2","mato1c":"Ma3c","ma4":"Ma4","ma5":"Ma5"};
 const paths=["granskning/fokuslage-register.md","fy1/planering/index.html","fy2/planering/index.html","mato1c/planering/index.html","ma4/planering/index.html","ma5/planering/index.html"];
-const sourceBytes=p=>{const bytes=fs.readFileSync(p);if(!p.endsWith('/index.html'))return bytes;const raw=bytes.toString('utf8'),count=raw.split("<script defer src=\"../../../jafla/vecka4/launcher.js\" data-jafla-source-help></script>").length-1;assert.ok(count<=1,'Duplicate Jafla source-help tag '+p);return count?Buffer.from(raw.replace("<script defer src=\"../../../jafla/vecka4/launcher.js\" data-jafla-source-help></script>",''),'utf8'):bytes;};
+const sourceBytes=p=>{
+ const bytes=fs.readFileSync(p);if(!p.endsWith('/index.html'))return bytes;
+ let raw=bytes.toString('utf8');
+ const tags=[
+  ["<script defer src=\"../../../jafla/vecka4/launcher.js\" data-jafla-source-help></script>","Jafla source-help"],
+  ["<script defer src=\"../../../gemensamt/start-brygga-ht.js\" data-start-bridge-ht></script>","HT start-bridge"]
+ ];
+ const crlf=String.fromCharCode(13,10),lf=String.fromCharCode(10);
+ for(const [tag,label] of tags){const count=raw.split(tag).length-1;assert.ok(count<=1,'Duplicate '+label+' tag '+p);if(count)raw=raw.replace(tag+crlf,'').replace(tag+lf,'').replace(tag,'');}
+ return Buffer.from(raw,'utf8');
+};
 const blobSha=bytes=>crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
 function buildCatalog(docs,courses,commit){
  const decode=s=>s.replace(/<[^>]*>/g," ").replace(/&shy;/g,"").replace(/&(?:nbsp|#160);/g," ").replace(/&amp;/g,"&").replace(/&ndash;/g,"–").replace(/&mdash;/g,"—").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g," ").trim();

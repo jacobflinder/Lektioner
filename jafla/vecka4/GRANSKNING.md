@@ -54,3 +54,12 @@ Ma5-specifikationens 25 avsnitt tillämpas på tillägget genom källkarta, meto
 Läraren beställde publicering 2026-12-17 efter den lokala leveransen. Actions och samma revision på Pages ska verifieras före slutrapport. Lärar-/klassrumsprövning är ännu inte genomförd. Ingen ändring av Jafla 2.0-servern eller den lokala vecka 3-jämförelsen.
 
 Publiceringsgranskning 2026-12-18: historiska fokus-/källtester har en uttrycklig kompatibilitetskontroll för exakt V4-tagg. Mutationsprov verifierar att undervisningsändringar och främmande skript fortfarande upptäcks. `check-projector.mjs` mäter tilläggets verkliga höjdpåverkan; Jafla får inte öka sidans eller lektionsinnehållets höjd. Den separata fullständiga Jafla-integrationen behåller alla tester. Se V4-fellogg 005 för befintlig Mac-avvikelse på 2 px i originalet.
+
+
+## Tillägg: HT 2026 till höstlovet
+
+- Källbunden Jafla-knapp finns på 51 nya HT-sidor; ytterligare åtta Fy2 kapitel 2-sidor använder sitt befintliga bildspecifika stöd. Tillsammans täcks alla 59 planerade sidor efter augusti.
+- Den aktiva bilden skickar synlig lektionstext, MathML och figurer till Jafla. Stödets beräkningsrader visas stegvis; figuren uppdateras när den synliga lektionsbilden ändras. Dolda facit, stängda lösningar och lärarstöd filtreras fortsatt bort. Övningshjälpen kräver ett eget första försök och visar sedan steg ett i taget.
+- Startfråga och klickbar återblick är tillagda på 46 Ma3c-, Ma4- och Fy1-sidor. Fy2:s 13 sidor hade redan en sådan koppling.
+- Källmanifestet omfattar respektive lektionssida och de lokala scriptsidor den laddar. `build-live-source-versions.mjs --check` ska köras efter att manifestet har byggts.
+- `check-ht-source.mjs` öppnar alla 51 nya HT-sidor i Chromium/WebKit vid 390 och 1280 px och kontrollerar Jafla-koppling, försök före hjälp, stegvis lösning, MathML, figur och startåterblick där sådan lagts till.

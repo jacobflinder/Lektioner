@@ -56,7 +56,7 @@ ok((0.9-1)**2*(0.9+2)>0&&(1.1-1)**2*(1.1+2)>0,'tangering utan teckenbyte');
     const vals=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}));
     ok(vals.scroll<=vals.viewport+2,width+': ingen horisontell sidbeskärning '+label+' '+JSON.stringify(vals));
    };
-   const run=await page.goto(BASE,{waitUntil:'networkidle',timeout:30000});
+   const run=await page.goto(BASE,{waitUntil:'load',timeout:30000});
    eq(run.status(),200,width+': elevsidan går att ladda');
    eq(await page.locator('.slide').count(),10,width+': exakt tio ursprungliga elevbilder');
    await go(1);

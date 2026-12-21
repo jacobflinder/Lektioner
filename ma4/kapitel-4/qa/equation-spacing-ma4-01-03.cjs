@@ -32,7 +32,7 @@ const cases=[
     const page=await browser.newPage({viewport});
     page.on('pageerror',err=>failures.push(entry.slug+': JS '+err.message));
     try{
-     const res=await page.goto(root+entry.slug+'/',{waitUntil:'networkidle'});
+     const res=await page.goto(root+entry.slug+'/',{waitUntil:'load'});
      assert.equal(res.status(),200,entry.slug+' tillgänglig');
      if(entry.slug==='konjugat-och-absolutbelopp'){
       await page.selectOption('#jump','0');

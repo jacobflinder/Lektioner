@@ -11,6 +11,11 @@ const send=(type,extra={})=>{if(parent!==window)parent.postMessage({type,...extr
 function text(tag,value){const el=document.createElement(tag);if(tag==='p')el.innerHTML=value;else el.textContent=value;return el}
 function plain(tag,value){const el=document.createElement(tag);el.textContent=value;return el}
 function math(value){if(!value)return null;const el=document.createElement('div');el.className='math-lines';el.innerHTML=value;return el}
+function appendStep(host,step,index){
+ const label=typeof step==='string'?step:step?.text||'';
+ host.append(plain('p','Steg '+index+': '+label));
+ if(step&&typeof step==='object'&&step.math){const equations=math(step.math);if(equations)host.append(equations)}
+}
 function clear(){viewGeneration++;frame=null;$('practice-host').hidden=true;for(const entry of practiceViews.values())entry.view.hidden=true;$('message').replaceChildren();for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode))}
 function renderQuestionBank(row){
  const host=$('slide-questions');if(!host)return;host.replaceChildren();host.hidden=true;
@@ -27,20 +32,20 @@ function renderQuestionBank(row){
 }
 function setContext(index,reset=false,title=null,count=null,rows=null){
  if(liveSource&&Array.isArray(rows)){
-  const next=rows.slice(0,60).map(r=>({title:String(r?.title||'').slice(0,250),body:String(r?.body||'').slice(0,6000),protected:r?.protected===true}));
+  const next=rows.slice(0,60).map(r=>({title:String(r?.title||'').slice(0,250),body:String(r?.body||'').slice(0,6000),formulas:(Array.isArray(r?.formulas)?r.formulas:[]).slice(0,6).map(value=>String(value||'').slice(0,6000)),protected:r?.protected===true}));
   const signature=JSON.stringify(next);
   if(signature!==sourceSignature){
    sourceRows=next;sourceSignature=signature;
    const authored=globalThis.J15LiveSlides?.[lessonId]||[];
    liveGuideRows.splice(0,liveGuideRows.length,...sourceRows.map((r,i)=>{
-    const a=authored[i];return {title:r.title.replace(/\bSocrative\b/giu,'klassfråga'),protected:a?.protected===true||r.protected===true,body:[r.body,a?.focus,...(a?.questions||[]).flatMap(q=>[q.prompt,...q.steps]),a?.worked?.prompt,...(a?.worked?.steps||[])].filter(Boolean).join(' ')};
+    const a=authored[i],stepText=steps=>(steps||[]).map(step=>typeof step==='string'?step:step?.text);return {title:r.title.replace(/\bSocrative\b/giu,'klassfråga'),protected:a?.protected===true||r.protected===true,body:[r.body,a?.focus,...(a?.questions||[]).flatMap(q=>[q.prompt,...stepText(q.stages||q.steps)]),a?.worked?.prompt,...stepText(a?.worked?.stages||a?.worked?.steps)].filter(Boolean).join(' ')};
    }));
   }
  }
  const authoredRows=globalThis.J15LiveSlides?.[lessonId]||null;
- const augustRows=liveSource&&lessonId.startsWith('live-augusti-')&&sourceRows.length&&globalThis.J15AugustSourceHelp?.row
-  ?sourceRows.map((source,i)=>globalThis.J15AugustSourceHelp.row(source,i)):null;
- const rowsNow=liveSource?(authoredRows||augustRows):J15Slides[lessonId],sourceRow=rowsNow?.[index];
+ const sourceHelpRows=liveSource&&sourceRows.length&&globalThis.J15SourceLessonHelp?.row
+  ?sourceRows.map((source,i)=>globalThis.J15SourceLessonHelp.row(source,i,lessonId)):null;
+ const rowsNow=liveSource?(authoredRows||sourceHelpRows):J15Slides[lessonId],sourceRow=rowsNow?.[index];
  const norm=s=>typeof s==='string'?s.replace(/\s+/g,' ').trim():'';
  const aligned=!liveSource||(Array.isArray(rowsNow)&&sourceRows.length===rowsNow.length&&norm(sourceRows[index]?.title)===norm(sourceRow?.title));
  if(!sourceRow||count!==rowsNow.length||norm(title)!==norm(sourceRow.title)||!aligned){
@@ -62,7 +67,7 @@ function mountPractice(kind,model){
  const sourceLesson=lessonId;
  if(model.topic===null){
   sourceFigure();
-  const exercise=row.worked||row.questions?.[0];
+  const exercise=row.worked||row.questions?.[0],steps=exercise?.stages||exercise?.steps||[];
   if(!exercise){view.append(text('p',model.challenge||'Välj en fråga från den här bilden.'));return}
   if(exercise.label)view.append(plain('p',exercise.label));
   view.append(plain('p',exercise.prompt||model.challenge||'Lös uppgiften.'));
@@ -71,7 +76,7 @@ function mountPractice(kind,model){
   const button=text('button','Visa första steget');button.type='button';let index=0;
   const locked=kind==='test'||exercise.requiresAttempt;button.disabled=locked;
   if(locked)input.addEventListener('input',()=>{button.disabled=!input.value.trim()});
-  button.onclick=()=>{if(index<exercise.steps.length){stages.append(plain('p','Steg '+(index+1)+': '+exercise.steps[index]));index++;button.disabled=index===exercise.steps.length;button.textContent=button.disabled?'Alla lösningssteg visas':'Visa nästa steg'}};
+  button.onclick=()=>{if(index<steps.length){appendStep(stages,steps[index],index+1);index++;button.disabled=index===steps.length;button.textContent=button.disabled?'Alla lösningssteg visas':'Visa nästa steg'}};
   view.append(button);return;
  }
  let version=kind==='example'?0:++serial;
@@ -87,13 +92,13 @@ function showSlideQuestion(question){
  out.append(text('h2',question.label||'Fråga till bilden'));sourceFigure();
  const explanation=document.createElement('div');explanation.className='jafla-source-explanation';
  explanation.append(text('h3',current.title),plain('p',question.prompt||'Förklara innehållet på bilden.'));
- const stages=document.createElement('div');stages.className='stages';explanation.append(stages);
+ const steps=question.stages||question.steps||[],stages=document.createElement('div');stages.className='stages';explanation.append(stages);
  const button=text('button','Visa första steget');button.type='button';let index=0;
  if(question.requiresAttempt){
   const label=text('label','Skriv ditt eget försök innan du öppnar lösningen.'),input=document.createElement('textarea');input.setAttribute('aria-label','Mitt första försök');label.append(input);explanation.append(label);button.disabled=true;
   input.addEventListener('input',()=>{button.disabled=!input.value.trim()});
  }
- button.onclick=()=>{if(index<question.steps.length){stages.append(plain('p','Steg '+(index+1)+': '+question.steps[index]));index++;button.disabled=index===question.steps.length;button.textContent=button.disabled?'Alla lösningssteg visas':'Visa nästa steg'}};
+ button.onclick=()=>{if(index<steps.length){appendStep(stages,steps[index],index+1);index++;button.disabled=index===steps.length;button.textContent=button.disabled?'Alla lösningssteg visas':'Visa nästa steg'}};
  explanation.append(button);out.append(explanation);
 }
 function sourceFigure(){const fig=document.createElement('div');fig.id='source-figure';fig.hidden=true;$('message').insertBefore(fig,$('message').querySelector('h2')?.nextSibling||null);send('j15-request-figure',{index:current.index,generation:viewGeneration})}
@@ -106,9 +111,17 @@ function show(kind){
  if(kind==='prior'){out.append(text('p',m.prior));if(!current.protected)sourceFigure();return}
  if(kind==='difficult'){
   const steps=m.stages||[m.prior,m.explain,current.focus];let index=0;
-  const list=document.createElement('div');list.className='stages';const button=text('button','Nästa förklaring');button.type='button';
-  const next=()=>{list.append(text('p',steps[index++]));button.disabled=index===steps.length;button.textContent=button.disabled?'Alla delar visas':'Nästa förklaring'};
-  out.append(list,button);button.onclick=next;next();sourceFigure();return;
+  const attemptLabel=text('label','Skriv ett eget första steg eller markera vad som är givet innan du öppnar förklaringen.');
+  const attempt=document.createElement('textarea');attempt.setAttribute('aria-label','Mitt första steg i lösningen');attemptLabel.append(attempt);
+  const list=document.createElement('div');list.className='stages';const button=text('button','Visa första steget');button.type='button';button.disabled=true;
+  attempt.addEventListener('input',()=>{button.disabled=!attempt.value.trim()});
+  const next=()=>{
+   const step=steps[index++],label=typeof step==='string'?step:step?.text||'';
+   list.append(text('p','Steg '+index+': '+label));
+   if(step&&typeof step==='object'&&step.math){const equations=math(step.math);if(equations)list.append(equations)}
+   button.disabled=index===steps.length;button.textContent=button.disabled?'Alla delar visas':'Visa nästa steg';
+  };
+  out.append(attemptLabel,list,button);button.onclick=next;sourceFigure();return;
  }
  if(kind==='explain'){
   out.append(text('p',current.focus),text('p',m.explain));const formula=math(m.formula);if(formula)out.append(formula);
@@ -130,7 +143,7 @@ window.addEventListener('message',event=>{
  if(event.source!==parent&&(!frame||event.source!==frame.contentWindow))return;
  if(event.origin!==origin&&!(localFile&&event.origin==='null'))return;
  if(event.source===parent&&event.data?.type==='j15-source-figure'&&event.data.index===current?.index&&event.data.generation===viewGeneration&&(!current.protected||mode==='question')){const fig=$('source-figure');if(fig)JaflaLessonBridge.render(fig,event.data.figures||(event.data.svg?[{svg:event.data.svg}]:[]))}
- if(event.source===parent&&event.data?.type==='j15-context'&&event.data.lesson===lessonId&&Number.isInteger(event.data.index)){const changed=current?.index!==event.data.index||event.data.reset===true;setContext(event.data.index,event.data.reset===true,event.data.title,event.data.count,event.data.rows);if(current){if(changed)setFace(0);localGuide.context(current.index)}else localGuide.failed()}
+ if(event.source===parent&&event.data?.type==='j15-context'&&event.data.lesson===lessonId&&Number.isInteger(event.data.index)){const changed=current?.index!==event.data.index||event.data.reset===true;setContext(event.data.index,event.data.reset===true,event.data.title,event.data.count,event.data.rows);if(current){if(changed)setFace(0);localGuide.context(current.index)}else localGuide.context(event.data.index)}
  if(event.source===parent&&event.data?.type==='j15-guide-nav-failed')localGuide.failed();
  if(frame&&event.source===frame.contentWindow&&event.data?.type==='j15-practice-close')send('j15-close');
  if(frame&&event.source===frame.contentWindow&&event.data?.type==='j15-practice-task'&&typeof event.data.prompt==='string'&&event.data.prompt.length<1000)shownTasks.add(event.data.prompt);

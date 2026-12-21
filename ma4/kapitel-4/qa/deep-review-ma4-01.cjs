@@ -23,7 +23,7 @@ const order=['intro','i-define','i-standard','i-exempel','i-self','i-nok','i-ext
  const page=await browser.newPage({viewport:{width:1280,height:860}});
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  try{
-  const res=await page.goto(base,{waitUntil:'networkidle'});
+  const res=await page.goto(base,{waitUntil:'load'});
   assert.equal(res.status(),200);
   assert.deepEqual(await page.locator('.slide').evaluateAll(nodes=>nodes.map(el=>el.id)),order,'Åtta bilder utan felanalys');
   assert.equal(await page.locator('script[src*="math-solutions.js?v=genomgang-01-20261113"]').count(),1,'Ny svarsversion hämtas');

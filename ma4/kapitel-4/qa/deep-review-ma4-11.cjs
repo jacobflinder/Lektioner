@@ -74,7 +74,7 @@ for(const z of [c(2,3),c(2,-3)])check(z,[[c(-4),1],[c(13),0]],'13 bygg ekvation'
   return box;
  };
  try{
-  const res=await page.goto(URL,{waitUntil:'networkidle',timeout:30000});
+  const res=await page.goto(URL,{waitUntil:'load',timeout:30000});
   assert.equal(res.status(),200,'Webblektionens HTML laddas');
   assert.equal(await page.locator('.slide').count(),13,'Tretton fokusbilder');
   assert.equal(await page.locator('#jump option').count(),13,'Hoppmenyn komplett');

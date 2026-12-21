@@ -8,11 +8,12 @@ const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*
 
 const addon='<link rel="stylesheet" href="../../../gemensamt/fokuslage.css" data-focus-asset><script defer src="../../../gemensamt/fokuslage.js" data-focus-asset></script><style data-focus-asset>html[data-focus-pedagogical="fy1-kap5"] #pf-ui[data-pf-docked="true"]{left:clamp(0px,var(--pf-dock-left,0px),max(0px,calc(100vw - 56px)))}</style>';
 const jaflaAddon='<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-source-help></script>\n';
+const startBridgeAddon='<script defer src="../../../gemensamt/start-brygga-ht.js" data-start-bridge-ht></script>\n';
 async function exactSource(){for(const f of ledger){
  let originalHTML=git('show',baseline+':'+f.path),originalScript=git('show',baseline+':'+f.script);
  for(const edit of f.htmlRepairs||[]){assert.equal(originalHTML.split(edit.before).length,2);originalHTML=originalHTML.replace(edit.before,()=>edit.after)}
  for(const edit of f.scriptRepairs||[]){assert.equal(originalScript.split(edit.before).length,2);originalScript=originalScript.replace(edit.before,()=>edit.after)}
- assert.equal((await fs.readFile(f.path,'utf8')).replace(' data-focus-pedagogical="fy1-kap5"','').replace(addon,'').replace(jaflaAddon,''),originalHTML,f.path);
+ assert.equal((await fs.readFile(f.path,'utf8')).replace(' data-focus-pedagogical="fy1-kap5"','').replace(addon,'').replace(jaflaAddon,'').replace(startBridgeAddon,''),originalHTML,f.path);
  assert.equal(await fs.readFile(f.script,'utf8'),originalScript,f.script);
  if(f.htmlRepairs?.length)await fs.writeFile('/tmp/before/'+f.path,originalHTML);
  if(f.scriptRepairs?.length)await fs.writeFile('/tmp/before/'+f.script,originalScript);
@@ -54,7 +55,7 @@ async function focused(el,name){const states=await el.evaluate(e=>[...e.closest(
 async function details(n){const count=await s.locator('details').count();for(let i=0;i<count;i++){const d=s.locator('details').nth(i),o=os.locator('details').nth(i);if(!await d.locator(':scope > summary').isVisible()||await d.evaluate(e=>e.open))continue;await d.locator(':scope > summary').click();await o.locator(':scope > summary').click();await Promise.all([pause(p),pause(a)]);steps++;await check(n+' details-'+i);}}
 try{
 for(const mode of ['class','repeat']){
- await Promise.all([p.goto('http://127.0.0.1:8123/'+url),a.goto('http://127.0.0.1:8124/'+url)]);await p.locator('#pf-handle').waitFor();await pause(p);if(await p.locator('html').getAttribute('data-pf-enabled')==='true')await panel(p,'pf-toggle');
+ await Promise.all([p.goto('http://127.0.0.1:8123/'+url),a.goto('http://127.0.0.1:8124/'+url)]);await p.locator('#pf-handle').waitFor();await pause(p);const hasStartBridge=await p.locator('script[data-start-bridge-ht]').count()>0;if(hasStartBridge){await Promise.all([p.locator('.lesson-start-bridge').waitFor({state:'visible'}),(async()=>{await a.addScriptTag({url:'http://127.0.0.1:8123/gemensamt/start-brygga-ht.js'});await a.locator('.lesson-start-bridge').waitFor({state:'visible'})})()]);const bridge=p.locator('.lesson-start-bridge'),recall=bridge.locator('details.lesson-start-bridge-recall');assert.ok((await bridge.locator('.lesson-start-bridge-question').innerText()).includes('?'),slug+' start question');assert.ok((await recall.locator('summary').innerText()).includes('Visa återblicken från'),slug+' previous-lesson recall');assert.equal(await recall.evaluate(e=>e.open),false,slug+' recall should start closed');}if(await p.locator('html').getAttribute('data-pf-enabled')==='true')await panel(p,'pf-toggle');
  assert.equal(await p.locator('.slide').count(),f.slides);assert.equal(await a.locator('.slide').count(),f.slides);if(mode==='repeat')await both('#repeatmode');
  for(let i=0;i<f.slides;i++){
   const name=slug+'-'+(i+1)+'-'+mode;await input('#jump',i);await both('#reset');assert.equal(await s.getAttribute('id'),'bild-'+(i+1));

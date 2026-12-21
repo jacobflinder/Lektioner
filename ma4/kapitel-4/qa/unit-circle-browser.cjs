@@ -68,7 +68,7 @@ async function complete(page,max=100){
  page.on('pageerror',e=>errors.push('Javascript: '+e.message));
  page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:8123/'))errors.push('Extern resurs: '+r.url())});
  try{
-  const res=await page.goto(URL,{waitUntil:'networkidle',timeout:30000});
+  const res=await page.goto(URL,{waitUntil:'load',timeout:30000});
   assert.equal(res.status(),200,'HTTP 200');
   assert.ok(await page.locator('#foundation-panel').isVisible(),'Den första elevvägen förklarar från början');
   await page.locator('#tab-study').click();

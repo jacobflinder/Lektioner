@@ -16,7 +16,7 @@ const IDS=['start-answer','graf-answer','rest1','rest2','rest3','newk','dubbel-a
  page.on('requestfailed',r=>{if(r.url().startsWith('http://127.0.0.1'))errors.push(r.url())});
  let checks=0,shots=0;
  try {
-  const response=await page.goto(URL,{waitUntil:'networkidle'});
+  const response=await page.goto(URL,{waitUntil:'load'});
   assert.equal(response.status(),200);
   assert.equal(await page.locator('.slide').count(),9);
   for (const classroom of [false,true]) {

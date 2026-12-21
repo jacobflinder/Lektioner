@@ -24,7 +24,7 @@ ok(Math.hypot(0,1-(-1))===2,'open disk excludes boundary point');
  try{for(const [width,height] of [[390,844],[768,900],[1280,800],[1920,1080]]){
   const page=await browser.newPage({viewport:{width,height}}),errors=[],external=[];
   page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1'))external.push(r.url())});
-  const response=await page.goto(url,{waitUntil:'networkidle'});
+  const response=await page.goto(url,{waitUntil:'load'});
   ok(response.status()===200,'HTTP 200 '+width);
   ok(JSON.stringify(await page.locator('.slide').evaluateAll(xs=>xs.map(x=>x.id)))===JSON.stringify(ids),'8 original slides '+width);
   ok(await page.locator('.slide[data-optional]').count()===0,'all PDF geometry in normal lesson sequence');

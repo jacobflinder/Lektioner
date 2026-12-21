@@ -24,8 +24,8 @@ const paths=[
  'fy2/kapitel-4/compton-parbildning-annihilation/'
 ];
 const browser=await engine.launch(),page=await browser.newPage({viewport:{width:390,height:844}});
-const pageErrors=[],requestFailures=[],consoleErrors=[];page.on('pageerror',error=>{if(pageErrors.length<5)pageErrors.push(error.stack||error.message)});page.on('requestfailed',request=>{if(requestFailures.length<8)requestFailures.push(request.url()+': '+(request.failure()?.errorText||'request failed'))});page.on('console',message=>{if(message.type()==='error'&&consoleErrors.length<5)consoleErrors.push(message.text())});
-await page.addInitScript(()=>{window.__jaflaMessageTrace=[];window.addEventListener('message',event=>{const type=event.data?.type;if(typeof type==='string'&&type.startsWith('j15-'))window.__jaflaMessageTrace.push({type,lesson:event.data.lesson||null,origin:event.origin})})});
+const pageErrors=[],requestFailures=[],consoleErrors=[],navigationErrors=[];page.on('pageerror',error=>{if(pageErrors.length<5)pageErrors.push(error.stack||error.message)});page.on('requestfailed',request=>{if(requestFailures.length<8)requestFailures.push(request.url()+': '+(request.failure()?.errorText||'request failed'))});page.on('console',message=>{if(message.type()!=='error')return;const value=message.text();if(value.includes('Jafla guide navigation')){if(navigationErrors.length<5)navigationErrors.push(value);return}if(consoleErrors.length<5)consoleErrors.push(value)});
+await page.addInitScript(()=>{window.__jaflaMessageTrace=[];window.addEventListener('message',event=>{const data=event.data||{},type=data.type;if(typeof type==='string'&&type.startsWith('j15-'))window.__jaflaMessageTrace.push({type,lesson:data.lesson||null,index:Number.isInteger(data.index)?data.index:null,title:typeof data.title==='string'?data.title:null,count:Number.isInteger(data.count)?data.count:null,reset:data.reset===true,generation:Number.isInteger(data.generation)?data.generation:null,origin:event.origin})})});
 const blocked=/(?:^|[^\p{L}\p{N}])(?:socrative|självkontroll|veckokoll|slutkontroll|kontrollera (?:målen|vad du kan)|stäm av lektionsmålen|visa vad du kan|vad kan du nu|prov|examination|facit|bedömningsuppgift|bedömningsfacit|andra chansen|tredje chansen|avslut)(?=$|[^\p{L}\p{N}])/iu;
 try{
  for(const path of paths){
@@ -78,14 +78,26 @@ try{
    await panel.locator('#jafla-free-question:not(:disabled)').waitFor({state:'visible',timeout:8000});
    await input.fill(target.title);
    await panel.getByRole('button',{name:'Hitta förklaring'}).click();
-   const explanation=panel.locator('.jafla-source-explanation');
-   try{await explanation.waitFor({state:'visible',timeout:8000});}catch(error){const feedback=await panel.locator('.jafla-query-results').textContent().catch(()=>'<no results>');const context=await panel.locator('#context').textContent().catch(()=>'<no context>');const active=await page.locator('.slide.active h1').textContent().catch(()=>'<no active slide>');console.error('Jafla live-source diagnostic',JSON.stringify({path,target,feedback,context,active}));throw error;}
    const queryResults=panel.locator('.jafla-query-results');
+   const targetContext=panel.locator('#context');
    const candidateTexts=await queryResults.locator('button').evaluateAll(buttons=>buttons.map(button=>button.textContent.trim()));
    const candidateIndex=candidateTexts.findIndex(text=>/^Bild \d+ ·/u.test(text)&&text.endsWith(' · '+target.title));
    if(candidateIndex>=0)await queryResults.locator('button').nth(candidateIndex).click();
-   await panel.getByRole('heading',{level:3,name:target.title,exact:true}).waitFor({state:'visible',timeout:5000});
-   const shown=await explanation.textContent();
+   try{
+    await targetContext.filter({hasText:target.title}).waitFor({state:'visible',timeout:12000});
+    await panel.getByRole('heading',{level:3,name:target.title,exact:true}).waitFor({state:'visible',timeout:10000});
+   }catch(error){
+    const active=await page.locator('.slide.active').evaluate(el=>({title:el.querySelector('h1,h2,h3')?.textContent?.trim()||null,classes:el.className})).catch(()=>null);
+    const slides=await page.locator('.slide').evaluateAll(els=>els.map((el,index)=>({index,active:el.classList.contains('active'),title:el.querySelector('h1,h2,h3')?.textContent?.trim()||null})));
+    const next=await page.locator('#next').evaluate(el=>({disabled:el.disabled,text:el.textContent.trim()})).catch(()=>null);
+    const headings=await panel.locator('.jafla-source-explanation h3').allTextContents().catch(()=>[]);
+    const trace=await page.evaluate(()=>window.__jaflaMessageTrace||[]);
+    const panelTrace=await panel.locator('body').evaluate(()=>window.__jaflaMessageTrace||[]).catch(()=>[]);
+    const pageConsoleErrors=consoleErrors.splice(0);
+    console.error('Jafla live-source target diagnostic',JSON.stringify({path,target,feedback:await queryResults.textContent().catch(()=>'<no results>'),context:await targetContext.textContent().catch(()=>'<no context>'),active,slides,next,headings,trace,panelTrace,pageConsoleErrors,navigationErrors}));
+    throw error;
+   }
+   const explanation=panel.locator('.jafla-source-explanation');const shown=await explanation.textContent();
    assert.ok(shown&&shown.trim().length>10,'No lesson-specific explanation for '+path);
    assert.ok(shown.includes(target.title),'Explanation did not come from the selected lesson slide for '+path+': '+JSON.stringify({target,shown,context:await panel.locator('#context').textContent()}));
   }

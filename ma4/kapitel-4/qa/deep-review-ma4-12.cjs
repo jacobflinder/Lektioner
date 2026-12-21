@@ -77,7 +77,7 @@ for(const [k,c] of Object.entries(CASES)){
    return n;
  };
  try{
-  const res=await page.goto(URL,{waitUntil:'networkidle',timeout:30000});
+  const res=await page.goto(URL,{waitUntil:'load',timeout:30000});
   assert.equal(res.status(),200);
   assert.equal(await page.locator('.slide').count(),10,'Tio bilder utan fristående felanalys');
   assert.equal(await page.locator('#jump option').count(),10);

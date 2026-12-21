@@ -40,7 +40,7 @@ assert.throws(()=>div(z(1,1),z(0,0)),RangeError,'Division med noll förbjuden');
  };
  const screenshot=async(name)=>page.screenshot({path:out+'/ma4-03-'+name+'.png',fullPage:true});
  try{
-  const res=await page.goto(base,{waitUntil:'networkidle',timeout:30000});
+  const res=await page.goto(base,{waitUntil:'load',timeout:30000});
   assert.equal(res.status(),200,'Serverar lektionen');
   assert.deepEqual(await page.locator('.slide').evaluateAll(ns=>ns.map(n=>n.id)),order,'Sju fokusbilder');
   assert.equal(await page.locator('#jump option').count(),7);

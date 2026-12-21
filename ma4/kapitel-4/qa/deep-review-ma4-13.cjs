@@ -84,7 +84,7 @@ const y2=(y,min,max)=>15+(max-y)*321/(max-min);
   assert.ok(circles.some(c=>Math.abs(c.x-cx)<.6&&Math.abs(c.y-cy)<.6),'Grafisk punkt saknas vid '+cx+','+cy+' i '+sel+' '+JSON.stringify(circles));
  };
  try{
-  const r=await page.goto(URL,{waitUntil:'networkidle',timeout:30000});assert.equal(r.status(),200);
+  const r=await page.goto(URL,{waitUntil:'load',timeout:30000});assert.equal(r.status(),200);
   assert.equal(await page.locator('.slide').count(),9,'Nio ursprungliga lektionsbilder');
   assert.equal(await page.locator('#jump option').count(),9,'Alla nio i navigeringen');
   // 01: frågan innan dagens mål
