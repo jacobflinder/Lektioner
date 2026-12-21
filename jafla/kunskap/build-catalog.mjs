@@ -8,7 +8,8 @@ const sourceBytes=p=>{
   ["<script defer src=\"../../../jafla/vecka4/launcher.js\" data-jafla-source-help></script>","Jafla source-help"],
   ["<script defer src=\"../../../gemensamt/start-brygga-ht.js\" data-start-bridge-ht></script>","HT start-bridge"]
  ];
- for(const [tag,label] of tags){const count=raw.split(tag).length-1;assert.ok(count<=1,'Duplicate '+label+' tag '+p);if(count)raw=raw.replace(tag,'');}
+ const crlf=String.fromCharCode(13,10),lf=String.fromCharCode(10);
+ for(const [tag,label] of tags){const count=raw.split(tag).length-1;assert.ok(count<=1,'Duplicate '+label+' tag '+p);if(count)raw=raw.replace(tag+crlf,'').replace(tag+lf,'').replace(tag,'');}
  return Buffer.from(raw,'utf8');
 };
 const blobSha=bytes=>crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
