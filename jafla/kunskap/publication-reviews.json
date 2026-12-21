@@ -967,8 +967,8 @@
     },
     "jafla/tests/local-guide-smoke.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "f23c97176f6e3330bee5efe8b7203462ff3d483a0d22128cc8b247c17c4e1574",
-      "note": "Browser-QA väntar nu in avatarbilden i den aktuella Jafla-iframe:n, inte i överordnad lektionssida. Det gör samma renderingskontroll för v2 och v1.5 på alla viewportar utan ändring av elevresursen."
+      "sourceDigest": "65a0bd68d6797891ddb45a5b34e08e44af545cfdb2bee2fe06e425cd95b5f62a",
+      "note": "Browser-QA väntar in avataren via Playwrights iframe-context. Testet testar bildladdningen inifrån den sandboxade v2/v1.5-ramen och ändrar inte tillåtelselistan eller sandboxskyddet."
     }
   },
   "exclusions": {
