@@ -1605,7 +1605,7 @@
       "kind": "technical-only",
       "sourceDigest": "ea3bb3d75cb803a3df7c9375cde338a0aaec64bb578295962253e0a11a4fe72c",
       "note": "Endast regressionskontrollens selectors och bildantal; filen ändrar inte lektion, startfråga eller Jafla-innehåll."
-    }
+    },
     "ma4/kapitel-4/qa/browser-smoke.cjs": {
       "sourceDigest": "1c334f477c01aa41ea8f5c26559c614107a47f9bf54f90a9e9ab64b043df3e46",
       "kind": "technical-only",
@@ -1635,7 +1635,7 @@
       "sourceDigest": "fce34c539556f62beeb556114aa37f83732e1da5829b8331c3825a7e9892c601",
       "kind": "technical-only",
       "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras."
-    },
+    }
   },
   "exclusions": {
     "fy2/kapitel-2/harmoniska-svangningar-fortsattning/index.html": {
