@@ -1,5 +1,12 @@
 name: Del 22G4 – Fy1 Energi och rörelsemängd
 on:
+  pull_request:
+    paths:
+      - 'fy1/kapitel-5/**'
+      - 'gemensamt/fokuslage.*'
+      - '.github/qa/del22g4-fy1-kap5.cjs'
+      - 'granskning/mathml-del-22g4-ledger.json'
+      - '.github/workflows/del22g4-fy1-kap5-qa.yml'
   push:
     branches: [main, qa/del22g4-fy1-energi, qa/del22g4-main-publicering]
     paths:
