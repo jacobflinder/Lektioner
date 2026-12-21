@@ -15,7 +15,7 @@ assert.equal(routes.length,51,'Every newly connected HT route must get a browser
 const browser=await engine.launch();
 const page=await browser.newPage({viewport:{width:390,height:844}});
 const errors=[];
-page.on('pageerror',error=>errors.push(String(error)));
+page.on('pageerror',error=>errors.push(error.stack||String(error)));
 let checks=0;
 try{
  for(const width of [390,1280]){
