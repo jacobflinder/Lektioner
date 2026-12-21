@@ -48,3 +48,8 @@ node jafla/vecka4/check-projector.mjs
 Webbläsarprov använder Playwright 1.56.1, Chromium som standard och `ENGINE=webkit` för WebKit. `.github/workflows/jafla-vecka4.yml` återskapar proven. Lokalt på Mac användes installerad Chrome och Playwrights WebKit. Se `GRANSKNING.md` för vad som faktiskt kontrollerats och kvarstår.
 
 Läraren beställde publicering 2026-12-17. Actions och Pages kontrolleras för publiceringsrevisionen före slutrapport. Ingen klassrumsprövning, ny originalattest eller ändring av den separata Jafla 2.0-servern ingår.
+
+
+## Höstlektioner fram till höstlovet 2026
+
+Jafla öppnas nu från alla 59 planerade lektioner i HT-sträckan: 51 sidor använder den källbundna livepanelen och Fy2 kapitel 2 behåller sina redan granskade kursstöd. Hjälpen följer den aktiva bilden och skickar dess synliga text, MathML och figur till panelen. Eleven skriver först ett eget försök; därefter visas beräkningsraderna en i taget med deras MathML. Figuren uppdateras när den synliga bilden ändras. På Ma3c, Ma4 och Fy1 finns dessutom en särskild startfråga med klickbar återblick till föregående lektion. Fem Fy2 kapitel 1-sidor behåller sina befintliga startfrågor och återblickar.

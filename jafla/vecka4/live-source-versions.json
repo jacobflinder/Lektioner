@@ -1080,5 +1080,1299 @@
       "path": "gemensamt/fokuslage.js",
       "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
     }
+  ],
+  "live-ht-fy1-laboration-impuls-och-rorelsemangd": [
+    {
+      "path": "fy1/gemensamt/app.js",
+      "sha256": "972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"
+    },
+    {
+      "path": "fy1/kapitel-2/lektion.js",
+      "sha256": "f70a8fbeeea4620cf287650182116bf3ca0d4335ed1ac56760f33fa5f21ea61d"
+    },
+    {
+      "path": "fy1/kapitel-3/rorelse.js",
+      "sha256": "d275e8df4aa3b8484ac0b7acb17c0066bf2917dee1f35e3a38577e775f400f18"
+    },
+    {
+      "path": "fy1/kapitel-4/kraftdiagram.js",
+      "sha256": "db92231150fa8c15b0ee003218c2b44cfa6730a635479e376decbe73aaba11bf"
+    },
+    {
+      "path": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/index.html",
+      "sha256": "db63174ad2034fc004fd70b4f3e210992db780a37d4113fb1980e23305eddc50"
+    },
+    {
+      "path": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/laboration-impuls-och-rorelsemangd.js",
+      "sha256": "af2f45099b33710abe294923feaed43445a9db0c938bccd885e388337b36ad08"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    }
+  ],
+  "live-ht-fy1-repetition-infor-veckokoll-rorelsemangd": [
+    {
+      "path": "fy1/gemensamt/app.js",
+      "sha256": "972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"
+    },
+    {
+      "path": "fy1/kapitel-2/lektion.js",
+      "sha256": "f70a8fbeeea4620cf287650182116bf3ca0d4335ed1ac56760f33fa5f21ea61d"
+    },
+    {
+      "path": "fy1/kapitel-3/rorelse.js",
+      "sha256": "d275e8df4aa3b8484ac0b7acb17c0066bf2917dee1f35e3a38577e775f400f18"
+    },
+    {
+      "path": "fy1/kapitel-4/kraftdiagram.js",
+      "sha256": "db92231150fa8c15b0ee003218c2b44cfa6730a635479e376decbe73aaba11bf"
+    },
+    {
+      "path": "fy1/kapitel-5/repetition-infor-veckokoll-rorelsemangd/index.html",
+      "sha256": "c0cf5d930a7ce307ff07985f88acff4ba2d3e1640161939a5d17b56042297891"
+    },
+    {
+      "path": "fy1/kapitel-5/repetition-infor-veckokoll-rorelsemangd/repetition-infor-veckokoll-rorelsemangd.js",
+      "sha256": "d83552d04970a2c35bf9e1b7ed261972f8bddc0bbbb974018d4ab994654a55e9"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    }
+  ],
+  "live-ht-fy1-arkimedes-princip": [
+    {
+      "path": "fy1/gemensamt/app.js",
+      "sha256": "972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"
+    },
+    {
+      "path": "fy1/kapitel-2/lektion.js",
+      "sha256": "f70a8fbeeea4620cf287650182116bf3ca0d4335ed1ac56760f33fa5f21ea61d"
+    },
+    {
+      "path": "fy1/kapitel-3/rorelse.js",
+      "sha256": "d275e8df4aa3b8484ac0b7acb17c0066bf2917dee1f35e3a38577e775f400f18"
+    },
+    {
+      "path": "fy1/kapitel-4/kraftdiagram.js",
+      "sha256": "db92231150fa8c15b0ee003218c2b44cfa6730a635479e376decbe73aaba11bf"
+    },
+    {
+      "path": "fy1/kapitel-6/arkimedes-princip/arkimedes-princip.js",
+      "sha256": "d153b2380ffe13d3445b0c20bf311e60668ede2404193453d688e4468172c0e0"
+    },
+    {
+      "path": "fy1/kapitel-6/arkimedes-princip/index.html",
+      "sha256": "8569eeda1f8c41f081c34ec7f5c204ebe2796e549c965f543df6a9ec72397869"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    }
+  ],
+  "live-ht-fy1-ideala-gaslagen": [
+    {
+      "path": "fy1/gemensamt/app.js",
+      "sha256": "972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"
+    },
+    {
+      "path": "fy1/kapitel-2/lektion.js",
+      "sha256": "f70a8fbeeea4620cf287650182116bf3ca0d4335ed1ac56760f33fa5f21ea61d"
+    },
+    {
+      "path": "fy1/kapitel-3/rorelse.js",
+      "sha256": "d275e8df4aa3b8484ac0b7acb17c0066bf2917dee1f35e3a38577e775f400f18"
+    },
+    {
+      "path": "fy1/kapitel-4/kraftdiagram.js",
+      "sha256": "db92231150fa8c15b0ee003218c2b44cfa6730a635479e376decbe73aaba11bf"
+    },
+    {
+      "path": "fy1/kapitel-6/ideala-gaslagen/ideala-gaslagen.js",
+      "sha256": "4ff50ad027c40ae42d1ed37097d76aef157ada63b2e5384dea01922c484362cc"
+    },
+    {
+      "path": "fy1/kapitel-6/ideala-gaslagen/index.html",
+      "sha256": "af52f77e582118cff32987daa3d2f5891fc19a6b6391384a92fa4e7000a5857e"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    }
+  ],
+  "live-ht-fy1-extra-tryck-och-gaser": [
+    {
+      "path": "fy1/gemensamt/app.js",
+      "sha256": "972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"
+    },
+    {
+      "path": "fy1/kapitel-2/lektion.js",
+      "sha256": "f70a8fbeeea4620cf287650182116bf3ca0d4335ed1ac56760f33fa5f21ea61d"
+    },
+    {
+      "path": "fy1/kapitel-3/rorelse.js",
+      "sha256": "d275e8df4aa3b8484ac0b7acb17c0066bf2917dee1f35e3a38577e775f400f18"
+    },
+    {
+      "path": "fy1/kapitel-4/kraftdiagram.js",
+      "sha256": "db92231150fa8c15b0ee003218c2b44cfa6730a635479e376decbe73aaba11bf"
+    },
+    {
+      "path": "fy1/kapitel-6/extra-tryck-och-gaser/extra-tryck-och-gaser.js",
+      "sha256": "316ef47f9c5b7cd4e861b3d4f841ffb7e3afb5fe8744a2be74bc7f5c0f6fd904"
+    },
+    {
+      "path": "fy1/kapitel-6/extra-tryck-och-gaser/index.html",
+      "sha256": "04c4003057c75aaeeccb5d60eebf5914ab544712159ffd4e9e4a66fcf79043be"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    }
+  ],
+  "live-ht-fy1-repetition-infor-veckokoll-tryck": [
+    {
+      "path": "fy1/gemensamt/app.js",
+      "sha256": "972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"
+    },
+    {
+      "path": "fy1/kapitel-2/lektion.js",
+      "sha256": "f70a8fbeeea4620cf287650182116bf3ca0d4335ed1ac56760f33fa5f21ea61d"
+    },
+    {
+      "path": "fy1/kapitel-3/rorelse.js",
+      "sha256": "d275e8df4aa3b8484ac0b7acb17c0066bf2917dee1f35e3a38577e775f400f18"
+    },
+    {
+      "path": "fy1/kapitel-4/kraftdiagram.js",
+      "sha256": "db92231150fa8c15b0ee003218c2b44cfa6730a635479e376decbe73aaba11bf"
+    },
+    {
+      "path": "fy1/kapitel-6/repetition-infor-veckokoll-tryck/index.html",
+      "sha256": "08d826bf7f61d46f46777f45e0a63c7d22073a15f95ebae13bfda1092e564950"
+    },
+    {
+      "path": "fy1/kapitel-6/repetition-infor-veckokoll-tryck/repetition-infor-veckokoll-tryck.js",
+      "sha256": "994058ff19659e58bb9e42fa8232bb518fe6625a6cac023d936077ab2e0ada1c"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    }
+  ],
+  "live-ht-fy1-tryck": [
+    {
+      "path": "fy1/gemensamt/app.js",
+      "sha256": "972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"
+    },
+    {
+      "path": "fy1/kapitel-2/lektion.js",
+      "sha256": "f70a8fbeeea4620cf287650182116bf3ca0d4335ed1ac56760f33fa5f21ea61d"
+    },
+    {
+      "path": "fy1/kapitel-3/rorelse.js",
+      "sha256": "d275e8df4aa3b8484ac0b7acb17c0066bf2917dee1f35e3a38577e775f400f18"
+    },
+    {
+      "path": "fy1/kapitel-4/kraftdiagram.js",
+      "sha256": "db92231150fa8c15b0ee003218c2b44cfa6730a635479e376decbe73aaba11bf"
+    },
+    {
+      "path": "fy1/kapitel-6/tryck/index.html",
+      "sha256": "ab260d0f33839080c0c8a982f235f9a80d9eb81e12bb58ce66072de279278ab2"
+    },
+    {
+      "path": "fy1/kapitel-6/tryck/tryck.js",
+      "sha256": "0137e849e8423594b610b26d4f21eacdcfbb9b9ec02c0a4720325b61690247d4"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    }
+  ],
+  "live-ht-fy1-laboration-specifik-varmekapacitet": [
+    {
+      "path": "fy1/gemensamt/app.js",
+      "sha256": "972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"
+    },
+    {
+      "path": "fy1/kapitel-2/lektion.js",
+      "sha256": "f70a8fbeeea4620cf287650182116bf3ca0d4335ed1ac56760f33fa5f21ea61d"
+    },
+    {
+      "path": "fy1/kapitel-3/rorelse.js",
+      "sha256": "d275e8df4aa3b8484ac0b7acb17c0066bf2917dee1f35e3a38577e775f400f18"
+    },
+    {
+      "path": "fy1/kapitel-4/kraftdiagram.js",
+      "sha256": "db92231150fa8c15b0ee003218c2b44cfa6730a635479e376decbe73aaba11bf"
+    },
+    {
+      "path": "fy1/kapitel-7/laboration-specifik-varmekapacitet/index.html",
+      "sha256": "7225106cdb868c420d4677063946b37b2c266364ab66d2233b3b8ca8fdbd0250"
+    },
+    {
+      "path": "fy1/kapitel-7/laboration-specifik-varmekapacitet/laboration-specifik-varmekapacitet.js",
+      "sha256": "8788328be1e0f7bce3a95d0b8b9cfc5498dbc39fbc91bb6141c19be5f3175223"
+    },
+    {
+      "path": "fy1/kapitel-7/varme-mathml.js",
+      "sha256": "d8f0b02f1a5b9da84ebe88c513ea133925f6f3de629a31fa6e199b8c97deb894"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    }
+  ],
+  "live-ht-fy1-smalta-och-stelna": [
+    {
+      "path": "fy1/gemensamt/app.js",
+      "sha256": "972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"
+    },
+    {
+      "path": "fy1/kapitel-2/lektion.js",
+      "sha256": "f70a8fbeeea4620cf287650182116bf3ca0d4335ed1ac56760f33fa5f21ea61d"
+    },
+    {
+      "path": "fy1/kapitel-3/rorelse.js",
+      "sha256": "d275e8df4aa3b8484ac0b7acb17c0066bf2917dee1f35e3a38577e775f400f18"
+    },
+    {
+      "path": "fy1/kapitel-4/kraftdiagram.js",
+      "sha256": "db92231150fa8c15b0ee003218c2b44cfa6730a635479e376decbe73aaba11bf"
+    },
+    {
+      "path": "fy1/kapitel-7/smalta-och-stelna/index.html",
+      "sha256": "1768ee98a3b6bb986e4e0d879ef8e66e21071100281c2269d19212b00e5d563a"
+    },
+    {
+      "path": "fy1/kapitel-7/smalta-och-stelna/smalta-och-stelna.js",
+      "sha256": "dab92640718a771c5b4a7ca359e1217dbfbd043cad7c395ebb6adbbf0584eb32"
+    },
+    {
+      "path": "fy1/kapitel-7/varme-mathml.js",
+      "sha256": "d8f0b02f1a5b9da84ebe88c513ea133925f6f3de629a31fa6e199b8c97deb894"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    }
+  ],
+  "live-ht-fy1-uppgifter-och-labbrapport": [
+    {
+      "path": "fy1/gemensamt/app.js",
+      "sha256": "972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"
+    },
+    {
+      "path": "fy1/kapitel-2/lektion.js",
+      "sha256": "f70a8fbeeea4620cf287650182116bf3ca0d4335ed1ac56760f33fa5f21ea61d"
+    },
+    {
+      "path": "fy1/kapitel-3/rorelse.js",
+      "sha256": "d275e8df4aa3b8484ac0b7acb17c0066bf2917dee1f35e3a38577e775f400f18"
+    },
+    {
+      "path": "fy1/kapitel-4/kraftdiagram.js",
+      "sha256": "db92231150fa8c15b0ee003218c2b44cfa6730a635479e376decbe73aaba11bf"
+    },
+    {
+      "path": "fy1/kapitel-7/uppgifter-och-labbrapport/index.html",
+      "sha256": "d37c1937ac6900a9fdc19d053dc372658b5f93c2441a061bc473d28fb67f19f1"
+    },
+    {
+      "path": "fy1/kapitel-7/uppgifter-och-labbrapport/uppgifter-och-labbrapport.js",
+      "sha256": "a04573f223f2fa988a5ebf45ca4b4ca9a4a426c45e286e7940e811c1a437d0c1"
+    },
+    {
+      "path": "fy1/kapitel-7/varme-mathml.js",
+      "sha256": "d8f0b02f1a5b9da84ebe88c513ea133925f6f3de629a31fa6e199b8c97deb894"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    }
+  ],
+  "live-ht-fy1-repetition-tryck-och-varme": [
+    {
+      "path": "fy1/gemensamt/app.js",
+      "sha256": "972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"
+    },
+    {
+      "path": "fy1/kapitel-2/lektion.js",
+      "sha256": "f70a8fbeeea4620cf287650182116bf3ca0d4335ed1ac56760f33fa5f21ea61d"
+    },
+    {
+      "path": "fy1/kapitel-3/rorelse.js",
+      "sha256": "d275e8df4aa3b8484ac0b7acb17c0066bf2917dee1f35e3a38577e775f400f18"
+    },
+    {
+      "path": "fy1/kapitel-4/kraftdiagram.js",
+      "sha256": "db92231150fa8c15b0ee003218c2b44cfa6730a635479e376decbe73aaba11bf"
+    },
+    {
+      "path": "fy1/kapitel-7/repetition-tryck-och-varme/index.html",
+      "sha256": "c1d2d02582912321cd41adc449879c6905a47a90e090f6ea46c1e663fb2a3891"
+    },
+    {
+      "path": "fy1/kapitel-7/repetition-tryck-och-varme/repetition-tryck-och-varme.js",
+      "sha256": "b14e860f54b0797910599686a07450c29496d22a5081be94fa281ddb73d017ee"
+    },
+    {
+      "path": "fy1/kapitel-7/varme-mathml.js",
+      "sha256": "d8f0b02f1a5b9da84ebe88c513ea133925f6f3de629a31fa6e199b8c97deb894"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    }
+  ],
+  "live-ht-fy2-gravitation-och-keplers-lagar": [
+    {
+      "path": "fy2/kapitel-1/gemensamt/lektion.js",
+      "sha256": "a033cdd95679e2c9f0ec07c7ebdb61c7301957031b73e1078dc2a623ea795d2b"
+    },
+    {
+      "path": "fy2/kapitel-1/gravitation-och-keplers-lagar/index.html",
+      "sha256": "3614dabbac18d0e1da8443d90b3396e16728a645bd0e9ad69880f69d836b9d42"
+    },
+    {
+      "path": "fy2/kapitel-1/gravitation-och-keplers-lagar/planetbana.js",
+      "sha256": "085b7650a7ff9ad1fbeb17f1252cf483b392a72f89dbabd1d0747c80300cfcff"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    }
+  ],
+  "live-ht-fy2-gravitation-och-keplers-lagar-fortsatter": [
+    {
+      "path": "fy2/kapitel-1/gemensamt/lektion.js",
+      "sha256": "a033cdd95679e2c9f0ec07c7ebdb61c7301957031b73e1078dc2a623ea795d2b"
+    },
+    {
+      "path": "fy2/kapitel-1/gravitation-och-keplers-lagar-fortsatter/index.html",
+      "sha256": "88e113ab2e19cd27ac20b0ebf3cfb72106cdd4cf03ab58ecabd590ccba210aa4"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    }
+  ],
+  "live-ht-fy2-snett-kast": [
+    {
+      "path": "fy2/kapitel-1/gemensamt/lektion.js",
+      "sha256": "a033cdd95679e2c9f0ec07c7ebdb61c7301957031b73e1078dc2a623ea795d2b"
+    },
+    {
+      "path": "fy2/kapitel-1/snett-kast/index.html",
+      "sha256": "23263a869f139404cc5880fee70f8edce58d8d759d5f11f546950734948b9053"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    }
+  ],
+  "live-ht-fy2-vertikalt-och-horisontellt-kast": [
+    {
+      "path": "fy2/kapitel-1/gemensamt/lektion.js",
+      "sha256": "a033cdd95679e2c9f0ec07c7ebdb61c7301957031b73e1078dc2a623ea795d2b"
+    },
+    {
+      "path": "fy2/kapitel-1/vertikalt-och-horisontellt-kast/fallmodell.js",
+      "sha256": "ca2ccdab1b744181dfcdc2dad357bb6794b3d32cf04c9d77ff0db8521d6ef1f7"
+    },
+    {
+      "path": "fy2/kapitel-1/vertikalt-och-horisontellt-kast/index.html",
+      "sha256": "5ec02d5c25500e1cdf71854964dcde4edb504dd22cc5be38b2bffbbed8d48d3d"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    }
+  ],
+  "live-ht-fy2-traffa-hinken": [
+    {
+      "path": "fy2/kapitel-1/gemensamt/lektion.js",
+      "sha256": "a033cdd95679e2c9f0ec07c7ebdb61c7301957031b73e1078dc2a623ea795d2b"
+    },
+    {
+      "path": "fy2/kapitel-1/traffa-hinken/index.html",
+      "sha256": "4585d69043ee71ae062e65183cb8b2881c404ae972c35e0261cbc3ebd8cf5b47"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    }
+  ],
+  "live-ht-ma4-olika-typer-av-grafer-och-dominerande-term": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma4/kapitel-2/assets/del16-math.js",
+      "sha256": "66c0641971d5de1d64c7eb97ef8417ef5e744d1fe3f9ad001faed083fb50bb83"
+    },
+    {
+      "path": "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/index.html",
+      "sha256": "4d5c50e13403d49029cc91746a45e46c82660f8975e634eced64f8bcbfcb3b41"
+    },
+    {
+      "path": "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/termjamforelse.js",
+      "sha256": "3ae64ee65e34a4cc81fe980e074c7d362e25cc919e701160eda3a291b73f7e80"
+    }
+  ],
+  "live-ht-ma4-asymptoter": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma4/kapitel-2/assets/del16-math.js",
+      "sha256": "66c0641971d5de1d64c7eb97ef8417ef5e744d1fe3f9ad001faed083fb50bb83"
+    },
+    {
+      "path": "ma4/kapitel-2/asymptoter/avstandsmodell.js",
+      "sha256": "50e97eadccad0cbecdc79bb52d889dee72638d72f890b0a710c187fc2f7abfef"
+    },
+    {
+      "path": "ma4/kapitel-2/asymptoter/index.html",
+      "sha256": "8e664a0a4d71eb2060a9ddb2c16be5ef59e1fe2c6d5a2b88daf1a3d43de4c72c"
+    }
+  ],
+  "live-ht-ma4-skissa-grafer-med-derivata-och-asymptoter": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma4/kapitel-2/assets/del16-math.js",
+      "sha256": "66c0641971d5de1d64c7eb97ef8417ef5e744d1fe3f9ad001faed083fb50bb83"
+    },
+    {
+      "path": "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/index.html",
+      "sha256": "af39bddd7748380a70f32a6309188540dcc19bac840c7ca4423fcac58ff52776"
+    },
+    {
+      "path": "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/skissmodell.js",
+      "sha256": "627c1bd3412a68159223434e00ad62a7a45e323cd89facb087efa6601611d981"
+    }
+  ],
+  "live-ht-ma4-primitiva-funktioner": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma4/kapitel-3/assets/del17-math.js",
+      "sha256": "cb8a927e895f39d0b17484a174251522557669fcc0699a8caf76aa52e36fb660"
+    },
+    {
+      "path": "ma4/kapitel-3/primitiva-funktioner/index.html",
+      "sha256": "7ce499e3afc30922ed1fd93ce504835f9328d00d33bb9deec9c5e254c8de9280"
+    },
+    {
+      "path": "ma4/kapitel-3/primitiva-funktioner/konstantmodell.js",
+      "sha256": "9655b52d508f0000a97239754e293927416799657b8aeea4c836375c96dd349e"
+    }
+  ],
+  "live-ht-ma4-area-under-x-axeln": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma4/kapitel-3/area-under-x-axeln/areamodell.js",
+      "sha256": "66ca24984175dcdeb9d193ce3975d09e774391e8780cc0b2e6da2a793c2e676a"
+    },
+    {
+      "path": "ma4/kapitel-3/area-under-x-axeln/index.html",
+      "sha256": "e0df87f035eea1e10b96e705b388dcb6174c3c662f77f5e335518b271694936d"
+    },
+    {
+      "path": "ma4/kapitel-3/assets/del17-math.js",
+      "sha256": "cb8a927e895f39d0b17484a174251522557669fcc0699a8caf76aa52e36fb660"
+    }
+  ],
+  "live-ht-ma4-integralberakningar": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma4/kapitel-3/assets/del17-math.js",
+      "sha256": "cb8a927e895f39d0b17484a174251522557669fcc0699a8caf76aa52e36fb660"
+    },
+    {
+      "path": "ma4/kapitel-3/integralberakningar/index.html",
+      "sha256": "ccb146f60c8952c9cc918d6fac5b5db0c499977112b117167a37393e60989419"
+    },
+    {
+      "path": "ma4/kapitel-3/integralberakningar/rektangelmodell.js",
+      "sha256": "4d294bfeafc896db5d9b44c824aa770e6fdbd0f0bd368df1f301b6bbabded6e9"
+    }
+  ],
+  "live-ht-ma4-arean-mellan-tva-kurvor": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma4/kapitel-3/arean-mellan-tva-kurvor/index.html",
+      "sha256": "9d07ed4167b4b0429acd1d7ed40bd0301eddd783b02c4beba0cf66f21a1983b8"
+    },
+    {
+      "path": "ma4/kapitel-3/arean-mellan-tva-kurvor/kurvmodell.js",
+      "sha256": "5a96163e4cc586828647aeba1874d709803b9e9247477beb99ee8a2900aea34d"
+    },
+    {
+      "path": "ma4/kapitel-3/assets/del17-math.js",
+      "sha256": "cb8a927e895f39d0b17484a174251522557669fcc0699a8caf76aa52e36fb660"
+    }
+  ],
+  "live-ht-ma4-integraler-och-storheter": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma4/kapitel-3/assets/del17-math.js",
+      "sha256": "cb8a927e895f39d0b17484a174251522557669fcc0699a8caf76aa52e36fb660"
+    },
+    {
+      "path": "ma4/kapitel-3/integraler-och-storheter/index.html",
+      "sha256": "5c3fc4c8e73b25a07dd3ede2ac169c20ff29c1248b101f1ad71152918b425c75"
+    },
+    {
+      "path": "ma4/kapitel-3/integraler-och-storheter/tankmodell.js",
+      "sha256": "3a78e3f237a1319833fd40fd4137a7b1dfc4363e0d226c8fc3bc085f0456693c"
+    }
+  ],
+  "live-ht-ma4-sannolikhetsfordelning": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma4/kapitel-3/assets/del17-math.js",
+      "sha256": "cb8a927e895f39d0b17484a174251522557669fcc0699a8caf76aa52e36fb660"
+    },
+    {
+      "path": "ma4/kapitel-3/sannolikhetsfordelning/index.html",
+      "sha256": "0d1ac485149c1d05c5c89fd9bb28139dd32d446150ad4fc921c188d59b6964f5"
+    },
+    {
+      "path": "ma4/kapitel-3/sannolikhetsfordelning/tathetsmodell.js",
+      "sha256": "a5dbc2bd54455bff708dd5fa2276bd2900656f4b98ef655ece5aaedae1e1773d"
+    }
+  ],
+  "live-ht-ma4-rotationsvolymer": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma4/kapitel-3/assets/del17-math.js",
+      "sha256": "cb8a927e895f39d0b17484a174251522557669fcc0699a8caf76aa52e36fb660"
+    },
+    {
+      "path": "ma4/kapitel-3/rotationsvolymer/index.html",
+      "sha256": "f0f24db1665902bbdaf9bc5de465870b8307ab72d4efe47e5f951340db23e6be"
+    },
+    {
+      "path": "ma4/kapitel-3/rotationsvolymer/skivmodell.js",
+      "sha256": "63724cfe1cd1c105c82792ad3cac9be47bc89d63d771a5d27b2491eab558d6fd"
+    }
+  ],
+  "live-ht-ma4-komplexa-tal-och-i": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "ma4/kapitel-4/assets/del18-math.js",
+      "sha256": "c421360452c459295117fddcfb40145828bbc2a4ce26804bf7995cc38bcf9775"
+    },
+    {
+      "path": "ma4/kapitel-4/assets/lesson-core.js",
+      "sha256": "fa31e8e5152bc2b0419534aacb8d9b35f8629819c5ba331dc204b1480496ad1f"
+    },
+    {
+      "path": "ma4/kapitel-4/assets/math-presentation.js",
+      "sha256": "de399cd56536aeb205ec81f5d5051090dd4a372a266952b1066b9062f6ba52eb"
+    },
+    {
+      "path": "ma4/kapitel-4/komplexa-tal-och-i/index.html",
+      "sha256": "64d45f41e0dc5048037686d6c9cabd806c575cdf97833a0a8ae9f61003c41631"
+    },
+    {
+      "path": "ma4/kapitel-4/komplexa-tal-och-i/math-solutions.js",
+      "sha256": "ca180d75d13abe28cac2d8ab82f0dd28835ffee2689d061fb05850a523768744"
+    }
+  ],
+  "live-ht-ma4-konjugat-och-absolutbelopp": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "ma4/kapitel-4/assets/complex-plane.js",
+      "sha256": "52c9647d575ecf5a1a5983abb93d13935bf3ff0301bfe00cbaf7e0c38267a819"
+    },
+    {
+      "path": "ma4/kapitel-4/assets/del18-math.js",
+      "sha256": "c421360452c459295117fddcfb40145828bbc2a4ce26804bf7995cc38bcf9775"
+    },
+    {
+      "path": "ma4/kapitel-4/assets/lesson-core.js",
+      "sha256": "fa31e8e5152bc2b0419534aacb8d9b35f8629819c5ba331dc204b1480496ad1f"
+    },
+    {
+      "path": "ma4/kapitel-4/assets/math-presentation.js",
+      "sha256": "de399cd56536aeb205ec81f5d5051090dd4a372a266952b1066b9062f6ba52eb"
+    },
+    {
+      "path": "ma4/kapitel-4/konjugat-och-absolutbelopp/index.html",
+      "sha256": "51bbb6b3d26f5187954f1d64392b8305f0277ec69ccc358e5b868e4ecd08923e"
+    },
+    {
+      "path": "ma4/kapitel-4/konjugat-och-absolutbelopp/math-solutions.js",
+      "sha256": "62535a0be824e2d92570714d65e24f6fb4eb2536a33609a850f3b7a3d2ccc2bf"
+    }
+  ],
+  "live-ht-ma4-komplexa-tal-som-vektorer": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "ma4/kapitel-4/assets/complex-plane.js",
+      "sha256": "52c9647d575ecf5a1a5983abb93d13935bf3ff0301bfe00cbaf7e0c38267a819"
+    },
+    {
+      "path": "ma4/kapitel-4/assets/del18-math.js",
+      "sha256": "c421360452c459295117fddcfb40145828bbc2a4ce26804bf7995cc38bcf9775"
+    },
+    {
+      "path": "ma4/kapitel-4/assets/lesson-core.js",
+      "sha256": "fa31e8e5152bc2b0419534aacb8d9b35f8629819c5ba331dc204b1480496ad1f"
+    },
+    {
+      "path": "ma4/kapitel-4/assets/math-presentation.js",
+      "sha256": "de399cd56536aeb205ec81f5d5051090dd4a372a266952b1066b9062f6ba52eb"
+    },
+    {
+      "path": "ma4/kapitel-4/komplexa-tal-som-vektorer/index.html",
+      "sha256": "f732221a803496f496aab48f1178f32a10cce169df8e3708cd1a0c39e14a17dd"
+    },
+    {
+      "path": "ma4/kapitel-4/komplexa-tal-som-vektorer/math-solutions.js",
+      "sha256": "2d6fcfae65eb3299500f8381074541d46dca8147d595f389c0d8eaaff7201c34"
+    }
+  ],
+  "live-ht-ma4-multiplikation-division-komplexa": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "ma4/kapitel-4/assets/del18-math.js",
+      "sha256": "c421360452c459295117fddcfb40145828bbc2a4ce26804bf7995cc38bcf9775"
+    },
+    {
+      "path": "ma4/kapitel-4/assets/lesson-core.js",
+      "sha256": "fa31e8e5152bc2b0419534aacb8d9b35f8629819c5ba331dc204b1480496ad1f"
+    },
+    {
+      "path": "ma4/kapitel-4/assets/math-presentation.js",
+      "sha256": "de399cd56536aeb205ec81f5d5051090dd4a372a266952b1066b9062f6ba52eb"
+    },
+    {
+      "path": "ma4/kapitel-4/multiplikation-division-komplexa/index.html",
+      "sha256": "689744daad6a0d99a2c4d06a28ed45c85c3bff9a9b3034102733e9081bbba379"
+    },
+    {
+      "path": "ma4/kapitel-4/multiplikation-division-komplexa/math-solutions.js",
+      "sha256": "9f1159318244273252759c42b7857a8d698a64b9077dfbf34b35b5bbe924a249"
+    }
+  ],
+  "live-ht-ma4-polar-form": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "ma4/kapitel-4/assets/complex-plane.js",
+      "sha256": "52c9647d575ecf5a1a5983abb93d13935bf3ff0301bfe00cbaf7e0c38267a819"
+    },
+    {
+      "path": "ma4/kapitel-4/assets/del18-math.js",
+      "sha256": "c421360452c459295117fddcfb40145828bbc2a4ce26804bf7995cc38bcf9775"
+    },
+    {
+      "path": "ma4/kapitel-4/assets/lesson-core.js",
+      "sha256": "fa31e8e5152bc2b0419534aacb8d9b35f8629819c5ba331dc204b1480496ad1f"
+    },
+    {
+      "path": "ma4/kapitel-4/assets/math-presentation.js",
+      "sha256": "de399cd56536aeb205ec81f5d5051090dd4a372a266952b1066b9062f6ba52eb"
+    },
+    {
+      "path": "ma4/kapitel-4/polar-form/index.html",
+      "sha256": "9ca7457c63418ba514afce4199d2213325f4ff740c2df1835e68b23f22ebf54a"
+    },
+    {
+      "path": "ma4/kapitel-4/polar-form/math-solutions.js",
+      "sha256": "c697c4a3a4612c412365a96e21c98b176f28ac66d4264e9df61a0b5638391f9a"
+    }
+  ],
+  "live-ht-mato1c-forkorta-rationella-uttryck": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "mato1c/kapitel-1/forkorta-rationella-uttryck/index.html",
+      "sha256": "33abfae5301264017196567e7786bf047566eb3f969db7cbf971e9da421a2712"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    }
+  ],
+  "live-ht-mato1c-funktioner": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "mato1c/kapitel-1/funktioner/index.html",
+      "sha256": "4bc77d04109fe37f09a6b5e460497c8ab5bf35e3a4d647bab11b8314ffe09b41"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    }
+  ],
+  "live-ht-mato1c-polynomfunktioner": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    },
+    {
+      "path": "mato1c/kapitel-1/polynomfunktioner/index.html",
+      "sha256": "8741c63206fb1a87b59341382d5f717d95683fc5ae5ba9884a72482554af68bb"
+    }
+  ],
+  "live-ht-mato1c-rationella-uttryck": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    },
+    {
+      "path": "mato1c/kapitel-1/rationella-uttryck/index.html",
+      "sha256": "b0eb81e5dc14538424c1775223bcb493b97606762df8bf9988efa1753212c84a"
+    }
+  ],
+  "live-ht-mato1c-ekvationer-och-rationella-uttryck": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html",
+      "sha256": "af0903a16e068eeda2303af1bbab29a531550225b2db81440e460e2328996fda"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    }
+  ],
+  "live-ht-mato1c-gransvarde": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "mato1c/kapitel-1/gransvarde/index.html",
+      "sha256": "32dd2112beb5227e81b0c37c547b738e38cc8eb7fe0b50e17834cb8b1e6fc97e"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    }
+  ],
+  "live-ht-mato1c-multiplicera-och-dividera-rationella-uttryck": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    },
+    {
+      "path": "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html",
+      "sha256": "cba114708c0bcab7a16818fc496901f39546b2f86a3702c15b3e1c900bde1db4"
+    }
+  ],
+  "live-ht-mato1c-tangent-och-sekant": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    },
+    {
+      "path": "mato1c/kapitel-1/tangent-och-sekant/index.html",
+      "sha256": "fa3ab8a3afd70e0445a2c490dde30ff38e0c910077221217d1159468c83da0be"
+    },
+    {
+      "path": "mato1c/kapitel-1/tangent-och-sekant/sekant.js",
+      "sha256": "261c1a1f133939bcd15a356e1a168f9b89647bf9541b7d19f4e71e863067eae6"
+    }
+  ],
+  "live-ht-mato1c-kontinuerliga-funktioner": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "mato1c/kapitel-1/kontinuerliga-funktioner/index.html",
+      "sha256": "2c218aac445d7411767980ef39325c5c8978d108f53207e08013f37feffff064"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    }
+  ],
+  "live-ht-mato1c-repetition-infor-provet": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    },
+    {
+      "path": "mato1c/kapitel-1/repetition-infor-provet/index.html",
+      "sha256": "a532f8332b8c63691db78509a5c006f448673bbda31e0f85567497b7a0097f51"
+    }
+  ],
+  "live-ht-mato1c-andringskvoter": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    },
+    {
+      "path": "mato1c/kapitel-2/andringskvoter/index.html",
+      "sha256": "49b5e143eb284d1bed8f997248379a2c6c6ddaa3cd8a7e44eb0feab502e3e175"
+    }
+  ],
+  "live-ht-mato1c-begreppet-derivata": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    },
+    {
+      "path": "mato1c/kapitel-2/begreppet-derivata/index.html",
+      "sha256": "0067177d45c6717b06f393e833a329bde403aa896d84e09529172a641fb76485"
+    }
+  ],
+  "live-ht-mato1c-derivatans-definition": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    },
+    {
+      "path": "mato1c/kapitel-2/derivatans-definition/index.html",
+      "sha256": "a9b6aca7b2221fb9ec265a30dd63b70394b7d91829afea2f6cc695acab997a75"
+    }
+  ],
+  "live-ht-mato1c-deriveringsregler": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    },
+    {
+      "path": "mato1c/kapitel-2/deriveringsregler/index.html",
+      "sha256": "86cec0d38d4c74cb4bc8c3055bddebc4d0969f105615608521ff3ce993c0f2c9"
+    }
+  ],
+  "live-ht-mato1c-numerisk-derivering": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    },
+    {
+      "path": "mato1c/kapitel-2/numerisk-derivering/index.html",
+      "sha256": "073beae7119160bd72d4a6f4ec196264556194db581f54eb4c9fd97bf16e761b"
+    }
+  ],
+  "live-ht-mato1c-mer-om-polynom": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    },
+    {
+      "path": "mato1c/kapitel-2/mer-om-polynom/index.html",
+      "sha256": "062d12a404ad9b2885aeb674eb3731bf8b9676db68f9b6837d68f87403a9fd6a"
+    }
+  ],
+  "live-ht-mato1c-potensfunktioner": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    },
+    {
+      "path": "mato1c/kapitel-2/potensfunktioner/index.html",
+      "sha256": "f45c4c96503e7e3b0c93ac65181992e537e6462d1245ad67de27fa1c4a1549a0"
+    }
+  ],
+  "live-ht-mato1c-tangenter-och-derivata": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    },
+    {
+      "path": "mato1c/kapitel-2/tangenter-och-derivata/index.html",
+      "sha256": "eab40a24a1e4c2def3ba8d2e45c92fde1a9b43670bfa69bcb48fcec34526941f"
+    }
+  ],
+  "live-ht-mato1c-exponentialfunktioner-och-logaritmer": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    },
+    {
+      "path": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
+      "sha256": "1071c446144d9b1a473f6f44dcb2af74cc0f4b6afa9599dd5121ebab1df1e6f2"
+    }
+  ],
+  "live-ht-mato1c-tillampningar": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "gemensamt/start-brygga-ht.js",
+      "sha256": "27f916a2aea95727ff70bb60f8554053ed4dc3e2e30ba6ae0ad56083066638f0"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    },
+    {
+      "path": "mato1c/kapitel-2/tillampningar/index.html",
+      "sha256": "4e1ea8169d2527e50acd0d780f8f19001c6a5ec3880a2007fc39c21b72aae9c9"
+    }
   ]
 }

@@ -1,0 +1,306 @@
+/* Clickable, course-specific links to the immediately preceding lesson. */
+(() => {
+  'use strict';
+  const lessons = {
+    'mato1c/kapitel-1/funktioner': {
+      previous: 'Absolutbelopp',
+      question: 'En funktion som absolutbelopp kan ta alla reella x-värden. Om x nu betyder antal äpplen: vilka x-värden är rimliga när du köper styckvis respektive efter vikt?',
+      recall: 'Absolutbeloppet |x| är definierat för alla reella x. I en modell behöver x däremot också passa situationen: ett antal styckvis köpta äpplen är heltal, medan en vikt kan variera kontinuerligt.'
+    },
+    'mato1c/kapitel-1/polynomfunktioner': {
+      previous: 'Funktioner',
+      question: 'Förra gången läste vi av funktionsvärden. På en graf, vilka punkter visar nu att funktionsvärdet är noll?',
+      recall: 'Ett nollställe är ett x-värde där f(x)=0. På grafen syns det där kurvan möter x-axeln; punkten har formen (x, 0).'
+    },
+    'mato1c/kapitel-1/rationella-uttryck': {
+      previous: 'Polynomfunktioner',
+      question: 'Ett polynom kan få värdet noll. Vad skiljer då uttrycken 0/4 och 4/0?',
+      recall: 'Ett nollställe gör täljaren noll. Ett uttryck med nämnaren noll är odefinierat, så täljarens och nämnarens roller måste hållas isär.'
+    },
+    'mato1c/kapitel-1/forkorta-rationella-uttryck': {
+      previous: 'Rationella uttryck',
+      question: 'Innan du förkortar en gemensam faktor: vilka x-värden måste du först kontrollera i det ursprungliga uttrycket?',
+      recall: 'Nämnaren får inte bli noll. Förkortning tar bort en gemensam faktor ur skrivsättet men gör inte ett tidigare förbjudet x-värde tillåtet.'
+    },
+    'mato1c/kapitel-1/ekvationer-och-rationella-uttryck': {
+      previous: 'Förkorta rationella uttryck',
+      question: 'När nämnarna skiljer sig, hur kan du skapa en gemensam nämnare utan att ändra uttryckets värde?',
+      recall: 'Förläng varje bråk med samma faktor i täljare och nämnare. Vid ekvationer måste samma multiplikation göras i båda leden och ursprungliga nämnare får inte vara noll.'
+    },
+    'mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck': {
+      previous: 'Ekvationer och rationella uttryck',
+      question: 'Du har nyss arbetat med gemensam nämnare. Vad behöver du ändra när en division med ett bråk ska skrivas som multiplikation?',
+      recall: 'Dividera med ett bråk genom att multiplicera med dess inverterade bråk. Behåll villkoren från alla ursprungliga nämnare och kontrollera att divisorn inte är noll.'
+    },
+    'mato1c/kapitel-1/tangent-och-sekant': {
+      previous: 'Multiplicera och dividera rationella uttryck',
+      question: 'En sekants lutning är en kvot. Vilken förändring ska stå i täljaren och vilken i nämnaren?',
+      recall: 'Lutningen mellan två punkter är förändringen i y-led dividerad med förändringen i x-led: Δy/Δx. Samma ordning måste användas i båda differenserna.'
+    },
+    'mato1c/kapitel-1/gransvarde': {
+      previous: 'Tangent, sekant och gränsvärde',
+      question: 'När sekantens andra punkt flyttas närmare den första, vad händer med sekantens lutning?',
+      recall: 'Sekantens lutning beskriver medelförändringen mellan två punkter. När punkterna närmar sig varandra kan lutningarna närma sig tangentens lutning, om gränsvärdet finns.'
+    },
+    'mato1c/kapitel-1/kontinuerliga-funktioner': {
+      previous: 'Gränsvärde',
+      question: 'Om grafen närmar sig olika y-värden från vänster och höger vid samma x, kan funktionen vara kontinuerlig där?',
+      recall: 'Ett tvåsidigt gränsvärde finns bara om de ensidiga gränsvärdena är lika. Kontinuitet kräver dessutom att funktionsvärdet finns och är lika med gränsvärdet.'
+    },
+    'mato1c/kapitel-1/repetition-infor-provet': {
+      previous: 'Kontinuerliga funktioner',
+      question: 'Välj ett uttryck eller en graf från kapitlet. Vilket villkor eller gränsvärde måste du kontrollera innan du väljer metod?',
+      recall: 'För rationella uttryck kontrollerar du nämnaren. För gränsvärden jämför du vänster och höger. För kontinuitet jämför du även funktionsvärdet med gränsvärdet.'
+    },
+    'mato1c/kapitel-2/andringskvoter': {
+      previous: 'Repetition inför gruppkoll',
+      question: 'Ta två punkter från en graf. Hur räknar du ut den genomsnittliga förändringen mellan dem?',
+      recall: 'Beräkna skillnaden i funktionsvärde och dividera med skillnaden i x-värde: (f(x₂)-f(x₁))/(x₂-x₁). Kvoten är medellutningen på intervallet.'
+    },
+    'mato1c/kapitel-2/begreppet-derivata': {
+      previous: 'Ändringskvoter',
+      question: 'Ändringskvoten gäller ett intervall. Hur kan du undersöka förändringen precis i en enda punkt?',
+      recall: 'Låt den andra punkten på sekanten komma närmare den första. Om lutningarna närmar sig ett bestämt värde beskriver värdet tangentens lutning i punkten.'
+    },
+    'mato1c/kapitel-2/numerisk-derivering': {
+      previous: 'Begreppet derivata',
+      question: 'En derivata beskriver lutningen i en punkt. Hur kan två närliggande tabellvärden ge en uppskattning av den lutningen?',
+      recall: 'Använd en differenskvot. Framåt och bakåt använder var sin sida om punkten; en central differens använder punkter på båda sidor.'
+    },
+    'mato1c/kapitel-2/derivatans-definition': {
+      previous: 'Numerisk derivering',
+      question: 'När steget h blir mindre närmar sig differenskvoten ett värde. Varför kan du inte sätta h=0 direkt i kvoten?',
+      recall: 'Med h=0 blir nämnaren noll. Förenkla därför differenskvoten för h≠0 först och låt sedan h gå mot noll.'
+    },
+    'mato1c/kapitel-2/deriveringsregler': {
+      previous: 'Derivatans definition',
+      question: 'Hur kan gränsvärdet i derivatans definition visa varför en potens xⁿ får derivatan n xⁿ⁻¹?',
+      recall: 'Sätt in f(x)=xⁿ i differenskvoten, utveckla (x+h)ⁿ och förkorta med h. När h går mot noll återstår n xⁿ⁻¹.'
+    },
+    'mato1c/kapitel-2/mer-om-polynom': {
+      previous: 'Deriveringsregler',
+      question: 'Derivera termen 3x²−4x+5 term för term. Vilken term ger ett bidrag som försvinner?',
+      recall: 'Använd potensregeln på varje term och behåll koefficienten. En konstant har lutningen noll, så dess derivata försvinner.'
+    },
+    'mato1c/kapitel-2/potensfunktioner': {
+      previous: 'Mer om derivatan av polynomfunktioner',
+      question: 'Du kan derivera x². Hur kan samma potensregel användas när exponenten är ett bråk, till exempel för en rot?',
+      recall: 'Skriv om roten som en potens, till exempel √x=x^(1/2), och använd d(xⁿ)/dx=n xⁿ⁻¹ där funktionen är definierad.'
+    },
+    'mato1c/kapitel-2/tangenter-och-derivata': {
+      previous: 'Derivatan av potensfunktioner',
+      question: 'Du kan nu räkna tangentens lutning. Vilken punkt behöver du också för att skriva tangentens ekvation?',
+      recall: 'Tangenten går genom tangeringspunkten (a,f(a)) och har lutningen f′(a). Sätt in båda i y−f(a)=f′(a)(x−a).'
+    },
+    'mato1c/kapitel-2/exponentialfunktioner-och-logaritmer': {
+      previous: 'Tangenter och derivata',
+      question: 'Potensfunktioner har x som bas. Vad blir annorlunda när x i stället står i exponenten?',
+      recall: 'För eˣ är derivatan fortfarande eˣ. För aˣ skrivs derivatan som ln(a)·aˣ; kontrollera att basen a är positiv.'
+    },
+    'mato1c/kapitel-2/tillampningar': {
+      previous: 'Exponentialfunktioner och naturliga logaritmer',
+      question: 'Om en storhet växer exponentiellt, vilka uppgifter behövs för att bestämma modellen och dess ändringshastighet senare?',
+      recall: 'Två värden vid kända tidpunkter kan bestämma tillväxtkonstanten. Därefter ger modellens derivata den momentana ändringshastigheten.'
+    },
+    'ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term': {
+      previous: 'Tillämpningar med kedjeregeln',
+      question: 'Efter kedjeregeln har du sett hur sammansatta uttryck påverkar derivatan. Vilken term styr nu grafens beteende när |x| blir mycket stort?',
+      recall: 'För ett polynom dominerar termen med högst exponent när |x| växer. För en kvot jämför du täljarens och nämnarens grader och kontrollerar definitionsmängden.'
+    },
+    'ma4/kapitel-2/asymptoter': {
+      previous: 'Olika typer av grafer och dominerande term',
+      question: 'Den dominerande termen beskriver vad som händer långt bort. Vilken rät linje kan grafen närma sig då?',
+      recall: 'En lodrät asymptot undersöks vid ett förbjudet x-värde. En vågrät eller sned asymptot beskriver beteendet när x går mot ±∞.'
+    },
+    'ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter': {
+      previous: 'Asymptoter',
+      question: 'Hur kan asymptoterna du nyss hittade och derivatans tecken tillsammans avgöra grafens skiss?',
+      recall: 'Markera definitionsmängd och asymptoter först. Använd sedan f′ för växande och avtagande intervall, och kontrollera extrempunkter samt terrasspunkter.'
+    },
+    'ma4/kapitel-3/primitiva-funktioner': {
+      previous: 'Skissa grafer med derivata och asymptoter',
+      question: 'När du läste f′ som lutning på grafen, hur kan du nu gå baklänges från f till en funktion F?',
+      recall: 'F är primitiv till f när F′(x)=f(x). Derivera ett förslag på F för att kontrollera, och kom ihåg konstanten C.'
+    },
+    'ma4/kapitel-3/area-under-x-axeln': {
+      previous: "Integralberäkningar",
+      question: "När integralen summerar bidrag från grafen, vad händer med bidraget när grafen ligger under x-axeln?",
+      recall: "En bestämd integral är tecknad area: området under x-axeln bidrar negativt. Geometrisk area är däremot alltid positiv."
+    },
+    'ma4/kapitel-3/integralberakningar': {
+      previous: "Skissa grafer med derivata och asymptoter",
+      question: "Förra lektionen använde du grafens form och asymptoter. Hur kan en integral nu mäta ett sammanhängande område på grafen?",
+      recall: "En bestämd integral summerar bidrag mellan gränserna. Identifera undre och övre gräns, integrand och dx innan du räknar."
+    },
+    'ma4/kapitel-3/arean-mellan-tva-kurvor': {
+      previous: 'Integralberäkningar',
+      question: 'Om två grafer begränsar ett område, hur kan du skriva höjden av ett smalt lodrätt rektangelsnitt?',
+      recall: 'På ett intervall där f ligger över g är snittets höjd f(x)−g(x). Integrera den skillnaden; dela intervallet om kurvorna byter plats.'
+    },
+    'ma4/kapitel-3/integraler-och-storheter': {
+      previous: 'Arean mellan två kurvor',
+      question: 'Du integrerade en höjd mellan två grafer. Vad kan en integral av en förändringshastighet ge för fysisk storhet?',
+      recall: 'Integralen av F′ från a till b ger förändringen F(b)−F(a). Lägg den till startvärdet för att få slutvärdet, och kontrollera enheterna.'
+    },
+    'ma4/kapitel-3/sannolikhetsfordelning': {
+      previous: 'Integraler och storheter',
+      question: 'Om en täthetsfunktion beskriver sannolikhet, vad motsvarar arean under grafen mellan a och b?',
+      recall: 'Sannolikheten P(a≤X≤b) är integralen av täthetsfunktionen över intervallet. Hela arean under täthetskurvan är 1.'
+    },
+    'ma4/kapitel-3/rotationsvolymer': {
+      previous: 'Sannolikhetsfördelning',
+      question: 'Förra lektionen gav integralen area under en täthetskurva. Vad måste vi integrera för att få volym när ett område roterar?',
+      recall: 'Skivmetoden summerar tvärsnittsareor. Om radien är r(x) är A(x)=πr(x)² och volymen är ∫ₐᵇA(x)dx.'
+    },
+    'ma4/kapitel-4/komplexa-tal-och-i': {
+      previous: "Primitiva funktioner",
+      question: "I en volymberäkning behövde du en reell radie. Finns det ett reellt tal vars kvadrat är −9?",
+      recall: "För varje reellt x gäller x²≥0. Därför saknar x²=−9 reell lösning; den imaginära enheten i definieras med i²=−1."
+    },
+    'ma4/kapitel-4/konjugat-och-absolutbelopp': {
+      previous: 'Komplexa tal och den imaginära enheten i',
+      question: 'I talet z=3−4i kan du läsa av en punkt. Hur hittar du avståndet till origo och punkten speglad i realaxeln?',
+      recall: 'Punkten är (3,−4). Absolutbeloppet är avståndet √(3²+(−4)²)=5. Konjugatet 3+4i speglar punkten i realaxeln.'
+    },
+    'ma4/kapitel-4/komplexa-tal-som-vektorer': {
+      previous: "Multiplikation och division med komplexa tal",
+      question: "Efter produkten och kvoten: hur kan du representera talen i talplanet och addera deras positionsvektorer?",
+      recall: "Addera realdelar och imaginärdelar var för sig. I talplanet motsvarar det att lägga vektorerna spets mot svans."
+    },
+    'ma4/kapitel-4/multiplikation-division-komplexa': {
+      previous: "Konjugat och absolutbelopp",
+      question: "Du vet att z̄ speglar z i realaxeln. Hur kan samma konjugat hjälpa dig att skriva en kvot utan i i nämnaren?",
+      recall: "Multiplicera både täljare och nämnare med nämnarens konjugat. Nämnaren blir reell eftersom (a+bi)(a−bi)=a²+b²."
+    },
+    'ma4/kapitel-4/polar-form': {
+      previous: "Komplexa tal som vektorer",
+      question: "Du har adderat komplexa tal som vektorer. Hur kan längden r och vinkeln v beskriva samma tal?",
+      recall: "Sätt r=|z| och välj argumentet v från talets riktning. Då skrivs z=r(cos v+i sin v); kontrollera att vinkeln ligger i rätt kvadrant."
+    },
+    'fy1/kapitel-5/laboration-impuls-och-rorelsemangd': {
+      previous: 'Elastiska och oelastiska stötar',
+      question: 'Vid en stöt ändras vagnarnas rörelsemängd. Vilka mätningar före och efter kan du jämföra i laborationen för att pröva bevarandet?',
+      recall: 'Mät massor och hastigheter före och efter. Beräkna systemets rörelsemängd med p=mv och jämför summan före med summan efter, med mätosäkerheten i åtanke.'
+    },
+    'fy1/kapitel-5/repetition-infor-veckokoll-rorelsemangd': {
+      previous: 'Laboration – impuls och rörelsemängd',
+      question: 'Vilken del av er mätning på impuls och rörelsemängd var mest känslig för fel: massa, hastighet eller valet av mätintervall?',
+      recall: 'Impuls är förändringen i rörelsemängd. Jämför beräknad rörelsemängd före och efter, och motivera om skillnaden kan förklaras av mätosäkerhet.'
+    },
+    'fy1/kapitel-6/arkimedes-princip': {
+      previous: "Tryck",
+      question: "Trycket i vätskan skiljer sig mellan klossens över- och undersida. Hur kan den skillnaden ge en uppåtriktad kraft?",
+      recall: "Vätsketrycket ökar med djupet. Den större tryckkraften underifrån än ovanifrån ger en resulterande kraft uppåt."
+    },
+    'fy1/kapitel-6/ideala-gaslagen': {
+      previous: 'Arkimedes princip',
+      question: 'I vätskan gav tryckskillnaden en lyftkraft. I en sluten gas, vad händer med trycket om volymen minskar medan temperatur och substansmängd hålls fasta?',
+      recall: 'Arkimedes princip utgår från en tryckskillnad över ett föremål. För en ideal gas kopplar pV=nRT samman tryck, volym, temperatur och substansmängd.'
+    },
+    'fy1/kapitel-6/extra-tryck-och-gaser': {
+      previous: 'Ideala gaslagen',
+      question: 'När du använde pV=nRT, vilken storhet måste hållas fast för att jämföra tryck och volym vid samma temperatur?',
+      recall: 'Med konstant temperatur och substansmängd är pV konstant. Om volymen minskar ökar trycket i samma proportion.'
+    },
+    'fy1/kapitel-6/repetition-infor-veckokoll-tryck': {
+      previous: 'Extra övning – tryck och gaser',
+      question: 'Välj en tryck- eller gasfråga. Vilka storheter är givna, vilken modell passar och vilka enheter behöver du kontrollera?',
+      recall: 'För vätsketryck använder du djup och densitet. För gaser använder du pV=nRT eller en proportion vid konstanta storheter. Ange alltid absolut tryck där gaslagen kräver det.'
+    },
+    'fy1/kapitel-6/tryck': {
+      previous: "Rörelsemängd och impuls",
+      question: "En kraft under en tid ändrar rörelsemängden. Om samma kraft verkar på halva arean, hur förändras trycket?",
+      recall: "Tryck är kraft per area, p=F/A. Om kraften är oförändrad och arean halveras fördubblas trycket."
+    },
+    'fy1/kapitel-7/laboration-specifik-varmekapacitet': {
+      previous: "Smälta och stelna",
+      question: "Förra lektionen visade energiupptag under ett fasbyte. Hur skiljer du den energin från energin som höjer temperaturen i försöket?",
+      recall: "Vid temperaturändring utan fasbyte används Q=mcΔT. Vid fasbyte går energin till att ändra aggregationstillstånd medan temperaturen är ungefär konstant."
+    },
+    'fy1/kapitel-7/smalta-och-stelna': {
+      previous: "Värme och temperatur 1",
+      question: "Du har följt hur temperaturen ändras när energi tillförs. Vad förändras när ämnet smälter trots fortsatt uppvärmning?",
+      recall: "Under en fasövergång kan tillförd energi gå till att ändra fas i stället för temperaturen. Skilj den energin från Q=mcΔT."
+    },
+    'fy1/kapitel-7/uppgifter-och-labbrapport': {
+      previous: 'Smälta och stelna',
+      question: 'På en temperatur–tid-graf, hur känner du igen ett fasbyte och vilken energi behöver redovisas där?',
+      recall: 'Ett temperaturplatå visar att energi tillförs under en fasövergång medan temperaturen är ungefär konstant. Ange mätdata, beräknad energi och felkällor.'
+    },
+    'fy1/kapitel-7/repetition-tryck-och-varme': {
+      previous: 'Laborationsuppgifter och labbrapport',
+      question: 'Välj en uppgift om tryck och en om värme. Hur avgör du från frågan vilken modell som ska användas?',
+      recall: 'Tryckuppgifter kopplas till kraft per area, vätsketryck eller gaslag. Värmeuppgifter kopplas till Q=mcΔT eller energi vid fasövergång.'
+    }
+  };
+
+  function ensureStyles() {
+    if (document.getElementById('lesson-start-bridge-style')) return;
+    const style = document.createElement('style');
+    style.id = 'lesson-start-bridge-style';
+    style.textContent = [
+      '.lesson-start-bridge{border-inline-start:4px solid #2877a8;border-radius:.45rem;background:rgba(40,119,168,.08);padding:.7rem 1rem;margin:.75rem 0 1rem;line-height:1.5}',
+      '.lesson-start-bridge-label{font-size:.82em;font-weight:700;letter-spacing:.03em;margin:0 0 .35rem}',
+      '.lesson-start-bridge-question{font-size:1.04em;font-weight:600;margin:.1rem 0 .7rem}',
+      '.lesson-start-bridge-recall{margin-top:.25rem}',
+      '.lesson-start-bridge-recall summary{cursor:pointer;font-weight:600}',
+      '.lesson-start-bridge-recall p{margin:.5rem 0 0}'
+    ].join('');
+    document.head.append(style);
+  }
+  function routeKey() {
+    const parts = location.pathname.split('/').filter(Boolean);
+    const start = parts.findIndex(part => ['mato1c', 'ma4', 'fy1', 'fy2'].includes(part));
+    if (start < 0) return '';
+    return parts.slice(start).filter(part => part !== 'index.html').join('/');
+  }
+  function install() {
+    ensureStyles();
+    const item = lessons[routeKey()];
+    if (!item || document.querySelector('.lesson-start-bridge')) return true;
+    const slide = document.querySelector('.slide.active') || document.querySelector('.slide') || document.querySelector('#stage .slide');
+    if (!slide) return false;
+    const heading = slide.querySelector('h1,h2');
+    if (!heading) return false;
+
+    const card = document.createElement('aside');
+    card.className = 'lesson-start-bridge';
+    card.dataset.startQuestion = '';
+    card.setAttribute('data-focus-block', '');
+    card.setAttribute('aria-label', 'Startfråga med återblick till föregående lektion');
+
+    const eyebrow = document.createElement('p');
+    eyebrow.className = 'lesson-start-bridge-label';
+    eyebrow.textContent = 'Startfråga · tänk först';
+    const prompt = document.createElement('p');
+    prompt.className = 'lesson-start-bridge-question';
+    const firstSlide = heading.closest('.slide') || document.querySelector('.slide.active') || document.querySelector('.slide:not([hidden])') || slide;
+    const hasExistingQuestion = Array.from(firstSlide.querySelectorAll('p,.task,[data-question]'))
+      .some(node => node.textContent.includes('?') && !node.closest('details,[hidden]') && getComputedStyle(node).display !== 'none');
+    prompt.textContent = hasExistingQuestion
+      ? 'Tänk tillbaka på ' + item.previous + '. Vilket samband där kan hjälpa dig med öppningsfrågan?'
+      : item.question;
+
+    const details = document.createElement('details');
+    details.className = 'lesson-start-bridge-recall';
+    const summary = document.createElement('summary');
+    summary.textContent = 'Visa återblicken från ' + item.previous;
+    const recall = document.createElement('p');
+    recall.dataset.startRecall = '';
+    recall.textContent = item.recall;
+    details.append(summary, recall);
+    card.append(eyebrow, prompt, details);
+    heading.insertAdjacentElement('afterend', card);
+    return true;
+  }
+  const installWhenReady = () => {
+    if (install()) return;
+    const observer = new MutationObserver(() => {
+      if (install()) observer.disconnect();
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+    setTimeout(() => observer.disconnect(), 5000);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installWhenReady, { once: true });
+  else installWhenReady();
+})();
