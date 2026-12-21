@@ -14997,7 +14997,7 @@
         "derivata"
       ],
       "path": "ma4/kapitel-2/kvotregeln/index.html",
-      "blob": "bedc1cddbb10bef03a444accef3f10737ffacb45",
+      "blob": "04dcd2394753774656896136c022c4de0ffd576e",
       "location": "Kvotregeln",
       "body": "För deriverbara f och g gäller kvotregeln där g(x)≠0. Täljaren är f′g−fg′ och nämnaren g². Håll minustecknet och villkoret tydliga.",
       "kind": "knowledge",
@@ -15019,7 +15019,7 @@
         "potens"
       ],
       "path": "ma4/kapitel-2/kvotregeln/index.html",
-      "blob": "bedc1cddbb10bef03a444accef3f10737ffacb45",
+      "blob": "04dcd2394753774656896136c022c4de0ffd576e",
       "location": "Skriv kvoten som en produkt",
       "body": "Skriv f(x)/g(x)=f(x)·(g(x))⁻¹ där g(x)≠0. Derivera potensen med kedjeregeln och samla de två termerna över den gemensamma nämnaren g².",
       "kind": "knowledge",
@@ -15043,7 +15043,7 @@
         "villkor"
       ],
       "path": "ma4/kapitel-2/kvotregeln/index.html",
-      "blob": "bedc1cddbb10bef03a444accef3f10737ffacb45",
+      "blob": "04dcd2394753774656896136c022c4de0ffd576e",
       "location": "Din tur · bestäm en tangent",
       "body": "När du bestämmer en tangent med kvotregeln, kontrollera först att nämnaren inte är noll. Beräkna derivatan och tangentpunkten med samma x-värde.",
       "kind": "knowledge",
@@ -15062,7 +15062,7 @@
         "kedjeregel"
       ],
       "path": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html",
-      "blob": "11ff8394a2eade4f56efc8d9f5aa4b168b7c39ab",
+      "blob": "c5c9c3bf694186e552ddba9f3e8b50e59365b949",
       "location": "Derivatan av exponential- och logaritmfunktioner",
       "body": "D(eˣ)=eˣ. För en positiv bas a och en deriverbar exponent u(x) ger kedjeregeln D(aᵘ)=aᵘ·ln(a)·u′. Faktorn ln(a) kommer från basen och u′ från den inre funktionen.",
       "kind": "knowledge",
@@ -15085,7 +15085,7 @@
         "kedjeregel"
       ],
       "path": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html",
-      "blob": "11ff8394a2eade4f56efc8d9f5aa4b168b7c39ab",
+      "blob": "c5c9c3bf694186e552ddba9f3e8b50e59365b949",
       "location": "Naturlig logaritm",
       "body": "D(ln(u))=u′/u och villkoret är u>0. Vid u=x blir D(ln x)=1/x för x>0. Kontrollera definitionsvillkoret före varje tillämpning.",
       "kind": "knowledge",
@@ -15108,7 +15108,7 @@
         "exponentialfunktion"
       ],
       "path": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html",
-      "blob": "11ff8394a2eade4f56efc8d9f5aa4b168b7c39ab",
+      "blob": "c5c9c3bf694186e552ddba9f3e8b50e59365b949",
       "location": "Varför blir derivatan av ln x lika med 1/x?",
       "body": "Utgå från inverssambandet x=e^(ln x) för x>0. Derivera båda leden med kedjeregeln och använd e^(ln x)=x för att få D(ln x)=1/x.",
       "kind": "knowledge",
@@ -15132,7 +15132,7 @@
         "avtar"
       ],
       "path": "ma4/kapitel-2/derivator-och-grafer/index.html",
-      "blob": "87f98064c3c2da7aa2a3796d9f51a87e5141bb8e",
+      "blob": "d3801e853f0adb23a0837bf4bfaa55a55669ee19",
       "location": "Bygg en teckentabell och skissa",
       "body": "Om f′(x)>0 på ett intervall växer f där. Om f′(x)<0 avtar f där. Teckentabellen måste kontrolleras mellan alla kritiska x-värden.",
       "kind": "knowledge",
@@ -15155,7 +15155,7 @@
         "derivata"
       ],
       "path": "ma4/kapitel-2/derivator-och-grafer/index.html",
-      "blob": "87f98064c3c2da7aa2a3796d9f51a87e5141bb8e",
+      "blob": "d3801e853f0adb23a0837bf4bfaa55a55669ee19",
       "location": "Skilj en terrasspunkt från en extrempunkt",
       "body": "f′(a)=0 ger en horisontell tangent. Teckenbyte i derivatan skiljer en lokal extrempunkt från en terrasspunkt; ett nollställe för derivatan räcker inte ensamt.",
       "kind": "knowledge",
@@ -15177,7 +15177,7 @@
         "derivata"
       ],
       "path": "ma4/kapitel-2/derivator-och-grafer/index.html",
-      "blob": "87f98064c3c2da7aa2a3796d9f51a87e5141bb8e",
+      "blob": "d3801e853f0adb23a0837bf4bfaa55a55669ee19",
       "location": "Jämför även intervallets ändpunkter",
       "body": "På ett slutet intervall jämför du funktionsvärden vid stationära kandidater och vid båda ändpunkterna. Kontrollera att alla kandidater i intervallet finns med.",
       "kind": "knowledge",
@@ -15196,7 +15196,7 @@
         "värde"
       ],
       "path": "ma4/kapitel-2/derivator-och-tillampningar/index.html",
-      "blob": "ecb5766da2049ec60549854800ef3b0820acbc54",
+      "blob": "1d7e8d7ba7471052f65339aa518689f920109bba",
       "location": "Läs av höjden vid en given tid",
       "body": "f(t) anger modellens värde vid tiden t. f′(t) anger förändringshastigheten och har enheten storhet per tidsenhet. Tecknet visar om storheten ökar eller minskar. Om s(t) är läget längs en linje är farten |s′(t)|.",
       "kind": "knowledge",
@@ -15220,7 +15220,7 @@
         "tillämpning"
       ],
       "path": "ma4/kapitel-2/derivator-och-tillampningar/index.html",
-      "blob": "ecb5766da2049ec60549854800ef3b0820acbc54",
+      "blob": "1d7e8d7ba7471052f65339aa518689f920109bba",
       "location": "När stiger nivån som snabbast?",
       "body": "När du söker när en storhet växer snabbast maximerar du dess derivata. När du söker storhetens största värde maximerar du själva funktionen. De två tidpunkterna kan skilja sig.",
       "kind": "knowledge",
@@ -15245,7 +15245,7 @@
         "ändpunkt"
       ],
       "path": "ma4/kapitel-2/derivator-och-tillampningar/index.html",
-      "blob": "ecb5766da2049ec60549854800ef3b0820acbc54",
+      "blob": "1d7e8d7ba7471052f65339aa518689f920109bba",
       "location": "Din tur · få största möjliga area",
       "body": "Välj målmodell och tillåtet intervall, hitta kritiska kandidater och jämför funktionsvärden. Tolka sedan svaret i den ursprungliga storheten och ange enheten.",
       "kind": "knowledge",
@@ -15264,7 +15264,7 @@
         "dx/dt"
       ],
       "path": "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html",
-      "blob": "67dcf4fcaf662773a4af47e2b3ae4f0cc01b4082",
+      "blob": "9a5dede97b6f29bab4a74b1fc430f85bed07d621",
       "location": "Från sidans ändring till areans ändring",
       "body": "Om y=f(x(t)) gäller dy/dt=(dy/dx)·(dx/dt). Skriv först vilket objekt som beror på vilket och behåll enheterna i varje faktor.",
       "kind": "knowledge",
@@ -15287,7 +15287,7 @@
         "enhet"
       ],
       "path": "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html",
-      "blob": "67dcf4fcaf662773a4af47e2b3ae4f0cc01b4082",
+      "blob": "9a5dede97b6f29bab4a74b1fc430f85bed07d621",
       "location": "Lös ut sidans förändringshastighet",
       "body": "Skriv först sambandet mellan storheterna. Derivera med avseende på tiden innan du sätter in ögonblickets värden. Lös ut den hastighet som söks och ange enhet.",
       "kind": "knowledge",
@@ -15306,7 +15306,7 @@
         "kedjeregel"
       ],
       "path": "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html",
-      "blob": "67dcf4fcaf662773a4af47e2b3ae4f0cc01b4082",
+      "blob": "9a5dede97b6f29bab4a74b1fc430f85bed07d621",
       "location": "Fördjupning · ett ögonblick eller en hel minut?",
       "body": "Relaterad-hastighetsuppgifter beskriver ett ögonblick. Ange om en hastighet är positiv eller negativ och kontrollera att den sökta enheten stämmer med storheten per tid.",
       "kind": "knowledge",
