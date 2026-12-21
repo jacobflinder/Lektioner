@@ -38,6 +38,7 @@ node jafla/vecka4/check-source.cjs
 node jafla/vecka4/check-lesson-structure.mjs
 node jafla/vecka4/check-integrated.mjs
 node jafla/vecka4/check-browser.mjs
+node jafla/vecka4/check-ht-source.mjs
 node jafla/vecka4/check-layout.mjs
 node jafla/vecka4/check-state.mjs
 node jafla/vecka4/check-geometry.mjs

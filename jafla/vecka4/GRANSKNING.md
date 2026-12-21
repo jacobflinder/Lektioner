@@ -62,3 +62,4 @@ Publiceringsgranskning 2026-12-18: historiska fokus-/källtester har en uttryckl
 - Den aktiva bilden skickar synlig lektionstext, MathML och figurer till Jafla. Stödets beräkningsrader visas stegvis; figuren uppdateras när den synliga lektionsbilden ändras. Dolda facit, stängda lösningar och lärarstöd filtreras fortsatt bort. Övningshjälpen kräver ett eget första försök och visar sedan steg ett i taget.
 - Startfråga och klickbar återblick är tillagda på 46 Ma3c-, Ma4- och Fy1-sidor. Fy2:s 13 sidor hade redan en sådan koppling.
 - Källmanifestet omfattar respektive lektionssida och de lokala scriptsidor den laddar. `build-live-source-versions.mjs --check` ska köras efter att manifestet har byggts.
+- `check-ht-source.mjs` öppnar alla 51 nya HT-sidor i Chromium/WebKit vid 390 och 1280 px och kontrollerar Jafla-koppling, försök före hjälp, stegvis lösning, MathML, figur och startåterblick där sådan lagts till.

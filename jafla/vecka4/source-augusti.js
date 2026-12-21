@@ -30,11 +30,11 @@
     const firstFormulaStage=formulas.length>=4?0:formulas.length===3?1:formulas.length===2?2:formulas.length===1?1:-1;
     const stages=steps.map((text,i)=>({text,math:firstFormulaStage>=0&&i>=firstFormulaStage&&i<firstFormulaStage+formulas.length?formulas[i-firstFormulaStage]:''}));
     for(let i=4;i<formulas.length;i++)stages.push({text:'Fortsätt med nästa beräkningsrad från lektionsbilden.',math:formulas[i]});
-    const question={label:'Eget försök före stöd',prompt,steps:stages,requiresAttempt:true};
+    const question={label:'Eget försök före stöd',prompt,steps,stages,requiresAttempt:true};
     return {
       index,title,model:'review',focus:first,protected:source?.protected===true,
       formulas,
-      worked:{label:'Stegvis genomgång',prompt,steps:stages,requiresAttempt:true},
+      worked:{label:'Stegvis genomgång',prompt,steps,stages,requiresAttempt:true},
       questions:[question],
       support:{
         topic:null,
