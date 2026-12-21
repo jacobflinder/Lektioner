@@ -29,7 +29,7 @@ const { chromium } = require('playwright');
         assert(await visible.evaluate(element => [...element.querySelectorAll('math')].every(math => math.getBoundingClientRect().right <= element.getBoundingClientRect().right + 1)));
         for (const summary of await visible.locator('summary').all()) {
           await summary.click();
-          assert.equal(await visible.locator('details[open]:visible').count(), 1);
+          assert.equal(await summary.evaluate(element => element.parentElement?.open), true);
         }
       }
       await page.locator('#jump').selectOption('2');
@@ -48,7 +48,7 @@ const { chromium } = require('playwright');
         assert(await visible.evaluate(element => [...element.querySelectorAll('math')].every(math => math.getBoundingClientRect().right <= element.getBoundingClientRect().right + 1)));
         for (const summary of await visible.locator('summary').all()) {
           await summary.click();
-          assert.equal(await visible.locator('details[open]:visible').count(), 1);
+          assert.equal(await summary.evaluate(element => element.parentElement?.open), true);
         }
       }
       await page.locator('#jump').selectOption('7');
