@@ -47,7 +47,14 @@
     "model": "elastiska-och-oelastiska-stotar",
     "path": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/index.html",
     "script": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/elastiska-och-oelastiska-stotar.js",
-    "slides": 10
+    "slides": 10,
+    "scriptRepairs": [
+      {
+        "before": "    start:{title:'Studsar vagnarna eller fastnar de?',body:question('Skjut den ena vagnen långsamt mot den stillastående. Jämför först med fjädrande stötfångare och sedan med kardborre. Förutsäg om båda vagnarna får samma hastighet i båda fallen.'),side:demo},",
+        "after": "    start:{title:'Studsar vagnarna eller fastnar de?',body:question('Skjut den ena vagnen långsamt mot den stillastående. Jämför först med fjädrande stötfångare och sedan med kardborre. Förutsäg om båda vagnarna får samma hastighet i båda fallen.')+`<details class=\"chapter-details\"><summary>Visa återblick</summary><p>Återkalla vad rörelsemängd och impuls säger om systemet.</p>${eq(pf,pe)}<p>Vid elastisk stöt bevaras även systemets rörelseenergi. Jämför först med din egen förutsägelse.</p></details>`,side:demo},",
+        "reason": "Approved August start-question recall disclosure. The original prediction prompt remains intact; this adds the prior-knowledge recall before the lesson activity."
+      }
+    ]
   },
   {
     "model": "extra-ovning-energi",
@@ -97,13 +104,27 @@
     "model": "repetition-arbete-och-energi",
     "path": "fy1/kapitel-5/repetition-arbete-och-energi/index.html",
     "script": "fy1/kapitel-5/repetition-arbete-och-energi/repetition-arbete-och-energi.js",
-    "slides": 8
+    "slides": 8,
+    "scriptRepairs": [
+      {
+        "before": "    start:{title:'Samma boll, ny höjd',body:question('Släpp en boll en gång vid tavlan. Markera släpphöjd och högsta höjd efter studsen. Varför når bollen olika högt? Skriv en förklaring med ordet energi.')},",
+        "after": "    start:{title:'Samma boll, ny höjd',body:question('Släpp en boll en gång vid tavlan. Markera släpphöjd och högsta höjd efter studsen. Varför når bollen olika högt? Skriv en förklaring med ordet energi.')+`<details class=\"chapter-details\"><summary>Visa återblick</summary><p>Med golvet som nollnivå kan vi följa mekanisk energi mellan lägena.</p>${eq(E,Ek+Ep)}${eq(W,sub(v('F'),'s')+o('·')+o('Δ')+v('s'))}<p>Vid högsta läget efter studsen är farten noll. Jämför höjderna innan du tolkar förändringen.</p></details>`},",
+        "reason": "Approved August start-question recall disclosure. The original prediction prompt remains intact; this adds the prior-knowledge recall before the lesson activity."
+      }
+    ]
   },
   {
     "model": "repetition-effekt-och-verkningsgrad",
     "path": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/index.html",
     "script": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/repetition-effekt-och-verkningsgrad.js",
-    "slides": 8
+    "slides": 8,
+    "scriptRepairs": [
+      {
+        "before": "    start:{title:'Samma ljuseffekt, olika elförbrukning',body:question('Två tänkta lampor avger vardera 4 W ljuseffekt och används lika länge. Hur kan den ena använda mer el? Skriv en förutsägelse.')},",
+        "after": "    start:{title:'Samma ljuseffekt, olika elförbrukning',body:question('Två tänkta lampor avger vardera 4 W ljuseffekt och används lika länge. Hur kan den ena använda mer el? Skriv en förutsägelse.')+`<details class=\"chapter-details\"><summary>Visa återblick</summary><p>Återkalla sambanden innan du jämför lamporna.</p>${eq(E,P+o('·')+t)}${eq(eta,f(sub(P,'n'),sub(P,'t')))}<p>Kontrollera att effekt och energi har olika enheter.</p></details>`},",
+        "reason": "Approved August start-question recall disclosure. The original prediction prompt remains intact; this adds the prior-knowledge recall before the lesson activity."
+      }
+    ]
   },
   {
     "model": "repetition-infor-veckokoll-rorelsemangd",
@@ -121,6 +142,13 @@
         "before": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\">",
         "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-6 .step math{font-size:.80em!important}}</style>",
         "reason": "Local mobile typography for the reported overflowing math; all calculation tokens unchanged."
+      }
+    ],
+    "scriptRepairs": [
+      {
+        "before": "    start:{title:'Vilken vagn är svårast att stoppa?',body:question('Jämför två lika snabba vagnar där den ena är tyngre. Vilken kräver större ändring av rörelsemängden för att stanna? Rita sedan hur du markerar motsatt rörelseriktning.'),side:twoCarts},",
+        "after": "    start:{title:'Vilken vagn är svårast att stoppa?',body:question('Jämför två lika snabba vagnar där den ena är tyngre. Vilken kräver större ändring av rörelsemängden för att stanna? Rita sedan hur du markerar motsatt rörelseriktning.')+`<details class=\"chapter-details\"><summary>Visa återblick</summary><p>Välj först en positiv riktning och återkalla sambanden för rörelsemängd och impuls.</p>${eq(momentum,mass+speed)}${eq(I,F+dt,dp)}<p>Tecknet följer den valda riktningen.</p></details>`,side:twoCarts},",
+        "reason": "Approved August start-question recall disclosure. The original prediction prompt remains intact; this adds the prior-knowledge recall before the lesson activity."
       }
     ]
   }
