@@ -139,8 +139,16 @@ const { chromium } = require('playwright');
             assert.match(await slide.innerText(), /1434–1443/);
           }
           for (const control of await slide.locator('summary').all()) {
+            const details = control.locator('xpath=..');
             await control.click();
-            assert.equal(await slide.locator(['kontinuerliga-funktioner', 'repetition-infor-provet'].includes(slug) ? 'details[open]:visible' : 'details[open] .kedja:visible').count(), 1);
+            assert.ok(await details.evaluate(element => element.open));
+            const chains = details.locator('.kedja');
+            if (await chains.count()) {
+              assert.equal(await details.locator('.kedja:visible').count(), 1);
+            } else {
+              assert.ok(await details.evaluate(element => [...element.children].some(child =>
+                child.tagName !== 'SUMMARY' && getComputedStyle(child).display !== 'none')));
+            }
           }
           assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
           if (['forkorta-rationella-uttryck', 'ekvationer-och-rationella-uttryck', 'multiplicera-och-dividera-rationella-uttryck', 'tangent-och-sekant', 'gransvarde'].includes(slug)) {

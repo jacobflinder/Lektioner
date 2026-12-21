@@ -582,7 +582,7 @@
     },
     "mato1c/kapitel-1/ekvationer/index.html": {
       "kind": "content",
-      "sourceDigest": "7ee9dd0733507920c439306cc3b7eb129cdf57648cddec7d14473d13cb5c6131",
+      "sourceDigest": "7ca0ddc2a208551d7df4f6add8351187e4ad13191fa555ce59d2a128092921e0",
       "cardIds": [
         "ma3c-algebra-equation-book",
         "ma3c-algebra-equation-pq",
@@ -896,7 +896,7 @@
     },
     "mato1c/kapitel-1/qa.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "82b2acab9fc2214aa89354292688092bfcf8251a39778ad0eb974bab4332f70a",
+      "sourceDigest": "2c90d29fced0b2cd29bdd4571ea68ca2518dfcbe886f4e8f6311201ffab6c4f2",
       "note": "Kapiteltestets förväntade bildantal följer de fem tillagda avslutningsbilderna. Endast regressionskontroll ändrad; inget elevinnehåll."
     }
   },
