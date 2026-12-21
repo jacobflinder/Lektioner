@@ -9069,7 +9069,7 @@
         "absolutbelopp"
       ],
       "path": "mato1c/kapitel-1/absolutbelopp/index.html",
-      "blob": "d14f4072070a0814ed2bdb6ed84fa4d55a4fa78b",
+      "blob": "6c706d645bd77c8fba954a8eaa0abfd21f54b3f6",
       "location": "Bokarbete",
       "url": "mato1c/kapitel-1/absolutbelopp/",
       "body": "S.28. Nivå 1 1186–1191; nivå 2 1192–1196; nivå 3 1197. Samtliga uppgifter och deluppgifter på minst två hela nivåer.",
@@ -9087,7 +9087,7 @@
         "teckenfall"
       ],
       "path": "mato1c/kapitel-1/absolutbelopp/index.html",
-      "blob": "d14f4072070a0814ed2bdb6ed84fa4d55a4fa78b",
+      "blob": "6c706d645bd77c8fba954a8eaa0abfd21f54b3f6",
       "location": "Dela upp i två teckenfall",
       "url": "mato1c/kapitel-1/absolutbelopp/",
       "body": "Sätt inre uttrycket lika med noll, dela vid nollstället. Noll hör till icke-negativt fall. |x+4|=x+4 vid x≥−4, −(x+4)=−x−4 vid x<−4. Behåll parentes när minuset bryts ut.",
@@ -9124,7 +9124,7 @@
         "avstånd"
       ],
       "path": "mato1c/kapitel-1/absolutbelopp/index.html",
-      "blob": "d14f4072070a0814ed2bdb6ed84fa4d55a4fa78b",
+      "blob": "6c706d645bd77c8fba954a8eaa0abfd21f54b3f6",
       "location": "Avståndet från noll",
       "url": "mato1c/kapitel-1/absolutbelopp/",
       "body": "|a|=a om a≥0, −a om a<0. Avstånd från noll. |x−c| är avstånd mellan x och c; |x−c|=|c−x|. Minus utanför beloppstecken står kvar.",
@@ -9159,7 +9159,7 @@
         "fall"
       ],
       "path": "mato1c/kapitel-1/absolutbelopp/index.html",
-      "blob": "d14f4072070a0814ed2bdb6ed84fa4d55a4fa78b",
+      "blob": "6c706d645bd77c8fba954a8eaa0abfd21f54b3f6",
       "location": "Lös en ekvation på tallinjen och algebraiskt",
       "url": "mato1c/kapitel-1/absolutbelopp/",
       "body": "Tolka avstånd först, skriv två teckenfall och kontrollera varje rot mot rätt intervall och ursprungsekvation. |x−4|=5: x≥4 ⇒x−4=5 ⇒x=9; x<4 ⇒−(x−4)=5 ⇒x=−1. Båda tillåtna.",
@@ -9197,7 +9197,7 @@
         "olikhet"
       ],
       "path": "mato1c/kapitel-1/absolutbelopp/index.html",
-      "blob": "d14f4072070a0814ed2bdb6ed84fa4d55a4fa78b",
+      "blob": "6c706d645bd77c8fba954a8eaa0abfd21f54b3f6",
       "location": "Vilka punkter ligger tillräckligt nära?",
       "url": "mato1c/kapitel-1/absolutbelopp/",
       "body": "|x−2|<6: gränser 2−6=−4 och 2+6=8; −4<x<8. Med ≤ ingår gränspunkterna. Markera gränserna på tallinje. När x står i båda led, lös respektive teckenfall och kontrollera.",
@@ -9230,7 +9230,7 @@
         "aritmetik"
       ],
       "path": "mato1c/kapitel-1/introduktion/index.html",
-      "blob": "98f2692151dbc25049b10e9f6d3ac0848b54ba3c",
+      "blob": "26518ef429d10c636c7706e4b537c2084148d7b1",
       "location": "Repetition av algebra och aritmetik",
       "url": "mato1c/kapitel-1/introduktion/",
       "body": "Distributiva lagen, konjugat- och kvadreringsregler samt potenslagar. Multiplicera parenteser, behåll parentes runt uttryck som subtraheras och samla termer av samma grad. Källans exempel (x+5)(x−5)−(x−2)²=x²−25−(x²−4x+4)=4x−29.",
@@ -9484,7 +9484,7 @@
         "passet"
       ],
       "path": "mato1c/kapitel-1/ekvationer/index.html",
-      "blob": "6b48551405ed030a34bfeba863f6eb239263362d",
+      "blob": "2ac111074501380a29563f84474964f1dd0b5a38",
       "location": "Bokarbete",
       "url": "mato1c/kapitel-1/ekvationer/",
       "body": "S.22–23. Nivå 1 1165–1173, nivå 2 1174–1178, nivå 3 1179–1182. Minst två hela nivåer inklusive deluppgifter i första passet. Grafisk lösning och symbolhantering jämförs i 1169. Nästa pass fortsätt.",
@@ -9503,7 +9503,7 @@
         "ett"
       ],
       "path": "mato1c/kapitel-1/ekvationer/index.html",
-      "blob": "6b48551405ed030a34bfeba863f6eb239263362d",
+      "blob": "2ac111074501380a29563f84474964f1dd0b5a38",
       "location": "Gör koefficienten framför",
       "url": "mato1c/kapitel-1/ekvationer/",
       "body": "Multiplicera parenteser och samla termer innan graden bestäms. Dividera båda led med ledande koefficient så x²+px+q=0; använd pq-formeln. Exempel 16x²−24x+9=0 ⇒x²−3x/2+9/16=0 ⇒x=3/4±√(9/16−9/16)=3/4, dubbelrot.",
@@ -9565,7 +9565,7 @@
         "polynom"
       ],
       "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
-      "blob": "927a5cf23c84aa213025b8381287e0a73359840e",
+      "blob": "4be1e7e01e8a78ca9f6e62ddfa03e56578e93042",
       "location": "Bokarbete – faktorisera polynom",
       "url": "mato1c/kapitel-1/polynom-och-rakneregler/",
       "body": "S.19. Nivå 1 1145–1151, nivå 2 1152–1156, nivå 3 1157–1159. Alla uppgifter och deluppgifter på minst två hela nivåer.",
@@ -9585,7 +9585,7 @@
         "faktorisering"
       ],
       "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
-      "blob": "927a5cf23c84aa213025b8381287e0a73359840e",
+      "blob": "4be1e7e01e8a78ca9f6e62ddfa03e56578e93042",
       "location": "Behåll faktorn framför parenteserna",
       "url": "mato1c/kapitel-1/polynom-och-rakneregler/",
       "body": "Bryt ut ledande koefficient före pq-formeln och behåll framför faktorerna. Exempel: 2x²−4x−6=2(x²−2x−3); x²−2x−3=0 ⇒ x=1±√(1²+3)=1±2, rötter −1,3; 2(x+1)(x−3).",
@@ -9613,7 +9613,7 @@
         "termer"
       ],
       "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
-      "blob": "3b154582bdce09bf306b35e3544790259aa7342d",
+      "blob": "185ece31d70c8e5f81349a9b11faa452c3a40327",
       "location": "Faktorisera grupper av termer",
       "url": "mato1c/kapitel-1/ekvationer-och-faktorisering/",
       "body": "Faktorisera varje grupp för sig. (x³−5x²)−(3x−15)=0 ⇒x²(x−5)−3(x−5)=0 ⇒(x−5)(x²−3)=0 ⇒(x−5)(x+√3)(x−√3)=0. Nollprodukt ger −√3,√3,5.",
@@ -9646,7 +9646,7 @@
         "koefficient"
       ],
       "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
-      "blob": "3b154582bdce09bf306b35e3544790259aa7342d",
+      "blob": "185ece31d70c8e5f81349a9b11faa452c3a40327",
       "location": "Behåll minustecknet i faktorformen",
       "url": "mato1c/kapitel-1/ekvationer-och-faktorisering/",
       "body": "Bryt ut koefficienten så parentesen börjar med positiv x²-term. Sätt polynom lika med noll, pq-formeln, sätt tillbaka koefficienten. Exempel 20+15z−5z²=−5(z²−3z−4); rötter 4,−1 ⇒−5(z−4)(z+1).",
@@ -9679,7 +9679,7 @@
         "parentes"
       ],
       "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
-      "blob": "3b154582bdce09bf306b35e3544790259aa7342d",
+      "blob": "185ece31d70c8e5f81349a9b11faa452c3a40327",
       "location": "Bryt ut en hel parentes",
       "url": "mato1c/kapitel-1/ekvationer-och-faktorisering/",
       "body": "Lös x²(x+2)−36(x+2)=0 ⇒(x+2)(x²−36)=0. Nollproduktmetoden: x+2=0 ⇒x=−2 eller x²=36 ⇒x=±6. Konstant faktor skild från noll ger ingen rot.",
@@ -9707,7 +9707,7 @@
         "pq-formeln"
       ],
       "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
-      "blob": "927a5cf23c84aa213025b8381287e0a73359840e",
+      "blob": "4be1e7e01e8a78ca9f6e62ddfa03e56578e93042",
       "location": "Faktorisera med pq-formeln",
       "url": "mato1c/kapitel-1/polynom-och-rakneregler/",
       "body": "Sätt polynom lika med noll. För x²+px+q=0: x=−p/2±√((p/2)²−q). Rötterna x₁,x₂ ger (x−x₁)(x−x₂). Källans x²−x−6=0 ger x=0,5±√(0,5²+6)=0,5±2,5, rötter −2,3, faktorform (x+2)(x−3).",
@@ -9741,7 +9741,7 @@
         "faktoriseringsregel"
       ],
       "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
-      "blob": "927a5cf23c84aa213025b8381287e0a73359840e",
+      "blob": "4be1e7e01e8a78ca9f6e62ddfa03e56578e93042",
       "location": "Se en faktor direkt",
       "url": "mato1c/kapitel-1/polynom-och-rakneregler/",
       "body": "Bryt ut gemensam faktor; använd konjugatregeln a²−b²=(a+b)(a−b) eller kvadreringsreglerna baklänges. Kontrollera genom att utveckla produkten.",
@@ -9770,7 +9770,7 @@
         "passet"
       ],
       "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
-      "blob": "3b154582bdce09bf306b35e3544790259aa7342d",
+      "blob": "185ece31d70c8e5f81349a9b11faa452c3a40327",
       "location": "Bokarbete",
       "url": "mato1c/kapitel-1/ekvationer-och-faktorisering/",
       "body": "S.22–23. Fortsätt där du slutade och slutför alla uppgifter och deluppgifter på alla tre nivåerna: 1165–1173,1174–1178,1179–1182. Detta är källans särskilda andra-pass-instruktion.",
@@ -9889,7 +9889,7 @@
         "polynom"
       ],
       "path": "mato1c/kapitel-1/introduktion/index.html",
-      "blob": "98f2692151dbc25049b10e9f6d3ac0848b54ba3c",
+      "blob": "26518ef429d10c636c7706e4b537c2084148d7b1",
       "location": "Bokarbete – repetition",
       "url": "mato1c/kapitel-1/introduktion/",
       "body": "Teams: hitta planering, välj mål och planera nästa övning. Repetition s.11–12: nivå 1 1104–1114; nivå 2 1115–1120; nivå 3 1121. Polynom s.14–15: nivå 1 1125–1135; nivå 2 1136–1139; nivå 3 1140–1141. Gör samtliga uppgifter och deluppgifter på minst två hela nivåer per tilldelad del. Diagnosen är separat och importeras inte.",
@@ -10282,7 +10282,7 @@
         "polynom?"
       ],
       "path": "mato1c/kapitel-1/introduktion/index.html",
-      "blob": "98f2692151dbc25049b10e9f6d3ac0848b54ba3c",
+      "blob": "26518ef429d10c636c7706e4b537c2084148d7b1",
       "location": "Vad är ett polynom?",
       "url": "mato1c/kapitel-1/introduktion/",
       "body": "Polynom är summa av termer axⁿ, a reell och n icke-negativt heltal. Efter förenkling bestämmer högsta exponent med koefficient skild från noll graden. Negativ exponent utesluter polynom. Sätt in hela argumentet med parenteser när funktionsvärde beräknas.",
@@ -10627,7 +10627,7 @@
         "kvadratrotsmetoden"
       ],
       "path": "mato1c/kapitel-1/ekvationer/index.html",
-      "blob": "6b48551405ed030a34bfeba863f6eb239263362d",
+      "blob": "2ac111074501380a29563f84474964f1dd0b5a38",
       "location": "Kvadratrotsmetoden",
       "url": "mato1c/kapitel-1/ekvationer/",
       "body": "Samla allt i vänster led, förenkla och isolera x². Vid x²=a>0: x=±√a. Exempel 5x²−48=2x² ⇒3x²−48=0 ⇒3x²=48 ⇒x²=16 ⇒x=±4.",
@@ -10659,7 +10659,7 @@
         "fjärdegradssubstitution"
       ],
       "path": "mato1c/kapitel-1/ekvationer/index.html",
-      "blob": "6b48551405ed030a34bfeba863f6eb239263362d",
+      "blob": "2ac111074501380a29563f84474964f1dd0b5a38",
       "location": "Substitution i en fjärdegradsekvation",
       "url": "mato1c/kapitel-1/ekvationer/",
       "body": "En produkt är noll precis när minst en faktor är noll. När x⁴=(x²)², sätt t=x²≥0. Lös andragradsekvationen i t, byt tillbaka och ta båda rötter när t>0. Exempel x⁴−20x²+64=0 ⇒ t²−20t+64=0 ⇒t=10±6, t=16,4 ⇒x=±4,±2.",
@@ -10695,7 +10695,7 @@
         "kvadratrot"
       ],
       "path": "mato1c/kapitel-1/ekvationer/index.html",
-      "blob": "6b48551405ed030a34bfeba863f6eb239263362d",
+      "blob": "2ac111074501380a29563f84474964f1dd0b5a38",
       "location": "Byt variabel och kontrollera",
       "url": "mato1c/kapitel-1/ekvationer/",
       "body": "t=√x innebär t≥0, x=t². Lös i t och kontrollera att kandidaten uppfyller t=√x, sedan ursprungsekvationen. x+2√x−8=0 ⇒t²+2t−8=0 ⇒t=−1±3. t=2 ger x=4; t=−4 utesluts, eftersom √16=4≠−4. Kontroll 4+4−8=0.",
@@ -14925,7 +14925,7 @@
         "faktor"
       ],
       "path": "ma4/kapitel-2/produktregeln/index.html",
-      "blob": "cdc0b1aaca4abfdb917f5e355d30124c577a5aeb",
+      "blob": "edbd5b1e5a4677b6fed94a3a1c1630a36607ac72",
       "location": "Produktregeln och faktorernas bidrag.",
       "body": "Om f och g är deriverbara gäller D(fg)=f′g+fg′. Derivera en faktor i taget och låt den andra stå kvar; summera de två bidragen.",
       "kind": "knowledge",
@@ -14947,7 +14947,7 @@
         "gränsvärde"
       ],
       "path": "ma4/kapitel-2/produktregeln/index.html",
-      "blob": "cdc0b1aaca4abfdb917f5e355d30124c577a5aeb",
+      "blob": "edbd5b1e5a4677b6fed94a3a1c1630a36607ac72",
       "location": "Fördjupning · härled produktregeln",
       "body": "Skriv differenskvoten för f(x)g(x). Lägg till och subtrahera f(x)g(x+h), gruppera så att två differenskvoter syns och låt h gå mot noll. Deriverbarhet ger kontinuitet, vilket för den andra faktorgränsen till g(x).",
       "kind": "knowledge",
@@ -14974,7 +14974,7 @@
         "derivata"
       ],
       "path": "ma4/kapitel-2/produktregeln/index.html",
-      "blob": "cdc0b1aaca4abfdb917f5e355d30124c577a5aeb",
+      "blob": "edbd5b1e5a4677b6fed94a3a1c1630a36607ac72",
       "location": "Din tur · tangentens lutning",
       "body": "Bestäm tangentens lutning genom att derivera produkten, sätta in x-värdet och använda den givna punkten eller funktionsvärdet. Behåll båda produktregelstermerna tills insättningen är klar.",
       "kind": "knowledge",
@@ -14997,7 +14997,7 @@
         "derivata"
       ],
       "path": "ma4/kapitel-2/kvotregeln/index.html",
-      "blob": "848571e299be3f94a89f79b24778b8c845912f8f",
+      "blob": "e095b3edf37be6f3919ade0e85ce0275d7173e15",
       "location": "Kvotregeln",
       "body": "För deriverbara f och g gäller kvotregeln där g(x)≠0. Täljaren är f′g−fg′ och nämnaren g². Håll minustecknet och villkoret tydliga.",
       "kind": "knowledge",
@@ -15019,7 +15019,7 @@
         "potens"
       ],
       "path": "ma4/kapitel-2/kvotregeln/index.html",
-      "blob": "848571e299be3f94a89f79b24778b8c845912f8f",
+      "blob": "e095b3edf37be6f3919ade0e85ce0275d7173e15",
       "location": "Skriv kvoten som en produkt",
       "body": "Skriv f(x)/g(x)=f(x)·(g(x))⁻¹ där g(x)≠0. Derivera potensen med kedjeregeln och samla de två termerna över den gemensamma nämnaren g².",
       "kind": "knowledge",
@@ -15043,7 +15043,7 @@
         "villkor"
       ],
       "path": "ma4/kapitel-2/kvotregeln/index.html",
-      "blob": "848571e299be3f94a89f79b24778b8c845912f8f",
+      "blob": "e095b3edf37be6f3919ade0e85ce0275d7173e15",
       "location": "Din tur · bestäm en tangent",
       "body": "När du bestämmer en tangent med kvotregeln, kontrollera först att nämnaren inte är noll. Beräkna derivatan och tangentpunkten med samma x-värde.",
       "kind": "knowledge",
@@ -15062,7 +15062,7 @@
         "kedjeregel"
       ],
       "path": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html",
-      "blob": "29e2360c0d999865f31a7d45b91e0e94a56871c8",
+      "blob": "38dc0f7e1fe27c4017dd59daff46bbccd91fdc05",
       "location": "Derivatan av exponential- och logaritmfunktioner",
       "body": "D(eˣ)=eˣ. För en positiv bas a och en deriverbar exponent u(x) ger kedjeregeln D(aᵘ)=aᵘ·ln(a)·u′. Faktorn ln(a) kommer från basen och u′ från den inre funktionen.",
       "kind": "knowledge",
@@ -15085,7 +15085,7 @@
         "kedjeregel"
       ],
       "path": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html",
-      "blob": "29e2360c0d999865f31a7d45b91e0e94a56871c8",
+      "blob": "38dc0f7e1fe27c4017dd59daff46bbccd91fdc05",
       "location": "Naturlig logaritm",
       "body": "D(ln(u))=u′/u och villkoret är u>0. Vid u=x blir D(ln x)=1/x för x>0. Kontrollera definitionsvillkoret före varje tillämpning.",
       "kind": "knowledge",
@@ -15108,7 +15108,7 @@
         "exponentialfunktion"
       ],
       "path": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html",
-      "blob": "29e2360c0d999865f31a7d45b91e0e94a56871c8",
+      "blob": "38dc0f7e1fe27c4017dd59daff46bbccd91fdc05",
       "location": "Varför blir derivatan av ln x lika med 1/x?",
       "body": "Utgå från inverssambandet x=e^(ln x) för x>0. Derivera båda leden med kedjeregeln och använd e^(ln x)=x för att få D(ln x)=1/x.",
       "kind": "knowledge",
@@ -15132,7 +15132,7 @@
         "avtar"
       ],
       "path": "ma4/kapitel-2/derivator-och-grafer/index.html",
-      "blob": "8965e5c1eee7536f8eaaaaef6c75e39a251da4cd",
+      "blob": "04a5d994bcd68009efa2f318eb245de455c4f5bc",
       "location": "Bygg en teckentabell och skissa",
       "body": "Om f′(x)>0 på ett intervall växer f där. Om f′(x)<0 avtar f där. Teckentabellen måste kontrolleras mellan alla kritiska x-värden.",
       "kind": "knowledge",
@@ -15155,7 +15155,7 @@
         "derivata"
       ],
       "path": "ma4/kapitel-2/derivator-och-grafer/index.html",
-      "blob": "8965e5c1eee7536f8eaaaaef6c75e39a251da4cd",
+      "blob": "04a5d994bcd68009efa2f318eb245de455c4f5bc",
       "location": "Skilj en terrasspunkt från en extrempunkt",
       "body": "f′(a)=0 ger en horisontell tangent. Teckenbyte i derivatan skiljer en lokal extrempunkt från en terrasspunkt; ett nollställe för derivatan räcker inte ensamt.",
       "kind": "knowledge",
@@ -15177,7 +15177,7 @@
         "derivata"
       ],
       "path": "ma4/kapitel-2/derivator-och-grafer/index.html",
-      "blob": "8965e5c1eee7536f8eaaaaef6c75e39a251da4cd",
+      "blob": "04a5d994bcd68009efa2f318eb245de455c4f5bc",
       "location": "Jämför även intervallets ändpunkter",
       "body": "På ett slutet intervall jämför du funktionsvärden vid stationära kandidater och vid båda ändpunkterna. Kontrollera att alla kandidater i intervallet finns med.",
       "kind": "knowledge",
@@ -15196,7 +15196,7 @@
         "värde"
       ],
       "path": "ma4/kapitel-2/derivator-och-tillampningar/index.html",
-      "blob": "4316140064fab8fadf24fb6c0aa8a0cd4786444c",
+      "blob": "438f291ecaea66191550782de143b50727a20b88",
       "location": "Läs av höjden vid en given tid",
       "body": "f(t) anger modellens värde vid tiden t. f′(t) anger förändringshastigheten och har enheten storhet per tidsenhet. Tecknet visar om storheten ökar eller minskar. Om s(t) är läget längs en linje är farten |s′(t)|.",
       "kind": "knowledge",
@@ -15220,7 +15220,7 @@
         "tillämpning"
       ],
       "path": "ma4/kapitel-2/derivator-och-tillampningar/index.html",
-      "blob": "4316140064fab8fadf24fb6c0aa8a0cd4786444c",
+      "blob": "438f291ecaea66191550782de143b50727a20b88",
       "location": "När stiger nivån som snabbast?",
       "body": "När du söker när en storhet växer snabbast maximerar du dess derivata. När du söker storhetens största värde maximerar du själva funktionen. De två tidpunkterna kan skilja sig.",
       "kind": "knowledge",
@@ -15245,7 +15245,7 @@
         "ändpunkt"
       ],
       "path": "ma4/kapitel-2/derivator-och-tillampningar/index.html",
-      "blob": "4316140064fab8fadf24fb6c0aa8a0cd4786444c",
+      "blob": "438f291ecaea66191550782de143b50727a20b88",
       "location": "Din tur · få största möjliga area",
       "body": "Välj målmodell och tillåtet intervall, hitta kritiska kandidater och jämför funktionsvärden. Tolka sedan svaret i den ursprungliga storheten och ange enheten.",
       "kind": "knowledge",
@@ -15264,7 +15264,7 @@
         "dx/dt"
       ],
       "path": "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html",
-      "blob": "384903e07966e351895320536ab7f008eba7f27a",
+      "blob": "31643d5c683cb0b5be613c1c82fdc70118420c08",
       "location": "Från sidans ändring till areans ändring",
       "body": "Om y=f(x(t)) gäller dy/dt=(dy/dx)·(dx/dt). Skriv först vilket objekt som beror på vilket och behåll enheterna i varje faktor.",
       "kind": "knowledge",
@@ -15287,7 +15287,7 @@
         "enhet"
       ],
       "path": "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html",
-      "blob": "384903e07966e351895320536ab7f008eba7f27a",
+      "blob": "31643d5c683cb0b5be613c1c82fdc70118420c08",
       "location": "Lös ut sidans förändringshastighet",
       "body": "Skriv först sambandet mellan storheterna. Derivera med avseende på tiden innan du sätter in ögonblickets värden. Lös ut den hastighet som söks och ange enhet.",
       "kind": "knowledge",
@@ -15306,7 +15306,7 @@
         "kedjeregel"
       ],
       "path": "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html",
-      "blob": "384903e07966e351895320536ab7f008eba7f27a",
+      "blob": "31643d5c683cb0b5be613c1c82fdc70118420c08",
       "location": "Fördjupning · ett ögonblick eller en hel minut?",
       "body": "Relaterad-hastighetsuppgifter beskriver ett ögonblick. Ange om en hastighet är positiv eller negativ och kontrollera att den sökta enheten stämmer med storheten per tid.",
       "kind": "knowledge",
@@ -20871,7 +20871,7 @@
     "lessons": [
       {
         "path": "mato1c/kapitel-1/introduktion/index.html",
-        "blob": "98f2692151dbc25049b10e9f6d3ac0848b54ba3c",
+        "blob": "26518ef429d10c636c7706e4b537c2084148d7b1",
         "locations": [
           {
             "title": "Vad är ett polynom?",
@@ -20901,7 +20901,7 @@
       },
       {
         "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
-        "blob": "927a5cf23c84aa213025b8381287e0a73359840e",
+        "blob": "4be1e7e01e8a78ca9f6e62ddfa03e56578e93042",
         "locations": [
           {
             "title": "Faktorisera med pq-formeln",
@@ -20938,7 +20938,7 @@
       },
       {
         "path": "mato1c/kapitel-1/ekvationer/index.html",
-        "blob": "6b48551405ed030a34bfeba863f6eb239263362d",
+        "blob": "2ac111074501380a29563f84474964f1dd0b5a38",
         "locations": [
           {
             "title": "Kvadratrotsmetoden",
@@ -20982,7 +20982,7 @@
       },
       {
         "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
-        "blob": "3b154582bdce09bf306b35e3544790259aa7342d",
+        "blob": "185ece31d70c8e5f81349a9b11faa452c3a40327",
         "locations": [
           {
             "title": "Behåll minustecknet i faktorformen",
@@ -21019,7 +21019,7 @@
       },
       {
         "path": "mato1c/kapitel-1/absolutbelopp/index.html",
-        "blob": "d14f4072070a0814ed2bdb6ed84fa4d55a4fa78b",
+        "blob": "6c706d645bd77c8fba954a8eaa0abfd21f54b3f6",
         "locations": [
           {
             "title": "Avståndet från noll",

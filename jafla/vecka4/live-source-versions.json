@@ -726,7 +726,7 @@
     },
     {
       "path": "mato1c/kapitel-1/introduktion/index.html",
-      "sha256": "144d4550681b00904a2df32cdc97904427a396638963dec6b958f86abb00e139"
+      "sha256": "f37534b33238e4d7c978bbb3a1d78d6f07ee9e61affd2d0fdbc3faad6d6f3eb2"
     },
     {
       "path": "mato1c/kapitel-1/lektion.js",
@@ -744,7 +744,7 @@
     },
     {
       "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
-      "sha256": "c1845ab107dfbd91f9bdb3b8cb1964c0885d926c92757a527d208ce4864204a6"
+      "sha256": "538dcda04ef0bcd409b59bd6a8d07a539c8d73b1fcc13a2de9de3ef007bad1f0"
     }
   ],
   "live-augusti-ma3c-ekvationer": [
@@ -754,7 +754,7 @@
     },
     {
       "path": "mato1c/kapitel-1/ekvationer/index.html",
-      "sha256": "245b31b6408ba1551294e9e1e1c7935521b131f1981f498e2da91616fd97bcf8"
+      "sha256": "4ef941b67843a1f054b8ab7308171e39a904a8aaddf0c13f4af9f505230a2549"
     },
     {
       "path": "mato1c/kapitel-1/lektion.js",
@@ -768,7 +768,7 @@
     },
     {
       "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
-      "sha256": "23f4820a567ecd8dcc52c8b9a35b9293e61bfd03fb12f8ee8b7f57e37e134e39"
+      "sha256": "04a5e329be2bb6851bd3964ce0d60a6cdac4a6107e423a924ca794885953f618"
     },
     {
       "path": "mato1c/kapitel-1/lektion.js",
@@ -782,7 +782,7 @@
     },
     {
       "path": "mato1c/kapitel-1/absolutbelopp/index.html",
-      "sha256": "36c536520beb5f2e88eb16b02ea0da527a50438e3a9a63a55df229414717a737"
+      "sha256": "ed2a049f0fb08d80dee9ff4a693fc5e923eb4cbc9b7543599edd6c707265fb1d"
     },
     {
       "path": "mato1c/kapitel-1/lektion.js",
@@ -808,7 +808,7 @@
     },
     {
       "path": "ma4/kapitel-2/produktregeln/index.html",
-      "sha256": "56a80ce06cc2cc6173d79c28639cdf379ac5c7eae311086a4ce895550ea4bd4b"
+      "sha256": "57970345265dc2eea97d59a499d8ba46093ceb649b988bb134c919616a9bb41d"
     }
   ],
   "live-augusti-ma4-kvotregeln": [
@@ -830,7 +830,7 @@
     },
     {
       "path": "ma4/kapitel-2/kvotregeln/index.html",
-      "sha256": "7b184ab9329087f0aac3ebad2ca00516b217c3a40925fd27dba3963906f46a9d"
+      "sha256": "3b5c52e1e3dfca30e07a565e31f5463af11706609b05d6ffcf70a129405055e4"
     }
   ],
   "live-augusti-ma4-exp-log": [
@@ -852,7 +852,7 @@
     },
     {
       "path": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html",
-      "sha256": "7e0b35815071b0f29397ecf299fc3613d34f92e70dac82faee69b0e07dcfab26"
+      "sha256": "276381f62c4717cf942b007953c604e5243dca35b659ff44f84e75e109a77b60"
     }
   ],
   "live-augusti-ma4-grafer": [
@@ -874,7 +874,7 @@
     },
     {
       "path": "ma4/kapitel-2/derivator-och-grafer/index.html",
-      "sha256": "5bccf109df30f42032bb3d54514b361b02661dcdaea5193b65cff24b78fed396"
+      "sha256": "0ba79acee0f10e1196094407a8927ec9c95c38e8693ff0d5198f7663fca9ffff"
     },
     {
       "path": "ma4/kapitel-2/derivator-och-grafer/tangenter.js",
@@ -900,7 +900,7 @@
     },
     {
       "path": "ma4/kapitel-2/derivator-och-tillampningar/index.html",
-      "sha256": "42492bcb2e68527187b345d04de6829e796d1dbb00f9f1492f0ab78196995bbf"
+      "sha256": "6e65f8e4d551ce57abec2e890d99c66a2ed07f814854c4b5cf53114893fe4cf2"
     },
     {
       "path": "ma4/kapitel-2/derivator-och-tillampningar/vattenmodell.js",
@@ -930,7 +930,7 @@
     },
     {
       "path": "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html",
-      "sha256": "dda867adfbf2cce71f451564c218cdbc8e82bf5c90cf02783b7402bea8e01783"
+      "sha256": "dce36949effbf17b8ab8f1ad736005686cb073d3a37ece4025f3cb099b152636"
     }
   ],
   "live-augusti-fy1-arbete-energi": [
@@ -1056,7 +1056,7 @@
   "live-augusti-fy2-cirkular": [
     {
       "path": "fy2/kapitel-1/cirkular-centralrorelse/index.html",
-      "sha256": "a403720a117e809dadf12687bc261d1c18f47ed7ed8211ea8dc9cb2a258199b3"
+      "sha256": "34a0f90310de924b156ad7ee11d0c2a4c562cc282a142d0d4d61b149a74d7a96"
     },
     {
       "path": "fy2/kapitel-1/gemensamt/lektion.js",

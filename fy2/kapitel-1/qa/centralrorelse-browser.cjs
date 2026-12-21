@@ -191,6 +191,11 @@ async function runLesson(page, base, slug, name) {
       const embedsVideo = await video.count() === 1;
       if (embedsVideo) assert.equal(await video.getAttribute('src'), null);
       const videoURL = embedsVideo ? await video.getAttribute('data-video-src') : null;
+      if (videoURL) {
+        await page.route(videoURL, route => route.fulfill({
+          status: 200, contentType: 'text/html; charset=utf-8', body: '<!doctype html><title>Video placeholder</title>'
+        }));
+      }
       const videoRequest = videoURL ? page.waitForRequest(videoURL) : null;
       await button.click();
       if (videoRequest) await videoRequest;

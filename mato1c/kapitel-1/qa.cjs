@@ -22,11 +22,11 @@ const { chromium } = require('playwright');
       await page.goto(chapter);
       assert.equal(await page.locator('main li a').count(), 15);
       for (const [slug, count] of [
-        ['introduktion', 10],
+        ['introduktion', 11],
         ['polynom-och-rakneregler', 8],
-        ['ekvationer', 10],
-        ['ekvationer-och-faktorisering', 10],
-        ['absolutbelopp', 12],
+        ['ekvationer', 11],
+        ['ekvationer-och-faktorisering', 11],
+        ['absolutbelopp', 13],
         ['funktioner', 11],
         ['polynomfunktioner', 10],
         ['rationella-uttryck', 10],

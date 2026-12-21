@@ -77,7 +77,13 @@ exports.verifyLesson = async ({ slug, route, choices, answers, book, chapter = '
         assert.equal(await page.locator('.slide:visible').count(), 1);
         if (await answer.count()) assert.equal(await answer.isVisible(), false);
         if (inspect) await inspect(slide, id);
-        if (choices[id]) await confirmChoice(slide, choices[id], mobile);
+        if (choices[id]) {
+          const starterContent = slide.locator('details.ma4-starter-content');
+          const reopenForChoice = await starterContent.count() === 1 && !await starterContent.evaluate(node => node.open);
+          if (reopenForChoice) await starterContent.locator('summary').click();
+          await confirmChoice(slide, choices[id], mobile);
+          if (reopenForChoice) await starterContent.locator('summary').click();
+        }
         if (id === 'bokarbete') {
           const current = await slide.innerText();
           for (const text of [...book, bookInstruction]) assert.ok(current.includes(text), `Bokarbetet saknar ${text}`);

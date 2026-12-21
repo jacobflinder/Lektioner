@@ -559,7 +559,7 @@
     },
     "mato1c/kapitel-1/introduktion/index.html": {
       "kind": "content",
-      "sourceDigest": "8491b4d908a3b119dcc50afb7a298603993d3feb7e1c9c62da0fe90b1e331d46",
+      "sourceDigest": "2859e6c85e44b563524b7b42917a62f7df569c41e63753afbbaf5ef544ab49a6",
       "cardIds": [
         "ma3c-algebra-algebra-rules",
         "ma3c-algebra-intro-book",
@@ -570,7 +570,7 @@
     },
     "mato1c/kapitel-1/polynom-och-rakneregler/index.html": {
       "kind": "content",
-      "sourceDigest": "264d69b43298c34310c75b99d84ccef3d405862e8f64a5bbfc55e41088bde4f8",
+      "sourceDigest": "f96947a1a4ce909ba26e30d85b484437ea606065d17ac25c79888f2fe2486783",
       "cardIds": [
         "ma3c-algebra-factor-book",
         "ma3c-algebra-factor-coefficient",
@@ -582,7 +582,7 @@
     },
     "mato1c/kapitel-1/ekvationer/index.html": {
       "kind": "content",
-      "sourceDigest": "555e91fb496ad37c2758853c54658479c06845d65ebaa2c495dbc260df0b1848",
+      "sourceDigest": "63a9dbfc2232f3b55efcb25545572e347e644342892274a2370f20de587d7420",
       "cardIds": [
         "ma3c-algebra-equation-book",
         "ma3c-algebra-equation-pq",
@@ -595,7 +595,7 @@
     },
     "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html": {
       "kind": "content",
-      "sourceDigest": "44a9b916503e25810acf9042323cb3d6f9432903c1b72be2c6d662c73ed92a44",
+      "sourceDigest": "23cd5a2fdfdb78cb0ab28b48de1347a56d252568b080ad5c5da57a3f8187566c",
       "cardIds": [
         "ma3c-algebra-factor-groups",
         "ma3c-algebra-factor-negative",
@@ -607,7 +607,7 @@
     },
     "mato1c/kapitel-1/absolutbelopp/index.html": {
       "kind": "content",
-      "sourceDigest": "64dab1067a2d2e5e810fe66b80c2b2d66516419722b806802617992e8444e1dc",
+      "sourceDigest": "53e7b4ea5b9c746c54322d0f42b2a50da7d4d04e54002d12a2816e38040a1ce5",
       "cardIds": [
         "ma3c-algebra-absolute-book",
         "ma3c-algebra-absolute-cases",
@@ -620,7 +620,7 @@
     },
     "ma4/kapitel-2/produktregeln/index.html": {
       "kind": "content",
-      "sourceDigest": "cc02b5be4c1aee7fc73b0948e2fec10c0f2fc3b5193dd695325984e8e459e8bc",
+      "sourceDigest": "f1e25a08228b5de44e0c7b653477a3d78783042de9c237ce71b13e713354dfa6",
       "cardIds": [
         "ma4-aug-product-application",
         "ma4-aug-product-proof",
@@ -631,7 +631,7 @@
     },
     "ma4/kapitel-2/kvotregeln/index.html": {
       "kind": "content",
-      "sourceDigest": "9797d10c6578e7451921a52e76dfd38aabd3829b7327b6730bff2da9c673b999",
+      "sourceDigest": "439119b8b3bd39dfe6ebe827dd074bc7c242a87d3db0b26eea6e3877dbd1f80d",
       "cardIds": [
         "ma4-aug-quotient-rewrite",
         "ma4-aug-quotient-rule",
@@ -642,7 +642,7 @@
     },
     "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "2938ce0abfe72eebb80aaba266dc79342f5bdc4231e53136402730555bed5a4f",
+      "sourceDigest": "0d04dac9d3bc83042574914848e4f33f9b8881251d7b116cf72bd02b2c049887",
       "cardIds": [
         "ma4-aug-exp-derivatives",
         "ma4-aug-ln-proof",
@@ -653,7 +653,7 @@
     },
     "ma4/kapitel-2/derivator-och-grafer/index.html": {
       "kind": "content",
-      "sourceDigest": "ba81d5e22fab46771d2b61e55d5005a5c3a9251923da88a306111fd580e49681",
+      "sourceDigest": "9e024bb995dfae585caac9fa3524766b57fba2f192db75dcd1f21035bc18dab8",
       "cardIds": [
         "ma4-aug-graph-endpoints",
         "ma4-aug-graph-sign",
@@ -664,7 +664,7 @@
     },
     "ma4/kapitel-2/derivator-och-tillampningar/index.html": {
       "kind": "content",
-      "sourceDigest": "bf1cfd7bc2a48d1fd1ab22ca0bc59bc53b3ee4b5880bb4cfe564152edcbe21eb",
+      "sourceDigest": "c25cb2c8e9bc05131ed3c22e6efab3f067dd68f7f67c072b9d9cb5ed32cd3018",
       "cardIds": [
         "ma4-aug-app-fastest",
         "ma4-aug-app-model-extreme",
@@ -675,7 +675,7 @@
     },
     "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html": {
       "kind": "content",
-      "sourceDigest": "55065f7c7a2e15da055429d19809bb82cf344186015fbc49101779e108cb814f",
+      "sourceDigest": "224695592afe198d0d84dd5c71481faf2cc927bca662713cca6b37173efae2dc",
       "cardIds": [
         "ma4-aug-chain-instant",
         "ma4-aug-chain-method",
@@ -808,8 +808,8 @@
     },
     "fy2/kapitel-1/qa/centralrorelse-browser.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "4257920eb0ce7e3a9bd504acfc2c818cf7d185e3078d6ae9e119dc372f98497f",
-      "note": "Regression check now verifies the added first slide question and hidden recall; lesson method and content remain source-bound."
+      "sourceDigest": "01d01355a32914ca3a1f503c819c6683cb5621ef8726a0ef9542591b8fda4ae0",
+      "note": "Regressionstestet kontrollerar första lektionens startfråga och dolda återblick. Videons verkliga URL verifieras och dess iframe-begäran får ett tomt lokalt testsvar för att undvika orelaterade korsdomänfel."
     },
     "fy2/kapitel-1/vertikalt-och-horisontellt-kast/fallmodell.css": {
       "kind": "technical-only",
@@ -891,8 +891,13 @@
     },
     "ma4/kapitel-2/qa/verify-lesson.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "3ff814424da253cda38a80cd01c86e5d4c97b9ad1c421b775baaf2dd46c93200",
-      "note": "QA helper now checks the new shared goals slide and exercises the existing lesson controls; lesson source content is unchanged."
+      "sourceDigest": "8d71455b635f9ea64db24e4b475f3995dba03a91fc5f964800da3fd86df72098",
+      "note": "QA-hjälparen öppnar den redan befintliga stängda genomgången endast när den testar ett val, stänger den igen och behåller skärmbildsgranskningen av den initiala vyn."
+    },
+    "mato1c/kapitel-1/qa.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "82b2acab9fc2214aa89354292688092bfcf8251a39778ad0eb974bab4332f70a",
+      "note": "Kapiteltestets förväntade bildantal följer de fem tillagda avslutningsbilderna. Endast regressionskontroll ändrad; inget elevinnehåll."
     }
   },
   "exclusions": {
