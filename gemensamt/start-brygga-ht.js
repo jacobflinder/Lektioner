@@ -215,12 +215,12 @@
     'fy1/kapitel-7/laboration-specifik-varmekapacitet': {
       previous: "Smälta och stelna",
       question: "Förra lektionen visade energiupptag under ett fasbyte. Hur skiljer du den energin från energin som höjer temperaturen i försöket?",
-      recall: "Vid temperaturändring utan fasbyte används Q=mcΔT. Vid fasbyte går energin till att ändra aggregationstillstånd medan temperaturen är ungefär konstant."
+      recall: "Vid temperaturändring utan fasbyte beror energiöverföringen på massan, den specifika värmekapaciteten och temperaturändringen. Vid fasbyte går energin till att ändra aggregationstillstånd medan temperaturen är ungefär konstant."
     },
     'fy1/kapitel-7/smalta-och-stelna': {
       previous: "Värme och temperatur 1",
       question: "Du har följt hur temperaturen ändras när energi tillförs. Vad förändras när ämnet smälter trots fortsatt uppvärmning?",
-      recall: "Under en fasövergång kan tillförd energi gå till att ändra fas i stället för temperaturen. Skilj den energin från Q=mcΔT."
+      recall: "Under en fasövergång kan tillförd energi gå till att ändra fas i stället för temperaturen. Skilj denna fasändringsenergi från energin som behövs för att värma eller kyla ett ämne utan fasbyte."
     },
     'fy1/kapitel-7/uppgifter-och-labbrapport': {
       previous: 'Smälta och stelna',
