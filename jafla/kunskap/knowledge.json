@@ -15328,16 +15328,11 @@
         "stöt",
         "hastighetsdiagram"
       ],
-      "body": "Välj banans riktning som positiv. Före landningen har vagnen massa mᵥ och fart v₁; påsen har ingen hastighet längs banan. Efter landningen rör de sig tillsammans med farten v₂. Under den korta stöten försummas yttre horisontell impuls, så p_före=p_efter. Lös först för den sammanlagda massan och dra sedan bort vagnens massa.",
+      "body": "Välj banans riktning som positiv. Före landningen har vagnen massa mᵥ och fart v₁; påsen har ingen hastighet längs banan. Efter landningen rör de sig tillsammans med farten v₂. Under den korta stöten försummas yttre horisontell impuls, så p_före=p_efter. Lös först för den sammanlagda massan och dra sedan bort vagnens massa.\n\nBeräkningssteg:\nSteg 1: p_{före} = m_{v} · v_{1}\nSteg 2: p_{efter} = (m_{v} + m_{p}) · v_{2}\nSteg 3: m_{v} · v_{1} = (m_{v} + m_{p}) · v_{2}\nSteg 4: m_{p} = m_{v} · v_{1} / v_{2} − m_{v}",
       "exercise": "Läs v₁ och v₂ ur v–t-grafen och bestäm påsens massa med vagnens kända massa.",
       "hint": "Börja med p_före=p_efter. Sätt påsens horisontella begynnelsehastighet till noll och använd en gemensam slutfart efter landningen.",
       "motivation": "Rörelsemängd bevaras för vagn plus påse i den horisontella riktningen under stöten. Grafen ger hastigheterna; massan följer av bevarandelagen.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>p</mi><mtext>före</mtext></msub><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><msub><mi>m</mi><mtext>v</mtext></msub><mo>·</mo><msub><mi>v</mi><mtext>1</mtext></msub></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>p</mi><mtext>efter</mtext></msub><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mo>(</mo><msub><mi>m</mi><mtext>v</mtext></msub><mspace width=\".24em\"/><mo>+</mo><mspace width=\".24em\"/><msub><mi>m</mi><mtext>p</mtext></msub><mo>)</mo><mo>·</mo><msub><mi>v</mi><mtext>2</mtext></msub></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>m</mi><mtext>v</mtext></msub><mo>·</mo><msub><mi>v</mi><mtext>1</mtext></msub><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mo>(</mo><msub><mi>m</mi><mtext>v</mtext></msub><mspace width=\".24em\"/><mo>+</mo><mspace width=\".24em\"/><msub><mi>m</mi><mtext>p</mtext></msub><mo>)</mo><mo>·</mo><msub><mi>v</mi><mtext>2</mtext></msub></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>m</mi><mtext>p</mtext></msub><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><msub><mi>m</mi><mtext>v</mtext></msub><mo>·</mo><msub><mi>v</mi><mtext>1</mtext></msub><mo>/</mo><msub><mi>v</mi><mtext>2</mtext></msub><mspace width=\".24em\"/><mo>−</mo><mspace width=\".24em\"/><msub><mi>m</mi><mtext>v</mtext></msub></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Figuren visar vagnen före och efter att påsen landar. Före: vagnen har horisontell fart och påsen faller lodrätt. Efter: vagn och påse delar en horisontell hastighet. Läs v₁ och v₂ ur hastighetsgrafen.",
       "kind": "knowledge",
       "blob": "55e4e2bfc562a39fbad905d55b209dc6c5dc4722",
@@ -15359,16 +15354,11 @@
         "tryck",
         "flyta"
       ],
-      "body": "Vätsketrycket är större under föremålet än ovanför det. Den resulterande kraften från vätskan pekar därför uppåt. Storleken är tyngden av den undanträngda vätskan: F_lyft=ρ_vätska·V_undan·g. För ett hängande föremål gäller T+F_lyft=F_g, alltså minskar kraftsensorns utslag lika mycket som vågens belastning ökar. Ett föremål som flyter stilla har F_lyft=F_g.",
+      "body": "Vätsketrycket är större under föremålet än ovanför det. Den resulterande kraften från vätskan pekar därför uppåt. Storleken är tyngden av den undanträngda vätskan: F_lyft=ρ_vätska·V_undan·g. För ett hängande föremål gäller T+F_lyft=F_g, alltså minskar kraftsensorns utslag lika mycket som vågens belastning ökar. Ett föremål som flyter stilla har F_lyft=F_g.\n\nBeräkningssteg:\nSteg 1: F_{lyft} = ρ_{vätska} · V_{undan} · g\nSteg 2: T + F_{lyft} = F_{g}\nSteg 3: T = F_{g} − F_{lyft}\nSteg 4: Föremål flyter stilla ⇒ F_{lyft} = F_{g}",
       "exercise": "Förklara vågens och kraftsensorns samtidiga förändring när en kula sänks ner utan kontakt med kärlet.",
       "hint": "Rita F_g nedåt och T samt F_lyft uppåt. Skriv jämvikt i vertikalled innan du jämför mätarna.",
       "motivation": "Den undanträngda vätskans tyngd motsvarar lyftkraften. Vätskan får samtidigt en lika stor nedåtriktad motkraft, som vågen registrerar.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>F</mi><mtext>lyft</mtext></msub><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><msub><mi>ρ</mi><mtext>vätska</mtext></msub><mo>·</mo><msub><mi>V</mi><mtext>undan</mtext></msub><mo>·</mo><mi>g</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>T</mi><mspace width=\".24em\"/><mo>+</mo><mspace width=\".24em\"/><msub><mi>F</mi><mtext>lyft</mtext></msub><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><msub><mi>F</mi><mtext>g</mtext></msub></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>T</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><msub><mi>F</mi><mtext>g</mtext></msub><mspace width=\".24em\"/><mo>−</mo><mspace width=\".24em\"/><msub><mi>F</mi><mtext>lyft</mtext></msub></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>Föremål</mi><mspace width=\".24em\"/><mi>flyter</mi><mspace width=\".24em\"/><mi>stilla</mi><mspace width=\".24em\"/><mo>⇒</mo><mspace width=\".24em\"/><msub><mi>F</mi><mtext>lyft</mtext></msub><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><msub><mi>F</mi><mtext>g</mtext></msub></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Sidans tryckfigur visar större tryck och längre kraftpil vid klossens undersida. I mätfiguren hålls kula, snöre och kärl isär så att båda vågutslagen kan tolkas.",
       "kind": "knowledge",
       "blob": "6c239f5715b9e4eae6c4b5fbbb1b0a3760801cb4",
@@ -15390,17 +15380,11 @@
         "Boyles lag",
         "gas"
       ],
-      "body": "För en vätska växer tryckskillnaden med djupet enligt Δp=ρgh. I en graf över Δp mot h är lutningen ρg, så densiteten fås genom att dividera lutningen med g. Totalt tryck i en öppen vätska är lufttrycket vid ytan plus vätsketrycket. När en instängd gas ändrar volym vid konstant temperatur ska Boyles lag använda absoluttryck.",
+      "body": "För en vätska växer tryckskillnaden med djupet enligt Δp=ρgh. I en graf över Δp mot h är lutningen ρg, så densiteten fås genom att dividera lutningen med g. Totalt tryck i en öppen vätska är lufttrycket vid ytan plus vätsketrycket. När en instängd gas ändrar volym vid konstant temperatur ska Boyles lag använda absoluttryck.\n\nBeräkningssteg:\nSteg 1: Δp = ρgh\nSteg 2: k = Δp / Δh = ρg\nSteg 3: ρ = k / g\nSteg 4: p_{total} = p_{luft} + Δp\nSteg 5: p_{1} V_{1} = p_{2} V_{2} (T konstant)",
       "exercise": "Bestäm vätskans densitet ur lutningen i tryck–djup-grafen och välj rätt tryck när gasens volym ändras.",
       "hint": "Markera först axlarnas storheter och enheter. Beräkna lutningen Δp/Δh innan du delar med g.",
       "motivation": "Tryckökningen från vätskan är inte samma sak som det totala absoluttrycket. Den skillnaden blir viktig när ett gastryck används i pV-konstant.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>Δp</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mi>ρgh</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>k</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mi>Δp</mi><mo>/</mo><mi>Δh</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mi>ρg</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>ρ</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mi>k</mi><mo>/</mo><mi>g</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>p</mi><mtext>total</mtext></msub><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><msub><mi>p</mi><mtext>luft</mtext></msub><mspace width=\".24em\"/><mo>+</mo><mspace width=\".24em\"/><mi>Δp</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>p</mi><mtext>1</mtext></msub><msub><mi>V</mi><mtext>1</mtext></msub><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><msub><mi>p</mi><mtext>2</mtext></msub><msub><mi>V</mi><mtext>2</mtext></msub><mspace width=\".24em\"/><mo>(</mo><mi>T</mi><mspace width=\".24em\"/><mi>konstant</mi><mo>)</mo></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Den publicerade figuren ritar tryck mot djup och markerar mätpunkterna. Peka ut att lutningen hör till vätsketrycket; sidan skiljer det sedan från totaltrycket och från gasens pV-modell.",
       "kind": "knowledge",
       "blob": "a9ba8a215b2bf1adb1b9ce46c1c3a3c7be205b27",
@@ -15422,16 +15406,11 @@
         "volym",
         "Boyles lag"
       ],
-      "body": "Den ideala gaslagen är pV=nRT. Använd absoluttryck, volym i m³ och temperatur i kelvin. I sprutmodellen hålls n och T konstanta, så pV är konstant. När volymen halveras fördubblas det absoluta trycket. Exempelgrafen visar pV=3600 kPa·mL: vid 30 mL är p=120 kPa och vid 15 mL är p=240 kPa.",
+      "body": "Den ideala gaslagen är pV=nRT. Använd absoluttryck, volym i m³ och temperatur i kelvin. I sprutmodellen hålls n och T konstanta, så pV är konstant. När volymen halveras fördubblas det absoluta trycket. Exempelgrafen visar pV=3600 kPa·mL: vid 30 mL är p=120 kPa och vid 15 mL är p=240 kPa.\n\nBeräkningssteg:\nSteg 1: pV = nRT\nSteg 2: n och T konstanta ⇒ p_{1} V_{1} = p_{2} V_{2}\nSteg 3: p_{1} = 3600 / 30 = 120 kPa\nSteg 4: p_{2} = 3600 / 15 = 240 kPa",
       "exercise": "Förklara och kontrollera hur trycket ändras när sprutans volym går från 30 mL till 15 mL vid konstant temperatur.",
       "hint": "Skriv först p₁V₁=p₂V₂. Sätt därefter in volymerna; använd samma absoluta tryckskala i båda lägena.",
       "motivation": "Vid konstant n och T blir nRT oförändrat. Därför måste pV vara konstant; grafen och sprutan visar samma samband.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>pV</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mi>nRT</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>n</mi><mspace width=\".24em\"/><mi>och</mi><mspace width=\".24em\"/><mi>T</mi><mspace width=\".24em\"/><mi>konstanta</mi><mspace width=\".24em\"/><mo>⇒</mo><mspace width=\".24em\"/><msub><mi>p</mi><mtext>1</mtext></msub><msub><mi>V</mi><mtext>1</mtext></msub><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><msub><mi>p</mi><mtext>2</mtext></msub><msub><mi>V</mi><mtext>2</mtext></msub></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>p</mi><mtext>1</mtext></msub><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mn>3600</mn><mo>/</mo><mn>30</mn><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mn>120</mn><mspace width=\".24em\"/><mi>kPa</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>p</mi><mtext>2</mtext></msub><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mn>3600</mn><mo>/</mo><mn>15</mn><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mn>240</mn><mspace width=\".24em\"/><mi>kPa</mi></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Sprutfiguren visar samma antal partiklar i mindre utrymme. Den intilliggande p–V-grafen böjer sig så att pV hålls konstant.",
       "kind": "knowledge",
       "blob": "22e3c222fc9fb26453dc8826af3426d31897e9a2",
@@ -15453,17 +15432,11 @@
         "hydraulik",
         "absoluttryck"
       ],
-      "body": "Tryck är vinkelrät kraft per kontaktyta: p=F/A. Vid samma kraft ger dubblerad area hälften så stort tryck. I vätska ökar trycket med djupet, Δp=ρgh, och totalt tryck är p_luft+Δp. I hydraulik ger en tryckskillnad kraften ΔF=ΔpA på kolven.",
+      "body": "Tryck är vinkelrät kraft per kontaktyta: p=F/A. Vid samma kraft ger dubblerad area hälften så stort tryck. I vätska ökar trycket med djupet, Δp=ρgh, och totalt tryck är p_luft+Δp. I hydraulik ger en tryckskillnad kraften ΔF=ΔpA på kolven.\n\nBeräkningssteg:\nSteg 1: p = F / A\nSteg 2: A_{2} = 2 A_{1} ⇒ p_{2} = F / (2 A_{1}) = p_{1} / 2\nSteg 3: Δp = ρgh\nSteg 4: p_{total} = p_{luft} + ρgh\nSteg 5: ΔF = Δp · A",
       "exercise": "Förklara varför en bred skiva minskar sammanpressningen och hur en tryckskillnad påverkar två hydrauliska kolvar.",
       "hint": "Identifiera vilken kraft som fördelas över vilken area. För vätskan, rita nivåskillnaden och skilj vätsketryck från lufttryck.",
       "motivation": "Tryck beskriver krafttäthet. Samma Δp kan ge olika kraft när kolvarna har olika areor.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>p</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mi>F</mi><mo>/</mo><mi>A</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>A</mi><mtext>2</mtext></msub><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mn>2</mn><msub><mi>A</mi><mtext>1</mtext></msub><mspace width=\".24em\"/><mo>⇒</mo><mspace width=\".24em\"/><msub><mi>p</mi><mtext>2</mtext></msub><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mi>F</mi><mo>/</mo><mo>(</mo><mn>2</mn><msub><mi>A</mi><mtext>1</mtext></msub><mo>)</mo><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><msub><mi>p</mi><mtext>1</mtext></msub><mo>/</mo><mn>2</mn></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>Δp</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mi>ρgh</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>p</mi><mtext>total</mtext></msub><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><msub><mi>p</mi><mtext>luft</mtext></msub><mspace width=\".24em\"/><mo>+</mo><mspace width=\".24em\"/><mi>ρgh</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>ΔF</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mi>Δp</mi><mo>·</mo><mi>A</mi></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Sidans figurer jämför en liten och stor kontaktyta och visar en sensor som flyttas under vattenytan. För hydrauliken ska kolvarna ritas med samma tryckökning men olika areor.",
       "kind": "knowledge",
       "blob": "6d60b9553df8e0f10179c7ca29a4357aba858665",
@@ -15485,17 +15458,11 @@
         "temperatur",
         "laborationsrapport"
       ],
-      "body": "Vid konstant effekt gäller P=mc·k, där k=ΔT/Δt är temperaturgrafens lutning. Alltså c=P/(mk). I modellgrafen är P=84 W och m=0,50 kg. Mellan 30 s och 90 s ökar temperaturen 1,2 K till 3,6 K: k=2,4/60=0,040 K/s. Då blir c=84/(0,50·0,040)=4200 J/(kg·K).",
+      "body": "Vid konstant effekt gäller P=mc·k, där k=ΔT/Δt är temperaturgrafens lutning. Alltså c=P/(mk). I modellgrafen är P=84 W och m=0,50 kg. Mellan 30 s och 90 s ökar temperaturen 1,2 K till 3,6 K: k=2,4/60=0,040 K/s. Då blir c=84/(0,50·0,040)=4200 J/(kg·K).\n\nBeräkningssteg:\nSteg 1: k = ΔT / Δt\nSteg 2: k = (3,6 − 1,2) / (90 − 30) = 2,4 / 60 = 0,040 K / s\nSteg 3: P = m · c · k\nSteg 4: c = P / (m · k)\nSteg 5: c = 84 / (0,50 · 0,040) = 4200 J / (kg · K)",
       "exercise": "Använd modellgrafen med P=84 W och m=0,50 kg. Bestäm lutningen mellan 30 s och 90 s och beräkna c.",
       "hint": "Välj två punkter på den raka anpassade linjen. Räkna först ΔT/Δt; sätt inte in mätpunkterna på den skakiga råserien.",
       "motivation": "Från E=mcΔT och P=E/Δt följer k=P/(mc). Därför minskar lutningen om massan ökar, när P och c är oförändrade.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>k</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mi>ΔT</mi><mo>/</mo><mi>Δt</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>k</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mo>(</mo><mn>3,6</mn><mo>−</mo><mn>1,2</mn><mo>)</mo><mo>/</mo><mo>(</mo><mn>90</mn><mo>−</mo><mn>30</mn><mo>)</mo><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mn>2,4</mn><mo>/</mo><mn>60</mn><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mn>0,040</mn><mspace width=\".24em\"/><mi>K</mi><mo>/</mo><mi>s</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>P</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mi>m</mi><mo>·</mo><mi>c</mi><mo>·</mo><mi>k</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>c</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mi>P</mi><mo>/</mo><mo>(</mo><mi>m</mi><mo>·</mo><mi>k</mi><mo>)</mo></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>c</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mn>84</mn><mo>/</mo><mo>(</mo><mn>0,50</mn><mo>·</mo><mn>0,040</mn><mo>)</mo><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mn>4200</mn><mspace width=\".24em\"/><mi>J</mi><mo>/</mo><mo>(</mo><mi>kg</mi><mo>·</mo><mi>K</mi><mo>)</mo></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Grafen har två valda punkter på en rak temperatur–tid-linje. Den streckade räta vinkeln visar temperaturökning över tidsökning; välj punkter långt ifrån varandra.",
       "kind": "knowledge",
       "blob": "4447a2d35a65993fb8f1167b041f6287cb1b866d",
@@ -15517,16 +15484,11 @@
         "värmekapacitet",
         "energi"
       ],
-      "body": "Välj samband efter vad grafen eller situationen visar. Tryckökning i vatten är Δp=ρgh; totaltryck lägger till lufttrycket. Vid temperaturändring använder du Q=mcΔT. På en uppvärmningskurva betyder stigande del temperaturändring, medan en platå visar fasövergång vid oförändrad temperatur. Då används Q=mL.",
+      "body": "Välj samband efter vad grafen eller situationen visar. Tryckökning i vatten är Δp=ρgh; totaltryck lägger till lufttrycket. Vid temperaturändring använder du Q=mcΔT. På en uppvärmningskurva betyder stigande del temperaturändring, medan en platå visar fasövergång vid oförändrad temperatur. Då används Q=mL.\n\nBeräkningssteg:\nSteg 1: Δp = ρgh\nSteg 2: p_{total} = p_{luft} + Δp\nSteg 3: Q = mcΔT (temperaturen ändras)\nSteg 4: Q = mL (fasen ändras)",
       "exercise": "Använd tryck–djup-bilden och uppvärmningskurvan för att avgöra vilket samband som passar i varje del.",
       "hint": "Bestäm först om du följer djup, temperatur eller fas. Skriv enhet för det du söker innan du väljer formel.",
       "motivation": "En kurvas lutning och platå betyder olika saker: lutning visar temperaturändring per tid; platån visar energi till fasbyte utan temperaturökning.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>Δp</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mi>ρgh</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>p</mi><mtext>total</mtext></msub><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><msub><mi>p</mi><mtext>luft</mtext></msub><mspace width=\".24em\"/><mo>+</mo><mspace width=\".24em\"/><mi>Δp</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>Q</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mi>mcΔT</mi><mspace width=\".24em\"/><mo>(</mo><mi>temperaturen</mi><mspace width=\".24em\"/><mi>ändras</mi><mo>)</mo></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>Q</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mi>mL</mi><mspace width=\".24em\"/><mo>(</mo><mi>fasen</mi><mspace width=\".24em\"/><mi>ändras</mi><mo>)</mo></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Den ena modellen flyttar en tryckgivare nedåt i vatten. Den andra markerar uppvärmningskurvans stigande delar och platåer vid fasbyte.",
       "kind": "knowledge",
       "blob": "76bc7ad2603596049d18e2b9c01431ecdbc5435b",
@@ -15548,21 +15510,11 @@
         "värmekapacitet",
         "energibalans"
       ],
-      "body": "Originalexemplet använder 0,33 kg saft vid 14 °C och 0,010 kg is vid −18 °C. Saften avger energi när den kyls. Isen tar upp energi i tre steg: värms till 0 °C, smälter och smältvattnet värms till sluttemperaturen. Sätt summan av isens tre energibehov lika med saftens avgivna energi. Under själva smältningen hålls temperaturen vid 0 °C. Med sidans värden blir Q₁=396 J, Q₂=3340 J och energibalansen ger T_s≈10,96 °C, alltså ungefär 11 °C. Eftersom sluttemperaturen är över 0 °C har all is smält.",
+      "body": "Originalexemplet använder 0,33 kg saft vid 14 °C och 0,010 kg is vid −18 °C. Saften avger energi när den kyls. Isen tar upp energi i tre steg: värms till 0 °C, smälter och smältvattnet värms till sluttemperaturen. Sätt summan av isens tre energibehov lika med saftens avgivna energi. Under själva smältningen hålls temperaturen vid 0 °C. Med sidans värden blir Q₁=396 J, Q₂=3340 J och energibalansen ger T_s≈10,96 °C, alltså ungefär 11 °C. Eftersom sluttemperaturen är över 0 °C har all is smält.\n\nBeräkningssteg:\nSteg 1: Q_{saft} = m_{saft} · c_{v} · (14 − T_{s})\nSteg 2: Q_{1} = m_{is} · c_{is} · (0 − (− 18)) = m_{is} · c_{is} · 18\nSteg 3: Q_{2} = m_{is} · L_{s}\nSteg 4: Q_{3} = m_{is} · c_{v} · (T_{s} − 0)\nSteg 5: Q_{1} + Q_{2} + Q_{3} = Q_{saft}\nSteg 6: Q₁=2200·0,010·18=396 J\nSteg 7: Q₂=334000·0,010=3340 J\nSteg 8: T_s=(396+3340−4180·0,33·14)/(−4180·0,33−4180·0,010)≈10,96 °C\nSteg 9: Q₃≈458 J; Q_saft≈4193 J; Q₁+Q₂+Q₃≈4194 J",
       "exercise": "Rita energins väg och skriv energibalansen för saften och isen fram till gemensam sluttemperatur.",
       "hint": "Börja med de tre blå stegen för isen. Skriv en energiterm för varje steg innan du sätter upptagen energi lika med avgiven.",
       "motivation": "Temperaturändring använder mcΔT och fasbytet mL_s. Energin bevaras mellan de två delarna i den isolerade modell som uppgiften anger.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>Q</mi><mtext>saft</mtext></msub><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><msub><mi>m</mi><mtext>saft</mtext></msub><mo>·</mo><msub><mi>c</mi><mtext>v</mtext></msub><mo>·</mo><mo>(</mo><mn>14</mn><mo>−</mo><msub><mi>T</mi><mtext>s</mtext></msub><mo>)</mo></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>Q</mi><mtext>1</mtext></msub><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><msub><mi>m</mi><mtext>is</mtext></msub><mo>·</mo><msub><mi>c</mi><mtext>is</mtext></msub><mo>·</mo><mo>(</mo><mn>0</mn><mo>−</mo><mo>(</mo><mo>−</mo><mn>18</mn><mo>)</mo><mo>)</mo><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><msub><mi>m</mi><mtext>is</mtext></msub><mo>·</mo><msub><mi>c</mi><mtext>is</mtext></msub><mo>·</mo><mn>18</mn></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>Q</mi><mtext>2</mtext></msub><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><msub><mi>m</mi><mtext>is</mtext></msub><mo>·</mo><msub><mi>L</mi><mtext>s</mtext></msub></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>Q</mi><mtext>3</mtext></msub><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><msub><mi>m</mi><mtext>is</mtext></msub><mo>·</mo><msub><mi>c</mi><mtext>v</mtext></msub><mo>·</mo><mo>(</mo><msub><mi>T</mi><mtext>s</mtext></msub><mo>−</mo><mn>0</mn><mo>)</mo></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>Q</mi><mtext>1</mtext></msub><mspace width=\".24em\"/><mo>+</mo><mspace width=\".24em\"/><msub><mi>Q</mi><mtext>2</mtext></msub><mspace width=\".24em\"/><mo>+</mo><mspace width=\".24em\"/><msub><mi>Q</mi><mtext>3</mtext></msub><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><msub><mi>Q</mi><mtext>saft</mtext></msub></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Q₁=2200·0,010·18=396 J</mtext></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Q₂=334000·0,010=3340 J</mtext></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>T_s=(396+3340−4180·0,33·14)/(−4180·0,33−4180·0,010)≈10,96 °C</mtext></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Q₃≈458 J; Q_saft≈4193 J; Q₁+Q₂+Q₃≈4194 J</mtext></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Saftens temperatur faller i en röd linje. Isens väg har tre blå segment: is värms, smälter på 0 °C och smältvatten värms. Figuren visar energikedjans ordning.",
       "kind": "knowledge",
       "blob": "845c96d85a1ae0c7f8c377cde3a444055997ce37",
@@ -15584,16 +15536,11 @@
         "felkälla",
         "resultat"
       ],
-      "body": "Använd den anpassade linjen, inte två enstaka mätpunkter, för att beräkna k=ΔT/Δt. Exempelgrafen ger 1,2 K vid 30 s och 3,6 K vid 90 s, alltså k=0,040 K/s. Med P=84 W och m=0,50 kg blir c=P/(mk)=4200 J/(kg·K). Ett kallt kärl tar också upp energi; om det ignoreras blir beräknat c för högt.",
+      "body": "Använd den anpassade linjen, inte två enstaka mätpunkter, för att beräkna k=ΔT/Δt. Exempelgrafen ger 1,2 K vid 30 s och 3,6 K vid 90 s, alltså k=0,040 K/s. Med P=84 W och m=0,50 kg blir c=P/(mk)=4200 J/(kg·K). Ett kallt kärl tar också upp energi; om det ignoreras blir beräknat c för högt.\n\nBeräkningssteg:\nSteg 1: k = ΔT / Δt\nSteg 2: k = (3,6 − 1,2) / (90 − 30) = 0,040 K / s\nSteg 3: c = P / (m · k)\nSteg 4: c = 84 / (0,50 · 0,040) = 4200 J / (kg · K)",
       "exercise": "Välj två punkter långt från varandra på den anpassade linjen, beräkna k och förklara riktningen på en felkälla.",
       "hint": "Börja med enheter: lutningen är K/s. Sätt sedan in värmarens effekt och vattenmassan i c=P/(mk).",
       "motivation": "Två punkter med större avstånd minskar avläsningsfelet. Kärlets energi går in i samma värmebudget men saknas i den enkla vattenmodellen, så det rapporterade c överskattas.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>k</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mi>ΔT</mi><mo>/</mo><mi>Δt</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>k</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mo>(</mo><mn>3,6</mn><mo>−</mo><mn>1,2</mn><mo>)</mo><mo>/</mo><mo>(</mo><mn>90</mn><mo>−</mo><mn>30</mn><mo>)</mo><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mn>0,040</mn><mspace width=\".24em\"/><mi>K</mi><mo>/</mo><mi>s</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>c</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mi>P</mi><mo>/</mo><mo>(</mo><mi>m</mi><mo>·</mo><mi>k</mi><mo>)</mo></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>c</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mn>84</mn><mo>/</mo><mo>(</mo><mn>0,50</mn><mo>·</mo><mn>0,040</mn><mo>)</mo><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mn>4200</mn><mspace width=\".24em\"/><mi>J</mi><mo>/</mo><mo>(</mo><mi>kg</mi><mo>·</mo><mi>K</mi><mo>)</mo></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Rapportmodellen visar mätpunkter runt den anpassade linjen. När två tider väljs ritas en rätvinklig triangel som gör ΔT och Δt synliga.",
       "kind": "knowledge",
       "blob": "933f1f75115bb0201ba9eabf709bb627fbeddcf4",
@@ -15615,16 +15562,11 @@
         "gränsvärde",
         "rationell funktion"
       ],
-      "body": "För f(x)=2/(x−1) kan nämnaren bli noll vid x=1. Från vänster går funktionen mot −∞ och från höger mot +∞, alltså är x=1 lodrät asymptot. När x går mot ±∞ går 2/(x−1) mot 0, så y=0 är vågrät asymptot. Rita linjerna först och grenarna sedan.",
+      "body": "För f(x)=2/(x−1) kan nämnaren bli noll vid x=1. Från vänster går funktionen mot −∞ och från höger mot +∞, alltså är x=1 lodrät asymptot. När x går mot ±∞ går 2/(x−1) mot 0, så y=0 är vågrät asymptot. Rita linjerna först och grenarna sedan.\n\nBeräkningssteg:\nSteg 1: x − 1 = 0 ⇒ x = 1\nSteg 2: lim x → 1^{−} 2 / (x − 1) = − ∞\nSteg 3: lim x → 1 ⁺ 2 / (x − 1) = + ∞\nSteg 4: lim x → ± ∞ 2 / (x − 1) = 0",
       "exercise": "Bestäm asymptoterna till f(x)=2/(x−1) och ange vad grafen gör på var sida om den lodräta linjen.",
       "hint": "Faktorisera inte här: sätt nämnaren lika med noll. Kontrollera sedan tecknet på kvoten strax till vänster och höger om x=1.",
       "motivation": "En lodrät asymptot kräver obunden funktionshöjd nära ett uteslutet x-värde. En vågrät asymptot följer av gränsvärdet för stora positiva och negativa x.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>x</mi><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn><mspace width=\".24em\"/><mo>⇒</mo><mspace width=\".24em\"/><mi>x</mi><mo>=</mo><mn>1</mn></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>lim</mi><mspace width=\".24em\"/><mi>x</mi><mo>→</mo><msup><mn>1</mn><mtext>−</mtext></msup><mspace width=\".24em\"/><mn>2</mn><mo>/</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mo>−</mo><mo>∞</mo></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>lim</mi><mspace width=\".24em\"/><mi>x</mi><mo>→</mo><mn>1</mn><mo>⁺</mo><mspace width=\".24em\"/><mn>2</mn><mo>/</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mo>+</mo><mo>∞</mo></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>lim</mi><mspace width=\".24em\"/><mi>x</mi><mo>→</mo><mo>±</mo><mo>∞</mo><mspace width=\".24em\"/><mn>2</mn><mo>/</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Sidans graf visar två grenar som skiljs av x=1 och närmar sig den vågräta linjen y=0. Gränsvärdena förklarar riktningen vid varje sida.",
       "kind": "knowledge",
       "blob": "156b7f07f15954142060730639c34a2cc2bf38b8",
@@ -15647,16 +15589,11 @@
         "ändbeteende",
         "absolutbelopp"
       ],
-      "body": "I f(x)=x³−12x jämför du termernas absolutbelopp. Vid x=0,5 är |x³|=0,125 och |−12x|=6, så den linjära termen styr nära origo. Vid x=5 är |x³|=125 och |−12x|=60, så kubiktermen styr långt bort. Negativa x ger samma storleksjämförelse, men tecknen påverkar riktningen.",
+      "body": "I f(x)=x³−12x jämför du termernas absolutbelopp. Vid x=0,5 är |x³|=0,125 och |−12x|=6, så den linjära termen styr nära origo. Vid x=5 är |x³|=125 och |−12x|=60, så kubiktermen styr långt bort. Negativa x ger samma storleksjämförelse, men tecknen påverkar riktningen.\n\nBeräkningssteg:\nSteg 1: x = 0,5: x^{3} = 0,125; − 12 x = − 6\nSteg 2: | 0,125 | < | − 6 | ⇒ − 12 x dominerar\nSteg 3: x = 5: x^{3} = 125; − 12 x = − 60\nSteg 4: | 125 | > | − 60 | ⇒ x^{3} dominerar",
       "exercise": "Jämför termerna i x³−12x vid x=0,5 och x=5 och förutsäg vilken term som styr grafen.",
       "hint": "Beräkna varje term för sig. Jämför absolutbeloppen, och använd först därefter tecknet för att beskriva grafen.",
       "motivation": "Den lägsta potensen dominerar tillräckligt nära noll; den högsta potensen dominerar när |x| är stort. Koefficienterna avgör var växlingen syns.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>x</mi><mo>=</mo><mn>0,5</mn><mo>:</mo><mspace width=\".24em\"/><msup><mi>x</mi><mtext>3</mtext></msup><mo>=</mo><mn>0,125</mn><mo>;</mo><mspace width=\".24em\"/><mo>−</mo><mn>12</mn><mi>x</mi><mo>=</mo><mo>−</mo><mn>6</mn></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>|</mo><mn>0,125</mn><mo>|</mo><mo>&lt;</mo><mo>|</mo><mo>−</mo><mn>6</mn><mo>|</mo><mspace width=\".24em\"/><mo>⇒</mo><mspace width=\".24em\"/><mo>−</mo><mn>12</mn><mi>x</mi><mspace width=\".24em\"/><mi>dominerar</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>x</mi><mo>=</mo><mn>5</mn><mo>:</mo><mspace width=\".24em\"/><msup><mi>x</mi><mtext>3</mtext></msup><mo>=</mo><mn>125</mn><mo>;</mo><mspace width=\".24em\"/><mo>−</mo><mn>12</mn><mi>x</mi><mo>=</mo><mo>−</mo><mn>60</mn></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>|</mo><mn>125</mn><mo>|</mo><mo>&gt;</mo><mo>|</mo><mo>−</mo><mn>60</mn><mo>|</mo><mspace width=\".24em\"/><mo>⇒</mo><mspace width=\".24em\"/><msup><mi>x</mi><mtext>3</mtext></msup><mspace width=\".24em\"/><mi>dominerar</mi></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Grafparet visar samma funktion nära noll och längre ut. Peka på termernas bidrag var för sig innan du tolkar summakurvan.",
       "kind": "knowledge",
       "blob": "14022fefbf4eba6cf00f92f9eef88e589a2f3eb8",
@@ -15679,17 +15616,11 @@
         "andraderivata",
         "teckentabell"
       ],
-      "body": "För f(x)=x+9/x är definitionsmängden x≠0; asymptoterna är x=0 och y=x. Derivera termvis: f′=1−9/x² och f″=18/x³. f′=0 ger x=−3 och x=3. Eftersom f″(−3)<0 fås lokalt maximum (−3,−6); f″(3)>0 ger lokalt minimum (3,6). Rita linjerna först, sätt ut extrempunkterna och skissa två grenar.",
+      "body": "För f(x)=x+9/x är definitionsmängden x≠0; asymptoterna är x=0 och y=x. Derivera termvis: f′=1−9/x² och f″=18/x³. f′=0 ger x=−3 och x=3. Eftersom f″(−3)<0 fås lokalt maximum (−3,−6); f″(3)>0 ger lokalt minimum (3,6). Rita linjerna först, sätt ut extrempunkterna och skissa två grenar.\n\nBeräkningssteg:\nSteg 1: x ≠ 0; asymptoter x = 0 och y = x\nSteg 2: f ′ (x) = 1 − 9 / x^{2}; f ″ (x) = 18 / x^{3}\nSteg 3: f ′ (x) = 0 ⇒ x^{2} = 9 ⇒ x = ± 3\nSteg 4: f ″ (− 3) < 0; f (− 3) = − 6 ⇒ lokalt maximum\nSteg 5: f ″ (3) > 0; f (3) = 6 ⇒ lokalt minimum",
       "exercise": "Skissa f(x)=x+9/x och motivera definitionsmängd, asymptoter och extrempunkter.",
       "hint": "Bestäm först var uttrycket inte är definierat. Derivera innan du sätter in x-värden; klassificera sedan med f″.",
       "motivation": "Derivatan hittar stationära x-värden; andraderivatan bestämmer karaktären. Asymptoterna ger ramen för respektive gren.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>x</mi><mo>≠</mo><mn>0</mn><mo>;</mo><mspace width=\".24em\"/><mi>asymptoter</mi><mspace width=\".24em\"/><mi>x</mi><mo>=</mo><mn>0</mn><mspace width=\".24em\"/><mi>och</mi><mspace width=\".24em\"/><mi>y</mi><mo>=</mo><mi>x</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mn>9</mn><mo>/</mo><msup><mi>x</mi><mtext>2</mtext></msup><mo>;</mo><mspace width=\".24em\"/><mi>f</mi><mo>″</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>18</mn><mo>/</mo><msup><mi>x</mi><mtext>3</mtext></msup></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0</mn><mspace width=\".24em\"/><mo>⇒</mo><mspace width=\".24em\"/><msup><mi>x</mi><mtext>2</mtext></msup><mo>=</mo><mn>9</mn><mspace width=\".24em\"/><mo>⇒</mo><mspace width=\".24em\"/><mi>x</mi><mo>=</mo><mo>±</mo><mn>3</mn></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>f</mi><mo>″</mo><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo><mo>&lt;</mo><mn>0</mn><mo>;</mo><mspace width=\".24em\"/><mi>f</mi><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>6</mn><mspace width=\".24em\"/><mo>⇒</mo><mspace width=\".24em\"/><mi>lokalt</mi><mspace width=\".24em\"/><mi>maximum</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>f</mi><mo>″</mo><mo>(</mo><mn>3</mn><mo>)</mo><mo>&gt;</mo><mn>0</mn><mo>;</mo><mspace width=\".24em\"/><mi>f</mi><mo>(</mo><mn>3</mn><mo>)</mo><mo>=</mo><mn>6</mn><mspace width=\".24em\"/><mo>⇒</mo><mspace width=\".24em\"/><mi>lokalt</mi><mspace width=\".24em\"/><mi>minimum</mi></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Sidans successiva skiss markerar x=0 och y=x med streckade linjer, sätter ut extrempunkterna och ritar sedan de två grenarna. Samma beteckningar används i beräkningen.",
       "kind": "knowledge",
       "blob": "8d0b5f365891f256fa7b2b832a27f636d9cac0b3",
@@ -15712,15 +15643,11 @@
         "bestämd integral",
         "nollställe"
       ],
-      "body": "För f(x)=−2x mellan 1 och 3 ligger grafen under x-axeln. Den bestämda integralen blir därför negativ: ∫₁³−2x dx=[−x²]₁³=−9−(−1)=−8. Geometrisk area är positiv, alltså A=−(−8)=8 areaenheter. Figuren ska visa att integralen är signerad medan arean är storlek.",
+      "body": "För f(x)=−2x mellan 1 och 3 ligger grafen under x-axeln. Den bestämda integralen blir därför negativ: ∫₁³−2x dx=[−x²]₁³=−9−(−1)=−8. Geometrisk area är positiv, alltså A=−(−8)=8 areaenheter. Figuren ska visa att integralen är signerad medan arean är storlek.\n\nBeräkningssteg:\nSteg 1: ∫ ₁ ³ (− 2 x) dx = [ − x^{2} ] ₁ ³\nSteg 2: = − 9 − (− 1) = − 8\nSteg 3: A = − (− 8) = 8 areaenheter",
       "exercise": "Beräkna integralen och den geometriska arean mellan y=−2x och x-axeln från x=1 till x=3.",
       "hint": "Beräkna först integralen med hakparentes. Titta sedan på vilken sida om x-axeln grafen ligger.",
       "motivation": "Integralen summerar positiva bidrag ovanför och negativa under x-axeln. Area adderar delarnas storlek och är aldrig negativ.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>∫</mo><mo>₁</mo><mo>³</mo><mo>(</mo><mo>−</mo><mn>2</mn><mi>x</mi><mo>)</mo><mspace width=\".24em\"/><mi>dx</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mo>[</mo><mo>−</mo><msup><mi>x</mi><mtext>2</mtext></msup><mo>]</mo><mo>₁</mo><mo>³</mo></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>=</mo><mspace width=\".24em\"/><mo>−</mo><mn>9</mn><mspace width=\".24em\"/><mo>−</mo><mspace width=\".24em\"/><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mo>−</mo><mn>8</mn></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>A</mi><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mo>−</mo><mo>(</mo><mo>−</mo><mn>8</mn><mo>)</mo><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mn>8</mn><mspace width=\".24em\"/><mi>areaenheter</mi></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Figuren visar y=−2x under x-axeln från 1 till 3. Skuggningen ligger under axeln, integralen ger −8 och arean anges som 8.",
       "kind": "knowledge",
       "blob": "f69001ef2a362dfaf53af5ba9be72996740e42e0",
@@ -15742,16 +15669,11 @@
         "integrationsgräns",
         "kurvskärning"
       ],
-      "body": "På intervallet 0≤x≤2 ligger f(x)=x²+1 ovanför g(x)=−x. En lodrät remsas höjd är övre minus undre: f−g=(x²+1)−(−x)=x²+x+1. Integrera höjden: A=∫₀²(x²+x+1)dx=20/3. Om kurvor byter plats måste intervallet delas där de möts.",
+      "body": "På intervallet 0≤x≤2 ligger f(x)=x²+1 ovanför g(x)=−x. En lodrät remsas höjd är övre minus undre: f−g=(x²+1)−(−x)=x²+x+1. Integrera höjden: A=∫₀²(x²+x+1)dx=20/3. Om kurvor byter plats måste intervallet delas där de möts.\n\nBeräkningssteg:\nSteg 1: f − g = (x^{2} + 1) − (− x) = x^{2} + x + 1\nSteg 2: A = ∫ ₀ ² (x^{2} + x + 1) dx\nSteg 3: = [ x^{3} / 3 + x^{2} / 2 + x ] ₀ ²\nSteg 4: = (8 / 3 + 2 + 2) − 0 = 20 / 3",
       "exercise": "Bestäm arean mellan f=x²+1, g=−x och x=0 samt x=2.",
       "hint": "Markera vilken kurva ligger över. Sätt parentes runt hela undre funktionen, särskilt när den redan är negativ.",
       "motivation": "En lodrät remsa har höjd f(x)−g(x). Summering av remsornas areor ger integralen; den geometriska arean blir positiv.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>f</mi><mo>−</mo><mi>g</mi><mo>=</mo><mo>(</mo><msup><mi>x</mi><mtext>2</mtext></msup><mo>+</mo><mn>1</mn><mo>)</mo><mo>−</mo><mo>(</mo><mo>−</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mtext>2</mtext></msup><mo>+</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>A</mi><mo>=</mo><mo>∫</mo><mo>₀</mo><mo>²</mo><mo>(</mo><msup><mi>x</mi><mtext>2</mtext></msup><mo>+</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo><mspace width=\".24em\"/><mi>dx</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>=</mo><mo>[</mo><msup><mi>x</mi><mtext>3</mtext></msup><mo>/</mo><mn>3</mn><mo>+</mo><msup><mi>x</mi><mtext>2</mtext></msup><mo>/</mo><mn>2</mn><mo>+</mo><mi>x</mi><mo>]</mo><mo>₀</mo><mo>²</mo></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>=</mo><mo>(</mo><mn>8</mn><mo>/</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>)</mo><mo>−</mo><mn>0</mn><mo>=</mo><mn>20</mn><mo>/</mo><mn>3</mn></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Två kurvor ritas i samma axelskala och området mellan dem skuggas. En lodrät remsa är märkt f(x)−g(x), samma ordning som i uträkningen.",
       "kind": "knowledge",
       "blob": "f36a853e5ba5ac1ea73cab78af71b4f477de779b",
@@ -15773,16 +15695,11 @@
         "integralberäkning",
         "uppskattning"
       ],
-      "body": "För f(x)=1+x² på [0,2] ger två mittpunktsrektanglar bredden Δx=1 och mittpunkterna 0,5 och 1,5. Uppskattningen blir 1·f(0,5)+1·f(1,5)=1,25+3,25=4,5. Exakt värde är [x+x³/3]₀²=14/3≈4,67. Fler rektanglar förbättrar uppskattningen; primitiv funktion ger det exakta värdet.",
+      "body": "För f(x)=1+x² på [0,2] ger två mittpunktsrektanglar bredden Δx=1 och mittpunkterna 0,5 och 1,5. Uppskattningen blir 1·f(0,5)+1·f(1,5)=1,25+3,25=4,5. Exakt värde är [x+x³/3]₀²=14/3≈4,67. Fler rektanglar förbättrar uppskattningen; primitiv funktion ger det exakta värdet.\n\nBeräkningssteg:\nSteg 1: Δx = 2 / 2 = 1\nSteg 2: S ≈ 1 · f (0,5) + 1 · f (1,5) = 1,25 + 3,25 = 4,5\nSteg 3: ∫ ₀ ² (1 + x^{2}) dx = [ x + x^{3} / 3 ] ₀ ²\nSteg 4: = 2 + 8 / 3 = 14 / 3 ≈ 4,67",
       "exercise": "Jämför två mittpunktsrektanglar med det exakta värdet av ∫₀²(1+x²)dx.",
       "hint": "Räkna först ut Δx och mittpunkten i varje delintervall. Separera sedan uppskattningen från den exakta integralberäkningen.",
       "motivation": "En rektangel summerar en lokal höjd gånger bredd. Integralen är gränsvärdet av sådana summor och kan beräknas exakt med en primitiv funktion.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>Δx</mi><mo>=</mo><mn>2</mn><mo>/</mo><mn>2</mn><mo>=</mo><mn>1</mn></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>S</mi><mo>≈</mo><mn>1</mn><mo>·</mo><mi>f</mi><mo>(</mo><mn>0,5</mn><mo>)</mo><mo>+</mo><mn>1</mn><mo>·</mo><mi>f</mi><mo>(</mo><mn>1,5</mn><mo>)</mo><mo>=</mo><mn>1,25</mn><mo>+</mo><mn>3,25</mn><mo>=</mo><mn>4,5</mn></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>∫</mo><mo>₀</mo><mo>²</mo><mo>(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mtext>2</mtext></msup><mo>)</mo><mi>dx</mi><mo>=</mo><mo>[</mo><mi>x</mi><mo>+</mo><msup><mi>x</mi><mtext>3</mtext></msup><mo>/</mo><mn>3</mn><mo>]</mo><mo>₀</mo><mo>²</mo></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>=</mo><mn>2</mn><mo>+</mo><mn>8</mn><mo>/</mo><mn>3</mn><mo>=</mo><mn>14</mn><mo>/</mo><mn>3</mn><mo>≈</mo><mn>4,67</mn></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Den publicerade figuren visar rektanglar med höjd från delintervallets mittpunkt. Håll rektangeluppskattningen och det exakta integralsvaret visuellt åtskilda.",
       "kind": "knowledge",
       "blob": "66c20360e4dbd3e8df29571bdebab480649eb99e",
@@ -15805,16 +15722,11 @@
         "startvärde",
         "enhet"
       ],
-      "body": "I tanken finns 7 liter från början och inflödet är r(t)=2+t liter per sekund. Efter en sekund har inflödet tillfört ∫₀¹(2+t)dt=[2t+t²/2]₀¹=2,5 liter. Lägg till startvärdet: V(1)=7+2,5=9,5 liter. Enheten blir (liter/sekund)·sekund=liter.",
+      "body": "I tanken finns 7 liter från början och inflödet är r(t)=2+t liter per sekund. Efter en sekund har inflödet tillfört ∫₀¹(2+t)dt=[2t+t²/2]₀¹=2,5 liter. Lägg till startvärdet: V(1)=7+2,5=9,5 liter. Enheten blir (liter/sekund)·sekund=liter.\n\nBeräkningssteg:\nSteg 1: r (t) = 2 + t L / s\nSteg 2: ΔV = ∫ ₀ ¹ (2 + t) dt = [ 2 t + t^{2} / 2 ] ₀ ¹\nSteg 3: = 2 + 1 / 2 = 2,5 L\nSteg 4: V (1) = 7 + 2,5 = 9,5 L",
       "exercise": "Beräkna påfylld volym efter en sekund och tankens totala volym när den startade med 7 liter.",
       "hint": "Integralen ger förändringen under tidsintervallet. Lägg inte till startvolymen förrän förändringen är beräknad.",
       "motivation": "Om F′ är förändringshastighet gäller F(b)=F(a)+∫ₐᵇF′. Integralen ger förändringen, medan startvärdet ger totalvärdet.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>r</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>2</mn><mo>+</mo><mi>t</mi><mspace width=\".24em\"/><mi>L</mi><mo>/</mo><mi>s</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>ΔV</mi><mo>=</mo><mo>∫</mo><mo>₀</mo><mo>¹</mo><mo>(</mo><mn>2</mn><mo>+</mo><mi>t</mi><mo>)</mo><mi>dt</mi><mo>=</mo><mo>[</mo><mn>2</mn><mi>t</mi><mo>+</mo><msup><mi>t</mi><mtext>2</mtext></msup><mo>/</mo><mn>2</mn><mo>]</mo><mo>₀</mo><mo>¹</mo></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>=</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>/</mo><mn>2</mn><mo>=</mo><mn>2,5</mn><mspace width=\".24em\"/><mi>L</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>V</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>7</mn><mo>+</mo><mn>2,5</mn><mo>=</mo><mn>9,5</mn><mspace width=\".24em\"/><mi>L</mi></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Flödesgrafens area visar tillförd volym. Startvolymen står bredvid området och adderas först efter att inflödet integrerats.",
       "kind": "knowledge",
       "blob": "0e7c78257e335c3b2f759c89a4d22e02b67c607f",
@@ -15836,16 +15748,11 @@
         "derivata",
         "graf"
       ],
-      "body": "En primitiv funktion F till f uppfyller F′=f. För f(x)=4x får du F(x)=2x²+C eftersom (2x²+C)′=4x. Med C=0 är F(1)=2 och tangentens lutning där är 4. Om C ändras till 2 flyttas hela grafen två enheter upp, men derivatan och tangentlutningen ändras inte.",
+      "body": "En primitiv funktion F till f uppfyller F′=f. För f(x)=4x får du F(x)=2x²+C eftersom (2x²+C)′=4x. Med C=0 är F(1)=2 och tangentens lutning där är 4. Om C ändras till 2 flyttas hela grafen två enheter upp, men derivatan och tangentlutningen ändras inte.\n\nBeräkningssteg:\nSteg 1: F (x) = 2 x^{2} + C\nSteg 2: F ′ (x) = 4 x\nSteg 3: C = 0: F (1) = 2, F ′ (1) = 4\nSteg 4: C = 2: F (1) = 4, F ′ (1) = 4",
       "exercise": "Beskriv vad som ändras och vad som inte ändras när C går från 0 till 2 i F(x)=2x²+C.",
       "hint": "Derivera först hela F. Sätt därefter in x=1 i funktionsvärdet och jämför C=0 med C=2.",
       "motivation": "Konstanten försvinner vid derivering. Den väljer en graf i familjen av primitiva funktioner men ändrar inte lutningen.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><msup><mi>x</mi><mtext>2</mtext></msup><mo>+</mo><mi>C</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>F</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>4</mn><mi>x</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>C</mi><mo>=</mo><mn>0</mn><mo>:</mo><mspace width=\".24em\"/><mi>F</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>2,</mn><mspace width=\".24em\"/><mi>F</mi><mo>′</mo><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>4</mn></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>C</mi><mo>=</mo><mn>2</mn><mo>:</mo><mspace width=\".24em\"/><mi>F</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>4,</mn><mspace width=\".24em\"/><mi>F</mi><mo>′</mo><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>4</mn></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Figuren visar samma parabel för olika C och samma tangentlutning vid x=1. Endast höjdläget ändras.",
       "kind": "knowledge",
       "blob": "e7eb42a9b66d2c772b3c2b4f217921e856fc42a8",
@@ -15868,16 +15775,11 @@
         "integral",
         "x-axeln"
       ],
-      "body": "Vid rotation kring x-axeln blir varje tvärsnitt en cirkelskiva. För profilen f(x)=3−x vid x₀=1 är radien r=f(1)=2 och tvärsnittsarean A(1)=π·2²=4π. Volymen fås genom att integrera skivornas area längs rotationsaxeln: V=∫A(x)dx. Radie och tjocklek ska hämtas ur samma figur.",
+      "body": "Vid rotation kring x-axeln blir varje tvärsnitt en cirkelskiva. För profilen f(x)=3−x vid x₀=1 är radien r=f(1)=2 och tvärsnittsarean A(1)=π·2²=4π. Volymen fås genom att integrera skivornas area längs rotationsaxeln: V=∫A(x)dx. Radie och tjocklek ska hämtas ur samma figur.\n\nBeräkningssteg:\nSteg 1: r = f (1) = 3 − 1 = 2\nSteg 2: A (1) = πr^{2} = π · 2^{2} = 4 π\nSteg 3: A (x) = π (3 − x) ²\nSteg 4: V = ∫ ₐᵇA (x) dx",
       "exercise": "För profilen f(x)=3−x, hitta skivans radie och area vid x₀=1 och skriv volymintegrandens storhet.",
       "hint": "Börja med avståndet från rotationsaxeln till profilen. Kvadrera radien i πr² innan du integrerar.",
       "motivation": "En tunn skiva har ungefär volym A(x₀)Δx. När skivorna summeras över hela intervallet blir gränsvärdet volymintegralen.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>r</mi><mo>=</mo><mi>f</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>3</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>A</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><msup><mi>πr</mi><mtext>2</mtext></msup><mo>=</mo><mi>π</mi><mo>·</mo><msup><mn>2</mn><mtext>2</mtext></msup><mo>=</mo><mn>4</mn><mi>π</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>π</mi><mo>(</mo><mn>3</mn><mo>−</mo><mi>x</mi><mo>)</mo><mo>²</mo></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>V</mi><mo>=</mo><mo>∫</mo><mi>ₐᵇA</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>dx</mi></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Sidans färgade skiva är vinkelrät mot rotationsaxeln. Radien går från axeln till kurvprofilen; areaformeln står intill skivan.",
       "kind": "knowledge",
       "blob": "cd2c5121ad56372fcd110a2f9ca4cfbeca32cc41",
@@ -15900,16 +15802,11 @@
         "normalfördelning",
         "komplement"
       ],
-      "body": "För f(x)=(4−x)/8 på 0≤x≤4 är hela grafen en triangel med area 1, vilket kontrollerar att detta är en täthet. Sannolikheten att 1≤X≤3 är arean under kurvan i det intervallet: ∫₁³(4−x)/8 dx=0,5. För en kontinuerlig variabel är sannolikheten för ett enskilt värde noll; sannolikhet gäller intervallarea.",
+      "body": "För f(x)=(4−x)/8 på 0≤x≤4 är hela grafen en triangel med area 1, vilket kontrollerar att detta är en täthet. Sannolikheten att 1≤X≤3 är arean under kurvan i det intervallet: ∫₁³(4−x)/8 dx=0,5. För en kontinuerlig variabel är sannolikheten för ett enskilt värde noll; sannolikhet gäller intervallarea.\n\nBeräkningssteg:\nSteg 1: ∫ ₀ ⁴ (4 − x) / 8 dx = [ x / 2 − x^{2} / 16 ] ₀ ⁴\nSteg 2: = 2 − 1 = 1\nSteg 3: P (1 ≤ X ≤ 3) = ∫ ₁ ³ (4 − x) / 8 dx\nSteg 4: = [ x / 2 − x^{2} / 16 ] ₁ ³ = 0,5",
       "exercise": "Kontrollera totalarean och beräkna P(1≤X≤3) för den linjära tätheten.",
       "hint": "Integrera först med rätt gränser. Hela täthetskurvan måste ha area 1, men intervallets sannolikhet behöver inte vara 1.",
       "motivation": "En täthetsfunktion är inte sannolikheten vid en punkt. Integralen av tätheten över ett intervall är sannolikheten att utfallet hamnar där.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>∫</mo><mo>₀</mo><mo>⁴</mo><mo>(</mo><mn>4</mn><mo>−</mo><mi>x</mi><mo>)</mo><mo>/</mo><mn>8</mn><mspace width=\".24em\"/><mi>dx</mi><mo>=</mo><mo>[</mo><mi>x</mi><mo>/</mo><mn>2</mn><mo>−</mo><msup><mi>x</mi><mtext>2</mtext></msup><mo>/</mo><mn>16</mn><mo>]</mo><mo>₀</mo><mo>⁴</mo></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>=</mo><mn>2</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>P</mi><mo>(</mo><mn>1</mn><mo>≤</mo><mi>X</mi><mo>≤</mo><mn>3</mn><mo>)</mo><mo>=</mo><mo>∫</mo><mo>₁</mo><mo>³</mo><mo>(</mo><mn>4</mn><mo>−</mo><mi>x</mi><mo>)</mo><mo>/</mo><mn>8</mn><mspace width=\".24em\"/><mi>dx</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>=</mo><mo>[</mo><mi>x</mi><mo>/</mo><mn>2</mn><mo>−</mo><msup><mi>x</mi><mtext>2</mtext></msup><mo>/</mo><mn>16</mn><mo>]</mo><mo>₁</mo><mo>³</mo><mo>=</mo><mn>0,5</mn></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Triangelns hela skuggade area är 1. En andra markering isolerar intervallet från 1 till 3; den delarean, inte kurvhöjden, är sannolikheten.",
       "kind": "knowledge",
       "blob": "b636404ab45aed808def80aee5b17982a21daaf6",
@@ -15931,16 +15828,11 @@
         "standardform",
         "multiplikation"
       ],
-      "body": "Den nya regeln är i²=−1. För x²=−9 får du x=±3i, eftersom (±3i)²=9i²=−9. Vid multiplikation utvecklar du alla produkter först och ersätter sedan i² med −1. Då kan svaret skrivas på standardformen a+bi.",
+      "body": "Den nya regeln är i²=−1. För x²=−9 får du x=±3i, eftersom (±3i)²=9i²=−9. Vid multiplikation utvecklar du alla produkter först och ersätter sedan i² med −1. Då kan svaret skrivas på standardformen a+bi.\n\nBeräkningssteg:\nSteg 1: x^{2} = − 9\nSteg 2: x = ± 3 i\nSteg 3: (3 i) ² = 9 i^{2} = 9 · (− 1) = − 9\nSteg 4: (− 3 i) ² = 9 i^{2} = − 9",
       "exercise": "Lös x²=−9 och kontrollera båda lösningarna genom kvadrering.",
       "hint": "Ta roten ur 9 och inför i; kontrollera sedan genom att multiplicera varje kandidat med sig själv.",
       "motivation": "i gör att en negativ reell kvadrat kan uttryckas. Vanliga distributiva regler gäller fortfarande; det är ersättningen i²=−1 som ändrar slutformen.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msup><mi>x</mi><mtext>2</mtext></msup><mo>=</mo><mo>−</mo><mn>9</mn></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>x</mi><mo>=</mo><mo>±</mo><mn>3</mn><mi>i</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>(</mo><mn>3</mn><mi>i</mi><mo>)</mo><mo>²</mo><mo>=</mo><mn>9</mn><msup><mi>i</mi><mtext>2</mtext></msup><mo>=</mo><mn>9</mn><mo>·</mo><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>9</mn></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>(</mo><mo>−</mo><mn>3</mn><mi>i</mi><mo>)</mo><mo>²</mo><mo>=</mo><mn>9</mn><msup><mi>i</mi><mtext>2</mtext></msup><mo>=</mo><mo>−</mo><mn>9</mn></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Övningen börjar med en reell ekvation som saknar lösning och visar sedan hur den komplexa talraden löser den. Här räcker den algebraiska kontrollen; ingen separat geometrisk figur behövs.",
       "kind": "knowledge",
       "blob": "457886688fc8f25835189ae3b38ff850ab7ce729",
@@ -15963,16 +15855,11 @@
         "addition",
         "subtraktion"
       ],
-      "body": "Sätt u=3+i och z=1+4i. Lägg realdelarna och imaginärdelarna var för sig: u+z=(3+1)+(1+4)i=4+5i, alltså punkten (4,5). För differensen byter z riktning: u−z=(3−1)+(1−4)i=2−3i. Figurens pilar ska använda samma längdskala på båda axlarna.",
+      "body": "Sätt u=3+i och z=1+4i. Lägg realdelarna och imaginärdelarna var för sig: u+z=(3+1)+(1+4)i=4+5i, alltså punkten (4,5). För differensen byter z riktning: u−z=(3−1)+(1−4)i=2−3i. Figurens pilar ska använda samma längdskala på båda axlarna.\n\nBeräkningssteg:\nSteg 1: u + z = (3 + i) + (1 + 4 i)\nSteg 2: = (3 + 1) + (1 + 4) i = 4 + 5 i\nSteg 3: u − z = (3 + i) − (1 + 4 i)\nSteg 4: = (3 − 1) + (1 − 4) i = 2 − 3 i",
       "exercise": "Räkna u+z och u−z för u=3+i, z=1+4i och visa hur resultaten hamnar i talplanet.",
       "hint": "Rita först båda positionsvektorerna. För subtraktion ritar du −z, med samma längd men motsatt riktning.",
       "motivation": "Komplex addition är koordinatvis vektoraddition. Skillnaden är summan av u och den motsatta vektorn −z.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>u</mi><mo>+</mo><mi>z</mi><mo>=</mo><mo>(</mo><mn>3</mn><mo>+</mo><mi>i</mi><mo>)</mo><mo>+</mo><mo>(</mo><mn>1</mn><mo>+</mo><mn>4</mn><mi>i</mi><mo>)</mo></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>=</mo><mo>(</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo>)</mo><mo>+</mo><mo>(</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo>)</mo><mi>i</mi><mo>=</mo><mn>4</mn><mo>+</mo><mn>5</mn><mi>i</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>u</mi><mo>−</mo><mi>z</mi><mo>=</mo><mo>(</mo><mn>3</mn><mo>+</mo><mi>i</mi><mo>)</mo><mo>−</mo><mo>(</mo><mn>1</mn><mo>+</mo><mn>4</mn><mi>i</mi><mo>)</mo></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>=</mo><mo>(</mo><mn>3</mn><mo>−</mo><mn>1</mn><mo>)</mo><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mn>4</mn><mo>)</mo><mi>i</mi><mo>=</mo><mn>2</mn><mo>−</mo><mn>3</mn><mi>i</mi></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Talplansfiguren visar först den ena pilen, sedan en flyttad kopia av den andra och därefter resultanten till (4,5). Subtraktion visas genom att vända z.",
       "kind": "knowledge",
       "blob": "e749839f49e64fb9b7118393d5474b0fb644a751",
@@ -15994,16 +15881,11 @@
         "i²",
         "rektangulär form"
       ],
-      "body": "För (2+i)/(1+i) multiplicerar du hela kvoten med konjugatet 1−i delat med sig självt. Nämnaren blir 1−i²=2. Täljaren blir 2−2i+i−i²=3−i. Alltså är kvoten 3/2−(1/2)i. Kontrollera genom att multiplicera tillbaka med 1+i.",
+      "body": "För (2+i)/(1+i) multiplicerar du hela kvoten med konjugatet 1−i delat med sig självt. Nämnaren blir 1−i²=2. Täljaren blir 2−2i+i−i²=3−i. Alltså är kvoten 3/2−(1/2)i. Kontrollera genom att multiplicera tillbaka med 1+i.\n\nBeräkningssteg:\nSteg 1: (2 + i) / (1 + i) · (1 − i) / (1 − i) = ((2 + i) (1 − i)) / ((1 + i) (1 − i))\nSteg 2: (1 + i) (1 − i) = 1 − i^{2} = 2\nSteg 3: (2 + i) (1 − i) = 2 − 2 i + i − i^{2} = 3 − i\nSteg 4: (2 + i) / (1 + i) = (3 − i) / 2 = 3 / 2 − (1 / 2) i",
       "exercise": "Förenkla (2+i)/(1+i) till a+bi och kontrollera resultatet genom multiplikation tillbaka.",
       "hint": "Välj konjugatet till nämnaren. Multiplicera både täljare och nämnare; samla fyra produkter innan du använder i²=−1.",
       "motivation": "Konjugatparets produkt är a²+b². Det är reellt och positivt när nämnaren inte är noll, vilket gör divisionen möjlig i standardform.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mi>i</mi><mo>)</mo><mo>/</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo><mspace width=\".24em\"/><mo>·</mo><mspace width=\".24em\"/><mo>(</mo><mn>1</mn><mo>−</mo><mi>i</mi><mo>)</mo><mo>/</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>i</mi><mo>)</mo><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><mo>(</mo><mo>(</mo><mn>2</mn><mo>+</mo><mi>i</mi><mo>)</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>i</mi><mo>)</mo><mo>)</mo><mo>/</mo><mo>(</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>i</mi><mo>)</mo><mo>)</mo></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>i</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>i</mi><mtext>2</mtext></msup><mo>=</mo><mn>2</mn></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mi>i</mi><mo>)</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>i</mi><mo>)</mo><mo>=</mo><mn>2</mn><mo>−</mo><mn>2</mn><mi>i</mi><mo>+</mo><mi>i</mi><mo>−</mo><msup><mi>i</mi><mtext>2</mtext></msup><mo>=</mo><mn>3</mn><mo>−</mo><mi>i</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mi>i</mi><mo>)</mo><mo>/</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>3</mn><mo>−</mo><mi>i</mi><mo>)</mo><mo>/</mo><mn>2</mn><mo>=</mo><mn>3</mn><mo>/</mo><mn>2</mn><mo>−</mo><mo>(</mo><mn>1</mn><mo>/</mo><mn>2</mn><mo>)</mo><mi>i</mi></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Den matematiska uppställningen visar att konjugatet multipliceras både i täljare och nämnare. Den reella nämnaren gör slutresultatet lätt att kontrollera.",
       "kind": "knowledge",
       "blob": "cf35565f5e17ccafd41dc3f476909b2926116a33",
@@ -16026,16 +15908,11 @@
         "kvadrant",
         "talplan"
       ],
-      "body": "För z=−2−2i ligger punkten i tredje kvadranten. Absolutbeloppet är r=√((-2)²+(-2)²)=2√2. Referensvinkeln är 45°, men riktningen måste placeras i tredje kvadranten: v=225°. Därför z=2√2(cos225°+i sin225°)=−2−2i.",
+      "body": "För z=−2−2i ligger punkten i tredje kvadranten. Absolutbeloppet är r=√((-2)²+(-2)²)=2√2. Referensvinkeln är 45°, men riktningen måste placeras i tredje kvadranten: v=225°. Därför z=2√2(cos225°+i sin225°)=−2−2i.\n\nBeräkningssteg:\nSteg 1: r = √ ((- 2) ² + (- 2) ²) = 2 √ 2\nSteg 2: tan v = (− 2) / (− 2) = 1; punkten är i tredje kvadranten\nSteg 3: v = 225 °\nSteg 4: z = 2 √ 2 (cos225 ° + i sin225 °) = − 2 − 2 i",
       "exercise": "Skriv z=−2−2i på polär form med argument mellan 0° och 360° och kontrollera koordinaterna.",
       "hint": "Beräkna först r med Pythagoras. Bestäm sedan kvadranten från tecknen innan du väljer argument.",
       "motivation": "Absolutbelopp ger avståndet från origo; argumentet ger riktningen. Tillbakaomvandling med r cos v och r sin v kontrollerar båda koordinaterna.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>r</mi><mo>=</mo><mo>√</mo><mo>(</mo><mo>(</mo><mo>-</mo><mn>2</mn><mo>)</mo><mo>²</mo><mo>+</mo><mo>(</mo><mo>-</mo><mn>2</mn><mo>)</mo><mo>²</mo><mo>)</mo><mo>=</mo><mn>2</mn><mo>√</mo><mn>2</mn></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>tan</mi><mspace width=\".24em\"/><mi>v</mi><mo>=</mo><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo><mo>/</mo><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>1</mn><mo>;</mo><mspace width=\".24em\"/><mi>punkten</mi><mspace width=\".24em\"/><mi>är</mi><mspace width=\".24em\"/><mi>i</mi><mspace width=\".24em\"/><mi>tredje</mi><mspace width=\".24em\"/><mi>kvadranten</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>v</mi><mo>=</mo><mn>225</mn><mo>°</mo></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>z</mi><mo>=</mo><mn>2</mn><mo>√</mo><mn>2</mn><mo>(</mo><mi>cos225</mi><mo>°</mo><mo>+</mo><mi>i</mi><mspace width=\".24em\"/><mi>sin225</mi><mo>°</mo><mo>)</mo><mo>=</mo><mo>−</mo><mn>2</mn><mo>−</mo><mn>2</mn><mi>i</mi></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Talplansfiguren placerar punkten i tredje kvadranten med lika stora negativa koordinater. Radien är diagonal och riktningen mäts moturs från positiva realaxeln.",
       "kind": "knowledge",
       "blob": "bd3a27b27863c670ea3dbc2c6a16fd7b593b67f1",
@@ -16057,16 +15934,11 @@
         "Uranus",
         "centripetalkraft"
       ],
-      "body": "Runt samma sol är T²/r³ konstant. Jordens omloppstid och banradie sätts till 1 år respektive 1 AU. Uranus bana är ungefär 19 gånger större. Sätt T_U=αT_J och r_U=19r_J i Keplers tredje lag: 1=α²/19³, alltså α=√(19³)≈82,8. Ett Uranusår är cirka 82,8 jordår. Gravitationen pekar mot centrum medan banfarten är tangent.",
+      "body": "Runt samma sol är T²/r³ konstant. Jordens omloppstid och banradie sätts till 1 år respektive 1 AU. Uranus bana är ungefär 19 gånger större. Sätt T_U=αT_J och r_U=19r_J i Keplers tredje lag: 1=α²/19³, alltså α=√(19³)≈82,8. Ett Uranusår är cirka 82,8 jordår. Gravitationen pekar mot centrum medan banfarten är tangent.\n\nBeräkningssteg:\nSteg 1: T_{J}^{2} / r_{J}^{3} = T_{U}^{2} / r_{U}^{3}\nSteg 2: T_{U} = αT_{J}; r_{U} = 19 r_{J}\nSteg 3: 1 = α^{2} / 19^{3} ⇒ α^{2} = 19^{3}\nSteg 4: α = √ (19^{3}) ≈ 82,8 år",
       "exercise": "Beräkna Uranus omloppstid när dess banradie är 19 gånger jordens runt samma sol.",
       "hint": "Sätt upp kvoten T²/r³ för båda planeterna. Sätt Uranus tid till α jordår och förkorta jordens storheter.",
       "motivation": "Keplers tredje lag jämför omloppstider runt samma centralkropp. Diagrammet ska visa att större bana ger längre omloppstid, inte en linjär skalfaktor.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msup><msub><mi>T</mi><mtext>J</mtext></msub><mtext>2</mtext></msup><mo>/</mo><msup><msub><mi>r</mi><mtext>J</mtext></msub><mtext>3</mtext></msup><mspace width=\".24em\"/><mo>=</mo><mspace width=\".24em\"/><msup><msub><mi>T</mi><mtext>U</mtext></msub><mtext>2</mtext></msup><mo>/</mo><msup><msub><mi>r</mi><mtext>U</mtext></msub><mtext>3</mtext></msup></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>T</mi><mtext>U</mtext></msub><mo>=</mo><msub><mi>αT</mi><mtext>J</mtext></msub><mo>;</mo><mspace width=\".24em\"/><msub><mi>r</mi><mtext>U</mtext></msub><mo>=</mo><mn>19</mn><msub><mi>r</mi><mtext>J</mtext></msub></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mn>1</mn><mo>=</mo><msup><mi>α</mi><mtext>2</mtext></msup><mo>/</mo><msup><mn>19</mn><mtext>3</mtext></msup><mspace width=\".24em\"/><mo>⇒</mo><mspace width=\".24em\"/><msup><mi>α</mi><mtext>2</mtext></msup><mo>=</mo><msup><mn>19</mn><mtext>3</mtext></msup></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>α</mi><mo>=</mo><mo>√</mo><mo>(</mo><msup><mn>19</mn><mtext>3</mtext></msup><mo>)</mo><mo>≈</mo><mn>82,8</mn><mspace width=\".24em\"/><mi>år</mi></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Sidans solsystemsskiss mäter båda radierna från solen och anger att den är schematisk. Jafla jämför T²/r³, inte bara avstånden.",
       "kind": "knowledge",
       "blob": "0273c74b8c1a7eebab3b009e58f0815f28c9587d",
@@ -16088,17 +15960,11 @@
         "Jupiters massa",
         "omloppstid"
       ],
-      "body": "Gravitationen mellan Jupiter och Ganymedes ger centripetalkraften. När månens massa förkortas får du M=4π²r³/(GT²). Omvandla först T=7,15 dygn till 617 760 s och r=1,07·10⁶ km till 1,07·10⁹ m. Insättning ger M≈1,9·10²⁷ kg. Runda inte mellanleden före slutet.",
+      "body": "Gravitationen mellan Jupiter och Ganymedes ger centripetalkraften. När månens massa förkortas får du M=4π²r³/(GT²). Omvandla först T=7,15 dygn till 617 760 s och r=1,07·10⁶ km till 1,07·10⁹ m. Insättning ger M≈1,9·10²⁷ kg. Runda inte mellanleden före slutet.\n\nBeräkningssteg:\nSteg 1: F_{g} = F_{c}\nSteg 2: GMm / r^{2} = 4 π^{2} mr / T^{2}\nSteg 3: M = 4 π^{2} r^{3} / (GT^{2})\nSteg 4: T = 7,15 · 86 400 = 617 760 s; r = 1,07 · 10^{9} m\nSteg 5: M ≈ 1,9 · 10^{27} kg",
       "exercise": "Bestäm Jupiters massa från Ganymedes omloppstid 7,15 dygn och banradie 1,07·10⁶ km.",
       "hint": "Skriv först F_g=F_c. Förkorta Ganymedes massa, gör sedan båda enhetsomvandlingarna innan du sätter in.",
       "motivation": "Massan kommer ur banans krökning och omloppstid. Figuren visar radien från Jupiters centrum, inte från dess yta.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>F</mi><mtext>g</mtext></msub><mo>=</mo><msub><mi>F</mi><mtext>c</mtext></msub></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>GMm</mi><mo>/</mo><msup><mi>r</mi><mtext>2</mtext></msup><mo>=</mo><mn>4</mn><msup><mi>π</mi><mtext>2</mtext></msup><mi>mr</mi><mo>/</mo><msup><mi>T</mi><mtext>2</mtext></msup></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>M</mi><mo>=</mo><mn>4</mn><msup><mi>π</mi><mtext>2</mtext></msup><msup><mi>r</mi><mtext>3</mtext></msup><mo>/</mo><mo>(</mo><msup><mi>GT</mi><mtext>2</mtext></msup><mo>)</mo></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>T</mi><mo>=</mo><mn>7,15</mn><mo>·</mo><mn>86</mn><mspace width=\".24em\"/><mn>400</mn><mo>=</mo><mn>617</mn><mspace width=\".24em\"/><mn>760</mn><mspace width=\".24em\"/><mi>s</mi><mo>;</mo><mspace width=\".24em\"/><mi>r</mi><mo>=</mo><mn>1,07</mn><mo>·</mo><msup><mn>10</mn><mtext>9</mtext></msup><mspace width=\".24em\"/><mi>m</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>M</mi><mo>≈</mo><mn>1,9</mn><mo>·</mo><msup><mn>10</mn><mtext>27</mtext></msup><mspace width=\".24em\"/><mi>kg</mi></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Den schematiska figuren visar Ganymedes cirkelbana och r mätt från Jupiters centrum. Den numeriska kontrollen använder sekunder, meter och SI-värdet på G.",
       "kind": "knowledge",
       "blob": "9f3ddb7737cd46ae406c5a711592808bff370827",
@@ -16121,17 +15987,11 @@
         "x-led",
         "y-led"
       ],
-      "body": "För v₀=4,81 m/s och α=60° blir v₀x=2,405 m/s och v₀y≈4,166 m/s. Vid samma start- och sluthöjd löser du y-rörelsen först: 0=v₀y·t−gt²/2=t(v₀y−gt/2). Förutom t=0 fås t≈0,848 s. Använd samma tid i x-led: sₓ=v₀x·t≈2,04 m. Tyngdaccelerationen är fortfarande nedåt vid banans högsta punkt.",
+      "body": "För v₀=4,81 m/s och α=60° blir v₀x=2,405 m/s och v₀y≈4,166 m/s. Vid samma start- och sluthöjd löser du y-rörelsen först: 0=v₀y·t−gt²/2=t(v₀y−gt/2). Förutom t=0 fås t≈0,848 s. Använd samma tid i x-led: sₓ=v₀x·t≈2,04 m. Tyngdaccelerationen är fortfarande nedåt vid banans högsta punkt.\n\nBeräkningssteg:\nSteg 1: v_{0x} = v_{0} cosα = 4,81 · cos60 ° = 2,405 m / s\nSteg 2: v_{0y} = v_{0} sinα ≈ 4,166 m / s\nSteg 3: 0 = v_{0y} · t − gt^{2} / 2 = t (v_{0y} − gt / 2)\nSteg 4: t = 2 v_{0y} / g ≈ 0,848 s\nSteg 5: s_{x} = v_{0x} · t ≈ 2,405 · 0,848 ≈ 2,04 m",
       "exercise": "Beräkna tiden i luften och horisontella räckvidden för det kast som landar på starthöjden igen.",
       "hint": "Dela v₀ i komponenter. Lös y-ekvationen och välj den andra tiden, då bollen återkommer till starthöjden.",
       "motivation": "Rörelserna i x och y har skilda samband men samma tid. Därför räknar vi tiden i y-led före sträckan i x-led.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>v</mi><mtext>0</mtext></msub><mi>x</mi><mo>=</mo><msub><mi>v</mi><mtext>0</mtext></msub><mi>cosα</mi><mo>=</mo><mn>4,81</mn><mo>·</mo><mi>cos60</mi><mo>°</mo><mo>=</mo><mn>2,405</mn><mspace width=\".24em\"/><mi>m</mi><mo>/</mo><mi>s</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>v</mi><mtext>0</mtext></msub><mi>y</mi><mo>=</mo><msub><mi>v</mi><mtext>0</mtext></msub><mi>sinα</mi><mo>≈</mo><mn>4,166</mn><mspace width=\".24em\"/><mi>m</mi><mo>/</mo><mi>s</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mn>0</mn><mo>=</mo><msub><mi>v</mi><mtext>0</mtext></msub><mi>y</mi><mo>·</mo><mi>t</mi><mo>−</mo><msup><mi>gt</mi><mtext>2</mtext></msup><mo>/</mo><mn>2</mn><mo>=</mo><mi>t</mi><mo>(</mo><msub><mi>v</mi><mtext>0</mtext></msub><mi>y</mi><mo>−</mo><mi>gt</mi><mo>/</mo><mn>2</mn><mo>)</mo></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>t</mi><mo>=</mo><mn>2</mn><msub><mi>v</mi><mtext>0</mtext></msub><mi>y</mi><mo>/</mo><mi>g</mi><mo>≈</mo><mn>0,848</mn><mspace width=\".24em\"/><mi>s</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>s</mi><mtext>x</mtext></msub><mo>=</mo><msub><mi>v</mi><mtext>0</mtext></msub><mi>x</mi><mo>·</mo><mi>t</mi><mo>≈</mo><mn>2,405</mn><mo>·</mo><mn>0,848</mn><mo>≈</mo><mn>2,04</mn><mspace width=\".24em\"/><mi>m</mi></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Figuren visar begynnelsehastigheten som en diagonal pil och komponenterna v₀x och v₀y som kateter. Bana och pilriktningar ska använda samma origo och axlar.",
       "kind": "knowledge",
       "blob": "4e7511fd9a63c5614703b5484c8936f9d78f4163",
@@ -16153,16 +16013,11 @@
         "andragradsekvation",
         "kastbana"
       ],
-      "body": "Öppningen ligger 0,50 m under startpunkten, så s_y=h_öppning−h_start=−0,50 m. Med v₀=4,81 m/s och α=60° fås v₀y≈4,166 m/s och v₀x=2,405 m/s. Lös s_y=v₀y·t−gt²/2; den positiva roten är t≈0,955 s, då bollen är på väg ned genom öppningen. Sedan sₓ=v₀x·t≈2,30 m.",
+      "body": "Öppningen ligger 0,50 m under startpunkten, så s_y=h_öppning−h_start=−0,50 m. Med v₀=4,81 m/s och α=60° fås v₀y≈4,166 m/s och v₀x=2,405 m/s. Lös s_y=v₀y·t−gt²/2; den positiva roten är t≈0,955 s, då bollen är på väg ned genom öppningen. Sedan sₓ=v₀x·t≈2,30 m.\n\nBeräkningssteg:\nSteg 1: s_{y} = h_{öppning} − h_{start} = − 0,50 m\nSteg 2: t^{2} − (2 v_{0y} / g) t + (2 s_{y} / g) = 0\nSteg 3: t = v_{0y} / g + √ ((v_{0y} / g) ² − 2 s_{y} / g) ≈ 0,955 s\nSteg 4: s_{x} = v_{0x} · t ≈ 2,405 · 0,955 ≈ 2,30 m",
       "exercise": "Med öppningen 0,50 m lägre än startpunkten, beräkna tiden till öppningen och var hinken ska stå.",
       "hint": "Sätt höjdskillnaden med tecken från starthöjden till öppningen. Lös andragradsekvationen och välj den positiva tiden.",
       "motivation": "Y-led bestämmer när bollen når öppningens höjd. Den horisontella sträckan måste använda exakt samma tid.",
-      "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>s</mi><mtext>y</mtext></msub><mo>=</mo><msub><mi>h</mi><mtext>öppning</mtext></msub><mo>−</mo><msub><mi>h</mi><mtext>start</mtext></msub><mo>=</mo><mo>−</mo><mn>0,50</mn><mspace width=\".24em\"/><mi>m</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msup><mi>t</mi><mtext>2</mtext></msup><mo>−</mo><mo>(</mo><mn>2</mn><msub><mi>v</mi><mtext>0</mtext></msub><mi>y</mi><mo>/</mo><mi>g</mi><mo>)</mo><mi>t</mi><mo>+</mo><mo>(</mo><mn>2</mn><msub><mi>s</mi><mtext>y</mtext></msub><mo>/</mo><mi>g</mi><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>t</mi><mo>=</mo><msub><mi>v</mi><mtext>0</mtext></msub><mi>y</mi><mo>/</mo><mi>g</mi><mo>+</mo><mo>√</mo><mo>(</mo><mo>(</mo><msub><mi>v</mi><mtext>0</mtext></msub><mi>y</mi><mo>/</mo><mi>g</mi><mo>)</mo><mo>²</mo><mo>−</mo><mn>2</mn><msub><mi>s</mi><mtext>y</mtext></msub><mo>/</mo><mi>g</mi><mo>)</mo><mo>≈</mo><mn>0,955</mn><mspace width=\".24em\"/><mi>s</mi></mrow></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>s</mi><mtext>x</mtext></msub><mo>=</mo><msub><mi>v</mi><mtext>0</mtext></msub><mi>x</mi><mo>·</mo><mi>t</mi><mo>≈</mo><mn>2,405</mn><mo>·</mo><mn>0,955</mn><mo>≈</mo><mn>2,30</mn><mspace width=\".24em\"/><mi>m</mi></mrow></math>"
-      ],
+      "workedMath": [],
       "interpretation": "Sidans sidovy märker starthöjd, öppningens höjdskillnad, kastvinkel och horisontellt avstånd. Rita s_y nedåt som negativt och sₓ åt höger som positivt.",
       "kind": "knowledge",
       "blob": "eefba8fb814777d5dfb0f3063365f6fee88a03c0",
