@@ -237,7 +237,7 @@ window.addEventListener('message',e=>{if(e.source!==frame.contentWindow||e.origi
    const now=performance.now(),elapsed=now-started;
    if(now>=nextRetry){JaflaLessonBridge.navigate(target);nextRetry=now+750}
    if(elapsed<10000){confirm();return}
-   sync();frame.contentWindow.postMessage({type:'j15-guide-nav-failed'},location.origin);
+   sync();console.error('Jafla guide navigation failed',JSON.stringify({target,actual:slides.indexOf(current()),slideCount:slides.length,active:current()?.querySelector('h1,h2,h3')?.textContent?.trim()||null}));frame.contentWindow.postMessage({type:'j15-guide-nav-failed'},location.origin);
   });
   confirm();
  }
