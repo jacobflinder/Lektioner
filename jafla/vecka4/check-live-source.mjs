@@ -92,7 +92,8 @@ try{
     const next=await page.locator('#next').evaluate(el=>({disabled:el.disabled,text:el.textContent.trim()})).catch(()=>null);
     const headings=await panel.locator('.jafla-source-explanation h3').allTextContents().catch(()=>[]);
     const trace=await page.evaluate(()=>window.__jaflaMessageTrace||[]);
-    console.error('Jafla live-source target diagnostic',JSON.stringify({path,target,feedback:await queryResults.textContent().catch(()=>'<no results>'),context:await targetContext.textContent().catch(()=>'<no context>'),active,slides,next,headings,trace}));
+    const pageConsoleErrors=consoleErrors.splice(0);
+    console.error('Jafla live-source target diagnostic',JSON.stringify({path,target,feedback:await queryResults.textContent().catch(()=>'<no results>'),context:await targetContext.textContent().catch(()=>'<no context>'),active,slides,next,headings,trace,pageConsoleErrors}));
     throw error;
    }
    const explanation=panel.locator('.jafla-source-explanation');const shown=await explanation.textContent();
