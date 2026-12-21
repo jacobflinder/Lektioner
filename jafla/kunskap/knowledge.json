@@ -14925,7 +14925,7 @@
         "faktor"
       ],
       "path": "ma4/kapitel-2/produktregeln/index.html",
-      "blob": "9d614b6c6039b5a8199610634cf2ec8473c1b018",
+      "blob": "375f44dff26ce408bac5687a01807ff4b0034586",
       "location": "Produktregeln och faktorernas bidrag.",
       "body": "Om f och g är deriverbara gäller D(fg)=f′g+fg′. Derivera en faktor i taget och låt den andra stå kvar; summera de två bidragen.",
       "kind": "knowledge",
@@ -14947,7 +14947,7 @@
         "gränsvärde"
       ],
       "path": "ma4/kapitel-2/produktregeln/index.html",
-      "blob": "9d614b6c6039b5a8199610634cf2ec8473c1b018",
+      "blob": "375f44dff26ce408bac5687a01807ff4b0034586",
       "location": "Fördjupning · härled produktregeln",
       "body": "Skriv differenskvoten för f(x)g(x). Lägg till och subtrahera f(x)g(x+h), gruppera så att två differenskvoter syns och låt h gå mot noll. Deriverbarhet ger kontinuitet, vilket för den andra faktorgränsen till g(x).",
       "kind": "knowledge",
@@ -14974,7 +14974,7 @@
         "derivata"
       ],
       "path": "ma4/kapitel-2/produktregeln/index.html",
-      "blob": "9d614b6c6039b5a8199610634cf2ec8473c1b018",
+      "blob": "375f44dff26ce408bac5687a01807ff4b0034586",
       "location": "Din tur · tangentens lutning",
       "body": "Bestäm tangentens lutning genom att derivera produkten, sätta in x-värdet och använda den givna punkten eller funktionsvärdet. Behåll båda produktregelstermerna tills insättningen är klar.",
       "kind": "knowledge",
