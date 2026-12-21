@@ -620,7 +620,7 @@
     },
     "ma4/kapitel-2/produktregeln/index.html": {
       "kind": "content",
-      "sourceDigest": "9855799c2a3d526fa2a50da54cfa4f0d41b40c66ffaa20d579dea81c0d385f1b",
+      "sourceDigest": "290c386d58abfbada31bb327647c50515a7b12c585429c4a93253d4afb37c7c5",
       "cardIds": [
         "ma4-aug-product-application",
         "ma4-aug-product-proof",
@@ -631,7 +631,7 @@
     },
     "ma4/kapitel-2/kvotregeln/index.html": {
       "kind": "content",
-      "sourceDigest": "bdfa064550065b8f9979b63b75efcdda20b275b0c14491ed0b9fa131ee78a9a8",
+      "sourceDigest": "a94f0fdd239bbb6caf2dd3f5818e54a714684836a780ca6f1dbb7541579b60fb",
       "cardIds": [
         "ma4-aug-quotient-rewrite",
         "ma4-aug-quotient-rule",
@@ -642,7 +642,7 @@
     },
     "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "64f7049ba4042e30e85f4ee7244dd9a870d95572b022d5adb6d8b241c5d6f37b",
+      "sourceDigest": "86a7f4358bcb2d8a1ff4603b04a3d1085e21119c3b31d9a19b9a4e333d5ac75d",
       "cardIds": [
         "ma4-aug-exp-derivatives",
         "ma4-aug-ln-proof",
@@ -653,7 +653,7 @@
     },
     "ma4/kapitel-2/derivator-och-grafer/index.html": {
       "kind": "content",
-      "sourceDigest": "80c3333f6bb633db2cf0ed8f8da71ac70c70764a64130087f023076283deb9bd",
+      "sourceDigest": "75fe6b0ab34d1cb314b4afc8e61de34f6722ad9c5ba4516b18a3b9b02a1294af",
       "cardIds": [
         "ma4-aug-graph-endpoints",
         "ma4-aug-graph-sign",
@@ -664,7 +664,7 @@
     },
     "ma4/kapitel-2/derivator-och-tillampningar/index.html": {
       "kind": "content",
-      "sourceDigest": "6869cccd34cf5e21ec56c50889e1e5756de8ff84f79da0b5f040b174465f2024",
+      "sourceDigest": "931774b07a83096dc7198b96ba657167af10d3f5ce6a6ce98acad51d9b62e20c",
       "cardIds": [
         "ma4-aug-app-fastest",
         "ma4-aug-app-model-extreme",
@@ -675,7 +675,7 @@
     },
     "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html": {
       "kind": "content",
-      "sourceDigest": "fbb4721d39195873f673c0b8224f7e9d2a867bad1f17b270eea74e2d94552798",
+      "sourceDigest": "14d9e5d7c7ca98f8c9269ad0f555e80c017de5f33bd80b63225dc47fc01e27b8",
       "cardIds": [
         "ma4-aug-chain-instant",
         "ma4-aug-chain-method",
