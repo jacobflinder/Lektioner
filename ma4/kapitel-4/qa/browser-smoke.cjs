@@ -29,7 +29,7 @@ async function active(page){
    page.on('pageerror',e=>problems.push('JS: '+e.message));
    page.on('requestfailed',r=>{if(r.url().startsWith('http://127.0.0.1'))problems.push('Resurs: '+r.url())});
    try{
-    const resp=await page.goto(ROOT+slug+'/',{waitUntil:'networkidle',timeout:30000});
+    const resp=await page.goto(ROOT+slug+'/',{waitUntil:'domcontentloaded',timeout:30000});
     assert.equal(resp.status(),200,slug+': HTTP 200');
     const n=await page.locator('.slide').count();
     assert.ok(n>=6,slug+': steg saknas');

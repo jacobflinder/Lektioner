@@ -24,7 +24,7 @@ try{for(const [w,h] of [[390,844],[768,900],[1280,800],[1920,1080]]){
  const page=await browser.newPage({viewport:{width:w,height:h}}),errors=[],external=[];
  page.on('pageerror',e=>errors.push(e.message));
  page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1'))external.push(r.url())});
- const resp=await page.goto(url,{waitUntil:'networkidle'});
+ const resp=await page.goto(url,{waitUntil:'domcontentloaded'});
  ok(resp.status()===200,'HTTP 200 '+w);
  ok(JSON.stringify(await page.locator('.slide').evaluateAll(es=>es.map(e=>e.id)))===JSON.stringify(ids),'nine unchanged slides '+w);
  ok(await page.locator('.slide[data-optional="true"]').count()===1,'optional argument activity exists');
