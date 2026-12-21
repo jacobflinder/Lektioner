@@ -266,7 +266,6 @@
     const card = document.createElement('aside');
     card.className = 'lesson-start-bridge';
     card.dataset.startQuestion = '';
-    card.setAttribute('data-focus-block', '');
     card.setAttribute('aria-label', 'Startfråga med återblick till föregående lektion');
 
     const eyebrow = document.createElement('p');
