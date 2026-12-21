@@ -565,38 +565,38 @@
     {
       "kind": "lesson",
       "course": "Fy2",
-      "title": "Gravitation och keplers lagar fortsätter",
-      "titleStatus": "filnamn/sökord",
+      "title": "Gravitation och Keplers lagar fortsätter",
+      "titleStatus": "planering",
       "path": "fy2/kapitel-1/gravitation-och-keplers-lagar-fortsatter/index.html",
       "url": "fy2/kapitel-1/gravitation-och-keplers-lagar-fortsatter/",
-      "source": "granskning/fokuslage-register.md"
+      "source": "fy2/planering/index.html"
     },
     {
       "kind": "lesson",
       "course": "Fy2",
-      "title": "Gravitation och keplers lagar",
-      "titleStatus": "filnamn/sökord",
+      "title": "Gravitation och Keplers lagar",
+      "titleStatus": "planering",
       "path": "fy2/kapitel-1/gravitation-och-keplers-lagar/index.html",
       "url": "fy2/kapitel-1/gravitation-och-keplers-lagar/",
-      "source": "granskning/fokuslage-register.md"
+      "source": "fy2/planering/index.html"
     },
     {
       "kind": "lesson",
       "course": "Fy2",
       "title": "Snett kast",
-      "titleStatus": "filnamn/sökord",
+      "titleStatus": "planering",
       "path": "fy2/kapitel-1/snett-kast/index.html",
       "url": "fy2/kapitel-1/snett-kast/",
-      "source": "granskning/fokuslage-register.md"
+      "source": "fy2/planering/index.html"
     },
     {
       "kind": "lesson",
       "course": "Fy2",
-      "title": "Traffa hinken",
-      "titleStatus": "filnamn/sökord",
+      "title": "Gemensam laboration",
+      "titleStatus": "planering",
       "path": "fy2/kapitel-1/traffa-hinken/index.html",
       "url": "fy2/kapitel-1/traffa-hinken/",
-      "source": "granskning/fokuslage-register.md"
+      "source": "fy2/planering/index.html"
     },
     {
       "kind": "lesson",
