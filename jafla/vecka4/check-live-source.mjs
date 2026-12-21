@@ -81,7 +81,7 @@ try{
    const queryResults=panel.locator('.jafla-query-results');
    const targetContext=panel.locator('#context');
    const candidateTexts=await queryResults.locator('button').evaluateAll(buttons=>buttons.map(button=>button.textContent.trim()));
-   const candidateIndex=candidateTexts.findIndex(text=>/^Bild \\d+ ·/u.test(text)&&text.endsWith(' · '+target.title));
+   const candidateIndex=candidateTexts.findIndex(text=>/^Bild \d+ ·/u.test(text)&&text.endsWith(' · '+target.title));
    if(candidateIndex>=0)await queryResults.locator('button').nth(candidateIndex).click();
    try{
     await targetContext.filter({hasText:target.title}).waitFor({state:'visible',timeout:12000});
@@ -95,7 +95,7 @@ try{
     console.error('Jafla live-source target diagnostic',JSON.stringify({path,target,feedback:await queryResults.textContent().catch(()=>'<no results>'),context:await targetContext.textContent().catch(()=>'<no context>'),active,slides,next,headings,trace}));
     throw error;
    }
-   const shown=await explanation.textContent();
+   const explanation=panel.locator('.jafla-source-explanation');const shown=await explanation.textContent();
    assert.ok(shown&&shown.trim().length>10,'No lesson-specific explanation for '+path);
    assert.ok(shown.includes(target.title),'Explanation did not come from the selected lesson slide for '+path+': '+JSON.stringify({target,shown,context:await panel.locator('#context').textContent()}));
   }
