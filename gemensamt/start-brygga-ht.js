@@ -128,14 +128,14 @@
       recall: "En bestämd integral är tecknad area: området under x-axeln bidrar negativt. Geometrisk area är däremot alltid positiv."
     },
     'ma4/kapitel-3/integralberakningar': {
-      previous: "Skissa grafer med derivata och asymptoter",
-      question: "Förra lektionen använde du grafens form och asymptoter. Hur kan en integral nu mäta ett sammanhängande område på grafen?",
-      recall: "En bestämd integral summerar bidrag mellan gränserna. Identifera undre och övre gräns, integrand och dx innan du räknar."
+      previous: "Primitiva funktioner",
+      question: "Förra lektionen byggde du F som en primitiv funktion till f. Hur använder du F(a) och F(b) för att beräkna den bestämda integralen?",
+      recall: "Om F′=f gäller ∫ₐᵇ f(x)dx=F(b)−F(a). Skriv först den primitiva funktionen och sedan det övre värdet minus det undre."
     },
     'ma4/kapitel-3/arean-mellan-tva-kurvor': {
-      previous: 'Integralberäkningar',
-      question: 'Om två grafer begränsar ett område, hur kan du skriva höjden av ett smalt lodrätt rektangelsnitt?',
-      recall: 'På ett intervall där f ligger över g är snittets höjd f(x)−g(x). Integrera den skillnaden; dela intervallet om kurvorna byter plats.'
+      previous: "Area under x-axeln",
+      question: "Du skilde mellan tecknad integral och geometrisk area när grafen låg under x-axeln. Om två kurvor begränsar området, vad ska stå i integranden?",
+      recall: "Ett lodrätt snitt har höjden övre funktion minus undre funktion. Dela intervallet om kurvorna byter plats."
     },
     'ma4/kapitel-3/integraler-och-storheter': {
       previous: 'Arean mellan två kurvor',
@@ -153,9 +153,9 @@
       recall: 'Skivmetoden summerar tvärsnittsareor. Om radien är r(x) är A(x)=πr(x)² och volymen är ∫ₐᵇA(x)dx.'
     },
     'ma4/kapitel-4/komplexa-tal-och-i': {
-      previous: "Primitiva funktioner",
-      question: "I en volymberäkning behövde du en reell radie. Finns det ett reellt tal vars kvadrat är −9?",
-      recall: "För varje reellt x gäller x²≥0. Därför saknar x²=−9 reell lösning; den imaginära enheten i definieras med i²=−1."
+      previous: "Rotationsvolymer",
+      question: "I rotationsvolymen använde du en reell radie. Finns det ett reellt tal vars kvadrat är −9?",
+      recall: "En reell kvadrat är aldrig negativ; därför saknar x²=−9 reell lösning. Den imaginära enheten i definieras med i²=−1."
     },
     'ma4/kapitel-4/konjugat-och-absolutbelopp': {
       previous: 'Komplexa tal och den imaginära enheten i',
@@ -208,8 +208,8 @@
       recall: 'För vätsketryck använder du djup och densitet. För gaser använder du pV=nRT eller en proportion vid konstanta storheter. Ange alltid absolut tryck där gaslagen kräver det.'
     },
     'fy1/kapitel-6/tryck': {
-      previous: "Rörelsemängd och impuls",
-      question: "En kraft under en tid ändrar rörelsemängden. Om samma kraft verkar på halva arean, hur förändras trycket?",
+      previous: "Laboration – impuls och rörelsemängd",
+      question: "I laborationen jämförde du rörelsemängd före och efter. Om samma kraft nu verkar på halva arean, hur förändras trycket?",
       recall: "Tryck är kraft per area, p=F/A. Om kraften är oförändrad och arean halveras fördubblas trycket."
     },
     'fy1/kapitel-7/laboration-specifik-varmekapacitet': {
