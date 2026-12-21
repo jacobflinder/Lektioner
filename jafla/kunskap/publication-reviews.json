@@ -964,6 +964,11 @@
         "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html"
       ],
       "note": "K07/K21: öppning av den separata introduktionsgenomgången lämnar elevens startkontroll synlig och användbar. Övriga svarspaneler fortsätter att dölja övningsformuläret när facit visas."
+    },
+    "jafla/tests/local-guide-smoke.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "f23c97176f6e3330bee5efe8b7203462ff3d483a0d22128cc8b247c17c4e1574",
+      "note": "Browser-QA väntar nu in avatarbilden i den aktuella Jafla-iframe:n, inte i överordnad lektionssida. Det gör samma renderingskontroll för v2 och v1.5 på alla viewportar utan ändring av elevresursen."
     }
   },
   "exclusions": {
