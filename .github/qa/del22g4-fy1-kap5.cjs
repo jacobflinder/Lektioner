@@ -7,7 +7,7 @@ const pause=p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAn
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024});
 
 const addon='<link rel="stylesheet" href="../../../gemensamt/fokuslage.css" data-focus-asset><script defer src="../../../gemensamt/fokuslage.js" data-focus-asset></script><style data-focus-asset>html[data-focus-pedagogical="fy1-kap5"] #pf-ui[data-pf-docked="true"]{left:clamp(0px,var(--pf-dock-left,0px),max(0px,calc(100vw - 56px)))}</style>';
-const jaflaAddon='<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-source-help></script>';
+const jaflaAddon='<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-source-help></script>\n';
 async function exactSource(){for(const f of ledger){
  let originalHTML=git('show',baseline+':'+f.path),originalScript=git('show',baseline+':'+f.script);
  for(const edit of f.htmlRepairs||[]){assert.equal(originalHTML.split(edit.before).length,2);originalHTML=originalHTML.replace(edit.before,()=>edit.after)}
