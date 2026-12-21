@@ -48,7 +48,7 @@ try{
    const explanation=panel.locator('.jafla-source-explanation');
    await explanation.waitFor({state:'visible'});
    const attempt=explanation.locator('textarea').first();
-   const reveal=panel.getByRole('button',{name:'Visa första steget'});
+   const reveal=explanation.locator('button[type="button"]');
    assert.ok(await attempt.isVisible(),'The learner needs an attempt field for '+route.path);
    assert.equal(await reveal.isDisabled(),true,'Steps must wait for an attempt on '+route.path);
    await attempt.fill('Jag markerar det som är givet och väljer ett samband.');
