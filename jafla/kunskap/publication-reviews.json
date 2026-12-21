@@ -761,7 +761,7 @@
     },
     "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/index.html": {
       "kind": "content",
-      "sourceDigest": "f216a41b599e6c946ba4a6b6fa02c2e0a40d145e8fb2bee78e73ee9ca4ec3d7b",
+      "sourceDigest": "181710484ab73747521a291f199bf29e338af839db18091f77ea19c366336349",
       "cardIds": [
         "fy1-energy-lab-bag-error",
         "fy1-energy-lab-bag-mass",
@@ -775,7 +775,7 @@
     },
     "fy1/kapitel-6/arkimedes-princip/index.html": {
       "kind": "content",
-      "sourceDigest": "84c4ca82485d5441b622c6e7877118c6d18c3857dfe78c8801446428e42cb6c8",
+      "sourceDigest": "6260b657ea127983b2a96eb66e4208ee33a6998653daf9d1162271f80b615d01",
       "cardIds": [
         "fy1-thermal-buoyancy-book",
         "fy1-thermal-buoyancy-demo",
@@ -789,7 +789,7 @@
     },
     "fy1/kapitel-6/extra-tryck-och-gaser/index.html": {
       "kind": "content",
-      "sourceDigest": "afc8989dd3f2a63417b52be9d51a69704d88f8ca9b39c0334554c389d360a893",
+      "sourceDigest": "91f55cc73d4db5539827bcecf2c5a64a547666834b638fcb2078a90d62779632",
       "cardIds": [
         "fy1-thermal-pressure-extra-book",
         "fy1-thermal-pressure-gas-link",
@@ -802,7 +802,7 @@
     },
     "fy1/kapitel-6/ideala-gaslagen/index.html": {
       "kind": "content",
-      "sourceDigest": "12be43b85c387460d6730e385b5ff8c1f12dd689776e1e4f83f6df4f84bc2822",
+      "sourceDigest": "a8ce71245364544ecaf11b7cc73a3f29d93da6966a0a4ef4fed0169f361b50c6",
       "cardIds": [
         "fy1-thermal-gas-book",
         "fy1-thermal-gas-boyle",
@@ -817,7 +817,7 @@
     },
     "fy1/kapitel-6/tryck/index.html": {
       "kind": "content",
-      "sourceDigest": "1ba822893c87d6576d40d2b53694db188a08f32859347088e3eb37cf13260f3b",
+      "sourceDigest": "906ddeb18ff07a4fc79a89f247f870883563e0354023421f07bd32158dd43746",
       "cardIds": [
         "fy1-thermal-barometer",
         "fy1-thermal-hydraulics",
@@ -831,7 +831,7 @@
     },
     "fy1/kapitel-7/laboration-specifik-varmekapacitet/index.html": {
       "kind": "content",
-      "sourceDigest": "68e55c62aa9df2f6adee069e67cf25160f3944de6c3d3239fde7b8ebf5000459",
+      "sourceDigest": "f6939b85e360c33b48b6a919fd43bc2748b997aafeb290107eb7f8f35f513cdc",
       "cardIds": [
         "fy1-thermal-calorimetry-derive",
         "fy1-thermal-calorimetry-errors",
@@ -844,7 +844,7 @@
     },
     "fy1/kapitel-7/repetition-tryck-och-varme/index.html": {
       "kind": "content",
-      "sourceDigest": "7b492bedd96e7a78caf3d9ed94663d9816565013a925e63e658786a69adcd6f6",
+      "sourceDigest": "191641722bdb891678a6932d3fa1e4adb2e6e1f143dd7c5a9022844890aeefc0",
       "cardIds": [
         "fy1-thermal-repeat-condensation",
         "fy1-thermal-repeat-gas-buoyancy",
@@ -854,11 +854,11 @@
         "ht26-fy1-repetition-tryck-varme"
       ],
       "coverage": "Startfråga kopplar till Laborationsuppgifter och labbrapport. Jafla-kort: Knyt ihop tryck, uppvärmning och fasövergångar. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning.\n2026-12-21: startåterblicken förtydligad efter kontrollen av rå notation. Sambandet beskrivs i ord utan att ändra uppgifter, modell eller lösningar."
     },
     "fy1/kapitel-7/smalta-och-stelna/index.html": {
       "kind": "content",
-      "sourceDigest": "4c539fda52ab2b2c7e1446aa66df6abae903fca16b14058459ccff7cb40c4bf1",
+      "sourceDigest": "a872891c63baa6b4e5ead4870e05596d0349cb1a74710a76ca14e0f52ea2ac73",
       "cardIds": [
         "fy1-thermal-phase-balance",
         "fy1-thermal-phase-book",
@@ -872,7 +872,7 @@
     },
     "fy1/kapitel-7/uppgifter-och-labbrapport/index.html": {
       "kind": "content",
-      "sourceDigest": "46dac70c8a01565b6252e8748bca20f947fd5d4926ee2bc32b7a476d1c09ea00",
+      "sourceDigest": "505d80cdc00b438ce01f9a489e2ef8dddaa4f12785fc3527814962cd8ddf0dbe",
       "cardIds": [
         "fy1-thermal-heat-coast",
         "fy1-thermal-report-book",
@@ -886,7 +886,7 @@
     },
     "ma4/kapitel-2/asymptoter/index.html": {
       "kind": "content",
-      "sourceDigest": "98957465f1cd840a40f576372e4526b75932373e825169d508ee668ce553065b",
+      "sourceDigest": "2f5f21958ac44f55bfafd063ac4c7cb2a33678bb9444bfa4a4f50a3edfd963f8",
       "cardIds": [
         "ht26-ma4-asymptoter"
       ],
@@ -895,7 +895,7 @@
     },
     "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/index.html": {
       "kind": "content",
-      "sourceDigest": "7357100d9ecc8ba8354454634f2a6607f3645008f707da6d5937db7f77cb3915",
+      "sourceDigest": "eb23cb04439e96662f17b3e0d354df6bdbdc7645e194d1003d83da7954ba2f6e",
       "cardIds": [
         "ht26-ma4-dominerande-term"
       ],
@@ -904,7 +904,7 @@
     },
     "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/index.html": {
       "kind": "content",
-      "sourceDigest": "c9956b78cd02722694b7cd3c30cfc21ab4d6c866d565bd3cf28c0a8fd84e980f",
+      "sourceDigest": "62b6b531356325b6d4ee3518832d46129b3b1260dc86abaafc9af3355ef93462",
       "cardIds": [
         "ht26-ma4-skissa-derivata"
       ],
@@ -913,7 +913,7 @@
     },
     "ma4/kapitel-3/area-under-x-axeln/index.html": {
       "kind": "content",
-      "sourceDigest": "2e2a588a892aad6e44d1b774eab94c93971bee46989f54579b9476ac0bbcb6c1",
+      "sourceDigest": "d40bf782688755c963f65d77411d50bd7549aa2d3a003a3b27f69d246e5b048f",
       "cardIds": [
         "ht26-ma4-area-under"
       ],
@@ -922,7 +922,7 @@
     },
     "ma4/kapitel-3/arean-mellan-tva-kurvor/index.html": {
       "kind": "content",
-      "sourceDigest": "5de1c88b4ba1f1c8d28ffc2fd6331fa23bbf25608836cd9723f445976589c078",
+      "sourceDigest": "ba226f05709de2e7f14592401a007e9ce55dfa4b636d34e9c1142a1c2d3d340e",
       "cardIds": [
         "ht26-ma4-area-between"
       ],
@@ -931,7 +931,7 @@
     },
     "ma4/kapitel-3/integralberakningar/index.html": {
       "kind": "content",
-      "sourceDigest": "79512971b04c56691bc65a171457766231e119004e472e2c060bbb6dc4e07c6c",
+      "sourceDigest": "a1abebfbb97d72dd8a91b4539d60ac5aa19d8981349e0f35f3e533265d197a35",
       "cardIds": [
         "ht26-ma4-integralberakningar"
       ],
@@ -940,7 +940,7 @@
     },
     "ma4/kapitel-3/integraler-och-storheter/index.html": {
       "kind": "content",
-      "sourceDigest": "d3af19da99d877149a5218a0ce5a4bf80a08c35fb9fa93b83125f2f17804bd86",
+      "sourceDigest": "e1b17d5e0f3db8349a30f8d22ac2aa330970094870a6768c8e972f07ab23481e",
       "cardIds": [
         "ht26-ma4-integraler-storheter"
       ],
@@ -949,7 +949,7 @@
     },
     "ma4/kapitel-3/primitiva-funktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "2a4da49d02ddc3caef0ac94c3b9a5af3ac28a88add75d89b8bded7577c2aface",
+      "sourceDigest": "45eb40058b71cd8f5da3c1630e52711a3d312957d0d6546971cf02750cea7da5",
       "cardIds": [
         "ht26-ma4-primitiva"
       ],
@@ -958,7 +958,7 @@
     },
     "ma4/kapitel-3/rotationsvolymer/index.html": {
       "kind": "content",
-      "sourceDigest": "af4656ec4dcfd78a57669e1dc8f20654933baaad969319cea1e5a58dd11b0469",
+      "sourceDigest": "6575e7663619d32a17986dcdafabcfe8c52e0817fff43d8e8ea9240e87825e3a",
       "cardIds": [
         "ht26-ma4-rotationsvolymer"
       ],
@@ -967,7 +967,7 @@
     },
     "ma4/kapitel-3/sannolikhetsfordelning/index.html": {
       "kind": "content",
-      "sourceDigest": "721f8f4c772d0299061392deb24648255a08b159c515567f917351e0ce733e6f",
+      "sourceDigest": "a96306f54cc00460f16a9aa98ac670326ce6977692dbbdb4413f6bbc3d95776e",
       "cardIds": [
         "ht26-ma4-sannolikhetsfordelning"
       ],
@@ -976,7 +976,7 @@
     },
     "ma4/kapitel-4/komplexa-tal-och-i/index.html": {
       "kind": "content",
-      "sourceDigest": "2a3fcba17bd47058ffa786f460824b18349562035b6f6a0fa895d225cf6d2e01",
+      "sourceDigest": "592fbb858db0a1d6318fd710243facc26e28fda9a2be29770105c18ed93ddb2c",
       "cardIds": [
         "ht26-ma4-komplexa-i"
       ],
@@ -985,7 +985,7 @@
     },
     "ma4/kapitel-4/komplexa-tal-som-vektorer/index.html": {
       "kind": "content",
-      "sourceDigest": "132cce893304b4cc1ada54c801157a7374859a6c5681fc6bde41fd35ebd776b6",
+      "sourceDigest": "4f69bdc8c842fe91c466ad6547d22263a6ac824407a885f8e8c3e30b17f3ae28",
       "cardIds": [
         "ht26-ma4-komplexa-vektorer"
       ],
@@ -994,7 +994,7 @@
     },
     "ma4/kapitel-4/konjugat-och-absolutbelopp/index.html": {
       "kind": "content",
-      "sourceDigest": "3dd8c2cd3800e30fdd83c5b4cec046a4028ed9f4399f3421c8fea7a728e78179",
+      "sourceDigest": "ed8f143a5c2e61296e7944168f12b2a4685a64872ce195cd587da2f37ad4b1d1",
       "cardIds": [
         "complex"
       ],
@@ -1003,7 +1003,7 @@
     },
     "ma4/kapitel-4/multiplikation-division-komplexa/index.html": {
       "kind": "content",
-      "sourceDigest": "02e29af0db458dcac66df4e714405514143cc38dc1338e988e437e7fdb0ec666",
+      "sourceDigest": "162c36711987424cd94d37800a771107917fb3bb34ae8b2f3fbb8f3a52d939cc",
       "cardIds": [
         "ht26-ma4-komplexdivision"
       ],
@@ -1012,7 +1012,7 @@
     },
     "ma4/kapitel-4/polar-form/index.html": {
       "kind": "content",
-      "sourceDigest": "aaff2ed127d69b647bcebfaebdbff083de8ab607180c3528dd9f03c4cc291e17",
+      "sourceDigest": "8fa1254ef04c60bc5864388870767bceb9c7b9656ed55b929881f8ace1609bf0",
       "cardIds": [
         "ht26-ma4-polar"
       ],
@@ -1021,7 +1021,7 @@
     },
     "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html": {
       "kind": "content",
-      "sourceDigest": "a4c3fff6870cc712048375024dc259b83d4695b9ebdd9e70e93dff9a1c00f8f7",
+      "sourceDigest": "fbd338ffde4cdfdb30d495b7271faf285c0b9d2407a09a886bd9ede779462ba3",
       "cardIds": [
         "ma3c-algebra-mgn",
         "ma3c-algebra-mgn-book",
@@ -1034,7 +1034,7 @@
     },
     "mato1c/kapitel-1/forkorta-rationella-uttryck/index.html": {
       "kind": "content",
-      "sourceDigest": "442e45a0b2cc0713a045aff1f13f89b4f6621202c468b43afb4b61164ce17168",
+      "sourceDigest": "a4071288e19ce3c34ae0e0b8fab89cbf42a2ee60c182fa3087c3f903fb5e8c6b",
       "cardIds": [
         "ma3c-algebra-cancel",
         "ma3c-algebra-cancel-book",
@@ -1047,7 +1047,7 @@
     },
     "mato1c/kapitel-1/funktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "42f36badf8b909acdca39df4421575bdac7400d4f124e5c8c68d0cea44a75685",
+      "sourceDigest": "321468d6c65ba35603ad74af669386a30e4d79210f0ebaac9478708cce86dfee",
       "cardIds": [
         "ma3c-algebra-function-argument",
         "ma3c-algebra-function-book",
@@ -1059,7 +1059,7 @@
     },
     "mato1c/kapitel-1/gransvarde/index.html": {
       "kind": "content",
-      "sourceDigest": "5129234d340c297076b36efbebd8e47a7f9843d901a87606fb21113fdf01cff8",
+      "sourceDigest": "cdb5ce8b0db176b71a57d0285ef33a867e798a1d140252103b84c36b188590b7",
       "cardIds": [
         "ma3c-algebra-limit-book",
         "ma3c-algebra-limit-cancel",
@@ -1071,7 +1071,7 @@
     },
     "mato1c/kapitel-1/kontinuerliga-funktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "e5dde1b950e5e325261f8499ed94ed4723370906fd08a492818393145d269499",
+      "sourceDigest": "49614f79ddb85938be7bb9bc589618c9520ff16f22f62a83f80cdd8d7f87cfde",
       "cardIds": [
         "ma3c-algebra-continuous",
         "ma3c-algebra-continuous-book",
@@ -1082,7 +1082,7 @@
     },
     "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html": {
       "kind": "content",
-      "sourceDigest": "30bc25bdf8f57dd3d0b57eb8b8d7f03091a7979a251d671c2eb3c58d5010f71a",
+      "sourceDigest": "924c1efcc385de62b2d5dec66b98c0c44c29a3d694d68a3ff0e80c7643a170e7",
       "cardIds": [
         "ma3c-algebra-inverse-power",
         "ma3c-algebra-multiply-book",
@@ -1095,7 +1095,7 @@
     },
     "mato1c/kapitel-1/polynomfunktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "b9d11a08b47c85586830309b71c58cec4f7b89a93d296439b7ea46afe273936f",
+      "sourceDigest": "f438499bdcf6df6646c6b5c96cfc9fb0b76be8c470ebab1d6400a210c2216ffa",
       "cardIds": [
         "ma3c-algebra-poly-book",
         "ma3c-algebra-poly-construct",
@@ -1108,7 +1108,7 @@
     },
     "mato1c/kapitel-1/rationella-uttryck/index.html": {
       "kind": "content",
-      "sourceDigest": "1ea0cb837db9646b0888de95a0743c459c7ec643cdd62ecd52626ce3b3b8ba7c",
+      "sourceDigest": "b4c7d814c30635b5e4368494d8413f675903dd9f09ce6e28ac2aae830a61e37d",
       "cardIds": [
         "ma3c-algebra-rational-book",
         "ma3c-algebra-rational-construct",
@@ -1120,7 +1120,7 @@
     },
     "mato1c/kapitel-1/tangent-och-sekant/index.html": {
       "kind": "content",
-      "sourceDigest": "0ded320b6ad7a71c5d7c0584a1833994b502b72bf963162acce8a0583904d9c2",
+      "sourceDigest": "007f506304e48be41da67f17f79568ba090d078c4bdfa77828fcbb8ca58ecf93",
       "cardIds": [
         "ma3c-algebra-difference-h",
         "ma3c-algebra-secant",
@@ -1132,7 +1132,7 @@
     },
     "mato1c/kapitel-2/andringskvoter/index.html": {
       "kind": "content",
-      "sourceDigest": "856207f436dc00e9e32b51a6e2a7f1f0d7f26b3180d66c77512ba2777909e0af",
+      "sourceDigest": "3917ecc08cbe09b74b0e6a0bfaa161c76c80dd17606a2afcabaabedea3918ce5",
       "cardIds": [
         "ma3c-deriv-andringskvoter-1",
         "ma3c-deriv-andringskvoter-2",
@@ -1145,7 +1145,7 @@
     },
     "mato1c/kapitel-2/begreppet-derivata/index.html": {
       "kind": "content",
-      "sourceDigest": "8987614e06dc0751242cbfe7db09f617e547a3f782551c33940da5049db76cc2",
+      "sourceDigest": "833b930e7d692d9eb6177746f4a3382462e16d0f44293632785cb615825b368e",
       "cardIds": [
         "ma3c-deriv-begreppet-derivata-1",
         "ma3c-deriv-begreppet-derivata-2",
@@ -1158,7 +1158,7 @@
     },
     "mato1c/kapitel-2/derivatans-definition/index.html": {
       "kind": "content",
-      "sourceDigest": "ff04cad0fd3e65cedc41467dac3090b838fba9bcaf6c9604786118123450f445",
+      "sourceDigest": "6f6bc7289a29bb770e72bc7a845588f96c966ac632f8b7443361f525e9168522",
       "cardIds": [
         "ma3c-deriv-book-derivatans-definition",
         "ma3c-deriv-derivatans-definition-1",
@@ -1170,7 +1170,7 @@
     },
     "mato1c/kapitel-2/deriveringsregler/index.html": {
       "kind": "content",
-      "sourceDigest": "bd552aae3c0d62342859586eb5d62b7f7eab9c5e0b24460a2fa78de21a92216c",
+      "sourceDigest": "b56a994d79091eedda6238296b8a891675cb65879d447386cba0992a132b09d9",
       "cardIds": [
         "ma3c-deriv-book-deriveringsregler",
         "ma3c-deriv-deriveringsregler-1",
@@ -1184,7 +1184,7 @@
     },
     "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html": {
       "kind": "content",
-      "sourceDigest": "b3fc6f2dac0f7ffcb32ba496fcada01d4b461c874f92a03788348286f72c1bc2",
+      "sourceDigest": "a81c6a9c06f1226836dfcc62a2cedd3f7f7e669af764d302a16d8f448e4f8653",
       "cardIds": [
         "ma3c-deriv-book-exponentialfunktioner-och-logaritmer",
         "ma3c-deriv-exponentialfunktioner-och-logaritmer-1",
@@ -1199,7 +1199,7 @@
     },
     "mato1c/kapitel-2/mer-om-polynom/index.html": {
       "kind": "content",
-      "sourceDigest": "647037ff60b257986b67814dd4cdc158021543520210a40a50910ebba07d7ff4",
+      "sourceDigest": "2b9e955107597bdc88f3cb159072368750825b3299f6f3d0b6347d804932fa09",
       "cardIds": [
         "ma3c-deriv-book-mer-om-polynom",
         "ma3c-deriv-mer-om-polynom-1",
@@ -1213,7 +1213,7 @@
     },
     "mato1c/kapitel-2/numerisk-derivering/index.html": {
       "kind": "content",
-      "sourceDigest": "e9f1b9858030e92af51ad4f9e2289cf80a5fa0c379e722da0687e233f209d3ff",
+      "sourceDigest": "e26e575d8569951922ae3b04c3fe61792d103d8b14ba55a8bee599ad5aae6f05",
       "cardIds": [
         "ma3c-deriv-book-numerisk-derivering",
         "ma3c-deriv-numerisk-derivering-1",
@@ -1225,7 +1225,7 @@
     },
     "mato1c/kapitel-2/potensfunktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "786550ea823fa8209d324ffa19d8e9672bb402acfb6a62d6f21336c70b9a9eb4",
+      "sourceDigest": "d7efd9354cf9d45eb6672df591c1e50664270118ab636abfd52e42026fbde4bb",
       "cardIds": [
         "ma3c-deriv-book-potensfunktioner",
         "ma3c-deriv-potensfunktioner-1",
@@ -1238,7 +1238,7 @@
     },
     "mato1c/kapitel-2/tangenter-och-derivata/index.html": {
       "kind": "content",
-      "sourceDigest": "68ad60250b899ce2b74ea027d442c6c2630f97a8bd9da4cdb75149a89179db5a",
+      "sourceDigest": "a67d5f7d48c2a54c51ae4a7df0a4d71083f6f19b4e264b516f8c21cc89a8065f",
       "cardIds": [
         "ma3c-deriv-book-tangenter-och-derivata",
         "ma3c-deriv-tangenter-och-derivata-1",
@@ -1250,7 +1250,7 @@
     },
     "mato1c/kapitel-2/tillampningar/index.html": {
       "kind": "content",
-      "sourceDigest": "6aa1fa4de3e6a44eba09086ba2b0b1df30315fd5686d1a557b653cce92182c64",
+      "sourceDigest": "5ed84f1bf409509d45a4e788fbfb6d199096514de5af90c63657e1713cb0bb65",
       "cardIds": [
         "ma3c-deriv-book-tillampningar",
         "ma3c-deriv-tillampningar-1",
@@ -1508,7 +1508,7 @@
     },
     "gemensamt/start-brygga-ht.js": {
       "kind": "content",
-      "sourceDigest": "4d28f29ec8c4fcd7100c235db782a006cf1ea0c47a6350879beee28a3d9d57c7",
+      "sourceDigest": "0f2f85b13c744693139c8dba324525f7439f7921559c1c301e3e985f1d006432",
       "affectedLessons": [
         "mato1c/kapitel-1/funktioner/index.html",
         "mato1c/kapitel-1/polynomfunktioner/index.html",
@@ -1599,7 +1599,7 @@
         "fy1/kapitel-7/uppgifter-och-labbrapport/index.html",
         "fy1/kapitel-7/repetition-tryck-och-varme/index.html"
       ],
-      "note": "PR #610: de 43 publika HT-startfrågorna jämförda med lektionsordning och föregående ämnessteg. Fyra tidigare länkar rättade mot planeringen. Tre prov-/veckokollvägar hålls utanför den publika granskningsomfattningen."
+      "note": "PR #610: de 43 publika HT-startfrågorna jämförda med lektionsordning och föregående ämnessteg. Fyra tidigare länkar rättade mot planeringen. Tre prov-/veckokollvägar hålls utanför den publika granskningsomfattningen.\n2026-12-21: En återblick i Fy1:s repetition av tryck och värme förtydligades efter MathML-kontrollen: uppvärmning utan fasbyte kopplas nu i ord till massa, specifik värmekapacitet och temperaturändring; fasövergång hålls åtskild. Råformeln togs bort ur vanlig text. De 42 övriga registrerade återblickarna är oförändrade."
     },
     "mato1c/kapitel-2/qa.cjs": {
       "kind": "technical-only",
