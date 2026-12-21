@@ -15335,7 +15335,7 @@
       "workedMath": [],
       "interpretation": "Figuren visar vagnen före och efter att påsen landar. Före: vagnen har horisontell fart och påsen faller lodrätt. Efter: vagn och påse delar en horisontell hastighet. Läs v₁ och v₂ ur hastighetsgrafen.",
       "kind": "knowledge",
-      "blob": "55e4e2bfc562a39fbad905d55b209dc6c5dc4722",
+      "blob": "00d870737e5f3fef74eea601c8cd592db239f8d6",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/"
@@ -15361,7 +15361,7 @@
       "workedMath": [],
       "interpretation": "Sidans tryckfigur visar större tryck och längre kraftpil vid klossens undersida. I mätfiguren hålls kula, snöre och kärl isär så att båda vågutslagen kan tolkas.",
       "kind": "knowledge",
-      "blob": "6c239f5715b9e4eae6c4b5fbbb1b0a3760801cb4",
+      "blob": "37e6630acea6aaf39abf4d2d672a3d93f169abae",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "fy1/kapitel-6/arkimedes-princip/"
@@ -15387,7 +15387,7 @@
       "workedMath": [],
       "interpretation": "Den publicerade figuren ritar tryck mot djup och markerar mätpunkterna. Peka ut att lutningen hör till vätsketrycket; sidan skiljer det sedan från totaltrycket och från gasens pV-modell.",
       "kind": "knowledge",
-      "blob": "a9ba8a215b2bf1adb1b9ce46c1c3a3c7be205b27",
+      "blob": "983abe8c15763d491824a60b53757d74f0a66d4d",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "fy1/kapitel-6/extra-tryck-och-gaser/"
@@ -15413,7 +15413,7 @@
       "workedMath": [],
       "interpretation": "Sprutfiguren visar samma antal partiklar i mindre utrymme. Den intilliggande p–V-grafen böjer sig så att pV hålls konstant.",
       "kind": "knowledge",
-      "blob": "22e3c222fc9fb26453dc8826af3426d31897e9a2",
+      "blob": "f840cb625605ae78c20faeb8ec62296db661c413",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "fy1/kapitel-6/ideala-gaslagen/"
@@ -15439,7 +15439,7 @@
       "workedMath": [],
       "interpretation": "Sidans figurer jämför en liten och stor kontaktyta och visar en sensor som flyttas under vattenytan. För hydrauliken ska kolvarna ritas med samma tryckökning men olika areor.",
       "kind": "knowledge",
-      "blob": "6d60b9553df8e0f10179c7ca29a4357aba858665",
+      "blob": "be1f36b491fa2594d645cd9fe259931079bff206",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "fy1/kapitel-6/tryck/"
@@ -15465,7 +15465,7 @@
       "workedMath": [],
       "interpretation": "Grafen har två valda punkter på en rak temperatur–tid-linje. Den streckade räta vinkeln visar temperaturökning över tidsökning; välj punkter långt ifrån varandra.",
       "kind": "knowledge",
-      "blob": "4447a2d35a65993fb8f1167b041f6287cb1b866d",
+      "blob": "ab2808e24bbf1aa70953ecaeb9c238042521e08a",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "fy1/kapitel-7/laboration-specifik-varmekapacitet/"
@@ -15491,7 +15491,7 @@
       "workedMath": [],
       "interpretation": "Den ena modellen flyttar en tryckgivare nedåt i vatten. Den andra markerar uppvärmningskurvans stigande delar och platåer vid fasbyte.",
       "kind": "knowledge",
-      "blob": "76bc7ad2603596049d18e2b9c01431ecdbc5435b",
+      "blob": "4d58625eaf932375be39803a7c00dc8d7711a067",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "fy1/kapitel-7/repetition-tryck-och-varme/"
@@ -15517,7 +15517,7 @@
       "workedMath": [],
       "interpretation": "Saftens temperatur faller i en röd linje. Isens väg har tre blå segment: is värms, smälter på 0 °C och smältvatten värms. Figuren visar energikedjans ordning.",
       "kind": "knowledge",
-      "blob": "845c96d85a1ae0c7f8c377cde3a444055997ce37",
+      "blob": "165159129733eb7ab39e22681a82568be709e90e",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "fy1/kapitel-7/smalta-och-stelna/"
@@ -15543,7 +15543,7 @@
       "workedMath": [],
       "interpretation": "Rapportmodellen visar mätpunkter runt den anpassade linjen. När två tider väljs ritas en rätvinklig triangel som gör ΔT och Δt synliga.",
       "kind": "knowledge",
-      "blob": "933f1f75115bb0201ba9eabf709bb627fbeddcf4",
+      "blob": "1bd9d7b4a9699152f9737d3e8f58e590a3c74bc8",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "fy1/kapitel-7/uppgifter-och-labbrapport/"
@@ -15569,7 +15569,7 @@
       "workedMath": [],
       "interpretation": "Sidans graf visar två grenar som skiljs av x=1 och närmar sig den vågräta linjen y=0. Gränsvärdena förklarar riktningen vid varje sida.",
       "kind": "knowledge",
-      "blob": "156b7f07f15954142060730639c34a2cc2bf38b8",
+      "blob": "2f17bd556ffac89d6782464abdf4bab0164465d2",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "ma4/kapitel-2/asymptoter/#lodat"
@@ -15596,7 +15596,7 @@
       "workedMath": [],
       "interpretation": "Grafparet visar samma funktion nära noll och längre ut. Peka på termernas bidrag var för sig innan du tolkar summakurvan.",
       "kind": "knowledge",
-      "blob": "14022fefbf4eba6cf00f92f9eef88e589a2f3eb8",
+      "blob": "cf2a0dc3322767a0bcc3834f9b5cfb363d9056b5",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/#jamfor"
@@ -15623,7 +15623,7 @@
       "workedMath": [],
       "interpretation": "Sidans successiva skiss markerar x=0 och y=x med streckade linjer, sätter ut extrempunkterna och ritar sedan de två grenarna. Samma beteckningar används i beräkningen.",
       "kind": "knowledge",
-      "blob": "8d0b5f365891f256fa7b2b832a27f636d9cac0b3",
+      "blob": "4e5233e475749ea6eca408ffcae81fbb371eebd8",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/#karaktar"
@@ -15650,7 +15650,7 @@
       "workedMath": [],
       "interpretation": "Figuren visar y=−2x under x-axeln från 1 till 3. Skuggningen ligger under axeln, integralen ger −8 och arean anges som 8.",
       "kind": "knowledge",
-      "blob": "f69001ef2a362dfaf53af5ba9be72996740e42e0",
+      "blob": "e7ffd56d066d98a7de8c033a172449ac1ada3ceb",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "ma4/kapitel-3/area-under-x-axeln/#helt-under"
@@ -15676,7 +15676,7 @@
       "workedMath": [],
       "interpretation": "Två kurvor ritas i samma axelskala och området mellan dem skuggas. En lodrät remsa är märkt f(x)−g(x), samma ordning som i uträkningen.",
       "kind": "knowledge",
-      "blob": "f36a853e5ba5ac1ea73cab78af71b4f477de779b",
+      "blob": "7d61728931d4fd3529dacdfe33f7bf754372c5bb",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "ma4/kapitel-3/arean-mellan-tva-kurvor/#skillnaden"
@@ -15702,7 +15702,7 @@
       "workedMath": [],
       "interpretation": "Den publicerade figuren visar rektanglar med höjd från delintervallets mittpunkt. Håll rektangeluppskattningen och det exakta integralsvaret visuellt åtskilda.",
       "kind": "knowledge",
-      "blob": "66c20360e4dbd3e8df29571bdebab480649eb99e",
+      "blob": "f2d1dea163ad7e30f7bd9b71dea8845e246349be",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "ma4/kapitel-3/integralberakningar/#rektanglar"
@@ -15729,7 +15729,7 @@
       "workedMath": [],
       "interpretation": "Flödesgrafens area visar tillförd volym. Startvolymen står bredvid området och adderas först efter att inflödet integrerats.",
       "kind": "knowledge",
-      "blob": "0e7c78257e335c3b2f759c89a4d22e02b67c607f",
+      "blob": "419ebc6e9dad02b0dcbf26294f6d67cf841f7461",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "ma4/kapitel-3/integraler-och-storheter/#tank"
@@ -15755,7 +15755,7 @@
       "workedMath": [],
       "interpretation": "Figuren visar samma parabel för olika C och samma tangentlutning vid x=1. Endast höjdläget ändras.",
       "kind": "knowledge",
-      "blob": "e7eb42a9b66d2c772b3c2b4f217921e856fc42a8",
+      "blob": "1016118e701f99df2b2ebf0571b0a13d0627f7da",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "ma4/kapitel-3/primitiva-funktioner/#konstanten"
@@ -15782,7 +15782,7 @@
       "workedMath": [],
       "interpretation": "Sidans färgade skiva är vinkelrät mot rotationsaxeln. Radien går från axeln till kurvprofilen; areaformeln står intill skivan.",
       "kind": "knowledge",
-      "blob": "cd2c5121ad56372fcd110a2f9ca4cfbeca32cc41",
+      "blob": "85a64a11e05adcfc5f8046d165f5c64e37e5b20c",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "ma4/kapitel-3/rotationsvolymer/#skiva"
@@ -15809,7 +15809,7 @@
       "workedMath": [],
       "interpretation": "Triangelns hela skuggade area är 1. En andra markering isolerar intervallet från 1 till 3; den delarean, inte kurvhöjden, är sannolikheten.",
       "kind": "knowledge",
-      "blob": "b636404ab45aed808def80aee5b17982a21daaf6",
+      "blob": "1e3f20ec8fce30891a06d53c1eb4722c952d8cde",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "ma4/kapitel-3/sannolikhetsfordelning/#tathet"
@@ -15835,7 +15835,7 @@
       "workedMath": [],
       "interpretation": "Övningen börjar med en reell ekvation som saknar lösning och visar sedan hur den komplexa talraden löser den. Här räcker den algebraiska kontrollen; ingen separat geometrisk figur behövs.",
       "kind": "knowledge",
-      "blob": "457886688fc8f25835189ae3b38ff850ab7ce729",
+      "blob": "88eae70a5ad042e2275d1ff219be60b19e83f6a3",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "ma4/kapitel-4/komplexa-tal-och-i/#i-self"
@@ -15862,7 +15862,7 @@
       "workedMath": [],
       "interpretation": "Talplansfiguren visar först den ena pilen, sedan en flyttad kopia av den andra och därefter resultanten till (4,5). Subtraktion visas genom att vända z.",
       "kind": "knowledge",
-      "blob": "e749839f49e64fb9b7118393d5474b0fb644a751",
+      "blob": "8b2fa02b0b2c9f6500a164c5c7a53c0993dca212",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "ma4/kapitel-4/komplexa-tal-som-vektorer/#algebra"
@@ -15888,7 +15888,7 @@
       "workedMath": [],
       "interpretation": "Den matematiska uppställningen visar att konjugatet multipliceras både i täljare och nämnare. Den reella nämnaren gör slutresultatet lätt att kontrollera.",
       "kind": "knowledge",
-      "blob": "cf35565f5e17ccafd41dc3f476909b2926116a33",
+      "blob": "99c08866d69630de05dff0af728d35e5a3071057",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "ma4/kapitel-4/multiplikation-division-komplexa/#d-self"
@@ -15915,7 +15915,7 @@
       "workedMath": [],
       "interpretation": "Talplansfiguren placerar punkten i tredje kvadranten med lika stora negativa koordinater. Radien är diagonal och riktningen mäts moturs från positiva realaxeln.",
       "kind": "knowledge",
-      "blob": "bd3a27b27863c670ea3dbc2c6a16fd7b593b67f1",
+      "blob": "f167159fc12562a375eafdaa10710e8a7e703153",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "ma4/kapitel-4/polar-form/#independent"
@@ -15941,7 +15941,7 @@
       "workedMath": [],
       "interpretation": "Sidans solsystemsskiss mäter båda radierna från solen och anger att den är schematisk. Jafla jämför T²/r³, inte bara avstånden.",
       "kind": "knowledge",
-      "blob": "0273c74b8c1a7eebab3b009e58f0815f28c9587d",
+      "blob": "fcc47512f0047ecaf02dcd500c02e2d0ffe7ef5e",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "fy2/kapitel-1/gravitation-och-keplers-lagar/"
@@ -15967,7 +15967,7 @@
       "workedMath": [],
       "interpretation": "Den schematiska figuren visar Ganymedes cirkelbana och r mätt från Jupiters centrum. Den numeriska kontrollen använder sekunder, meter och SI-värdet på G.",
       "kind": "knowledge",
-      "blob": "9f3ddb7737cd46ae406c5a711592808bff370827",
+      "blob": "d2b63414a257782d5fd0abfe5ab5770599310b0d",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "fy2/kapitel-1/gravitation-och-keplers-lagar-fortsatter/"
@@ -15994,7 +15994,7 @@
       "workedMath": [],
       "interpretation": "Figuren visar begynnelsehastigheten som en diagonal pil och komponenterna v₀x och v₀y som kateter. Bana och pilriktningar ska använda samma origo och axlar.",
       "kind": "knowledge",
-      "blob": "4e7511fd9a63c5614703b5484c8936f9d78f4163",
+      "blob": "fe54e2fe200933931a2f180bc51c2849f582042f",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "fy2/kapitel-1/snett-kast/"
@@ -16020,7 +16020,7 @@
       "workedMath": [],
       "interpretation": "Sidans sidovy märker starthöjd, öppningens höjdskillnad, kastvinkel och horisontellt avstånd. Rita s_y nedåt som negativt och sₓ åt höger som positivt.",
       "kind": "knowledge",
-      "blob": "eefba8fb814777d5dfb0f3063365f6fee88a03c0",
+      "blob": "6b6a6aeeb1ff2f323481b9c6cdcc9c9651d79d5d",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade webblektion; metodsammandrag med stegvis stöd, inte provfacit eller bokbank",
       "url": "fy2/kapitel-1/traffa-hinken/"
