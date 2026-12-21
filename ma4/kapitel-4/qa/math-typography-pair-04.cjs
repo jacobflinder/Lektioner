@@ -16,7 +16,7 @@ fs.mkdirSync(OUT,{recursive:true});
    page.on('pageerror',e=>problems.push(e.message));
    page.on('requestfailed',r=>problems.push('Resurs: '+r.url()));
    try {
-    const res=await page.goto(ROOT+slug+'/',{waitUntil:'networkidle',timeout:30000});
+    const res=await page.goto(ROOT+slug+'/',{waitUntil:'load',timeout:30000});
     assert.equal(res.status(),200);
     assert.equal(await page.locator('script[src$="math-solutions.js"]').count(),1,'Korrekturlästa facit laddas lokalt');
     assert.ok(await page.locator('.slide .math math').count()>=10,'Matematiska uttryck använder MathML');

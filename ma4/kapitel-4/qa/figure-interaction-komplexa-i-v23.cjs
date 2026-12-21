@@ -28,7 +28,7 @@ const power=(v,n)=>{let s=z(1,0);for(let j=0;j<n;j++)s=multiply(s,v);return s};
   page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:8123/'))network.push(r.url())});
   const sizes=[[390,844],[768,900],[1280,800],[1920,1080]];
   try{
-    const res=await page.goto('http://127.0.0.1:8123/ma4/kapitel-4/komplexa-tal-och-i/',{waitUntil:'networkidle'});
+    const res=await page.goto('http://127.0.0.1:8123/ma4/kapitel-4/komplexa-tal-och-i/',{waitUntil:'load'});
     ok(res&&res.ok(),'lesson HTTP 200');
     ok(await page.locator('.slide').count()===8,'eight focused slides preserved');
     ok(await page.locator('.slide[data-teacher]').count()===8,'eight teacher guidance items');

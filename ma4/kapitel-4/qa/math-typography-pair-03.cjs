@@ -16,7 +16,7 @@ const OUT='ma4-qa-screenshots';fs.mkdirSync(OUT,{recursive:true});
    page.on('pageerror',error=>issues.push('JS: '+error.message));
    page.on('requestfailed',request=>issues.push('Resurs: '+request.url()));
    try {
-    const response=await page.goto(ROOT+lesson+'/',{waitUntil:'networkidle'});
+    const response=await page.goto(ROOT+lesson+'/',{waitUntil:'load'});
     assert.equal(response.status(),200,lesson+' HTTP 200');
     assert.ok(await page.locator('script[src$="math-solutions.js"]').count()===1,'Lokalt matematikfacit laddas');
     assert.ok(await page.locator('.slide .math math').count()>=14,'Statiska ekvationer satta med MathML');

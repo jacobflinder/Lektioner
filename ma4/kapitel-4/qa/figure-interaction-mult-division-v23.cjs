@@ -16,7 +16,7 @@ assert.throws(()=>div([1,1],[0,0]));checks++;
 try{for(const [width,height] of [[390,844],[768,900],[1280,800],[1920,1080]]){
  const page=await browser.newPage({viewport:{width,height}}),errors=[],external=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1'))external.push(r.url())});
- ok((await page.goto(base,{waitUntil:'domcontentloaded'})).status()===200,'HTTP '+width);
+ ok((await page.goto(base,{waitUntil:'load'})).status()===200,'HTTP '+width);
  ok(JSON.stringify(await page.locator('.slide').evaluateAll(es=>es.map(x=>x.id)))===JSON.stringify(ids),'seven focused slides '+width);
  const go=async n=>{await page.selectOption('#jump',String(n));ok(await page.locator('.slide.active').getAttribute('id')===ids[n],'goto '+n+' '+width)};
  for(let n=0;n<7;n++){await go(n);ok(await page.evaluate(()=>document.documentElement.scrollWidth)<=width+4,'no horizontal overflow '+width+' slide '+n);

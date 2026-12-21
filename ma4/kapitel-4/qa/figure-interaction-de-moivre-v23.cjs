@@ -38,7 +38,7 @@ const evidence='ma4-qa-screenshots';fs.mkdirSync(evidence,{recursive:true});
      .map(e=>({label:e.getAttribute('aria-label'),overflow:e.scrollWidth-e.clientWidth}))
      .filter(e=>e.overflow>2)
    }));
-   const response=await page.goto(url,{waitUntil:'networkidle'});
+   const response=await page.goto(url,{waitUntil:'load'});
    ck(response.status()===200,'Sidan laddar');
    ck((await page.locator('.slide').count())===9,'Nio fokusbilder');
    ck(await page.locator('#intro-facit').isHidden(),'Startfacit dolt');

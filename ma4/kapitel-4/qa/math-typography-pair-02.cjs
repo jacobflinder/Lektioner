@@ -15,7 +15,7 @@ const screenshots='ma4-qa-screenshots';fs.mkdirSync(screenshots,{recursive:true}
    page.on('pageerror',e=>issues.push(e.message));
    page.on('requestfailed',req=>issues.push('Request '+req.url()));
    try{
-    const result=await page.goto(root+lesson+'/',{waitUntil:'networkidle'});
+    const result=await page.goto(root+lesson+'/',{waitUntil:'load'});
     assert.equal(result.status(),200);
     assert.equal(await page.locator('script[src$="math-solutions.js"]').count(),1,'Matematiklösningar laddas');
     assert.ok(await page.locator('.slide .math math').count()>=10,'Ekvationer har MathML');

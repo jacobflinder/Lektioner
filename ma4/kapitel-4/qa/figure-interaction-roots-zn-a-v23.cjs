@@ -46,7 +46,7 @@ for(const p of [[1,Math.sqrt(3)],[-2,0],[1,-Math.sqrt(3)]]){close(power(p,3)[0],
     const box=await page.locator(selector).evaluate(e=>e.ownerSVGElement.getBoundingClientRect().toJSON());
     ok(pixel[0]>=box.x&&pixel[0]<=box.right&&pixel[1]>=box.y&&pixel[1]<=box.bottom,'Rotpil synlig inom riktig SVG');
    };
-   const response=await page.goto(site,{waitUntil:'networkidle'});
+   const response=await page.goto(site,{waitUntil:'load'});
    ok(response.status()===200,'Lektion laddas');
    ok(await page.locator('.slide').count()===10,'Samtliga tio originalbilder bevarade');
    ok(await page.locator('#introans').isHidden(),'Startfacit dolt');

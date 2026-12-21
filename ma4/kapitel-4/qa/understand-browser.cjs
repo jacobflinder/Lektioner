@@ -16,7 +16,7 @@ function active(page){return page.locator('.u-step:not([hidden])')}
  page.on('pageerror',e=>problems.push('JS: '+e.message));
  page.on('requestfailed',r=>{if(r.url().startsWith('http://127.0.0.1'))problems.push('Resurs: '+r.url())});
  try{
-  const res=await page.goto(URL,{waitUntil:'networkidle',timeout:30000});
+  const res=await page.goto(URL,{waitUntil:'load',timeout:30000});
   assert.equal(res.status(),200,'förståelsevägen laddas');
   assert.ok(await page.locator('#foundation-panel').isVisible(),'Förstå från början måste vara första startvägen');
   assert.ok(await page.locator('#study-panel').isHidden(),'snabb repetition får inte ersätta förklaringen');

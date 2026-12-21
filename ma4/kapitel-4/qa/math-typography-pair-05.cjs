@@ -15,7 +15,7 @@ const OUT='ma4-qa-screenshots';fs.mkdirSync(OUT,{recursive:true});
    page.on('pageerror',e=>problems.push('JS: '+e.message));
    page.on('requestfailed',req=>problems.push('Resource: '+req.url()));
    try{
-    const res=await page.goto(ROOT+slug+'/',{waitUntil:'networkidle',timeout:30000});
+    const res=await page.goto(ROOT+slug+'/',{waitUntil:'load',timeout:30000});
     assert.equal(res.status(),200);
     assert.ok(await page.locator('.slide math').count()>=12,'Matematiken är typograferad');
     if(slug==='ekvationen-zn-a'){

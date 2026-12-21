@@ -38,7 +38,7 @@ for(const z of [{re:1,im:Math.sqrt(3)},{re:-2,im:0},{re:1,im:-Math.sqrt(3)}]){co
   assert.deepEqual(over,[],'Synlig matematik får inte klippas på mobil');
  };
  try{
-  const response=await page.goto(URL,{waitUntil:'networkidle',timeout:30000});assert.equal(response.status(),200);
+  const response=await page.goto(URL,{waitUntil:'load',timeout:30000});assert.equal(response.status(),200);
   assert.deepEqual(await page.locator('.slide').evaluateAll(es=>es.map(e=>e.id)),ids,'Exakt 10 lektionsbilder i rätt ordning');
   assert.equal(await page.locator('#jump option').count(),10);
   // 1: Starta med enskilt tänkande. Ingen förtida visning av mål/svar.

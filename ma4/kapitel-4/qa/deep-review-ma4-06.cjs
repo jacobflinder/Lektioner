@@ -50,7 +50,7 @@ const formatted=(a,b)=>{
   for(let i=1;i<nodes.length;i++)assert.ok(nodes[i].t-nodes[i-1].b>=15,'Minst 16px avstånd mellan givna uttryck '+selector+' '+JSON.stringify(nodes));
  };
  try{
-  const response=await page.goto(URL,{waitUntil:'networkidle',timeout:30000});
+  const response=await page.goto(URL,{waitUntil:'load',timeout:30000});
   assert.equal(response.status(),200,'Lektionssidan kan laddas');
   assert.deepEqual(await page.locator('.slide').evaluateAll(nodes=>nodes.map(n=>n.id)),order,'Sex fokusbilder');
   assert.equal(await page.locator('#jump option').count(),6,'Alla bildlänkar');

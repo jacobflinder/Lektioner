@@ -36,7 +36,7 @@ async function run(){
    const errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    page.on('requestfailed',r=>{if(r.url().includes('127.0.0.1'))errors.push(r.url())});
-   const result=await page.goto(target,{waitUntil:'networkidle'});
+   const result=await page.goto(target,{waitUntil:'load'});
    equal(result.status(),200,'Sidan laddad '+size.name);
    equal(await page.locator('.slide').count(),13,'Tretton fokusbilder '+size.name);
    equal(await page.locator('.slide[data-optional="true"]').count(),5,'Polär repetition och fördjupning är frivilliga');

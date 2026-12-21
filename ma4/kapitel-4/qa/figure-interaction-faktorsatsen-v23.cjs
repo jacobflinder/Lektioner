@@ -20,7 +20,7 @@ const check=(ok,label)=>{assert.ok(ok,label);tests++};
  const invisible=async id=>check(await page.locator('#'+id).isHidden(),id+' must be hidden');
  const mathLabel=async (loc,label)=>check((await loc.locator('math').evaluateAll(es=>es.map(e=>e.getAttribute('aria-label')))).some(x=>x.replace(/\s+/g,'')===label.replace(/\s+/g,'')),'MathML '+label);
  try{
-  let r=await page.goto('http://127.0.0.1:8123/ma4/kapitel-4/faktorsatsen/',{waitUntil:'networkidle'});check(r.status()===200,'lesson loads');
+  let r=await page.goto('http://127.0.0.1:8123/ma4/kapitel-4/faktorsatsen/',{waitUntil:'load'});check(r.status()===200,'lesson loads');
   check(await page.locator('.slide').count()===9,'nine source slides preserved');
   await go(6);check((await page.locator('.slide.active').innerText()).includes('4431–4443'),'NOKflex 4431–4443 preserved');
   check((await page.locator('.slide.active').innerText()).includes('minst tre av fem nivåer'),'original choice preserved');

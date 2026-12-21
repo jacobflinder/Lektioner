@@ -48,7 +48,7 @@ assert.ok(Math.abs(2*Math.sin(240*Math.PI/180)+Math.sqrt(3))<1e-12,'Exit w imagi
   assert.ok(bb.every(x=>x.w<=x.c+2),q+' inga oläsbara interna sidscrolls '+JSON.stringify(bb));
  };
  try{
-  const resp=await page.goto(URL,{waitUntil:'networkidle',timeout:30000});
+  const resp=await page.goto(URL,{waitUntil:'load',timeout:30000});
   assert.equal(resp.status(),200,'Lektionen tillgänglig');
   assert.deepEqual(await page.locator('.slide').evaluateAll(xs=>xs.map(x=>x.id)),order,'Exakt 9 lektionsbilder');
   assert.equal(await page.locator('#jump option').count(),9,'Nio navigeringsval');

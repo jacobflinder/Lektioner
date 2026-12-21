@@ -66,7 +66,7 @@ assert.ok(P(.9)>0&&P(1.1)>0,'Dubbelrot tangerar utan teckenbyte');assert.ok(P(-2
   assert.equal(await b.locator('[data-seq-item]:visible').count(),n);
  };
  try{
-  const r=await page.goto(URL,{waitUntil:'networkidle',timeout:30000});assert.equal(r.status(),200);
+  const r=await page.goto(URL,{waitUntil:'load',timeout:30000});assert.equal(r.status(),200);
   assert.equal(await page.locator('.slide').count(),10,'Alla tio lektionsbilder bevarade');
   assert.equal(await page.locator('#jump option').count(),10);
   // 01: startfråga och elevens mål efter start

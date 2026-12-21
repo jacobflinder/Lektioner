@@ -71,7 +71,7 @@ for(const [width,height] of [[390,844],[768,900],[1280,800],[1920,1080]]){
   check(await q.locator('.choice').nth(right).getAttribute('aria-pressed')==='true','Tydligt valt alternativ');
  };
  try{
-  const response=await page.goto(URL,{waitUntil:'networkidle'});
+  const response=await page.goto(URL,{waitUntil:'load'});
   equal(response.status(),200,'Eulers elevlektion laddas');
   equal(await page.locator('.slide').count(),14,'Fjorton fokusbilder');
   equal(await page.locator('#jump option').count(),14,'Alla bilder går att välja');

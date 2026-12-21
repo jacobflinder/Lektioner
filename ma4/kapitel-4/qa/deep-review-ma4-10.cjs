@@ -44,7 +44,7 @@ const out=(z)=>fs.writeFileSync(dir+'/ma4-10-'+z+'.txt','Kontrollerad bild '+z+'
   await q.locator('.quiz-submit').click();assert.ok(await q.locator('.feedback.ok').isVisible());
  };
  try{
-  const response=await page.goto(URL,{waitUntil:'networkidle'});assert.equal(response.status(),200);
+  const response=await page.goto(URL,{waitUntil:'load'});assert.equal(response.status(),200);
   assert.equal(await page.locator('.slide').count(),14,'Fjorton fokusbilder');
   assert.equal(await page.locator('#jump option').count(),14,'Hoppmenyn');
   // 01–03: mål, förkunskaper och frivillig kvadrantdiagnos.

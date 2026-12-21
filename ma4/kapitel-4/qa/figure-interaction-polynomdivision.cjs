@@ -35,7 +35,7 @@ const prefix='figure-poly-';
   }
  };
  try{
-  const r=await p.goto('http://127.0.0.1:8123/ma4/kapitel-4/polynomdivision/',{waitUntil:'networkidle'});
+  const r=await p.goto('http://127.0.0.1:8123/ma4/kapitel-4/polynomdivision/',{waitUntil:'load'});
   ok(r.status()===200,'live web lesson reachable');
   ok((await p.locator('.slide').count())===10,'Tio lektionsbilder, utan fristående felanalys');
   await go(2);

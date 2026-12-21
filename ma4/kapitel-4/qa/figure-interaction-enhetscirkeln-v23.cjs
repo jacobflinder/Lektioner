@@ -21,7 +21,7 @@ function check(v,message){assert.ok(v,message);checks++}
  page.on('pageerror',e=>errors.push(e.message));
  page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:8123/'))external.push(r.url())});
  try{
-  const response=await page.goto(BASE,{waitUntil:'networkidle'});
+  const response=await page.goto(BASE,{waitUntil:'load'});
   check(response&&response.ok(),'lesson loads');
   check(await page.locator('#foundation-panel').isVisible(),'six-step understand-first view preserved');
   check(await page.locator('.u-step').count()===6,'all six understanding steps retained');

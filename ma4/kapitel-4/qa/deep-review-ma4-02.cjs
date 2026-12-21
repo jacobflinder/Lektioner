@@ -29,7 +29,7 @@ for(const z of [[3,-4],[-3,4],[1,2],[-2,-3],[2,0],[0,0],[-5,-4]]){
   assert.equal(await page.locator('.slide.active').isVisible(),true);
  };
  try{
-  const response=await page.goto(base,{waitUntil:'domcontentloaded'});
+  const response=await page.goto(base,{waitUntil:'load'});
   assert.equal(response.status(),200);
   assert.deepEqual(await page.locator('.slide').evaluateAll(es=>es.map(x=>x.id)),order,'Alla åtta bilder');
   assert.equal(await page.locator('#jump option').count(),8);

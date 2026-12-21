@@ -1607,34 +1607,219 @@
       "note": "Endast regressionskontrollens selectors och bildantal; filen ändrar inte lektion, startfråga eller Jafla-innehåll."
     },
     "ma4/kapitel-4/qa/browser-smoke.cjs": {
-      "sourceDigest": "1c334f477c01aa41ea8f5c26559c614107a47f9bf54f90a9e9ab64b043df3e46",
+      "sourceDigest": "e8fadf7ef508843927bb6428acc7a4c5d0f314fc03776168e3828d74b9f8fb7c",
       "kind": "technical-only",
-      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras."
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
     },
     "ma4/kapitel-4/qa/deep-review-ma4-01.cjs": {
-      "sourceDigest": "be6f81eb9417dd23e1d7c43ad6b834537765ca745b9864cf0f1d2096943ba503",
+      "sourceDigest": "27caea9afdb7ddf40ca9bd9ee0388317a97a790cd7828e4811f8b6c372a4e516",
       "kind": "technical-only",
-      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras."
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
     },
     "ma4/kapitel-4/qa/deep-review-ma4-02.cjs": {
-      "sourceDigest": "6e5d7a72b892a70fcb4988097d11abdb3528ca09a5587501e0a7c869d92d2d92",
+      "sourceDigest": "874953732eeb558486a10016c6829a7c40389de1c9406330a39c953089496564",
       "kind": "technical-only",
-      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras."
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
     },
     "ma4/kapitel-4/qa/equation-spacing-ma4-01-03.cjs": {
-      "sourceDigest": "59bd9cd09edb081d002c8f4f21b9fc28eed9aff076789aa90bbf20a6a21c79b3",
+      "sourceDigest": "9dc087267f3a011e1294b9a6cdfd289b166617aa6b231c213562e66f6e72bec5",
       "kind": "technical-only",
-      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras."
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
     },
     "ma4/kapitel-4/qa/figure-interaction-mult-division-v23.cjs": {
-      "sourceDigest": "a5c502d7f74576d288c349da9e705499edd41b91982657a0038d7c4b3a4562d5",
+      "sourceDigest": "260e2c90d92cb14da4ab93163e99a8ca46bd3970daeb210dfc1f8df3bc3a22d9",
       "kind": "technical-only",
-      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras."
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
     },
     "ma4/kapitel-4/qa/figure-interaction-polar-form-v23.cjs": {
-      "sourceDigest": "fce34c539556f62beeb556114aa37f83732e1da5829b8331c3825a7e9892c601",
+      "sourceDigest": "053ac6e475eb8d3c4ee32a50b840a56db0ca88284fea58d205eb66781eb3d1c5",
       "kind": "technical-only",
-      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras."
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-03.cjs": {
+      "sourceDigest": "d5cd99e21aba20c8536286456ca805cb7e0ea9477951242c86934da7c5ab122e",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-04.cjs": {
+      "sourceDigest": "4a1201d1733f9706083e0d4327105d5e4d39fb1c8b2b82b63838048d79c02503",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-05.cjs": {
+      "sourceDigest": "09fe47074057fc49531b4f0fb0c2bb4de1d6b57313e83fc85922f2bbbadf3870",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-06.cjs": {
+      "sourceDigest": "5b64da810de1c089206d473e14f917e8b5662081db50017954f14f116643e5a3",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-07.cjs": {
+      "sourceDigest": "dfe76e4ae12241b211fa1eeb57f78025d5f51c094d16e2d8e9dcdaec1374ccd8",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-08.cjs": {
+      "sourceDigest": "699f0fc13972897d8359fefa70314af2314d1b77c536004beb3c588c35c576fd",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-09.cjs": {
+      "sourceDigest": "507ccae85af595832b9c18329a96915215c5faa74be54c19b5cb2dde43863cef",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-10.cjs": {
+      "sourceDigest": "48c5764f09b5a687c3d591c393e05d1c296b2e2bbf89b9d036b26558a2cf5f16",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-11.cjs": {
+      "sourceDigest": "edb989076149a267df74b9627c896c26ecbdca79896a75ca9106217aed184cf0",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-12.cjs": {
+      "sourceDigest": "f4c7594aae958798d1fba41a4f892281efeefd71bf4b5b0d938d2f71794212d2",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-13.cjs": {
+      "sourceDigest": "403196d6c496dd64fab1732330468bf5ed48418490a170b251d09ed6846ca86f",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-14.cjs": {
+      "sourceDigest": "b92748b50f2d6f40f25414c4a199ad803e22a05aa4cd4d99da76443d36de9537",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-15.cjs": {
+      "sourceDigest": "2b6e2454f532f099bd43cdbc82bc8fc79526ce6f5bf9bbb81e5cd74faee30618",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/faktorsatsen-visibility-regression.cjs": {
+      "sourceDigest": "bf043ef7bacb114710f5c9338d197182636ac45bcc8ad1b144004e2dab4a9c01",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-de-moivre-v23.cjs": {
+      "sourceDigest": "04647430bba1cea497fb4e06c5ba7f702df18bfdef222b044f434909fce89565",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-enhetscirkeln-v23.cjs": {
+      "sourceDigest": "25556fce8832d72880ba0df1b959b9035196eee910fa5ddddc6d624f1ddd9ee8",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-euler-v23.cjs": {
+      "sourceDigest": "18855fec5887a5f9360c3c05ee096eed200dc6fc0d1d9925dab11b1f0c94fa49",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-faktorsatsen-v23.cjs": {
+      "sourceDigest": "8dc92f95dc4eaed80aa011520982db04b6147bbd8faa488f52c818ae35f1a9f5",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-hogre-grad-v23.cjs": {
+      "sourceDigest": "2150036ee49fe83c5c4cf6f1d78efd488392f6bff25786cbcbd4223540201859",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-komplexa-i-v23.cjs": {
+      "sourceDigest": "e910959995e1e5749e81f55891c5a1f2116fb52452743fdaa56d8272c7e8dfe7",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-konjugat-v23.cjs": {
+      "sourceDigest": "610fcc736b7f575721afab48ae1085e6b98e0f979c09d92cec3ea79cb69e7a66",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-polar-mul-div-v23.cjs": {
+      "sourceDigest": "63ac5d15a0973425892f5edcc8f644a30145bb706e037d525e0c50c876e286c7",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-polynomdivision-v23.cjs": {
+      "sourceDigest": "660ade794b2c6a29bf1d700c78d734b4dfa4f00d1041f48ca274e7a17f62c334",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-polynomdivision.cjs": {
+      "sourceDigest": "7d2e21316cf9d5ad84b41a203cfecb0315b73b3d2121a09b7a3c36e31b93bc6d",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-quadratic-v23.cjs": {
+      "sourceDigest": "2e21b6f5e8e1612f67e718ef820dae435819acc92103263551c071f711a62f7f",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-roots-zn-a-v23.cjs": {
+      "sourceDigest": "11bd052b16ed553f67faeaf34c25470e1e94fbd15251c7b6cb6f78c089ad19a2",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-rotation-i-v23.cjs": {
+      "sourceDigest": "aa04e3a52530d3f071c79ef46f72519b30613aa47380a38bfddb36c84e900007",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-vektorer-v23.cjs": {
+      "sourceDigest": "c612a4eb16553d103c396293ac1214fa0574f366779c502ddfa4feeccfce7ce4",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/math-typography-pair-01.cjs": {
+      "sourceDigest": "ab1524032d55984a872150a2f9221bd1a735cdb84a64bd96e1f2df8cf16af7ea",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/math-typography-pair-02.cjs": {
+      "sourceDigest": "6d7b20767a84e3102e842555492f5028bdb1b0fec1846a1f873c7c9595c9db1c",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/math-typography-pair-03.cjs": {
+      "sourceDigest": "fbc53a052ee4e9f7ca227bd8ff508a5778631b62ad6648c39289bfa9c9a8b6f3",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/math-typography-pair-04.cjs": {
+      "sourceDigest": "574226138062a48fbf1693817c207a2eeb846ce64bb3459df7b82de1baabcadb",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/math-typography-pair-05.cjs": {
+      "sourceDigest": "63a3b36e05df121ed6d5fa3a006e149690474f401f9021f84b0de950e10929fe",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/math-typography-pair-06.cjs": {
+      "sourceDigest": "e010882ba685c145449edb91f06ccad4d74d6394b7a96874b61b92d2c452b9c6",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/math-typography-pair-07.cjs": {
+      "sourceDigest": "1f8a50c96f4ba1f83c383e465d29cbe5c31695f40e68cd693a0f7c9400ede19f",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/understand-browser.cjs": {
+      "sourceDigest": "11a8eb0321642ed43d4bb7134f70830d9618dd61d9bd06dee7ae6e0a5ffc9a32",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/unit-circle-browser.cjs": {
+      "sourceDigest": "51364950888d60bc37a4d1b9121ff195aa7e5aebbe79d3400de1eebcd180361e",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
     }
   },
   "exclusions": {

@@ -16,7 +16,7 @@ const OUT='ma4-qa-screenshots';fs.mkdirSync(OUT,{recursive:true});
    page.on('pageerror',e=>errors.push(e.message));
    page.on('requestfailed',req=>errors.push('Resurs: '+req.url()));
    try{
-    const res=await page.goto(ROOT+slug+'/',{waitUntil:'networkidle',timeout:30000});
+    const res=await page.goto(ROOT+slug+'/',{waitUntil:'load',timeout:30000});
     assert.equal(res.status(),200,'Sidan går att öppna');
     assert.ok(await page.locator('script[src$="math-polish.js"]').count()===1,'Lektionens egna matematikjusteringar laddas');
     assert.ok(await page.locator('script[src$="math-presentation.js"]').count()===1,'Lokala MathML-verktyg laddas');
