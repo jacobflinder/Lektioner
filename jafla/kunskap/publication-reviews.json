@@ -896,7 +896,7 @@
     },
     "mato1c/kapitel-1/qa.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "ca811c7c8a40c21e8d8c9de120a82be33ff56b0144b02970014ffafc7be0fd20",
+      "sourceDigest": "c1deee671ffc9da0810179de5c8d617213b53ea41ccd51ddb6c44e6bff012116",
       "note": "Kapiteltestets förväntade bildantal följer de fem tillagda avslutningsbilderna. Återblicksdetaljer rullas till mitten innan klick så den fasta navigeringen inte täcker dem. Endast regressionskontroll ändrad; inget elevinnehåll."
     }
   },

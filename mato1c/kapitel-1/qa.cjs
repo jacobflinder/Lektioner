@@ -140,7 +140,7 @@ const { chromium } = require('playwright');
           }
           for (const control of await slide.locator('summary').all()) {
             const details = control.locator('xpath=..');
-            await control.evaluate(element => element.scrollIntoView({ block: 'center', inline: 'nearest' }));
+            await control.evaluate(element => element.scrollIntoView({ block: 'start', inline: 'nearest' }));
             await control.click();
             assert.ok(await details.evaluate(element => element.open));
             const chains = details.locator('.kedja');
