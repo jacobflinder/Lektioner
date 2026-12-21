@@ -230,7 +230,7 @@
     'fy1/kapitel-7/repetition-tryck-och-varme': {
       previous: 'Laborationsuppgifter och labbrapport',
       question: 'Välj en uppgift om tryck och en om värme. Hur avgör du från frågan vilken modell som ska användas?',
-      recall: 'Tryckuppgifter kopplas till kraft per area, vätsketryck eller gaslag. Värmeuppgifter kopplas till Q=mcΔT eller energi vid fasövergång.'
+      recall: 'Tryckuppgifter kopplas till kraft per area, vätsketryck eller gaslag. Vid uppvärmning utan fasbyte kopplas energin till massan, den specifika värmekapaciteten och temperaturändringen. Vid fasövergång används energi för att byta fas.'
     }
   };
 
