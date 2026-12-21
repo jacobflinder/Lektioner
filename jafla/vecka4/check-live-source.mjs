@@ -24,7 +24,7 @@ const paths=[
  'fy2/kapitel-4/compton-parbildning-annihilation/'
 ];
 const browser=await engine.launch(),page=await browser.newPage({viewport:{width:390,height:844}});
-const pageErrors=[],requestFailures=[],consoleErrors=[];page.on('pageerror',error=>{if(pageErrors.length<5)pageErrors.push(error.stack||error.message)});page.on('requestfailed',request=>{if(requestFailures.length<8)requestFailures.push(request.url()+': '+(request.failure()?.errorText||'request failed'))});page.on('console',message=>{if(message.type()==='error'&&consoleErrors.length<5)consoleErrors.push(message.text())});
+const pageErrors=[],requestFailures=[],consoleErrors=[],navigationErrors=[];page.on('pageerror',error=>{if(pageErrors.length<5)pageErrors.push(error.stack||error.message)});page.on('requestfailed',request=>{if(requestFailures.length<8)requestFailures.push(request.url()+': '+(request.failure()?.errorText||'request failed'))});page.on('console',message=>{if(message.type()!=='error')return;const value=message.text();if(value.includes('Jafla guide navigation')){if(navigationErrors.length<5)navigationErrors.push(value);return}if(consoleErrors.length<5)consoleErrors.push(value)});
 await page.addInitScript(()=>{window.__jaflaMessageTrace=[];window.addEventListener('message',event=>{const type=event.data?.type;if(typeof type==='string'&&type.startsWith('j15-'))window.__jaflaMessageTrace.push({type,lesson:event.data.lesson||null,origin:event.origin})})});
 const blocked=/(?:^|[^\p{L}\p{N}])(?:socrative|självkontroll|veckokoll|slutkontroll|kontrollera (?:målen|vad du kan)|stäm av lektionsmålen|visa vad du kan|vad kan du nu|prov|examination|facit|bedömningsuppgift|bedömningsfacit|andra chansen|tredje chansen|avslut)(?=$|[^\p{L}\p{N}])/iu;
 try{
@@ -93,7 +93,7 @@ try{
     const headings=await panel.locator('.jafla-source-explanation h3').allTextContents().catch(()=>[]);
     const trace=await page.evaluate(()=>window.__jaflaMessageTrace||[]);
     const pageConsoleErrors=consoleErrors.splice(0);
-    console.error('Jafla live-source target diagnostic',JSON.stringify({path,target,feedback:await queryResults.textContent().catch(()=>'<no results>'),context:await targetContext.textContent().catch(()=>'<no context>'),active,slides,next,headings,trace,pageConsoleErrors}));
+    console.error('Jafla live-source target diagnostic',JSON.stringify({path,target,feedback:await queryResults.textContent().catch(()=>'<no results>'),context:await targetContext.textContent().catch(()=>'<no context>'),active,slides,next,headings,trace,pageConsoleErrors,navigationErrors}));
     throw error;
    }
    const explanation=panel.locator('.jafla-source-explanation');const shown=await explanation.textContent();
