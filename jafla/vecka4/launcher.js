@@ -229,12 +229,14 @@ window.addEventListener('message',e=>{if(e.source!==frame.contentWindow||e.origi
   const target=e.data.index,serial=++guideNavSerial;
   if(!Number.isInteger(target)||target<0||target>=document.querySelectorAll('.slide').length){frame.contentWindow.postMessage({type:'j15-guide-nav-failed'},location.origin);return}
   JaflaLessonBridge.navigate(target);
-  const started=performance.now();
+  const started=performance.now();let retried=false;
   const confirm=()=>requestAnimationFrame(()=>{
    if(serial!==guideNavSerial||dialog.hidden)return;
    const slides=Array.from(document.querySelectorAll('.slide')),actual=slides.indexOf(current());
    if(actual===target){sync();send();dialog.scrollIntoView({block:'start'});return}
-   if(performance.now()-started<1500){confirm();return}
+   const elapsed=performance.now()-started;
+   if(!retried&&elapsed>250){retried=true;JaflaLessonBridge.navigate(target)}
+   if(elapsed<4000){confirm();return}
    sync();frame.contentWindow.postMessage({type:'j15-guide-nav-failed'},location.origin);
   });
   confirm();
