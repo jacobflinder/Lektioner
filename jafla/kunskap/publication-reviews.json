@@ -335,7 +335,7 @@
     },
     "fy2/kapitel-1/vertikalt-och-horisontellt-kast/index.html": {
       "kind": "content",
-      "sourceDigest": "415fd35d6a8ee3800e5d318888dd37da7ecddd1bc6fda7f9c78bc09e6097db88",
+      "sourceDigest": "a15162bd1d3eeb197e088c9e62353b4c1afac403a3dc3eb77ceb4f96d257e971",
       "cardIds": [
         "fy2-fallande-apa",
         "fy2-horizontal-kast",
@@ -763,6 +763,11 @@
       "kind": "content",
       "sourceDigest": "f216a41b599e6c946ba4a6b6fa02c2e0a40d145e8fb2bee78e73ee9ca4ec3d7b",
       "cardIds": [
+        "fy1-energy-lab-bag-error",
+        "fy1-energy-lab-bag-mass",
+        "fy1-energy-lab-bag-measure",
+        "fy1-energy-lab-collision-method",
+        "fy1-energy-lab-momentum-report",
         "ht26-fy1-impuls"
       ],
       "coverage": "Startfråga kopplar till Elastiska och oelastiska stötar. Jafla-kort: Bestäm påsens massa med rörelsemängd. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
@@ -772,6 +777,11 @@
       "kind": "content",
       "sourceDigest": "84c4ca82485d5441b622c6e7877118c6d18c3857dfe78c8801446428e42cb6c8",
       "cardIds": [
+        "fy1-thermal-buoyancy-book",
+        "fy1-thermal-buoyancy-demo",
+        "fy1-thermal-buoyancy-derivation",
+        "fy1-thermal-buoyancy-equilibrium",
+        "fy1-thermal-buoyancy-hull",
         "ht26-fy1-arkimedes"
       ],
       "coverage": "Startfråga kopplar till Tryck. Jafla-kort: Lyftkraft från undanträngd vätska. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
@@ -781,6 +791,10 @@
       "kind": "content",
       "sourceDigest": "afc8989dd3f2a63417b52be9d51a69704d88f8ca9b39c0334554c389d360a893",
       "cardIds": [
+        "fy1-thermal-pressure-extra-book",
+        "fy1-thermal-pressure-gas-link",
+        "fy1-thermal-pressure-lab",
+        "fy1-thermal-pressure-slope",
         "ht26-fy1-extra-tryck"
       ],
       "coverage": "Startfråga kopplar till Ideala gaslagen. Jafla-kort: Läs tryckgrafen och skilj på tryckslag. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
@@ -790,6 +804,12 @@
       "kind": "content",
       "sourceDigest": "12be43b85c387460d6730e385b5ff8c1f12dd689776e1e4f83f6df4f84bc2822",
       "cardIds": [
+        "fy1-thermal-gas-book",
+        "fy1-thermal-gas-boyle",
+        "fy1-thermal-gas-constraints",
+        "fy1-thermal-gas-kelvin",
+        "fy1-thermal-gas-model",
+        "fy1-thermal-gas-pressure-volume",
         "ht26-fy1-idealgas"
       ],
       "coverage": "Startfråga kopplar till Arkimedes princip. Jafla-kort: Använd ideala gaslagen med rätt tryck och temperatur. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
@@ -799,6 +819,11 @@
       "kind": "content",
       "sourceDigest": "1ba822893c87d6576d40d2b53694db188a08f32859347088e3eb37cf13260f3b",
       "cardIds": [
+        "fy1-thermal-barometer",
+        "fy1-thermal-hydraulics",
+        "fy1-thermal-hydrostatic",
+        "fy1-thermal-pressure",
+        "fy1-thermal-pressure-book",
         "ht26-fy1-tryck"
       ],
       "coverage": "Startfråga kopplar till Laboration – impuls och rörelsemängd. Jafla-kort: Tryck från kraft, area och djup. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
@@ -808,6 +833,10 @@
       "kind": "content",
       "sourceDigest": "68e55c62aa9df2f6adee069e67cf25160f3944de6c3d3239fde7b8ebf5000459",
       "cardIds": [
+        "fy1-thermal-calorimetry-derive",
+        "fy1-thermal-calorimetry-errors",
+        "fy1-thermal-calorimetry-report",
+        "fy1-thermal-calorimetry-setup",
         "ht26-fy1-varmekapacitet"
       ],
       "coverage": "Startfråga kopplar till Smälta och stelna. Jafla-kort: Bestäm värmekapacitet från temperaturgrafens lutning. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
@@ -817,6 +846,11 @@
       "kind": "content",
       "sourceDigest": "7b492bedd96e7a78caf3d9ed94663d9816565013a925e63e658786a69adcd6f6",
       "cardIds": [
+        "fy1-thermal-repeat-condensation",
+        "fy1-thermal-repeat-gas-buoyancy",
+        "fy1-thermal-repeat-heating-curve",
+        "fy1-thermal-repeat-pressure",
+        "fy1-thermal-repeat-pressure-heat-book",
         "ht26-fy1-repetition-tryck-varme"
       ],
       "coverage": "Startfråga kopplar till Laborationsuppgifter och labbrapport. Jafla-kort: Knyt ihop tryck, uppvärmning och fasövergångar. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
@@ -826,6 +860,11 @@
       "kind": "content",
       "sourceDigest": "4c539fda52ab2b2c7e1446aa66df6abae903fca16b14058459ccff7cb40c4bf1",
       "cardIds": [
+        "fy1-thermal-phase-balance",
+        "fy1-thermal-phase-book",
+        "fy1-thermal-phase-curve",
+        "fy1-thermal-phase-energy",
+        "fy1-thermal-phase-three-steps",
         "ht26-fy1-smalta-stelna"
       ],
       "coverage": "Startfråga kopplar till Värme och temperatur 1. Jafla-kort: Följ energin när is smälter i saft. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
@@ -835,6 +874,11 @@
       "kind": "content",
       "sourceDigest": "46dac70c8a01565b6252e8748bca20f947fd5d4926ee2bc32b7a476d1c09ea00",
       "cardIds": [
+        "fy1-thermal-heat-coast",
+        "fy1-thermal-report-book",
+        "fy1-thermal-report-calc",
+        "fy1-thermal-report-discussion",
+        "fy1-thermal-report-slope",
         "ht26-fy1-rapport"
       ],
       "coverage": "Startfråga kopplar till Smälta och stelna. Jafla-kort: Från grafens lutning till rapporterat c-värde. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
