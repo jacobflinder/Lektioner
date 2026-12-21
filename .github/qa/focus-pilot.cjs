@@ -14,7 +14,7 @@ const hiddenState=page=>slide(page).evaluate(el=>[...el.querySelectorAll('detail
 const geometry=page=>slide(page).evaluate(el=>[...el.querySelectorAll('h1,h2,p,figure,svg,math,section,article,.card,.panel,.step')].filter(e=>{if(!e.getClientRects().length||e.closest('[hidden]')||getComputedStyle(e).visibility==='hidden')return false;for(let p=e.parentElement;p&&p!==el;p=p.parentElement)if(p.matches('details:not([open])')&&!p.querySelector(':scope > summary')?.contains(e))return false;return true}).map(e=>{const b=e.getBoundingClientRect(),c=getComputedStyle(e);return [e.tagName,...[b.x+scrollX,b.y+scrollY,b.width,b.height].map(n=>Math.round(n*10)/10),c.backgroundColor,c.fontSize]}));
 async function showPanel(page){if(await page.locator('#pf-panel').isHidden())await page.locator('#pf-handle').click()}
 async function button(page,id){await showPanel(page);await page.locator('#'+id).click();await wait(page)}
-async function closePanel(page){if(await page.locator('#pf-panel').isVisible())await page.locator('#pf-close').click()}
+async function closePanel(page){const panel=page.locator('#pf-panel');if(!(await panel.evaluate(e=>e.hidden)))await page.locator('#pf-close').click();await page.waitForFunction(()=>document.querySelector('#pf-panel')?.hidden===true)}
 async function navigate(page,index){const j=page.locator('#jump');assert.ok(await j.count(),'jump missing');await j.selectOption({index});await wait(page)}
 (async()=>{
  const browser=await ({chromium,webkit}[browserName]).launch();
@@ -76,7 +76,7 @@ async function navigate(page,index){const j=page.locator('#jump');assert.ok(awai
         await recall.locator(':scope > summary').click();await wait(page);
       }
     }
-    await page.locator('#pf-range').fill('5');assert.equal(await page.locator('html').evaluate(e=>e.style.getPropertyValue('--pf-factor')),'0.05');
+    await button(page,'pf-default');await page.locator('#pf-range').fill('5');assert.equal(await page.locator('html').evaluate(e=>e.style.getPropertyValue('--pf-factor')),'0.05');
     await page.locator('#pf-range').fill('100');assert.equal(await page.locator('html').evaluate(e=>e.style.getPropertyValue('--pf-factor')),'1');
     await button(page,'pf-default');await button(page,'pf-all');await closePanel(page);
     await navigate(page,1);assert.equal(await active(page).count(),0,'slide change resets active blocks');
