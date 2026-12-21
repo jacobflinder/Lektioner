@@ -559,7 +559,7 @@
     },
     "mato1c/kapitel-1/introduktion/index.html": {
       "kind": "content",
-      "sourceDigest": "2859e6c85e44b563524b7b42917a62f7df569c41e63753afbbaf5ef544ab49a6",
+      "sourceDigest": "1c4a9c2283c538d3e4fe00d33fcb31fb11f1729227bc95c5c8667bc1465858e9",
       "cardIds": [
         "ma3c-algebra-algebra-rules",
         "ma3c-algebra-intro-book",
@@ -570,7 +570,7 @@
     },
     "mato1c/kapitel-1/polynom-och-rakneregler/index.html": {
       "kind": "content",
-      "sourceDigest": "f96947a1a4ce909ba26e30d85b484437ea606065d17ac25c79888f2fe2486783",
+      "sourceDigest": "cabf1883c8cedefa60f8ec0748d55ca6fbe0ea19385a363a51d4464ced3bb21e",
       "cardIds": [
         "ma3c-algebra-factor-book",
         "ma3c-algebra-factor-coefficient",
@@ -582,7 +582,7 @@
     },
     "mato1c/kapitel-1/ekvationer/index.html": {
       "kind": "content",
-      "sourceDigest": "63a9dbfc2232f3b55efcb25545572e347e644342892274a2370f20de587d7420",
+      "sourceDigest": "7ee9dd0733507920c439306cc3b7eb129cdf57648cddec7d14473d13cb5c6131",
       "cardIds": [
         "ma3c-algebra-equation-book",
         "ma3c-algebra-equation-pq",
@@ -595,7 +595,7 @@
     },
     "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html": {
       "kind": "content",
-      "sourceDigest": "23cd5a2fdfdb78cb0ab28b48de1347a56d252568b080ad5c5da57a3f8187566c",
+      "sourceDigest": "5807d10b97f02e13bae7f50dc9949eb76b4baced937a4ca535306b79793dc202",
       "cardIds": [
         "ma3c-algebra-factor-groups",
         "ma3c-algebra-factor-negative",
@@ -607,7 +607,7 @@
     },
     "mato1c/kapitel-1/absolutbelopp/index.html": {
       "kind": "content",
-      "sourceDigest": "53e7b4ea5b9c746c54322d0f42b2a50da7d4d04e54002d12a2816e38040a1ce5",
+      "sourceDigest": "e0673c863e7a53781aeb25c48f7d02d71bc4ca602577bca7bd40d3e3698ce878",
       "cardIds": [
         "ma3c-algebra-absolute-book",
         "ma3c-algebra-absolute-cases",
@@ -620,7 +620,7 @@
     },
     "ma4/kapitel-2/produktregeln/index.html": {
       "kind": "content",
-      "sourceDigest": "f1e25a08228b5de44e0c7b653477a3d78783042de9c237ce71b13e713354dfa6",
+      "sourceDigest": "9855799c2a3d526fa2a50da54cfa4f0d41b40c66ffaa20d579dea81c0d385f1b",
       "cardIds": [
         "ma4-aug-product-application",
         "ma4-aug-product-proof",
@@ -631,7 +631,7 @@
     },
     "ma4/kapitel-2/kvotregeln/index.html": {
       "kind": "content",
-      "sourceDigest": "439119b8b3bd39dfe6ebe827dd074bc7c242a87d3db0b26eea6e3877dbd1f80d",
+      "sourceDigest": "bdfa064550065b8f9979b63b75efcdda20b275b0c14491ed0b9fa131ee78a9a8",
       "cardIds": [
         "ma4-aug-quotient-rewrite",
         "ma4-aug-quotient-rule",
@@ -642,7 +642,7 @@
     },
     "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "0d04dac9d3bc83042574914848e4f33f9b8881251d7b116cf72bd02b2c049887",
+      "sourceDigest": "64f7049ba4042e30e85f4ee7244dd9a870d95572b022d5adb6d8b241c5d6f37b",
       "cardIds": [
         "ma4-aug-exp-derivatives",
         "ma4-aug-ln-proof",
@@ -653,7 +653,7 @@
     },
     "ma4/kapitel-2/derivator-och-grafer/index.html": {
       "kind": "content",
-      "sourceDigest": "9e024bb995dfae585caac9fa3524766b57fba2f192db75dcd1f21035bc18dab8",
+      "sourceDigest": "80c3333f6bb633db2cf0ed8f8da71ac70c70764a64130087f023076283deb9bd",
       "cardIds": [
         "ma4-aug-graph-endpoints",
         "ma4-aug-graph-sign",
@@ -664,7 +664,7 @@
     },
     "ma4/kapitel-2/derivator-och-tillampningar/index.html": {
       "kind": "content",
-      "sourceDigest": "c25cb2c8e9bc05131ed3c22e6efab3f067dd68f7f67c072b9d9cb5ed32cd3018",
+      "sourceDigest": "6869cccd34cf5e21ec56c50889e1e5756de8ff84f79da0b5f040b174465f2024",
       "cardIds": [
         "ma4-aug-app-fastest",
         "ma4-aug-app-model-extreme",
@@ -675,7 +675,7 @@
     },
     "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html": {
       "kind": "content",
-      "sourceDigest": "224695592afe198d0d84dd5c71481faf2cc927bca662713cca6b37173efae2dc",
+      "sourceDigest": "fbb4721d39195873f673c0b8224f7e9d2a867bad1f17b270eea74e2d94552798",
       "cardIds": [
         "ma4-aug-chain-instant",
         "ma4-aug-chain-method",
