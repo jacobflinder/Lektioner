@@ -9069,7 +9069,7 @@
         "absolutbelopp"
       ],
       "path": "mato1c/kapitel-1/absolutbelopp/index.html",
-      "blob": "72931469a17b8004ac34075319dcb47bc591b445",
+      "blob": "79d204208cb8cdefef965118497d28bffe3815f0",
       "location": "Bokarbete",
       "url": "mato1c/kapitel-1/absolutbelopp/",
       "body": "S.28. Nivå 1 1186–1191; nivå 2 1192–1196; nivå 3 1197. Samtliga uppgifter och deluppgifter på minst två hela nivåer.",
@@ -9087,7 +9087,7 @@
         "teckenfall"
       ],
       "path": "mato1c/kapitel-1/absolutbelopp/index.html",
-      "blob": "72931469a17b8004ac34075319dcb47bc591b445",
+      "blob": "79d204208cb8cdefef965118497d28bffe3815f0",
       "location": "Dela upp i två teckenfall",
       "url": "mato1c/kapitel-1/absolutbelopp/",
       "body": "Sätt inre uttrycket lika med noll, dela vid nollstället. Noll hör till icke-negativt fall. |x+4|=x+4 vid x≥−4, −(x+4)=−x−4 vid x<−4. Behåll parentes när minuset bryts ut.",
@@ -9124,7 +9124,7 @@
         "avstånd"
       ],
       "path": "mato1c/kapitel-1/absolutbelopp/index.html",
-      "blob": "72931469a17b8004ac34075319dcb47bc591b445",
+      "blob": "79d204208cb8cdefef965118497d28bffe3815f0",
       "location": "Avståndet från noll",
       "url": "mato1c/kapitel-1/absolutbelopp/",
       "body": "|a|=a om a≥0, −a om a<0. Avstånd från noll. |x−c| är avstånd mellan x och c; |x−c|=|c−x|. Minus utanför beloppstecken står kvar.",
@@ -9159,7 +9159,7 @@
         "fall"
       ],
       "path": "mato1c/kapitel-1/absolutbelopp/index.html",
-      "blob": "72931469a17b8004ac34075319dcb47bc591b445",
+      "blob": "79d204208cb8cdefef965118497d28bffe3815f0",
       "location": "Lös en ekvation på tallinjen och algebraiskt",
       "url": "mato1c/kapitel-1/absolutbelopp/",
       "body": "Tolka avstånd först, skriv två teckenfall och kontrollera varje rot mot rätt intervall och ursprungsekvation. |x−4|=5: x≥4 ⇒x−4=5 ⇒x=9; x<4 ⇒−(x−4)=5 ⇒x=−1. Båda tillåtna.",
@@ -9197,7 +9197,7 @@
         "olikhet"
       ],
       "path": "mato1c/kapitel-1/absolutbelopp/index.html",
-      "blob": "72931469a17b8004ac34075319dcb47bc591b445",
+      "blob": "79d204208cb8cdefef965118497d28bffe3815f0",
       "location": "Vilka punkter ligger tillräckligt nära?",
       "url": "mato1c/kapitel-1/absolutbelopp/",
       "body": "|x−2|<6: gränser 2−6=−4 och 2+6=8; −4<x<8. Med ≤ ingår gränspunkterna. Markera gränserna på tallinje. När x står i båda led, lös respektive teckenfall och kontrollera.",
