@@ -7151,7 +7151,7 @@
         "fritt fall"
       ],
       "path": "fy2/kapitel-1/vertikalt-och-horisontellt-kast/index.html",
-      "blob": "daf3779dbe6f4b1b37dc4115760cb776babd552c",
+      "blob": "8db7f4722508ad400c29181f7279e5677379d686",
       "location": "Bild 5: Samma tid i x-led och y-led",
       "body": "I x-led är a_x=0 och v_x=v_0x, så s_x=v_0x t. I y-led är v_0y=0 och a_y=−g, så s_y=−gt²/2. Båda rörelserna använder samma tid t. Två föremål som börjar på samma höjd samtidigt får samma vertikala förflyttning vid varje gemensam tid.",
       "kind": "knowledge",
@@ -7415,7 +7415,7 @@
         "horisontellt kast"
       ],
       "path": "fy2/kapitel-1/vertikalt-och-horisontellt-kast/index.html",
-      "blob": "daf3779dbe6f4b1b37dc4115760cb776babd552c",
+      "blob": "8db7f4722508ad400c29181f7279e5677379d686",
       "location": "Bild 6: Hur långt från bordet hamnar kulan?",
       "body": "Bestäm falltiden i y-led från s_y=−gt²/2 och använd sedan samma tid i x-led med s_x=v_0x t. I lektionens exempel är v_0x=2,0 m/s och bordshöjden 1,0 m; falltiden blir ungefär 0,45 s och sidledsavståndet ungefär 0,90 m.",
       "kind": "knowledge",
@@ -7583,7 +7583,7 @@
         "karusell"
       ],
       "path": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html",
-      "blob": "d0db4c11e86c6b01c5714596c80a11a906e56833",
+      "blob": "dc755696a5e8b6fa12d823517799e7dfaf8f7fbd",
       "location": "Nisse på karusellen",
       "url": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/",
       "body": "Rita tyngd och normalkraft i vertikalplanet; de balanserar i källans horisontella modeller. Sätet/stödet ger horisontell kraft. Karusell: a_c=v²/r; F_c=ma_c. I accelererande bil används F_res=ma framåt.",
@@ -7843,7 +7843,7 @@
         "tangent"
       ],
       "path": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html",
-      "blob": "d0db4c11e86c6b01c5714596c80a11a906e56833",
+      "blob": "dc755696a5e8b6fa12d823517799e7dfaf8f7fbd",
       "location": "Demo – när kulan lämnar banan",
       "url": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/",
       "body": "När sidkraften upphör fortsätter kulan momentant längs tangenten med samma hastighet. Modellen visas uppifrån. Välj in mot centrum som positiv riktning: F_c=ma_c=mv²/r. Dubbla v vid samma r ger fyra gånger resultanten.",
@@ -7922,7 +7922,7 @@
         "svacka"
       ],
       "path": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html",
-      "blob": "d0db4c11e86c6b01c5714596c80a11a906e56833",
+      "blob": "dc755696a5e8b6fa12d823517799e7dfaf8f7fbd",
       "location": "Plan väg, krön och svacka",
       "url": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/",
       "body": "På plan väg N=mg. Vid krön, nedåt positivt: F_c=mg−N=mv²/r; N=mg−mv²/r. I svacka, uppåt positivt: F_c=N−mg. Överst inuti en loop är både N och mg riktade nedåt, F_c=N+mg. Markera centrum och skilj kraftresultant från enskilda krafter.",
@@ -8049,7 +8049,7 @@
         "högsta punkten"
       ],
       "path": "fy2/kapitel-1/vertikalt-och-horisontellt-kast/index.html",
-      "blob": "daf3779dbe6f4b1b37dc4115760cb776babd552c",
+      "blob": "8db7f4722508ad400c29181f7279e5677379d686",
       "location": "Bild 2: Vertikalt kast och fritt fall",
       "body": "Med uppåt som positiv riktning är a_y=−g under hela rörelsen och v_y=v_0y−gt. Vid fritt fall från vila är v_0y=0; i högsta punkten är v_y=0 men a_y=−g. Utan luftmotstånd är farten lika stor på samma höjd på upp- och nedvägen.",
       "kind": "knowledge",
