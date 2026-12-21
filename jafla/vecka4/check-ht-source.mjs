@@ -54,7 +54,13 @@ try{
    await attempt.fill('Jag markerar det som är givet och väljer ett samband.');
    assert.equal(await reveal.isDisabled(),false,'A written attempt should unlock step one on '+route.path);
    let shown=0;
-   for(let i=0;i<8&&!await reveal.isDisabled();i++){
+   for(let i=0;i<8;i++){
+    let disabled;
+    try{disabled=await reveal.isDisabled({timeout:5000})}catch(error){
+     console.error('HT staged-help diagnostic',JSON.stringify({route:route.path,width,context:await panel.locator('#context').textContent().catch(()=>null),questionButtons:await panel.locator('#slide-questions button').allTextContents().catch(()=>[]),message:await panel.locator('#message').textContent().then(text=>text?.slice(0,600)).catch(()=>null),messageButtons:await panel.locator('#message button').allTextContents().catch(()=>[]),revealCount:await reveal.count().catch(()=>null)}));
+     throw error;
+    }
+    if(disabled)break;
     await reveal.click();shown++;
     assert.equal(await explanation.locator('.stages p').count(),shown,'One explanation step should appear at a time for '+route.path);
    }
