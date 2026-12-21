@@ -9613,7 +9613,7 @@
         "termer"
       ],
       "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
-      "blob": "6a3af95cabd484b9d4a05b73cbd360d178bff657",
+      "blob": "f9fad2d8ae75468b4c3b0175470f389f64c61ebc",
       "location": "Faktorisera grupper av termer",
       "url": "mato1c/kapitel-1/ekvationer-och-faktorisering/",
       "body": "Faktorisera varje grupp för sig. (x³−5x²)−(3x−15)=0 ⇒x²(x−5)−3(x−5)=0 ⇒(x−5)(x²−3)=0 ⇒(x−5)(x+√3)(x−√3)=0. Nollprodukt ger −√3,√3,5.",
@@ -9646,7 +9646,7 @@
         "koefficient"
       ],
       "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
-      "blob": "6a3af95cabd484b9d4a05b73cbd360d178bff657",
+      "blob": "f9fad2d8ae75468b4c3b0175470f389f64c61ebc",
       "location": "Behåll minustecknet i faktorformen",
       "url": "mato1c/kapitel-1/ekvationer-och-faktorisering/",
       "body": "Bryt ut koefficienten så parentesen börjar med positiv x²-term. Sätt polynom lika med noll, pq-formeln, sätt tillbaka koefficienten. Exempel 20+15z−5z²=−5(z²−3z−4); rötter 4,−1 ⇒−5(z−4)(z+1).",
@@ -9679,7 +9679,7 @@
         "parentes"
       ],
       "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
-      "blob": "6a3af95cabd484b9d4a05b73cbd360d178bff657",
+      "blob": "f9fad2d8ae75468b4c3b0175470f389f64c61ebc",
       "location": "Bryt ut en hel parentes",
       "url": "mato1c/kapitel-1/ekvationer-och-faktorisering/",
       "body": "Lös x²(x+2)−36(x+2)=0 ⇒(x+2)(x²−36)=0. Nollproduktmetoden: x+2=0 ⇒x=−2 eller x²=36 ⇒x=±6. Konstant faktor skild från noll ger ingen rot.",
@@ -9770,7 +9770,7 @@
         "passet"
       ],
       "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
-      "blob": "6a3af95cabd484b9d4a05b73cbd360d178bff657",
+      "blob": "f9fad2d8ae75468b4c3b0175470f389f64c61ebc",
       "location": "Bokarbete",
       "url": "mato1c/kapitel-1/ekvationer-och-faktorisering/",
       "body": "S.22–23. Fortsätt där du slutade och slutför alla uppgifter och deluppgifter på alla tre nivåerna: 1165–1173,1174–1178,1179–1182. Detta är källans särskilda andra-pass-instruktion.",
