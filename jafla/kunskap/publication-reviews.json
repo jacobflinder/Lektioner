@@ -896,7 +896,7 @@
     },
     "mato1c/kapitel-1/qa.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "fa63ce64285a758ccd3fabc3ff92d9dacccbf4d1dc6f4962ac7f39a225dbe27a",
+      "sourceDigest": "635d29679d934e7514c3f5fcc6efcbe2c4eb0169dce0878305d3da8ed3a1715c",
       "note": "Kapiteltestets bildantal följer fem tillagda avslutningsbilder. De nativa återblicksdetaljerna rullas fram och öppnas med Enter efter fokus, eftersom den fasta bottennavigeringen annars kan fånga pekarklick. Endast regressionskontroll ändrad; inget elevinnehåll."
     }
   },

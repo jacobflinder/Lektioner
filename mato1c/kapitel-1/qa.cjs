@@ -23,7 +23,7 @@ const { chromium } = require('playwright');
       assert.equal(await page.locator('main li a').count(), 15);
       for (const [slug, count] of [
         ['introduktion', 11],
-        ['polynom-och-rakneregler', 8],
+        ['polynom-och-rakneregler', 9],
         ['ekvationer', 11],
         ['ekvationer-och-faktorisering', 11],
         ['absolutbelopp', 13],
