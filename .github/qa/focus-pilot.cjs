@@ -72,7 +72,7 @@ async function navigate(page,index){const j=page.locator('#jump');assert.ok(awai
       if(await recall.count()){
         await recall.locator(':scope > summary').click();await wait(page);
         assert.equal(await recall.evaluate(e=>e.open),true,'start recall opens');
-        assert.equal(await recall.evaluate(e=>e.parentElement.getAttribute('data-pf-active')),'true','opened start recall is fully focused');
+        assert.equal(await recall.locator('[data-start-recall]').getAttribute('data-pf-active'),'true','opened start recall is fully focused');
         await recall.locator(':scope > summary').click();await wait(page);
       }
     }
