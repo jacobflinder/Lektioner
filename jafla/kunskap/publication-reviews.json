@@ -1606,6 +1606,36 @@
       "sourceDigest": "ea3bb3d75cb803a3df7c9375cde338a0aaec64bb578295962253e0a11a4fe72c",
       "note": "Endast regressionskontrollens selectors och bildantal; filen ändrar inte lektion, startfråga eller Jafla-innehåll."
     }
+    "ma4/kapitel-4/qa/browser-smoke.cjs": {
+      "sourceDigest": "1c334f477c01aa41ea8f5c26559c614107a47f9bf54f90a9e9ab64b043df3e46",
+      "kind": "technical-only",
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-01.cjs": {
+      "sourceDigest": "be6f81eb9417dd23e1d7c43ad6b834537765ca745b9864cf0f1d2096943ba503",
+      "kind": "technical-only",
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-02.cjs": {
+      "sourceDigest": "6e5d7a72b892a70fcb4988097d11abdb3528ca09a5587501e0a7c869d92d2d92",
+      "kind": "technical-only",
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras."
+    },
+    "ma4/kapitel-4/qa/equation-spacing-ma4-01-03.cjs": {
+      "sourceDigest": "59bd9cd09edb081d002c8f4f21b9fc28eed9aff076789aa90bbf20a6a21c79b3",
+      "kind": "technical-only",
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-mult-division-v23.cjs": {
+      "sourceDigest": "a5c502d7f74576d288c349da9e705499edd41b91982657a0038d7c4b3a4562d5",
+      "kind": "technical-only",
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-polar-form-v23.cjs": {
+      "sourceDigest": "fce34c539556f62beeb556114aa37f83732e1da5829b8331c3825a7e9892c601",
+      "kind": "technical-only",
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras."
+    },
   },
   "exclusions": {
     "fy2/kapitel-2/harmoniska-svangningar-fortsattning/index.html": {
