@@ -1,7 +1,7 @@
 .kvot .slide > .math-givens,
 .kvot .work > .math-givens { justify-items: start; }
 
-.kvot .slide:has(.answer[open]) .practice,
+.kvot .slide:has(.answer[open]:not(.ma4-starter-content)) .practice,
 .kvot .slide:not(:has(.answer[open])) [data-reveal-tangent] { display: none; }
 
 .kvotfigur svg {

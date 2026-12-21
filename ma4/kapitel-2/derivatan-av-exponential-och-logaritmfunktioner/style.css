@@ -1,7 +1,7 @@
 .exp-log .math-givens,
 .exp-log .math-steps { justify-items: start; }
 
-.exp-log .slide:has(.answer[open]) .practice,
+.exp-log .slide:has(.answer[open]:not(.ma4-starter-content)) .practice,
 .exp-log .slide:not(:has(.answer[open])) [data-show-with-answer] { display: none; }
 
 .exp-log .calculation-pair > div { min-width: 0; }

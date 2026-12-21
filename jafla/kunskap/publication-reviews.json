@@ -898,6 +898,72 @@
       "kind": "technical-only",
       "sourceDigest": "635d29679d934e7514c3f5fcc6efcbe2c4eb0169dce0878305d3da8ed3a1715c",
       "note": "Kapiteltestets bildantal följer fem tillagda avslutningsbilder. De nativa återblicksdetaljerna rullas fram och öppnas med Enter efter fokus, eftersom den fasta bottennavigeringen annars kan fånga pekarklick. Endast regressionskontroll ändrad; inget elevinnehåll."
+    },
+    "ma4/kapitel-2/produktregeln/style.css": {
+      "kind": "content",
+      "sourceDigest": "58dea03a7887b5b7c58c21bf578d5a6421cc8d3f4f8ebd5fefdd217bc5541392",
+      "affectedLessons": [
+        "ma4/kapitel-2/produktregeln/index.html"
+      ],
+      "reviewedLessons": [
+        "ma4/kapitel-2/produktregeln/index.html"
+      ],
+      "note": "K07/K21: öppning av den separata introduktionsgenomgången lämnar elevens startkontroll synlig och användbar. Övriga svarspaneler fortsätter att dölja övningsformuläret när facit visas."
+    },
+    "ma4/kapitel-2/kvotregeln/style.css": {
+      "kind": "content",
+      "sourceDigest": "07cc20023c5a5e765afa2d4f428b2ad3a46fd833ea32370859b8ba2a00932bca",
+      "affectedLessons": [
+        "ma4/kapitel-2/kvotregeln/index.html"
+      ],
+      "reviewedLessons": [
+        "ma4/kapitel-2/kvotregeln/index.html"
+      ],
+      "note": "K07/K21: öppning av den separata introduktionsgenomgången lämnar elevens startkontroll synlig och användbar. Övriga svarspaneler fortsätter att dölja övningsformuläret när facit visas."
+    },
+    "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/style.css": {
+      "kind": "content",
+      "sourceDigest": "47c4eb1299f3638c0a63e9253ffa2c0eb12573146d24e2f06342dde738c5c4aa",
+      "affectedLessons": [
+        "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html"
+      ],
+      "reviewedLessons": [
+        "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html"
+      ],
+      "note": "K07/K21: öppning av den separata introduktionsgenomgången lämnar elevens startkontroll synlig och användbar. Övriga svarspaneler fortsätter att dölja övningsformuläret när facit visas."
+    },
+    "ma4/kapitel-2/derivator-och-grafer/style.css": {
+      "kind": "content",
+      "sourceDigest": "035e97c12a1acd693eca1342ec3c4c3812cc8a4ca5e9d4e68b2d00cc2e73e61a",
+      "affectedLessons": [
+        "ma4/kapitel-2/derivator-och-grafer/index.html"
+      ],
+      "reviewedLessons": [
+        "ma4/kapitel-2/derivator-och-grafer/index.html"
+      ],
+      "note": "K07/K21: öppning av den separata introduktionsgenomgången lämnar elevens startkontroll synlig och användbar. Övriga svarspaneler fortsätter att dölja övningsformuläret när facit visas."
+    },
+    "ma4/kapitel-2/derivator-och-tillampningar/style.css": {
+      "kind": "content",
+      "sourceDigest": "8d7958e2fb844150960d8e058d46a9a821d3cef6195a3694d899d5b9628fc4f4",
+      "affectedLessons": [
+        "ma4/kapitel-2/derivator-och-tillampningar/index.html"
+      ],
+      "reviewedLessons": [
+        "ma4/kapitel-2/derivator-och-tillampningar/index.html"
+      ],
+      "note": "K07/K21: öppning av den separata introduktionsgenomgången lämnar elevens startkontroll synlig och användbar. Övriga svarspaneler fortsätter att dölja övningsformuläret när facit visas."
+    },
+    "ma4/kapitel-2/tillampningar-med-kedjeregeln/style.css": {
+      "kind": "content",
+      "sourceDigest": "af94bf663a6610a28b71eed1a22f105b94dd43a0b445593aae5ea572b58087d1",
+      "affectedLessons": [
+        "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html"
+      ],
+      "reviewedLessons": [
+        "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html"
+      ],
+      "note": "K07/K21: öppning av den separata introduktionsgenomgången lämnar elevens startkontroll synlig och användbar. Övriga svarspaneler fortsätter att dölja övningsformuläret när facit visas."
     }
   },
   "exclusions": {
