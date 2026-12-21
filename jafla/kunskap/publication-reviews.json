@@ -556,6 +556,208 @@
       "sourceDigest": "0744ccdf0585714c7afa9306f62511a5c050c5a6a8292c431b97578825c77714",
       "cardIds": [],
       "note": "Endast mobil CSS justerad på egen-arbete-bilden: innehållet får använda tillgänglig bredd utan att krympa MathML under 480 px. Lektionens text, matematik, exempel och ordningsföljd är oförändrade."
+    },
+    "mato1c/kapitel-1/introduktion/index.html": {
+      "kind": "content",
+      "sourceDigest": "8491b4d908a3b119dcc50afb7a298603993d3feb7e1c9c62da0fe90b1e331d46",
+      "cardIds": [
+        "ma3c-algebra-algebra-rules",
+        "ma3c-algebra-intro-book",
+        "ma3c-algebra-polynomial-definition"
+      ],
+      "note": "K05 kontroll: startfråga/återblick granskad mot aktuell webblektion, samma tre mål återges nu i en ny avslutande bild med bok- eller Teams-uppgift. Befintliga källkort och lösningskedjor är bevarade.",
+      "coverage": "Källkarta: mato1c/kapitel-1/KALLGRANSKNING.md. K05 granskar startfråga, klickbar återblick, mål, avslutande mål och aktuell bok-/Teams-koppling mot den befintliga webblektionen; befintliga innehållspunkter och metodkedjor bevaras."
+    },
+    "mato1c/kapitel-1/polynom-och-rakneregler/index.html": {
+      "kind": "content",
+      "sourceDigest": "264d69b43298c34310c75b99d84ccef3d405862e8f64a5bbfc55e41088bde4f8",
+      "cardIds": [
+        "ma3c-algebra-factor-book",
+        "ma3c-algebra-factor-coefficient",
+        "ma3c-algebra-factor-pq",
+        "ma3c-algebra-factor-rules"
+      ],
+      "note": "K05 kontroll: startfråga/återblick granskad mot aktuell webblektion, samma tre mål återges nu i en ny avslutande bild med bok- eller Teams-uppgift. Befintliga källkort och lösningskedjor är bevarade.",
+      "coverage": "Källkarta: mato1c/kapitel-1/KALLGRANSKNING.md. K05 granskar startfråga, klickbar återblick, mål, avslutande mål och aktuell bok-/Teams-koppling mot den befintliga webblektionen; befintliga innehållspunkter och metodkedjor bevaras."
+    },
+    "mato1c/kapitel-1/ekvationer/index.html": {
+      "kind": "content",
+      "sourceDigest": "555e91fb496ad37c2758853c54658479c06845d65ebaa2c495dbc260df0b1848",
+      "cardIds": [
+        "ma3c-algebra-equation-book",
+        "ma3c-algebra-equation-pq",
+        "ma3c-algebra-square-root",
+        "ma3c-algebra-substitution-fourth",
+        "ma3c-algebra-substitution-root"
+      ],
+      "note": "K05 kontroll: startfråga/återblick granskad mot aktuell webblektion, samma tre mål återges nu i en ny avslutande bild med bok- eller Teams-uppgift. Befintliga källkort och lösningskedjor är bevarade.",
+      "coverage": "Källkarta: mato1c/kapitel-1/KALLGRANSKNING.md. K05 granskar startfråga, klickbar återblick, mål, avslutande mål och aktuell bok-/Teams-koppling mot den befintliga webblektionen; befintliga innehållspunkter och metodkedjor bevaras."
+    },
+    "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html": {
+      "kind": "content",
+      "sourceDigest": "44a9b916503e25810acf9042323cb3d6f9432903c1b72be2c6d662c73ed92a44",
+      "cardIds": [
+        "ma3c-algebra-factor-groups",
+        "ma3c-algebra-factor-negative",
+        "ma3c-algebra-factor-parenthesis",
+        "ma3c-algebra-factor2-book"
+      ],
+      "note": "K05 kontroll: startfråga/återblick granskad mot aktuell webblektion, samma tre mål återges nu i en ny avslutande bild med bok- eller Teams-uppgift. Befintliga källkort och lösningskedjor är bevarade.",
+      "coverage": "Källkarta: mato1c/kapitel-1/KALLGRANSKNING.md. K05 granskar startfråga, klickbar återblick, mål, avslutande mål och aktuell bok-/Teams-koppling mot den befintliga webblektionen; befintliga innehållspunkter och metodkedjor bevaras."
+    },
+    "mato1c/kapitel-1/absolutbelopp/index.html": {
+      "kind": "content",
+      "sourceDigest": "64dab1067a2d2e5e810fe66b80c2b2d66516419722b806802617992e8444e1dc",
+      "cardIds": [
+        "ma3c-algebra-absolute-book",
+        "ma3c-algebra-absolute-cases",
+        "ma3c-algebra-absolute-definition",
+        "ma3c-algebra-absolute-equation",
+        "ma3c-algebra-absolute-inequality"
+      ],
+      "note": "K05 kontroll: startfråga/återblick granskad mot aktuell webblektion, samma tre mål återges nu i en ny avslutande bild med bok- eller Teams-uppgift. Befintliga källkort och lösningskedjor är bevarade.",
+      "coverage": "Källkarta: mato1c/kapitel-1/KALLGRANSKNING.md. K05 granskar startfråga, klickbar återblick, mål, avslutande mål och aktuell bok-/Teams-koppling mot den befintliga webblektionen; befintliga innehållspunkter och metodkedjor bevaras."
+    },
+    "ma4/kapitel-2/produktregeln/index.html": {
+      "kind": "content",
+      "sourceDigest": "cc02b5be4c1aee7fc73b0948e2fec10c0f2fc3b5193dd695325984e8e459e8bc",
+      "cardIds": [
+        "ma4-aug-product-application",
+        "ma4-aug-product-proof",
+        "ma4-aug-product-rule"
+      ],
+      "note": "Ma4-originalgranskning hade redan genomförts enligt lärarens anvisning; denna jämförelse använder den befintliga webblektionen. Startfråga med klickbar återblick och öppningsinnehåll efter tänketid; samma tre mål återges sist med uppgift. Befintligt innehåll bevarat.",
+      "coverage": "Jämförelsebas: den befintliga Ma4-webblektionen och granskningen ma4-repetition-v38.md. Enligt lärarens beslut görs ingen ny originaljämförelse. K05 tillför startfråga med klickbar återblick, öppningsinnehåll efter tänketid och samma tre mål sist med uppgiftskoppling; resterande webbinnehåll bevaras."
+    },
+    "ma4/kapitel-2/kvotregeln/index.html": {
+      "kind": "content",
+      "sourceDigest": "9797d10c6578e7451921a52e76dfd38aabd3829b7327b6730bff2da9c673b999",
+      "cardIds": [
+        "ma4-aug-quotient-rewrite",
+        "ma4-aug-quotient-rule",
+        "ma4-aug-quotient-tangent"
+      ],
+      "note": "Ma4-originalgranskning hade redan genomförts enligt lärarens anvisning; denna jämförelse använder den befintliga webblektionen. Startfråga med klickbar återblick och öppningsinnehåll efter tänketid; samma tre mål återges sist med uppgift. Befintligt innehåll bevarat.",
+      "coverage": "Jämförelsebas: den befintliga Ma4-webblektionen och granskningen ma4-repetition-v38.md. Enligt lärarens beslut görs ingen ny originaljämförelse. K05 tillför startfråga med klickbar återblick, öppningsinnehåll efter tänketid och samma tre mål sist med uppgiftskoppling; resterande webbinnehåll bevaras."
+    },
+    "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html": {
+      "kind": "content",
+      "sourceDigest": "2938ce0abfe72eebb80aaba266dc79342f5bdc4231e53136402730555bed5a4f",
+      "cardIds": [
+        "ma4-aug-exp-derivatives",
+        "ma4-aug-ln-proof",
+        "ma4-aug-log-domain"
+      ],
+      "note": "Ma4-originalgranskning hade redan genomförts enligt lärarens anvisning; denna jämförelse använder den befintliga webblektionen. Startfråga med klickbar återblick och öppningsinnehåll efter tänketid; samma tre mål återges sist med uppgift. Befintligt innehåll bevarat.",
+      "coverage": "Jämförelsebas: den befintliga Ma4-webblektionen och granskningen ma4-repetition-v38.md. Enligt lärarens beslut görs ingen ny originaljämförelse. K05 tillför startfråga med klickbar återblick, öppningsinnehåll efter tänketid och samma tre mål sist med uppgiftskoppling; resterande webbinnehåll bevaras."
+    },
+    "ma4/kapitel-2/derivator-och-grafer/index.html": {
+      "kind": "content",
+      "sourceDigest": "ba81d5e22fab46771d2b61e55d5005a5c3a9251923da88a306111fd580e49681",
+      "cardIds": [
+        "ma4-aug-graph-endpoints",
+        "ma4-aug-graph-sign",
+        "ma4-aug-graph-stationary"
+      ],
+      "note": "Ma4-originalgranskning hade redan genomförts enligt lärarens anvisning; denna jämförelse använder den befintliga webblektionen. Startfråga med klickbar återblick och öppningsinnehåll efter tänketid; samma tre mål återges sist med uppgift. Befintligt innehåll bevarat.",
+      "coverage": "Jämförelsebas: den befintliga Ma4-webblektionen och granskningen ma4-repetition-v38.md. Enligt lärarens beslut görs ingen ny originaljämförelse. K05 tillför startfråga med klickbar återblick, öppningsinnehåll efter tänketid och samma tre mål sist med uppgiftskoppling; resterande webbinnehåll bevaras."
+    },
+    "ma4/kapitel-2/derivator-och-tillampningar/index.html": {
+      "kind": "content",
+      "sourceDigest": "bf1cfd7bc2a48d1fd1ab22ca0bc59bc53b3ee4b5880bb4cfe564152edcbe21eb",
+      "cardIds": [
+        "ma4-aug-app-fastest",
+        "ma4-aug-app-model-extreme",
+        "ma4-aug-app-rate"
+      ],
+      "note": "Ma4-originalgranskning hade redan genomförts enligt lärarens anvisning; denna jämförelse använder den befintliga webblektionen. Startfråga med klickbar återblick och öppningsinnehåll efter tänketid; samma tre mål återges sist med uppgift. Befintligt innehåll bevarat.",
+      "coverage": "Jämförelsebas: den befintliga Ma4-webblektionen och granskningen ma4-repetition-v38.md. Enligt lärarens beslut görs ingen ny originaljämförelse. K05 tillför startfråga med klickbar återblick, öppningsinnehåll efter tänketid och samma tre mål sist med uppgiftskoppling; resterande webbinnehåll bevaras."
+    },
+    "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html": {
+      "kind": "content",
+      "sourceDigest": "55065f7c7a2e15da055429d19809bb82cf344186015fbc49101779e108cb814f",
+      "cardIds": [
+        "ma4-aug-chain-instant",
+        "ma4-aug-chain-method",
+        "ma4-aug-chain-rule"
+      ],
+      "note": "Ma4-originalgranskning hade redan genomförts enligt lärarens anvisning; denna jämförelse använder den befintliga webblektionen. Startfråga med klickbar återblick och öppningsinnehåll efter tänketid; samma tre mål återges sist med uppgift. Befintligt innehåll bevarat.",
+      "coverage": "Jämförelsebas: den befintliga Ma4-webblektionen och granskningen ma4-repetition-v38.md. Enligt lärarens beslut görs ingen ny originaljämförelse. K05 tillför startfråga med klickbar återblick, öppningsinnehåll efter tänketid och samma tre mål sist med uppgiftskoppling; resterande webbinnehåll bevaras."
+    },
+    "fy1/kapitel-5/repetition-arbete-och-energi/index.html": {
+      "kind": "content",
+      "sourceDigest": "351e472d67928557db3a6f0aebed179b8ee09b481acb865058ef0b66ba733c09",
+      "cardIds": [
+        "fy1-energy-repeat-bounce-energy",
+        "fy1-energy-repeat-bounce-fall",
+        "fy1-energy-repeat-work",
+        "fy1-energy-repeat-work-book"
+      ],
+      "note": "K05: startfråga, klickbar återblick till tidigare samband, tre inledningsmål och samma mål i avslutningen med uppgiftskoppling. Befintliga Jafla-kort är bevarade; ingen AI-attest eller nytt godkännande.",
+      "coverage": "Underlag: granskning/fy1-repetition-energi-ak2-gy25.md och granskning/fy1-rorelsemangd-och-stotar-gy25.md, tillsammans med befintlig webblektion och lektions-JS. K05 granskar startfråga, klickbar återblick, mål och avslutande uppgiftskoppling; befintliga Jafla-kort och ämnesinnehåll bevaras."
+    },
+    "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/index.html": {
+      "kind": "content",
+      "sourceDigest": "2057db10e5824645365899ad507867e0f9520cd1c17d98471ea265a8baffcb8d",
+      "cardIds": [
+        "fy1-energy-repeat-cost",
+        "fy1-energy-repeat-efficiency",
+        "fy1-energy-repeat-power-book",
+        "fy1-energy-repeat-power-time"
+      ],
+      "note": "K05: startfråga, klickbar återblick till tidigare samband, tre inledningsmål och samma mål i avslutningen med uppgiftskoppling. Befintliga Jafla-kort är bevarade; ingen AI-attest eller nytt godkännande.",
+      "coverage": "Underlag: granskning/fy1-repetition-energi-ak2-gy25.md och granskning/fy1-rorelsemangd-och-stotar-gy25.md, tillsammans med befintlig webblektion och lektions-JS. K05 granskar startfråga, klickbar återblick, mål och avslutande uppgiftskoppling; befintliga Jafla-kort och ämnesinnehåll bevaras."
+    },
+    "fy1/kapitel-5/rorelsemangd-och-impuls/index.html": {
+      "kind": "content",
+      "sourceDigest": "e5287a625027f188ebda01abb43cb54733a9d9cab462927cd3673855b2d2f3b0",
+      "cardIds": [
+        "fy1-energy-impulse-derivation",
+        "fy1-energy-impulse-graph",
+        "fy1-energy-impulse-method",
+        "fy1-energy-momentum-book",
+        "fy1-energy-momentum-conservation",
+        "fy1-energy-momentum-definition",
+        "fy1-energy-momentum-stick-method"
+      ],
+      "note": "K05: startfråga, klickbar återblick till tidigare samband, tre inledningsmål och samma mål i avslutningen med uppgiftskoppling. Befintliga Jafla-kort är bevarade; ingen AI-attest eller nytt godkännande.",
+      "coverage": "Underlag: granskning/fy1-repetition-energi-ak2-gy25.md och granskning/fy1-rorelsemangd-och-stotar-gy25.md, tillsammans med befintlig webblektion och lektions-JS. K05 granskar startfråga, klickbar återblick, mål och avslutande uppgiftskoppling; befintliga Jafla-kort och ämnesinnehåll bevaras."
+    },
+    "fy1/kapitel-5/elastiska-och-oelastiska-stotar/index.html": {
+      "kind": "content",
+      "sourceDigest": "a6c164da7bfce9b115f61a65a64cf3bbd8c228b6d960fca718619d0b68e207dd",
+      "cardIds": [
+        "fy1-energy-collision-book",
+        "fy1-energy-collision-elastic",
+        "fy1-energy-collision-model",
+        "fy1-energy-collision-sticking",
+        "fy1-energy-collision-system",
+        "fy1-energy-collision-types"
+      ],
+      "note": "K05: startfråga, klickbar återblick till tidigare samband, tre inledningsmål och samma mål i avslutningen med uppgiftskoppling. Befintliga Jafla-kort är bevarade; ingen AI-attest eller nytt godkännande.",
+      "coverage": "Underlag: granskning/fy1-repetition-energi-ak2-gy25.md och granskning/fy1-rorelsemangd-och-stotar-gy25.md, tillsammans med befintlig webblektion och lektions-JS. K05 granskar startfråga, klickbar återblick, mål och avslutande uppgiftskoppling; befintliga Jafla-kort och ämnesinnehåll bevaras."
+    },
+    "fy2/kapitel-1/cirkular-centralrorelse/index.html": {
+      "kind": "content",
+      "sourceDigest": "7098ccf73a627feed298298d163962d819e60f9f88af5ffa4b1cfa2efc4dfee1",
+      "cardIds": [
+        "circle"
+      ],
+      "note": "K05: öppningsfråga/återblick och mål kontrollerade mot webblektionen; avslutningen knyter målen till uppgifter. Befintliga Jafla-kort är bevarade; ingen AI-attest.",
+      "coverage": "Underlag: lektionens KALLKARTA.md samt befintlig webblektion. K05 granskar startfråga, klickbar återblick, mål och avslutande uppgiftskoppling; befintliga Jafla-kort och innehåll bevaras."
+    },
+    "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html": {
+      "kind": "content",
+      "sourceDigest": "1d527578a1d47e6f305d1c2b69f7bbcb672397bd2bca7636c6b633760c6cb3c3",
+      "cardIds": [
+        "fy2-circle-book",
+        "fy2-friction",
+        "fy2-nisse",
+        "fy2-release",
+        "fy2-road"
+      ],
+      "note": "K05: öppningsfråga/återblick och mål kontrollerade mot webblektionen; avslutningen knyter målen till uppgifter. Befintliga Jafla-kort är bevarade; ingen AI-attest.",
+      "coverage": "Underlag: lektionens KALLKARTA.md samt befintlig webblektion. K05 granskar startfråga, klickbar återblick, mål och avslutande uppgiftskoppling; befintliga Jafla-kort och innehåll bevaras."
     }
   },
   "shared": {

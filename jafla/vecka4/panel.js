@@ -37,7 +37,10 @@ function setContext(index,reset=false,title=null,count=null,rows=null){
    }));
   }
  }
- const rowsNow=liveSource?(globalThis.J15LiveSlides?.[lessonId]||null):J15Slides[lessonId],sourceRow=rowsNow?.[index];
+ const authoredRows=globalThis.J15LiveSlides?.[lessonId]||null;
+ const augustRows=liveSource&&lessonId.startsWith('live-augusti-')&&sourceRows.length&&globalThis.J15AugustSourceHelp?.row
+  ?sourceRows.map((source,i)=>globalThis.J15AugustSourceHelp.row(source,i)):null;
+ const rowsNow=liveSource?(authoredRows||augustRows):J15Slides[lessonId],sourceRow=rowsNow?.[index];
  const norm=s=>typeof s==='string'?s.replace(/\s+/g,' ').trim():'';
  const aligned=!liveSource||(Array.isArray(rowsNow)&&sourceRows.length===rowsNow.length&&norm(sourceRows[index]?.title)===norm(sourceRow?.title));
  if(!sourceRow||count!==rowsNow.length||norm(title)!==norm(sourceRow.title)||!aligned){

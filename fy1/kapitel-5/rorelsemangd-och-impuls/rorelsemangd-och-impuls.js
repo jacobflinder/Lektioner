@@ -49,7 +49,7 @@
       {text:'Beräkna impuls ur en kraft och en tid eller ur en kraftgraf.',exercises:'533 b, 536 a och 538–542.',check:'En nettokraft på 8,0 N verkar i 0,25 s. Hur stor är impulsen?',answer:eq(I,quantity('2,0',Ns))},
       {text:'Använda impulslagen för att bestämma rörelsemängd eller fart efter en påverkan.',exercises:'534–536, 538 c och 539–541.',check:'En vagn på 3,0 kg i vila får impulsen 6,0 Ns åt höger. Vilken fart får den?',answer:eq(speed,quantity('2,0',speedUnit))}
     ],
-    start:{title:'Vilken vagn är svårast att stoppa?',body:question('Jämför två lika snabba vagnar där den ena är tyngre. Vilken kräver större ändring av rörelsemängden för att stanna? Rita sedan hur du markerar motsatt rörelseriktning.'),side:twoCarts},
+    start:{title:'Vilken vagn är svårast att stoppa?',body:question('Jämför två lika snabba vagnar där den ena är tyngre. Vilken kräver större ändring av rörelsemängden för att stanna? Rita sedan hur du markerar motsatt rörelseriktning.')+`<details class="chapter-details"><summary>Visa återblick</summary><p>Välj först en positiv riktning och återkalla sambanden för rörelsemängd och impuls.</p>${eq(momentum,mass+speed)}${eq(I,F+dt,dp)}<p>Tecknet följer den valda riktningen.</p></details>`,side:twoCarts},
     activity:[
       {title:'Massa, hastighet och tecken',label:'Välj positiv riktning',
         body:`<p>Rörelsemängden har samma riktning som hastigheten. Enheten är kg·m/s.</p>${eq(momentum,mass+speed)}${question('Båda vagnarna har massan 2,0 kg och farten 3,0 m/s. Beräkna deras rörelsemängder med höger som plus.')}`,

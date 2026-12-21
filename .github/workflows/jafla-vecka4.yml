@@ -34,6 +34,23 @@ on:
       - 'fy2/kapitel-4/brytningslagen/**'
       - 'fy2/kapitel-4/raknestuga-v7-v8/**'
       - 'fy2/kapitel-4/andra-chansen-em-vagor/**'
+      - 'fy2/kapitel-1/fortsatt-cirkular-centralrorelse/**'
+      - 'fy2/kapitel-1/cirkular-centralrorelse/**'
+      - 'fy1/kapitel-5/elastiska-och-oelastiska-stotar/**'
+      - 'fy1/kapitel-5/rorelsemangd-och-impuls/**'
+      - 'fy1/kapitel-5/repetition-effekt-och-verkningsgrad/**'
+      - 'fy1/kapitel-5/repetition-arbete-och-energi/**'
+      - 'ma4/kapitel-2/tillampningar-med-kedjeregeln/**'
+      - 'ma4/kapitel-2/derivator-och-grafer/**'
+      - 'ma4/kapitel-2/derivator-och-tillampningar/**'
+      - 'ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/**'
+      - 'ma4/kapitel-2/kvotregeln/**'
+      - 'ma4/kapitel-2/produktregeln/**'
+      - 'mato1c/kapitel-1/absolutbelopp/**'
+      - 'mato1c/kapitel-1/ekvationer-och-faktorisering/**'
+      - 'mato1c/kapitel-1/ekvationer/**'
+      - 'mato1c/kapitel-1/polynom-och-rakneregler/**'
+      - 'mato1c/kapitel-1/introduktion/**'
   push:
     branches: [main]
     paths: ['jafla/vecka4/**', '.github/workflows/jafla-vecka4.yml']
@@ -65,6 +82,7 @@ jobs:
           node jafla/vecka4/check-pask-data.mjs
           node .github/qa/jafla-v4-compat.test.cjs
           node jafla/vecka4/check-source.cjs
+          node jafla/vecka4/check-augusti-source.mjs
           node jafla/vecka4/check.cjs
           node jafla/vecka3/check.cjs
       - name: Serve lessons
