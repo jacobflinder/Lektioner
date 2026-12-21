@@ -1,5 +1,5 @@
 .produkt .slide > .math-givens { justify-items: start; }
-.produkt .slide:has(.answer[open]) .practice { display: none; }
+.produkt .slide:has(.answer[open]:not(.ma4-starter-content)) .practice { display: none; }
 .produkt .calculation-pair > div { min-width: 0; }
 .produktfigur {
   padding: .5rem;

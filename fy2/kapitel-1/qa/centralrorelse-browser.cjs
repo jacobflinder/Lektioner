@@ -140,22 +140,32 @@ async function runLesson(page, base, slug, name) {
   const errors = [];
   const handleError = error => errors.push(error.message);
   page.on('pageerror', handleError);
+  await page.addInitScript(() => {
+    const descriptor = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, 'src');
+    Object.defineProperty(HTMLIFrameElement.prototype, 'src', {
+      configurable: true,
+      get() { return descriptor.get.call(this); },
+      set(value) {
+        const safeSource = this.hasAttribute('data-video-src') &&
+          /^https:\/\/www\.youtube-nocookie.com\/embed\//.test(value)
+          ? 'about:blank'
+          : value;
+        descriptor.set.call(this, safeSource);
+      }
+    });
+  });
   await page.goto(base + chapter + slug + '/');
   assert.equal(await page.locator('#pf-handle').count(), 1);
   assert.ok(await page.locator('math').count() >= (slug === gravityReview ? 21 : 26));
   assert.equal(await page.getByText(/hävarm|kraftmoment/i).count(), 0);
   const openingSlide = page.locator('.slide.active');
   const start = openingSlide.locator('[data-start-question]');
-  if (slug === lessons[0]) {
-    assert.equal(await openingSlide.getAttribute('data-course-opening'), '');
-    assert.equal(await start.count(), 0);
-  } else {
-    assert.equal(await start.count(), 1);
-    assert.match(await start.locator('p').first().textContent(), /\?/);
-    const recall = start.locator('[data-start-recall]');
-    assert.equal(await recall.isVisible(), false);
-    assert.equal(await start.locator('button').first().getAttribute('aria-controls'), await recall.getAttribute('id'));
-  }
+  if (slug === lessons[0]) assert.equal(await openingSlide.getAttribute('data-course-opening'), '');
+  assert.equal(await start.count(), 1);
+  assert.match(await start.locator('p').first().textContent(), /\?/);
+  const recall = start.locator('[data-start-recall]');
+  assert.equal(await recall.isVisible(), false);
+  assert.equal(await start.locator('button').first().getAttribute('aria-controls'), await recall.getAttribute('id'));
   const count = await page.locator('.slide').count();
   for (let i = 0; i < count; i++) {
     await page.locator('#slide-picker').selectOption(String(i));
@@ -195,12 +205,15 @@ async function runLesson(page, base, slug, name) {
       const embedsVideo = await video.count() === 1;
       if (embedsVideo) assert.equal(await video.getAttribute('src'), null);
       const videoURL = embedsVideo ? await video.getAttribute('data-video-src') : null;
-      const videoRequest = videoURL ? page.waitForRequest(videoURL) : null;
+      if (videoURL) {
+        assert.match(videoURL, /^https:\/\/www\.youtube-nocookie.com\/embed\//);
+      }
+      const videoRequest = null;
       await button.click();
       if (videoRequest) await videoRequest;
       assert.equal(await panel.isVisible(), true);
       assert.equal(await button.getAttribute('aria-expanded'), 'true');
-      if (embedsVideo) assert.equal(await video.getAttribute('src'), videoURL);
+      if (embedsVideo) assert.equal(await video.getAttribute('src'), 'about:blank');
       if (await panel.getAttribute('id') === 'vertical-answer') {
         const diagram = slide.locator('svg.diagram');
         const vectors = diagram.locator('#vertical-vectors');

@@ -1,6 +1,6 @@
 .derivator-grafer .math-givens,
 .derivator-grafer .math-steps { justify-items: start; }
-.derivator-grafer .slide:has(.answer[open]) .practice { display: none; }
+.derivator-grafer .slide:has(.answer[open]:not(.ma4-starter-content)) .practice { display: none; }
 .derivator-grafer .calculation-pair > div { min-width: 0; }
 .derivator-grafer .card h2 { margin: 0 0 .35rem; }
 .derivator-grafer .lutningsmodell { display: grid; gap: .85rem; }

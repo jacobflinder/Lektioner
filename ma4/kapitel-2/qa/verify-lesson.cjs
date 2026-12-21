@@ -64,18 +64,26 @@ exports.verifyLesson = async ({ slug, route, choices, answers, book, chapter = '
       assert.ok((await page.goto(`${site}/ma4/${chapter}/`)).ok());
       await page.locator(`a[href="${slug}/"]`).click();
       const jump = page.locator('#jump');
-      await jump.locator('option').nth(route.length - 1).waitFor({ state: 'attached' });
-      assert.deepEqual(await jump.locator('option').evaluateAll(options => options.map(option => option.value)), route);
+      const expectedRoute = await page.locator('#malochuppgifter').count()
+        ? [...route, 'malochuppgifter'] : route;
+      await jump.locator('option').nth(expectedRoute.length - 1).waitFor({ state: 'attached' });
+      assert.deepEqual(await jump.locator('option').evaluateAll(options => options.map(option => option.value)), expectedRoute);
       assert.ok(await page.locator('#previous').isDisabled());
       if (width >= 1280) await page.locator('#mode').click();
-      for (const id of route) {
+      for (const id of expectedRoute) {
         await jump.selectOption(id);
         const slide = page.locator(`#${id}`);
         const answer = slide.locator('.answer-body');
         assert.equal(await page.locator('.slide:visible').count(), 1);
         if (await answer.count()) assert.equal(await answer.isVisible(), false);
         if (inspect) await inspect(slide, id);
-        if (choices[id]) await confirmChoice(slide, choices[id], mobile);
+        if (choices[id]) {
+          const starterContent = slide.locator('details.ma4-starter-content');
+          const reopenForChoice = await starterContent.count() === 1 && !await starterContent.evaluate(node => node.open);
+          if (reopenForChoice) await starterContent.locator('summary').click();
+          await confirmChoice(slide, choices[id], mobile);
+          if (reopenForChoice) await starterContent.locator('summary').click();
+        }
         if (id === 'bokarbete') {
           const current = await slide.innerText();
           for (const text of [...book, bookInstruction]) assert.ok(current.includes(text), `Bokarbetet saknar ${text}`);
@@ -108,12 +116,12 @@ exports.verifyLesson = async ({ slug, route, choices, answers, book, chapter = '
         }
       }
       assert.ok(await page.locator('#next').isDisabled());
-      await jump.selectOption(route[0]);
-      const input = page.locator(`#${route[0]} .practice select`);
+      await jump.selectOption(expectedRoute[0]);
+      const input = page.locator(`#${expectedRoute[0]} .practice select`);
       if (await input.count()) assert.equal(await input.inputValue(), '');
       assert.deepEqual(errors, []);
       await page.close();
-      console.log(`PASS ${width}×${height}: ${slug}, ${route.length} bilder, återkoppling och boknivåer`);
+      console.log(`PASS ${width}×${height}: ${slug}, ${expectedRoute.length} bilder, återkoppling och boknivåer`);
     }
   } finally {
     await browser.close();

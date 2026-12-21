@@ -70,7 +70,7 @@
       {text:'Jämföra verkningsgrad vid samma nyttiga effekt.',exercises:'5.3 · 525 b och 530–532. Tillämpa på repetitionsuppgifterna på s. 196–199.',check:'Två apparater avger samma nyttiga effekt. Vilken får högst verkningsgrad?',answer:'<p>Apparaten med lägst tillförd effekt.</p>'},
       {text:'Omvandla Wh till kWh och räkna energikostnaden.',exercises:'5.3 · 527 a–b. Tillämpa på repetitionsuppgifterna på s. 196–199.',check:'En apparat använder 500 Wh. Vad kostar energin vid 2,00 kr/kWh?',answer:'<p>500 Wh är 0,500 kWh. Kostnaden blir 1,00 kr.</p>'}
     ],
-    start:{title:'Samma ljuseffekt, olika elförbrukning',body:question('Två tänkta lampor avger vardera 4 W ljuseffekt och används lika länge. Hur kan den ena använda mer el? Skriv en förutsägelse.')},
+    start:{title:'Samma ljuseffekt, olika elförbrukning',body:question('Två tänkta lampor avger vardera 4 W ljuseffekt och används lika länge. Hur kan den ena använda mer el? Skriv en förutsägelse.')+`<details class="chapter-details"><summary>Visa återblick</summary><p>Återkalla sambanden innan du jämför lamporna.</p>${eq(E,P+o('·')+t)}${eq(eta,f(sub(P,'n'),sub(P,'t')))}<p>Kontrollera att effekt och energi har olika enheter.</p></details>`},
     activity:[
       {title:'Tiden ändrar energianvändningen',label:'Läs effektgrafen',
         body:`<p>Grafen visar tillförd effekt. Vid konstant effekt ger rektangelns höjd gånger bredd energin i Wh.</p>${eq(E,P+o('·')+t)}${question('Ställ in fyra timmar. Beräkna energin för båda lamporna och markera sedan ytorna en i taget. Öka till åtta timmar och förklara vad som ändras.')}`,side:meter,

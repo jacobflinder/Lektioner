@@ -38,7 +38,24 @@ const lessons=[
  ['ma5/kapitel-2/bevis/induktion','live-ma5-induktion'],
  ['fy2/kapitel-4/temperaturstralning','live-fy2-temperaturstralning'],
  ['fy2/kapitel-4/fotoelektrisk-effekt','live-fy2-fotoelektrisk'],
- ['fy2/kapitel-4/compton-parbildning-annihilation','live-fy2-compton']
+ ['fy2/kapitel-4/compton-parbildning-annihilation','live-fy2-compton'],
+ ['mato1c/kapitel-1/introduktion','live-augusti-ma3c-introduktion'],
+ ['mato1c/kapitel-1/polynom-och-rakneregler','live-augusti-ma3c-polynom'],
+ ['mato1c/kapitel-1/ekvationer','live-augusti-ma3c-ekvationer'],
+ ['mato1c/kapitel-1/ekvationer-och-faktorisering','live-augusti-ma3c-faktorisering'],
+ ['mato1c/kapitel-1/absolutbelopp','live-augusti-ma3c-absolutbelopp'],
+ ['ma4/kapitel-2/produktregeln','live-augusti-ma4-produktregeln'],
+ ['ma4/kapitel-2/kvotregeln','live-augusti-ma4-kvotregeln'],
+ ['ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner','live-augusti-ma4-exp-log'],
+ ['ma4/kapitel-2/derivator-och-grafer','live-augusti-ma4-grafer'],
+ ['ma4/kapitel-2/derivator-och-tillampningar','live-augusti-ma4-tillampningar'],
+ ['ma4/kapitel-2/tillampningar-med-kedjeregeln','live-augusti-ma4-kedjeregeln'],
+ ['fy1/kapitel-5/repetition-arbete-och-energi','live-augusti-fy1-arbete-energi'],
+ ['fy1/kapitel-5/repetition-effekt-och-verkningsgrad','live-augusti-fy1-effekt-verkningsgrad'],
+ ['fy1/kapitel-5/rorelsemangd-och-impuls','live-augusti-fy1-rorelsemangd-impuls'],
+ ['fy1/kapitel-5/elastiska-och-oelastiska-stotar','live-augusti-fy1-stotar'],
+ ['fy2/kapitel-1/cirkular-centralrorelse','live-augusti-fy2-cirkular'],
+ ['fy2/kapitel-1/fortsatt-cirkular-centralrorelse','live-augusti-fy2-cirkular-fortsatt']
 ];
 const launcherTag=/<script\b(?=[^>]*\bdata-jafla-source-help\b)(?=[^>]*\bsrc=["'][^"']*\/jafla\/vecka4\/launcher\.js["'])[^>]*><\/script>/u;
 const sha256=text=>createHash('sha256').update(text,'utf8').digest('hex');

@@ -37,7 +37,7 @@
         "kraftresultant"
       ],
       "path": "fy2/kapitel-1/cirkular-centralrorelse/index.html",
-      "blob": "bed66df43c2bba15229fe8cdd94b5bbea97e0552",
+      "blob": "99f953bee940932a5852d819649008784c195afb",
       "location": "Hastighet och acceleration; härledning av centripetalaccelerationen",
       "body": "Vid likformig cirkelrörelse är farten konstant men hastighetens riktning ändras. Hastigheten är tangent till cirkeln, centripetalaccelerationen är riktad in mot centrum och vinkelrät mot hastigheten. Den inåtriktade resultanten kan utgöras av en eller flera krafter. Rita pilar i föremålets aktuella läge.",
       "kind": "knowledge",
@@ -1305,7 +1305,7 @@
         "194"
       ],
       "path": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/elastiska-och-oelastiska-stotar.js",
-      "blob": "f7519ecf0b52518f29edb6df658def2770674362",
+      "blob": "35c17b34d370517a9601f1e82e834af9ed125206",
       "location": "Elastiska och oelastiska stötar",
       "url": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/",
       "body": "Läs s. 186–194 och gör alla uppgifter 543–558 på s. 193–194. Börja 543–549 och fortsätt 550–558. Markera 549 om den gjordes gemensamt. Gör klart resten hemma. Socrative hänvisas till lektionen utan frågor eller svar.",
@@ -1324,7 +1324,7 @@
         "separationsfart"
       ],
       "path": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/elastiska-och-oelastiska-stotar.js",
-      "blob": "f7519ecf0b52518f29edb6df658def2770674362",
+      "blob": "35c17b34d370517a9601f1e82e834af9ed125206",
       "location": "Två obekanta efter en elastisk stöt",
       "url": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/",
       "body": "Skriv rörelsemängdens bevarande och rörelseenergins bevarande för båda vagnarna. Med B till höger om A måste v_B,e > v_A,e när de skiljs åt. I den elastiska modellen är separationsfarten lika med närmandefarten: v_B,e − v_A,e = v_A,f − v_B,f. Källan motiverar sambandet genom rörelsemängdens bevarande i energisambandet och faktorisering av skillnaden mellan två kvadrater; välj lösningen där vagnarna skiljs åt. Använd samma positiva riktning för båda kropparna.",
@@ -1343,7 +1343,7 @@
         "deformation"
       ],
       "path": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/elastiska-och-oelastiska-stotar.js",
-      "blob": "f7519ecf0b52518f29edb6df658def2770674362",
+      "blob": "35c17b34d370517a9601f1e82e834af9ed125206",
       "location": "Kontrollera modellen mot en simulering",
       "url": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/",
       "body": "Jämför fullständigt oelastisk och elastisk stöt i Collision Carts med samma startvärden. Läs av riktningarna efter stöten och jämför systemets totala rörelsemängd respektive rörelseenergi före och efter. Vid fastnande kan rörelseenergi omvandlas till termisk energi, deformation och ljud; rörelsemängden bevaras i isolerat system.",
@@ -1362,7 +1362,7 @@
         "tecken"
       ],
       "path": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/elastiska-och-oelastiska-stotar.js",
-      "blob": "f7519ecf0b52518f29edb6df658def2770674362",
+      "blob": "35c17b34d370517a9601f1e82e834af9ed125206",
       "location": "Två vagnar möts och fastnar",
       "url": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/",
       "body": "Källans genomarbetade originalexempel med höger som plus: p_före = 1,0 kg · 5,0 m/s − 2,0 kg · 5,0 m/s = −5,0 kg·m/s. p_efter = p_före. Gemensam hastighet v = p_efter/m_tot = (−5,0)/(3,0) m/s ≈ −1,7 m/s. Vagnarna fortsätter åt vänster. Kontrollera riktningen i modellen.",
@@ -1381,7 +1381,7 @@
         "positiv riktning"
       ],
       "path": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/elastiska-och-oelastiska-stotar.js",
-      "blob": "f7519ecf0b52518f29edb6df658def2770674362",
+      "blob": "35c17b34d370517a9601f1e82e834af9ed125206",
       "location": "Välj systemet för stöten",
       "url": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/",
       "body": "Välj båda vagnarna som system, höger som plus, rita hastighetspilar före och efter. Vid försumbar yttre impuls under den korta stöten gäller p_före = p_efter. De inre krafternas motriktade impulser tar ut varandra för systemet.",
@@ -1400,7 +1400,7 @@
         "fastnar"
       ],
       "path": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/elastiska-och-oelastiska-stotar.js",
-      "blob": "f7519ecf0b52518f29edb6df658def2770674362",
+      "blob": "35c17b34d370517a9601f1e82e834af9ed125206",
       "location": "Vad bevaras i varje stöt?",
       "url": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/",
       "body": "Vid försumbar yttre impuls bevaras rörelsemängden i båda modellerna. Vid elastisk stöt bevaras även den totala rörelseenergin. Vid fullständigt oelastisk stöt fastnar föremålen och får samma hastighet. En studs där rörelseenergin minskar är oelastisk; jämför rörelseenergin före och efter för att avgöra detta.",
@@ -1520,7 +1520,7 @@
         "rörelsemängd"
       ],
       "path": "fy1/kapitel-5/rorelsemangd-och-impuls/rorelsemangd-och-impuls.js",
-      "blob": "0926790c5b113fe89e754a649597db742e9f08f2",
+      "blob": "fc8e2cd9d222c92c129485e0e457fb9c1c396d13",
       "location": "Impulsen ändrar rörelsemängden",
       "url": "fy1/kapitel-5/rorelsemangd-och-impuls/",
       "body": "Vid konstant massa ger Newton II F = ma. Vid konstant acceleration: I = FΔt = maΔt = mΔv = Δp. Om en vagn går åt höger och bromsas är nettokraften och impulsen vänsterriktade; med höger som plus blir impulsen negativ.",
@@ -1539,7 +1539,7 @@
         "newtonsekund"
       ],
       "path": "fy1/kapitel-5/rorelsemangd-och-impuls/rorelsemangd-och-impuls.js",
-      "blob": "0926790c5b113fe89e754a649597db742e9f08f2",
+      "blob": "fc8e2cd9d222c92c129485e0e457fb9c1c396d13",
       "location": "Samma impuls på olika lång tid",
       "url": "fy1/kapitel-5/rorelsemangd-och-impuls/",
       "body": "Impulsen från nettokraften har kraftens riktning. Vid konstant kraft är I = FΔt, enheten Ns. Vid varierande kraft ger arean under F–t-grafen impulsen, med tecken från kraftriktningen. Jämför hög och kort med låg och bred puls i modellen.",
@@ -1558,7 +1558,7 @@
         "tecken"
       ],
       "path": "fy1/kapitel-5/rorelsemangd-och-impuls/rorelsemangd-och-impuls.js",
-      "blob": "0926790c5b113fe89e754a649597db742e9f08f2",
+      "blob": "fc8e2cd9d222c92c129485e0e457fb9c1c396d13",
       "location": "Från knuff till hastighet",
       "url": "fy1/kapitel-5/rorelsemangd-och-impuls/",
       "body": "Välj positiv riktning och omvandla kraft och tid till N och s. Beräkna först I = FΔt. Använd därefter Δp = I och p = mv för att bestämma den sökta hastigheten. Vid kraftpar har kropparna lika stora och motriktade impulser enligt Newton III; håll isär vilket föremål impulsen gäller. Bokuppgifterna 536 och 538 återges inte med värden eller facit.",
@@ -1796,7 +1796,7 @@
         "185"
       ],
       "path": "fy1/kapitel-5/rorelsemangd-och-impuls/rorelsemangd-och-impuls.js",
-      "blob": "0926790c5b113fe89e754a649597db742e9f08f2",
+      "blob": "fc8e2cd9d222c92c129485e0e457fb9c1c396d13",
       "location": "Rörelsemängd och impuls",
       "url": "fy1/kapitel-5/rorelsemangd-och-impuls/",
       "body": "Läs s. 180–185 och gör alla uppgifter 533–542 på s. 185. Börja 533–537 och fortsätt 538–542. Markera 536 och 538 när de gjorts tillsammans. Gör klart resten hemma. Inga numrerade bokuppgiftslösningar ingår.",
@@ -1815,7 +1815,7 @@
         "inre krafter"
       ],
       "path": "fy1/kapitel-5/rorelsemangd-och-impuls/rorelsemangd-och-impuls.js",
-      "blob": "0926790c5b113fe89e754a649597db742e9f08f2",
+      "blob": "fc8e2cd9d222c92c129485e0e457fb9c1c396d13",
       "location": "När bevaras summan?",
       "url": "fy1/kapitel-5/rorelsemangd-och-impuls/",
       "body": "Välj båda vagnarna som system. De inre krafterna ger lika stora motriktade impulser som tar ut varandra för systemet. När yttre impuls är försumbar under stöten gäller p_före = p_efter. En enskild vagn kan ändå ändra rörelsemängd.",
@@ -1834,7 +1834,7 @@
         "tecken"
       ],
       "path": "fy1/kapitel-5/rorelsemangd-och-impuls/rorelsemangd-och-impuls.js",
-      "blob": "0926790c5b113fe89e754a649597db742e9f08f2",
+      "blob": "fc8e2cd9d222c92c129485e0e457fb9c1c396d13",
       "location": "Massa, hastighet och tecken",
       "url": "fy1/kapitel-5/rorelsemangd-och-impuls/",
       "body": "Välj positiv riktning. p = mv har samma riktning som hastigheten; enheten är kg·m/s. För motsatt rörelseriktning används motsatt tecken. Tecknet anger riktningen, inte en negativ massa.",
@@ -1853,7 +1853,7 @@
         "rörelsemängd"
       ],
       "path": "fy1/kapitel-5/rorelsemangd-och-impuls/rorelsemangd-och-impuls.js",
-      "blob": "0926790c5b113fe89e754a649597db742e9f08f2",
+      "blob": "fc8e2cd9d222c92c129485e0e457fb9c1c396d13",
       "location": "Bestäm farten före stöten",
       "url": "fy1/kapitel-5/rorelsemangd-och-impuls/",
       "body": "Skriv först rörelsemängden före och efter med vald riktning. Vid fastnande är rörelsemängden efter lika med den sammanlagda massan gånger gemensam hastighet. Sätt p_före = p_efter och lös ut den sökta farten. Om en vagn var stilla före stöten bidrar den inte till rörelsemängden före. Källans elevövning lämnas för eget försök.",
@@ -2008,7 +2008,7 @@
         "energi"
       ],
       "path": "fy1/kapitel-5/repetition-arbete-och-energi/repetition-arbete-och-energi.js",
-      "blob": "c80f91f9062f88aad9cbd7df43962f66dc8bfaaa",
+      "blob": "b64365302f039fcfc93d6e79ac891d95275338ae",
       "location": "Flytta vändpunkten efter studsen",
       "url": "fy1/kapitel-5/repetition-arbete-och-energi/",
       "body": "I båda högsta lägena är farten noll. Med golvet som nollnivå är mekanisk energi då mgh. Jämför höjderna för att bestämma kvarvarande andel. Vid stöten överförs energi bland annat till termisk energi, deformation och ljud. Totala energin bevaras om omgivningen ingår i systemet.",
@@ -2027,7 +2027,7 @@
         "energiprincipen"
       ],
       "path": "fy1/kapitel-5/repetition-arbete-och-energi/repetition-arbete-och-energi.js",
-      "blob": "c80f91f9062f88aad9cbd7df43962f66dc8bfaaa",
+      "blob": "b64365302f039fcfc93d6e79ac891d95275338ae",
       "location": "Vad händer precis före studsen?",
       "url": "fy1/kapitel-5/repetition-arbete-och-energi/",
       "body": "Källans genomarbetade exempel: h = 2,0 m, golvet nollnivå, försumma luftmotstånd. Eₚ = Eₖ ger mgh = mv²/2, v = √(2gh) = √(2 · 9,82 · 2,0) m/s ≈ 6,3 m/s.",
@@ -2049,7 +2049,7 @@
         "kronor"
       ],
       "path": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/repetition-effekt-och-verkningsgrad.js",
-      "blob": "64223fcbe4fbacb66d169b53b411b0b4b4b85ac0",
+      "blob": "7b184020bc9b0af38548fbd388ef2f3edfc948f4",
       "location": "Från wattimmar till kronor",
       "url": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/",
       "body": "Omvandla Wh till kWh genom att dividera med 1000. Multiplicera med elpriset i kr/kWh. Välj storhet utifrån situationen: höjdskillnad för lägesenergi, nyttig effekt utifrån syftet, effekt och tid för energianvändning. Kontrollera att inte W och Wh förväxlas.",
@@ -2070,7 +2070,7 @@
         "verkningsgrad"
       ],
       "path": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/repetition-effekt-och-verkningsgrad.js",
-      "blob": "64223fcbe4fbacb66d169b53b411b0b4b4b85ac0",
+      "blob": "7b184020bc9b0af38548fbd388ef2f3edfc948f4",
       "location": "Varför skiljer sig verkningsgraden?",
       "url": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/",
       "body": "För lampan som ska lysa är ljuseffekten nyttig. η = P_nyttig/P_tillförd. Vid samma nyttiga effekt har apparaten med lägre tillförd effekt högre verkningsgrad. Jämför delarna i källans stapelmodell.",
@@ -2089,7 +2089,7 @@
         "verkningsgrad"
       ],
       "path": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/repetition-effekt-och-verkningsgrad.js",
-      "blob": "64223fcbe4fbacb66d169b53b411b0b4b4b85ac0",
+      "blob": "7b184020bc9b0af38548fbd388ef2f3edfc948f4",
       "location": "Repetition 5.1–5.3 – effekt och verkningsgrad",
       "url": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/",
       "body": "Fortsätt där du slutade och gör klart alla uppgifter 559, 560, 562–566, 569, 571–573; 574–575, 577, 579–583, 585; 590–591, 593–594, 596 på s. 196–199. Börja med effekt och verkningsgrad och avsluta uppgifterna från förra passet. Gör klart resten hemma.",
@@ -2109,7 +2109,7 @@
         "energianvändning"
       ],
       "path": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/repetition-effekt-och-verkningsgrad.js",
-      "blob": "64223fcbe4fbacb66d169b53b411b0b4b4b85ac0",
+      "blob": "7b184020bc9b0af38548fbd388ef2f3edfc948f4",
       "location": "Tiden ändrar energianvändningen",
       "url": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/",
       "body": "Vid konstant tillförd effekt E = Pt. Rektangelns area i P–t-grafen ger energin; watt gånger timmar ger Wh. W är effekt, Wh är energi. Om tiden fördubblas med samma effekt fördubblas energianvändningen.",
@@ -2129,7 +2129,7 @@
         "grafarea"
       ],
       "path": "fy1/kapitel-5/repetition-arbete-och-energi/repetition-arbete-och-energi.js",
-      "blob": "c80f91f9062f88aad9cbd7df43962f66dc8bfaaa",
+      "blob": "b64365302f039fcfc93d6e79ac891d95275338ae",
       "location": "Välj vägen till arbetet",
       "url": "fy1/kapitel-5/repetition-arbete-och-energi/",
       "body": "Vid konstant sned dragkraft: W = FₛΔs, använd komposanten längs vägen. Vid varierande kraft längs vägen: arean under grafen för samma komposant mot sträckan. Markera bas, höjd och område; enheten Nm = J.",
@@ -2149,7 +2149,7 @@
         "energi"
       ],
       "path": "fy1/kapitel-5/repetition-arbete-och-energi/repetition-arbete-och-energi.js",
-      "blob": "c80f91f9062f88aad9cbd7df43962f66dc8bfaaa",
+      "blob": "b64365302f039fcfc93d6e79ac891d95275338ae",
       "location": "Repetition 5.1–5.3 – arbete och mekanisk energi",
       "url": "fy1/kapitel-5/repetition-arbete-och-energi/",
       "body": "Arbeta med alla uppgifter 559, 560, 562–566, 569, 571–573; 574–575, 577, 579–583, 585; 590–591, 593–594, 596 på s. 196–199 under de två repetitionspassen. Börja med arbete och mekanisk energi. Markera var du slutade för att fortsätta nästa pass.",
@@ -6427,7 +6427,7 @@
         "cirkelrörelse"
       ],
       "path": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html",
-      "blob": "dc755696a5e8b6fa12d823517799e7dfaf8f7fbd",
+      "blob": "d0db4c11e86c6b01c5714596c80a11a906e56833",
       "location": "Arbeta vidare i boken",
       "url": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/",
       "body": "Uppgifter 102, 104–105, 107, 109, 113 och 115–117. Markera centrum och skriv Newton II radiellt. Socrative enligt källan; frågan och lösningen importeras inte.",
@@ -7036,7 +7036,7 @@
         "skiva"
       ],
       "path": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html",
-      "blob": "dc755696a5e8b6fa12d823517799e7dfaf8f7fbd",
+      "blob": "d0db4c11e86c6b01c5714596c80a11a906e56833",
       "location": "Kloss på roterande skiva",
       "url": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/",
       "body": "Friktionen är enda horisontella kraften. F_fr=F_c=mv²/r. Sätt v=2πrf: F_fr=m(2πrf)²/r=4π²mrf². Vid glidgräns r_max=F_fr,max/(4π²mf²). Konstant f ger större friktionskrav längre ut.",
@@ -7583,7 +7583,7 @@
         "karusell"
       ],
       "path": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html",
-      "blob": "dc755696a5e8b6fa12d823517799e7dfaf8f7fbd",
+      "blob": "d0db4c11e86c6b01c5714596c80a11a906e56833",
       "location": "Nisse på karusellen",
       "url": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/",
       "body": "Rita tyngd och normalkraft i vertikalplanet; de balanserar i källans horisontella modeller. Sätet/stödet ger horisontell kraft. Karusell: a_c=v²/r; F_c=ma_c. I accelererande bil används F_res=ma framåt.",
@@ -7843,7 +7843,7 @@
         "tangent"
       ],
       "path": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html",
-      "blob": "dc755696a5e8b6fa12d823517799e7dfaf8f7fbd",
+      "blob": "d0db4c11e86c6b01c5714596c80a11a906e56833",
       "location": "Demo – när kulan lämnar banan",
       "url": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/",
       "body": "När sidkraften upphör fortsätter kulan momentant längs tangenten med samma hastighet. Modellen visas uppifrån. Välj in mot centrum som positiv riktning: F_c=ma_c=mv²/r. Dubbla v vid samma r ger fyra gånger resultanten.",
@@ -7922,7 +7922,7 @@
         "svacka"
       ],
       "path": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html",
-      "blob": "dc755696a5e8b6fa12d823517799e7dfaf8f7fbd",
+      "blob": "d0db4c11e86c6b01c5714596c80a11a906e56833",
       "location": "Plan väg, krön och svacka",
       "url": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/",
       "body": "På plan väg N=mg. Vid krön, nedåt positivt: F_c=mg−N=mv²/r; N=mg−mv²/r. I svacka, uppåt positivt: F_c=N−mg. Överst inuti en loop är både N och mg riktade nedåt, F_c=N+mg. Markera centrum och skilj kraftresultant från enskilda krafter.",
@@ -9069,7 +9069,7 @@
         "absolutbelopp"
       ],
       "path": "mato1c/kapitel-1/absolutbelopp/index.html",
-      "blob": "0590f67137a6f7cad0f8a5b069e67da705715cc7",
+      "blob": "72931469a17b8004ac34075319dcb47bc591b445",
       "location": "Bokarbete",
       "url": "mato1c/kapitel-1/absolutbelopp/",
       "body": "S.28. Nivå 1 1186–1191; nivå 2 1192–1196; nivå 3 1197. Samtliga uppgifter och deluppgifter på minst två hela nivåer.",
@@ -9087,7 +9087,7 @@
         "teckenfall"
       ],
       "path": "mato1c/kapitel-1/absolutbelopp/index.html",
-      "blob": "0590f67137a6f7cad0f8a5b069e67da705715cc7",
+      "blob": "72931469a17b8004ac34075319dcb47bc591b445",
       "location": "Dela upp i två teckenfall",
       "url": "mato1c/kapitel-1/absolutbelopp/",
       "body": "Sätt inre uttrycket lika med noll, dela vid nollstället. Noll hör till icke-negativt fall. |x+4|=x+4 vid x≥−4, −(x+4)=−x−4 vid x<−4. Behåll parentes när minuset bryts ut.",
@@ -9124,7 +9124,7 @@
         "avstånd"
       ],
       "path": "mato1c/kapitel-1/absolutbelopp/index.html",
-      "blob": "0590f67137a6f7cad0f8a5b069e67da705715cc7",
+      "blob": "72931469a17b8004ac34075319dcb47bc591b445",
       "location": "Avståndet från noll",
       "url": "mato1c/kapitel-1/absolutbelopp/",
       "body": "|a|=a om a≥0, −a om a<0. Avstånd från noll. |x−c| är avstånd mellan x och c; |x−c|=|c−x|. Minus utanför beloppstecken står kvar.",
@@ -9159,7 +9159,7 @@
         "fall"
       ],
       "path": "mato1c/kapitel-1/absolutbelopp/index.html",
-      "blob": "0590f67137a6f7cad0f8a5b069e67da705715cc7",
+      "blob": "72931469a17b8004ac34075319dcb47bc591b445",
       "location": "Lös en ekvation på tallinjen och algebraiskt",
       "url": "mato1c/kapitel-1/absolutbelopp/",
       "body": "Tolka avstånd först, skriv två teckenfall och kontrollera varje rot mot rätt intervall och ursprungsekvation. |x−4|=5: x≥4 ⇒x−4=5 ⇒x=9; x<4 ⇒−(x−4)=5 ⇒x=−1. Båda tillåtna.",
@@ -9197,7 +9197,7 @@
         "olikhet"
       ],
       "path": "mato1c/kapitel-1/absolutbelopp/index.html",
-      "blob": "0590f67137a6f7cad0f8a5b069e67da705715cc7",
+      "blob": "72931469a17b8004ac34075319dcb47bc591b445",
       "location": "Vilka punkter ligger tillräckligt nära?",
       "url": "mato1c/kapitel-1/absolutbelopp/",
       "body": "|x−2|<6: gränser 2−6=−4 och 2+6=8; −4<x<8. Med ≤ ingår gränspunkterna. Markera gränserna på tallinje. När x står i båda led, lös respektive teckenfall och kontrollera.",
@@ -9230,7 +9230,7 @@
         "aritmetik"
       ],
       "path": "mato1c/kapitel-1/introduktion/index.html",
-      "blob": "18909edc8239e098ee49828e54b0a224beea1a27",
+      "blob": "6fd4d4b51d78bac8020b2991131764f5e33d36b1",
       "location": "Repetition av algebra och aritmetik",
       "url": "mato1c/kapitel-1/introduktion/",
       "body": "Distributiva lagen, konjugat- och kvadreringsregler samt potenslagar. Multiplicera parenteser, behåll parentes runt uttryck som subtraheras och samla termer av samma grad. Källans exempel (x+5)(x−5)−(x−2)²=x²−25−(x²−4x+4)=4x−29.",
@@ -9484,7 +9484,7 @@
         "passet"
       ],
       "path": "mato1c/kapitel-1/ekvationer/index.html",
-      "blob": "a32c053a4a893e6b4801842b7324ad218450e25a",
+      "blob": "c03bba8fdfc32d57593afb973a7914544e821e66",
       "location": "Bokarbete",
       "url": "mato1c/kapitel-1/ekvationer/",
       "body": "S.22–23. Nivå 1 1165–1173, nivå 2 1174–1178, nivå 3 1179–1182. Minst två hela nivåer inklusive deluppgifter i första passet. Grafisk lösning och symbolhantering jämförs i 1169. Nästa pass fortsätt.",
@@ -9503,7 +9503,7 @@
         "ett"
       ],
       "path": "mato1c/kapitel-1/ekvationer/index.html",
-      "blob": "a32c053a4a893e6b4801842b7324ad218450e25a",
+      "blob": "c03bba8fdfc32d57593afb973a7914544e821e66",
       "location": "Gör koefficienten framför",
       "url": "mato1c/kapitel-1/ekvationer/",
       "body": "Multiplicera parenteser och samla termer innan graden bestäms. Dividera båda led med ledande koefficient så x²+px+q=0; använd pq-formeln. Exempel 16x²−24x+9=0 ⇒x²−3x/2+9/16=0 ⇒x=3/4±√(9/16−9/16)=3/4, dubbelrot.",
@@ -9565,7 +9565,7 @@
         "polynom"
       ],
       "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
-      "blob": "1f29021a91cf2b1b90156455f26ee79d91d7aee5",
+      "blob": "c0b676d3bf50560edcd48a7f3771fe83d9161e31",
       "location": "Bokarbete – faktorisera polynom",
       "url": "mato1c/kapitel-1/polynom-och-rakneregler/",
       "body": "S.19. Nivå 1 1145–1151, nivå 2 1152–1156, nivå 3 1157–1159. Alla uppgifter och deluppgifter på minst två hela nivåer.",
@@ -9585,7 +9585,7 @@
         "faktorisering"
       ],
       "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
-      "blob": "1f29021a91cf2b1b90156455f26ee79d91d7aee5",
+      "blob": "c0b676d3bf50560edcd48a7f3771fe83d9161e31",
       "location": "Behåll faktorn framför parenteserna",
       "url": "mato1c/kapitel-1/polynom-och-rakneregler/",
       "body": "Bryt ut ledande koefficient före pq-formeln och behåll framför faktorerna. Exempel: 2x²−4x−6=2(x²−2x−3); x²−2x−3=0 ⇒ x=1±√(1²+3)=1±2, rötter −1,3; 2(x+1)(x−3).",
@@ -9613,7 +9613,7 @@
         "termer"
       ],
       "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
-      "blob": "f22c771b5c2bf8235c462a6cabc3893b8b941b97",
+      "blob": "6a3af95cabd484b9d4a05b73cbd360d178bff657",
       "location": "Faktorisera grupper av termer",
       "url": "mato1c/kapitel-1/ekvationer-och-faktorisering/",
       "body": "Faktorisera varje grupp för sig. (x³−5x²)−(3x−15)=0 ⇒x²(x−5)−3(x−5)=0 ⇒(x−5)(x²−3)=0 ⇒(x−5)(x+√3)(x−√3)=0. Nollprodukt ger −√3,√3,5.",
@@ -9646,7 +9646,7 @@
         "koefficient"
       ],
       "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
-      "blob": "f22c771b5c2bf8235c462a6cabc3893b8b941b97",
+      "blob": "6a3af95cabd484b9d4a05b73cbd360d178bff657",
       "location": "Behåll minustecknet i faktorformen",
       "url": "mato1c/kapitel-1/ekvationer-och-faktorisering/",
       "body": "Bryt ut koefficienten så parentesen börjar med positiv x²-term. Sätt polynom lika med noll, pq-formeln, sätt tillbaka koefficienten. Exempel 20+15z−5z²=−5(z²−3z−4); rötter 4,−1 ⇒−5(z−4)(z+1).",
@@ -9679,7 +9679,7 @@
         "parentes"
       ],
       "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
-      "blob": "f22c771b5c2bf8235c462a6cabc3893b8b941b97",
+      "blob": "6a3af95cabd484b9d4a05b73cbd360d178bff657",
       "location": "Bryt ut en hel parentes",
       "url": "mato1c/kapitel-1/ekvationer-och-faktorisering/",
       "body": "Lös x²(x+2)−36(x+2)=0 ⇒(x+2)(x²−36)=0. Nollproduktmetoden: x+2=0 ⇒x=−2 eller x²=36 ⇒x=±6. Konstant faktor skild från noll ger ingen rot.",
@@ -9707,7 +9707,7 @@
         "pq-formeln"
       ],
       "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
-      "blob": "1f29021a91cf2b1b90156455f26ee79d91d7aee5",
+      "blob": "c0b676d3bf50560edcd48a7f3771fe83d9161e31",
       "location": "Faktorisera med pq-formeln",
       "url": "mato1c/kapitel-1/polynom-och-rakneregler/",
       "body": "Sätt polynom lika med noll. För x²+px+q=0: x=−p/2±√((p/2)²−q). Rötterna x₁,x₂ ger (x−x₁)(x−x₂). Källans x²−x−6=0 ger x=0,5±√(0,5²+6)=0,5±2,5, rötter −2,3, faktorform (x+2)(x−3).",
@@ -9741,7 +9741,7 @@
         "faktoriseringsregel"
       ],
       "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
-      "blob": "1f29021a91cf2b1b90156455f26ee79d91d7aee5",
+      "blob": "c0b676d3bf50560edcd48a7f3771fe83d9161e31",
       "location": "Se en faktor direkt",
       "url": "mato1c/kapitel-1/polynom-och-rakneregler/",
       "body": "Bryt ut gemensam faktor; använd konjugatregeln a²−b²=(a+b)(a−b) eller kvadreringsreglerna baklänges. Kontrollera genom att utveckla produkten.",
@@ -9770,7 +9770,7 @@
         "passet"
       ],
       "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
-      "blob": "f22c771b5c2bf8235c462a6cabc3893b8b941b97",
+      "blob": "6a3af95cabd484b9d4a05b73cbd360d178bff657",
       "location": "Bokarbete",
       "url": "mato1c/kapitel-1/ekvationer-och-faktorisering/",
       "body": "S.22–23. Fortsätt där du slutade och slutför alla uppgifter och deluppgifter på alla tre nivåerna: 1165–1173,1174–1178,1179–1182. Detta är källans särskilda andra-pass-instruktion.",
@@ -9889,7 +9889,7 @@
         "polynom"
       ],
       "path": "mato1c/kapitel-1/introduktion/index.html",
-      "blob": "18909edc8239e098ee49828e54b0a224beea1a27",
+      "blob": "6fd4d4b51d78bac8020b2991131764f5e33d36b1",
       "location": "Bokarbete – repetition",
       "url": "mato1c/kapitel-1/introduktion/",
       "body": "Teams: hitta planering, välj mål och planera nästa övning. Repetition s.11–12: nivå 1 1104–1114; nivå 2 1115–1120; nivå 3 1121. Polynom s.14–15: nivå 1 1125–1135; nivå 2 1136–1139; nivå 3 1140–1141. Gör samtliga uppgifter och deluppgifter på minst två hela nivåer per tilldelad del. Diagnosen är separat och importeras inte.",
@@ -10282,7 +10282,7 @@
         "polynom?"
       ],
       "path": "mato1c/kapitel-1/introduktion/index.html",
-      "blob": "18909edc8239e098ee49828e54b0a224beea1a27",
+      "blob": "6fd4d4b51d78bac8020b2991131764f5e33d36b1",
       "location": "Vad är ett polynom?",
       "url": "mato1c/kapitel-1/introduktion/",
       "body": "Polynom är summa av termer axⁿ, a reell och n icke-negativt heltal. Efter förenkling bestämmer högsta exponent med koefficient skild från noll graden. Negativ exponent utesluter polynom. Sätt in hela argumentet med parenteser när funktionsvärde beräknas.",
@@ -10627,7 +10627,7 @@
         "kvadratrotsmetoden"
       ],
       "path": "mato1c/kapitel-1/ekvationer/index.html",
-      "blob": "a32c053a4a893e6b4801842b7324ad218450e25a",
+      "blob": "c03bba8fdfc32d57593afb973a7914544e821e66",
       "location": "Kvadratrotsmetoden",
       "url": "mato1c/kapitel-1/ekvationer/",
       "body": "Samla allt i vänster led, förenkla och isolera x². Vid x²=a>0: x=±√a. Exempel 5x²−48=2x² ⇒3x²−48=0 ⇒3x²=48 ⇒x²=16 ⇒x=±4.",
@@ -10659,7 +10659,7 @@
         "fjärdegradssubstitution"
       ],
       "path": "mato1c/kapitel-1/ekvationer/index.html",
-      "blob": "a32c053a4a893e6b4801842b7324ad218450e25a",
+      "blob": "c03bba8fdfc32d57593afb973a7914544e821e66",
       "location": "Substitution i en fjärdegradsekvation",
       "url": "mato1c/kapitel-1/ekvationer/",
       "body": "En produkt är noll precis när minst en faktor är noll. När x⁴=(x²)², sätt t=x²≥0. Lös andragradsekvationen i t, byt tillbaka och ta båda rötter när t>0. Exempel x⁴−20x²+64=0 ⇒ t²−20t+64=0 ⇒t=10±6, t=16,4 ⇒x=±4,±2.",
@@ -10695,7 +10695,7 @@
         "kvadratrot"
       ],
       "path": "mato1c/kapitel-1/ekvationer/index.html",
-      "blob": "a32c053a4a893e6b4801842b7324ad218450e25a",
+      "blob": "c03bba8fdfc32d57593afb973a7914544e821e66",
       "location": "Byt variabel och kontrollera",
       "url": "mato1c/kapitel-1/ekvationer/",
       "body": "t=√x innebär t≥0, x=t². Lös i t och kontrollera att kandidaten uppfyller t=√x, sedan ursprungsekvationen. x+2√x−8=0 ⇒t²+2t−8=0 ⇒t=−1±3. t=2 ger x=4; t=−4 utesluts, eftersom √16=4≠−4. Kontroll 4+4−8=0.",
@@ -14913,6 +14913,406 @@
       "body": "Ett induktionsbevis innehåller basfall för första tillåtna n, antagande för ett godtyckligt p, steg från p till p+1 och en slutsats enligt induktionsprincipen. I rekursion byts aₚ ut mot antagandets uttryck; i en summa läggs nästa term till och den gamla summan ersätts av antagandet; i delbarhetsbevis skrivs nästa uttryck så att antagen delbar del syns. NOKflex 2401–2413: minst tre hela nivåer.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma4-aug-product-rule",
+      "course": "Ma4",
+      "title": "Produktregeln för två funktioner",
+      "keywords": [
+        "produktregel",
+        "produkt",
+        "derivata",
+        "faktor"
+      ],
+      "path": "ma4/kapitel-2/produktregeln/index.html",
+      "blob": "9d614b6c6039b5a8199610634cf2ec8473c1b018",
+      "location": "Produktregeln och faktorernas bidrag.",
+      "body": "Om f och g är deriverbara gäller D(fg)=f′g+fg′. Derivera en faktor i taget och låt den andra stå kvar; summera de två bidragen.",
+      "kind": "knowledge",
+      "url": "ma4/kapitel-2/produktregeln/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><mi>f</mi><mo>·</mo><mi>g</mi><mo>)</mo></mrow><mo>=</mo><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><mi>f</mi><mo>)</mo></mrow><mo>·</mo><mi>g</mi><mo>+</mo><mi>f</mi><mo>·</mo><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><mi>g</mi><mo>)</mo></mrow></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-aug-product-proof",
+      "course": "Ma4",
+      "title": "Härledning av produktregeln",
+      "keywords": [
+        "produktregel",
+        "bevis",
+        "differenskvot",
+        "gränsvärde"
+      ],
+      "path": "ma4/kapitel-2/produktregeln/index.html",
+      "blob": "9d614b6c6039b5a8199610634cf2ec8473c1b018",
+      "location": "Fördjupning · härled produktregeln",
+      "body": "Skriv differenskvoten för f(x)g(x). Lägg till och subtrahera f(x)g(x+h), gruppera så att två differenskvoter syns och låt h gå mot noll. Deriverbarhet ger kontinuitet, vilket för den andra faktorgränsen till g(x).",
+      "kind": "knowledge",
+      "url": "ma4/kapitel-2/produktregeln/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msup><mi>y</mi><mo>′</mo></msup><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>·</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>·</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>·</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>·</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>+</mo><mfrac><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>·</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>·</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac><mo>·</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>+</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>·</mo><mfrac><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>y</mi><mo>′</mo></msup><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>·</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>·</mo><msup><mi>g</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-aug-product-application",
+      "course": "Ma4",
+      "title": "Produktregel i tangentuppgifter",
+      "keywords": [
+        "produktregel",
+        "tangent",
+        "lutning",
+        "derivata"
+      ],
+      "path": "ma4/kapitel-2/produktregeln/index.html",
+      "blob": "9d614b6c6039b5a8199610634cf2ec8473c1b018",
+      "location": "Din tur · tangentens lutning",
+      "body": "Bestäm tangentens lutning genom att derivera produkten, sätta in x-värdet och använda den givna punkten eller funktionsvärdet. Behåll båda produktregelstermerna tills insättningen är klar.",
+      "kind": "knowledge",
+      "url": "ma4/kapitel-2/produktregeln/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msup><mi>h</mi><mo>′</mo></msup><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mn>2</mn><mo>)</mo><mo>·</mo><mi>g</mi><mo>(</mo><mn>2</mn><mo>)</mo><mo>+</mo><mi>f</mi><mo>(</mo><mn>2</mn><mo>)</mo><mo>·</mo><msup><mi>g</mi><mo>′</mo></msup><mo>(</mo><mn>2</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>h</mi><mo>′</mo></msup><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>1</mn><mo>·</mo><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo><mo>+</mo><mn>3</mn><mo>·</mo><mn>4</mn><mo>=</mo><mn>10</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-aug-quotient-rule",
+      "course": "Ma4",
+      "title": "Kvotregeln och nämnarvillkor",
+      "keywords": [
+        "kvotregel",
+        "täljare",
+        "nämnare",
+        "derivata"
+      ],
+      "path": "ma4/kapitel-2/kvotregeln/index.html",
+      "blob": "bedc1cddbb10bef03a444accef3f10737ffacb45",
+      "location": "Kvotregeln",
+      "body": "För deriverbara f och g gäller kvotregeln där g(x)≠0. Täljaren är f′g−fg′ och nämnaren g². Håll minustecknet och villkoret tydliga.",
+      "kind": "knowledge",
+      "url": "ma4/kapitel-2/kvotregeln/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><mfrac><mrow><mi>f</mi></mrow><mrow><mi>g</mi></mrow></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><mi>f</mi><mo>)</mo></mrow><mo>·</mo><mi>g</mi><mo>−</mo><mi>f</mi><mo>·</mo><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><mi>g</mi><mo>)</mo></mrow></mrow><mrow><msup><mrow><mi>g</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-aug-quotient-rewrite",
+      "course": "Ma4",
+      "title": "Kvot som produkt med invers nämnare",
+      "keywords": [
+        "kvotregel",
+        "invers",
+        "kedjeregel",
+        "potens"
+      ],
+      "path": "ma4/kapitel-2/kvotregeln/index.html",
+      "blob": "bedc1cddbb10bef03a444accef3f10737ffacb45",
+      "location": "Skriv kvoten som en produkt",
+      "body": "Skriv f(x)/g(x)=f(x)·(g(x))⁻¹ där g(x)≠0. Derivera potensen med kedjeregeln och samla de två termerna över den gemensamma nämnaren g².",
+      "kind": "knowledge",
+      "url": "ma4/kapitel-2/kvotregeln/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">cos</mi><mo>⁡</mo><mspace width=\"0.12em\"/><mi>x</mi></mrow><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mi mathvariant=\"normal\">cos</mi><mo>⁡</mo><mspace width=\"0.12em\"/><mi>x</mi><mo>·</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>y</mi><mo>′</mo></msup><mo>=</mo><mo>−</mo><mi mathvariant=\"normal\">sin</mi><mo>⁡</mo><mspace width=\"0.12em\"/><mi>x</mi><mo>·</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>−</mo><mi mathvariant=\"normal\">cos</mi><mo>⁡</mo><mspace width=\"0.12em\"/><mi>x</mi><mo>·</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-aug-quotient-tangent",
+      "course": "Ma4",
+      "title": "Kvotregeln i tangentuppgifter",
+      "keywords": [
+        "kvotregel",
+        "tangent",
+        "lutning",
+        "villkor"
+      ],
+      "path": "ma4/kapitel-2/kvotregeln/index.html",
+      "blob": "bedc1cddbb10bef03a444accef3f10737ffacb45",
+      "location": "Din tur · bestäm en tangent",
+      "body": "När du bestämmer en tangent med kvotregeln, kontrollera först att nämnaren inte är noll. Beräkna derivatan och tangentpunkten med samma x-värde.",
+      "kind": "knowledge",
+      "url": "ma4/kapitel-2/kvotregeln/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest."
+    },
+    {
+      "id": "ma4-aug-exp-derivatives",
+      "course": "Ma4",
+      "title": "Derivator av exponentialfunktioner",
+      "keywords": [
+        "exponentialfunktion",
+        "e upphöjt",
+        "bas",
+        "kedjeregel"
+      ],
+      "path": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html",
+      "blob": "11ff8394a2eade4f56efc8d9f5aa4b168b7c39ab",
+      "location": "Derivatan av exponential- och logaritmfunktioner",
+      "body": "D(eˣ)=eˣ. För en positiv bas a och en deriverbar exponent u(x) ger kedjeregeln D(aᵘ)=aᵘ·ln(a)·u′. Faktorn ln(a) kommer från basen och u′ från den inre funktionen.",
+      "kind": "knowledge",
+      "url": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><msup><mrow><mi>e</mi></mrow><mrow><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>=</mo><msup><mrow><mi>e</mi></mrow><mrow><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><msup><mrow><mi>a</mi></mrow><mrow><mi>u</mi></mrow></msup><mo>)</mo></mrow><mo>=</mo><msup><mrow><mi>a</mi></mrow><mrow><mi>u</mi></mrow></msup><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mo>&#x2061;</mo><mspace width=\"0.12em\"/><mi>a</mi><mo>·</mo><msup><mi>u</mi><mo>′</mo></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-aug-log-domain",
+      "course": "Ma4",
+      "title": "Naturlig logaritm och definitionsvillkor",
+      "keywords": [
+        "naturlig logaritm",
+        "ln",
+        "definitionsmängd",
+        "kedjeregel"
+      ],
+      "path": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html",
+      "blob": "11ff8394a2eade4f56efc8d9f5aa4b168b7c39ab",
+      "location": "Naturlig logaritm",
+      "body": "D(ln(u))=u′/u och villkoret är u>0. Vid u=x blir D(ln x)=1/x för x>0. Kontrollera definitionsvillkoret före varje tillämpning.",
+      "kind": "knowledge",
+      "url": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
+      "workedMath": [
+        "<math><mrow><mi>u</mi><mo>&gt;</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><mi mathvariant=\"normal\">ln</mi><mo>&#x2061;</mo><mspace width=\"0.12em\"/><mo>(</mo><mi>u</mi><mo>)</mo><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>u</mi></mrow></mfrac><mo>·</mo><msup><mi>u</mi><mo>′</mo></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-aug-ln-proof",
+      "course": "Ma4",
+      "title": "Härledning av derivatan av ln x",
+      "keywords": [
+        "ln",
+        "bevis",
+        "inversfunktion",
+        "exponentialfunktion"
+      ],
+      "path": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html",
+      "blob": "11ff8394a2eade4f56efc8d9f5aa4b168b7c39ab",
+      "location": "Varför blir derivatan av ln x lika med 1/x?",
+      "body": "Utgå från inverssambandet x=e^(ln x) för x>0. Derivera båda leden med kedjeregeln och använd e^(ln x)=x för att få D(ln x)=1/x.",
+      "kind": "knowledge",
+      "url": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>x</mi><mo>=</mo><msup><mrow><mi>e</mi></mrow><mrow><mi mathvariant=\"normal\">ln</mi><mo>&#x2061;</mo><mspace width=\"0.12em\"/><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mn>1</mn><mo>=</mo><mi>x</mi><mo>·</mo><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><mi mathvariant=\"normal\">ln</mi><mo>&#x2061;</mo><mspace width=\"0.12em\"/><mi>x</mi><mo>)</mo></mrow></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">D</mi><mo>(</mo><mi mathvariant=\"normal\">ln</mi><mo>&#x2061;</mo><mspace width=\"0.12em\"/><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-aug-graph-sign",
+      "course": "Ma4",
+      "title": "Derivatans tecken och förändring",
+      "keywords": [
+        "derivata",
+        "teckentabell",
+        "växer",
+        "avtar"
+      ],
+      "path": "ma4/kapitel-2/derivator-och-grafer/index.html",
+      "blob": "87f98064c3c2da7aa2a3796d9f51a87e5141bb8e",
+      "location": "Bygg en teckentabell och skissa",
+      "body": "Om f′(x)>0 på ett intervall växer f där. Om f′(x)<0 avtar f där. Teckentabellen måste kontrolleras mellan alla kritiska x-värden.",
+      "kind": "knowledge",
+      "url": "ma4/kapitel-2/derivator-och-grafer/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>&gt;</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>&lt;</mo><mn>0</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-aug-graph-stationary",
+      "course": "Ma4",
+      "title": "Stationär punkt eller terrasspunkt",
+      "keywords": [
+        "stationär punkt",
+        "terrasspunkt",
+        "extrempunkt",
+        "derivata"
+      ],
+      "path": "ma4/kapitel-2/derivator-och-grafer/index.html",
+      "blob": "87f98064c3c2da7aa2a3796d9f51a87e5141bb8e",
+      "location": "Skilj en terrasspunkt från en extrempunkt",
+      "body": "f′(a)=0 ger en horisontell tangent. Teckenbyte i derivatan skiljer en lokal extrempunkt från en terrasspunkt; ett nollställe för derivatan räcker inte ensamt.",
+      "kind": "knowledge",
+      "url": "ma4/kapitel-2/derivator-och-grafer/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-aug-graph-endpoints",
+      "course": "Ma4",
+      "title": "Största och minsta värde på intervall",
+      "keywords": [
+        "extremvärde",
+        "ändpunkt",
+        "kandidat",
+        "derivata"
+      ],
+      "path": "ma4/kapitel-2/derivator-och-grafer/index.html",
+      "blob": "87f98064c3c2da7aa2a3796d9f51a87e5141bb8e",
+      "location": "Jämför även intervallets ändpunkter",
+      "body": "På ett slutet intervall jämför du funktionsvärden vid stationära kandidater och vid båda ändpunkterna. Kontrollera att alla kandidater i intervallet finns med.",
+      "kind": "knowledge",
+      "url": "ma4/kapitel-2/derivator-och-grafer/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest."
+    },
+    {
+      "id": "ma4-aug-app-rate",
+      "course": "Ma4",
+      "title": "Funktionsvärde och förändringshastighet",
+      "keywords": [
+        "förändringshastighet",
+        "enhet",
+        "derivata",
+        "värde"
+      ],
+      "path": "ma4/kapitel-2/derivator-och-tillampningar/index.html",
+      "blob": "ecb5766da2049ec60549854800ef3b0820acbc54",
+      "location": "Läs av höjden vid en given tid",
+      "body": "f(t) anger modellens värde vid tiden t. f′(t) anger förändringshastigheten och har enheten storhet per tidsenhet. Tecknet visar om storheten ökar eller minskar. Om s(t) är läget längs en linje är farten |s′(t)|.",
+      "kind": "knowledge",
+      "url": "ma4/kapitel-2/derivator-och-tillampningar/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>|</mo><msup><mi>s</mi><mo>′</mo></msup><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>|</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-aug-app-fastest",
+      "course": "Ma4",
+      "title": "Största värde eller snabbaste ökning",
+      "keywords": [
+        "snabbaste ökning",
+        "derivata",
+        "maximera",
+        "tillämpning"
+      ],
+      "path": "ma4/kapitel-2/derivator-och-tillampningar/index.html",
+      "blob": "ecb5766da2049ec60549854800ef3b0820acbc54",
+      "location": "När stiger nivån som snabbast?",
+      "body": "När du söker när en storhet växer snabbast maximerar du dess derivata. När du söker storhetens största värde maximerar du själva funktionen. De två tidpunkterna kan skilja sig.",
+      "kind": "knowledge",
+      "url": "ma4/kapitel-2/derivator-och-tillampningar/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>Q</mi><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>30</mn><mo>+</mo><mn>12</mn><msup><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><msup><mrow><mi>t</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>Q</mi><mo>′</mo></msup><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>24</mn><mi>t</mi><mo>−</mo><mn>6</mn><msup><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>6</mn><mi>t</mi><mo>·</mo><mo>(</mo><mn>4</mn><mo>−</mo><mi>t</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>Q</mi><mo>″</mo></msup><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0</mn><mo>⇔</mo><mi>t</mi><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>Q</mi><mo>′</mo></msup><mo stretchy=\"false\">(</mo><mn>2</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>48</mn><mo>−</mo><mn>24</mn><mo>=</mo><mn>24</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-aug-app-model-extreme",
+      "course": "Ma4",
+      "title": "Extremvärde i en modell",
+      "keywords": [
+        "modell",
+        "maximera",
+        "minimera",
+        "ändpunkt"
+      ],
+      "path": "ma4/kapitel-2/derivator-och-tillampningar/index.html",
+      "blob": "ecb5766da2049ec60549854800ef3b0820acbc54",
+      "location": "Din tur · få största möjliga area",
+      "body": "Välj målmodell och tillåtet intervall, hitta kritiska kandidater och jämför funktionsvärden. Tolka sedan svaret i den ursprungliga storheten och ange enheten.",
+      "kind": "knowledge",
+      "url": "ma4/kapitel-2/derivator-och-tillampningar/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest."
+    },
+    {
+      "id": "ma4-aug-chain-rule",
+      "course": "Ma4",
+      "title": "Kedjeregel för relaterade hastigheter",
+      "keywords": [
+        "kedjeregel",
+        "relaterade hastigheter",
+        "dy/dt",
+        "dx/dt"
+      ],
+      "path": "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html",
+      "blob": "67dcf4fcaf662773a4af47e2b3ae4f0cc01b4082",
+      "location": "Från sidans ändring till areans ändring",
+      "body": "Om y=f(x(t)) gäller dy/dt=(dy/dx)·(dx/dt). Skriv först vilket objekt som beror på vilket och behåll enheterna i varje faktor.",
+      "kind": "knowledge",
+      "url": "ma4/kapitel-2/tillampningar-med-kedjeregeln/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>·</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>·</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-aug-chain-method",
+      "course": "Ma4",
+      "title": "Lös ut en sökt ändringshastighet",
+      "keywords": [
+        "ändringshastighet",
+        "lös ut",
+        "kedjeregel",
+        "enhet"
+      ],
+      "path": "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html",
+      "blob": "67dcf4fcaf662773a4af47e2b3ae4f0cc01b4082",
+      "location": "Lös ut sidans förändringshastighet",
+      "body": "Skriv först sambandet mellan storheterna. Derivera med avseende på tiden innan du sätter in ögonblickets värden. Lös ut den hastighet som söks och ange enhet.",
+      "kind": "knowledge",
+      "url": "ma4/kapitel-2/tillampningar-med-kedjeregeln/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest."
+    },
+    {
+      "id": "ma4-aug-chain-instant",
+      "course": "Ma4",
+      "title": "Ögonblicksvärde och enheter",
+      "keywords": [
+        "ögonblick",
+        "enhet",
+        "tecken",
+        "kedjeregel"
+      ],
+      "path": "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html",
+      "blob": "67dcf4fcaf662773a4af47e2b3ae4f0cc01b4082",
+      "location": "Fördjupning · ett ögonblick eller en hel minut?",
+      "body": "Relaterad-hastighetsuppgifter beskriver ett ögonblick. Ange om en hastighet är positiv eller negativ och kontrollera att den sökta enheten stämmer med storheten per tid.",
+      "kind": "knowledge",
+      "url": "ma4/kapitel-2/tillampningar-med-kedjeregeln/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade webblektion som jämförelsebas; Ma4-originalen var granskade före denna ändring. Ingen AI-attest."
     }
   ],
   "coverage": {
@@ -16886,7 +17286,7 @@
       },
       {
         "path": "fy1/kapitel-5/rorelsemangd-och-impuls/rorelsemangd-och-impuls.js",
-        "blob": "0926790c5b113fe89e754a649597db742e9f08f2",
+        "blob": "fc8e2cd9d222c92c129485e0e457fb9c1c396d13",
         "locations": [
           {
             "title": "Vilken vagn är svårast att stoppa?",
@@ -16956,7 +17356,7 @@
       },
       {
         "path": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/elastiska-och-oelastiska-stotar.js",
-        "blob": "f7519ecf0b52518f29edb6df658def2770674362",
+        "blob": "35c17b34d370517a9601f1e82e834af9ed125206",
         "locations": [
           {
             "title": "Studsar vagnarna eller fastnar de?",
@@ -17309,7 +17709,7 @@
       },
       {
         "path": "fy1/kapitel-5/repetition-arbete-och-energi/repetition-arbete-och-energi.js",
-        "blob": "c80f91f9062f88aad9cbd7df43962f66dc8bfaaa",
+        "blob": "b64365302f039fcfc93d6e79ac891d95275338ae",
         "locations": [
           {
             "title": "Samma boll, ny höjd",
@@ -17365,7 +17765,7 @@
       },
       {
         "path": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/repetition-effekt-och-verkningsgrad.js",
-        "blob": "64223fcbe4fbacb66d169b53b411b0b4b4b85ac0",
+        "blob": "7b184020bc9b0af38548fbd388ef2f3edfc948f4",
         "locations": [
           {
             "title": "Samma ljuseffekt, olika elförbrukning",
@@ -19567,7 +19967,7 @@
     "lessons": [
       {
         "path": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html",
-        "blob": "dc755696a5e8b6fa12d823517799e7dfaf8f7fbd",
+        "blob": "d0db4c11e86c6b01c5714596c80a11a906e56833",
         "locations": [
           {
             "title": "Demo – när kulan lämnar banan",
@@ -20471,7 +20871,7 @@
     "lessons": [
       {
         "path": "mato1c/kapitel-1/introduktion/index.html",
-        "blob": "18909edc8239e098ee49828e54b0a224beea1a27",
+        "blob": "6fd4d4b51d78bac8020b2991131764f5e33d36b1",
         "locations": [
           {
             "title": "Vad är ett polynom?",
@@ -20501,7 +20901,7 @@
       },
       {
         "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
-        "blob": "1f29021a91cf2b1b90156455f26ee79d91d7aee5",
+        "blob": "c0b676d3bf50560edcd48a7f3771fe83d9161e31",
         "locations": [
           {
             "title": "Faktorisera med pq-formeln",
@@ -20538,7 +20938,7 @@
       },
       {
         "path": "mato1c/kapitel-1/ekvationer/index.html",
-        "blob": "a32c053a4a893e6b4801842b7324ad218450e25a",
+        "blob": "c03bba8fdfc32d57593afb973a7914544e821e66",
         "locations": [
           {
             "title": "Kvadratrotsmetoden",
@@ -20582,7 +20982,7 @@
       },
       {
         "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
-        "blob": "f22c771b5c2bf8235c462a6cabc3893b8b941b97",
+        "blob": "6a3af95cabd484b9d4a05b73cbd360d178bff657",
         "locations": [
           {
             "title": "Behåll minustecknet i faktorformen",
@@ -20619,7 +21019,7 @@
       },
       {
         "path": "mato1c/kapitel-1/absolutbelopp/index.html",
-        "blob": "0590f67137a6f7cad0f8a5b069e67da705715cc7",
+        "blob": "72931469a17b8004ac34075319dcb47bc591b445",
         "locations": [
           {
             "title": "Avståndet från noll",

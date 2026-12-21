@@ -77,7 +77,7 @@
       {text:'Bestämma den gemensamma hastigheten när två föremål fastnar.',exercises:'544 a, 545, 550–551, 554–555 och 557.',check:'En vagn på 1,0 kg med farten 3,0 m/s fastnar i en stillastående vagn på 2,0 kg. Vilken fart får de?',answer:eq(velocity,quantity('1,0',ms))},
       {text:'Skilja stötar åt genom att jämföra rörelseenergin och använda två samband vid elastisk stöt.',exercises:'545 b, 547, 549, 555–556 och 558.',check:'Vilka två storheter bevaras i en elastisk stöt utan yttre påverkan?',answer:'<p>Systemets totala rörelsemängd och totala rörelseenergi.</p>'}
     ],
-    start:{title:'Studsar vagnarna eller fastnar de?',body:question('Skjut den ena vagnen långsamt mot den stillastående. Jämför först med fjädrande stötfångare och sedan med kardborre. Förutsäg om båda vagnarna får samma hastighet i båda fallen.'),side:demo},
+    start:{title:'Studsar vagnarna eller fastnar de?',body:question('Skjut den ena vagnen långsamt mot den stillastående. Jämför först med fjädrande stötfångare och sedan med kardborre. Förutsäg om båda vagnarna får samma hastighet i båda fallen.')+`<details class="chapter-details"><summary>Visa återblick</summary><p>Återkalla vad rörelsemängd och impuls säger om systemet.</p>${eq(pf,pe)}<p>Vid elastisk stöt bevaras även systemets rörelseenergi. Jämför först med din egen förutsägelse.</p></details>`,side:demo},
     activity:[
       {title:'Välj systemet för stöten',label:'Lärardemo och EPA',
         body:`<p>Använd en plan vagnbana. Välj höger som plus och rita vagnarnas hastighetspilar före och efter. Upprepa demonstrationen med båda stötfångarna.</p>${question('Tänk själv, jämför i par och ringa sedan in systemet. Vilka krafter är inre? När kan vi försumma den yttre impulsen under den korta stöten?')}`,

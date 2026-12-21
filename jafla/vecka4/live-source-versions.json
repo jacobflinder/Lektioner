@@ -718,5 +718,367 @@
       "path": "gemensamt/fokuslage.js",
       "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
     }
+  ],
+  "live-augusti-ma3c-introduktion": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "mato1c/kapitel-1/introduktion/index.html",
+      "sha256": "352d753e14cf1b507a8250507e3d7c2b414cb11106747785d5529a5c981ba136"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    }
+  ],
+  "live-augusti-ma3c-polynom": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    },
+    {
+      "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
+      "sha256": "eaf11e796d4fcf60e036b6034024eb768f31a048131281416c92d997bd86baa4"
+    }
+  ],
+  "live-augusti-ma3c-ekvationer": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "mato1c/kapitel-1/ekvationer/index.html",
+      "sha256": "1c787cb3fd05385c16c2c5b05a146e6dce6e9dd448eec3486d147d16184b21f5"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    }
+  ],
+  "live-augusti-ma3c-faktorisering": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
+      "sha256": "9256c80b9f5e588ed2f03ef2b982448400a240473f760628bf8d65a491cf5bc3"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    }
+  ],
+  "live-augusti-ma3c-absolutbelopp": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "mato1c/kapitel-1/absolutbelopp/index.html",
+      "sha256": "d1ab14b1683e1c8bc5233c4f628e596f87e1d09e640aa6fb503c702fce31a210"
+    },
+    {
+      "path": "mato1c/kapitel-1/lektion.js",
+      "sha256": "1908640c0adf3dae92311d50a69994e79dbca11a76fde1ee10f80a27d78ee3a7"
+    }
+  ],
+  "live-augusti-ma4-produktregeln": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma4/kapitel-2/assets/del16-math.js",
+      "sha256": "66c0641971d5de1d64c7eb97ef8417ef5e744d1fe3f9ad001faed083fb50bb83"
+    },
+    {
+      "path": "ma4/kapitel-2/produktregeln/index.html",
+      "sha256": "d21f0a31248af91f911d57abe4a51a9af5c9c10d0d09d448d832c8ab12bc3914"
+    }
+  ],
+  "live-augusti-ma4-kvotregeln": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma4/kapitel-2/assets/del16-math.js",
+      "sha256": "66c0641971d5de1d64c7eb97ef8417ef5e744d1fe3f9ad001faed083fb50bb83"
+    },
+    {
+      "path": "ma4/kapitel-2/kvotregeln/index.html",
+      "sha256": "495dce09d4658c495a8ee6576fc546e61218cfd2520dbfd194b87942834e91d7"
+    }
+  ],
+  "live-augusti-ma4-exp-log": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma4/kapitel-2/assets/del16-math.js",
+      "sha256": "66c0641971d5de1d64c7eb97ef8417ef5e744d1fe3f9ad001faed083fb50bb83"
+    },
+    {
+      "path": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html",
+      "sha256": "f270317e6eb43252db0bc185eab8c2c371a9e0bf9ed105b3188959a0eed936cf"
+    }
+  ],
+  "live-augusti-ma4-grafer": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma4/kapitel-2/assets/del16-math.js",
+      "sha256": "66c0641971d5de1d64c7eb97ef8417ef5e744d1fe3f9ad001faed083fb50bb83"
+    },
+    {
+      "path": "ma4/kapitel-2/derivator-och-grafer/index.html",
+      "sha256": "2f1ccd4f22ff8a8ab269882f89021ea17c801077869c77451be942ffc9b78bba"
+    },
+    {
+      "path": "ma4/kapitel-2/derivator-och-grafer/tangenter.js",
+      "sha256": "f1ab48793d6748dd4fefdfe63bce1823dbeeefcb6386368037a0dcf09c59291f"
+    }
+  ],
+  "live-augusti-ma4-tillampningar": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma4/kapitel-2/assets/del16-math.js",
+      "sha256": "66c0641971d5de1d64c7eb97ef8417ef5e744d1fe3f9ad001faed083fb50bb83"
+    },
+    {
+      "path": "ma4/kapitel-2/derivator-och-tillampningar/index.html",
+      "sha256": "4cc08944d06d6aba781928161069e63bc39093472b1b7356bf72ed2180e191c7"
+    },
+    {
+      "path": "ma4/kapitel-2/derivator-och-tillampningar/vattenmodell.js",
+      "sha256": "70b1e7bd2d48e0b78207354474cc9d0849d3f0f3f39d8691b688941fe640677e"
+    }
+  ],
+  "live-augusti-ma4-kedjeregeln": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma4/kapitel-2/assets/del16-math.js",
+      "sha256": "66c0641971d5de1d64c7eb97ef8417ef5e744d1fe3f9ad001faed083fb50bb83"
+    },
+    {
+      "path": "ma4/kapitel-2/tillampningar-med-kedjeregeln/cirkelmodell.js",
+      "sha256": "077ed33287880b4258f5bebc1c8920e1b89498303e322a9b5a78308269d2a5d5"
+    },
+    {
+      "path": "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html",
+      "sha256": "b4a2de5e31bd242d3b0a2e7eb4f7c25a1e9496a0537f42700c0ee1277c8096a2"
+    }
+  ],
+  "live-augusti-fy1-arbete-energi": [
+    {
+      "path": "fy1/gemensamt/app.js",
+      "sha256": "972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"
+    },
+    {
+      "path": "fy1/kapitel-2/lektion.js",
+      "sha256": "f70a8fbeeea4620cf287650182116bf3ca0d4335ed1ac56760f33fa5f21ea61d"
+    },
+    {
+      "path": "fy1/kapitel-3/rorelse.js",
+      "sha256": "d275e8df4aa3b8484ac0b7acb17c0066bf2917dee1f35e3a38577e775f400f18"
+    },
+    {
+      "path": "fy1/kapitel-4/kraftdiagram.js",
+      "sha256": "db92231150fa8c15b0ee003218c2b44cfa6730a635479e376decbe73aaba11bf"
+    },
+    {
+      "path": "fy1/kapitel-5/repetition-arbete-och-energi/index.html",
+      "sha256": "499be20a2fee1e995259628501f32fe59e34425e12497b1624a9c29e854fcdb6"
+    },
+    {
+      "path": "fy1/kapitel-5/repetition-arbete-och-energi/repetition-arbete-och-energi.js",
+      "sha256": "da916a0a61df53d224f603e0ebe79dfa52b30f2b066e0b7d8cf7c68aece48030"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    }
+  ],
+  "live-augusti-fy1-effekt-verkningsgrad": [
+    {
+      "path": "fy1/gemensamt/app.js",
+      "sha256": "972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"
+    },
+    {
+      "path": "fy1/kapitel-2/lektion.js",
+      "sha256": "f70a8fbeeea4620cf287650182116bf3ca0d4335ed1ac56760f33fa5f21ea61d"
+    },
+    {
+      "path": "fy1/kapitel-3/rorelse.js",
+      "sha256": "d275e8df4aa3b8484ac0b7acb17c0066bf2917dee1f35e3a38577e775f400f18"
+    },
+    {
+      "path": "fy1/kapitel-4/kraftdiagram.js",
+      "sha256": "db92231150fa8c15b0ee003218c2b44cfa6730a635479e376decbe73aaba11bf"
+    },
+    {
+      "path": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/index.html",
+      "sha256": "4946297677586433d4f93773fca50acc25b53dc48ac8efc8df85931117a63cc2"
+    },
+    {
+      "path": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/repetition-effekt-och-verkningsgrad.js",
+      "sha256": "ad855b643aaedeac45a56f85f1118cbae16728841cbad19d23b559d50f2d6ab5"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    }
+  ],
+  "live-augusti-fy1-rorelsemangd-impuls": [
+    {
+      "path": "fy1/gemensamt/app.js",
+      "sha256": "972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"
+    },
+    {
+      "path": "fy1/kapitel-2/lektion.js",
+      "sha256": "f70a8fbeeea4620cf287650182116bf3ca0d4335ed1ac56760f33fa5f21ea61d"
+    },
+    {
+      "path": "fy1/kapitel-3/rorelse.js",
+      "sha256": "d275e8df4aa3b8484ac0b7acb17c0066bf2917dee1f35e3a38577e775f400f18"
+    },
+    {
+      "path": "fy1/kapitel-4/kraftdiagram.js",
+      "sha256": "db92231150fa8c15b0ee003218c2b44cfa6730a635479e376decbe73aaba11bf"
+    },
+    {
+      "path": "fy1/kapitel-5/rorelsemangd-och-impuls/index.html",
+      "sha256": "869d6721632b495b528f376e9988a69fe502b5c8b4fd47f53f1db9705b51fc1f"
+    },
+    {
+      "path": "fy1/kapitel-5/rorelsemangd-och-impuls/rorelsemangd-och-impuls.js",
+      "sha256": "ce9d106ae47c4be6e5eeb01566e1a647d86043e38c0fd89e804b9257a468dfb5"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    }
+  ],
+  "live-augusti-fy1-stotar": [
+    {
+      "path": "fy1/gemensamt/app.js",
+      "sha256": "972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"
+    },
+    {
+      "path": "fy1/kapitel-2/lektion.js",
+      "sha256": "f70a8fbeeea4620cf287650182116bf3ca0d4335ed1ac56760f33fa5f21ea61d"
+    },
+    {
+      "path": "fy1/kapitel-3/rorelse.js",
+      "sha256": "d275e8df4aa3b8484ac0b7acb17c0066bf2917dee1f35e3a38577e775f400f18"
+    },
+    {
+      "path": "fy1/kapitel-4/kraftdiagram.js",
+      "sha256": "db92231150fa8c15b0ee003218c2b44cfa6730a635479e376decbe73aaba11bf"
+    },
+    {
+      "path": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/elastiska-och-oelastiska-stotar.js",
+      "sha256": "6295b756b5d928613efc6153297c1341a525f16d6c09792e7434dac80f158644"
+    },
+    {
+      "path": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/index.html",
+      "sha256": "914217fb7e320b01308faf9266980dc20a6a79b6c9e50dadc5ce1dcc9968c1b3"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    }
+  ],
+  "live-augusti-fy2-cirkular": [
+    {
+      "path": "fy2/kapitel-1/cirkular-centralrorelse/index.html",
+      "sha256": "34a0f90310de924b156ad7ee11d0c2a4c562cc282a142d0d4d61b149a74d7a96"
+    },
+    {
+      "path": "fy2/kapitel-1/gemensamt/lektion.js",
+      "sha256": "a033cdd95679e2c9f0ec07c7ebdb61c7301957031b73e1078dc2a623ea795d2b"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    }
+  ],
+  "live-augusti-fy2-cirkular-fortsatt": [
+    {
+      "path": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html",
+      "sha256": "11df54aee717299218f3fc0bbf4925d92baf84a72528b5ee80f23da8ce928070"
+    },
+    {
+      "path": "fy2/kapitel-1/gemensamt/lektion.js",
+      "sha256": "a033cdd95679e2c9f0ec07c7ebdb61c7301957031b73e1078dc2a623ea795d2b"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4"
+    }
   ]
 }

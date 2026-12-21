@@ -22,11 +22,11 @@ const { chromium } = require('playwright');
       await page.goto(chapter);
       assert.equal(await page.locator('main li a').count(), 15);
       for (const [slug, count] of [
-        ['introduktion', 10],
-        ['polynom-och-rakneregler', 8],
-        ['ekvationer', 10],
-        ['ekvationer-och-faktorisering', 10],
-        ['absolutbelopp', 12],
+        ['introduktion', 11],
+        ['polynom-och-rakneregler', 9],
+        ['ekvationer', 11],
+        ['ekvationer-och-faktorisering', 11],
+        ['absolutbelopp', 13],
         ['funktioner', 11],
         ['polynomfunktioner', 10],
         ['rationella-uttryck', 10],
@@ -139,8 +139,18 @@ const { chromium } = require('playwright');
             assert.match(await slide.innerText(), /1434–1443/);
           }
           for (const control of await slide.locator('summary').all()) {
-            await control.click();
-            assert.equal(await slide.locator(['kontinuerliga-funktioner', 'repetition-infor-provet'].includes(slug) ? 'details[open]:visible' : 'details[open] .kedja:visible').count(), 1);
+            const details = control.locator('xpath=..');
+            await control.evaluate(element => element.scrollIntoView({ block: 'start', inline: 'nearest' }));
+            await control.focus();
+            await page.keyboard.press('Enter');
+            assert.ok(await details.evaluate(element => element.open));
+            const chains = details.locator('.kedja');
+            if (await chains.count()) {
+              assert.equal(await details.locator('.kedja:visible').count(), 1);
+            } else {
+              assert.ok(await details.evaluate(element => [...element.children].some(child =>
+                child.tagName !== 'SUMMARY' && getComputedStyle(child).display !== 'none')));
+            }
           }
           assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
           if (['forkorta-rationella-uttryck', 'ekvationer-och-rationella-uttryck', 'multiplicera-och-dividera-rationella-uttryck', 'tangent-och-sekant', 'gransvarde'].includes(slug)) {

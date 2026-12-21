@@ -67,7 +67,7 @@
       {text:'Välja nollnivå och beräkna läges- och rörelseenergi i två lägen.',exercises:'5.2 · 518, 520 och 524. Tillämpa på repetitionsuppgifterna på s. 196–199.',check:'Vilken energiform har en boll i vändpunkten om golvet är nollnivå?',answer:'<p>Bollen har lägesenergi. Rörelseenergin är noll när farten är noll.</p>'},
       {text:'Förklara vart mekanisk energi tar vägen i en studs.',exercises:'5.2 · 516 och 522. Tillämpa på repetitionsuppgifterna på s. 196–199.',check:'En boll studsar till halva släpphöjden. Hur stor andel mekanisk energi finns kvar?',answer:'<p>Hälften, eftersom lägesenergin är proportionell mot höjden.</p>'}
     ],
-    start:{title:'Samma boll, ny höjd',body:question('Släpp en boll en gång vid tavlan. Markera släpphöjd och högsta höjd efter studsen. Varför når bollen olika högt? Skriv en förklaring med ordet energi.')},
+    start:{title:'Samma boll, ny höjd',body:question('Släpp en boll en gång vid tavlan. Markera släpphöjd och högsta höjd efter studsen. Varför når bollen olika högt? Skriv en förklaring med ordet energi.')+`<details class="chapter-details"><summary>Visa återblick</summary><p>Med golvet som nollnivå kan vi följa mekanisk energi mellan lägena.</p>${eq(E,Ek+Ep)}${eq(W,sub(v('F'),'s')+o('·')+o('Δ')+v('s'))}<p>Vid högsta läget efter studsen är farten noll. Jämför höjderna innan du tolkar förändringen.</p></details>`},
     activity:[
       {title:'Välj vägen till arbetet',label:'Minitavlor',
         body:question('Fall A har en konstant sned dragkraft. Fall B har en kraft längs vägen som växer med sträckan. Rita eller beskriv vad du behöver läsa av i varje fall.'),

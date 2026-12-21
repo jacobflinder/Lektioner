@@ -1,6 +1,6 @@
 .tillampningar .math-givens,
 .tillampningar .math-steps { justify-items: start; }
-.tillampningar .slide:has(.answer[open]) .practice { display: none; }
+.tillampningar .slide:has(.answer[open]:not(.ma4-starter-content)) .practice { display: none; }
 .tillampningar .calculation-pair > div { min-width: 0; }
 .tillampningar .card h2 { margin: 0 0 .35rem; }
 .tillampningar .tva-grafer,
