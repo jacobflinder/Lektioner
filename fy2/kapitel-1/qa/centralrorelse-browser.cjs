@@ -140,6 +140,20 @@ async function runLesson(page, base, slug, name) {
   const errors = [];
   const handleError = error => errors.push(error.message);
   page.on('pageerror', handleError);
+  await page.addInitScript(() => {
+    const descriptor = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, 'src');
+    Object.defineProperty(HTMLIFrameElement.prototype, 'src', {
+      configurable: true,
+      get() { return descriptor.get.call(this); },
+      set(value) {
+        const safeSource = this.hasAttribute('data-video-src') &&
+          /^https:\/\/www\.youtube-nocookie.com\/embed\//.test(value)
+          ? 'about:blank'
+          : value;
+        descriptor.set.call(this, safeSource);
+      }
+    });
+  });
   await page.goto(base + chapter + slug + '/');
   assert.equal(await page.locator('#pf-handle').count(), 1);
   assert.ok(await page.locator('math').count() >= (slug === gravityReview ? 21 : 26));
@@ -192,16 +206,14 @@ async function runLesson(page, base, slug, name) {
       if (embedsVideo) assert.equal(await video.getAttribute('src'), null);
       const videoURL = embedsVideo ? await video.getAttribute('data-video-src') : null;
       if (videoURL) {
-        await page.route(videoURL, route => route.fulfill({
-          status: 200, contentType: 'text/html; charset=utf-8', body: '<!doctype html><title>Video placeholder</title>'
-        }));
+        assert.match(videoURL, /^https:\/\/www\.youtube-nocookie.com\/embed\//);
       }
-      const videoRequest = videoURL ? page.waitForRequest(videoURL) : null;
+      const videoRequest = null;
       await button.click();
       if (videoRequest) await videoRequest;
       assert.equal(await panel.isVisible(), true);
       assert.equal(await button.getAttribute('aria-expanded'), 'true');
-      if (embedsVideo) assert.equal(await video.getAttribute('src'), videoURL);
+      if (embedsVideo) assert.equal(await video.getAttribute('src'), 'about:blank');
       if (await panel.getAttribute('id') === 'vertical-answer') {
         const diagram = slide.locator('svg.diagram');
         const vectors = diagram.locator('#vertical-vectors');

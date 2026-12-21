@@ -808,8 +808,8 @@
     },
     "fy2/kapitel-1/qa/centralrorelse-browser.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "01d01355a32914ca3a1f503c819c6683cb5621ef8726a0ef9542591b8fda4ae0",
-      "note": "Regressionstestet kontrollerar första lektionens startfråga och dolda återblick. Videons verkliga URL verifieras och dess iframe-begäran får ett tomt lokalt testsvar för att undvika orelaterade korsdomänfel."
+      "sourceDigest": "bcc99e55923bfedc708f0cf3d54d24832365bc6e7aeaea0f3ec1af95952bc158",
+      "note": "Regressionstestet kontrollerar första lektionens startfråga och dolda återblick. Den riktiga YouTube-URL:en verifieras; testmiljön ersätter endast navigering för den märkta YouTube-iframe:n med about:blank så att ingen extern spelare körs. Förloppet öppnas via lektionsknappen."
     },
     "fy2/kapitel-1/vertikalt-och-horisontellt-kast/fallmodell.css": {
       "kind": "technical-only",
