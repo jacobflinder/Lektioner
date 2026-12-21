@@ -229,10 +229,15 @@ window.addEventListener('message',e=>{if(e.source!==frame.contentWindow||e.origi
   const target=e.data.index,serial=++guideNavSerial;
   if(!Number.isInteger(target)||target<0||target>=document.querySelectorAll('.slide').length){frame.contentWindow.postMessage({type:'j15-guide-nav-failed'},location.origin);return}
   JaflaLessonBridge.navigate(target);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  const started=performance.now();
+  const confirm=()=>requestAnimationFrame(()=>{
    if(serial!==guideNavSerial||dialog.hidden)return;
-   sync();if(index===target){send();dialog.scrollIntoView({block:'start'})}else frame.contentWindow.postMessage({type:'j15-guide-nav-failed'},location.origin);
-  }));
+   const slides=Array.from(document.querySelectorAll('.slide')),actual=slides.indexOf(current());
+   if(actual===target){sync();send();dialog.scrollIntoView({block:'start'});return}
+   if(performance.now()-started<1500){confirm();return}
+   sync();frame.contentWindow.postMessage({type:'j15-guide-nav-failed'},location.origin);
+  });
+  confirm();
  }
  if(e.data?.type==='j15-view-slide'){current()?.scrollIntoView({block:'start',behavior:'instant'})}
 });
