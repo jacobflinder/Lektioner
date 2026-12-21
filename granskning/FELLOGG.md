@@ -332,3 +332,9 @@ Alla fyra utkast är blockerade för publicering tills K01–K26 är verifierade
 - Pages-run `50471047653` godkänd. 31 ändrade publika resurser bytejämförda med den granskade koden; samtliga stämmer.
 - Faktisk publicerad UI-kontroll: frågan fyrfältstabell öppnar Ma5 bild 6 med tabell och fungerande förstoring/återställning. Frågan motstående katet öppnar Ma3c bild 4 med korrekt figur, 36°, 9,0 cm och x; etiketter och förstoring kontrollerade visuellt. Avatar och ordinarie lektionsnavigation fungerar.
 - Protokoll: [Jafla – figurstöd](jafla-figurstod-20261219.md). Riktad figur- och kopplingsgranskning; ingen ny fullständig original-/bok-/klassrumsattest. Övriga fynds status ändras inte.
+
+
+### QA-FOCUS-001 – Fokuslägestestet lämnade panelen öppen före återblicksklick
+- Upptäckt 2026-12-21 i `.github/qa/focus-pilot.cjs`, PR #611, test av Ma3c:s dynamiska startbrygga. P3. Chromium och WebKit visade att testet tonade ned blocken via inställningspanelen men inte stängde panelen före klicket på återblicken. Det gav klicktimeout i smal vy; ett senare reglageprov försökte också ändra reglaget när panelen var stängd.
+- Belägg: arbetsflöde 50911552311, lokala piloter vid 390, 768, 1280 och 1920 px. Detta var ett testflödesfel; ingen felaktig lektionsfunktion verifierades.
+- Åtgärd: stäng panelen och vänta tills den är dold före återblicksklicket; öppna panelen uttryckligen före reglageprovet. Status: Verifierad och stängd efter att Chromium och WebKit passerat alla fyra bredder i arbetsflöde 50912201908.

@@ -215,12 +215,12 @@
     'fy1/kapitel-7/laboration-specifik-varmekapacitet': {
       previous: "Smälta och stelna",
       question: "Förra lektionen visade energiupptag under ett fasbyte. Hur skiljer du den energin från energin som höjer temperaturen i försöket?",
-      recall: "Vid temperaturändring utan fasbyte används Q=mcΔT. Vid fasbyte går energin till att ändra aggregationstillstånd medan temperaturen är ungefär konstant."
+      recall: "Vid temperaturändring utan fasbyte beror energiöverföringen på massan, den specifika värmekapaciteten och temperaturändringen. Vid fasbyte går energin till att ändra aggregationstillstånd medan temperaturen är ungefär konstant."
     },
     'fy1/kapitel-7/smalta-och-stelna': {
       previous: "Värme och temperatur 1",
       question: "Du har följt hur temperaturen ändras när energi tillförs. Vad förändras när ämnet smälter trots fortsatt uppvärmning?",
-      recall: "Under en fasövergång kan tillförd energi gå till att ändra fas i stället för temperaturen. Skilj den energin från Q=mcΔT."
+      recall: "Under en fasövergång kan tillförd energi gå till att ändra fas i stället för temperaturen. Skilj denna fasändringsenergi från energin som behövs för att värma eller kyla ett ämne utan fasbyte."
     },
     'fy1/kapitel-7/uppgifter-och-labbrapport': {
       previous: 'Smälta och stelna',
@@ -230,7 +230,7 @@
     'fy1/kapitel-7/repetition-tryck-och-varme': {
       previous: 'Laborationsuppgifter och labbrapport',
       question: 'Välj en uppgift om tryck och en om värme. Hur avgör du från frågan vilken modell som ska användas?',
-      recall: 'Tryckuppgifter kopplas till kraft per area, vätsketryck eller gaslag. Värmeuppgifter kopplas till Q=mcΔT eller energi vid fasövergång.'
+      recall: 'Tryckuppgifter kopplas till kraft per area, vätsketryck eller gaslag. Vid uppvärmning utan fasbyte kopplas energin till massan, den specifika värmekapaciteten och temperaturändringen. Vid fasövergång används energi för att byta fas.'
     }
   };
 
@@ -266,7 +266,6 @@
     const card = document.createElement('aside');
     card.className = 'lesson-start-bridge';
     card.dataset.startQuestion = '';
-    card.setAttribute('data-focus-block', '');
     card.setAttribute('aria-label', 'Startfråga med återblick till föregående lektion');
 
     const eyebrow = document.createElement('p');

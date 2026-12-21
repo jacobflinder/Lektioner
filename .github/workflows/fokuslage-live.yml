@@ -5,6 +5,7 @@ on:
     paths:
       - "gemensamt/fokuslage.js"
       - "gemensamt/fokuslage.css"
+      - "gemensamt/start-brygga-ht.js"
       - "mato1c/kapitel-1/polynomfunktioner/index.html"
       - "ma4/kapitel-1/enhetscirkeln/index.html"
       - "ma5/kapitel-1/ladprincipen/index.html"
@@ -16,6 +17,7 @@ on:
   pull_request:
     paths:
       - ".github/qa/focus-pilot.cjs"
+      - "gemensamt/start-brygga-ht.js"
       - ".github/workflows/fokuslage-live.yml"
   workflow_dispatch:
 permissions:
