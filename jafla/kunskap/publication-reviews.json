@@ -1503,8 +1503,8 @@
     },
     "jafla/tests/local-guide-smoke.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "65a0bd68d6797891ddb45a5b34e08e44af545cfdb2bee2fe06e425cd95b5f62a",
-      "note": "Browser-QA väntar in avataren via Playwrights iframe-context. Testet testar bildladdningen inifrån den sandboxade v2/v1.5-ramen och ändrar inte tillåtelselistan eller sandboxskyddet."
+      "sourceDigest": "f7be2d4accad5f19aae188f85b2970634488c9043f42e9587d49e4c01c4a7c80",
+      "note": "Browser-QA väntar in avataren via Playwrights iframe-context. Testet testar bildladdningen inifrån den sandboxade v2/v1.5-ramen och ändrar inte tillåtelselistan eller sandboxskyddet.\nRegressionstest: lokalt sökprov väntar nu 10 sekunder i stället för 4,5 efter en enstaka tidsgräns vid surfplattebredd. Endast testets väntetid ändrad; ingen elevresurs eller lektionskod ändrad."
     },
     "gemensamt/start-brygga-ht.js": {
       "kind": "content",
