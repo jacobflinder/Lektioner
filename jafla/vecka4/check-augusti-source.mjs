@@ -17,6 +17,8 @@ assert.ok(mapped.worked.stages[1].math.includes('<math>'));
 assert.deepEqual(mapped.questions[0].stages,mapped.worked.stages);
 assert.equal(mapped.worked.requiresAttempt,true);
 assert.equal(mapped.protected,false);
+const multiFormula=row({...source,formulas:Array.from({length:6},(_,i)=>'<math><mn>'+String(i+1)+'</mn></math>')},0,'live-augusti-fy2-cirkular');
+assert.equal(multiFormula.worked.stages.reduce((total,stage)=>total+(stage.math.match(/<math\\b/g)||[]).length,0),6);
 assert.ok(mapped.support.explain.includes(source.body));
 const integral=row({...source,title:'Integralberäkning med primitiv funktion'},0,'live-ht-mato1c-integralberakning-med-primitiv-funktion');
 assert.equal(integral.questions[0].prompt.includes('tecknad integral'),true);
