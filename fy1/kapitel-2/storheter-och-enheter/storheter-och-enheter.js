@@ -34,7 +34,7 @@
       title: 'Välj verktyg för minst fyra mätningar',
       label: 'Enskilt, par, alla',
       body: `<ol>
-        <li><b>Enskilt.</b> Skriv minst fyra mätbara föremål eller händelser. Välj ett instrument till varje. Börja gärna med längd, tid, massa och temperatur.</li>
+        <li><b>Enskilt.</b> Skriv minst fyra mätbara föremål eller händelser. För varje, välj en SI-storhet att mäta och ett instrument. Börja gärna med längd, tid, massa och temperatur.</li>
         <li><b>Par.</b> Jämför och välj en mätning som ni kan upprepa på samma sätt.</li>
         <li><b>Alla.</b> Föreslå vad klassen kan mäta. Motivera vilken enhet och vilket instrument som passar.</li></ol>
         <p>I SI finns också elektrisk ström, substansmängd och ljusstyrka. Deras grundenheter är ampere, mol och candela.</p>`,

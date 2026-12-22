@@ -11,10 +11,12 @@ lesson({
   async check({ slide, go }) {
     await go(2);
     assert.match(await slide.innerText(), /Enskilt.*Par.*Alla/s);
+    assert.match(await slide.innerText(), /SI-storhet att mäta/);
     assert.match(await slide.innerText(), /Välj verktyg för minst fyra mätningar/);
     assert.match(await slide.innerText(), /minst fyra/);
     await go(3);
     assert.equal(await slide.getByRole('link', { name: 'Phyphox' }).getAttribute('href'), 'https://phyphox.org/');
+    assert.match(await slide.innerText(), /Mät minst fyra storheter som ingår i SI/);
     assert.match(await slide.innerText(), /Längd.*Tid.*Massa.*Temperatur/s);
     assert.match(await slide.innerText(), /Fyra exempel på mätuppställningar/);
     assert.equal(await slide.getByRole('img', { name: /Fyra exempel på mätuppställningar/ }).count(), 1);
