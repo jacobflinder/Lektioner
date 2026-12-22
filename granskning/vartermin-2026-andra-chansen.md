@@ -10,6 +10,7 @@
 ## Ändringar som ingår
 
 - Varje sida får en startfråga eller en tydlig föregående-lektionsfråga. En klickbar återblick är dold från början, så eleven kan tänka först. I de 52 nya V4-rutterna kräver det stegvisa lösningsstödet ett eget försök; de fyra befintliga panelerna lämnas orörda. Befintliga startfrågor och lektionsinnehåll bevaras.
+- Samtliga 56 startfrågor och återblickar har granskats mot den namngivna föregående lektionen. Tre Ma5-övergångar har förtydligats: induktionsbevis till kontroll av en primitiv funktion, produktregeln till partiell integration och metodvalet från partiell integration till substitution. Startbryggan använder ord i stället för formler; matematiken ligger kvar i lektionssidans MathML och Jafla hämtar MathML från den aktiva lektionsbilden.
 - 52 sidor binds till Jafla V4:s aktuella sidkälla. Fyra sidor behåller sina redan fungerande paneler (tre Ma4-sidor med egen Jafla-startare och Fy1 Newtons andra lag med sin anpassade panel), så att ingen dubbel panel läggs till.
 - Jafla-stödet använder fyra steg, avgränsade frågor och elevförsök före lösningsstöd. När matematisk notation eller en figur finns på lektionsbilden hämtas den från samma källa. Befintliga avatarlägen och panelbeteenden återanvänds.
 - Källversioner, sidkort och granskningsposter binds till de aktuella filerna. Granskningsposterna avser denna avgränsade ändring, inte en ny fullständig attest av allt lektionsinnehåll.
@@ -21,6 +22,7 @@
 | Startfråga och återblick | Länkad till varje föregående lektion; strukturen kontrolleras för alla 56 sidor. |
 | Jafla och sidkälla | 52 nya sidkopplingar plus fyra befintliga paneler. Källhashar och route-mappning kontrolleras i CI. |
 | Stegvis stöd, MathML och figurer | Fyra steg och elevförsök testas automatiskt. Figurer och notation läses från sidans aktuella innehåll där de finns. |
+| K05/K09, bryggtext och matematisk typografi | Alla startövergångar har granskats; de tre rättade Ma5-frågorna är dokumenterade i felloggen. Bryggtexten innehåller inte längre otypograferade formler. Lektionsmatematik visas från MathML-källan; faktisk browserrendering väntar på CI. |
 | Responsiv visning | De nya startfrågorna och Jafla-knapparna kontrolleras vid 390, 768, 1280 och 1920 px i Chromium och WebKit. |
 | Regression och publicering | PR-kontrollerna måste vara gröna; den publicerade GitHub Pages-versionen verifieras efter sammanslagning. |
 | K01 och K03, originaljämförelse och full kontrollräkning | Lektionernas grundsidor ändras inte i denna ändring. Ma4 använder den redan granskade webblektionen enligt lärarens instruktion. Full omkontroll mot PDF, film, transkription, lärobok och varje facit har inte gjorts för alla övriga kurser i denna avgränsade ändring. |

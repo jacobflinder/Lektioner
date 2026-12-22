@@ -12,6 +12,12 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ## Öppna fynd
 
+### MA5-003-101 – Startfrågor saknar tydlig brygga till föregående lektion
+- Upptäckt 2026-12-22 i genomgång av startfrågorna för vårpaketet. Prioritet P2. Källfil: `gemensamt/start-brygga-vt.js`.
+- Belägg: startfrågan inför partiell integration frågade direkt efter valet av `u` och `dv`, trots att föregående lektion var implicit derivering. Frågorna inför repetitionslektionen och substitution gav inte heller eleven en tydlig koppling till den angivna föregående lektionen.
+- Rättelse: skriv om de tre frågorna så att induktionsbevisets kontrolltanke, produktregeln från implicit derivering och metodvalet efter partiell integration uttryckligen leder in i nästa innehåll. Återblickarna kompletteras med stegen som motiverar sambanden.
+- Status: Åtgärdad (källkoppling, visuell återkoppling och tester återstår).
+
 ### FY2-004-201 – Fotoelektrisk effekt: avrundning döljer tröskelvillkoret
 - Upptäckt 2026-12-17, bild 7, modellkod blob `124244c778047a811077ba2cb1af58c6fe892a57`, PR #536. P2. Vid 621 nm visades den motsägande avrundade jämförelsen 2,00 eV < 2,0 eV trots att modellen ger 1,9968 eV. Vid 619 nm doldes den positiva rörelseenergin. Rättelse: tre decimaler nära tröskeln, explicit likhetsfall 620 nm, befintlig figur och modell bevarade. Modellkoden har körts för samtliga 451 heltalsvärden med simulerad DOM; nya faktiska webbläsarkontroller för 619–621 nm tillagda. Status: Åtgärdad (rendering, webbläsare och livekontroll återstår).
 
@@ -341,3 +347,8 @@ Alla fyra utkast är blockerade för publicering tills K01–K26 är verifierade
 - Upptäckt 2026-12-21 i `.github/qa/focus-pilot.cjs`, PR #611, test av Ma3c:s dynamiska startbrygga. P3. Chromium och WebKit visade att testet tonade ned blocken via inställningspanelen men inte stängde panelen före klicket på återblicken. Det gav klicktimeout i smal vy; ett senare reglageprov försökte också ändra reglaget när panelen var stängd.
 - Belägg: arbetsflöde 50911552311, lokala piloter vid 390, 768, 1280 och 1920 px. Detta var ett testflödesfel; ingen felaktig lektionsfunktion verifierades.
 - Åtgärd: stäng panelen och vänta tills den är dold före återblicksklicket; öppna panelen uttryckligen före reglageprovet. Status: Verifierad och stängd efter att Chromium och WebKit passerat alla fyra bredder i arbetsflöde 50912201908.
+
+### FY2-003-IND-22 · Induktion, f4b918e, 2026-12-22
+P2. Bild 20 och 22 tappar grafen. Virvelströmmar gav ingen träff i vecka 3. Långa genomgångar och upprepat 358–366 för varje mål. Åtgärd i arbetsversionen är sammanhållen graf, 14 huvudbilder och begreppsregister. Öppen för bokkontroll och verifiering av rendering före publicering.
+
+Lokal kontroll av FY2-003-IND-22. Chrome passerade 672 kontroller av fysik och gränssnitt. Klassrum provat vid 390, 768, 1280 och 1920 px. Jafla provad i Fy2 och Fy1. Bokkontroll och Pages kvarstår.

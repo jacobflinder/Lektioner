@@ -15,3 +15,7 @@ Kontrollerade källor: original-PDF 22 augusti 2022, genomgången och repetition
 | Tre mål från öppningen, uppgiftskoppling och individuella frågor. | Sista bilden | Didaktiskt förtydligat |
 
 Oberoende kontroll gav 25 m/s, 4,8·10⁻⁸ s, 2 700 kg/m³ och 27 respektive 54 g för 10 respektive 20 cm³ aluminium. Chromium verifierade startläge, ändring av volym, materialbyte, origo, lutning, återställning och planeringslänk i fyra skärmstorlekar från 390 till 1920 px. Faktiska elevvyer inspekterades. Laborationen återstår att pröva med klassen.
+
+## K05/K09-tillägg: terminsbrygga
+
+2026-12-22: startfrågan inför Densitet knyter den föregående lektionen SI-systemet till jämförelsen av massa för samma volym. Återblicken öppnas först efter elevens försök. Den uttrycker sambandet med ord; den befintliga lektionens matematik ligger kvar i MathML. Densitetssidans ursprungliga undervisningsinnehåll är oförändrat i denna PR. Ny faktisk rendering av tillägget inväntar browser-QA.

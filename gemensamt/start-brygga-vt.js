@@ -10,7 +10,7 @@
   "fy1/kapitel-2/densitet": {
     "previous": "SI-systemet",
     "question": "Om två föremål har samma volym men olika massa, vilket mått skiljer dem åt?",
-    "recall": "Densitet är massa per volym, ρ=m/V. Jämför samma volym och kontrollera att enheterna för massa och volym används konsekvent."
+    "recall": "Densitet jämför massa med volym: hur mycket massa som ryms i en viss volym. Jämför samma volym och kontrollera att mass- och volymenheterna används konsekvent."
   },
   "fy1/kapitel-2/matnoggrannhet": {
     "previous": "Densitet",
@@ -25,7 +25,7 @@
   "fy1/kapitel-3/hastighet": {
     "previous": "Storheter och enheter",
     "question": "En vagn färdas 1,2 m på 0,40 s. Vilken kvot ger medelhastigheten?",
-    "recall": "Hastighet är sträcka dividerad med tid, v=s/t. Kontrollera att m/s blir enheten och skilj medelhastighet från momentan hastighet."
+    "recall": "Medelhastighet fås genom att dela den tillryggalagda sträckan med tiden. Kontrollera att enheten blir meter per sekund och skilj medelhastighet från momentan hastighet."
   },
   "fy1/kapitel-3/s-t-graf": {
     "previous": "Hastighet",
@@ -35,7 +35,7 @@
   "fy1/kapitel-3/acceleration": {
     "previous": "s–t-graf",
     "question": "Vad förändras när hastigheten går från 2 m/s till 8 m/s på 3 s?",
-    "recall": "Acceleration är hastighetsändring per tid, a=Δv/Δt. Skriv riktning och enhet m/s² och kontrollera om hastigheten ökar eller minskar."
+    "recall": "Acceleration beskriver hur mycket hastigheten ändras per tidsenhet. Ange riktning och enhet meter per sekundkvadrat och kontrollera om hastigheten ökar eller minskar."
   },
   "fy1/kapitel-3/v-t-och-a-t-grafer": {
     "previous": "Acceleration och tyngdacceleration",
@@ -45,7 +45,7 @@
   "fy1/kapitel-3/hastigheten-for-en-vagn": {
     "previous": "v–t-graf och a–t-graf",
     "question": "Vilka delar av en vagns rörelse behöver du läsa av för att bestämma dess hastighet?",
-    "recall": "Knyt ihop lägesmätning och tid. Bestäm först vilken tidsperiod som avses och beräkna sedan Δs/Δt med enheter."
+    "recall": "Knyt ihop lägesmätning och tid. Bestäm först vilken tidsperiod som avses och jämför sedan lägesförändringen med den tiden, med enheter."
   },
   "fy1/kapitel-3/konstant-acceleration": {
     "previous": "Hastigheten för en vagn",
@@ -60,7 +60,7 @@
   "fy1/kapitel-4/newtons-andra-lag": {
     "previous": "Newtons första lag",
     "question": "Två föremål får samma resultantkraft men olika massa. Vilket får störst acceleration?",
-    "recall": "Newtons andra lag är ΣF=ma. Vid samma resultantkraft får mindre massa större acceleration; kontrollera att kraftpilarna summeras med riktning."
+    "recall": "Newtons andra lag kopplar resultantkraft, massa och acceleration. Vid samma resultantkraft får mindre massa större acceleration; summera kraftpilarna med hänsyn till riktning."
   },
   "fy1/kapitel-4/olika-krafter": {
     "previous": "Newtons andra lag",
@@ -70,12 +70,12 @@
   "fy1/kapitel-4/vagn-och-vikt": {
     "previous": "Olika krafter",
     "question": "Om den dragande vikten ökar men vagnens totala massa också ändras, vad måste du hålla isär?",
-    "recall": "Mät massan i hela accelererade systemet och identifiera den yttre resultantkraften. Jämför sedan accelerationen med ΣF/m."
+    "recall": "Mät massan i hela det accelererade systemet och identifiera den yttre resultantkraften. Jämför sedan accelerationen med kraften dividerad med hela systemets massa."
   },
   "fy1/kapitel-4/extra-ovning-newtons-lagar": {
     "previous": "Försök med vagn och vikt",
     "question": "Vilken av Newtons lagar hjälper när du ska avgöra om hastigheten ändras?",
-    "recall": "Börja med resultantkraften: noll ger konstant hastighet, medan en icke-noll resultantkraft ger acceleration enligt ΣF=ma."
+    "recall": "Börja med resultantkraften: noll ger konstant hastighet, medan en kraftsumma som inte är noll ger acceleration enligt Newtons andra lag."
   },
   "fy1/kapitel-4/tyngdkraft-och-normalkraft": {
     "previous": "Extra övning – Newtons lagar",
@@ -85,27 +85,27 @@
   "fy1/kapitel-4/phet-newtons-andra-lag": {
     "previous": "Tyngdkraft och normalkraft",
     "question": "Om du dubblerar kraften i simuleringen men håller massan fast, vad förutspår du om accelerationen?",
-    "recall": "I ΣF=ma är accelerationen proportionell mot resultantkraften när massan är konstant. Ändra en reglagevariabel i taget och jämför med grafen."
+    "recall": "När massan hålls konstant ökar accelerationen i samma proportion som resultantkraften. Ändra en reglagevariabel i taget och jämför med grafen."
   },
   "fy1/kapitel-4/hookes-lag-och-gravitationslagen": {
     "previous": "PhET: Newtons andra lag",
     "question": "Vilken information avgör om du ska använda Hookes lag eller gravitationslagen?",
-    "recall": "Hookes lag gäller en fjäder inom det elastiska området, F=kΔl. Gravitationslagen beror på båda massorna och avståndet mellan deras centra."
+    "recall": "Hookes lag gäller en fjäder inom det elastiska området: fjäderkraften beror på fjäderns styvhet och förlängningen. Gravitationslagen beror på båda massorna och avståndet mellan deras centra."
   },
   "fy1/kapitel-4/friktion": {
     "previous": "Hookes lag och gravitationslagen",
     "question": "Vilken riktning har friktionskraften när ett föremål glider åt höger?",
-    "recall": "Glidfriktionen verkar mot den relativa rörelsen mellan ytorna. Markera normalkraften och använd F_f=μN när modellen är relevant."
+    "recall": "Glidfriktionen verkar mot den relativa rörelsen mellan ytorna. Markera normalkraften och använd modellen där friktionskraften beror på friktionskoefficienten och normalkraften när den passar."
   },
   "fy1/kapitel-4/lutande-plan": {
     "previous": "Friktion",
     "question": "Vilka två komponenter av tyngdkraften är användbara på ett lutande plan?",
-    "recall": "Välj axlar parallellt och vinkelrätt mot planet. Dela tyngdkraften i mg sin θ längs planet och mg cos θ in mot planet."
+    "recall": "Välj axlar parallellt och vinkelrätt mot planet. Tyngdkraftens del längs planet bestäms med sinus till lutningsvinkeln, och delen vinkelrätt mot planet med cosinus."
   },
   "fy1/kapitel-4/kraftmoment-och-tyngdpunkt": {
     "previous": "Lutande plan",
     "question": "Vilken egenskap avgör om en kraft får ett stort vridmoment kring en vald punkt?",
-    "recall": "Momentets belopp är M=F·r⊥. Använd det vinkelräta avståndet till kraftens verkningslinje och välj teckenkonvention innan du summerar."
+    "recall": "Momentets belopp är kraften gånger det vinkelräta avståndet till kraftens verkningslinje. Välj teckenkonvention innan du summerar momenten."
   },
   "fy1/kapitel-4/extra-ovning-kraftkapitlet": {
     "previous": "Kraftmoment och tyngdpunkt",
@@ -115,7 +115,7 @@
   "fy1/kapitel-5/arbete-och-energi": {
     "previous": "Extra övning – kraftkapitlet",
     "question": "När en kraft flyttar ett föremål, vad avgör om kraften utför ett arbete?",
-    "recall": "Arbete är kraftens komponent i rörelseriktningen gånger förflyttningen, W=Fs cos θ. Kontrollera vinkeln och enheten joule."
+    "recall": "Arbete är kraftens del i rörelseriktningen gånger förflyttningen. Kontrollera vinkeln mellan kraft och rörelse samt att enheten blir joule."
   },
   "fy1/kapitel-5/bokarbete-arbete-och-energi": {
     "previous": "Arbete och energi",
@@ -125,12 +125,12 @@
   "fy1/kapitel-5/lage-och-rorelseenergi": {
     "previous": "Bokarbete: arbete och energi",
     "question": "Hur förändras rörelseenergin om farten fördubblas men massan är oförändrad?",
-    "recall": "Rörelseenergi är E_k=mv²/2, så en dubblerad fart ger fyra gånger större rörelseenergi. Lägesenergi beror på höjd: E_p=mgh."
+    "recall": "Rörelseenergin växer med kvadraten på farten, så dubblerad fart ger fyra gånger större rörelseenergi. Lägesenergin beror på massa, tyngdacceleration och höjd."
   },
   "fy1/kapitel-5/effekt-och-verkningsgrad": {
     "previous": "Läges- och rörelseenergi",
     "question": "Två maskiner utför samma arbete men på olika lång tid. Hur jämför du deras effekt?",
-    "recall": "Effekt är arbete per tid, P=W/t. Verkningsgrad jämför nyttig energi eller effekt med tillförd och ligger mellan 0 och 1."
+    "recall": "Effekt jämför utfört arbete med tiden det tar. Verkningsgrad jämför nyttig energi eller effekt med tillförd energi eller effekt och ligger mellan noll och ett."
   },
   "fy1/kapitel-5/extra-ovning-energi": {
     "previous": "Effekt och verkningsgrad",
@@ -145,7 +145,7 @@
   "fy1/kapitel-5/extra-vinschens-effekt": {
     "previous": "Extra övning – vagnens energi",
     "question": "Vilka uppgifter behöver du för att beräkna vinschens effekt när den lyfter en last?",
-    "recall": "Beräkna först arbetet mot tyngdkraften, W=mgh. Dividera med tiden för medeleffekt och ange watt."
+    "recall": "Beräkna först arbetet mot tyngdkraften från lastens massa och lyfthöjd. Dela sedan arbetet med tiden för att få medeleffekten i watt."
   },
   "ma4/kapitel-1/forskjutna-kurvor": {
     "previous": "Trigonometriska ekvationer och digitala verktyg",
@@ -154,18 +154,18 @@
   },
   "ma4/kapitel-1/summan-av-sinus-och-cosinus": {
     "previous": "Förskjutna kurvor",
-    "question": "Hur kan a sin x+b cos x skrivas som en förskjuten sinuskurva?",
-    "recall": "Sätt R=√(a²+b²) och välj φ så att R cos φ=a och R sin φ=b. Då blir a sin x+b cos x=R sin(x+φ); kontrollera koefficienterna."
+    "question": "Hur kan en viktad summa av sinus och cosinus skrivas som en enda förskjuten sinuskurva?",
+    "recall": "En viktad summa av sinus och cosinus kan skrivas som en enda sinuskurva med ändrad amplitud och fas. Bestäm fasen från koefficienternas förhållande och kontrollera att båda koefficienterna stämmer."
   },
   "ma4/kapitel-1/tangensfunktioner": {
-    "previous": "Kurvan y = a sin x + b cos x",
-    "question": "Varför har tangens asymptoter där cos x=0?",
-    "recall": "tan x=sin x/cos x. När cos x=0 blir kvoten odefinierad; perioden är π rad eller 180°."
+    "previous": "Kurvan som kombinerar sinus och cosinus",
+    "question": "Varför har tangens asymptoter vid de vinklar där cosinus är noll?",
+    "recall": "Tangens är sinus dividerad med cosinus. När cosinus är noll blir kvoten odefinierad; tangens återkommer efter ett halvt varv."
   },
   "ma4/kapitel-1/radianer-och-trigonometriska-ekvationer": {
     "previous": "Tangensfunktioner",
     "question": "Hur omvandlar du en vinkel i radianer till grader och håller rätt period i en ekvation?",
-    "recall": "Använd π rad=180°. Ange enheten tydligt och välj period 2π för sinus/cosinus eller π för tangens."
+    "recall": "Ett halvt varv motsvarar pi radianer och 180 grader. Ange enheten tydligt och välj ett helt varv för sinus och cosinus eller ett halvt varv för tangens."
   },
   "ma4/kapitel-1/trigonometriska-modeller": {
     "previous": "Radianer och trigonometriska ekvationer",
@@ -180,56 +180,56 @@
   "ma4/kapitel-2/derivatan-av-sinus-och-cosinus": {
     "previous": "Deriveringsregler I – repetition",
     "question": "Vad blir derivatan av sin x och cos x när vinkeln mäts i radianer?",
-    "recall": "Använd gränsvärdena (sin h)/h→1 och (cos h−1)/h→0. Därför är (sin x)'=cos x och (cos x)'=−sin x; radianmått är nödvändigt."
+    "recall": "När vinkeln mäts i radianer ger gränsvärdet i derivatans definition att sinus deriveras till cosinus och cosinus till minus sinus."
   },
   "ma4/kapitel-2/kedjeregeln": {
     "previous": "Derivatan av sinus och cosinus",
-    "question": "Hur deriverar du sin(3x²) utan att behandla hela uttrycket som sin x?",
-    "recall": "Identifiera yttre funktionen sin u och inre u=3x². Kedjeregeln ger cos(3x²)·6x."
+    "question": "Hur deriverar du sinus av tre gånger x i kvadrat utan att behandla hela uttrycket som sinus av x?",
+    "recall": "Skilj mellan den yttre sinusfunktionen och det inre uttrycket. Derivera sinusdelen och multiplicera med derivatan av det inre uttrycket."
   },
   "ma4/kapitel-2/produktregeln": {
     "previous": "Kedjeregeln",
     "question": "När två funktioner multipliceras, varför räcker det inte att multiplicera deras derivator?",
-    "recall": "Produktregeln är (fg)'=f'g+fg'. Derivera en faktor i taget och behåll den andra oförändrad i varje term."
+    "recall": "Vid produktregeln deriverar du först den ena faktorn och behåller den andra; i nästa term byter du vilken faktor deriveras."
   },
   "ma4/kapitel-2/kvotregeln": {
     "previous": "Produktregeln",
     "question": "Vilka två produkter ingår i täljaren när f/g deriveras?",
-    "recall": "Kvotregeln ger (f/g)'=(f'g−fg')/g². Håll ordningen i täljaren och kvadrera hela nämnaren."
+    "recall": "I kvotregelns täljare står derivatan av täljaren gånger nämnaren minus täljaren gånger derivatan av nämnaren. Nämnaren kvadreras; håll ordningen rätt."
   },
   "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner": {
     "previous": "Kvotregeln",
     "question": "Hur skiljer sig derivatan av eˣ från derivatan av aˣ?",
-    "recall": "(eˣ)'=eˣ, medan (aˣ)'=aˣ ln a. För ln x gäller 1/x; kontrollera definitionsmängden x>0."
+    "recall": "Exponentialfunktionen med basen e är sin egen derivata. Med en annan positiv bas tillkommer den naturliga logaritmen av basen; den naturliga logaritmen av x har derivatan ett delat med x."
   },
   "ma5/kapitel-2/bevis/induktion/exempel": {
     "previous": "Matematisk induktion",
-    "question": "Hur visar du med induktion att ett påstående gäller för alla n i ett angivet heltalsintervall?",
-    "recall": "Kontrollera basfallet, anta påståendet för n=k och använd antagandet för att härleda fallet n=k+1."
+    "question": "Hur visar du med induktion att ett påstående gäller för alla heltal i ett angivet intervall?",
+    "recall": "Kontrollera basfallet, anta påståendet för ett godtyckligt heltal k och använd antagandet för att härleda påståendet för nästa heltal."
   },
   "ma5/kapitel-3/repetition": {
     "previous": "Fler exempel med lösningar",
-    "question": "Hur kan en derivata och en integral kopplas ihop i en kontroll av en lösning?",
-    "recall": "Derivera en föreslagen primitiv funktion för att kontrollera integranden. Vid bestämd integral använder du F(b)−F(a)."
+    "question": "Förra lektionen visade du ett påstående för alla n med ett basfall och ett induktionssteg. Hur kan du kontrollera en föreslagen koppling mellan f och en primitiv funktion F?",
+    "recall": "Kontrollera sambandet genom att derivera den föreslagna primitiva funktionen och se om du får tillbaka integranden. Vid en bestämd integral tar du sedan primitivens värde vid övre gränsen minus värdet vid den undre."
   },
   "ma5/kapitel-3/implicit-derivering": {
     "previous": "Repetition av derivator",
     "question": "Om x och y uppfyller ett samband, hur deriverar du termer med y med avseende på x?",
-    "recall": "Använd kedjeregeln: d(y²)/dx=2y·dy/dx. Samla alla termer med y′ och lös ut derivatan."
+    "recall": "När y beror på x ger kedjeregeln en faktor som består av två gånger y multiplicerat med derivatan av y. Samla alla termer med y-derivatan och lös ut den."
   },
   "ma5/kapitel-3/partiell-integration": {
     "previous": "Implicit derivering",
-    "question": "Vilka faktorer väljer du som u och dv vid partiell integration?",
-    "recall": "Utgå från ∫u dv=uv−∫v du. Välj u så att du blir enklare och bestäm v genom att integrera dv."
+    "question": "Vid implicit derivering av en produkt behöver båda faktorerna hanteras. Hur kan produktregeln användas baklänges när du integrerar en produkt?",
+    "recall": "Utgå från produktregeln och använd den baklänges: integralen av u gånger derivatan av v blir produkten uv minus integralen av v gånger derivatan av u. Välj u så att det blir enklare att derivera och dv så att v går att bestämma. Kontrollera att den nya integralen är enklare."
   },
   "ma5/kapitel-3/substitution": {
     "previous": "Partiell integration",
-    "question": "När är substitution ett lämpligt val för en integral?",
-    "recall": "Leta efter en inre funktion och dess derivata som faktor. Sätt u=g(x), skriv du=g′(x)dx och byt även integrationsgränser vid bestämd integral."
+    "question": "Efter att ha prövat partiell integration, vilket uttrycksmönster kan visa att substitution passar bättre?",
+    "recall": "Leta efter en inre funktion och dess derivata som faktor. Byt variabel till den inre funktionen och ändra även integrationsgränserna vid en bestämd integral."
   },
   "ma5/kapitel-4/primitiva-funktioner": {
     "previous": "Integrering med substitution",
-    "question": "Hur kontrollerar du att en funktion är en lösning till differentialekvationen?",
+    "question": "Efter substitution kan du kontrollera integralen genom att derivera. Hur kan samma kontroll verifiera en föreslagen lösning till en differentialekvation?",
     "recall": "Derivera det föreslagna sambandet och jämför med differentialekvationen. Använd startvillkoret för att bestämma konstanten."
   },
   "ma5/kapitel-4/verifiering": {
@@ -250,27 +250,27 @@
   "ma5/kapitel-4/homogena-andra-ordningen": {
     "previous": "Inhomogena differentialekvationer – första ordningen",
     "question": "Hur kan den karakteristiska ekvationen ge lösningar till en homogen differentialekvation med konstanta koefficienter?",
-    "recall": "Pröva y=e^{rx}; då fås en andragradsekvation för r. Använd rötternas typ för att skriva den allmänna lösningen."
+    "recall": "Pröva en exponentialfunktion med en okänd exponentfaktor; då fås en andragradsekvation för faktorn. Använd rötternas typ för att skriva den allmänna lösningen."
   },
   "ma5/kapitel-4/inhomogena-andra-ordningen": {
     "previous": "Andra ordningens differentialekvation",
     "question": "Vilka delar ingår i en lösning till en inhomogen andragradsekvation?",
-    "recall": "Skriv y=y_h+y_p. Bestäm först den homogena lösningen, hitta sedan en partikulärlösning och använd begynnelsevillkoren."
+    "recall": "Den allmänna lösningen är summan av en lösning till den homogena ekvationen och en partikulärlösning. Bestäm båda delarna och använd begynnelsevillkoren."
   },
   "fy2/kapitel-4/rontgen": {
     "previous": "Comptoneffekt, parbildning och annihilation",
     "question": "Vad avgör energin hos en röntgenfoton och hur kan den växelverka med materia?",
-    "recall": "Fotonens energi är E=hf=hc/λ. Vid växelverkan kan energi överföras till elektroner; bevara energi och rörelsemängd när du väljer modell."
+    "recall": "Fotonens energi är Plancks konstant gånger frekvensen, eller Plancks konstant gånger ljushastigheten delad med våglängden. Vid växelverkan kan energi överföras till elektroner; bevara energi och rörelsemängd när du väljer modell."
   },
   "fy2/kapitel-4/partiklars-vagegenskaper": {
     "previous": "Röntgenstrålning",
     "question": "Hur kan en partikel med rörelsemängd p beskrivas med en våglängd?",
-    "recall": "de Broglies samband är λ=h/p. Skilj partikelns rörelsemängd från fotonens energi och ange SI-enheter."
+    "recall": "de Broglies samband kopplar våglängden till Plancks konstant dividerad med partikelns rörelsemängd. Skilj partikelns rörelsemängd från fotonens energi och ange SI-enheter."
   },
   "fy2/kapitel-4/atomens-elektronstruktur": {
     "previous": "Partiklars vågegenskaper och de Broglie",
     "question": "Varför ger en elektron i en atom bara vissa tillåtna energier?",
-    "recall": "Bundna elektronvågor måste uppfylla randvillkor. Energinivåerna är diskreta; en övergång ger eller tar upp en foton med ΔE=hf."
+    "recall": "Bundna elektronvågor måste uppfylla randvillkor. Energinivåerna är diskreta; skillnaden i energi vid en övergång motsvarar energin hos den foton som sänds ut eller tas upp."
   },
   "fy2/kapitel-4/kvanttal-pauliprincipen": {
     "previous": "Atomens elektronstruktur och spektrum",
