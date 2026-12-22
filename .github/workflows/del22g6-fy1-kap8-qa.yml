@@ -8,6 +8,13 @@ on:
       - '.github/qa/del22g6-fy1-kap8.cjs'
       - 'granskning/mathml-del-22g6-ledger.json'
       - '.github/workflows/del22g6-fy1-kap8-qa.yml'
+  pull_request:
+    paths:
+      - 'fy1/kapitel-8/**'
+      - 'gemensamt/fokuslage.*'
+      - '.github/qa/del22g6-fy1-kap8.cjs'
+      - 'granskning/mathml-del-22g6-ledger.json'
+      - '.github/workflows/del22g6-fy1-kap8-qa.yml'
   workflow_dispatch:
 permissions:
   contents: read

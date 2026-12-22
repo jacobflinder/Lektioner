@@ -662,3 +662,37 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+
+/* Add HT start recalls and live Jafla to selected existing lessons without rewriting lesson HTML. */
+(() => {
+  'use strict';
+  const routes = new Set(["mato1c/kapitel-3/vaxande-och-avtagande","mato1c/kapitel-3/extrempunkter-och-terrasspunkter","mato1c/kapitel-3/andraderivatan","mato1c/kapitel-3/andraderivatans-roll-for-grafen","mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer","mato1c/kapitel-3/storsta-och-minsta-varde","mato1c/kapitel-3/extremvardesproblem-polynomfunktioner","mato1c/kapitel-3/modellering-och-fler-extremvardesproblem","mato1c/kapitel-3/blandade-problem","mato1c/kapitel-3/deriverbarhet","mato1c/kapitel-3/primitiva-funktioner","mato1c/kapitel-3/primitiva-funktioner-med-villkor","mato1c/kapitel-3/integraler-och-area","mato1c/kapitel-3/integralberakning-med-primitiv-funktion","mato1c/kapitel-3/mer-om-integraler","mato1c/kapitel-3/tillampningar-av-integraler","ma4/kapitel-4/polar-multiplikation-division","ma4/kapitel-4/multiplicera-dividera-med-i","ma4/kapitel-4/de-moivre","ma4/kapitel-4/ekvationen-zn-a","ma4/kapitel-4/eulers-formel","ma4/kapitel-4/andragradsekvationer","ma4/kapitel-4/polynomdivision","ma4/kapitel-4/faktorsatsen","ma4/kapitel-4/hogre-grad","fy1/kapitel-8/coulombs-lag","fy1/kapitel-8/elektriska-kretsar","fy1/kapitel-8/serie-parallell","fy1/kapitel-8/effekt","fy1/kapitel-8/elektriska-falt","fy1/kapitel-8/potential","fy1/kapitel-9/standardmodellen","fy1/kapitel-9/elektromagnetisk-stralning","fy1/kapitel-9/isotoper-och-nuklider","fy1/kapitel-9/karnreaktioner","fy2/kapitel-2/vagor-aterblick","fy2/kapitel-3/elektriska-falt","fy2/kapitel-3/magnetism","fy2/kapitel-3/strom-ger-magnetfalt","fy2/kapitel-3/spolar-och-solenoider","fy2/kapitel-3/jordens-magnetfalt","fy2/kapitel-3/laddade-partiklar","fy2/kapitel-3/raknestuga-kraft-jordfalt"]);
+  const parts = location.pathname.split('/').filter(Boolean);
+  const courseIndex = parts.findIndex(part => ['mato1c','ma4','fy1','fy2'].includes(part));
+  if (courseIndex < 0) return;
+  const route = parts.slice(courseIndex).join('/');
+  if (!routes.has(route)) return;
+  if (document.querySelector('script[data-start-bridge-ht],script[data-jafla-source-help]')) return;
+  const own = document.currentScript || [...document.scripts].find(script => {
+    try { return new URL(script.src, location.href).pathname.endsWith('/gemensamt/fokuslage.js'); } catch { return false; }
+  });
+  if (!own?.src) return;
+  const base = new URL('.', own.src);
+  const bridge = document.createElement('script');
+  bridge.src = new URL('start-brygga-ht.js', base).href;
+  bridge.async = false;
+  bridge.defer = true;
+  bridge.dataset.startBridgeHt = '';
+  const addJafla = () => {
+    if (document.querySelector('script[data-jafla-source-help]')) return;
+    const launcher = document.createElement('script');
+    launcher.src = new URL('../jafla/vecka4/launcher.js', base).href;
+    launcher.async = false;
+    launcher.defer = true;
+    launcher.dataset.jaflaSourceHelp = '';
+    document.head.append(launcher);
+  };
+  bridge.addEventListener('load', addJafla, { once: true });
+  bridge.addEventListener('error', addJafla, { once: true });
+  document.head.append(bridge);
+})();

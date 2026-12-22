@@ -107,9 +107,54 @@ const lessons=[
  ['mato1c/kapitel-2/tangenter-och-derivata','live-ht-mato1c-tangenter-och-derivata'],
  ['mato1c/kapitel-2/exponentialfunktioner-och-logaritmer','live-ht-mato1c-exponentialfunktioner-och-logaritmer'],
  ['mato1c/kapitel-2/tillampningar','live-ht-mato1c-tillampningar']
+ ['mato1c/kapitel-3/vaxande-och-avtagande','live-ht-mato1c-vaxande-och-avtagande'],
+ ['mato1c/kapitel-3/extrempunkter-och-terrasspunkter','live-ht-mato1c-extrempunkter-och-terrasspunkter'],
+ ['mato1c/kapitel-3/andraderivatan','live-ht-mato1c-andraderivatan'],
+ ['mato1c/kapitel-3/andraderivatans-roll-for-grafen','live-ht-mato1c-andraderivatans-roll-for-grafen'],
+ ['mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer','live-ht-mato1c-funktionens-graf-och-derivatornas-grafer'],
+ ['mato1c/kapitel-3/storsta-och-minsta-varde','live-ht-mato1c-storsta-och-minsta-varde'],
+ ['mato1c/kapitel-3/extremvardesproblem-polynomfunktioner','live-ht-mato1c-extremvardesproblem-polynomfunktioner'],
+ ['mato1c/kapitel-3/modellering-och-fler-extremvardesproblem','live-ht-mato1c-modellering-och-fler-extremvardesproblem'],
+ ['mato1c/kapitel-3/blandade-problem','live-ht-mato1c-blandade-problem'],
+ ['mato1c/kapitel-3/deriverbarhet','live-ht-mato1c-deriverbarhet'],
+ ['mato1c/kapitel-3/primitiva-funktioner','live-ht-mato1c-primitiva-funktioner'],
+ ['mato1c/kapitel-3/primitiva-funktioner-med-villkor','live-ht-mato1c-primitiva-funktioner-med-villkor'],
+ ['mato1c/kapitel-3/integraler-och-area','live-ht-mato1c-integraler-och-area'],
+ ['mato1c/kapitel-3/integralberakning-med-primitiv-funktion','live-ht-mato1c-integralberakning-med-primitiv-funktion'],
+ ['mato1c/kapitel-3/mer-om-integraler','live-ht-mato1c-mer-om-integraler'],
+ ['mato1c/kapitel-3/tillampningar-av-integraler','live-ht-mato1c-tillampningar-av-integraler'],
+ ['ma4/kapitel-4/polar-multiplikation-division','live-ht-ma4-polar-multiplikation-division'],
+ ['ma4/kapitel-4/multiplicera-dividera-med-i','live-ht-ma4-multiplicera-dividera-med-i'],
+ ['ma4/kapitel-4/de-moivre','live-ht-ma4-de-moivre'],
+ ['ma4/kapitel-4/ekvationen-zn-a','live-ht-ma4-ekvationen-zn-a'],
+ ['ma4/kapitel-4/eulers-formel','live-ht-ma4-eulers-formel'],
+ ['ma4/kapitel-4/andragradsekvationer','live-ht-ma4-andragradsekvationer'],
+ ['ma4/kapitel-4/polynomdivision','live-ht-ma4-polynomdivision'],
+ ['ma4/kapitel-4/faktorsatsen','live-ht-ma4-faktorsatsen'],
+ ['ma4/kapitel-4/hogre-grad','live-ht-ma4-hogre-grad'],
+ ['fy1/kapitel-8/coulombs-lag','live-ht-fy1-coulombs-lag'],
+ ['fy1/kapitel-8/elektriska-kretsar','live-ht-fy1-elektriska-kretsar'],
+ ['fy1/kapitel-8/serie-parallell','live-ht-fy1-serie-parallell'],
+ ['fy1/kapitel-8/effekt','live-ht-fy1-effekt'],
+ ['fy1/kapitel-8/elektriska-falt','live-ht-fy1-elektriska-falt'],
+ ['fy1/kapitel-8/potential','live-ht-fy1-potential'],
+ ['fy1/kapitel-9/standardmodellen','live-ht-fy1-standardmodellen'],
+ ['fy1/kapitel-9/elektromagnetisk-stralning','live-ht-fy1-elektromagnetisk-stralning'],
+ ['fy1/kapitel-9/isotoper-och-nuklider','live-ht-fy1-isotoper-och-nuklider'],
+ ['fy1/kapitel-9/karnreaktioner','live-ht-fy1-karnreaktioner'],
+ ['fy2/kapitel-2/vagor-aterblick','live-ht-fy2-vagor-aterblick'],
+ ['fy2/kapitel-3/elektriska-falt','live-ht-fy2-elektriska-falt'],
+ ['fy2/kapitel-3/magnetism','live-ht-fy2-magnetism'],
+ ['fy2/kapitel-3/strom-ger-magnetfalt','live-ht-fy2-strom-ger-magnetfalt'],
+ ['fy2/kapitel-3/spolar-och-solenoider','live-ht-fy2-spolar-och-solenoider'],
+ ['fy2/kapitel-3/jordens-magnetfalt','live-ht-fy2-jordens-magnetfalt'],
+ ['fy2/kapitel-3/laddade-partiklar','live-ht-fy2-laddade-partiklar'],
+ ['fy2/kapitel-3/raknestuga-kraft-jordfalt','live-ht-fy2-raknestuga-kraft-jordfalt'],
 ];
 const launcherTag=/<script\b(?=[^>]*\bdata-jafla-source-help\b)(?=[^>]*\bsrc=["'][^"']*\/jafla\/vecka4\/launcher\.js["'])[^>]*><\/script>/u;
 const sha256=text=>createHash('sha256').update(text,'utf8').digest('hex');
+const gitBlobSha1=text=>createHash('sha1').update('blob '+Buffer.byteLength(text,'utf8')+'\0','utf8').update(text,'utf8').digest('hex');
+const dynamicIds=new Set(["live-ht-mato1c-vaxande-och-avtagande","live-ht-mato1c-extrempunkter-och-terrasspunkter","live-ht-mato1c-andraderivatan","live-ht-mato1c-andraderivatans-roll-for-grafen","live-ht-mato1c-funktionens-graf-och-derivatornas-grafer","live-ht-mato1c-storsta-och-minsta-varde","live-ht-mato1c-extremvardesproblem-polynomfunktioner","live-ht-mato1c-modellering-och-fler-extremvardesproblem","live-ht-mato1c-blandade-problem","live-ht-mato1c-deriverbarhet","live-ht-mato1c-primitiva-funktioner","live-ht-mato1c-primitiva-funktioner-med-villkor","live-ht-mato1c-integraler-och-area","live-ht-mato1c-integralberakning-med-primitiv-funktion","live-ht-mato1c-mer-om-integraler","live-ht-mato1c-tillampningar-av-integraler","live-ht-ma4-polar-multiplikation-division","live-ht-ma4-multiplicera-dividera-med-i","live-ht-ma4-de-moivre","live-ht-ma4-ekvationen-zn-a","live-ht-ma4-eulers-formel","live-ht-ma4-andragradsekvationer","live-ht-ma4-polynomdivision","live-ht-ma4-faktorsatsen","live-ht-ma4-hogre-grad","live-ht-fy1-coulombs-lag","live-ht-fy1-elektriska-kretsar","live-ht-fy1-serie-parallell","live-ht-fy1-effekt","live-ht-fy1-elektriska-falt","live-ht-fy1-potential","live-ht-fy1-standardmodellen","live-ht-fy1-elektromagnetisk-stralning","live-ht-fy1-isotoper-och-nuklider","live-ht-fy1-karnreaktioner","live-ht-fy2-vagor-aterblick","live-ht-fy2-elektriska-falt","live-ht-fy2-magnetism","live-ht-fy2-strom-ger-magnetfalt","live-ht-fy2-spolar-och-solenoider","live-ht-fy2-jordens-magnetfalt","live-ht-fy2-laddade-partiklar","live-ht-fy2-raknestuga-kraft-jordfalt"]);
 const manifest={};
 const launcher=fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)),'launcher.js'),'utf8');
 const liveMap=launcher.match(/const liveIds=\{([^}]+)\}/u);
@@ -120,10 +165,17 @@ if(JSON.stringify(expectedIds)!==JSON.stringify(configuredIds))throw new Error('
 for(const [directory,id] of lessons){
  const indexPath=path.posix.join(directory,'index.html');
  const index=fs.readFileSync(path.join(root,indexPath),'utf8');
- const attached=[...index.matchAll(new RegExp(launcherTag.source,'gu'))];
- if(attached.length!==1)throw new Error(`Jafla source-help script tag missing or duplicated: ${indexPath}`);
  const entries=new Map();
- entries.set(indexPath,sha256(index.replace(launcherTag,'')));
+ if(dynamicIds.has(id)){
+  if(!/<script\b[^>]*\bsrc=["'][^"']*\/gemensamt\/fokuslage\.js(?:[?#][^"']*)?["'][^>]*>/iu.test(index))throw new Error(`Dynamic HT loader missing shared focus script: ${indexPath}`);
+  entries.set(indexPath,{gitSha1:gitBlobSha1(index)});
+  const bridgePath='gemensamt/start-brygga-ht.js';
+  entries.set(bridgePath,sha256(fs.readFileSync(path.join(root,bridgePath),'utf8')));
+ }else{
+  const attached=[...index.matchAll(new RegExp(launcherTag.source,'gu'))];
+  if(attached.length!==1)throw new Error(`Jafla source-help script tag missing or duplicated: ${indexPath}`);
+  entries.set(indexPath,sha256(index.replace(launcherTag,'')));
+ }
  for(const match of index.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/giu)){
   const ref=match[1];
   if(/^(?:[a-z]+:|\/\/|data:)/iu.test(ref)||/\/jafla\/vecka4\/launcher\.js(?:[?#]|$)/u.test(ref))continue;
@@ -133,7 +185,7 @@ for(const [directory,id] of lessons){
   if(!fs.existsSync(absolute))throw new Error(`Missing lesson script: ${sourcePath}`);
   entries.set(sourcePath,sha256(fs.readFileSync(absolute,'utf8')));
  }
- manifest[id]=[...entries].sort(([a],[b])=>a.localeCompare(b)).map(([sourcePath,sha])=>({path:sourcePath,sha256:sha}));
+ manifest[id]=[...entries].sort(([a],[b])=>a.localeCompare(b)).map(([sourcePath,sha])=>dynamicIds.has(id)&&sourcePath===indexPath?({path:sourcePath,gitSha1:sha.gitSha1}):({path:sourcePath,sha256:sha}));
 }
 const actual=JSON.stringify(manifest,null,2)+'\n';
 const output=path.join(path.dirname(fileURLToPath(import.meta.url)),'live-source-versions.json');

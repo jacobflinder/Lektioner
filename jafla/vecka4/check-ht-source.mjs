@@ -10,7 +10,7 @@ const routes=Object.entries(manifest).filter(([id])=>id.startsWith('live-ht-')).
  assert.ok(index,'Missing HT entry page for '+id);
  return {id,path:index.replace(/\/index\.html$/u,'')};
 }).sort((a,b)=>a.path.localeCompare(b.path));
-assert.equal(routes.length,51,'Every newly connected HT route must get a browser check');
+assert.equal(routes.length,94,'Every newly connected HT route must get a browser check');
 
 const browser=await engine.launch();
 const page=await browser.newPage({viewport:{width:390,height:844}});
@@ -75,5 +75,5 @@ try{
   }
  }
  assert.deepEqual(errors,[]);
- console.log('PASS',checks,'HT live-source browser checks across 51 lesson routes at 390 px and 1280 px; staged help, MathML, source figures and start recalls verified where present.');
+ console.log('PASS',checks,'HT live-source browser checks across 94 lesson routes at 390 px and 1280 px; staged help, MathML, source figures and start recalls verified where present.');
 }finally{await browser.close()}
