@@ -6,7 +6,7 @@ const cases=[
 const conceptCounts={
  'fy1/kapitel-9/karnreaktioner':7,
  'fy1/kapitel-9/aktivitet-och-halveringstid':5,
- 'fy2/kapitel-3/induktion':16,
+ 'fy2/kapitel-3/induktion':17,
  'mato1c/kapitel-4/ratvinkliga-trianglar':6,
  'mato1c/kapitel-4/enhetscirkeln':6,
  'mato1c/kapitel-4/exakta-trigonometriska-varden':5,
