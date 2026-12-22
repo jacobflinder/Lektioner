@@ -3,9 +3,9 @@
   'use strict';
   const lessons = {
   "fy1/kapitel-2/si-systemet": {
-    "previous": "Fysikens mätstorheter",
-    "question": "Vilka grundstorheter behöver enheten meter, kilogram eller sekund när du beskriver en fysikalisk situation?",
-    "recall": "Koppla varje uppmätt storhet till SI-enheten och skilj grundstorhet från härledd storhet."
+    "firstPass": true,
+    "question": "Välj en vardagsmätning: vad mätte du och vilken enhet användes?",
+    "recall": "Aktivera tidigare mätkunskaper: skilj mellan storheten du mäter, mätetalet och enheten."
   },
   "fy1/kapitel-2/densitet": {
     "previous": "SI-systemet",
@@ -317,7 +317,8 @@
     const card = document.createElement('aside');
     card.className = 'lesson-start-bridge';
     card.dataset.startQuestion = '';
-    card.setAttribute('aria-label', 'Startfråga med återblick till föregående lektion');
+    const hasPrevious = typeof item.previous === 'string' && item.previous.trim().length > 0;
+    card.setAttribute('aria-label', hasPrevious ? 'Startfråga med återblick till föregående lektion' : 'Startfråga med aktivering av tidigare kunskaper');
 
     const eyebrow = document.createElement('p');
     eyebrow.className = 'lesson-start-bridge-label';
@@ -328,13 +329,15 @@
     const hasExistingQuestion = Array.from(firstSlide.querySelectorAll('p,.task,[data-question]'))
       .some(node => node.textContent.includes('?') && !node.closest('details,[hidden]') && getComputedStyle(node).display !== 'none');
     prompt.textContent = hasExistingQuestion
-      ? 'Tänk tillbaka på ' + item.previous + '. Vilket samband där kan hjälpa dig med öppningsfrågan?'
+      ? hasPrevious
+        ? 'Tänk tillbaka på ' + item.previous + '. Vilket samband där kan hjälpa dig med öppningsfrågan?'
+        : 'Tänk på en mätning från tidigare fysik eller vardagen. Vilken storhet beskriver den, och vilken enhet använde du?'
       : item.question;
 
     const details = document.createElement('details');
     details.className = 'lesson-start-bridge-recall';
     const summary = document.createElement('summary');
-    summary.textContent = 'Visa återblicken från ' + item.previous;
+    summary.textContent = hasPrevious ? 'Visa återblicken från ' + item.previous : 'Visa återblick till tidigare mätkunskaper';
     const recall = document.createElement('p');
     recall.dataset.startRecall = '';
     recall.textContent = item.recall;

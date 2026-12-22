@@ -242,7 +242,7 @@ for(const [directory,id] of lessons){
 }
 const bridges=[['gemensamt/start-brygga-ht.js','gemensamt/start-brygga-ht.css'],['gemensamt/start-brygga-vt.js','gemensamt/start-brygga-vt.css']];
 for(const entries of Object.values(manifest)){
- for(const [bridgePath,bridgeStylesPath] of bridges)if(entries.some(entry=>entry.path===bridgePath))entries.push({path:bridgeStylesPath,sha256:sha256(fs.readFileSync(path.join(root,bridgePath),'utf8'))});
+ for(const [bridgePath,bridgeStylesPath] of bridges)if(entries.some(entry=>entry.path===bridgePath))entries.push({path:bridgeStylesPath,sha256:sha256(fs.readFileSync(path.join(root,bridgeStylesPath),'utf8'))});
  entries.sort((a,b)=>a.path.localeCompare(b.path));
 }
 const actual=JSON.stringify(manifest,null,2)+'\n';

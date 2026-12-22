@@ -12,6 +12,18 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ## Öppna fynd
 
+### FY1-AK1-START-001 – SI-systemet pekade på obelagd föregångare
+- Upptäckt 2026-12-22 vid källkontroll av första Fy1 Åk1-passet i vårpaketet. Prioritet P2. Källor: `fy1/planering/index.html` v. 3–4 och `gemensamt/start-brygga-vt.js`.
+- Belägg: planeringen anger bara ”Fortfarande ht” före SI-systemet och namnger ingen lektion ”Fysikens mätstorheter”. Bryggan påstod ändå att detta var föregående lektion.
+- Rättelse: markerat SI-systemet som första pass utan namngiven föregångare. Den synliga frågan aktiverar tidigare mätkunskaper; den dolda återblicken kopplar storhet, mätetal och enhet. Jafla-kort och granskningspost uppdaterade.
+- Status: Åtgärdad; Chromium/WebKit-rendering och CI-omtest återstår.
+
+### JAFLA-V4-SOURCE-HASH-001 – CSS-bunden källhash lästes från JavaScript
+- Upptäckt 2026-12-22 vid kontroll av `jafla/vecka4/live-source-versions.json` i PR #615. Prioritet P2. Källfil: `jafla/vecka4/build-live-source-versions.mjs`.
+- Belägg: byggaren lade till `start-brygga-vt.css` och `start-brygga-ht.css` i respektive manifest men beräknade hash från JavaScript-filen. Därför fick CSS samma hash som `.js` trots olika bytes. `--check` godkände felet eftersom den återanvände samma felaktiga generatorlogik.
+- Rättelse: hashberäkningen använder CSS-filens egen sökväg; manifestet har byggts om med CSS-bytenas faktiska SHA-256. En separat regressionstest jämför bindningarna mot CSS-filerna.
+- Status: Kod, manifest och lokal källkontroll är rättade. CI, Chromium/WebKit och publicerad källkontroll återstår.
+
 ### FY2-004-201 – Fotoelektrisk effekt: avrundning döljer tröskelvillkoret
 - Upptäckt 2026-12-17, bild 7, modellkod blob `124244c778047a811077ba2cb1af58c6fe892a57`, PR #536. P2. Vid 621 nm visades den motsägande avrundade jämförelsen 2,00 eV < 2,0 eV trots att modellen ger 1,9968 eV. Vid 619 nm doldes den positiva rörelseenergin. Rättelse: tre decimaler nära tröskeln, explicit likhetsfall 620 nm, befintlig figur och modell bevarade. Modellkoden har körts för samtliga 451 heltalsvärden med simulerad DOM; nya faktiska webbläsarkontroller för 619–621 nm tillagda. Status: Åtgärdad (rendering, webbläsare och livekontroll återstår).
 
