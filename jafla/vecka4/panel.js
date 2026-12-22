@@ -118,6 +118,7 @@ function show(kind){
   const list=document.createElement('div');list.className='stages';const button=text('button','Visa första steget');button.type='button';button.disabled=true;
   attempt.addEventListener('input',()=>{if(attempt.value.trim())encourage();button.disabled=!attempt.value.trim()});
   const next=()=>{
+   celebrate();
    const step=steps[index++],label=typeof step==='string'?step:step?.text||'';
    list.append(text('p','Steg '+index+': '+label));
    if(step&&typeof step==='object'&&step.math){const equations=math(step.math);if(equations)list.append(equations)}
