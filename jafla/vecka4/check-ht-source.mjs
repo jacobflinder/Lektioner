@@ -25,10 +25,10 @@ try{
    await page.waitForFunction(()=>{const button=document.querySelector('button[data-jafla-source-help]');return button&&!button.disabled&&!document.querySelector('[data-jafla-source-status]')},null,{timeout:15000});
    assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('[id^="j15-"]')].map(e=>e.id).filter((id,i,all)=>all.indexOf(id)!==i)),[],'Jafla buttons and dialogs have unique DOM ids');
    if(await page.locator('script[data-start-bridge-ht]').count()){
-    const bridge=page.locator('.lesson-start-bridge');
+    const bridge=page.locator('.lesson-start-bridge, .slide.active [data-start-question]').first();
     await bridge.waitFor({state:'visible'});
-    assert.ok((await bridge.textContent()).includes('Visa återblicken från'),'Missing previous-lesson recall for '+route.path);
-    assert.equal(await bridge.locator('details').evaluate(element=>element.open),false,'Recall should stay closed until requested');
+    assert.ok((await bridge.locator('details summary').first().textContent()).includes('Visa återblick'),'Missing previous-lesson recall for '+route.path);
+    assert.equal(await bridge.locator('details').first().evaluate(element=>element.open),false,'Recall should stay closed until requested');
    }
    await page.locator('button[data-jafla-source-help]').click();
    const panel=page.frameLocator('[data-jafla-source-dialog]>iframe');
