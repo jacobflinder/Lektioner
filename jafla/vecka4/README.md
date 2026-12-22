@@ -54,3 +54,15 @@ Läraren beställde publicering 2026-12-17. Actions och Pages kontrolleras för 
 ## Höstlektioner fram till höstlovet 2026
 
 Jafla öppnas nu från alla 59 planerade lektioner i HT-sträckan: 51 sidor använder den källbundna livepanelen och Fy2 kapitel 2 behåller sina redan granskade kursstöd. Hjälpen följer den aktiva bilden och skickar dess synliga text, MathML och figur till panelen. Eleven skriver först ett eget försök; därefter visas beräkningsraderna en i taget med deras MathML. Figuren uppdateras när den synliga bilden ändras. På Ma3c, Ma4 och Fy1 finns dessutom en särskild startfråga med klickbar återblick till föregående lektion. Fem Fy2 kapitel 1-sidor behåller sina befintliga startfrågor och återblickar.
+
+
+## HT-lektioner efter höstlovet fram till jullovet 2026
+
+- 43 planerade webblektioner är anslutna: Ma3c 16, Ma4 9, Fy1 10 och Fy2 8. Extra tid, prov och veckokoll räknas inte som nya webblektioner; den planerade Fy1-laborationen ligger kvar som separat laborationsunderlag.
+- Varje sida får en startfråga med återblick till föregående undervisningsmoment. Befintliga lektionsbilder, mål, aktiviteter och bokuppgifter behålls.
+- Jafla hämtar synlig lektionsmatematik och figur från aktiv bild och kräver ett eget försök före stegvis stöd. Förklaringsstegen skiljer nu på derivata, integraler, komplexa tal, elektriska potentialer och fält, magnetiska fält, vågor och kärnfysik.
+- Manifestet låser källversionen för alla 94 HT-rutter som använder den nya källbundna hjälpen. `check-ht-source.mjs` kör varje rutt i mobil- och desktopbredd; respektive ämnesarbetsflöde kör lektionsspecifika regressioner.
+- Tillägget är en metod- och stödintegration. Det gör inte anspråk på en ny fullständig original-/bok-/klassrumsattest för samtliga 43 befintliga sidor.
+
+
+För lektionerna efter höstlovet laddas startbrygga och Jafla via den gemensamma fokusmotorn på en uttrycklig lista med 43 rutter. Därmed ligger sidornas befintliga HTML orörd; Jafla-manifestet verifierar varje sådan HTML-fil med dess Git-blob och verifierar övriga skript med SHA-256. QA:n väntar tills de dynamiskt anslutna kontrollerna har startat.

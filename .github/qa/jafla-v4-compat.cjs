@@ -8,9 +8,10 @@ function teachingHTML(html,path){
  return html.replace(tag,'');
 }
 async function focusOnly(context){
- // These historical tests compare the original lesson's focus/geometry with its
- // original baseline. The new helper and its header are exercised WITH real
- // code by jafla/vecka4/check-{integrated,layout,state,view-modes}.mjs instead.
- await context.route('**/jafla/vecka4/launcher.js',route=>route.fulfill({contentType:'text/javascript',body:'/* Focus-only baseline comparison; full Jafla integration has separate tests. */'}));
+ // Historical comparisons isolate the original lesson and focus layout. The
+ // dynamic start recall and live Jafla are covered by the dedicated HT browser checks.
+ for(const path of ['**/gemensamt/start-brygga-ht.js','**/jafla/vecka4/launcher.js']){
+  await context.route(path,route=>route.fulfill({contentType:'text/javascript',body:'/* Focus-only baseline comparison; integration is checked separately. */'}));
+ }
 }
 module.exports={teachingHTML,focusOnly,tag};

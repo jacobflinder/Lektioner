@@ -4,7 +4,13 @@ on:
     paths:
       - 'jafla/vecka4/**'
       - '.github/workflows/jafla-vecka4.yml'
+      - '.github/workflows/del22g7-fy1-kap9-qa.yml'
+      - '.github/workflows/del22g6-fy1-kap8-qa.yml'
+      - '.github/workflows/fy2-browser-qa.yml'
+      - '.github/workflows/ma4-browser-qa.yml'
+      - '.github/workflows/mato1c-browser-qa.yml'
       - 'gemensamt/fokuslage.*'
+      - 'gemensamt/start-brygga-ht.js'
       - 'jafla/vecka3/math.js'
       - 'jafla/vecka3/style.css'
       - 'jafla/vecka3/panel.css'
@@ -102,6 +108,12 @@ on:
       - 'mato1c/kapitel-2/tangenter-och-derivata/**'
       - 'mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/**'
       - 'mato1c/kapitel-2/tillampningar/**'
+      - 'mato1c/kapitel-3/**'
+      - 'ma4/kapitel-4/**'
+      - 'fy1/kapitel-8/**'
+      - 'fy1/kapitel-9/**'
+      - 'fy2/kapitel-2/**'
+      - 'fy2/kapitel-3/**'
   push:
     branches: [main]
     paths: ['jafla/vecka4/**', '.github/workflows/jafla-vecka4.yml']

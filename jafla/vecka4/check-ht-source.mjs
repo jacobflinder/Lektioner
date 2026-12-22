@@ -10,7 +10,7 @@ const routes=Object.entries(manifest).filter(([id])=>id.startsWith('live-ht-')).
  assert.ok(index,'Missing HT entry page for '+id);
  return {id,path:index.replace(/\/index\.html$/u,'')};
 }).sort((a,b)=>a.path.localeCompare(b.path));
-assert.equal(routes.length,51,'Every newly connected HT route must get a browser check');
+assert.equal(routes.length,94,'Every newly connected HT route must get a browser check');
 
 const browser=await engine.launch();
 const page=await browser.newPage({viewport:{width:390,height:844}});
@@ -22,15 +22,16 @@ try{
   await page.setViewportSize({width,height:width===390?844:800});
   for(const route of routes){
    await page.goto(origin+'/'+route.path+'/',{waitUntil:'domcontentloaded'});
-   await page.waitForFunction(()=>{const button=document.querySelector('#j15-open');return button&&!button.disabled&&!document.querySelector('#j15-source-status')},null,{timeout:15000});
+   await page.waitForFunction(()=>{const button=document.querySelector('button[data-jafla-source-help]');return button&&!button.disabled&&!document.querySelector('[data-jafla-source-status]')},null,{timeout:15000});
+   assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('[id^="j15-"]')].map(e=>e.id).filter((id,i,all)=>all.indexOf(id)!==i)),[],'Jafla buttons and dialogs have unique DOM ids');
    if(await page.locator('script[data-start-bridge-ht]').count()){
-    const bridge=page.locator('.lesson-start-bridge');
+    const bridge=page.locator('.lesson-start-bridge, .slide.active [data-start-question]').first();
     await bridge.waitFor({state:'visible'});
-    assert.ok((await bridge.textContent()).includes('Visa återblicken från'),'Missing previous-lesson recall for '+route.path);
-    assert.equal(await bridge.locator('details').evaluate(element=>element.open),false,'Recall should stay closed until requested');
+    assert.ok((await bridge.locator('details summary').first().textContent()).includes('Visa återblick'),'Missing previous-lesson recall for '+route.path);
+    assert.equal(await bridge.locator('details').first().evaluate(element=>element.open),false,'Recall should stay closed until requested');
    }
-   await page.locator('#j15-open').click();
-   const panel=page.frameLocator('#j15-dialog>iframe');
+   await page.locator('button[data-jafla-source-help]').click();
+   const panel=page.frameLocator('[data-jafla-source-dialog]>iframe');
    await panel.locator('#slide-questions button').first().waitFor({state:'visible'});
    const context=await panel.locator('#context').textContent();
    assert.match(context,/Bild 1 ·/,'Jafla context did not follow the first lesson image for '+route.path);
@@ -75,5 +76,5 @@ try{
   }
  }
  assert.deepEqual(errors,[]);
- console.log('PASS',checks,'HT live-source browser checks across 51 lesson routes at 390 px and 1280 px; staged help, MathML, source figures and start recalls verified where present.');
+ console.log('PASS',checks,'HT live-source browser checks across 94 lesson routes at 390 px and 1280 px; staged help, MathML, source figures and start recalls verified where present.');
 }finally{await browser.close()}
