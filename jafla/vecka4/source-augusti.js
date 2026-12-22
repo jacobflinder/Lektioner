@@ -136,7 +136,7 @@
     const guide=guideFor(lessonId,title,body);
     const stages=guide.stages.map((text,i)=>({text,math:''}));
     formulas.forEach((formula,i)=>{
-      const stageIndex=formulas.length>=4?i:Math.min(3,i+1);
+      const stageIndex=Math.min(3,formulas.length>=4?i:i+1);
       stages[stageIndex].math+=formula;
     });
     const steps=stages.map(stage=>stage.text);
