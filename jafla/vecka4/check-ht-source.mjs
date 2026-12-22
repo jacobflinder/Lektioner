@@ -34,7 +34,9 @@ try{
      assert.match(await control.innerText(),/Visa (?:återblick|samband|återkoppling)/iu,'Missing previous-lesson recall for '+route.path);
      assert.equal(await recallDetails.evaluate(element=>element.open),false,'Recall should stay closed until requested on '+route.path);
      await control.click();
-     const recall=recallDetails.locator('[data-start-recall]').first();
+     const recall=await recallDetails.getAttribute('data-start-recall')!==null
+      ? recallDetails
+      : recallDetails.locator('[data-start-recall]').first();
      await recall.waitFor({state:'visible'});
      assert.ok((await recall.innerText()).trim().length>0,'The previous-lesson recall must contain an explanation for '+route.path);
      await control.click();
