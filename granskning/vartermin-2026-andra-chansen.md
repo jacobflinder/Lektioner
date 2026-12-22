@@ -9,7 +9,7 @@
 
 ## Ändringar som ingår
 
-- Varje sida får en startfråga eller en tydlig föregående-lektionsfråga. En klickbar återblick är dold från början, så eleven kan tänka först. I de 52 nya V4-rutterna kräver det stegvisa lösningsstödet ett eget försök; de fyra befintliga panelerna lämnas orörda. Befintliga startfrågor och lektionsinnehåll bevaras.
+- Varje sida får en startfråga eller en tydlig föregående-lektionsfråga. En klickbar återblick är dold från början, så eleven kan tänka först. I de 52 nya V4-rutterna kräver det stegvisa lösningsstödet ett eget försök; de fyra befintliga panelerna lämnas orörda. Befintligt innehåll bevaras; minilabbets instruktion i Fy1 Åk1 ”Storheter och enheter” har källtroget förtydligats från fyra till minst fyra SI-storheter, med de fyra uppställningarna markerade som exempel.
 - Startfrågor och återblickar har granskats mot föregående undervisning. Tre Ma5-övergångar har förtydligats: induktionsbevis till kontroll av en primitiv funktion, kopplingen från implicit derivering till partiell integration och metodvalet från partiell integration till substitution. **Fy1 Åk1:s SI-systemet är första passet i Andra chansen-kedjan.** Åk 1-planeringen namnger ingen föregående lektion där; den obelagda etiketten ”Fysikens mätstorheter” är borttagen och starten aktiverar i stället tidigare mätkunskaper. Startbryggan använder ord i stället för formler; matematiken ligger kvar i lektionssidans MathML och Jafla hämtar MathML från den aktiva lektionsbilden.
 - 52 sidor binds till Jafla V4:s aktuella sidkälla. Fyra sidor behåller sina redan fungerande paneler (tre Ma4-sidor med egen Jafla-startare och Fy1 Newtons andra lag med sin anpassade panel), så att ingen dubbel panel läggs till.
 - Jafla-stödet använder fyra steg, avgränsade frågor och elevförsök före lösningsstöd. När matematisk notation eller en figur finns på lektionsbilden hämtas den från samma källa. Befintliga avatarlägen och panelbeteenden återanvänds.
@@ -31,11 +31,10 @@
 
 K05-undantag: första SI-passet har ingen namngiven föregående lektion i den tillgängliga Åk 1-planeringen. Det räknas därför som aktivering av tidigare kunskaper, inte som en verifierad länk till en viss föregångare.
 
-### Källstickprov 2026-12-22
+### K01/K06-rättelse 2026-12-22
 
-- **Fy1 Åk1, SI-systemet → Densitet → Mätnoggrannhet:** planeringen placerar lektionerna 20, 23 respektive 27 januari. Övergångsfrågorna följer ordningen: först tidigare mätkunskaper, därefter massa vid samma volym, sedan redovisad precision och värdesiffror. Jag jämförde de två senare bryggorna med respektive webblektions källkartor och originaltranskriptionen för Mätnoggrannhet.
-- **K03-stickprov i Mätnoggrannhet:** fotbollens densitetsintervall räknades om från originalets omkrets- och massagränser. Det ger 0,0740877–0,0819859 g/cm³ och därmed 0,078 ± 0,004 g/cm³, i linje med webblektionen.
-- Detta är riktade stickprov för K05 och en beräkning i K03. Det ersätter inte full K01–K26-granskning av de tre lektionerna eller de övriga 53 sidorna; visuell kontroll av de nya bryggorna inväntar browser-QA.
+Originaltranskriptionen för minilabbet i ”Storheter och enheter” anger minst fyra SI-storheter. Webblektionen begränsade tidigare instruktionen till fyra och behandlade de fyra illustrerade mätuppställningarna som hela uppgiften. Målet och instruktionen anger nu minst fyra och beskriver uppställningarna som exempel. Testet kontrollerar detta. Källkarta, Jaflas mätkort och fellogg är uppdaterade; visuellt omtest återstår.
+
 
 Granskningsunderlaget för de ursprungliga planeringarna finns bland annat i `granskning/fy1-*-gy25.md`, `granskning/ma4-15-filmer-pdf-till-webb-2026-11-25.md`, `granskning/ma5-20-22-bevis.md`, `granskning/ma5-23-26-derivator-integraler.md`, `granskning/ma5-27-32-differentialekvationer.md` och `granskning/vecka10-12-fy2.md`. Dessa används som tidigare underlag; deras äldre status är inte bevis på att varje ny K01–K26-punkt nu är manuellt verifierad.
 

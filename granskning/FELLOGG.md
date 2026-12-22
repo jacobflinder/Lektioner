@@ -18,6 +18,12 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Rättelse: markerat SI-systemet som första pass utan namngiven föregångare. Den synliga frågan aktiverar tidigare mätkunskaper; den dolda återblicken kopplar storhet, mätetal och enhet. Jafla-kort och granskningspost uppdaterade.
 - Status: Åtgärdad; Chromium/WebKit-rendering och CI-omtest återstår.
 
+### FY1-AK1-LAB-001 – minilabbet ändrade ”minst fyra” till ”fyra”
+- Upptäckt 2026-12-22 vid källjämförelse av Fy1 Åk1, ”Konsten att lösa uppgifter – storheter och enheter”. Prioritet P2. Källor: originaltranskription/PDF 29 augusti 2022, `granskning/fy1-storheter-och-enheter-gy25.md` och `fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js`.
+- Belägg: originalets minilabb ber eleverna mäta minst fyra SI-storheter och välja vad samt instrument. Webblektionen angav fyra och presenterade fyra mätuppställningar utan att markera dem som exempel.
+- Rättelse: mål och instruktion anger nu minst fyra SI-storheter. De fyra illustrerade uppställningarna är exempel; elevens val och redovisning av andra SI-storheter är öppna. Jaflas mätkort och sidgranskningen uppdateras.
+- Status: Rättad i PR-grenen; automatiskt browserprov och visuell kontroll av den ändrade bilden väntar.
+
 ### JAFLA-V4-SOURCE-HASH-001 – CSS-bunden källhash lästes från JavaScript
 - Upptäckt 2026-12-22 vid kontroll av `jafla/vecka4/live-source-versions.json` i PR #615. Prioritet P2. Källfil: `jafla/vecka4/build-live-source-versions.mjs`.
 - Belägg: byggaren lade till `start-brygga-vt.css` och `start-brygga-ht.css` i respektive manifest men beräknade hash från JavaScript-filen. Därför fick CSS samma hash som `.js` trots olika bytes. `--check` godkände felet eftersom den återanvände samma felaktiga generatorlogik.

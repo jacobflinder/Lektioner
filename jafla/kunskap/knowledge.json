@@ -3412,10 +3412,10 @@
         "tidtagarur"
       ],
       "path": "fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js",
-      "blob": "e4a7ce6d107c1b5b98375a6c319cd6e5397b0ada",
+      "blob": "60f42d3db6634454d645d1ab07fb959b602b04bd",
       "location": "Bild 1, Bild 2, Bild 3, Bild 4",
       "url": "fy1/kapitel-2/storheter-och-enheter/#bild-1",
-      "body": "Välj instrument efter storhet, mätområde och skalsteg. Längd: linjal, lägg föremålets kant vid nollmarkeringen. Tid: tidtagarur, bestäm start- och stopphändelser. Massa: nollställ vågen. Temperatur: vänta tills avläsningen stabiliseras. Anteckna vad som mäts, instrument, storhet, mätetal och enhet. Upprepa mätningen och jämför. Exempel på redovisning i lektionen: s=8,5 cm, t=600 s, m=200 g, T=7 °C. Termometern kan visa °C trots att SI-grundenheten är K.",
+      "body": "Mät minst fyra storheter som ingår i SI. Längd, tid, massa och temperatur är fyra exempel. Välj instrument efter storhet, mätområde och skalsteg. Längd: linjal, lägg föremålets kant vid nollmarkeringen. Tid: tidtagarur, bestäm start- och stopphändelser. Massa: nollställ vågen. Temperatur: vänta tills avläsningen stabiliseras. Om ni väljer en annan SI-storhet skriver ni också vilken enhet och vilket instrument ni använder. Anteckna vad som mäts, instrument, storhet, mätetal och enhet. Upprepa en mätning och jämför. Exempel på redovisning i lektionen: s=8,5 cm, t=600 s, m=200 g, T=7 °C. Termometern kan visa °C trots att SI-grundenheten är K.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
