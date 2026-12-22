@@ -1,0 +1,7 @@
+.lesson-start-bridge{border-inline-start:3px solid #2877a8;border-radius:.35rem;background:rgba(40,119,168,.08);padding:.25rem .6rem;margin:.15rem 0 .3rem;line-height:1.15;max-width:100%;overflow-wrap:anywhere}
+.lesson-start-bridge-label{font-size:.7em;font-weight:700;letter-spacing:.02em;margin:0 0 .15rem;line-height:1.1}
+.lesson-start-bridge-question{font-size:.9em;font-weight:600;margin:0 0 .2rem;line-height:1.2}
+.lesson-start-bridge-recall{margin-top:0}
+.lesson-start-bridge-recall summary{cursor:pointer;font-weight:600;font-size:.82em;line-height:1.15}
+.lesson-start-bridge-recall p{margin:.25rem 0 0;line-height:1.25}
+@media(min-width:768px){.lesson-start-bridge{padding:.2rem .55rem;margin:.1rem 0 .25rem}.lesson-start-bridge-label{margin-bottom:.1rem}.lesson-start-bridge-question{font-size:.88em}}
