@@ -11,7 +11,23 @@ try{
   await panel.getByRole('button',{name:'Förklara bilden',exact:true}).click();assert.ok((await panel.locator('#response').textContent()).length>100);
   await panel.getByRole('button',{name:'Egen uppgift',exact:true}).click();
   const frames=await panel.locator('#practice-host .practice-view:not([hidden]) iframe').count();
-  if(frames){const practice=panel.frameLocator('#practice-host .practice-view:not([hidden]) iframe');await practice.locator('#prompt').waitFor();console.log(l.id,await practice.locator('#prompt').textContent());if(l.id==='materia'){const avatar=practice.locator('.avatar');const face=async n=>{assert.match(await avatar.getAttribute('src'),new RegExp('pose-'+n+'\\.jpgawait face(2);for(const expected of [3,4,6]){await practice.locator('#options input').nth(1).check();await face(5);await practice.locator('#check').click();await face(expected);if(expected!==6)await practice.locator('#new').click();}}}
+  if(frames){
+    const practice=panel.frameLocator('#practice-host .practice-view:not([hidden]) iframe');
+    await practice.locator('#prompt').waitFor();
+    console.log(l.id,await practice.locator('#prompt').textContent());
+    if(l.id==='materia'){
+      const avatar=practice.locator('.avatar');
+      const face=async n=>assert.match(await avatar.getAttribute('src'),new RegExp('pose-'+n+'\\.jpg$'));
+      await face(2);
+      for(const expected of [3,4,6]){
+        await practice.locator('#options input').nth(1).check();
+        await face(5);
+        await practice.locator('#check').click();
+        await face(expected);
+        if(expected!==6)await practice.locator('#new').click();
+      }
+    }
+  }
   for(let i=0;i<l.slides.length;i++){
    await p.locator('#jump').selectOption({index:i});
    await p.waitForTimeout(35);await panel.locator('#context').filter({hasText:'Bild '+(i+1)+' ·'}).waitFor();
