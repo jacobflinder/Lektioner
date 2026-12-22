@@ -378,3 +378,8 @@ Fem lektioner på vecka 2, bas ef79c56. Stegvisa undervisningsfigurer saknades i
 - Rökprovet klassade ett korrekt begreppssvar som fel när guiden visade den befintliga knappen ”Visa i lektionen”. Testet klickade inte vidare till den redan erbjudna bildkopplingen.
 - Belägg: Jafla local question guide-run 51114294749. Testet uppdaterades i ebfc6d7 för att känna igen och klicka på knappen innan det kontrollerar målbilden. Produktionskod och svarspolicy ändrades inte av denna rättelse.
 - Aktuell Chromium/WebKit-körning 51126603740 ska passera innan status stängs.
+
+### V2-2027-FIG-003 · 2026-12-22 · P2 · Rättad, browser-omtest återstår
+- Jafla startade inte i Fy1 9.4 Kärnreaktioner. Den fail-closed kontrollen i `jafla.js` väntade på lektionsdatans äldre fingerprint `14cb3b42`; den nuvarande lektionsdatan, inklusive avgränsade MathML-rättelser och den interaktiva betamodellen, ger `607259ad`.
+- Rättat genom att binda startkontrollen till den aktuella datan. Ingen lektionsfråga, uträkning, förklaring eller facit ändrades och detta skapar ingen ny innehållsattest.
+- Belägg: Jafla 1.5-run 51124934141, Chromium 768 px, timeout när `#jafla-launch` väntades. Ny Chromium/WebKit-körning på aktuell PR-revision krävs innan fyndet stängs.
