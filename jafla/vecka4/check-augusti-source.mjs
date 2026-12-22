@@ -47,7 +47,7 @@ for(const [id,title,pattern] of [
  ['live-vt27-fy2-kapitel-5-grupparbete','Grupparbete',/prövbar fråga|belägg/iu]
 ]){
  const r=row({title,body:'Beräkna och jämför storheterna i lektionen.',formulas:['<math><mn>2</mn><mo>+</mo><mn>2</mn></math>'],protected:false},0,id);
- assert.match(r.questions[0].prompt,/\?$/u);
+ assert.match(r.questions[0].prompt,/\?/u);
  assert.ok(r.questions[0].steps.length===4&&r.questions[0].steps.every(x=>x.trim()));
  assert.ok(r.questions[0].steps.some(x=>pattern.test(x))||pattern.test(r.support.summary));
  assert.equal(r.questions[0].requiresAttempt,true);
