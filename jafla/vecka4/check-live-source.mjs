@@ -36,7 +36,8 @@ try{
   }
   const startSupport=page.locator('.lesson-start-bridge, .slide.active [data-start-question]').first();
   await startSupport.waitFor({state:'visible',timeout:6000});
-  assert.match(await startSupport.textContent(),/Startfråga/u,'Missing lesson opening question for '+path);
+  const openingText=(await startSupport.textContent()).replace(/\\s+/gu,' ').trim();
+  assert.ok(openingText.length>20&&openingText.includes('?'),'Missing actual lesson opening question for '+path);
   const recall=startSupport.locator('details').first();
   assert.ok(await recall.count(),'Missing clickable recall for '+path);
   const recallSummary=recall.locator('summary');
