@@ -6,6 +6,13 @@ lesson({
   exercises:'501–532',bookPages:'s. 167, 174 och 179',courseLink:true,labels:[/506, 510/,/515–518/,/525–532/],
   bookRequirement:'tidigare tilldelade uppgifterna',
   async check({page,slide,go,shot}) {
+    await go(5);
+    await page.locator('#step').click();
+    const motorLiftText = (await slide.locator('.step.open').first().textContent()).replace(/\s/g,'');
+    assert.match(motorLiftText,/2,0m/);
+    assert.match(motorLiftText,/98,2J/);
+    await shot('motorlyft-hojd-i-meter');
+
     await go(2);
     const ramps = slide.locator('#review-ramps'), show = ramps.getByRole('button',{name:'Kontrollera kraft och arbete'});
     const arrow = ramps.locator('#ramp-force');

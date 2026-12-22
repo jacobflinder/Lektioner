@@ -1442,10 +1442,10 @@
         "effekt"
       ],
       "path": "fy1/kapitel-5/extra-ovning-energi/extra-ovning-energi.js",
-      "blob": "1403aac5f045dae5d094b3c369d3887cec548519",
+      "blob": "c06be8a328814cbe40659152c46d4235feac2d38",
       "location": "Från motor till lyft",
       "url": "fy1/kapitel-5/extra-ovning-energi/",
-      "body": "Räkna först nyttig energi som mgΔh, med höjdskillnad i meter. Därefter η = E_nyttig/E_tillförd och P_tillförd = E_tillförd/t. Källans mellanled visar fel enhet på höjdfaktorn; återges inte. Rita figur, givet och sökt före val av samband.",
+      "body": "Rita figur, givet och sökt. Beräkna nyttig energi som mgΔh med massan i kg, g i m/s² och höjdskillnaden i meter. Därefter η = E_nyttig/E_tillförd och P_tillförd = E_tillförd/t. Kontrollera att energin anges i J.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -1968,10 +1968,10 @@
         "nyttig effekt"
       ],
       "path": "fy1/kapitel-5/effekt-och-verkningsgrad/effekt-och-verkningsgrad.js",
-      "blob": "f3b1d49fb23aab2df1e6c557112f9475d5188657",
+      "blob": "40fe2f67ee9d8ce6650eab5bafa2f40535af19e1",
       "location": "Beräkna hissens verkningsgrad",
       "url": "fy1/kapitel-5/effekt-och-verkningsgrad/",
-      "body": "Välj lyftet som nyttig energiändring. Beräkna lyftarbetet Wₚ = mgh med massa i kg, g i m/s² och höjd i meter. Beräkna därefter P_nyttig = Wₚ/t och η = P_nyttig/P_tillförd. Källans numrerade uppgift 531 innehåller ett felaktigt enhetselement vid höjden i ett räkneled; värden och facit återges inte. Källans figur anger meter, inte joule, för höjden.",
+      "body": "Välj lyftet som nyttig energiändring. Beräkna lyftarbetet Wₚ = mgh med massa i kg, g i m/s² och höjd i meter. Beräkna därefter P_nyttig = Wₚ/t och η = P_nyttig/P_tillförd. Kontrollera att mgh får enheten J.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2186,10 +2186,10 @@
         "lägesenergin"
       ],
       "path": "fy1/kapitel-5/extra-vinschens-effekt/extra-vinschens-effekt.js",
-      "blob": "1e7076e4f8097363c2345c5a137976b7394d78ac",
+      "blob": "8430ea6d0f1b9cf5ce89ccd3953f6c1b14e133ae",
       "location": "Samma last, samma höjd",
       "url": "fy1/kapitel-5/extra-vinschens-effekt/",
-      "body": "Den nyttiga energin är lastens ökning av lägesenergi: E_nyttig = mgΔh. Använd kg, m/s², m. Samma massa och höjd ger samma nyttiga energi. Källans mellanled anger höjden med fel enhet; återges inte.",
+      "body": "Den nyttiga energin är lastens ökning av lägesenergi: E_nyttig = mgΔh. Använd kg, m/s² och m. Samma massa och höjd ger samma nyttiga energi, oavsett hur lång tid lyftet tar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -17926,7 +17926,7 @@
       },
       {
         "path": "fy1/kapitel-5/effekt-och-verkningsgrad/effekt-och-verkningsgrad.js",
-        "blob": "f3b1d49fb23aab2df1e6c557112f9475d5188657",
+        "blob": "40fe2f67ee9d8ce6650eab5bafa2f40535af19e1",
         "locations": [
           {
             "title": "Samma trappa, olika tid",
@@ -18188,7 +18188,7 @@
       },
       {
         "path": "fy1/kapitel-5/extra-ovning-energi/extra-ovning-energi.js",
-        "blob": "1403aac5f045dae5d094b3c369d3887cec548519",
+        "blob": "c06be8a328814cbe40659152c46d4235feac2d38",
         "locations": [
           {
             "title": "Vilket samband behöver du?",
@@ -18300,7 +18300,7 @@
       },
       {
         "path": "fy1/kapitel-5/extra-vinschens-effekt/extra-vinschens-effekt.js",
-        "blob": "1e7076e4f8097363c2345c5a137976b7394d78ac",
+        "blob": "8430ea6d0f1b9cf5ce89ccd3953f6c1b14e133ae",
         "locations": [
           {
             "title": "Vad ändras när vinschen blir effektivare?",
@@ -18535,22 +18535,25 @@
         "path": "fy1/kapitel-5/effekt-och-verkningsgrad/effekt-och-verkningsgrad.js",
         "blob": "f3b1d49fb23aab2df1e6c557112f9475d5188657",
         "location": "Beräkna hissens verkningsgrad",
-        "description": "Räkneledet för Wₚ använder quantity(15,joule) som höjdfaktor trots att källfiguren anger 15 m. Felaktig dimension. Nummer 531: värden och facit importeras inte. Endast korrekt generell metod mgh med höjd i meter återges; ordinarie lektion är inte ändrad.",
-        "status": "source correction and review pending; no AI approval"
+        "description": "Räkneledet för Wₚ använder quantity(15,joule) som höjdfaktor trots att källfiguren anger 15 m. Felaktig dimension. Nummer 531: värden och facit importeras inte. Endast korrekt generell metod mgh med höjd i meter återges; ordinarie lektion är inte ändrad. Rättelseförslag: höjdfaktorn är nu uttryckt i meter; övriga värden och beräkningssteg är oförändrade. Riktat webbläsartest tillagt; CI och faktisk publicerad rendering återstår.",
+        "status": "source unit corrected in change set; regression and live rendering checks pending; no AI approval",
+        "correctedBlob": "40fe2f67ee9d8ce6650eab5bafa2f40535af19e1"
       },
       {
         "path": "fy1/kapitel-5/extra-ovning-energi/extra-ovning-energi.js",
         "blob": "1403aac5f045dae5d094b3c369d3887cec548519",
         "location": "Från motor till lyft",
-        "description": "Höjdfaktorn i mgh anges med quantity('2,0',J) trots 2,0 m i källfiguren. Felaktig dimension. Generell metod anges med höjd i meter; det felaktiga räkneledet importeras inte. Ordinarie lektion är inte ändrad.",
-        "status": "source correction and review pending; no AI approval"
+        "description": "Höjdfaktorn i mgh anges med quantity('2,0',J) trots 2,0 m i källfiguren. Felaktig dimension. Generell metod anges med höjd i meter; det felaktiga räkneledet importeras inte. Ordinarie lektion är inte ändrad. Rättelseförslag: höjdfaktorn är nu uttryckt i meter; övriga värden och beräkningssteg är oförändrade. Riktat webbläsartest tillagt; CI och faktisk publicerad rendering återstår.",
+        "status": "source unit corrected in change set; regression and live rendering checks pending; no AI approval",
+        "correctedBlob": "c06be8a328814cbe40659152c46d4235feac2d38"
       },
       {
         "path": "fy1/kapitel-5/extra-vinschens-effekt/extra-vinschens-effekt.js",
         "blob": "1e7076e4f8097363c2345c5a137976b7394d78ac",
         "location": "Samma last, samma höjd",
-        "description": "Höjdfaktorn i mgh anges med quantity('2,0',J) trots 2,0 m i källfiguren. Felaktig dimension. Generell metod anges med höjd i meter; det felaktiga räkneledet importeras inte. Ordinarie lektion är inte ändrad.",
-        "status": "source correction and review pending; no AI approval"
+        "description": "Höjdfaktorn i mgh anges med quantity('2,0',J) trots 2,0 m i källfiguren. Felaktig dimension. Generell metod anges med höjd i meter; det felaktiga räkneledet importeras inte. Ordinarie lektion är inte ändrad. Rättelseförslag: höjdfaktorn är nu uttryckt i meter; övriga värden och beräkningssteg är oförändrade. Riktat webbläsartest tillagt; CI och faktisk publicerad rendering återstår.",
+        "status": "source unit corrected in change set; regression and live rendering checks pending; no AI approval",
+        "correctedBlob": "8430ea6d0f1b9cf5ce89ccd3953f6c1b14e133ae"
       }
     ]
   },

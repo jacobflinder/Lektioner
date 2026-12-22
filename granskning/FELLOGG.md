@@ -91,9 +91,10 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ### FY1-005-001 – Effekt och verkningsgrad
 - Upptäckt: 2026-12-13; källa: Jaflas genomgång av Fy1 kapitel 5.
-- Status: Öppen (verifierat). Prioritet: P1 – felaktig fysikalisk enhet i webblektionens räkneled.
+- Status: Rättad i ändringsförslag; test och publicerad rendering återstår. Prioritet: P1 – felaktig fysikalisk enhet i webblektionens räkneled.
 - Lektion/bild: Effekt och verkningsgrad – Beräkna hissens verkningsgrad.
 - Källfil: `fy1/kapitel-5/effekt-och-verkningsgrad/effekt-och-verkningsgrad.js` (blob `f3b1d49fb23aab2df1e6c557112f9475d5188657`).
+- Rättad källblob: `40fe2f67ee9d8ce6650eab5bafa2f40535af19e1`.
 - Belägg: Höjdfaktorn anges som 15 J i räkneledet för lägesenergi, medan figuren anger 15 m.
 - Konsekvens: enhetskedjan i mgh blir dimensionsfelaktig och kan befästa en missuppfattning.
 - Föreslagen åtgärd: byt höjdfaktorns enhet från J till m; kontrollera samtliga enheter i räkneledet och den renderade MathML-visningen. Kontrollera att värden och metod i övrigt är oförändrade.
@@ -102,9 +103,10 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ### FY1-005-002 – Extra övning – energi
 - Upptäckt: 2026-12-13; källa: Jaflas genomgång av Fy1 kapitel 5.
-- Status: Öppen (verifierat). Prioritet: P1 – felaktig fysikalisk enhet i webblektionens räkneled.
+- Status: Rättad i ändringsförslag; test och publicerad rendering återstår. Prioritet: P1 – felaktig fysikalisk enhet i webblektionens räkneled.
 - Lektion/bild: Extra övning – energi – Från motor till lyft.
 - Källfil: `fy1/kapitel-5/extra-ovning-energi/extra-ovning-energi.js` (blob `1403aac5f045dae5d094b3c369d3887cec548519`).
+- Rättad källblob: `c06be8a328814cbe40659152c46d4235feac2d38`.
 - Belägg: Höjdfaktorn anges som 2,0 J i räkneledet för lägesenergi, medan figuren anger 2,0 m.
 - Konsekvens: enhetskedjan i mgh blir dimensionsfelaktig och kan befästa en missuppfattning.
 - Föreslagen åtgärd: byt höjdfaktorns enhet från J till m; kontrollera samtliga enheter i räkneledet och den renderade MathML-visningen. Kontrollera att värden och metod i övrigt är oförändrade.
@@ -113,9 +115,10 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ### FY1-005-003 – Extra övning – vinschens effekt
 - Upptäckt: 2026-12-13; källa: Jaflas genomgång av Fy1 kapitel 5.
-- Status: Öppen (verifierat). Prioritet: P1 – felaktig fysikalisk enhet i webblektionens räkneled.
+- Status: Rättad i ändringsförslag; test och publicerad rendering återstår. Prioritet: P1 – felaktig fysikalisk enhet i webblektionens räkneled.
 - Lektion/bild: Extra övning – vinschens effekt – Samma last, samma höjd.
 - Källfil: `fy1/kapitel-5/extra-vinschens-effekt/extra-vinschens-effekt.js` (blob `1e7076e4f8097363c2345c5a137976b7394d78ac`).
+- Rättad källblob: `8430ea6d0f1b9cf5ce89ccd3953f6c1b14e133ae`.
 - Belägg: Höjdfaktorn anges som 2,0 J i räkneledet för lägesenergi, medan figuren anger 2,0 m.
 - Konsekvens: enhetskedjan i mgh blir dimensionsfelaktig och kan befästa en missuppfattning.
 - Föreslagen åtgärd: byt höjdfaktorns enhet från J till m; kontrollera samtliga enheter i räkneledet och den renderade MathML-visningen. Kontrollera att värden och metod i övrigt är oförändrade.

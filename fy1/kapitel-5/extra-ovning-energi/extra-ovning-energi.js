@@ -141,7 +141,7 @@
           <p><a href="https://www.geogebra.org/m/jtagvga4">Öppna originalets pendeldemo i GeoGebra</a></p>`,side:pendulum},
       {title:'Från motor till lyft',label:'EPA · en figur, två svar',
         body:`<p>Använd uppgifterna i figuren och g = 9,82 m/s². Enskilt räknar du först ut den nyttiga energin.</p>${question('Jämför sedan i par. Beräkna verkningsgraden och den tillförda medeleffekten. Vilka tal använder ni i respektive kvot?')}`,side:hoist,
-        steps:[`${eq(E, mul(n('5,0'),n('9,82'),quantity('2,0',J)),quantity('98,2',J))}<p>Detta är den nyttiga ökningen av lägesenergin.</p>`,
+        steps:[`${eq(E, mul(n('5,0'),n('9,82'),quantity('2,0',u('m'))),quantity('98,2',J))}<p>Detta är den nyttiga ökningen av lägesenergin.</p>`,
           `${eq(eta,f(quantity('98,2',J),quantity(150,J)))}<p>Verkningsgraden är ungefär 65 %.</p>${eq(P,f(quantity(150,J),quantity('5,0',s)),quantity(30,watt))}`]},
       {title:'Välj din räkneväg',label:'Förklara ditt första steg',
         body:`${question('Välj en uppgift du fastnat på. Rita situationen och skriv vad som är givet och sökt. Visa en kamrat var i figuren du läser av den storhet som behövs i ditt första samband.')}

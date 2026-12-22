@@ -37,6 +37,9 @@ lesson({
 
     await go(7);
     await page.locator('#step').click();
+    const liftText = (await slide.locator('.step.open').first().textContent()).replace(/\s/g,'');
+    assert.match(liftText,/15m/);
+    assert.match(liftText,/73650J/);
     await page.locator('#step').click();
     assert.match((await slide.locator('.step.open').last().textContent()).replace(/\s/g,''),/94%/);
     await shot('hissens-verkningsgrad');
