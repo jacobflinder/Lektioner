@@ -4,6 +4,11 @@ on:
     paths:
       - 'jafla/vecka4/**'
       - '.github/workflows/jafla-vecka4.yml'
+      - '.github/workflows/del22g7-fy1-kap9-qa.yml'
+      - '.github/workflows/del22g6-fy1-kap8-qa.yml'
+      - '.github/workflows/fy2-browser-qa.yml'
+      - '.github/workflows/ma4-browser-qa.yml'
+      - '.github/workflows/mato1c-browser-qa.yml'
       - 'gemensamt/fokuslage.*'
       - 'gemensamt/start-brygga-ht.js'
       - 'jafla/vecka3/math.js'
