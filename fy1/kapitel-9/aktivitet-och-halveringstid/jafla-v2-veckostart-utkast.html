@@ -1915,14 +1915,111 @@ function suggest({el,group,input,feedback,items,select,getIndex,ready,figureFor}
 }
 
 // Existing panels can use reviewed starter terms until they supply their own list.
+const detailedTerms={
+ ac:[
+  {slide:2,term:'Generator',definition:'En generator omvandlar rörelse till elektrisk energi. När spolen roterar ändras flödet genom den, så en spänning induceras.',question:'Varför ger ett konstant flöde ingen inducerad spänning?',aliases:['växelströmsgenerator']},
+  {slide:1,term:'Magnetiskt flöde',symbol:'Φ',definition:'Flödet beskriver magnetfältet genom spolens yta. I ett homogent fält gäller Φ = BA cos θ, där θ mäts mellan fältet och ytans normal.',question:'När flödet är som störst, är spänningen också som störst?',aliases:['flöde','phi']},
+  {slide:1,term:'Magnetisk flödestäthet',symbol:'B',definition:'Flödestätheten beskriver magnetfältets styrka och mäts i tesla. Bara fältets komponent vinkelrät mot spolen bidrar till flödet.',question:'Hur påverkas flödet om B fördubblas?',aliases:['magnetfältets styrka','tesla']},
+  {slide:1,term:'Ytans normal',symbol:'n',definition:'Normalen pekar vinkelrätt mot spolens yta. Vinkeln θ i flödesformeln mäts mellan normalens riktning och magnetfältet.',question:'Vad händer med flödet när fältet går längs spolens yta?',aliases:['normal','spolens normal']},
+  {slide:3,term:'Faradays induktionslag',symbol:'U_med = −N ΔΦ/Δt',definition:'Den inducerade medelspänningen U_med är −N gånger flödets ändring per sekund. N är antalet varv; minustecknet anger riktningen enligt Lenz lag.',question:'Hur ändras spänningen om samma flödesändring sker på halva tiden?',aliases:['Faradays lag','induktionslagen']},
+  {slide:3,term:'Flödesändringstakt',symbol:'ΔΦ/Δt',definition:'Flödesändringstakten är flödets ändring delad med tiden. I en flödesgraf motsvarar den lutningen; större lutning ger större spänningsbelopp.',question:'Vilket intervall i grafen ger störst spänningsbelopp?',aliases:['flödesändring per sekund','grafens lutning']},
+  {slide:3,term:'Inducerad spänning',symbol:'u',definition:'En spänning induceras när magnetiska flödet genom en spole ändras. Den beror på hur snabbt flödet ändras, inte på att flödet bara är stort.',question:'Kan en spole ha inducerad spänning när kretsen är öppen?',aliases:['induktionsspänning']},
+  {slide:1,term:'Växelspänning',symbol:'u(t)',definition:'En växelspänning ändrar både storlek och riktning periodiskt. I den här lektionen uppstår den när en spole roterar i ett magnetfält.',question:'Vad visar att spänningen har bytt riktning i grafen?',aliases:['växelströmsspänning']},
+  {slide:1,term:'Sinusformad växelspänning',symbol:'u(t) = Û sin(ωt + φ₀)',definition:'Vid jämn rotation i ett homogent magnetfält varierar spänningen sinusformigt. Startfasen φ₀ anger var i perioden rörelsen börjar.',question:'Varför blir sambandet sinusformat när spolen roterar jämnt?',aliases:['sinusform','sinuskurva']},
+  {slide:4,term:'Toppvärde',symbol:'Û',definition:'Toppvärdet är växelspänningens största belopp, alltså grafens höjd från noll till en topp. Det är inte samma sak som effektivvärdet.',question:'Hur skiljer du toppvärdet från periodtid i grafen?',aliases:['amplitud','maxspänning']},
+  {slide:4,term:'Periodtid',symbol:'T',definition:'Periodtiden är tiden för en hel upprepning av växelspänningens graf. Den mäts i sekunder.',question:'Hur hittar du en hel period i spänningsgrafen?',aliases:['period','svängningstid']},
+  {slide:4,term:'Frekvens',symbol:'f = 1/T',definition:'Frekvensen anger antalet hela perioder per sekund. Enheten hertz betyder s⁻¹.',question:'Hur många perioder per sekund motsvarar 50 Hz?',aliases:['hertz','Hz']},
+  {slide:4,term:'Vinkelhastighet',symbol:'ω = 2πf',definition:'Vinkelhastigheten beskriver hur snabbt fasvinkeln ökar. För en periodisk sinusformad spänning gäller ω = 2πf.',question:'Vad händer med ω om frekvensen fördubblas?',aliases:['vinkelfrekvens','vinkelhastigheten']},
+  {slide:5,term:'Effekt i en resistor',symbol:'p(t) = u²(t)/R',definition:'I en resistor bestäms den momentana effekten av spänningen i kvadrat. Därför är effekten positiv även när spänningen är negativ.',question:'Varför utvecklas värme under båda halvorna av perioden?',aliases:['resistoreffekt','momentan effekt']},
+  {slide:5,term:'Medeleffekt',symbol:'P',definition:'Medeleffekt är genomsnittet av den momentana effekten under en hel period. En växelspänning med medelvärdet noll kan ändå ge positiv medeleffekt.',question:'Varför betyder noll medelspänning inte noll medeleffekt?',aliases:['medelvärd effekt','genomsnittlig effekt']},
+  {slide:5,term:'Växelspänningens medelvärde',symbol:'Ū',definition:'Medelvärdet av en sinusformad växelspänning över en hel period är noll eftersom positiva och negativa delar tar ut varandra.',question:'Vilka delar av grafen tar ut varandra när du medelvärdesbildar en hel period?',aliases:['medelspänning','medelvärde av växelspänningen']},
+  {slide:6,term:'Effektivvärde',symbol:'U_eff = Û/√2',definition:'Effektivvärdet är den likspänning som ger samma medelvärda effekt i samma resistor. För en sinusformad spänning är U_eff = Û/√2.',question:'Vilket likspänningsvärde skulle värma samma resistor lika mycket?',aliases:['RMS','rms-värde']},
+  {slide:7,term:'Transformator',symbol:'U₂/U₁ = N₂/N₁',definition:'En växelström i primärspolen ger ett växlande magnetiskt flöde som inducerar spänning i sekundärspolen. I en ideal transformator följer spänningarna antalet varv.',question:'Hur påverkas sekundärspänningen när sekundärspolen har fler varv?',aliases:['primärspole','sekundärspole','omsättning']}
+ ],
+ newton:[
+  {slide:3,term:'Newtons andra lag',symbol:'F_res = ma',definition:'Newtons andra lag kopplar kraftresultanten till massan och accelerationen: F_res = ma. Accelerationen har samma riktning som kraftresultanten.',question:'Vad händer med accelerationen om kraftresultanten fördubblas och massan är oförändrad?',aliases:['kraftlagen','newtons kraftlag']},
+  {slide:8,term:'Kraftresultant',symbol:'F_res',definition:'Kraftresultanten är vektorsumman av alla yttre krafter på det valda föremålet. Den bestämmer accelerationens riktning.',question:'Hur får du resultanten när två krafter verkar åt motsatta håll?',aliases:['resultant','kraftsumma','resulterande kraft']},
+  {slide:3,term:'Acceleration',symbol:'a',definition:'Acceleration beskriver hur hastigheten förändras per tidsenhet. Enheten är m/s², och riktningen följer kraftresultanten.',question:'Kan accelerationen ändra riktning utan att farten ökar?',aliases:['hastighetsändring per tid']},
+  {slide:3,term:'Massa',symbol:'m',definition:'Massa mäts i kilogram och anger hur mycket kraft som krävs för en viss acceleration. I F_res = ma är a = F_res/m.',question:'Hur ändras accelerationen om massan fördubblas vid samma resultant?',aliases:['trög massa','kilogram']},
+  {slide:2,term:'Friktionskraft',symbol:'F_fr',definition:'Friktion verkar mot den relativa glidrörelsen eller dess tendens. På en låda kan den minska den resulterande kraften i rörelseriktningen.',question:'Hur ändras kraftresultanten när friktionen ökar men dragkraften är oförändrad?',aliases:['friktion']},
+  {slide:9,term:'Kraftkomposanter',symbol:'F₁, F₂',definition:'Krafter i olika riktningar adderas som vektorer. För vinkelräta krafter kan resultantens belopp bestämmas med Pythagoras sats.',question:'Varför räcker det inte att addera beloppen för två vinkelräta krafter?',aliases:['kraftkomponenter','vektorsumma','vinkelräta krafter']},
+  {slide:11,term:'System och omgivning',definition:'När flera föremål rör sig tillsammans kan du först välja hela systemet. Krafter mellan delar av systemet är då interna; yttre krafter ändrar systemets rörelse.',question:'Vilka krafter blir interna när vagnen och den hängande vikten behandlas som ett system?',aliases:['systemgräns','val av system','inre och yttre krafter']}
+ ],
+ materia:[
+  {slide:1,term:'Aktivitet',symbol:'A',definition:'Aktivitet är antalet kärnsönderfall per sekund i källan och mäts i becquerel. Den är inte samma sak som antalet pulser som detektorn registrerar.',question:'Varför kan GM-röret registrera färre pulser än källans aktivitet?',aliases:['becquerel','Bq']},
+  {slide:1,term:'Räknehastighet',symbol:'n/t',definition:'Räknehastighet är antalet detektorpulser per tidsenhet. Avstånd, geometri, detektoreffektivitet och bakgrund påverkar den.',question:'Vilka förhållanden måste hållas lika när två räknehastigheter jämförs?',aliases:['registreringshastighet','pulser per sekund','räknade pulser']},
+  {slide:3,term:'Jonisation',definition:'Jonisation sker när en atom förlorar eller tar upp en elektron och blir laddad. Laddade partiklar kan skapa jonisation längs sina banor.',question:'Vad händer med atomen när en elektron lossnar?',aliases:['jonisering','jonisera']},
+  {slide:3,term:'Alfastrålning',symbol:'α',definition:'Alfapartiklar joniserar tätt längs en kort bana. De har ofta kort räckvidd i material jämfört med beta- och gammastrålning.',question:'Hur hänger tät jonisation ihop med alfapartikelns räckvidd?',aliases:['alfapartikel','alfa']},
+  {slide:3,term:'Betastrålning',symbol:'β',definition:'Betapartiklar är laddade och joniserar materia. Deras spridning och räckvidd skiljer sig från alfapartiklarnas.',question:'Vilken skillnad ser du mellan alfa- och betastrålning i material?',aliases:['betapartikel','beta']},
+  {slide:4,term:'Fotoabsorption',definition:'Vid fotoabsorption absorberas en foton och en elektron frigörs. Fotonens energi överförs i växelverkan.',question:'Vad händer med fotonen vid fotoabsorption?',aliases:['fotoelektrisk effekt','fotoeffekt']},
+  {slide:4,term:'Comptonspridning',definition:'Vid Comptonspridning ändrar fotonen riktning och överför en del av sin energi till en elektron.',question:'Vad ändras för fotonen efter Comptonspridning?',aliases:['compton']},
+  {slide:4,term:'Parbildning',definition:'Vid parbildning omvandlas en foton till en elektron och en positron nära en atomkärna. Processen kräver minst 1,022 MeV.',question:'Vilka två partiklar bildas?',aliases:['elektron-positronpar']},
+  {slide:5,term:'Neutroners växelverkan',definition:'En neutron kan spridas elastiskt eller oelastiskt, fångas in eller bidra till fission. Elastisk spridning överför rörelseenergi.',question:'Vad skiljer elastisk spridning från infångning?',aliases:['neutronväxelverkan','neutronspridning','neutron']},
+  {slide:7,term:'GM-rör',definition:'I ett GM-rör joniserar strålning gasen. Det elektriska fältet gör att en händelse kan bli en mätbar puls.',question:'Hur blir en jonisation till en puls i mätkretsen?',aliases:['geigermüllerrör','geiger-rör']},
+  {slide:7,term:'Elektronlavin',definition:'Elektroner som frigjorts i GM-rörets gas accelereras och joniserar fler gasatomer. Den kedjan förstärker signalen till en puls.',question:'Varför kan en enda jonisation ge en tydlig signal?',aliases:['lavin','gasförstärkning']},
+  {slide:8,term:'Exponentiell dämpning',symbol:'I = I₀e^(−μx)',definition:'I en homogen skärm minskar den primära gammaintensiteten exponentiellt med tjockleken. μ måste anges med en längdenhet som passar x.',question:'Vad händer med den återstående andelen när tjockleken ökar lika mycket till?',aliases:['dämpningslagen','attenuation']}
+ ],
+ dos:[
+  {slide:4,term:'Biologisk verkan',definition:'Joniserande strålning kan skada celler, bland annat genom att påverka DNA. Utfallet beror på strålningen, dosen, vävnaden och tiden.',question:'Varför spelar både dos och vävnad roll?',aliases:['cellskada','biologisk effekt']},
+  {slide:5,term:'Absorberad dos',symbol:'D = E/m',definition:'Absorberad dos är den strålningsenergi som avges per kilogram material. Enheten gray motsvarar joule per kilogram.',question:'Vad händer med dosen om samma energi absorberas i dubbla massan?',aliases:['dos','absorberad energi per massa']},
+  {slide:5,term:'Gray',symbol:'Gy = J/kg',definition:'Gray är enheten för absorberad dos. En gray motsvarar en joule absorberad energi per kilogram.',question:'Vilken enhet får du när du delar joule med kilogram?',aliases:['Gy']},
+  {slide:6,term:'Ekvivalent dos',symbol:'H = DQ',definition:'Ekvivalent dos väger den absorberade dosen med hänsyn till strålslag. Den förenklade relationen i lektionen är H = DQ.',question:'Varför kan samma absorberade dos ge olika ekvivalent dos?',aliases:['H']},
+  {slide:6,term:'Strålningsviktfaktor',symbol:'Q',definition:'Strålningsviktfaktorn beskriver hur strålslaget vägs i ekvivalent dos. Q är dimensionslös och värdet för neutroner beror på energin.',question:'Vilken storhet multipliceras med Q för att få ekvivalent dos?',aliases:['kvalitetsfaktor','Q']},
+  {slide:6,term:'Sievert',symbol:'Sv',definition:'Sievert är enheten för ekvivalent och effektiv dos. Gray används för absorberad dos; enheterna beskriver olika storheter.',question:'Vilka dosstorheter uttrycks i sievert?',aliases:['Sv']},
+  {slide:7,term:'Effektiv dos',symbol:'ε = ΣH_Tw_T',definition:'Effektiv dos summerar vävnadernas ekvivalenta doser med deras vävnadsvikter. Den används som strålskyddsstorhet och mäts i sievert.',question:'Varför vägs olika organ olika i den effektiva dosen?',aliases:['vägd dos']},
+  {slide:7,term:'Vävnadsviktsfaktor',symbol:'w_T',definition:'Vävnadsviktsfaktorn anger organets relativa bidrag i modellen för effektiv dos. Bidragen summeras över de vävnader som ingår.',question:'Hur används w_T tillsammans med organets ekvivalenta dos?',aliases:['organvikt','vävnadsvikt','wT']},
+  {slide:1,term:'Doshastighet',symbol:'D/t',definition:'Doshastighet beskriver hur snabbt dosen tillförs. Vid konstant doshastighet ökar den sammanlagda dosen med vistelsetiden.',question:'Hur påverkas dosen om samma doshastighet varar dubbelt så länge?',aliases:['dos per tid','dosrat']},
+  {slide:8,term:'Milli till grundenhet',symbol:'1 mGy = 10⁻³ Gy',definition:'Prefixet milli betyder tusendel. Omvandla mGy till Gy före beräkningen så att alla storheter använder enheter som passar ihop.',question:'Hur många gray är 250 mGy?',aliases:['milligray','enhetsomvandling']}
+ ],
+ trig:[
+  {slide:3,term:'Arcusoperation',symbol:'arcsin, arccos',definition:'En arcusoperation ger en vinkel från en känd sinus- eller cosinuskvot. Ställ räknaren i grader när uppgiften gäller grader.',question:'Vilken arcusoperation passar när du känner cos v?',aliases:['invers trigonometrisk funktion','arcsin','arccos']},
+  {slide:4,term:'Sinusekvation',symbol:'sin v = k',definition:'Lös först med arcsin. I ett varv kan en andra vinkel med samma sinus fås genom spegling i y-axeln.',question:'Varför kan samma sinusvärde ge två vinklar mellan 0° och 180°?',aliases:['sinus','sinusekvationer']},
+  {slide:6,term:'Cosinusekvation',symbol:'cos v = k',definition:'Lös först med arccos. En andra vinkel med samma cosinus fås genom spegling i x-axeln.',question:'Vilken koordinat är lika för två vinklar med samma cosinus?',aliases:['cosinus','cosinusekvationer']},
+  {slide:3,term:'Referensvinkel',definition:'Referensvinkeln är den spetsiga vinkel som hjälper dig känna igen en trigonometrisk vinkel i en annan kvadrant.',question:'Hur hittar du referensvinkeln för en vinkel i andra kvadranten?',aliases:['spetsig referensvinkel']},
+  {slide:7,term:'Sinusens symmetri',symbol:'sin(180° − v) = sin v',definition:'Spegling i y-axeln ger samma y-koordinat på enhetscirkeln. Därför får två vinklar i första och andra kvadranten samma sinus.',question:'Vilka två vinklar under ett halvt varv har samma sinus?',aliases:['spegling i y-axeln','samma sinus']},
+  {slide:7,term:'Cosinusens symmetri',symbol:'cos(−v) = cos v',definition:'Spegling i x-axeln behåller x-koordinaten. Vinklarna v och 360° − v får därför samma cosinus.',question:'Vilka vinklar på varsin sida om x-axeln har samma cosinus?',aliases:['spegling i x-axeln','samma cosinus']},
+  {slide:9,term:'Periodiska lösningar',symbol:'v + 360°n',definition:'Sinus och cosinus upprepar sina värden efter ett helt varv. Lägg till hela varv och behåll bara lösningar i det givna intervallet.',question:'Hur hittar du nästa lösning efter ett helt varv?',aliases:['periodicitet','360 grader']},
+  {slide:9,term:'Vinkelintervall',definition:'När ekvationen ska lösas i ett intervall listar du varv för varv och tar med endast vinklar som ligger inom intervallets gränser.',question:'Hur kontrollerar du att ingen lösning i intervallet saknas?',aliases:['lösningar i intervallet']}
+ ],
+ area:[
+  {slide:1,term:'Triangelarea',symbol:'T = bh/2',definition:'Triangelns area är bas gånger vinkelrät höjd delat med två. Den här modellen leder vidare till areasatsen.',question:'Vilken sträcka måste vara vinkelrät mot basen?',aliases:['area av triangel']},
+  {slide:2,term:'Höjd med sinus',symbol:'h = b sin A',definition:'När en sida och en mellanliggande vinkel är kända kan höjden skrivas med sinus. Sätt sedan höjden i T = ch/2.',question:'Varför behövs sinus för att hitta den vinkelräta höjden?',aliases:['triangelns höjd']},
+  {slide:3,term:'Areasatsen',symbol:'T = ab sin C/2',definition:'Triangelns area är halva produkten av två sidor och sinus för vinkeln mellan dem. Vinkeln måste ligga mellan de två givna sidorna.',question:'Vilken vinkel ska användas när två sidor är givna?',aliases:['satsen för triangelarea']},
+  {slide:4,term:'Mellanliggande vinkel',definition:'Den mellanliggande vinkeln ligger mellan de två sidor som används i areasatsen. En annan känd vinkel ger inte samma uttryck.',question:'Hur ser du i figuren vilken vinkel som ligger mellan sidorna?',aliases:['vinkel mellan sidor']},
+  {slide:5,term:'Trubbig vinkel och sinus',symbol:'sin(180° − A) = sin A',definition:'En trubbig vinkel och dess supplementvinkel har samma sinus. Därför kan en trubbig triangel ge samma area som en spetsig.',question:'Varför är sinusvärdet positivt även när vinkeln är trubbig?',aliases:['sinus för trubbig vinkel']},
+  {slide:6,term:'Bestäm vinkel från area',symbol:'sin A = 2T/(bc)',definition:'Lös areasatsen efter sinus för den okända vinkeln. Kontrollera sedan både vinkeln och dess supplementvinkel mot triangeln.',question:'Hur får du fram sinus för vinkeln när arean är känd?',aliases:['okänd vinkel med areasatsen']},
+  {slide:7,term:'Två möjliga trianglar',definition:'När två sidor och en area är kända kan två mellanliggande vinklar ibland ge samma sinus och därmed samma area.',question:'Vilka två vinklar kan ha samma sinus mellan 0° och 180°?',aliases:['två trianglar','tvetydigt fall']},
+  {slide:7,term:'Supplementvinkel',symbol:'A₂ = 180° − A₁',definition:'Två vinklar som tillsammans är 180° är supplementvinklar. De har samma sinus och kan ge två möjliga trianglar.',question:'Hur beräknar du den andra vinkeln när den första är känd?',aliases:['180 grader minus vinkel']}
+ ],
+ intro:[
+  {slide:3,term:'Diskret storhet',definition:'En diskret storhet antar åtskilda räkningsbara värden, som antalet möjliga tärningsutfall.',question:'Kan ett antal möjliga utfall vara 2,5?',aliases:['diskret']},
+  {slide:3,term:'Kontinuerlig storhet',definition:'En kontinuerlig storhet kan anta vilket värde som helst inom ett intervall, till exempel en uppmätt längd.',question:'Varför kan en längd anges med fler decimaler än antalet föremål?',aliases:['kontinuerlig']},
+  {slide:4,term:'Utfall',definition:'Ett utfall är ett enskilt möjligt resultat av ett slumpförsök, som ett visst värde på en tärning.',question:'Vad är ett enskilt utfall när du kastar en tärning?',aliases:['resultat']},
+  {slide:4,term:'Utfallsmängd',definition:'Utfallsmängden innehåller alla möjliga resultat av försöket. Skriv upp den innan du räknar gynnsamma fall.',question:'Vilka möjliga utfall finns när du kastar en vanlig tärning?',aliases:['utfallsrum','möjliga utfall']},
+  {slide:5,term:'Gynnsamt utfall',definition:'Ett gynnsamt utfall uppfyller villkoret i frågan. Vid likformiga utfall är sannolikheten gynnsamma utfall delat med möjliga utfall.',question:'Vilka tärningsutfall är gynnsamma om du vill få ett jämnt tal?',aliases:['gynnsamma fall']},
+  {slide:5,term:'Sannolikhet',symbol:'P(A) = gynnsamma/möjliga',definition:'Vid lika sannolika utfall är sannolikheten kvoten mellan antalet gynnsamma och antalet möjliga utfall.',question:'Varför är sannolikheten för ett jämnt tärningstal 3/6?',aliases:['sannolikhetsbråk']}
+ ],
+ lada:[
+  {slide:2,term:'Lådprincipen',definition:'Om fler föremål än lådor ska placeras måste minst en låda innehålla två eller fler föremål.',question:'Vad är garanterat med fem föremål och fyra lådor?',aliases:['duvslagsprincipen','pigeonhole principle']},
+  {slide:3,term:'Generaliserade lådprincipen',definition:'Om n föremål fördelas i k lådor finns en låda med minst ⌈n/k⌉ föremål.',question:'Hur hittar du den minsta säkra maxbelastningen i någon låda?',aliases:['generaliserade pigeonhole-principen']},
+  {slide:3,term:'Kapacitet',definition:'Räkna först hur många föremål som får plats om alla lådor håller sig under en viss gräns. Ett föremål till tvingar fram ett större innehåll.',question:'Hur många föremål ryms om varje låda innehåller högst tre?',aliases:['maximal kapacitet','kapacitetsargument']},
+  {slide:4,term:'Garanterat minsta antal',definition:'Lådprincipen ger en säker undre gräns för någon låda. Den säger inte exakt hur föremålen faktiskt är fördelade.',question:'Hur skiljer du en garanti från ett sannolikt utfall?',aliases:['garanterat innehåll','undre gräns']},
+  {slide:5,term:'Lådargument',definition:'För att visa en garanti jämför du först lådornas sammanlagda kapacitet med antalet föremål. Om kapaciteten inte räcker måste någon låda överskrida gränsen.',question:'Vilket steg i kapacitetsargumentet ger motsägelsen?',aliases:['pigeonholebevis','lådor och föremål']}
+ ],
+ val:[
+  {slide:2,term:'Multiplikationsprincipen',definition:'När ett val görs i flera steg multiplicerar du antalet alternativ i stegen, om fortsättningsmöjligheterna är lika för varje tidigare val.',question:'Hur många kombinationer ger tre tröjor och två byxor?',aliases:['multiplikationsprincip','produktregeln']},
+  {slide:2,term:'Val i flera steg',definition:'Dela ett val i tydliga steg. Skriv hur många alternativ som finns i varje steg innan du multiplicerar.',question:'Hur ändras antalet utfall om du lägger till ett steg med två alternativ?',aliases:['valkedja','flera val']},
+  {slide:3,term:'Additionsprincipen',definition:'Addera antalet utfall för alternativ som inte kan inträffa samtidigt. Om alternativen överlappar måste överlappningen korrigeras.',question:'När kan du lägga ihop två antal direkt?',aliases:['additionsprincip','summaregeln']},
+  {slide:4,term:'Överlappande fall',definition:'Om samma utfall finns i två kategorier blir det dubbelräknat när kategorierna adderas.',question:'Vilket utfall förekommer i båda fallen?',aliases:['överlapp']},
+  {slide:4,term:'Dubbelräkning',definition:'Vid överlapp tar du bort de utfall som räknats två gånger en gång från summan av fallen.',question:'Varför ska överlappet dras bort en gång?',aliases:['inklusion-exklusion','inklusion och exklusion']},
+  {slide:5,term:'Gynnsamma utfall',definition:'Ett utfall är gynnsamt om det uppfyller villkoret i uppgiften. Räkna dessa systematiskt med val i steg eller åtskilda fall.',question:'Hur skiljer du gynnsamma utfall från alla möjliga utfall?',aliases:['gynnsamma fall']}
+ ]
+};
 function defaultTerms(kind){
+ if(detailedTerms[kind])return detailedTerms[kind];
  const data={
-  intro:[3,'Diskret','Möjliga värden är åtskilda, som antalet elever i en klass.','Kan antalet vara 2,5?'],
-  lada:[2,'Lådprincipen','Fler föremål än lådor ger minst två föremål i någon låda.','Vad är garanterat med fem föremål och fyra lådor?'],
-  val:[2,'Multiplikationsprincipen','Multiplicera antalet val i varje steg när antalet alternativ i nästa steg är samma för varje tidigare val.','Hur många par ger tre tröjor och två byxor?'],
   fusion:[3,'Fission','En tung atomkärna delas i lättare kärnor.','Hur kan en neutron sätta igång en ny klyvning?'],
   medical:[3,'Röntgen','Röntgenstrålning dämpas olika mycket i olika vävnader.','Hur uppstår kontrasten i bilden?'],
-  ac:[2,'Generator','En generator omvandlar mekanisk energi till elektrisk energi genom induktion.','Vad ändras när spolen roterar?'],
   em:[4,'Våglängd','Avståndet mellan två på varandra följande vågtoppar.','Vad händer vid dubbla frekvensen och oförändrad fart?'],
   sine:[3,'Sinussatsen','Kvoten mellan en sida och sinus för motstående vinkel är lika för alla tre paren.','Vilket helt par känner du?'],
   ambiguous:[2,'Två fall','Två olika vinklar mellan 0° och 180° kan ha samma sinus.','Ryms båda med den redan kända vinkeln?'],
@@ -1934,18 +2031,12 @@ function defaultTerms(kind){
   triangle:[2,'Hypotenusa','Sidan mitt emot den räta vinkeln.','Byter den plats om du väljer den andra spetsiga vinkeln?'],
   exact:[2,'Pythagoras sats','I en rätvinklig triangel är summan av kateternas kvadrater lika med hypotenusans kvadrat.','Vilken sida är hypotenusan?'],
   circle:[3,'Enhetscirkel','En cirkel med radien ett och centrum i origo.','Vilka koordinater har punkten längst till höger?'],
-  decay:[5,'Aktivitet','Antalet sönderfall per tidsenhet, mätt i becquerel.','Hur ändras aktiviteten efter en halveringstid?'],
-  newton:[3,'Acceleration','Hastighetens förändring per tidsenhet. Accelerationen har samma riktning som kraftresultanten.','Vad händer med accelerationen om massan fördubblas vid samma kraftresultant?'],
-  materia:[3,'Jonisation','En atom eller molekyl blir laddad när den tar upp eller förlorar elektroner.','Vilket tecken får jonen om en elektron lossnar?'],
-  dos:[5,'Absorberad dos','Energi som strålningen avger per kilogram i materialet.','Vad händer om samma energi fördelas över dubbla massan?'],
-  trig:[4,'Sinusekvation','En ekvation där den okända vinkeln finns i sinus.','Vilka punkter på enhetscirkeln har samma höjd?'],
-  area:[3,'Areasatsen','Multiplicera två sidlängder med sinus för den mellanliggande vinkeln och dela med två.','Vilken vinkel ligger mellan sidorna?']
+  decay:[5,'Aktivitet','Antalet sönderfall per tidsenhet, mätt i becquerel.','Hur ändras aktiviteten efter en halveringstid?']
  }[kind];
  if(!data)return [];
  const [slide,term,definition,question]=data;
  return [{slide,term,definition,question}]
 }
-
 function mount({host,kind,rows,concepts,figureFor,getIndex,request,display,openLesson,face,ready=()=>true}){
  const doc=host.ownerDocument,el=(tag,txt)=>{const x=doc.createElement(tag);if(txt)x.textContent=txt;return x};
  const group=el('div');group.className='jafla-query';group.setAttribute('data-focus-exclude','');

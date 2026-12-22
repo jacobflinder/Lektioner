@@ -2,7 +2,8 @@
 const $=id=>document.getElementById(id);
 function questionReady(ready){if(!liveSource)return;const input=$('jafla-free-question'),ask=input?.closest('.jafla-query')?.querySelector('button');if(input)input.disabled=!ready;if(ask)ask.disabled=!ready;}
 const lessonId=new URL(location.href).searchParams.get('lesson'),liveSource=lessonId?.startsWith('live-')===true;
-let current=null,mode=null,viewGeneration=0,serial=0,frame=null,sourceRows=[],sourceSignature='';const liveGuideRows=[];
+let current=null,mode=null,viewGeneration=0,serial=0,frame=null,sourceRows=[],sourceSignature='',positiveFaceIndex=0;const liveGuideRows=[];
+const encourage=()=>setFace(5),celebrate=()=>setFace([3,4,6][positiveFaceIndex++%3]);
 const origin=location.origin;
 const localFile=location.protocol==='file:';
 const messageTarget=localFile?'*':origin;
@@ -12,6 +13,7 @@ function text(tag,value){const el=document.createElement(tag);if(tag==='p')el.in
 function plain(tag,value){const el=document.createElement(tag);el.textContent=value;return el}
 function math(value){if(!value)return null;const el=document.createElement('div');el.className='math-lines';el.innerHTML=value;return el}
 function appendStep(host,step,index){
+ celebrate();
  const label=typeof step==='string'?step:step?.text||'';
  host.append(plain('p','Steg '+index+': '+label));
  if(step&&typeof step==='object'&&step.math){const equations=math(step.math);if(equations)host.append(equations)}
@@ -75,7 +77,7 @@ function mountPractice(kind,model){
   const stages=document.createElement('div');stages.className='stages';view.append(stages);
   const button=text('button','Visa första steget');button.type='button';let index=0;
   const locked=kind==='test'||exercise.requiresAttempt;button.disabled=locked;
-  if(locked)input.addEventListener('input',()=>{button.disabled=!input.value.trim()});
+  if(locked)input.addEventListener('input',()=>{if(input.value.trim())encourage();button.disabled=!input.value.trim()});
   button.onclick=()=>{if(index<steps.length){appendStep(stages,steps[index],index+1);index++;button.disabled=index===steps.length;button.textContent=button.disabled?'Alla lösningssteg visas':'Visa nästa steg'}};
   view.append(button);return;
  }
@@ -96,7 +98,7 @@ function showSlideQuestion(question){
  const button=text('button','Visa första steget');button.type='button';let index=0;
  if(question.requiresAttempt){
   const label=text('label','Skriv ditt eget försök innan du öppnar lösningen.'),input=document.createElement('textarea');input.setAttribute('aria-label','Mitt första försök');label.append(input);explanation.append(label);button.disabled=true;
-  input.addEventListener('input',()=>{button.disabled=!input.value.trim()});
+  input.addEventListener('input',()=>{if(input.value.trim())encourage();button.disabled=!input.value.trim()});
  }
  button.onclick=()=>{if(index<steps.length){appendStep(stages,steps[index],index+1);index++;button.disabled=index===steps.length;button.textContent=button.disabled?'Alla lösningssteg visas':'Visa nästa steg'}};
  explanation.append(button);out.append(explanation);
@@ -114,7 +116,7 @@ function show(kind){
   const attemptLabel=text('label','Skriv ett eget första steg eller markera vad som är givet innan du öppnar förklaringen.');
   const attempt=document.createElement('textarea');attempt.setAttribute('aria-label','Mitt första steg i lösningen');attemptLabel.append(attempt);
   const list=document.createElement('div');list.className='stages';const button=text('button','Visa första steget');button.type='button';button.disabled=true;
-  attempt.addEventListener('input',()=>{button.disabled=!attempt.value.trim()});
+  attempt.addEventListener('input',()=>{if(attempt.value.trim())encourage();button.disabled=!attempt.value.trim()});
   const next=()=>{
    const step=steps[index++],label=typeof step==='string'?step:step?.text||'';
    list.append(text('p','Steg '+index+': '+label));
