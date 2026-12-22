@@ -11,11 +11,13 @@ lesson({
   async check({ slide, go }) {
     await go(2);
     assert.match(await slide.innerText(), /Enskilt.*Par.*Alla/s);
+    assert.match(await slide.innerText(), /Välj verktyg för minst fyra mätningar/);
     assert.match(await slide.innerText(), /minst fyra/);
     await go(3);
     assert.equal(await slide.getByRole('link', { name: 'Phyphox' }).getAttribute('href'), 'https://phyphox.org/');
     assert.match(await slide.innerText(), /Längd.*Tid.*Massa.*Temperatur/s);
     assert.match(await slide.innerText(), /Fyra exempel på mätuppställningar/);
+    assert.equal(await slide.getByRole('img', { name: /Fyra exempel på mätuppställningar/ }).count(), 1);
     assert.match(await slide.innerText(), /Upprepa en mätning/);
     await go(4);
     assert.deepEqual((await slide.locator('table math').allTextContents()).map(x=>x.replace(/\s/g,'')),['s=8,5cm','t=600s','m=200g','T=7°C']);
