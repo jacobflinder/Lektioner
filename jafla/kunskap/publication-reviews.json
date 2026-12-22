@@ -1891,6 +1891,16 @@
         "mato1c/kapitel-4/enhetscirkeln/index.html"
       ],
       "note": "Stegvisa undervisningsfigurer med samma begreppsfigur i Jafla. Reaktionsbalans, massdefekt, exponentiellt sönderfall, trianglar och enhetscirkel. Se granskning/vecka2-figurer.md."
+    },
+    "jafla/vecka4/panel.html": {
+      "kind": "technical-only",
+      "sourceDigest": "1fa20ac49711517e99a00d44b2f41260f5958b9fbe1fcc4c65612d879565fe7e",
+      "note": "2026-12-22: Panelens oförändrade CSS-regler flyttades från inline-block till samma-origin panel.css så att panelens befintliga style-src 'self'-CSP inte blockerar dem. Inga frågor, svar eller beteenden ändrades; CI kontrollerar att CSP-varningen försvinner."
+    },
+    "jafla/vecka4/panel.css": {
+      "kind": "technical-only",
+      "sourceDigest": "aa47308566d9995a8c281071f295dfb9e3d14cd394216b0ee53207af67ec612b",
+      "note": "Samma-origin stylesheet med panelens tidigare CSS deklarationer, flyttade ur inline-style för att följa sandboxens CSP. Deklarationerna är oförändrade och ändrar inte frågor eller svar."
     }
   },
   "exclusions": {
