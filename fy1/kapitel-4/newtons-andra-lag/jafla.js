@@ -182,11 +182,16 @@ window.addEventListener('message',e=>{
  if(d?.type==='jafla:guide-nav'){
   guideFigure=null;const target=d.index,serial=++guideNavSerial;
   if(!Number.isInteger(target)||target<0||target>=titles.length){frame.contentWindow.postMessage({type:'jafla:guide-nav-failed'},'*');return}
-  JaflaLessonBridge.navigate(target);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  const started=performance.now();let nextRetry=started+200;
+  const confirm=()=>requestAnimationFrame(()=>{
    if(serial!==guideNavSerial||!open)return;
-   sync();if(index===target){send();drawer.scrollIntoView({block:'start'})}else frame.contentWindow.postMessage({type:'jafla:guide-nav-failed'},'*');
-  }));
+   const slides=Array.from(document.querySelectorAll('.slide')),actual=slides.indexOf(stage.querySelector('.slide.active'));
+   if(actual===target){sync();send();drawer.scrollIntoView({block:'start'});return}
+   const now=performance.now();if(now>=nextRetry){JaflaLessonBridge.navigate(target);nextRetry=now+500}
+   if(now-started<5000){confirm();return}
+   sync();frame.contentWindow.postMessage({type:'jafla:guide-nav-failed'},'*');
+  });
+  JaflaLessonBridge.navigate(target);confirm();
  }
  if(d?.type==='jafla:guide-view')stage.querySelector('.slide.active')?.scrollIntoView({block:'start'});
  if(d?.type==='jafla:guide-figure'&&d.index===index&&Number.isInteger(d.generation)){stopGuideWatch();guideFigure={index,generation:d.generation};stopGuideWatch=JaflaLessonBridge.watch(stage.querySelector('.slide.active'),guideSnapshot);guideSnapshot()}
