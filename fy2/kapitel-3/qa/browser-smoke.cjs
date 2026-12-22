@@ -32,7 +32,20 @@ const sharedAssetLessons=new Set(['laddade-partiklar','jordens-magnetfalt','indu
         hidden:slides.length>1 && getComputedStyle(slides[1]).display==='none',
         counter:document.getElementById('counter')?.textContent,
         navigationOptions:document.querySelectorAll('#jump option').length,
-        externalAssets:[...document.querySelectorAll('script[src],link[rel="stylesheet"][href]')].filter(e=>!e.matches('script[src="../../../gemensamt/fokuslage.js"][data-focus-asset],link[rel="stylesheet"][href="../../../gemensamt/fokuslage.css"][data-focus-asset]')&&!(lesson==='induktion'&&e.matches('script[src="jafla.js"][defer],link[rel="stylesheet"][href="jafla.css"]')&&new URL(e.src||e.href).origin===location.origin)&&!week3Asset(e)).length,
+        externalAssets:[...document.querySelectorAll('script[src],link[rel="stylesheet"][href]')].filter(e=>{
+         const path=target=>{try{const u=new URL(e.src||e.href,location.href);return u.origin===location.origin&&u.pathname.endsWith(target)}catch{return false}};
+         const sharedScript=e.tagName==='SCRIPT'&&(
+          (path('/gemensamt/fokuslage.js')&&e.hasAttribute('data-focus-asset'))||
+          (path('/gemensamt/start-brygga-ht.js')&&e.hasAttribute('data-start-bridge-ht'))||
+          (path('/jafla/vecka4/launcher.js')&&e.hasAttribute('data-jafla-source-help'))
+         );
+         const sharedStyle=e.tagName==='LINK'&&(
+          (path('/gemensamt/fokuslage.css')&&e.hasAttribute('data-focus-asset'))||
+          path('/gemensamt/start-brygga-ht.css')||
+          path('/jafla/vecka4/launcher.css')
+         );
+         return !(sharedScript||sharedStyle)&&!(lesson==='induktion'&&e.matches('script[src="jafla.js"][defer],link[rel="stylesheet"][href="jafla.css"]')&&new URL(e.src||e.href).origin===location.origin)&&!week3Asset(e);
+        }).length,
         jaflaAssets:document.querySelectorAll('script[src="jafla.js"][defer],link[rel="stylesheet"][href="jafla.css"]').length,
         week3Assets:[...document.querySelectorAll('script[src],link[rel="stylesheet"][href]')].filter(week3Asset).length,
         focusAssets:document.querySelectorAll('script[src="../../../gemensamt/fokuslage.js"][data-focus-asset],link[rel="stylesheet"][href="../../../gemensamt/fokuslage.css"][data-focus-asset]').length,
