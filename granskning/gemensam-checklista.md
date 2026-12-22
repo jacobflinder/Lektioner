@@ -73,3 +73,6 @@ För varje K01–K26: ange `PASS` (kontrollerat med konkret belägg), `ÅTGÄRD 
 ### Tillägg för alla kurser – lektionsflöde och begrepp
 - [ ] Fråga och stegvis återkoppling med bibehållen figur, kort huvudspår, separat fördjupning och verifierad mål–uppgiftskoppling.
 - [ ] Granskade begrepp i källan från första versionen, förslag från första tecknet, Alla begrepp, hel fråga och rätt bild i Jafla. Ange provade sökningar och enhetsvyer.
+
+### Visuell förklaring i alla kurser · K04, K06–08, K12–16, K19–23
+För varje centralt samband, redovisa bildnummer, elevens förutsägelse, visualiserat mellanled, koppling till härledning, ändrat villkor samt Jaflas begrepp, figur och kontrollfråga. Jämför samma objekt, färg, riktning, skala och enhet i svar och lektion. Kontrollera även att felaktig eller gammal figur aldrig följer med vid ny sökning, återställning, byte av bild eller visningsläge. Följ [figurstandarden](figurer-interaktioner-instruktion.md#visuella-förklaringar-i-alla-kurser).

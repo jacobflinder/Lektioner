@@ -346,3 +346,8 @@ Alla fyra utkast är blockerade för publicering tills K01–K26 är verifierade
 P2. Bild 20 och 22 tappar grafen. Virvelströmmar gav ingen träff i vecka 3. Långa genomgångar och upprepat 358–366 för varje mål. Åtgärd i arbetsversionen är sammanhållen graf, 14 huvudbilder och begreppsregister. Öppen för bokkontroll och verifiering av rendering före publicering.
 
 Lokal kontroll av FY2-003-IND-22. Chrome passerade 672 kontroller av fysik och gränssnitt. Klassrum provat vid 390, 768, 1280 och 1920 px. Jafla provad i Fy2 och Fy1. Bokkontroll och Pages kvarstår.
+
+### FY2-003-IND-FIG · 2026-12-22 · P2 · Öppen
+18aed19, fy2/kapitel-3/induktion/index.html, huvudbilder 3–4, 6–7, 9–11 och 13. Vid genomgången saknades bland annat en bild av bromskrafterna och gemensam intervallmarkering. Begreppssvaren i Jaflas lokala guide gav enbart text. Visa orsak och följd stegvis i lektionen och återanvänd de granskade figurerna i svaren.
+- Rättat i sol/induktion-figurer. Första körningen avslöjade även en ogiltig dokumentreferens när panelen importerade SVG. Korrigerad till svarsrutans ägardokument. Tidsaxlarnas marginaler gjordes lika.
+- Verifierad och stängd lokalt. induktion-figurer.cjs godkänd i 390, 768, 1280 och 1440 px. 672 kontroller i deep-review-fy2-28.cjs godkända. Pages-kontroll överlämnas till Luna.
