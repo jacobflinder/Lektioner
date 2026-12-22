@@ -361,3 +361,20 @@ Fem lektioner på vecka 2, bas ef79c56. Stegvisa undervisningsfigurer saknades i
 - Källfil i PR #618: `fy1/kapitel-9/karnreaktioner/jafla-panel.html`, blob `473d4e800de4956124f49f9c0a806985f075b766`.
 - Rättelsen ingår i PR #618: alla tolv instanser av de fyra frågetyperna har fullständiga, motiverade avslut. Samma PR:s `.github/qa/jafla-karnreaktioner.cjs` innehåller riktad regression för de fyra svaren.
 - Status: rättad i PR-grenen; full CI, käll- och bildgranskning samt sampublicering återstår. Ingen AI-attest har förnyats.
+
+
+
+### V2-2027-FIG-002 · 2026-12-22 · P2 · Rättad, browser-omtest återstår
+- Jafla startade inte på Ma3c rätvinkliga trianglar efter att sidans arccos-rader fått en läsbarhetsklass och visualisering.js fått en CSS-regel. Två fail-closed kontrollsummor i jafla.js var gamla: den för sidans HTML och den separata Git-blobben för visualisering.js.
+- Belägg: PR #618, run 51124249262, Chromium 390 px, timeout när #jafla-launch väntades. Rättelse: sidans SHA uppdaterades i dc73c357; visualiseringens SHA uppdaterades i 30c55b5. Exakta källhashar dokumenteras i versionsbunden granskningspost.
+- Omtest för aktuell PR-revision ligger i Jafla 1.5 och triangellektionens browser-QA. Status stängs efter att båda motorerna passerat.
+
+### JAFLA-CSP-001 · 2026-12-22 · P2 · Rättad, browser-omtest återstår
+- Jafla-panelens inline style-block blockerades av dess egen CSP, style-src 'self', och gav konsolfel.
+- Belägg: samma fel på main i Actions-run 51054554836/job 157634912482 och i PR #618-run 51125104729. Rättelse i f8c6519: de befintliga CSS-deklarationerna flyttade till samma-origin panel.css och panel.html länkar den filen. Inga frågor eller svar ändrades. Delade granskningsposter binder båda filerna.
+- Aktuell Fy2- och Jafla-browser-QA måste passera innan status stängs.
+
+### JAFLA-SMOKE-001 · 2026-12-22 · P3 · Rättad, browser-omtest återstår
+- Rökprovet klassade ett korrekt begreppssvar som fel när guiden visade den befintliga knappen ”Visa i lektionen”. Testet klickade inte vidare till den redan erbjudna bildkopplingen.
+- Belägg: Jafla local question guide-run 51114294749. Testet uppdaterades i ebfc6d7 för att känna igen och klicka på knappen innan det kontrollerar målbilden. Produktionskod och svarspolicy ändrades inte av denna rättelse.
+- Aktuell Chromium/WebKit-körning 51126603740 ska passera innan status stängs.
