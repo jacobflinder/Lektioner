@@ -143,7 +143,7 @@ const stage=document.getElementById('stage'),shell=document.querySelector('.shel
 if(!stage||!shell||!window.Fy1Lesson||window.Fy1Lesson.data.pages.map(p=>p.title).join('\u0000')!==titles.join('\u0000'))return;
 // Do not open a helper authored for different lesson content. The publication gate additionally checks the full source digest.
 const source=document.getElementById('lesson-data')?.textContent;if(!source)return;
-let sourceFingerprint=2166136261;for(const ch of source){sourceFingerprint=Math.imul(sourceFingerprint^ch.charCodeAt(0),16777619)>>>0;}if(sourceFingerprint.toString(16)!=='14cb3b42')return;
+let sourceFingerprint=2166136261;for(const ch of source){sourceFingerprint=Math.imul(sourceFingerprint^ch.charCodeAt(0),16777619)>>>0;}if(sourceFingerprint.toString(16)!=='607259ad')return;
 const launcher=document.createElement('button');launcher.type='button';launcher.id='jafla-launch';launcher.setAttribute('data-focus-exclude','');launcher.setAttribute('aria-controls','jafla-drawer');launcher.setAttribute('aria-expanded','false');
 const face=document.createElement('img');face.alt='';face.src=poses[0];const label=document.createElement('span');label.textContent='Jafla';launcher.append(face,label);
 const drawer=document.createElement('aside');drawer.id='jafla-drawer';drawer.hidden=true;drawer.setAttribute('data-focus-exclude','');drawer.setAttribute('role','region');drawer.setAttribute('aria-labelledby','jafla-drawer-title');
