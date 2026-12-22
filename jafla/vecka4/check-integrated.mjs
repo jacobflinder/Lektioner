@@ -4,7 +4,7 @@ const b=await (process.env.ENGINE==='webkit'?webkit:chromium).launch();const p=a
 try{
  const lessons=Object.entries(JSON.parse(fs.readFileSync(new URL('./support-map.json',import.meta.url)))).map(([id,slides])=>({id,path:slides[0].sourcePath,slides}));let count=0;
  for(const l of lessons){
-  await p.goto(origin+'/'+l.path);await p.locator('[data-jafla-source-help]').click();
+  await p.goto(origin+'/'+l.path);await p.locator('button[data-jafla-source-help]').click();
   const panel=p.frameLocator('[data-jafla-source-dialog]>iframe');await panel.locator('#context').filter({hasText:'Bild 1 · '+l.slides[0].title}).waitFor();
   const face=async expected=>{const avatar=panel.locator('header img');assert.match(await avatar.getAttribute('src'),new RegExp('pose-'+expected+'\\.jpg$'),'avatar pose '+l.id+' '+expected);assert.ok(await avatar.evaluate(async img=>{if(!img.complete)await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('avatar image load timeout')),10000);img.addEventListener('load',()=>{clearTimeout(timer);resolve()}, {once:true});img.addEventListener('error',()=>{clearTimeout(timer);reject(new Error('avatar image failed to load'))}, {once:true})});if(typeof img.decode==='function')await img.decode();return img.complete&&img.naturalWidth>0}),'avatar image loaded '+l.id+' '+expected)};
   await face(0);
