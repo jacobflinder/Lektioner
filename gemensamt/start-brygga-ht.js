@@ -231,7 +231,7 @@
       previous: 'Laborationsuppgifter och labbrapport',
       question: 'Välj en uppgift om tryck och en om värme. Hur avgör du från frågan vilken modell som ska användas?',
       recall: 'Tryckuppgifter kopplas till kraft per area, vätsketryck eller gaslag. Vid uppvärmning utan fasbyte kopplas energin till massan, den specifika värmekapaciteten och temperaturändringen. Vid fasövergång används energi för att byta fas.'
-    }
+    },
     "mato1c/kapitel-3/vaxande-och-avtagande": { previous: "Tillämpningar", question: "Om f(t) beskriver en storhet i en modell, vad visar tecknet på f′(t) om förändringen just då?", recall: "I tillämpningar kopplade vi derivatan till momentan förändring. Positiv derivata betyder att funktionsvärdet ökar, negativ derivata att det minskar." },
     "mato1c/kapitel-3/extrempunkter-och-terrasspunkter": { previous: "Växande och avtagande", question: "När derivatan går från positiv till negativ vid x=a, vad händer med funktionen kring a?", recall: "Funktionen växer där f′>0 och avtar där f′<0. Ett teckenbyte från plus till minus ger en lokal maximipunkt; minus till plus ger en lokal minimipunkt." },
     "mato1c/kapitel-3/andraderivatan": { previous: "Extrempunkter och terrasspunkter", question: "Om f′(a)=0, räcker det ensamt för att avgöra om punkten är max, min eller terrass?", recall: "Nej. Kontrollera hur f′ ändrar tecken på var sin sida. Andraderivatan kan ge ett snabbare test när f′(a)=0 och f″(a)≠0." },
