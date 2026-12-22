@@ -23,6 +23,15 @@ try{
    else {await panel.locator('[data-mode=explain]').click();await face(1);assert.ok((await panel.locator('#response').textContent()).length>80)}
    count++;
   }
+  if(l.id==='ac'){
+   await panel.getByRole('button',{name:'Alla begrepp',exact:true}).click();
+   assert.equal(await panel.getByRole('option').count(),18,'Växelström ska visa alla centrala begrepp');
+   await panel.getByRole('option',{name:/Effektivvärde/}).click();
+   assert.match(await panel.locator('.jafla-query-results').innerText(),/samma medelvärda effekt/i);
+   await panel.getByRole('button',{name:'Visa i lektionen',exact:true}).click();
+   await panel.locator('#context').filter({hasText:/Bild 6 ·/}).waitFor();
+   await panel.locator('#source-figure img').first().waitFor();
+  }
   await panel.locator('#close').click();await p.locator('#j15-dialog').waitFor({state:'hidden'});
  }
  assert.deepEqual(errors,[]);console.log('PASS',count,'slide mappings, eight help modes, exercise reset and protected slides');

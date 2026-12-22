@@ -6,6 +6,7 @@ try{
  for(const l of lessons){
   await p.goto(origin+'/'+l.path);await p.locator('#j15-open').click();
   const panel=p.frameLocator('#j15-dialog>iframe');await panel.locator('#context').filter({hasText:'Bild 1'}).waitFor();
+  const expectedConcepts={materia:12,dos:10,trig:8,area:8,induktion:16,intro:6,lada:5,val:6}[l.id];await panel.getByRole('button',{name:'Alla begrepp',exact:true}).click();assert.equal(await panel.getByRole('option').count(),expectedConcepts,'concept coverage '+l.id);await panel.getByRole('button',{name:'Stäng listan',exact:true}).click();
   assert.equal(await panel.locator('[data-mode]').count(),8);
   await panel.getByRole('button',{name:'Förklara bilden',exact:true}).click();assert.ok((await panel.locator('#response').textContent()).length>100);
   await panel.getByRole('button',{name:'Egen uppgift',exact:true}).click();
