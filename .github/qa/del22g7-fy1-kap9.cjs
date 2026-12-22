@@ -21,6 +21,11 @@ async function exactSource(){for(const f of ledger){
  // The 2026-12-15 additive visualisation is verified separately against the
  // previous published lesson by visualisering-karnreaktioner.cjs. For this
  // focus-only comparison use identical lesson content on both sides.
+ if(f.model==='aktivitet-och-halveringstid'){
+  const tag='<script defer src="../../../gemensamt/lektionsfigurer-vecka2.js" data-week2-kind="decay"></script>\n';
+  assert.equal(actual.split(tag).length,2,f.path+' exact week-2 figure integration');
+  actual=actual.replace(tag,'');
+ }
  let focusBaseline=originalHTML;
  if(f.model==='karnreaktioner'){
   const tag='  <script src="visualisering.js"></script>\n';
