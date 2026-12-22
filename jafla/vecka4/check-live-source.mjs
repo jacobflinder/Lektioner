@@ -34,6 +34,22 @@ try{
    const details={path,url:page.url(),buttonCount:await page.locator('button[data-jafla-source-help]').count(),buttonDisabled:await page.locator('button[data-jafla-source-help]').isDisabled().catch(()=>null),sourceStatus:await page.locator('[data-jafla-source-status]').textContent().catch(()=>null),launcherTags:await page.locator('script[src*="/jafla/vecka4/launcher.js"]').evaluateAll(es=>es.map(e=>({src:e.src,sourceHelp:e.hasAttribute('data-jafla-source-help')}))),pageErrors:pageErrors.splice(0),requestFailures:requestFailures.splice(0),consoleErrors:consoleErrors.splice(0)};
    console.error('Jafla live-source diagnostic',JSON.stringify(details));throw error;
   }
+  const startSupport=page.locator('.lesson-start-bridge, .slide.active [data-start-question]').first();
+  await startSupport.waitFor({state:'visible',timeout:6000});
+  assert.match(await startSupport.textContent(),/Startfråga/u,'Missing lesson opening question for '+path);
+  const recall=startSupport.locator('details').first();
+  assert.ok(await recall.count(),'Missing clickable recall for '+path);
+  const recallSummary=recall.locator('summary');
+  await recallSummary.click();
+  assert.ok(await recall.locator('[data-start-recall]').isVisible(),'Recall did not open for '+path);
+  await recallSummary.click();
+  for(const width of [390,768,1280,1920]){
+   await page.setViewportSize({width,height:900});
+   const fit=await page.evaluate(()=>{const card=document.querySelector('.lesson-start-bridge, .slide.active [data-start-question]');const button=document.querySelector('button[data-jafla-source-help]');const box=element=>{if(!element)return null;const r=element.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width}};return {viewport:innerWidth,document:document.documentElement.scrollWidth,card:box(card),button:box(button)}});
+   assert.ok(fit.card&&fit.card.left>=-2&&fit.card.right<=width+2,'Start question clips at '+width+'px on '+path+': '+JSON.stringify(fit));
+   assert.ok(fit.button&&fit.button.left>=-2&&fit.button.right<=width+2,'Jafla launcher clips at '+width+'px on '+path+': '+JSON.stringify(fit));
+  }
+  await page.setViewportSize({width:390,height:844});
   const candidates=await page.locator('.slide').evaluateAll(slides=>slides.map((slide,index)=>{
    const title=(slide.querySelector('h1,h2,h3')?.textContent||slide.dataset.title||'').replace(/\s+/g,' ').trim();
    const body=(slide.textContent||'').replace(/\s+/g,' ').trim();
