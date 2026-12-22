@@ -5,6 +5,13 @@ lesson({
   chapter:'kapitel-5',slug:'extra-vinschens-effekt',date:'2026-06-12',pages:8,
   exercises:'525–532',bookPages:'s. 179',courseLink:true,labels:[/528–531/,/530–532/,/531–532/],bookRequirement:'tidigare tilldelade',
   async check({page,slide,go,shot}) {
+    await go(2);
+    await page.locator('#step').click();
+    const liftText = (await slide.locator('.step.open').first().textContent()).replace(/\s/g,'');
+    assert.match(liftText,/2,0m/);
+    assert.match(liftText,/392,8J/);
+    await shot('samma-last-samma-hojd');
+
     await go(4);
     const model = slide.locator('#winch-model'), bars = model.locator('#winch-energy-bars');
     const eta = model.locator('#winch-eta'), time = model.locator('#winch-time');

@@ -1294,6 +1294,45 @@
       ],
       "coverage": "Startfråga kopplar till Snett kast. Jafla-kort: Räkna hinkens läge från höjdskillnaden. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
       "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+    },
+    "fy1/kapitel-5/effekt-och-verkningsgrad/index.html": {
+      "kind": "content",
+      "sourceDigest": "fa285e67b20862e0011c31d2ffdebe00ae89ef7f70b3b420cba22c9e4ed6d96a",
+      "cardIds": [
+        "fy1-energy-power-book",
+        "fy1-energy-power-cost",
+        "fy1-energy-power-definition",
+        "fy1-energy-power-efficiency",
+        "fy1-energy-power-kwh",
+        "fy1-energy-power-lift-method",
+        "fy1-energy-power-uphill"
+      ],
+      "note": "Avgränsad P1-rättelse: höjdfaktorn i mgh anges i meter och nyttig energi i joule. Samtliga tal och senare beräkningsled är oförändrade. Riktat regressionstest tillagt; CI och verifiering av publicerad rendering återstår.",
+      "coverage": "Versionsbunden kontroll endast av höjdenheten i det angivna räkneledet: h/Δh i m, mgh i J, samma givet värde och oförändrade resultat/metod. Riktat browser-test kontrollerar öppnat mellanled. Detta är inte en full K01–K26-granskning eller ny originalattest."
+    },
+    "fy1/kapitel-5/extra-ovning-energi/index.html": {
+      "kind": "content",
+      "sourceDigest": "482be7cfa90f35f9f9bd82edc3735fa246d3e7f45632c254b6827f9e131a754f",
+      "cardIds": [
+        "fy1-energy-extra-energy-book",
+        "fy1-energy-extra-motor",
+        "fy1-energy-extra-pendulum",
+        "fy1-energy-extra-ramp",
+        "fy1-energy-extra-spring"
+      ],
+      "note": "Avgränsad P1-rättelse: höjdfaktorn i mgh anges i meter och nyttig energi i joule. Samtliga tal och senare beräkningsled är oförändrade. Riktat regressionstest tillagt; CI och verifiering av publicerad rendering återstår.",
+      "coverage": "Versionsbunden kontroll endast av höjdenheten i det angivna räkneledet: h/Δh i m, mgh i J, samma givet värde och oförändrade resultat/metod. Riktat browser-test kontrollerar öppnat mellanled. Detta är inte en full K01–K26-granskning eller ny originalattest."
+    },
+    "fy1/kapitel-5/extra-vinschens-effekt/index.html": {
+      "kind": "content",
+      "sourceDigest": "b6c4a6c605eefad8a1103f6993d24204bb59e8a8bec44f4933698fffe1140a9c",
+      "cardIds": [
+        "fy1-energy-winch-book",
+        "fy1-energy-winch-energy",
+        "fy1-energy-winch-power-time"
+      ],
+      "note": "Avgränsad P1-rättelse: höjdfaktorn i mgh anges i meter och nyttig energi i joule. Samtliga tal och senare beräkningsled är oförändrade. Riktat regressionstest tillagt; CI och verifiering av publicerad rendering återstår.",
+      "coverage": "Versionsbunden kontroll endast av höjdenheten i det angivna räkneledet: h/Δh i m, mgh i J, samma givet värde och oförändrade resultat/metod. Riktat browser-test kontrollerar öppnat mellanled. Detta är inte en full K01–K26-granskning eller ny originalattest."
     }
   },
   "shared": {
@@ -1820,6 +1859,21 @@
       "sourceDigest": "51364950888d60bc37a4d1b9121ff195aa7e5aebbe79d3400de1eebcd180361e",
       "kind": "technical-only",
       "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "fy1/kapitel-5/qa/lesson-effekt-och-verkningsgrad.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "d65885eb9bc5cd390aaafa588a2886ae0b46788a679bf21c648db5351744a45a",
+      "note": "QA-regression only: asserts the displayed height unit and resulting joule value in the associated lesson. No shared production code or lesson behavior changes."
+    },
+    "fy1/kapitel-5/qa/lesson-extra-ovning-energi.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "fd6fa59f558f78b63188179b92a5124c1a63f3f74b82c72b1b44c63970d40d20",
+      "note": "QA-regression only: asserts the displayed height unit and resulting joule value in the associated lesson. No shared production code or lesson behavior changes."
+    },
+    "fy1/kapitel-5/qa/lesson-extra-vinschens-effekt.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "020e959341664a96fe70e24c828dac93f1aa827d268ab0ae54d06e2584a40399",
+      "note": "QA-regression only: asserts the displayed height unit and resulting joule value in the associated lesson. No shared production code or lesson behavior changes."
     },
     "gemensamt/start-brygga-ht.css": {
       "kind": "technical-only",

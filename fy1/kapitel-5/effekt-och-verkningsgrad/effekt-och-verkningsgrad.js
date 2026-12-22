@@ -114,7 +114,7 @@
         body:`<p>I modellen blir hela den tillförda effekten ljus eller värme. Stapelns hela bredd är 10 W.</p>${question('Börja med 4 W ljus. Förutsäg värmeeffekten och verkningsgraden. Ändra sedan till 7 W ljus och jämför staplarna.')}`,side:flow},
       {title:'Beräkna hissens verkningsgrad',label:'Genomarbetat originalexempel · 531',
         body:`<p>Utgå från figuren och använd g = 9,82 m/s². Den nyttiga effekten går till lyftet.</p>${question('Beräkna först arbetet för att lyfta hissen. Vilken effekt ska sedan stå i täljaren när du räknar verkningsgraden?')}`,side:elevator,
-        steps:[`${eq(Wp,v('m')+v('g')+v('h'))}${eq(Wp,mul(n(500),n('9,82'),quantity(15,joule)),quantity('73 650',joule))}${eq(Pn,f(Wp,t),f(quantity('73 650',joule),quantity(120,seconds)))}${eq(Pn,quantity('613,75',watt))}`,
+        steps:[`${eq(Wp,v('m')+v('g')+v('h'))}${eq(Wp,mul(n(500),n('9,82'),quantity(15,u('m'))),quantity('73 650',joule))}${eq(Pn,f(Wp,t),f(quantity('73 650',joule),quantity(120,seconds)))}${eq(Pn,quantity('613,75',watt))}`,
           `${eq(eta,f(Pn,Pt),f(quantity('613,75',watt),quantity(650,watt)))}<p>Verkningsgraden är ungefär 94 %. Den övriga effekten går främst till värme.</p>`]},
       {title:'Mer effekt utan högre fart',label:'Minitavlor · samma fart i en backe',
         body:`<p>En bil håller samma fart på plan väg och på väg uppför en backe. Anta att effekten för att övervinna motstånden är densamma.</p>${question('Rita två energipilar. Vilken extra energiändring ska motorn åstadkomma i backen? Förklara varför högre effekt behövs trots samma fart.')}`,
