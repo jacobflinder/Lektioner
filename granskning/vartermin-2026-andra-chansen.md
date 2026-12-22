@@ -31,6 +31,12 @@
 
 K05-undantag: första SI-passet har ingen namngiven föregående lektion i den tillgängliga Åk 1-planeringen. Det räknas därför som aktivering av tidigare kunskaper, inte som en verifierad länk till en viss föregångare.
 
+### Källstickprov 2026-12-22
+
+- **Fy1 Åk1, SI-systemet → Densitet → Mätnoggrannhet:** planeringen placerar lektionerna 20, 23 respektive 27 januari. Övergångsfrågorna följer ordningen: först tidigare mätkunskaper, därefter massa vid samma volym, sedan redovisad precision och värdesiffror. Jag jämförde de två senare bryggorna med respektive webblektions källkartor och originaltranskriptionen för Mätnoggrannhet.
+- **K03-stickprov i Mätnoggrannhet:** fotbollens densitetsintervall räknades om från originalets omkrets- och massagränser. Det ger 0,0740877–0,0819859 g/cm³ och därmed 0,078 ± 0,004 g/cm³, i linje med webblektionen.
+- Detta är riktade stickprov för K05 och en beräkning i K03. Det ersätter inte full K01–K26-granskning av de tre lektionerna eller de övriga 53 sidorna; visuell kontroll av de nya bryggorna inväntar browser-QA.
+
 Granskningsunderlaget för de ursprungliga planeringarna finns bland annat i `granskning/fy1-*-gy25.md`, `granskning/ma4-15-filmer-pdf-till-webb-2026-11-25.md`, `granskning/ma5-20-22-bevis.md`, `granskning/ma5-23-26-derivator-integraler.md`, `granskning/ma5-27-32-differentialekvationer.md` och `granskning/vecka10-12-fy2.md`. Dessa används som tidigare underlag; deras äldre status är inte bevis på att varje ny K01–K26-punkt nu är manuellt verifierad.
 
 ## Lektionslista
