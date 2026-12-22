@@ -16,6 +16,19 @@ De befintliga källkartorna för Fy1 9.4, 9.5 och vecka 2-paketet `jafla-v2027-0
 
 Övriga bilder har kvar ursprungliga sidobjekt och MathML. Klassrumsbilderna får föra resonemanget stegvis i samma figur i en stängd detalj intill befintliga beräkningar och modeller. Konceptfigurer och lektionsfigurer genereras ur samma kod `gemensamt/lektionsfigurer-vecka2.js`. Jafla har 29 begrepp med symboler/alias, förklaring, figur och kontrollfråga. Val och hel fråga öppnar svar utan att flytta eleven. Knappen Visa i lektionen leder till rätt moment. Figurerna är schematiska exempel, inte lösningar till bedömning.
 
+
+### Koppling mellan lektion, Jafla och figur
+
+Den här tabellen är intern spårning av vad eleven faktiskt tränar. Varje Jafla-begrepp nedan öppnar samma ämnesfigur som används i den tillhörande lektionen.
+
+| Lektion | Jafla-begrepp | Vad figuren hjälper eleven att se |
+|---|---|---|
+| Kärnreaktioner | Atomnummer, alfasönderfall, betasönderfall, beta plus, gammasönderfall, reaktionsformel, massdefekt | Protoner och neutroner räknas före och efter; laddning och masstal balanseras var för sig; masskillnaden kopplas till bindningsenergi. |
+| Aktivitet och halveringstid | Halveringstid, aktivitet, sönderfallslagen, sönderfallskonstant, kol-14 | Kurvan visar halveringsintervall och sambandet mellan kvarvarande kärnor och aktivitet; eleven kan följa en datering steg för steg. |
+| Rätvinkliga trianglar | Hypotenusa, motstående katet, sinus, cosinus, tangens, arcusoperation | Referensvinkeln markerar vilka sidor som är motstående och närliggande; kvot väljs före arcus och två deltrianglar byggs upp i ordning. |
+| Exakta trigonometriska värden | Pythagoras sats, exakt sinus för 45°, halv liksidig triangel, exakta trigonometriska värden, tangens | Halvering av kvadrat och liksidig triangel ger sidlängderna; Pythagoras och sidkvoter leder till exakta värden utan decimalavrundning. |
+| Enhetscirkeln | Enhetscirkel, sinus, cosinus, tangens, spegling i y-axeln, spegling i x-axeln | Radien ett, koordinater och projektioner visar sinus och cosinus; speglingar visar tecken och motsvarande vinklar i olika kvadranter. |
+
 ## Kontrollprotokoll K01–K26
 
 - K01 BLOCKERAD för ny original-/bokattest (saknat underlag). K02 delvis kontrollerad mot befintliga webb- och källkartor, tidigare metoder bibehållna. K03 riktad ämneskontroll av nya figurer: Am 241→237, Z 95→93, beta 14/6→14/7 respektive 22/11→22/10; halv kvadrat √2, halv liksidig √3; 1, ½, ¼, ⅛; sin/cos projektioner och spegling. K04–K06 nya förklaringar kontrollerade, ursprungliga härledningar/mål kvar.
