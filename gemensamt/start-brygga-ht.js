@@ -279,17 +279,17 @@
 
   function ensureStyles() {
     if (document.getElementById('lesson-start-bridge-style')) return;
-    const style = document.createElement('style');
-    style.id = 'lesson-start-bridge-style';
-    style.textContent = [
-      '.lesson-start-bridge{border-inline-start:4px solid #2877a8;border-radius:.45rem;background:rgba(40,119,168,.08);padding:.7rem 1rem;margin:.75rem 0 1rem;line-height:1.5}',
-      '.lesson-start-bridge-label{font-size:.82em;font-weight:700;letter-spacing:.03em;margin:0 0 .35rem}',
-      '.lesson-start-bridge-question{font-size:1.04em;font-weight:600;margin:.1rem 0 .7rem}',
-      '.lesson-start-bridge-recall{margin-top:.25rem}',
-      '.lesson-start-bridge-recall summary{cursor:pointer;font-weight:600}',
-      '.lesson-start-bridge-recall p{margin:.5rem 0 0}'
-    ].join('');
-    document.head.append(style);
+    const script = document.querySelector('script[data-start-bridge-ht]') ||
+      [...document.scripts].find(candidate => {
+        try { return new URL(candidate.src, location.href).pathname.endsWith('/gemensamt/start-brygga-ht.js'); }
+        catch { return false; }
+      });
+    if (!script?.src) return;
+    const link = document.createElement('link');
+    link.id = 'lesson-start-bridge-style';
+    link.rel = 'stylesheet';
+    link.href = new URL('start-brygga-ht.css', script.src).href;
+    document.head.append(link);
   }
   function routeKey() {
     const parts = location.pathname.split('/').filter(Boolean);

@@ -22,15 +22,16 @@ try{
   await page.setViewportSize({width,height:width===390?844:800});
   for(const route of routes){
    await page.goto(origin+'/'+route.path+'/',{waitUntil:'domcontentloaded'});
-   await page.waitForFunction(()=>{const button=document.querySelector('#j15-open');return button&&!button.disabled&&!document.querySelector('#j15-source-status')},null,{timeout:15000});
+   await page.waitForFunction(()=>{const button=document.querySelector('[data-jafla-source-help]');return button&&!button.disabled&&!document.querySelector('[data-jafla-source-status]')},null,{timeout:15000});
+   assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('[id^="j15-"]')].map(e=>e.id).filter((id,i,all)=>all.indexOf(id)!==i)),[],'Jafla buttons and dialogs have unique DOM ids');
    if(await page.locator('script[data-start-bridge-ht]').count()){
     const bridge=page.locator('.lesson-start-bridge');
     await bridge.waitFor({state:'visible'});
     assert.ok((await bridge.textContent()).includes('Visa återblicken från'),'Missing previous-lesson recall for '+route.path);
     assert.equal(await bridge.locator('details').evaluate(element=>element.open),false,'Recall should stay closed until requested');
    }
-   await page.locator('#j15-open').click();
-   const panel=page.frameLocator('#j15-dialog>iframe');
+   await page.locator('[data-jafla-source-help]').click();
+   const panel=page.frameLocator('[data-jafla-source-dialog]>iframe');
    await panel.locator('#slide-questions button').first().waitFor({state:'visible'});
    const context=await panel.locator('#context').textContent();
    assert.match(context,/Bild 1 ·/,'Jafla context did not follow the first lesson image for '+route.path);

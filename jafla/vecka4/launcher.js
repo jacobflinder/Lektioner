@@ -194,13 +194,15 @@ const launcherScript=document.currentScript;
 const base=launcherScript?.src?new URL('.',launcherScript.src):new URL('../../../jafla/vecka4/',location.href);
 const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('../vecka3/launcher.css',base);document.head.append(css);
 const localCSS=document.createElement('link');localCSS.rel='stylesheet';localCSS.href=new URL('launcher.css',base);document.head.append(localCSS);
-const button=document.createElement('button');button.type='button';button.id='j15-open';if(liveSource)button.setAttribute('data-jafla-source-help','');button.setAttribute('data-focus-exclude','');button.setAttribute('aria-controls','j15-dialog');button.setAttribute('aria-expanded','false');
+const legacyShell=Boolean(document.querySelector('script[data-jafla-kapitel-2]')||document.getElementById('j15-open')||document.getElementById('j15-dialog'));
+const suffix=legacyShell?'-v4':'',openId='j15-open'+suffix,dialogId='j15-dialog'+suffix,statusId='j15-source-status'+suffix;
+const button=document.createElement('button');button.type='button';button.id=openId;if(liveSource)button.setAttribute('data-jafla-source-help','');button.setAttribute('data-focus-exclude','');button.setAttribute('aria-controls',dialogId);button.setAttribute('aria-expanded','false');
 const image=document.createElement('img');image.src=new URL('../vecka3/jafla.jpg',base);image.alt='';image.width=image.height=42;button.append(image,document.createTextNode('Jafla'));
 const header=document.querySelector('header'),buttonHost=liveSource?(header?.querySelector('.wrap')||header):header;(buttonHost||document.body).append(button);
 button.disabled=true;
-const status=document.createElement('p');status.id='j15-source-status';status.className='j15-checking';status.setAttribute('role','status');status.textContent='Kontrollerar kopplingen till lektionen…';status.style.minWidth='0';status.style.maxWidth='100%';status.style.overflowWrap='anywhere';status.style.lineHeight='1.35';status.style.minHeight='2.7em';status.style.margin='.55rem 0 .8rem';button.insertAdjacentElement('afterend',status);
-const dialog=document.createElement('section');dialog.hidden=true;dialog.tabIndex=-1;dialog.id='j15-dialog';dialog.setAttribute('aria-label','Jafla – hjälp till aktuell lektionsbild');dialog.setAttribute('data-focus-exclude','');
-const frame=document.createElement('iframe');frame.title='Jafla – förklaring och övningar till aktuell bild';frame.referrerPolicy='no-referrer';
+const status=document.createElement('p');status.id=statusId;status.className='j15-checking';status.dataset.jaflaSourceStatus='';status.setAttribute('role','status');status.textContent='Kontrollerar kopplingen till lektionen…';button.insertAdjacentElement('afterend',status);
+const dialog=document.createElement('section');dialog.hidden=true;dialog.tabIndex=-1;dialog.id=dialogId;dialog.dataset.jaflaSourceDialog='';dialog.setAttribute('aria-label','Jafla – hjälp till aktuell lektionsbild');dialog.setAttribute('data-focus-exclude','');
+const frame=document.createElement('iframe');frame.title='Jafla – förklaring och övningar till aktuell bild';frame.referrerPolicy='no-referrer';frame.dataset.jaflaSourceFrame='';
 const url=new URL('panel.html',base);url.searchParams.set('lesson',id);frame.src=url;dialog.append(frame);const lessonRoot=document.querySelector('main');if(lessonRoot)lessonRoot.insertAdjacentElement('afterend',dialog);else document.body.append(dialog);
 let verified=false,index=-1,ready=false,figureRequest=null,lastContextKey=null,guideNavSerial=0,stopFigureWatch=()=>{};
 function snapshot(){
@@ -240,7 +242,7 @@ dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.
 window.addEventListener('message',e=>{if(e.source!==frame.contentWindow||e.origin!==location.origin)return;
  if(e.data?.type==='j15-ready'){ready=true;sync();send()}
  if(e.data?.type==='j15-close')close();
- if(e.data?.type==='j15-height'&&Number.isFinite(e.data.height)&&!dialog.hidden)frame.style.height=Math.max(300,Math.min(24000,Math.ceil(e.data.height)))+'px';
+ if(e.data?.type==='j15-height'&&Number.isFinite(e.data.height)&&!dialog.hidden)frame.height=Math.max(300,Math.min(24000,Math.ceil(e.data.height)));
  if(e.data?.type==='j15-request-figure'&&e.data.index===index&&Number.isInteger(e.data.generation)){stopFigureWatch();figureRequest={index,generation:e.data.generation};stopFigureWatch=JaflaLessonBridge.watch(current(),snapshot);snapshot()}
  if(e.data?.type==='j15-guide-nav'&&verified&&!dialog.hidden){
   const target=e.data.index,serial=++guideNavSerial;

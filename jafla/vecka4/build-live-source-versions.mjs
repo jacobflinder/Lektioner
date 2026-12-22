@@ -187,6 +187,12 @@ for(const [directory,id] of lessons){
  }
  manifest[id]=[...entries].sort(([a],[b])=>a.localeCompare(b)).map(([sourcePath,sha])=>dynamicIds.has(id)&&sourcePath===indexPath?({path:sourcePath,gitSha1:sha.gitSha1}):({path:sourcePath,sha256:sha}));
 }
+const bridgePath='gemensamt/start-brygga-ht.js';
+const bridgeStylesPath='gemensamt/start-brygga-ht.css';
+for(const entries of Object.values(manifest)){
+ if(entries.some(entry=>entry.path===bridgePath))entries.push({path:bridgeStylesPath,sha256:sha256(fs.readFileSync(path.join(root,bridgeStylesPath),'utf8'))});
+ entries.sort((a,b)=>a.path.localeCompare(b.path));
+}
 const actual=JSON.stringify(manifest,null,2)+'\n';
 const output=path.join(path.dirname(fileURLToPath(import.meta.url)),'live-source-versions.json');
 if(process.argv.includes('--check')){
