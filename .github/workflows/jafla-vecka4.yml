@@ -1,5 +1,10 @@
 name: Jafla week 4
 on:
+  push:
+    branches:
+      - ht-after-halloween-to-christmas-2026
+      - spring-through-summer-and-fy1-ak1-2026
+  workflow_dispatch:
   pull_request:
     paths:
       - 'jafla/vecka4/**'
