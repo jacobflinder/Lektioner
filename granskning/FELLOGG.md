@@ -20,8 +20,8 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ### FY1-AK1-LAB-001 – minilabbet ändrade ”minst fyra” till ”fyra”
 - Upptäckt 2026-12-22 vid källjämförelse av Fy1 Åk1, ”Konsten att lösa uppgifter – storheter och enheter”. Prioritet P2. Källor: originaltranskription/PDF 29 augusti 2022, `granskning/fy1-storheter-och-enheter-gy25.md` och `fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js`.
-- Belägg: originalets minilabb ber eleverna mäta minst fyra SI-storheter och välja vad samt instrument. Webblektionen angav fyra och presenterade fyra mätuppställningar utan att markera dem som exempel.
-- Rättelse: mål och instruktion anger nu minst fyra SI-storheter. De fyra illustrerade uppställningarna är exempel; elevens val och redovisning av andra SI-storheter är öppna. Jaflas mätkort och sidgranskningen uppdateras.
+- Belägg: originalets minilabb ber eleverna mäta minst fyra SI-storheter och välja vad samt instrument. Läraren pekar ut längd, tid, massa och temperatur som de praktiska exemplen och säger att ström, substansmängd och ljusstyrka är svårare att mäta i klassrummet. Webblektionen angav fyra och presenterade fyra mätuppställningar utan att markera dem som exempel.
+- Rättelse: mål och instruktion anger nu minst fyra SI-storheter. De fyra illustrerade uppställningarna är exempel; elever väljer SI-storheter och instrument, och sidan bevarar originalets förbehåll om de tre svårare storheterna. Jaflas mätkort och sidgranskningen uppdateras.
 - Status: Rättad i PR-grenen; automatiskt browserprov och visuell kontroll av den ändrade bilden väntar.
 
 ### JAFLA-V4-SOURCE-HASH-001 – CSS-bunden källhash lästes från JavaScript

@@ -15,6 +15,6 @@ Elevaktiviteten prövas med fysiska mätningar. Den digitala elevvyn används f�
 
 ## K01/K06-rättelse 2026-12-22
 
-Originalets instruktion ber eleverna mäta **minst fyra SI-storheter** och välja vad och hur de mäter. Webblektionen hade kortats till ”Mät fyra storheter” och presenterade de fyra mätuppställningarna som hela uppgiften. Målet och instruktionen anger nu minst fyra; längd, tid, massa och temperatur är uttryckligen exempel, och elever kan redovisa andra SI-storheter om de väljer dem. Testet kontrollerar att minimiantalet och figurens exempelstatus syns. De fyra ursprungliga mätuppställningarna, mätvärdena och bokens 238–246 är kvar.
+Originalets instruktion ber eleverna mäta **minst fyra SI-storheter** och välja vad och hur de mäter. Webblektionen hade kortats till ”Mät fyra storheter” och presenterade de fyra mätuppställningarna som hela uppgiften. Målet och instruktionen anger nu minst fyra; längd, tid, massa och temperatur är uttryckligen exempel. Lektionssidan bevarar också originalets förklaring att elektrisk ström, substansmängd och ljusstyrka är svårare att mäta i klassrummet; de väljs bara med passande instrument. Testet kontrollerar att minimiantalet och figurens exempelstatus syns. De fyra ursprungliga mätuppställningarna, mätvärdena och bokens 238–246 är kvar.
 
 Detta rättar den avgränsade aktivitetsinstruktionen. Det är inte en ny full K01–K26-attest; renderad kontroll av den ändrade bilden och Jafla-panelen återstår.

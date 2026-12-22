@@ -37,14 +37,14 @@
         <li><b>Enskilt.</b> Skriv minst fyra mätbara föremål eller händelser. För varje, välj en SI-storhet att mäta och ett instrument. Börja gärna med längd, tid, massa och temperatur.</li>
         <li><b>Par.</b> Jämför och välj en mätning som ni kan upprepa på samma sätt.</li>
         <li><b>Alla.</b> Föreslå vad klassen kan mäta. Motivera vilken enhet och vilket instrument som passar.</li></ol>
-        <p>I SI finns också elektrisk ström, substansmängd och ljusstyrka. Deras grundenheter är ampere, mol och candela.</p>`,
+        <p>I SI finns också elektrisk ström, substansmängd och ljusstyrka. Deras grundenheter är ampere, mol och candela.</p><p>De tre är svårare att mäta i klassrummet. Välj dem bara om ni har passande instrument.</p>`,
       side: table(['Storhet', 'Grundenhet'], [['Längd', 'meter (m)'], ['Tid', 'sekund (s)'], ['Massa', 'kilogram (kg)'], ['Temperatur', 'kelvin (K)']]) + "<div id=\"instrument-choice\" class=\"panel\" style=\"margin:10px 0 0;padding:10px\"><strong>Pröva ditt verktygsval</strong><div style=\"display:flex;flex-wrap:wrap;gap:6px;margin:6px 0\"><label>Storhet <select id=\"instrument-quantity\"><option value=\"length\">Längd</option><option value=\"time\">Tid</option><option value=\"mass\">Massa</option><option value=\"temperature\">Temperatur</option></select></label><label>Instrument <select id=\"instrument-tool\"><option value=\"\">Välj</option><option value=\"ruler\">Linjal</option><option value=\"watch\">Tidtagarur</option><option value=\"scale\">Våg</option><option value=\"thermometer\">Termometer</option></select></label></div><button class=\"primary\" type=\"button\" id=\"instrument-check\">Kontrollera</button><output id=\"instrument-result\" style=\"display:block;margin-top:6px\" aria-live=\"polite\"></output></div>",
       steps: ['<p>Jämför exempelvis ett nyckelkort med linjal, tid mellan två valda händelser med tidtagarur, massa på en våg och vattentemperatur med termometer. En termometer kan visa grader Celsius även om SI-grundenheten är kelvin.</p>']
     },
     {
       title: 'Mät minst fyra SI-storheter',
       label: 'Minilabb i grupp',
-      body: `<p>Mät minst fyra storheter som ingår i SI. Börja gärna med längd, tid, massa och temperatur. Välj föremål eller händelser och passande instrument. Om ni väljer en annan SI-storhet skriver ni också vilken enhet och vilket instrument ni använder.</p>
+      body: `<p>Mät minst fyra storheter som ingår i SI. Börja gärna med längd, tid, massa och temperatur. Välj föremål eller händelser och passande instrument. Om ni väljer en annan SI-storhet, kontrollera först att ni har ett passande instrument och skriv vilken enhet och vilket instrument ni använder.</p>
         <p>Ladda ned <a href="https://phyphox.org/">Phyphox</a> till telefonen inför kursens mätningar. För tiden kan ni använda telefonens stoppur eller ett separat tidtagarur. Hämta linjal, våg och termometer.</p>
         <ol>
           <li><b>Längd (exempel).</b> Mät till exempel längden på ett kort. Lägg ena änden vid linjalens nollmarkering.</li>
