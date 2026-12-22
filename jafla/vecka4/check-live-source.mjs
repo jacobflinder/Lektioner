@@ -39,11 +39,21 @@ try{
   const openingText=(await startSupport.textContent()).replace(/\\s+/gu,' ').trim();
   assert.ok(openingText.length>20&&openingText.includes('?'),'Missing actual lesson opening question for '+path);
   const recall=startSupport.locator('details').first();
-  assert.ok(await recall.count(),'Missing clickable recall for '+path);
-  const recallSummary=recall.locator('summary');
-  await recallSummary.click();
-  assert.ok(await recall.locator('[data-start-recall]').isVisible(),'Recall did not open for '+path);
-  await recallSummary.click();
+  if(await recall.count()){
+   const recallSummary=recall.locator('summary');
+   await recallSummary.click();
+   assert.ok(await recall.locator('[data-start-recall]').isVisible(),'Recall did not open for '+path);
+   await recallSummary.click();
+  }else{
+   const recallButton=startSupport.locator('button[data-reveal][aria-controls]').first();
+   const recallPanel=startSupport.locator('[data-start-recall]').first();
+   assert.ok(await recallButton.count()&&await recallPanel.count(),'Missing clickable recall for '+path);
+   assert.equal(await recallPanel.isVisible(),false,'Recall should start closed for '+path);
+   await recallButton.click();
+   assert.ok(await recallPanel.isVisible(),'Recall button did not open for '+path);
+   await recallButton.click();
+   assert.equal(await recallPanel.isVisible(),false,'Recall button did not close for '+path);
+  }
   for(const width of [390,768,1280,1920]){
    await page.setViewportSize({width,height:900});
    const fit=await page.evaluate(()=>{const card=document.querySelector('.lesson-start-bridge, .slide.active [data-start-question]');const button=document.querySelector('button[data-jafla-source-help]');const box=element=>{if(!element)return null;const r=element.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width}};return {viewport:innerWidth,document:document.documentElement.scrollWidth,card:box(card),button:box(button)}});
