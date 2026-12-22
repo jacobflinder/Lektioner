@@ -9,7 +9,7 @@ const shotdir='fy2-qa-screenshots';fs.mkdirSync(shotdir,{recursive:true});
 const near=(x,y,eps=1e-8)=>Number.isFinite(x)&&Math.abs(x-y)<=eps;
 const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','.'));
 (async()=>{
- const browser=await chromium.launch({headless:true});
+ const browser=await chromium.launch({headless:true,channel:process.env.FY2_BROWSER_CHANNEL});
  const page=await browser.newPage({viewport:{width:1440,height:900}});
  let checks=0,shots=0;const failures=[],errors=[],requests=[];
  const check=(ok,msg)=>{checks++;if(!ok)failures.push(msg)};
@@ -32,7 +32,7 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
   check(await page.locator('script[data-fy2-bundled]').count()===4,'standalone HTML includes synchronized content, navigation, physics, lesson scripts');
   check(await page.locator('#class[aria-pressed="true"]').count()===1,'starts teacher-controlled classroom mode');
   // 1: Electron travels right, B into page -> for negative q, F down. Actual svg vector end points.
-  await goto(1);check((await slide().innerText()).includes('in i bilden'),'field direction in question');
+  await page.click('#repetition');await goto(1);check((await slide().innerText()).includes('in i bilden'),'field direction in question');
   const without=await page.locator('#ind-electron-start svg path[stroke="#be6a42"]').count();
   check(without===0,'start force is not leaked by diagram');
   await goto(2);
@@ -217,7 +217,7 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
   }
   await page.locator('#pass-reset').click();check((await page.locator('#pass-feedback').innerText()).includes('Förutsäg'),'passage reset back to prediction');
   // 15: original self-test is repetition-only and should stay out of the projected classroom slide.
-  await goto(15);
+  await goto(15);await page.click('#class');
   const quiz=slide().locator('[data-quiz]');
   check(await quiz.count()===1,'flux zero-test preserved in original slide');
   check(!await quiz.isVisible(),'repetition-only self-test does not clutter teacher-controlled classroom');
@@ -228,7 +228,6 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
   await quiz.locator('[data-choice="0"]').click();
   check((await quiz.locator('.feedback').innerText()).includes('Rätt'),'constant nonzero flux gives zero emf in feedback');
   await reset();
-  await page.locator('#class').click();
   // 16: Lenz increasing, decreasing, constant with actual SVG orientation and mathematical markup.
   await goto(16);await reset();
   await slide().locator('details.panel').evaluate(el=>el.open=true);
@@ -294,6 +293,7 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
   check(await page.locator('.slide.active .answer').isVisible(),'exit goals feedback revealed');
   for(const text of ['358–366','171–182','faller genom en spole'])check((await slide().innerText()).includes(text),'original homework or next physical demo '+text);
   await reset();check(!await page.locator('.slide.active .answer').isVisible(),'exit reset hides feedback');
+  await page.click('#repetition');
   // Visual tests of all 24 meaningful screens; mobile long slides may scroll vertically.
   for(const vp of [{name:'desktop',width:1440,height:900},{name:'mobile',width:390,height:844},{name:'projector',width:1920,height:1080}]){
    await page.setViewportSize({width:vp.width,height:vp.height});

@@ -69,3 +69,7 @@ För varje K01–K26: ange `PASS` (kontrollerat med konkret belägg), `ÅTGÄRD 
 | K26 | EJ KONTROLLERAD | |
 
 **Färdigstatus:** alla tillämpliga krav före publicering ska vara PASS, ej tillämpliga ska vara motiverade, och publicerad version ska verifieras innan slutlig färdigmarkering. Ingen ny attest enbart genom gröna automatiska tester. Rapportera antal tidigare granskade separat från antal omverifierade enligt 2026-12-15. Behåll de historiska 41-postregistren; använd aktuell kursinventering för utökat granskningsomfång. En lektion i taget enligt gällande arbetsordning. Klassrumsprövning redovisas separat.
+
+### Tillägg för alla kurser – lektionsflöde och begrepp
+- [ ] Fråga och stegvis återkoppling med bibehållen figur, kort huvudspår, separat fördjupning och verifierad mål–uppgiftskoppling.
+- [ ] Granskade begrepp i källan från första versionen, förslag från första tecknet, Alla begrepp, hel fråga och rätt bild i Jafla. Ange provade sökningar och enhetsvyer.
