@@ -31,7 +31,7 @@ try{
     if(await recallDetails.count()){
      const control=recallDetails.locator('summary').first();
      assert.ok(await control.isVisible(),'The previous-lesson recall must be clickable for '+route.path);
-     assert.match(await control.innerText(),/Visa (?:återblick|samband|återkoppling)/iu,'Missing previous-lesson recall for '+route.path);
+     assert.match(await control.innerText(),/Visa (?:startfrågans )?(?:återblick|samband|återkoppling)/iu,'Missing previous-lesson recall for '+route.path);
      assert.equal(await recallDetails.evaluate(element=>element.open),false,'Recall should stay closed until requested on '+route.path);
      await control.click();
      const recall=await recallDetails.getAttribute('data-start-recall')!==null
@@ -44,7 +44,7 @@ try{
     }else{
      const control=bridge.locator('button[data-disclose],button[data-reveal]').first();
      assert.equal(await control.count(),1,'An existing start question needs a clickable recall control for '+route.path);
-     assert.match(await control.innerText(),/Visa (?:återblick|samband|återkoppling)/iu,'Missing previous-lesson recall for '+route.path);
+     assert.match(await control.innerText(),/Visa (?:startfrågans )?(?:återblick|samband|återkoppling)/iu,'Missing previous-lesson recall for '+route.path);
      const targetId=await control.getAttribute('aria-controls');
      assert.ok(targetId,'Recall control must identify its answer for '+route.path);
      const recall=page.locator('#'+targetId);
