@@ -42,7 +42,7 @@ const sharedAssetLessons=new Set(['laddade-partiklar','jordens-magnetfalt','indu
          const sharedStyle=e.tagName==='LINK'&&(
           (path('/gemensamt/fokuslage.css')&&e.hasAttribute('data-focus-asset'))||
           path('/gemensamt/start-brygga-ht.css')||
-          path('/jafla/vecka4/launcher.css')
+          path('/jafla/vecka4/launcher.css')||path('/jafla/vecka3/launcher.css')
          );
          return !(sharedScript||sharedStyle)&&!(lesson==='induktion'&&e.matches('script[src="jafla.js"][defer],link[rel="stylesheet"][href="jafla.css"]')&&new URL(e.src||e.href).origin===location.origin)&&!week3Asset(e);
         }).length,
