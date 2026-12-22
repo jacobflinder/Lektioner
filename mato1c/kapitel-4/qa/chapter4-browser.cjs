@@ -251,7 +251,9 @@ async function inspectLayout(page,id,width,i){
    }
    if(lesson.id==='ratvinkliga-trianglar'){
     await page.locator('#jump').selectOption('1');
-    const withinSvg=await page.locator('.slide.active svg').evaluate(svg=>{
+    const withinSvg=await page.locator('.slide.active svg').evaluateAll(svgs=>{
+     const svg=svgs.find(svg=>[...svg.querySelectorAll('text')].some(text=>text.textContent==='a · motstående'));
+     if(!svg)return false;
      const right=svg.getBoundingClientRect().right;
      const label=[...svg.querySelectorAll('text')].find(text=>text.textContent==='a · motstående');
      return !!label&&label.getBoundingClientRect().right<=right;
