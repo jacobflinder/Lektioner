@@ -300,8 +300,9 @@
   function install() {
     ensureStyles();
     const item = lessons[routeKey()];
-    if (!item || document.querySelector('.lesson-start-bridge')) return true;
     const slide = document.querySelector('.slide.active') || document.querySelector('.slide') || document.querySelector('#stage .slide');
+    // Keep an original start question intact instead of creating a second one.
+    if (!item || document.querySelector('.lesson-start-bridge') || slide?.querySelector('[data-start-question]')) return true;
     if (!slide) return false;
     const heading = slide.querySelector('h1,h2');
     if (!heading) return false;
