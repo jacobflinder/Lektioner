@@ -12,7 +12,7 @@
     },
     "mato1c/kapitel-2/mer-om-polynom/index.html": {
       "kind": "content",
-      "sourceDigest": "f01d8cfaddae1bf6d8201591e603b85f04432bdc1e6b1e80105be6bf5b9b144f",
+      "sourceDigest": "fe3e2b2ee6e11d83b697815e5e6ae27776e3de48a4ae5ca3a9d5eeb21ce93587",
       "cardIds": [
         "ma3c-deriv-book-mer-om-polynom",
         "ma3c-deriv-mer-om-polynom-1",
@@ -22,7 +22,7 @@
         "ma3c-deriv-mer-om-polynom-5"
       ],
       "coverage": "Startfråga kopplar till Deriveringsregler. Jafla-kort: Bokarbete – mer om polynom; Derivera flera polynomtermer; Utveckla parenteser före derivering; Horisontell tangent; Derivatabeteckningar; Bråk och konstanta faktorer. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "fy2/kapitel-4/fotoelektrisk-effekt/index.html": {
       "kind": "content",
@@ -38,7 +38,7 @@
     },
     "mato1c/kapitel-2/potensfunktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "6d61bbc30808605f6244c3cf4d90384b882fccf9a83dc780228cbdc2b503d1c5",
+      "sourceDigest": "268a800b3678c573ddfe2a825e7b57f93847ff7964149863de0b6e72ec87c2c7",
       "cardIds": [
         "ma3c-deriv-book-potensfunktioner",
         "ma3c-deriv-potensfunktioner-1",
@@ -47,16 +47,16 @@
         "ma3c-deriv-potensfunktioner-4"
       ],
       "coverage": "Startfråga kopplar till Mer om derivatan av polynomfunktioner. Jafla-kort: Bokarbete – potensfunktioner; Härledning av kvadratrotens derivata; Potensregel för reella exponenter; Bråk som negativa potenser; Derivera rot i nämnaren. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "ma4/kapitel-3/integraler-och-storheter/index.html": {
       "kind": "content",
-      "sourceDigest": "e4a6cc61538d21d97b70e9a5df2e5f6eab61b595d0f49f2c31c20af4cd9527d8",
+      "sourceDigest": "70cbc39417ecae8e9f20e9b21e699752f4edf433d8015adb07508469c13f6f75",
       "cardIds": [
         "ht26-ma4-integraler-storheter"
       ],
       "coverage": "Startfråga kopplar till Arean mellan två kurvor. Jafla-kort: Tolka integralens storhet och enhet. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "ma4/kapitel-1/ekvationer-och-formler/index.html": {
       "kind": "content",
@@ -93,7 +93,7 @@
     },
     "mato1c/kapitel-2/tangenter-och-derivata/index.html": {
       "kind": "content",
-      "sourceDigest": "921069615651cba80673f8aa3bf457e246d244e292210c72ccbe8b62f7ca5a3d",
+      "sourceDigest": "d5c91ac1e0c8d800187d5eee876c11fd09842eec73e8c16f38ab64a3db7be1aa",
       "cardIds": [
         "ma3c-deriv-book-tangenter-och-derivata",
         "ma3c-deriv-tangenter-och-derivata-1",
@@ -101,7 +101,7 @@
         "ma3c-deriv-tangenter-och-derivata-3"
       ],
       "coverage": "Startfråga kopplar till Derivatan av potensfunktioner. Jafla-kort: Bokarbete – tangenter och derivata; Enpunktsform och k-form; Tangent till funktion med rot; Hitta punkter med given tangentlutning. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html": {
       "kind": "content",
@@ -125,7 +125,7 @@
     },
     "mato1c/kapitel-1/funktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "1a6d0decff7455ff2ff9a490d0cc81c812bb3e373258f45e166e25afa8941077",
+      "sourceDigest": "d26aefb874de80b56d317d068a2620dc77fb27b9c090c3f4ad6b0afd64c0b326",
       "cardIds": [
         "ma3c-algebra-function-argument",
         "ma3c-algebra-function-book",
@@ -133,22 +133,22 @@
         "ma3c-algebra-function-root"
       ],
       "coverage": "Startfråga kopplar till Absolutbelopp. Jafla-kort: Sätt in hela funktionsargumentet; Bokarbete: funktioner; Funktion, definitionsmängd och värdemängd; Definitionsmängd och värdemängd för rot. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "mato1c/kapitel-2/tillampningar/index.html": {
       "kind": "content",
-      "sourceDigest": "bec0a075dc3b87d43460d250e369536574d9a3b0ab233e7af0878f8a9837b3c3",
+      "sourceDigest": "4463a9fa4339d484308945f81e79d95dbb0a7a8419ae839d16c781bbb76aa5e3",
       "cardIds": [
         "ma3c-deriv-book-tillampningar",
         "ma3c-deriv-tillampningar-1",
         "ma3c-deriv-tillampningar-2"
       ],
       "coverage": "Startfråga kopplar till Exponentialfunktioner och naturliga logaritmer. Jafla-kort: Bokarbete – tillampningar; Exponentialmodell från två värden; Exponentiell tillväxt och förändringshastighet. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/index.html": {
       "kind": "content",
-      "sourceDigest": "d3148acb6d7838765bfdac71aa218ae942a7e9bccbf529a0365e48f3bd39ab4b",
+      "sourceDigest": "128634a6ef3a27c12138d807734bcb71de546f7553809136644c3d0ef4119b57",
       "cardIds": [
         "fy1-energy-lab-bag-error",
         "fy1-energy-lab-bag-mass",
@@ -158,7 +158,7 @@
         "ht26-fy1-impuls"
       ],
       "coverage": "Startfråga kopplar till Elastiska och oelastiska stötar. Jafla-kort: Bestäm påsens massa med rörelsemängd. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "ma4/kapitel-2/derivator-och-tillampningar/index.html": {
       "kind": "content",
@@ -195,7 +195,7 @@
     },
     "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html": {
       "kind": "content",
-      "sourceDigest": "d2a55b32b37f84025aa31ea99f406a0674f848c3f938c36ee46de926f949a992",
+      "sourceDigest": "bebc3cabc04535ec7998ae79a11ea15ebacb3bfaadc0b53b78e0c90f271f4e64",
       "cardIds": [
         "ma3c-algebra-mgn",
         "ma3c-algebra-mgn-book",
@@ -204,7 +204,7 @@
         "ma3c-algebra-subtract"
       ],
       "coverage": "Startfråga kopplar till Förkorta rationella uttryck. Jafla-kort: Minsta gemensamma nämnare; Bokarbete: ekvationer och rationella uttryck; Multiplicera alla termer i ekvationen med MGN; Uteslut otillåtna rötter efter MGN; Subtrahera hela täljaren. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "ma5/kapitel-2/bevis/indirekta/index.html": {
       "kind": "content",
@@ -318,7 +318,7 @@
     },
     "mato1c/kapitel-1/polynomfunktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "62cc3b902f44bfdeb30413673aa3615a3ade4491e6aee4eac50515ac2d8ba2bc",
+      "sourceDigest": "d8ca465fda57ec5a21798680bfb33aa7e83a783abdbc5a405269771f1044adbc",
       "cardIds": [
         "ma3c-algebra-poly-book",
         "ma3c-algebra-poly-construct",
@@ -327,11 +327,11 @@
         "ma3c-algebra-poly-zero"
       ],
       "coverage": "Startfråga kopplar till Funktioner. Jafla-kort: Bokarbete: polynomfunktioner; Bygg funktion från nollställen och punkt; Graden begränsar nollställena; Parabelns symmetrilinje och vertex; Polynomfunktion och nollställen. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "mato1c/kapitel-2/derivatans-definition/index.html": {
       "kind": "content",
-      "sourceDigest": "6d98e9a21174023d5b3dfe5fb07b0521b06c5493e2ba34fa9259141555a3850d",
+      "sourceDigest": "636c47798806e4ed7d40282129dcc7129478646cd01ef571ceeffe3b79348450",
       "cardIds": [
         "ma3c-deriv-book-derivatans-definition",
         "ma3c-deriv-derivatans-definition-1",
@@ -339,7 +339,7 @@
         "ma3c-deriv-derivatans-definition-3"
       ],
       "coverage": "Startfråga kopplar till Numerisk derivering. Jafla-kort: Bokarbete – derivatans definition; Derivatans definition; Exakt derivatavärde med definitionen; Definitionen för linjär och konstant funktion. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "ma5/kapitel-1/permutationer/index.html": {
       "kind": "technical-only",
@@ -349,7 +349,7 @@
     },
     "fy1/kapitel-7/uppgifter-och-labbrapport/index.html": {
       "kind": "content",
-      "sourceDigest": "78a6fa5e5adf9ca141e2f1232f256a8e557c5d7ee6e032930425462279e089a7",
+      "sourceDigest": "349ae945ff2d18f5b8d1e4d2306dab12043378c9da91ad7f076ae383594dcd99",
       "cardIds": [
         "fy1-thermal-heat-coast",
         "fy1-thermal-report-book",
@@ -359,11 +359,11 @@
         "ht26-fy1-rapport"
       ],
       "coverage": "Startfråga kopplar till Smälta och stelna. Jafla-kort: Från grafens lutning till rapporterat c-värde. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "mato1c/kapitel-2/begreppet-derivata/index.html": {
       "kind": "content",
-      "sourceDigest": "187f122f253d13e6483ce2d2fb15649734ea5589b3468747c32b05bff3f5eb3c",
+      "sourceDigest": "8ea2448927e6b847ec23a4da7ee25bc5831084aa4f2b65dd5151f6364f243b6e",
       "cardIds": [
         "ma3c-deriv-begreppet-derivata-1",
         "ma3c-deriv-begreppet-derivata-2",
@@ -372,7 +372,7 @@
         "ma3c-deriv-book-begreppet-derivata"
       ],
       "coverage": "Startfråga kopplar till Ändringskvoter. Jafla-kort: Derivata som tangentens lutning; Beräkna derivata grafiskt; Funktionsvärde och derivata; Momentan och genomsnittlig ändring; Bokarbete – begreppet derivata. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "ma4/kapitel-1/trigonometriska-ettan/index.html": {
       "kind": "content",
@@ -385,7 +385,7 @@
     },
     "fy1/kapitel-9/karnreaktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "20e19c292f976e5d3b06be7e2b39922c3eb8477a468aea723b18948ca2c6201b",
+      "sourceDigest": "ec2a776a8a871efb4e86852fa0817a000509af7d90b607a78e9deaf176268248",
       "cardIds": [
         "fy1-nuclear-alpha",
         "fy1-nuclear-atomic-mass",
@@ -397,7 +397,7 @@
         "fy1-nuclear-reaction-book",
         "fy1-nuclear-stability"
       ],
-      "note": "Granskning av statiskt Jafla-stöd mot publicerad lektion och dokumenterad originalkontroll i KALLKONTROLL.md. Inga nya originalattester; originalfilm/PDF finns inte i denna arbetsyta. Ordinarie index.html byteidentisk efter borttagning av exakt två additiva Jafla-taggar; karnreaktioner.js oförändrad (6c1ed9f8d8ad3550a8fa08645f878ba8007faa89). Nio befintliga källbundna kort bibehålls. 156 övningsposter genomgångna i föregående granskning, ny strukturkontroll samt 20 oberoende numeriska kontroller av massdefekt, kärnmassa, SI, betaenergi och bindningsenergi. 208 uppgiftsbyten kontrollerade föregående revision. Renderade utmanings-/avslutsvyer för alla 14 bilder granskade i WebKit 390 och Chromium 1280 (run 49333311201, artifacts 16783640963, 16783986814). Mobilfynd i två uttryckstyper åtgärdade med 19 radbrutna MathML-uttryck och lokal Chromium-kontroll av båda uttryckstypernas bredd. Ny fullständig browser- och sampubliceringskontroll samt renderad kontroll av rättelsen krävs före merge. Ingen AI-anslutning eller lärarattest för kort; approvals.json lämnas oförändrad.\n2026-12-15: senare lärarbeslut använder tidigare metod- och originalgranskning som baslinje vid oförändrat innehåll. Den nya visualiseringen är additiv; samtliga 14 lektionsbilder, karnreaktioner.js och 156 Jafla-poster är oförändrade, de nio korten fortsatt källbundna. Ny elevkod låst till e167a012ff5d77f53297c2edcb4877f369ceec82 (visualisering.js blob cdd22ebbc46498348c7aab46ee373db74b90f41b). Specialtest 49491174256: 8/8 gröna i Chromium/WebKit, 390/768/1280/1920, båda lägen. Full kapitelregression 49491174175 och December lesson review 49491174286 gröna. Renderade nya modeller inspekterade i båda lägen i samtliga storlekar/motorer; A/Z-axlarnas referenser nu läsbara med öppnade steg. Tecken i elektronmassfallen +1−1=0, −1−1=−2, −1+1=0; A: 238−206=32, 32/4=8; Z: 92−16=76, 82−76=6. Historisk originalattest ej ersatt. Ingen AI-attest. Sampubliceringskontroll på denna versionspost och publicerad Pages-version återstår.\n2026-12-17: versionsbunden käll- och innehållsgranskning för Jafla 1.5 enligt lärarens uttryckliga beslut om tidigare granskad webblektion som baslinje vid saknat original. Jafla 1.5 browser-matris 49998418462 godkänd 8/8 och CAS godkänd på 2926e656ae31c03c19543803a7b3448194426a34. Koddiff, uppgiftskontroller och avgränsningar dokumenterade i granskning/jafla-v2027-02-utkast.md. Ingen ny original-/bokattest eller AI-kortattest. Denna post binder källversionen, inte slutlig visuell/didaktisk attest eller mergebeslut. Ny regression efter testsynk och full visuell kontroll kvarstår.\n2026-12-17: 63 faktiska WebKit 390-skärmbilder från run 49998418462, artifact 17093720031, visuellt genomgångna i kontaktkartor. Ett konkret högerklipp i arccos-ledet på enhetscirkelns bild 11; delat i två läsbara MathML-rader i samma steg. 36 varianter berörs, övriga generatorobjekt, facit, diagnostik och antal steg oförändrade. Sju inline-kopior versionsbundna. Ny faktisk rendering av rättelsen och återstående skärmbredder kvarstår. Ingen slutattest.\n2026-12-17: teknisk fokusreparation i gemensam stödordning. Fokus flyttas synkront när stöd väljs; uppskjuten scrollning sker enbart om rubriken fortfarande har fokus. Ingen förändring av undervisning, fråga, facit, mellanled eller källkort. Isolerad deterministisk händelse-/RAF-kontroll: tidigare kod stjäl nyare inmatningsfokus, korrigerad kod bevarar det och normal stödscrollning. Alla tidigare källdigester verifierade innan omräkning, panelernas syntax PASS. Full browserregression kvarstår.\n2026-12-18: teknisk rättelse JAFLA15-UNIT-001. Tidigare källdigester för samtliga sju lektionsmappar återberäknade och verifierade före ändring. Endast svarstolkning, förhandsvisning och neutral återkoppling ändrade; frågor, facit, metod, källkort och bedömningsnorm byteidentiska utanför den gemensamma panelkoden. Alla sju inline-kopior synkade; statisk regression PASS (1584 genererade uppgiftsfall och 4688 mellanled, inklusive enhetsvarianter, samt befintliga övningsbanker). Ingen ny innehålls-, original- eller AI-attest. Webbläsarmatris ska passera före sammanslagning.\n2026-12-18: gemensam lokal Jafla för v2–v4. Tidigare sju källdigester återberäknade och verifierade före versionsuppdatering. Oförändrade lektionskällor och uppgiftsbanker; endast additiv frågesökning bland befintligt stöd, navigation via befintliga bildkontroller, synliga källfigurer och avataruttryck. Sju inline-kopior synkade; 301 sök-/enhetskontroller samt regressioner för dubbel kontextbekräftelse och active/hidden-navigation passerar. Faktisk Chromium/WebKit-körning på 63444b919c83902787e894699316c05824c54720 bekräftar v2 bildbyten och figurer; den hittade fel i hidden-navigationen för v3/v4. Detta är rättat i ec4243d62fd217c90e217cc1c4ab740d45310e33 och kräver grön ny webbläsarkörning före merge. Ingen ny original-, betygs- eller AI-attest. Oförändrade ämneskort och bedömningssekretess. Lådprincipens befintliga HTML-modell har nu en synkron figur i Jafla: samma tre föremål, samma två lådor och exakt den aktuella fördelningen. Ingen lösning öppnas. Samtliga tio möjliga fördelningar har testats; SVG-layout granskad separat. Bekräftelse av bildbytet sker efter lektionens renderingscykel, så att en lyckad asynkron växling inte rapporteras som fel. Manuellt test i Chromium visade den korrekta jonisationsbilden och dess källfigur; tidsrättelsen ska regressionstestas. Senare faktisk Chromium-kontroll på 95f299bf88d2dddcc2e9d925b358098fe4ad22d1: frågan joniserar går direkt till fysikens bild 3 med befintlig förklaring och källfigur, och lådprincipen öppnar bild 2 med den nya aktuella fördelningsfiguren. Ett äldre 220px-höjdtak gjorde figurer små; explicit regel för läsbara figurer och fungerande förstoring har lagts till. Full fyrbreddsregression kvarstår. Avatarernas JPG är byteverifierade; förhandsvisningsproxyn omdirigerar JPG till annan domän och stoppas korrekt av CSP, vilket inte gäller ordinarie Pages-sammaursprung. 2026-12-19: figurkopiering bevarar nu inerta XHTML-/MathML-etiketter i SVG foreignObject; tidigare borttagning kunde utelämna givna beteckningar. Skript, inbäddade aktiva resurser, externa länkar och händelseattribut tas fortsatt bort. Ny browserassertion för bevarade etiketter. Tidigare sju källdigester verifierade innan denna ändring. Ingen ny metod eller ämnesuppgift.\n2026-12-19: JAF-LOCAL-FIG-001/002. Tidigare digest verifierad mot 7fb92a7 före omräkning. Endast källfigurens tekniska koppling ändrad: senare MathML-/modelländringar följs, tabeller återges från synlig källa och källans fokusnedtoning bakas inte in i kopian. Sju panelers uppgiftsbanker, lösningskedjor, facit och ordinarie lektionsfiler bevarade. Se granskning/jafla-figurstod-20261219.md. Ingen ny original-, innehålls- eller AI-attest.\n2026-12-19: JAF-LOCAL-FIG-001/002. Tidigare digest verifierad mot 8d9e724d före omräkning. Endast källfigurens tekniska koppling ändrad: senare MathML-/modelländringar följs, tabeller återges från synlig källa och källans fokusnedtoning bakas inte in i kopian. Sju panelers uppgiftsbanker, lösningskedjor, facit och ordinarie lektionsfiler bevarade. Se granskning/jafla-figurstod-20261219.md. Ingen ny original-, innehålls- eller AI-attest.\nBegreppsförslag från lektionsguiden, separat elevval före bildbyte. Enbart inbäddad panel ändrad, befintliga källkort oförändrade.",
+      "note": "Granskning av statiskt Jafla-stöd mot publicerad lektion och dokumenterad originalkontroll i KALLKONTROLL.md. Inga nya originalattester; originalfilm/PDF finns inte i denna arbetsyta. Ordinarie index.html byteidentisk efter borttagning av exakt två additiva Jafla-taggar; karnreaktioner.js oförändrad (6c1ed9f8d8ad3550a8fa08645f878ba8007faa89). Nio befintliga källbundna kort bibehålls. 156 övningsposter genomgångna i föregående granskning, ny strukturkontroll samt 20 oberoende numeriska kontroller av massdefekt, kärnmassa, SI, betaenergi och bindningsenergi. 208 uppgiftsbyten kontrollerade föregående revision. Renderade utmanings-/avslutsvyer för alla 14 bilder granskade i WebKit 390 och Chromium 1280 (run 49333311201, artifacts 16783640963, 16783986814). Mobilfynd i två uttryckstyper åtgärdade med 19 radbrutna MathML-uttryck och lokal Chromium-kontroll av båda uttryckstypernas bredd. Ny fullständig browser- och sampubliceringskontroll samt renderad kontroll av rättelsen krävs före merge. Ingen AI-anslutning eller lärarattest för kort; approvals.json lämnas oförändrad.\n2026-12-15: senare lärarbeslut använder tidigare metod- och originalgranskning som baslinje vid oförändrat innehåll. Den nya visualiseringen är additiv; samtliga 14 lektionsbilder, karnreaktioner.js och 156 Jafla-poster är oförändrade, de nio korten fortsatt källbundna. Ny elevkod låst till e167a012ff5d77f53297c2edcb4877f369ceec82 (visualisering.js blob cdd22ebbc46498348c7aab46ee373db74b90f41b). Specialtest 49491174256: 8/8 gröna i Chromium/WebKit, 390/768/1280/1920, båda lägen. Full kapitelregression 49491174175 och December lesson review 49491174286 gröna. Renderade nya modeller inspekterade i båda lägen i samtliga storlekar/motorer; A/Z-axlarnas referenser nu läsbara med öppnade steg. Tecken i elektronmassfallen +1−1=0, −1−1=−2, −1+1=0; A: 238−206=32, 32/4=8; Z: 92−16=76, 82−76=6. Historisk originalattest ej ersatt. Ingen AI-attest. Sampubliceringskontroll på denna versionspost och publicerad Pages-version återstår.\n2026-12-17: versionsbunden käll- och innehållsgranskning för Jafla 1.5 enligt lärarens uttryckliga beslut om tidigare granskad webblektion som baslinje vid saknat original. Jafla 1.5 browser-matris 49998418462 godkänd 8/8 och CAS godkänd på 2926e656ae31c03c19543803a7b3448194426a34. Koddiff, uppgiftskontroller och avgränsningar dokumenterade i granskning/jafla-v2027-02-utkast.md. Ingen ny original-/bokattest eller AI-kortattest. Denna post binder källversionen, inte slutlig visuell/didaktisk attest eller mergebeslut. Ny regression efter testsynk och full visuell kontroll kvarstår.\n2026-12-17: 63 faktiska WebKit 390-skärmbilder från run 49998418462, artifact 17093720031, visuellt genomgångna i kontaktkartor. Ett konkret högerklipp i arccos-ledet på enhetscirkelns bild 11; delat i två läsbara MathML-rader i samma steg. 36 varianter berörs, övriga generatorobjekt, facit, diagnostik och antal steg oförändrade. Sju inline-kopior versionsbundna. Ny faktisk rendering av rättelsen och återstående skärmbredder kvarstår. Ingen slutattest.\n2026-12-17: teknisk fokusreparation i gemensam stödordning. Fokus flyttas synkront när stöd väljs; uppskjuten scrollning sker enbart om rubriken fortfarande har fokus. Ingen förändring av undervisning, fråga, facit, mellanled eller källkort. Isolerad deterministisk händelse-/RAF-kontroll: tidigare kod stjäl nyare inmatningsfokus, korrigerad kod bevarar det och normal stödscrollning. Alla tidigare källdigester verifierade innan omräkning, panelernas syntax PASS. Full browserregression kvarstår.\n2026-12-18: teknisk rättelse JAFLA15-UNIT-001. Tidigare källdigester för samtliga sju lektionsmappar återberäknade och verifierade före ändring. Endast svarstolkning, förhandsvisning och neutral återkoppling ändrade; frågor, facit, metod, källkort och bedömningsnorm byteidentiska utanför den gemensamma panelkoden. Alla sju inline-kopior synkade; statisk regression PASS (1584 genererade uppgiftsfall och 4688 mellanled, inklusive enhetsvarianter, samt befintliga övningsbanker). Ingen ny innehålls-, original- eller AI-attest. Webbläsarmatris ska passera före sammanslagning.\n2026-12-18: gemensam lokal Jafla för v2–v4. Tidigare sju källdigester återberäknade och verifierade före versionsuppdatering. Oförändrade lektionskällor och uppgiftsbanker; endast additiv frågesökning bland befintligt stöd, navigation via befintliga bildkontroller, synliga källfigurer och avataruttryck. Sju inline-kopior synkade; 301 sök-/enhetskontroller samt regressioner för dubbel kontextbekräftelse och active/hidden-navigation passerar. Faktisk Chromium/WebKit-körning på 63444b919c83902787e894699316c05824c54720 bekräftar v2 bildbyten och figurer; den hittade fel i hidden-navigationen för v3/v4. Detta är rättat i ec4243d62fd217c90e217cc1c4ab740d45310e33 och kräver grön ny webbläsarkörning före merge. Ingen ny original-, betygs- eller AI-attest. Oförändrade ämneskort och bedömningssekretess. Lådprincipens befintliga HTML-modell har nu en synkron figur i Jafla: samma tre föremål, samma två lådor och exakt den aktuella fördelningen. Ingen lösning öppnas. Samtliga tio möjliga fördelningar har testats; SVG-layout granskad separat. Bekräftelse av bildbytet sker efter lektionens renderingscykel, så att en lyckad asynkron växling inte rapporteras som fel. Manuellt test i Chromium visade den korrekta jonisationsbilden och dess källfigur; tidsrättelsen ska regressionstestas. Senare faktisk Chromium-kontroll på 95f299bf88d2dddcc2e9d925b358098fe4ad22d1: frågan joniserar går direkt till fysikens bild 3 med befintlig förklaring och källfigur, och lådprincipen öppnar bild 2 med den nya aktuella fördelningsfiguren. Ett äldre 220px-höjdtak gjorde figurer små; explicit regel för läsbara figurer och fungerande förstoring har lagts till. Full fyrbreddsregression kvarstår. Avatarernas JPG är byteverifierade; förhandsvisningsproxyn omdirigerar JPG till annan domän och stoppas korrekt av CSP, vilket inte gäller ordinarie Pages-sammaursprung. 2026-12-19: figurkopiering bevarar nu inerta XHTML-/MathML-etiketter i SVG foreignObject; tidigare borttagning kunde utelämna givna beteckningar. Skript, inbäddade aktiva resurser, externa länkar och händelseattribut tas fortsatt bort. Ny browserassertion för bevarade etiketter. Tidigare sju källdigester verifierade innan denna ändring. Ingen ny metod eller ämnesuppgift.\n2026-12-19: JAF-LOCAL-FIG-001/002. Tidigare digest verifierad mot 7fb92a7 före omräkning. Endast källfigurens tekniska koppling ändrad: senare MathML-/modelländringar följs, tabeller återges från synlig källa och källans fokusnedtoning bakas inte in i kopian. Sju panelers uppgiftsbanker, lösningskedjor, facit och ordinarie lektionsfiler bevarade. Se granskning/jafla-figurstod-20261219.md. Ingen ny original-, innehålls- eller AI-attest.\n2026-12-19: JAF-LOCAL-FIG-001/002. Tidigare digest verifierad mot 8d9e724d före omräkning. Endast källfigurens tekniska koppling ändrad: senare MathML-/modelländringar följs, tabeller återges från synlig källa och källans fokusnedtoning bakas inte in i kopian. Sju panelers uppgiftsbanker, lösningskedjor, facit och ordinarie lektionsfiler bevarade. Se granskning/jafla-figurstod-20261219.md. Ingen ny original-, innehålls- eller AI-attest.\nBegreppsförslag från lektionsguiden, separat elevval före bildbyte. Enbart inbäddad panel ändrad, befintliga källkort oförändrade. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade.",
       "coverage": "JAFLA-KALLKARTA.md: alla 14 bilder i ordinarie webblektion, nuklidnotation, stabilitet, alfa/beta/gamma/elektroninfångning, emission, A/Z-balans, massdefekt, full SI-kedja på bild 9, neutral atommassa på bild 10 med kortare omvandling först efter SI, bindningsenergi per nukleon, sönderfallskedja med A före Z, bokarbete 930–939 och slutbild endast generell repetition. Originalets metoder, bokuppgifter och aktiviteter oförändrade; inga kopior av bokuppgift 937 och inga bedömningsfacit. Nya stöd på bild 10 och 12: tre teckenriktiga bokföringsfall respektive tre steg på separata proportionella talaxlar; samma befintliga räkneled och metoder.\nAlla 14 bilder enligt JAFLA-KALLKARTA.md: nuklidnotation, stabilitet, sönderfall, reaktionsbalans, massdefekt/SI, atommassa, bindningsenergi, kedjor, bokarbete och avslut. 156 äldre facit kontrollerade, fem dubbletter ersatta inom samma stoff; ordinarie sida oförändrad."
     },
     "ma5/kapitel-2/talfoljder/geometriska/index.html": {
@@ -440,21 +440,21 @@
     },
     "ma4/kapitel-3/integralberakningar/index.html": {
       "kind": "content",
-      "sourceDigest": "e5326739fcba59fcba153ec469a20cbcaa1cb35718ac60f86ec63859b00339ee",
+      "sourceDigest": "0bbae829c7556905b4cc0d443431108473845333a4e395feebe49985bd7f0b85",
       "cardIds": [
         "ht26-ma4-integralberakningar"
       ],
       "coverage": "Startfråga kopplar till Primitiva funktioner. Jafla-kort: Beräkna integralen och kontrollera uppskattningen. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "ma4/kapitel-4/polar-form/index.html": {
       "kind": "content",
-      "sourceDigest": "529e704273e42a72e24b5409b720faf33b6ab7d39012f3bdb4254c08981f920d",
+      "sourceDigest": "68bbde50d8380a7eb57a41ef822c2557689ccaa819aa80f74baf12da5ba17ae0",
       "cardIds": [
         "ht26-ma4-polar"
       ],
       "coverage": "Startfråga kopplar till Komplexa tal som vektorer. Jafla-kort: Byt mellan rektangulär och polär form. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "ma4/kapitel-1/enhetscirkeln-symmetrier/index.html": {
       "kind": "content",
@@ -467,7 +467,7 @@
     },
     "mato1c/kapitel-2/numerisk-derivering/index.html": {
       "kind": "content",
-      "sourceDigest": "057087ef66487c26220937bc41d2a158b9d4a88bc48c76a47112488fcd4d9240",
+      "sourceDigest": "b84e7667361bd9ff203bf2259e1e121e231bce1eff282d9c0f460d67956de307",
       "cardIds": [
         "ma3c-deriv-book-numerisk-derivering",
         "ma3c-deriv-numerisk-derivering-1",
@@ -475,16 +475,16 @@
         "ma3c-deriv-numerisk-derivering-3"
       ],
       "coverage": "Startfråga kopplar till Begreppet derivata. Jafla-kort: Bokarbete – numerisk derivering; Framåt, bakåt och central differenskvot; Central differenskvot ur tabell; Minska steget och kontrollera i GeoGebra. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "ma4/kapitel-4/komplexa-tal-och-i/index.html": {
       "kind": "content",
-      "sourceDigest": "d3f79811016fdb22d6b9b579cca7837d4b6b183f09c139e1dd503c79854871e1",
+      "sourceDigest": "5dc62eb87c138db2f5ed569e5ae0ac471f666c8ed85c1c296333c3d33054f553",
       "cardIds": [
         "ht26-ma4-komplexa-i"
       ],
       "coverage": "Startfråga kopplar till Rotationsvolymer. Jafla-kort: Använd i²=−1 i komplexa beräkningar. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "fy2/kapitel-3/induktion/index.html": {
       "kind": "content",
@@ -501,12 +501,12 @@
     },
     "ma4/kapitel-3/sannolikhetsfordelning/index.html": {
       "kind": "content",
-      "sourceDigest": "78372604214a65b8d6d1cb05210d0603e6012d658cfa92736319444cff88a281",
+      "sourceDigest": "00c76388a15f7f895109da91f74a9cba92e57514da05710053012dca80724c5d",
       "cardIds": [
         "ht26-ma4-sannolikhetsfordelning"
       ],
       "coverage": "Startfråga kopplar till Integraler och storheter. Jafla-kort: Tolkar täthetskurvans area som sannolikhet. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "fy1/kapitel-9/aktivitet-och-halveringstid/index.html": {
       "kind": "content",
@@ -569,23 +569,23 @@
     },
     "ma4/kapitel-4/multiplikation-division-komplexa/index.html": {
       "kind": "content",
-      "sourceDigest": "7bd7f91cc05625d043ea5bbafa8ce980f06537eccb74e38607f32ab38b1f0a1f",
+      "sourceDigest": "904eb14ef380cc5f613d81327227c098dc38c71b832b8f81e3ef2db75fea88ef",
       "cardIds": [
         "ht26-ma4-komplexdivision"
       ],
       "coverage": "Startfråga kopplar till Konjugat och absolutbelopp. Jafla-kort: Gör nämnaren reell med konjugatet. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "mato1c/kapitel-1/kontinuerliga-funktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "e98998faf7ec70983b4f864908f73ec3a682675cfb4873d244c68130d7b471eb",
+      "sourceDigest": "25351ddfdd36891b64d21fd0307b1dad17c19c2a3f0ca0139094c941fd9ef354",
       "cardIds": [
         "ma3c-algebra-continuous",
         "ma3c-algebra-continuous-book",
         "ma3c-algebra-continuous-piece"
       ],
       "coverage": "Startfråga kopplar till Gränsvärde. Jafla-kort: Kontinuitet och definitionsmängd; Bokarbete: kontinuerliga funktioner; Kontinuitet i en skarv. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "ma4/kapitel-1/additions-och-subtraktionsformler/index.html": {
       "kind": "content",
@@ -622,12 +622,12 @@
     },
     "ma4/kapitel-4/komplexa-tal-som-vektorer/index.html": {
       "kind": "content",
-      "sourceDigest": "0c43b9bdfba365b4293306a8c2a6f2f8a1c7b45d69c8bbb4772456d9fe8f13f0",
+      "sourceDigest": "ffb9493ef671aa70f4ba2b290cafef2930dc36acfb496fbfe8f85907e53bda2c",
       "cardIds": [
         "ht26-ma4-komplexa-vektorer"
       ],
       "coverage": "Startfråga kopplar till Multiplikation och division med komplexa tal. Jafla-kort: Addera komplexa tal som positionsvektorer. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "fy2/kapitel-2/vagor-och-interferens/index.html": {
       "kind": "content",
@@ -691,12 +691,12 @@
     },
     "ma4/kapitel-3/primitiva-funktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "712e24ba9e0e75281e53845bc4238d101e1a1348b47a24058c3b14ce34c5bb7e",
+      "sourceDigest": "56bc5947fd4d30d6901a850ff04a5ed7ccf0158cbf519430fb812213b1ef6243",
       "cardIds": [
         "ht26-ma4-primitiva"
       ],
       "coverage": "Startfråga kopplar till Skissa grafer med derivata och asymptoter. Jafla-kort: Kontrollera en primitiv funktion och konstanten. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "fy2/kapitel-2/harmoniska-svangningar-fortsattning/index.html": {
       "kind": "content",
@@ -718,7 +718,7 @@
     },
     "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html": {
       "kind": "content",
-      "sourceDigest": "f1409bc10b6b130db368f2ad0cb833c7e958c328595c29d7f28fc1f35ce6b530",
+      "sourceDigest": "04f0edb970313e26114b13bdf1905e012f7f8e55b7cf6c492016e6326ed95e42",
       "cardIds": [
         "ma3c-algebra-inverse-power",
         "ma3c-algebra-multiply-book",
@@ -727,11 +727,11 @@
         "ma3c-algebra-rational-multiply"
       ],
       "coverage": "Startfråga kopplar till Ekvationer och rationella uttryck. Jafla-kort: Negativ exponent −1 och invers; Bokarbete: multiplicera och dividera; Dividera genom att multiplicera med inversen; Faktorisera före förkortning vid division; Multiplicera rationella uttryck. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "fy1/kapitel-6/tryck/index.html": {
       "kind": "content",
-      "sourceDigest": "255a9d1895b4c6bf4331874caff59277de556a19ef177b29d39b23f140dff7cf",
+      "sourceDigest": "67bee6af12da2f702084c7dfa2e9821fa94d78e15e2cbc68fbf8a01f5c023eba",
       "cardIds": [
         "fy1-thermal-barometer",
         "fy1-thermal-hydraulics",
@@ -741,20 +741,20 @@
         "ht26-fy1-tryck"
       ],
       "coverage": "Startfråga kopplar till Laboration – impuls och rörelsemängd. Jafla-kort: Tryck från kraft, area och djup. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/index.html": {
       "kind": "content",
-      "sourceDigest": "6cc11115e89f1d24f7851b9cc529d97b97f48b2ea2c085abd13a70e60ff4acb8",
+      "sourceDigest": "5153b997d2d70dcbb22639dc79094d20263e820d678b4db3aa37c81dc36d3654",
       "cardIds": [
         "ht26-ma4-dominerande-term"
       ],
       "coverage": "Startfråga kopplar till Tillämpningar med kedjeregeln. Jafla-kort: Jämför dominerande termer nära noll och långt bort. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "mato1c/kapitel-1/rationella-uttryck/index.html": {
       "kind": "content",
-      "sourceDigest": "3e2ac044b4feec3e297f3cdebef61272494ab5c63f61767723c5cf69fad218e7",
+      "sourceDigest": "986a87422c2c90f84df8fd433944b2c6773f9ef070000fc17dd40a943886fe7a",
       "cardIds": [
         "ma3c-algebra-rational-book",
         "ma3c-algebra-rational-construct",
@@ -762,7 +762,7 @@
         "ma3c-algebra-rational-excluded"
       ],
       "coverage": "Startfråga kopplar till Polynomfunktioner. Jafla-kort: Bokarbete: rationella uttryck; Bygg rationellt uttryck från villkor; Rationellt uttryck och definitionsmängd; Bestäm uteslutna x med nollprodukt och pq. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "ma5/kapitel-1/ladprincipen/index.html": {
       "kind": "technical-only",
@@ -772,7 +772,7 @@
     },
     "fy1/kapitel-7/repetition-tryck-och-varme/index.html": {
       "kind": "content",
-      "sourceDigest": "30f0cc5f21fbde909e327f2cb69c78d4e0705cafb3f1f0f15bea8196b16f2957",
+      "sourceDigest": "3ba31a1f8b67ac72947704fa5a599ab03f15a5613b3a50ba90fcfa6f6b453633",
       "cardIds": [
         "fy1-thermal-repeat-condensation",
         "fy1-thermal-repeat-gas-buoyancy",
@@ -782,7 +782,7 @@
         "ht26-fy1-repetition-tryck-varme"
       ],
       "coverage": "Startfråga kopplar till Laborationsuppgifter och labbrapport. Jafla-kort: Knyt ihop tryck, uppvärmning och fasövergångar. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning.\n2026-12-21: startåterblicken förtydligad efter kontrollen av rå notation. Sambandet beskrivs i ord utan att ändra uppgifter, modell eller lösningar."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning.\n2026-12-21: startåterblicken förtydligad efter kontrollen av rå notation. Sambandet beskrivs i ord utan att ändra uppgifter, modell eller lösningar. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "fy1/kapitel-9/stralning-moter-materia/index.html": {
       "kind": "technical-only",
@@ -809,12 +809,12 @@
     },
     "ma4/kapitel-3/rotationsvolymer/index.html": {
       "kind": "content",
-      "sourceDigest": "a2428d877aebe32446a5b6ce5ff8ec672241062e6dc8d1c3394b2f8089db20da",
+      "sourceDigest": "acb022aaa64d61e3e9fcf20e7dff83cee5f6b5c36a15635b0ef375ea5ed797be",
       "cardIds": [
         "ht26-ma4-rotationsvolymer"
       ],
       "coverage": "Startfråga kopplar till Sannolikhetsfördelning. Jafla-kort: Bygg rotationsvolym med cirkelskivor. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "fy1/kapitel-4/lutande-plan/index.html": {
       "sourceDigest": "d68bece3831ba214e3d03f0308be07d5970bbb9c897c0c780ad2fccea6e3b28c",
@@ -829,7 +829,7 @@
     },
     "mato1c/kapitel-2/andringskvoter/index.html": {
       "kind": "content",
-      "sourceDigest": "c8d076816cb97694a37b84aceb7e6d7edcfdc15675f603d068538e54a0b358a4",
+      "sourceDigest": "aa75e4134be83acddc7fc266ec0bcbfe3f4a512abae0a94b6ae1e9fb853250e8",
       "cardIds": [
         "ma3c-deriv-andringskvoter-1",
         "ma3c-deriv-andringskvoter-2",
@@ -838,11 +838,11 @@
         "ma3c-deriv-book-andringskvoter"
       ],
       "coverage": "Startfråga kopplar till Repetition inför gruppkoll. Jafla-kort: Ändringskvot och enhet; Sekantens lutning; Ändringskvot med h; Tolka ändringskvot; Bokarbete – andringskvoter. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "mato1c/kapitel-2/deriveringsregler/index.html": {
       "kind": "content",
-      "sourceDigest": "752d0ab5a52f10ebd43e13e6d690b0eeebd2ff920fba31a0b598989fa3f27ecb",
+      "sourceDigest": "b587ea5b08f6da1016b4fbc68c569e62ba0087af87a1fcfb6f3285120b2649b9",
       "cardIds": [
         "ma3c-deriv-book-deriveringsregler",
         "ma3c-deriv-deriveringsregler-1",
@@ -852,7 +852,7 @@
         "ma3c-deriv-deriveringsregler-5"
       ],
       "coverage": "Startfråga kopplar till Derivatans definition. Jafla-kort: Bokarbete – deriveringsregler; Potensregeln och konstant faktor; Härledning av derivatan av kx²; Tangentens ekvation: punkt, lutning, ekvation; Höjd, hastighet och vändpunkt; Hastighet vid landning. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "fy1/kapitel-5/rorelsemangd-och-impuls/index.html": {
       "kind": "content",
@@ -895,12 +895,12 @@
     },
     "ma4/kapitel-2/asymptoter/index.html": {
       "kind": "content",
-      "sourceDigest": "3bc791af2ee957b5161870e192aa0100bd5ea4ee8ff2f8204cffd5aafdc68e13",
+      "sourceDigest": "f4e92f6965d6af430c77ee55a4aceaa9426f253ad6f48d37ee6a6d6c73e2cd86",
       "cardIds": [
         "ht26-ma4-asymptoter"
       ],
       "coverage": "Startfråga kopplar till Olika typer av grafer och dominerande term. Jafla-kort: Bestäm lodrät och vågrät asymptot. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html": {
       "kind": "technical-only",
@@ -923,7 +923,7 @@
     },
     "fy1/kapitel-7/laboration-specifik-varmekapacitet/index.html": {
       "kind": "content",
-      "sourceDigest": "8e04c335af06c3af5e275d7c00c2d19bc68527a9888a59c7ba9ad43ecd9f343d",
+      "sourceDigest": "26c76e5a3c46d8b79bdfc68a53dc072a7b9c0b58ff4da62d7f947c40b4c31fb3",
       "cardIds": [
         "fy1-thermal-calorimetry-derive",
         "fy1-thermal-calorimetry-errors",
@@ -932,20 +932,20 @@
         "ht26-fy1-varmekapacitet"
       ],
       "coverage": "Startfråga kopplar till Smälta och stelna. Jafla-kort: Bestäm värmekapacitet från temperaturgrafens lutning. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning.\n2026-12-21: Startåterblicken förtydligad efter MathML-kontrollen; energi vid temperaturändring och fasövergång beskrivs åtskilt utan råformel."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning.\n2026-12-21: Startåterblicken förtydligad efter MathML-kontrollen; energi vid temperaturändring och fasövergång beskrivs åtskilt utan råformel. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "fy2/kapitel-2/vagor-aterblick/index.html": {
       "kind": "content",
-      "sourceDigest": "47af58461f31ca8e69723499a92101f3a988d9eed35c49e1adadca758f6f40f0",
+      "sourceDigest": "c34ca60320ce73e363c4df94352472254ffd912cda963e491a40e7b515fd1040",
       "cardIds": [
         "fy2-k2-vagor-aterkoppling"
       ],
-      "note": "Repetitionslektionen och kortet granskades mot lärarens problemlösningsunderlag, våg-PDF:er och aktuella Gy25 uppgifter.",
+      "note": "Repetitionslektionen och kortet granskades mot lärarens problemlösningsunderlag, våg-PDF:er och aktuella Gy25 uppgifter. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade.",
       "coverage": "Täcker metodkopplingen mellan v=fλ, brytning, vägskillnad och interferens samt uppgift 240–242 och 244–247. Inga provfrågor eller provavgränsningar återges."
     },
     "fy1/kapitel-6/extra-tryck-och-gaser/index.html": {
       "kind": "content",
-      "sourceDigest": "ac547da5c17eee77f91216fee7dc6ec4da999b46e3f98a0248299b5384fd0b59",
+      "sourceDigest": "2bd28f2947efe5516a34834084bd5179f016d9ee1dec22a69666554153425c02",
       "cardIds": [
         "fy1-thermal-pressure-extra-book",
         "fy1-thermal-pressure-gas-link",
@@ -954,11 +954,11 @@
         "ht26-fy1-extra-tryck"
       ],
       "coverage": "Startfråga kopplar till Ideala gaslagen. Jafla-kort: Läs tryckgrafen och skilj på tryckslag. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "mato1c/kapitel-1/forkorta-rationella-uttryck/index.html": {
       "kind": "content",
-      "sourceDigest": "b4a9bbdb681bf6dea036027c12c4e9c9b4c0e0f9431484290703b70b36d0bd4c",
+      "sourceDigest": "2a29aa7002c5cba72a09cbf3c243b34d567b20fca72f79c6d16597f8ae0ce390",
       "cardIds": [
         "ma3c-algebra-cancel",
         "ma3c-algebra-cancel-book",
@@ -967,11 +967,11 @@
         "ma3c-algebra-extend"
       ],
       "coverage": "Startfråga kopplar till Rationella uttryck. Jafla-kort: Förkorta gemensamma faktorer, inte termer; Bokarbete: förkorta rationella uttryck; Konjugatregel och minustecken vid förkortning; Förkorta efter faktorisering med rötter; Förläng täljare och nämnare. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "fy1/kapitel-6/arkimedes-princip/index.html": {
       "kind": "content",
-      "sourceDigest": "ffee4060a9c8e8609a3c143999067b29067667f1fedda2d3102d8bb3321fa7b7",
+      "sourceDigest": "27d1c1d7e0c4e062cbf9c02594909c9ad1a0da132fffab5afc90f6aaf6854989",
       "cardIds": [
         "fy1-thermal-buoyancy-book",
         "fy1-thermal-buoyancy-demo",
@@ -981,16 +981,16 @@
         "ht26-fy1-arkimedes"
       ],
       "coverage": "Startfråga kopplar till Tryck. Jafla-kort: Lyftkraft från undanträngd vätska. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/index.html": {
       "kind": "content",
-      "sourceDigest": "566f53142838ed0fc5508b93fe01bf87047c52e4c81b2a5b4f23b7899e890ec9",
+      "sourceDigest": "6d8544b79f328217a4a773540e77633cdea2d093fb5fb6c764e8bbcc01a5aaaa",
       "cardIds": [
         "ht26-ma4-skissa-derivata"
       ],
       "coverage": "Startfråga kopplar till Asymptoter. Jafla-kort: Bygg en grafskiss från asymptoter och derivator. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "fy2/kapitel-3/avslutning-elektromagnetism/index.html": {
       "kind": "technical-only",
@@ -1005,12 +1005,12 @@
     },
     "ma4/kapitel-4/konjugat-och-absolutbelopp/index.html": {
       "kind": "content",
-      "sourceDigest": "4be5e16219d94ae1e4111857ecb5fa1e5f4268cd7557b12847ad35f3688f8cb9",
+      "sourceDigest": "dcdddc57bc03c4e958e1d5add1fd405b24b6dd36403308c33dff0833787659a3",
       "cardIds": [
         "complex"
       ],
       "coverage": "Startfråga kopplar till Komplexa tal och den imaginära enheten i. Jafla-kort: Konjugat och absolutbelopp. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "fy2/kapitel-4/compton-parbildning-annihilation/index.html": {
       "kind": "content",
@@ -1097,12 +1097,12 @@
     },
     "ma4/kapitel-3/arean-mellan-tva-kurvor/index.html": {
       "kind": "content",
-      "sourceDigest": "556d8fa3b9e094cf6a79cd1143c9364b4bf40c095a72319bd379292449fdc815",
+      "sourceDigest": "938d172245950480f2ae27694e428a99fc5d935c1ac7662f2612b8ba00447388",
       "cardIds": [
         "ht26-ma4-area-between"
       ],
       "coverage": "Startfråga kopplar till Area under x-axeln. Jafla-kort: Beräkna arean mellan två kurvor. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "fy1/kapitel-9/medicinska-metoder/index.html": {
       "kind": "technical-only",
@@ -1120,7 +1120,7 @@
     },
     "fy1/kapitel-7/smalta-och-stelna/index.html": {
       "kind": "content",
-      "sourceDigest": "6124604ef03666755e757fbab2bf37fe7e64be58324727e0e949f034f8446811",
+      "sourceDigest": "1fa14d4773327a981baa2ba7e4f729d9abf852e412f80defb371635ed7d9cfaa",
       "cardIds": [
         "fy1-thermal-phase-balance",
         "fy1-thermal-phase-book",
@@ -1130,20 +1130,20 @@
         "ht26-fy1-smalta-stelna"
       ],
       "coverage": "Startfråga kopplar till Värme och temperatur 1. Jafla-kort: Följ energin när is smälter i saft. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning.\n2026-12-21: Startåterblicken förtydligad efter MathML-kontrollen; energi vid temperaturändring och fasövergång beskrivs åtskilt utan råformel."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning.\n2026-12-21: Startåterblicken förtydligad efter MathML-kontrollen; energi vid temperaturändring och fasövergång beskrivs åtskilt utan råformel. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "ma4/kapitel-3/area-under-x-axeln/index.html": {
       "kind": "content",
-      "sourceDigest": "97c2ff8a93d68b5cf89ac51a46477ab98ab12f92613af047f892fed03e4c2b89",
+      "sourceDigest": "1dd88a38ccb76c1b7682dac565fcc55909294474225d9451571332a106dda5b3",
       "cardIds": [
         "ht26-ma4-area-under"
       ],
       "coverage": "Startfråga kopplar till Integralberäkningar. Jafla-kort: Skilj integralsumma från geometrisk area. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "mato1c/kapitel-1/gransvarde/index.html": {
       "kind": "content",
-      "sourceDigest": "e0818f35989162e157c9fa0628be469687e3023fa523498c197ba8131f7083d9",
+      "sourceDigest": "0db86eb516cd5cf7e97e7e01c497b8e0d302da2bd2141e2d513c148a189789ad",
       "cardIds": [
         "ma3c-algebra-limit-book",
         "ma3c-algebra-limit-cancel",
@@ -1151,7 +1151,7 @@
         "ma3c-algebra-limit-infinity"
       ],
       "coverage": "Startfråga kopplar till Tangent, sekant och gränsvärde. Jafla-kort: Bokarbete: gränsvärde; Gränsvärde: förkorta före insättning; Tvåsidigt gränsvärde; Gränsvärde vid oändligheten. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "ma5/kapitel-1/introduktion/index.html": {
       "kind": "technical-only",
@@ -1183,7 +1183,7 @@
     },
     "mato1c/kapitel-1/tangent-och-sekant/index.html": {
       "kind": "content",
-      "sourceDigest": "0282831df1c64b758ff1b80a6cdcf1cd6f8b9369948b7283f88a5fc4e71555ea",
+      "sourceDigest": "d5c4ed2019b76d80297439bdaf3dbda9cdc58ff364b1094536c39623dab333fe",
       "cardIds": [
         "ma3c-algebra-difference-h",
         "ma3c-algebra-secant",
@@ -1191,17 +1191,20 @@
         "ma3c-algebra-tangent-equation"
       ],
       "coverage": "Startfråga kopplar till Multiplicera och dividera rationella uttryck. Jafla-kort: Differenskvot med h; Tangent, sekant och medellutning; Bokarbete: tangent och sekant; Tangentens ekvation via parallell linje. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "ma4/kapitel-4/polar-multiplikation-division/index.html": {
-      "kind": "technical-only",
-      "sourceDigest": "0744ccdf0585714c7afa9306f62511a5c050c5a6a8292c431b97578825c77714",
-      "cardIds": [],
-      "note": "Endast mobil CSS justerad på egen-arbete-bilden: innehållet får använda tillgänglig bredd utan att krympa MathML under 480 px. Lektionens text, matematik, exempel och ordningsföljd är oförändrade."
+      "kind": "content",
+      "sourceDigest": "9636ba9cfd1cf7da1c4d2f7d5ffc0f5a73d3f38e1542817e5dffad2d45971584",
+      "cardIds": [
+        "ht26-ma4-polar-produkt-kvot"
+      ],
+      "note": "Endast mobil CSS justerad på egen-arbete-bilden: innehållet får använda tillgänglig bredd utan att krympa MathML under 480 px. Lektionens text, matematik, exempel och ordningsföljd är oförändrade. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade.",
+      "coverage": "Befintliga Jafla-kort bevarade; avgränsad startbryggegranskning."
     },
     "fy1/kapitel-6/ideala-gaslagen/index.html": {
       "kind": "content",
-      "sourceDigest": "75a915404c43667ca8a97fae29da18826a07fe2e70bf2d88d4fcc7405f45180f",
+      "sourceDigest": "9347b62cc51167a4c21b20e4d70bd4ca2da4dcb4ca11104dcb7dbcd61921246d",
       "cardIds": [
         "fy1-thermal-gas-book",
         "fy1-thermal-gas-boyle",
@@ -1212,7 +1215,7 @@
         "ht26-fy1-idealgas"
       ],
       "coverage": "Startfråga kopplar till Arkimedes princip. Jafla-kort: Använd ideala gaslagen med rätt tryck och temperatur. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "fy1/kapitel-5/extra-vinschens-effekt/index.html": {
       "kind": "content",
@@ -1256,7 +1259,7 @@
     },
     "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html": {
       "kind": "content",
-      "sourceDigest": "5524fc658524b173328863685960002b55a69c5c5a560d2e5ac64542107e00ac",
+      "sourceDigest": "44a2fed1e84a192b33e219beed1fe77421dff2efc803d976558dcd10f57ddba6",
       "cardIds": [
         "ma3c-deriv-book-exponentialfunktioner-och-logaritmer",
         "ma3c-deriv-exponentialfunktioner-och-logaritmer-1",
@@ -1267,7 +1270,7 @@
         "ma3c-deriv-exponentialfunktioner-och-logaritmer-6"
       ],
       "coverage": "Startfråga kopplar till Tangenter och derivata. Jafla-kort: Bokarbete – exponentialfunktioner och logaritmer; Derivata med bas e; Naturlig logaritm; Logaritmlagar; Skriv a upphöjt till x med bas e; Härled exponentialfunktionens derivata med annan bas; Lös exponentialekvation med annan bas. Källomfånget är den publicerade webblektionen och dess lokala resurser; hela K01–K26-granskningen eller externa original ingår inte.",
-      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning."
+      "note": "PR #610: Jafla-kort och startkoppling versionsbundna till publicerad webblektion. Kontrollen avser lektionsstöd och vägvisning; ingen full PDF-/filmattest, lärarsignering eller slutlig livegranskning. 2026-12-22 K05/K09 HT-brygga: routeposten jämförd eller granskad mot aktuell startbrygga; övriga K-punkter är inte nyattesterade."
     },
     "fy2/kapitel-2/vagrorelser-och-staende-vag-i-strang/index.html": {
       "kind": "content",
@@ -1333,6 +1336,506 @@
         "ma3c-trig-sinussatsen-proof",
         "ma3c-trig-sinussatsen-side"
       ]
+    },
+    "fy1/kapitel-8/coulombs-lag/index.html": {
+      "sourceDigest": "de9dbc7877ead96271b454c8ea13a3c9854bdc9ef6ca03dd24c1fbd259b30c30",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "fy1-electric-charge",
+        "fy1-electric-coulomb-book",
+        "fy1-electric-coulomb-law",
+        "fy1-electric-coulomb-proton",
+        "fy1-electric-electron-number",
+        "fy1-electric-electroscope"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för fy1/kapitel-8/coulombs-lag: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "fy1/kapitel-8/effekt/index.html": {
+      "sourceDigest": "d0f5e358cd6092b89b2aacfc1de860b658d054f79e1bb38f5604596fbfea5aa2",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "fy1-electric-electric-power-book",
+        "fy1-electric-internal-heat",
+        "fy1-electric-internal-resistance",
+        "fy1-electric-power-derive",
+        "fy1-electric-power-energy",
+        "fy1-electric-power-load"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för fy1/kapitel-8/effekt: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "fy1/kapitel-8/elektriska-falt/index.html": {
+      "sourceDigest": "e082564ffdd15406343713e307690889e68aa4b40c9c5bf305e96450203558d4",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "fy1-electric-faraday",
+        "fy1-electric-field-book",
+        "fy1-electric-field-definition",
+        "fy1-electric-field-electron-acceleration",
+        "fy1-electric-field-electron-energy",
+        "fy1-electric-field-force",
+        "fy1-electric-field-plates",
+        "fy1-electric-field-superposition"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för fy1/kapitel-8/elektriska-falt: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "fy1/kapitel-8/elektriska-kretsar/index.html": {
+      "sourceDigest": "6f16955ec1ec839830f3cd16e2cfcbee3e141ff9dbec7bf1f64c640bdec8db8a",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "fy1-electric-circuit-support",
+        "fy1-electric-circuits-book",
+        "fy1-electric-current-charge-energy",
+        "fy1-electric-current-voltage",
+        "fy1-electric-kirchhoff-node",
+        "fy1-electric-wire-example",
+        "fy1-electric-wire-resistance"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för fy1/kapitel-8/elektriska-kretsar: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "fy1/kapitel-8/potential/index.html": {
+      "sourceDigest": "221954c76e36c35e93fa7a9f176ceedf3d14f308481abcfb3249b382a47f5e7b",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "fy1-electric-potential-book",
+        "fy1-electric-potential-difference",
+        "fy1-electric-potential-field",
+        "fy1-electric-potential-node",
+        "fy1-electric-potential-reference",
+        "fy1-electric-potential-two-battery",
+        "fy1-electric-potential-walk"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för fy1/kapitel-8/potential: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "fy1/kapitel-8/serie-parallell/index.html": {
+      "sourceDigest": "ad09552520f55ceb4520a8bc62763927f3b627dcd0a82042379e467ae49e5546",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "fy1-electric-battery-series-parallel",
+        "fy1-electric-meter",
+        "fy1-electric-mixed-circuit",
+        "fy1-electric-parallel",
+        "fy1-electric-parallel-derive",
+        "fy1-electric-series",
+        "fy1-electric-series-book"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för fy1/kapitel-8/serie-parallell: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "fy1/kapitel-9/elektromagnetisk-stralning/index.html": {
+      "sourceDigest": "11bcf139dbc629238eedef3b20be4ce1e0db06a21fffe6bba7d026b974cef2aa",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "fy1-nuclear-em-book",
+        "fy1-nuclear-ev",
+        "fy1-nuclear-frequency",
+        "fy1-nuclear-ionizing",
+        "fy1-nuclear-photon-energy",
+        "fy1-nuclear-uv-method",
+        "fy1-nuclear-wave-history",
+        "fy1-nuclear-wave-photon"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för fy1/kapitel-9/elektromagnetisk-stralning: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "fy1/kapitel-9/isotoper-och-nuklider/index.html": {
+      "sourceDigest": "6376a58f178f141b854baee68c890667955928aeaa129befe573357fa3e7a5e5",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "fy1-nuclear-gamma-calc",
+        "fy1-nuclear-gamma-derivation",
+        "fy1-nuclear-gamma-fingerprint",
+        "fy1-nuclear-isotope-book",
+        "fy1-nuclear-isotope-tracing",
+        "fy1-nuclear-levels",
+        "fy1-nuclear-nucleus",
+        "fy1-nuclear-nuclide"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för fy1/kapitel-9/isotoper-och-nuklider: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "fy1/kapitel-9/standardmodellen/index.html": {
+      "sourceDigest": "0f01313a8dd437f21bdce12f021cbdefc4e90a2aa5d7afaac4364eb386e4743a",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "fy1-nuclear-forces",
+        "fy1-nuclear-higgs",
+        "fy1-nuclear-mass-energy",
+        "fy1-nuclear-matter",
+        "fy1-nuclear-quarks",
+        "fy1-nuclear-standard-book"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för fy1/kapitel-9/standardmodellen: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "fy2/kapitel-3/elektriska-falt/index.html": {
+      "sourceDigest": "fd27a402a3bcf6580d8af3ce39b410c385b7233a6329aa0caa6eb49a4b6f2a78",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "fy2-edeflect",
+        "fy2-eenergy",
+        "fy2-efield-book",
+        "fy2-eforce",
+        "fy2-eproportion"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för fy2/kapitel-3/elektriska-falt: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "fy2/kapitel-3/jordens-magnetfalt/index.html": {
+      "sourceDigest": "12d63b212ce9904eda9c476da8b91541a1132def09b481eab6264394e0d5f9fd",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "fy2-compass",
+        "fy2-earth",
+        "fy2-earth-book",
+        "fy2-earth-component",
+        "fy2-earth-inverse"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för fy2/kapitel-3/jordens-magnetfalt: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "fy2/kapitel-3/laddade-partiklar/index.html": {
+      "sourceDigest": "fb288c5e44279d41aa30219f3daa432a422af020904eeb05f257ca2d0e771881",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "fy2-lorentz-hand",
+        "fy2-lorentz-size",
+        "fy2-particle-book",
+        "fy2-radius",
+        "fy2-wireforce"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för fy2/kapitel-3/laddade-partiklar: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "fy2/kapitel-3/magnetism/index.html": {
+      "sourceDigest": "ade04d7eaeb2cfbdfd80ad90fd30dfc676cc5e258b57635bbdff361d1326883e",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "fy2-domains",
+        "fy2-flux",
+        "fy2-fluxcalc",
+        "fy2-mag-book",
+        "fy2-materials"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för fy2/kapitel-3/magnetism: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "fy2/kapitel-3/raknestuga-kraft-jordfalt/index.html": {
+      "sourceDigest": "ded532c42bfa21bfbe9ca259568e6378d09750931ca737f706b36d9badb883cc",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "fy2-review-magnetic"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för fy2/kapitel-3/raknestuga-kraft-jordfalt: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "fy2/kapitel-3/spolar-och-solenoider/index.html": {
+      "sourceDigest": "068bb31d3cfc2916c6febffcde75be3a1bc4a2ecadacc8046c640dd6d9f4aeba",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "fy2-coil-book",
+        "fy2-coil-hand",
+        "fy2-coil-model",
+        "fy2-permeability"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för fy2/kapitel-3/spolar-och-solenoider: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "fy2/kapitel-3/strom-ger-magnetfalt/index.html": {
+      "sourceDigest": "5969c7d421076e1c02700ed5988e6d5a10dcbbc11c644b1b490c9f348598dd14",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "fy2-wire-calc",
+        "fy2-wire-hand",
+        "fy2-wire-law"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för fy2/kapitel-3/strom-ger-magnetfalt: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "ma4/kapitel-4/andragradsekvationer/index.html": {
+      "sourceDigest": "c6a8fd6d7cb0c3b3d1bb93e00ea07d7be0696c6e60cf0a6b568ebe54799eb806",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "ht26-ma4-komplex-andragrad"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för ma4/kapitel-4/andragradsekvationer: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "ma4/kapitel-4/de-moivre/index.html": {
+      "sourceDigest": "43d734ef792f0ac35fb2a9978b4057c8f9df49c8dd0352ef612b119118e1a399",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "ht26-ma4-de-moivre-potens"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för ma4/kapitel-4/de-moivre: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "ma4/kapitel-4/ekvationen-zn-a/index.html": {
+      "sourceDigest": "ee2c27253ce8875c5924b960c27711cf2f7807e1cf5acb03195b1bc4253b3fd0",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "ht26-ma4-alla-potensrötter"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för ma4/kapitel-4/ekvationen-zn-a: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "ma4/kapitel-4/eulers-formel/index.html": {
+      "sourceDigest": "274ccb43b105d7b6484a13bcb098f4a5b6d6b27b7a6b6db21b387f16ad3665a3",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "ht26-ma4-euler-form"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för ma4/kapitel-4/eulers-formel: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "ma4/kapitel-4/faktorsatsen/index.html": {
+      "sourceDigest": "7ab9f84809ba5dbe5af185e853eddf017a31fd62d72043361bdcbfe4c396343a",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "ht26-ma4-faktorsats-rest"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för ma4/kapitel-4/faktorsatsen: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "ma4/kapitel-4/hogre-grad/index.html": {
+      "sourceDigest": "d0ade93a010b9591aaddbbcd2ac409e025fce5f7d691b57d398d8a1eceffaad8",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "ht26-ma4-hogre-grad-alla-rotter"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för ma4/kapitel-4/hogre-grad: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "ma4/kapitel-4/multiplicera-dividera-med-i/index.html": {
+      "sourceDigest": "4680f8e598468ec20b6c9a1bf5827f5872d460fb0d95de42d8207c348a302653",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "ht26-ma4-rotation-med-i"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för ma4/kapitel-4/multiplicera-dividera-med-i: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "ma4/kapitel-4/polynomdivision/index.html": {
+      "sourceDigest": "46c69d105dc71fef4799941067e3117fb657dba9eaece7387c73ef9ce26da64c",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "ht26-ma4-polynomdivision"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för ma4/kapitel-4/polynomdivision: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "mato1c/kapitel-3/andraderivatan/index.html": {
+      "sourceDigest": "af320c6be26e347ecdd5df9efb0e9df8cb741a9b785040b2d6c01bffef7912da",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "ma3c-extrema-andraderivatan-book",
+        "ma3c-extrema-andraderivatan-definition",
+        "ma3c-extrema-andraderivatan-examples"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för mato1c/kapitel-3/andraderivatan: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "mato1c/kapitel-3/andraderivatans-roll-for-grafen/index.html": {
+      "sourceDigest": "692ff1e5721136fa6f36cb17f9ce057e78fd261caac7cd247a12f5c3f800dadd",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "ma3c-extrema-andraderivatans-roll-for-grafen-book",
+        "ma3c-extrema-andraderivatans-roll-for-grafen-classify",
+        "ma3c-extrema-andraderivatans-roll-for-grafen-inflection",
+        "ma3c-extrema-andraderivatans-roll-for-grafen-test"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för mato1c/kapitel-3/andraderivatans-roll-for-grafen: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "mato1c/kapitel-3/blandade-problem/index.html": {
+      "sourceDigest": "6fc2d724389bbda6c3db87536cf4279c12e08a60b266c7909918962fc86f2152",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "ma3c-extrema-blandade-problem-book",
+        "ma3c-extrema-blandade-problem-parameter",
+        "ma3c-extrema-blandade-problem-rate"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för mato1c/kapitel-3/blandade-problem: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "mato1c/kapitel-3/deriverbarhet/index.html": {
+      "sourceDigest": "b32f54a925aa3db95ee65dd99e65d615f87ef628581ac91f59323a635fb5b1eb",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "ma3c-extrema-deriverbarhet-book",
+        "ma3c-extrema-deriverbarhet-corner",
+        "ma3c-extrema-deriverbarhet-join",
+        "ma3c-extrema-deriverbarhet-one-sided"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för mato1c/kapitel-3/deriverbarhet: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "mato1c/kapitel-3/extrempunkter-och-terrasspunkter/index.html": {
+      "sourceDigest": "2dc5ce1cd9301c25e1052cf459fe055e24497efb1f17deabf7741b5eb01bb01f",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "ma3c-extrema-extrempunkter-och-terrasspunkter-book",
+        "ma3c-extrema-extrempunkter-och-terrasspunkter-example",
+        "ma3c-extrema-extrempunkter-och-terrasspunkter-types"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för mato1c/kapitel-3/extrempunkter-och-terrasspunkter: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "mato1c/kapitel-3/extremvardesproblem-polynomfunktioner/index.html": {
+      "sourceDigest": "a4ce9da143088f56961db82018f2cc6987845c4458729716082db5395602abe8",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "ma3c-extrema-extremvardesproblem-polynomfunktioner-book",
+        "ma3c-extrema-extremvardesproblem-polynomfunktioner-model"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för mato1c/kapitel-3/extremvardesproblem-polynomfunktioner: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/index.html": {
+      "sourceDigest": "a044819c6a655894595b19d6249a86045716467ce661750900bc56eeec66c103",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "ma3c-extrema-funktionens-graf-och-derivatornas-grafer-book",
+        "ma3c-extrema-funktionens-graf-och-derivatornas-grafer-constant",
+        "ma3c-extrema-funktionens-graf-och-derivatornas-grafer-from-derivative",
+        "ma3c-extrema-funktionens-graf-och-derivatornas-grafer-graphs"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html": {
+      "sourceDigest": "4d48c339e27d963868ca2654379e31802e7207ed77250614636cebd3f853629a",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "integral-area",
+        "integral-area-recap",
+        "integral-constant-cancel",
+        "integral-two-curves-book",
+        "integral-two-curves-practice"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för mato1c/kapitel-3/integralberakning-med-primitiv-funktion: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "mato1c/kapitel-3/integraler-och-area/index.html": {
+      "sourceDigest": "ee7a1e7d35135f1c539114c2ca6563880168d2405f93301c6c8efbe52f2771d5",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "integral-basic-book",
+        "integral-basic-chain",
+        "integral-geometric-check",
+        "integral-moving-bound",
+        "integral-notation",
+        "integral-practice-chain",
+        "integral-proof",
+        "integral-rectangles-approx",
+        "integral-velocity-model"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för mato1c/kapitel-3/integraler-och-area: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "mato1c/kapitel-3/mer-om-integraler/index.html": {
+      "sourceDigest": "6faca07c33f37892df9dc26a0341040a8aa4cfb41b2272fdf2120ff3cacbe683",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "signed-integral-between",
+        "signed-integral-between-chain",
+        "signed-integral-book",
+        "signed-integral-both",
+        "signed-integral-extra",
+        "signed-integral-geometry",
+        "signed-integral-method",
+        "signed-integral-negative",
+        "signed-integral-zero"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för mato1c/kapitel-3/mer-om-integraler: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "mato1c/kapitel-3/modellering-och-fler-extremvardesproblem/index.html": {
+      "sourceDigest": "591132ca9fde4eba7e5420c0b1583e0fb5338a85c738a667a4130afabeef4e72",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "ma3c-extrema-modellering-och-fler-extremvardesproblem-book",
+        "ma3c-extrema-modellering-och-fler-extremvardesproblem-model-order",
+        "ma3c-extrema-modellering-och-fler-extremvardesproblem-rational"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för mato1c/kapitel-3/modellering-och-fler-extremvardesproblem: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "mato1c/kapitel-3/primitiva-funktioner-med-villkor/index.html": {
+      "sourceDigest": "16abc85cb582a8819f214d308b36a1229f76c87785b5d0c4bce0993c4fca37e4",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "condition-book",
+        "condition-definition",
+        "condition-graph",
+        "condition-parameter",
+        "condition-worked"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för mato1c/kapitel-3/primitiva-funktioner-med-villkor: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "mato1c/kapitel-3/primitiva-funktioner/index.html": {
+      "sourceDigest": "529aa05cee24483c658db7a1eb2ae6444900feb4f664409e1049f4b32b832b4d",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "primitive-book",
+        "primitive-combined",
+        "primitive-definition",
+        "primitive-exp",
+        "primitive-fraction",
+        "primitive-graph",
+        "primitive-parameter",
+        "primitive-power",
+        "primitive-practice"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för mato1c/kapitel-3/primitiva-funktioner: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "mato1c/kapitel-3/storsta-och-minsta-varde/index.html": {
+      "sourceDigest": "2e31da1532e7e60fb8f318a33396bc69a0a1abbf5a52ef9e3fa95392041f5608",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "ma3c-extrema-storsta-och-minsta-varde-book",
+        "ma3c-extrema-storsta-och-minsta-varde-endpoints",
+        "ma3c-extrema-storsta-och-minsta-varde-method"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för mato1c/kapitel-3/storsta-och-minsta-varde: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "mato1c/kapitel-3/tillampningar-av-integraler/index.html": {
+      "sourceDigest": "d89e95c16052aa88e7b232234cfdee0cc8d89fa6a1e77a106075bcbf6c331c12",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "integral-acceleration",
+        "integral-bokarbete",
+        "integral-boll",
+        "integral-digital",
+        "integral-energi",
+        "integral-enhet",
+        "integral-fundamental",
+        "integral-rektanglar",
+        "integral-start",
+        "integral-startfraga",
+        "integral-tolka",
+        "integral-vatten"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för mato1c/kapitel-3/tillampningar-av-integraler: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
+    },
+    "mato1c/kapitel-3/vaxande-och-avtagande/index.html": {
+      "sourceDigest": "84b78b07a848cf89b3109bcb652ac123cec6246c05c04dc5633f08f5e55d6e56",
+      "kind": "content",
+      "note": "2026-12-22 K05/K09 HT-brygga granskad: föregående-lektionskoppling, startfråga, dold återblick och läsbar prosa kontrollerade. Jafla-kortens källbindning finns kvar; detta är inte full attest av övriga K01–K26.",
+      "cardIds": [
+        "ma3c-extrema-vaxande-och-avtagande-book",
+        "ma3c-extrema-vaxande-och-avtagande-sign",
+        "ma3c-extrema-vaxande-och-avtagande-table"
+      ],
+      "coverage": "K05/Jafla-påverkansgranskning för mato1c/kapitel-3/vaxande-och-avtagande: den nya startfrågan och återblicken kopplas till befintlig webblektion; korten är källbundna till dess HTML. K01–K26 i övrigt är inte nyattesterade."
     }
   },
   "shared": {
@@ -1577,98 +2080,184 @@
     },
     "gemensamt/start-brygga-ht.js": {
       "kind": "content",
-      "sourceDigest": "e28783ae8c0bf63a522a8bf0c2b12f4ed44d8abd6d859e31d988b31bbe7ac9f4",
+      "sourceDigest": "31a252243d72b703fc065c922698792c09e3b945635ef82205ba5a831a48c88a",
       "affectedLessons": [
-        "mato1c/kapitel-1/funktioner/index.html",
-        "mato1c/kapitel-1/polynomfunktioner/index.html",
-        "mato1c/kapitel-1/rationella-uttryck/index.html",
-        "mato1c/kapitel-1/forkorta-rationella-uttryck/index.html",
-        "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html",
-        "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html",
-        "mato1c/kapitel-1/tangent-och-sekant/index.html",
-        "mato1c/kapitel-1/gransvarde/index.html",
-        "mato1c/kapitel-1/kontinuerliga-funktioner/index.html",
-        "mato1c/kapitel-2/andringskvoter/index.html",
-        "mato1c/kapitel-2/begreppet-derivata/index.html",
-        "mato1c/kapitel-2/numerisk-derivering/index.html",
-        "mato1c/kapitel-2/derivatans-definition/index.html",
-        "mato1c/kapitel-2/deriveringsregler/index.html",
-        "mato1c/kapitel-2/mer-om-polynom/index.html",
-        "mato1c/kapitel-2/potensfunktioner/index.html",
-        "mato1c/kapitel-2/tangenter-och-derivata/index.html",
-        "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
-        "mato1c/kapitel-2/tillampningar/index.html",
-        "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/index.html",
-        "ma4/kapitel-2/asymptoter/index.html",
-        "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/index.html",
-        "ma4/kapitel-3/primitiva-funktioner/index.html",
-        "ma4/kapitel-3/area-under-x-axeln/index.html",
-        "ma4/kapitel-3/integralberakningar/index.html",
-        "ma4/kapitel-3/arean-mellan-tva-kurvor/index.html",
-        "ma4/kapitel-3/integraler-och-storheter/index.html",
-        "ma4/kapitel-3/sannolikhetsfordelning/index.html",
-        "ma4/kapitel-3/rotationsvolymer/index.html",
-        "ma4/kapitel-4/komplexa-tal-och-i/index.html",
-        "ma4/kapitel-4/konjugat-och-absolutbelopp/index.html",
-        "ma4/kapitel-4/komplexa-tal-som-vektorer/index.html",
-        "ma4/kapitel-4/multiplikation-division-komplexa/index.html",
-        "ma4/kapitel-4/polar-form/index.html",
         "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/index.html",
         "fy1/kapitel-6/arkimedes-princip/index.html",
-        "fy1/kapitel-6/ideala-gaslagen/index.html",
         "fy1/kapitel-6/extra-tryck-och-gaser/index.html",
+        "fy1/kapitel-6/ideala-gaslagen/index.html",
         "fy1/kapitel-6/tryck/index.html",
         "fy1/kapitel-7/laboration-specifik-varmekapacitet/index.html",
+        "fy1/kapitel-7/repetition-tryck-och-varme/index.html",
         "fy1/kapitel-7/smalta-och-stelna/index.html",
         "fy1/kapitel-7/uppgifter-och-labbrapport/index.html",
-        "fy1/kapitel-7/repetition-tryck-och-varme/index.html"
+        "fy1/kapitel-8/coulombs-lag/index.html",
+        "fy1/kapitel-8/effekt/index.html",
+        "fy1/kapitel-8/elektriska-falt/index.html",
+        "fy1/kapitel-8/elektriska-kretsar/index.html",
+        "fy1/kapitel-8/potential/index.html",
+        "fy1/kapitel-8/serie-parallell/index.html",
+        "fy1/kapitel-9/elektromagnetisk-stralning/index.html",
+        "fy1/kapitel-9/isotoper-och-nuklider/index.html",
+        "fy1/kapitel-9/karnreaktioner/index.html",
+        "fy1/kapitel-9/standardmodellen/index.html",
+        "fy2/kapitel-2/vagor-aterblick/index.html",
+        "fy2/kapitel-3/elektriska-falt/index.html",
+        "fy2/kapitel-3/jordens-magnetfalt/index.html",
+        "fy2/kapitel-3/laddade-partiklar/index.html",
+        "fy2/kapitel-3/magnetism/index.html",
+        "fy2/kapitel-3/raknestuga-kraft-jordfalt/index.html",
+        "fy2/kapitel-3/spolar-och-solenoider/index.html",
+        "fy2/kapitel-3/strom-ger-magnetfalt/index.html",
+        "ma4/kapitel-2/asymptoter/index.html",
+        "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/index.html",
+        "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/index.html",
+        "ma4/kapitel-3/area-under-x-axeln/index.html",
+        "ma4/kapitel-3/arean-mellan-tva-kurvor/index.html",
+        "ma4/kapitel-3/integralberakningar/index.html",
+        "ma4/kapitel-3/integraler-och-storheter/index.html",
+        "ma4/kapitel-3/primitiva-funktioner/index.html",
+        "ma4/kapitel-3/rotationsvolymer/index.html",
+        "ma4/kapitel-3/sannolikhetsfordelning/index.html",
+        "ma4/kapitel-4/andragradsekvationer/index.html",
+        "ma4/kapitel-4/de-moivre/index.html",
+        "ma4/kapitel-4/ekvationen-zn-a/index.html",
+        "ma4/kapitel-4/eulers-formel/index.html",
+        "ma4/kapitel-4/faktorsatsen/index.html",
+        "ma4/kapitel-4/hogre-grad/index.html",
+        "ma4/kapitel-4/komplexa-tal-och-i/index.html",
+        "ma4/kapitel-4/komplexa-tal-som-vektorer/index.html",
+        "ma4/kapitel-4/konjugat-och-absolutbelopp/index.html",
+        "ma4/kapitel-4/multiplicera-dividera-med-i/index.html",
+        "ma4/kapitel-4/multiplikation-division-komplexa/index.html",
+        "ma4/kapitel-4/polar-form/index.html",
+        "ma4/kapitel-4/polar-multiplikation-division/index.html",
+        "ma4/kapitel-4/polynomdivision/index.html",
+        "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html",
+        "mato1c/kapitel-1/forkorta-rationella-uttryck/index.html",
+        "mato1c/kapitel-1/funktioner/index.html",
+        "mato1c/kapitel-1/gransvarde/index.html",
+        "mato1c/kapitel-1/kontinuerliga-funktioner/index.html",
+        "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html",
+        "mato1c/kapitel-1/polynomfunktioner/index.html",
+        "mato1c/kapitel-1/rationella-uttryck/index.html",
+        "mato1c/kapitel-1/tangent-och-sekant/index.html",
+        "mato1c/kapitel-2/andringskvoter/index.html",
+        "mato1c/kapitel-2/begreppet-derivata/index.html",
+        "mato1c/kapitel-2/derivatans-definition/index.html",
+        "mato1c/kapitel-2/deriveringsregler/index.html",
+        "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
+        "mato1c/kapitel-2/mer-om-polynom/index.html",
+        "mato1c/kapitel-2/numerisk-derivering/index.html",
+        "mato1c/kapitel-2/potensfunktioner/index.html",
+        "mato1c/kapitel-2/tangenter-och-derivata/index.html",
+        "mato1c/kapitel-2/tillampningar/index.html",
+        "mato1c/kapitel-3/andraderivatan/index.html",
+        "mato1c/kapitel-3/andraderivatans-roll-for-grafen/index.html",
+        "mato1c/kapitel-3/blandade-problem/index.html",
+        "mato1c/kapitel-3/deriverbarhet/index.html",
+        "mato1c/kapitel-3/extrempunkter-och-terrasspunkter/index.html",
+        "mato1c/kapitel-3/extremvardesproblem-polynomfunktioner/index.html",
+        "mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/index.html",
+        "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html",
+        "mato1c/kapitel-3/integraler-och-area/index.html",
+        "mato1c/kapitel-3/mer-om-integraler/index.html",
+        "mato1c/kapitel-3/modellering-och-fler-extremvardesproblem/index.html",
+        "mato1c/kapitel-3/primitiva-funktioner-med-villkor/index.html",
+        "mato1c/kapitel-3/primitiva-funktioner/index.html",
+        "mato1c/kapitel-3/storsta-och-minsta-varde/index.html",
+        "mato1c/kapitel-3/tillampningar-av-integraler/index.html",
+        "mato1c/kapitel-3/vaxande-och-avtagande/index.html"
       ],
       "reviewedLessons": [
-        "mato1c/kapitel-1/funktioner/index.html",
-        "mato1c/kapitel-1/polynomfunktioner/index.html",
-        "mato1c/kapitel-1/rationella-uttryck/index.html",
-        "mato1c/kapitel-1/forkorta-rationella-uttryck/index.html",
-        "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html",
-        "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html",
-        "mato1c/kapitel-1/tangent-och-sekant/index.html",
-        "mato1c/kapitel-1/gransvarde/index.html",
-        "mato1c/kapitel-1/kontinuerliga-funktioner/index.html",
-        "mato1c/kapitel-2/andringskvoter/index.html",
-        "mato1c/kapitel-2/begreppet-derivata/index.html",
-        "mato1c/kapitel-2/numerisk-derivering/index.html",
-        "mato1c/kapitel-2/derivatans-definition/index.html",
-        "mato1c/kapitel-2/deriveringsregler/index.html",
-        "mato1c/kapitel-2/mer-om-polynom/index.html",
-        "mato1c/kapitel-2/potensfunktioner/index.html",
-        "mato1c/kapitel-2/tangenter-och-derivata/index.html",
-        "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
-        "mato1c/kapitel-2/tillampningar/index.html",
-        "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/index.html",
-        "ma4/kapitel-2/asymptoter/index.html",
-        "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/index.html",
-        "ma4/kapitel-3/primitiva-funktioner/index.html",
-        "ma4/kapitel-3/area-under-x-axeln/index.html",
-        "ma4/kapitel-3/integralberakningar/index.html",
-        "ma4/kapitel-3/arean-mellan-tva-kurvor/index.html",
-        "ma4/kapitel-3/integraler-och-storheter/index.html",
-        "ma4/kapitel-3/sannolikhetsfordelning/index.html",
-        "ma4/kapitel-3/rotationsvolymer/index.html",
-        "ma4/kapitel-4/komplexa-tal-och-i/index.html",
-        "ma4/kapitel-4/konjugat-och-absolutbelopp/index.html",
-        "ma4/kapitel-4/komplexa-tal-som-vektorer/index.html",
-        "ma4/kapitel-4/multiplikation-division-komplexa/index.html",
-        "ma4/kapitel-4/polar-form/index.html",
         "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/index.html",
         "fy1/kapitel-6/arkimedes-princip/index.html",
-        "fy1/kapitel-6/ideala-gaslagen/index.html",
         "fy1/kapitel-6/extra-tryck-och-gaser/index.html",
+        "fy1/kapitel-6/ideala-gaslagen/index.html",
         "fy1/kapitel-6/tryck/index.html",
         "fy1/kapitel-7/laboration-specifik-varmekapacitet/index.html",
+        "fy1/kapitel-7/repetition-tryck-och-varme/index.html",
         "fy1/kapitel-7/smalta-och-stelna/index.html",
         "fy1/kapitel-7/uppgifter-och-labbrapport/index.html",
-        "fy1/kapitel-7/repetition-tryck-och-varme/index.html"
+        "fy1/kapitel-8/coulombs-lag/index.html",
+        "fy1/kapitel-8/effekt/index.html",
+        "fy1/kapitel-8/elektriska-falt/index.html",
+        "fy1/kapitel-8/elektriska-kretsar/index.html",
+        "fy1/kapitel-8/potential/index.html",
+        "fy1/kapitel-8/serie-parallell/index.html",
+        "fy1/kapitel-9/elektromagnetisk-stralning/index.html",
+        "fy1/kapitel-9/isotoper-och-nuklider/index.html",
+        "fy1/kapitel-9/karnreaktioner/index.html",
+        "fy1/kapitel-9/standardmodellen/index.html",
+        "fy2/kapitel-2/vagor-aterblick/index.html",
+        "fy2/kapitel-3/elektriska-falt/index.html",
+        "fy2/kapitel-3/jordens-magnetfalt/index.html",
+        "fy2/kapitel-3/laddade-partiklar/index.html",
+        "fy2/kapitel-3/magnetism/index.html",
+        "fy2/kapitel-3/raknestuga-kraft-jordfalt/index.html",
+        "fy2/kapitel-3/spolar-och-solenoider/index.html",
+        "fy2/kapitel-3/strom-ger-magnetfalt/index.html",
+        "ma4/kapitel-2/asymptoter/index.html",
+        "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/index.html",
+        "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/index.html",
+        "ma4/kapitel-3/area-under-x-axeln/index.html",
+        "ma4/kapitel-3/arean-mellan-tva-kurvor/index.html",
+        "ma4/kapitel-3/integralberakningar/index.html",
+        "ma4/kapitel-3/integraler-och-storheter/index.html",
+        "ma4/kapitel-3/primitiva-funktioner/index.html",
+        "ma4/kapitel-3/rotationsvolymer/index.html",
+        "ma4/kapitel-3/sannolikhetsfordelning/index.html",
+        "ma4/kapitel-4/andragradsekvationer/index.html",
+        "ma4/kapitel-4/de-moivre/index.html",
+        "ma4/kapitel-4/ekvationen-zn-a/index.html",
+        "ma4/kapitel-4/eulers-formel/index.html",
+        "ma4/kapitel-4/faktorsatsen/index.html",
+        "ma4/kapitel-4/hogre-grad/index.html",
+        "ma4/kapitel-4/komplexa-tal-och-i/index.html",
+        "ma4/kapitel-4/komplexa-tal-som-vektorer/index.html",
+        "ma4/kapitel-4/konjugat-och-absolutbelopp/index.html",
+        "ma4/kapitel-4/multiplicera-dividera-med-i/index.html",
+        "ma4/kapitel-4/multiplikation-division-komplexa/index.html",
+        "ma4/kapitel-4/polar-form/index.html",
+        "ma4/kapitel-4/polar-multiplikation-division/index.html",
+        "ma4/kapitel-4/polynomdivision/index.html",
+        "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html",
+        "mato1c/kapitel-1/forkorta-rationella-uttryck/index.html",
+        "mato1c/kapitel-1/funktioner/index.html",
+        "mato1c/kapitel-1/gransvarde/index.html",
+        "mato1c/kapitel-1/kontinuerliga-funktioner/index.html",
+        "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html",
+        "mato1c/kapitel-1/polynomfunktioner/index.html",
+        "mato1c/kapitel-1/rationella-uttryck/index.html",
+        "mato1c/kapitel-1/tangent-och-sekant/index.html",
+        "mato1c/kapitel-2/andringskvoter/index.html",
+        "mato1c/kapitel-2/begreppet-derivata/index.html",
+        "mato1c/kapitel-2/derivatans-definition/index.html",
+        "mato1c/kapitel-2/deriveringsregler/index.html",
+        "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
+        "mato1c/kapitel-2/mer-om-polynom/index.html",
+        "mato1c/kapitel-2/numerisk-derivering/index.html",
+        "mato1c/kapitel-2/potensfunktioner/index.html",
+        "mato1c/kapitel-2/tangenter-och-derivata/index.html",
+        "mato1c/kapitel-2/tillampningar/index.html",
+        "mato1c/kapitel-3/andraderivatan/index.html",
+        "mato1c/kapitel-3/andraderivatans-roll-for-grafen/index.html",
+        "mato1c/kapitel-3/blandade-problem/index.html",
+        "mato1c/kapitel-3/deriverbarhet/index.html",
+        "mato1c/kapitel-3/extrempunkter-och-terrasspunkter/index.html",
+        "mato1c/kapitel-3/extremvardesproblem-polynomfunktioner/index.html",
+        "mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/index.html",
+        "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html",
+        "mato1c/kapitel-3/integraler-och-area/index.html",
+        "mato1c/kapitel-3/mer-om-integraler/index.html",
+        "mato1c/kapitel-3/modellering-och-fler-extremvardesproblem/index.html",
+        "mato1c/kapitel-3/primitiva-funktioner-med-villkor/index.html",
+        "mato1c/kapitel-3/primitiva-funktioner/index.html",
+        "mato1c/kapitel-3/storsta-och-minsta-varde/index.html",
+        "mato1c/kapitel-3/tillampningar-av-integraler/index.html",
+        "mato1c/kapitel-3/vaxande-och-avtagande/index.html"
       ],
-      "note": "Innehållsgranskning av föregående-lektionskoppling och startfrågor för de berörda HT-lektionerna. Den dynamiska startbryggan laddas via en extern, CSP-kompatibel formatmall."
+      "note": "2026-12-22 K05/K09 påverkansgranskning: de 46 befintliga ruttposterna jämfördes byte för byte med basen och är oförändrade. De 43 nya bryggorna granskades för progression, återblick och läsbar prosa; Jafla-kort är bevarade eller tillagda från Ma4-webblektionen enligt lärarens beslut. Detta är en avgränsad brygg-/Jafla-granskning, inte full attest av K01–K26."
     },
     "ma4/kapitel-4/qa/figure-interaction-konjugat-v23.cjs": {
       "sourceDigest": "610fcc736b7f575721afab48ae1085e6b98e0f979c09d92cec3ea79cb69e7a66",
