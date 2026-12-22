@@ -663,6 +663,7 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 
+/* HT dynamic loader begin */
 /* Add HT start recalls and live Jafla to selected existing lessons without rewriting lesson HTML. */
 (() => {
   'use strict';
@@ -696,3 +697,4 @@
   bridge.addEventListener('error', addJafla, { once: true });
   document.head.append(bridge);
 })();
+/* HT dynamic loader end */

@@ -1,11 +1,16 @@
 /* Rebuild the same audited inline runtime and UI into all six lesson panels.
+ * The route-only HT loader remains external and is not copied into these inline panels.
  * No external script, CDN, runtime network, or CSP relaxation.
  * --check reports stale copies without writing. 
  */
 import fs from 'node:fs';
 const runtime=fs.readFileSync('jafla/pedagogik/jafla15-runtime.js','utf8');
 const ui=fs.readFileSync('jafla/pedagogik/jafla15-ui-template.js','utf8');
-const focusJS=fs.readFileSync('gemensamt/fokuslage.js','utf8');
+const focusSource=fs.readFileSync('gemensamt/fokuslage.js','utf8');
+const htLoaderBegin='/* HT dynamic loader begin */',htLoaderEnd='/* HT dynamic loader end */';
+const htLoaderStart=focusSource.indexOf(htLoaderBegin),htLoaderStop=focusSource.indexOf(htLoaderEnd,htLoaderStart);
+if((htLoaderStart>=0)!==(htLoaderStop>=0)||htLoaderStop>=0&&htLoaderStop<htLoaderStart)throw Error('Invalid HT loader markers in shared focus source');
+const focusJS=htLoaderStart>=0?focusSource.slice(0,htLoaderStart).replace(/\n$/u,'')+focusSource.slice(htLoaderStop+htLoaderEnd.length).replace(/^\n/u,''):focusSource;
 const focusCSS=fs.readFileSync('gemensamt/fokuslage.css','utf8');
 const supportOrder=fs.readFileSync('jafla/pedagogik/jafla-support-order.js','utf8');
 const supportBegin='/* Jafla support order begin */',supportEnd='/* Jafla support order end */';
