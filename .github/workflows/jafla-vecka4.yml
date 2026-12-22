@@ -122,7 +122,6 @@ on:
       - 'fy1/kapitel-9/**'
       - 'fy2/kapitel-2/**'
       - 'fy2/kapitel-3/**'
-  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
