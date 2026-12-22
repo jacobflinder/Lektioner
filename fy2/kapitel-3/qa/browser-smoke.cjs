@@ -21,6 +21,13 @@ const sharedAssetLessons=new Set(['laddade-partiklar','jordens-magnetfalt','indu
      check(!!res&&res.status()===200,label+' HTTP status');
      const n=await page.locator('.slide').count();
      check(n===expected,label+' slide count '+n+' expected '+expected);
+     if(lesson==='induktion'){
+      for(let i=1;i<=14;i++){
+       check(await page.locator('#counter').innerText()===i+' / 14',label+' classroom '+i);
+       if(i<14)await page.click('#next');
+      }
+      await page.click('#repetition');await page.selectOption('#jump','0');
+     }
      if(sharedAssetLessons.has(lesson)){
       if(lesson==='induktion'){await page.locator('#j15-open').waitFor({state:'visible'});await page.locator('#jafla-launch').waitFor({state:'visible'});}
       const state=await page.evaluate(lesson=>{
@@ -67,6 +74,15 @@ const sharedAssetLessons=new Set(['laddade-partiklar','jordens-magnetfalt','indu
        await page.locator('#jafla-launch').waitFor({state:'visible'});
        await page.locator('#j15-open').click();
        await page.locator('#j15-dialog').waitFor({state:'visible'});
+       const guide=page.frameLocator('#j15-dialog iframe');
+       const query=guide.locator('input[type=search]');
+       await query.fill('are');
+       await guide.getByRole('option',{name:'Area · A'}).waitFor();
+       await query.press('ArrowDown');await query.press('Enter');
+       await guide.getByText('Visa i lektionen').waitFor();
+       check(await page.locator('#counter').innerText()==='1 / 24',label+' suggestion should preserve slide');
+       await query.fill('xyz');
+       check(!(await guide.getByText('Visa i lektionen').isVisible()),label+' no stale concept');
        await page.locator('#jafla-launch').click();
        check(!(await page.locator('#j15-dialog').isVisible()),label+' only one help panel open');
        const frame=page.locator('#jafla-drawer iframe');await frame.waitFor({state:'visible'});
@@ -160,6 +176,7 @@ const sharedAssetLessons=new Set(['laddade-partiklar','jordens-magnetfalt','indu
   // representation and the already revealed numeric explanation.
   const induction=await browser.newPage();
   await induction.goto(base+'induktion/',{waitUntil:'networkidle'});
+  await induction.click('#repetition');
   await induction.locator('#jump').selectOption('5');
   await induction.locator('#rod-show').click();
   const rod0=await induction.evaluate(()=>({

@@ -123,3 +123,9 @@ Lärarbeslut 2026-12-04: Sortera repetitionsinnehållet vid rätt koll efter und
 
 
 **Förtydligande 2026-12-07:** Knappar, länkar och modellreglage har företräde framför fokusklick; förblir fullt synliga. En avsiktligt nyöppnad lösning eller ett nytt beräkningsled ska visas direkt med 100 % synlighet utan att andra fokusblock ändras. Se den bindande fokuskravspecifikationen.
+
+## Alla kurser – klassrumsgenomgång och Jaflas begrepp
+
+Gäller nya och befintliga lektioner i samtliga kurser vid produktion och revidering. Planera ett koncentrerat huvudspår som lämnar tid för egna försök och bokarbete. Välj antal bilder efter innehållet. Samla förutsägelse, observation och stegvis förklaring med samma figur. Visa samband före tillämpning, markera givna storheter, riktningar och mellanled där de används. Separera fördjupning och repetition. Kontrollera återblick, mål, källbelagd uppgift per mål och avslutande avstämning.
+
+Skapa redan i källkartan en granskad begreppslista per lektion enligt [Jaflas källkrav](jafla/pedagogik/kravspecifikation.md#begrepp-i-varje-ny-lektion). Koppla den till frågerutan i första versionen, även vid inbäddade paneler. Prova sökning bokstav för bokstav, hel elevfråga, hjälp med rätt figur och ett nytt eget försök i elevvyn. Dokumentera utfallet i granskningen.
