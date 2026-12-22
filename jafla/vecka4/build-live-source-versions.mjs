@@ -106,7 +106,7 @@ const lessons=[
  ['mato1c/kapitel-2/potensfunktioner','live-ht-mato1c-potensfunktioner'],
  ['mato1c/kapitel-2/tangenter-och-derivata','live-ht-mato1c-tangenter-och-derivata'],
  ['mato1c/kapitel-2/exponentialfunktioner-och-logaritmer','live-ht-mato1c-exponentialfunktioner-och-logaritmer'],
- ['mato1c/kapitel-2/tillampningar','live-ht-mato1c-tillampningar']
+ ['mato1c/kapitel-2/tillampningar','live-ht-mato1c-tillampningar'],
  ['mato1c/kapitel-3/vaxande-och-avtagande','live-ht-mato1c-vaxande-och-avtagande'],
  ['mato1c/kapitel-3/extrempunkter-och-terrasspunkter','live-ht-mato1c-extrempunkter-och-terrasspunkter'],
  ['mato1c/kapitel-3/andraderivatan','live-ht-mato1c-andraderivatan'],
