@@ -1900,7 +1900,111 @@ function rank(kind,rows,question,current=-1){
  return {hits,certain};
 }
 const modeOf=q=>/\b(?:ova|uppgift|exempel|trana|testa)\b/.test(fold(q))?'practice':/\b(?:varfor|harledning|bevis)\b/.test(fold(q))?'why':/\bsammanfatta\b/.test(fold(q))?'summary':'explain';
-function mount({host,kind,rows,getIndex,request,display,openLesson,face,ready=()=>true}){
+// Optional course data overrides the built-in lesson register.
+const inductionTerms=[
+ ['Area','A',12,'Storleken på ytan som fältet passerar.','Vad händer med flödet om arean halveras?','yta'],
+ ['Arbete','W',16,'När du drar staven mot den magnetiska kraften tillför du energi. I den resistiva kretsen blir energin värme.','Vad händer om kretsen öppnas?','mekaniskt arbete'],
+ ['Ampere','A',16,'Enhet för strömstyrka. Som storhet i flödesformeln betyder A i stället area.','Vilken enhet har area?'],
+ ['Elektron','e⁻',1,'En negativ laddning. Använd motsatt riktning mot elektronens rörelse som strömriktning i handregeln.','Vilket håll ska tummen peka?','högerhandsregeln','magnetkraft'],
+ ['Laddningsseparation','',6,'Elektroner samlas i ena änden av staven. Laddningsskillnaden ger ett elektriskt fält.','När balanserar krafterna varandra?','elektriskt fält','polaritet'],
+ ['Rörelseinduktion','BLv',7,'En öppen stav kan ha spänning när laddningarna har separerats. För stadig ström behövs en sluten krets.','Hur ändras polariteten om du vänder rörelsen?','spänning utan ström','öppen krets'],
+ ['Magnetfält','B',12,'Magnetisk flödestäthet mäts i tesla. Bara komponenten vinkelrät mot ytan bidrar till flödet.','Hur påverkar riktningen flödet?','magnetisk flödestäthet','tesla'],
+ ['Magnetiskt flöde','Φ',12,'Flödet genom en plan yta i ett homogent fält är fältets normalkomponent gånger arean. Enheten är weber.','Kan flödet vara stort när spänningen är noll?','flöde','phi','weber','flode'],
+ ['Ytans normal','',12,'Normalen är vinkelrät mot ytan. Vinkeln θ mäts mellan normalen och fältet. Vid 90° går fältet längs ytan. B cos 90° = 0 ger noll flöde.','Vad händer om B fördubblas vid 90°?','normal','vinkel','theta','θ'],
+ ['Flödesändring per sekund','ΔΦ/Δt',21,'Lutningen visar hur snabbt flödet förändras. I sista intervallet ändras flödet med −3 mWb på 0,2 s. För 200 varv får du −200 · (−0,003)/0,2 V.','Varför blir tecknet positivt?','ändringshastighet'],
+ ['Flödesändring','ΔΦ',14,'Slutflödet minus startflödet. Skillnaden kan vara negativ även om båda flödena är positiva.','Vad blir skillnaden efter stoppet?','delta phi'],
+ ['Faradays lag','',15,'Medelspänningen är minus antalet varv gånger flödesändringen per varv delad med tiden.','Vad händer om samma ändring tar dubbelt så lång tid?','induktionslagen','induktionsspänning','medelspänning','antal varv','induktion','flödesändring per tidsenhet'],
+ ['Lenz lag','',16,'Minustecknet anger riktningen. När flödet inåt ökar ger strömmen ett fält utåt. Med positivt omlopp medurs blir spänningen negativ.','Vilket håll får strömmen om flödet inåt minskar?','minustecken','induktionsström','strömriktning'],
+ ['Virvelströmmar','',18,'När magneten faller ändras flödet genom tvärsnitt i röret. Slutna strömmar i rörväggen skapar ett magnetfält som bromsar magneten. Energi övergår till värme.','Vad skulle en längsgående skåra göra?','virvelström','bromsande kraft'],
+ ['Flödesgraf','Φ(t)',21,'Läs ändringen i höjd och dela med tidsintervallet. När flödet minskar är lutningen negativ. Minustecknet i Faradays lag ger då positiv spänning.','Vilket intervall ger störst spänningsbelopp?','lutning','graflutning'],
+ ['Tangent','',23,'Tangentens lutning ger flödets derivata. Multiplicera med minus antalet varv för att få den momentana spänningen.','Hur lutar tangenten i en mjuk topp?','derivata','momentan spänning']
+].map(([term,symbol,slide,definition,question,...aliases])=>({term,symbol,slide,definition,question,aliases}));
+function suggest({el,group,input,feedback,items,select,getIndex,ready}){
+ const normal=s=>s.trim().normalize('NFC').toLocaleLowerCase('sv-SE');
+ const names=c=>[c.term,...(c.aliases||[]),c.symbol].filter(Boolean).map(normal);
+ const list=el('div'),status=el('div'),all=el('button','Alla begrepp');
+ all.type='button';list.id=input.id+'-list';list.setAttribute('role','listbox');list.setAttribute('aria-label','Begrepp');
+ status.setAttribute('role','status');group.insertBefore(list,feedback);group.insertBefore(status,feedback);group.insertBefore(all,feedback);
+ input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('aria-controls',list.id);
+ let matches=[],active=-1,whole=false;
+ function close(){active=-1;whole=false;list.replaceChildren();list.hidden=true;status.textContent='';input.removeAttribute('aria-activedescendant');input.setAttribute('aria-expanded','false');all.textContent='Alla begrepp'}
+ function explain(c){
+  close();feedback.replaceChildren(el('strong',c.term),el('p',c.definition),el('p',c.question));
+  const b=el('button','Visa i lektionen');b.type='button';b.onclick=()=>select(c.slide-1,'explain');feedback.append(b)
+ }
+ function choose(c){
+  const v=input.value;
+  if(!whole&&/\s/.test(v.trim())&&!names(c).includes(normal(v))){
+   input.value=v.replace(/\S+$/,c.term.toLocaleLowerCase('sv-SE'));close();input.focus();return
+  }
+  input.value=c.term;explain(c)
+ }
+ function update(expand=false){
+  close();feedback.replaceChildren();const q=normal(input.value),last=q.split(/\s+/).pop();
+  if(!ready()||(!expand&&!q)||/\b(prov|facit|veckokoll|examination)\b/.test(fold(q)))return;
+  whole=expand;
+  const starts=(c,t)=>names(c).some(n=>n.startsWith(t));
+  matches=items.filter(c=>expand||starts(c,q)||starts(c,last));
+  matches.sort((a,b)=>Number(starts(b,q))-Number(starts(a,q))||Number(b.slide===getIndex()+1)-Number(a.slide===getIndex()+1)||a.term.localeCompare(b.term,'sv'));
+  const count=matches.length;if(!expand)matches=matches.slice(0,5);
+  status.textContent=count?matches.length+' av '+count+' begrepp':'Inga begrepp hittades. Prova en hel fråga.';
+  if(!count)return;
+  list.hidden=false;input.setAttribute('aria-expanded','true');all.textContent=expand?'Stäng listan':'Alla begrepp';
+  matches.forEach((c,i)=>{
+   const alias=!expand&&(!normal(c.term).startsWith(last))&&(c.aliases||[]).find(a=>normal(a).startsWith(q)||normal(a).startsWith(last));
+   const option=el('div',(alias?alias+' · ':'')+c.term+(c.symbol?' · '+c.symbol:''));option.id=list.id+i;option.setAttribute('role','option');
+   option.style.cssText='padding:.7rem;cursor:pointer;border-bottom:1px solid #aac2c6';
+   option.onclick=()=>choose(c);list.append(option)
+  });
+  list.style.cssText='max-height:36vh;overflow:auto;background:white;color:#163442'
+ }
+ all.onclick=()=>{if(whole)close();else{input.focus();update(true)}};
+ input.addEventListener('input',()=>update());
+ input.addEventListener('keydown',e=>{
+  if(list.hidden||e.isComposing)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();return}
+  if(e.key==='Enter'&&active>=0){e.preventDefault();e.stopImmediatePropagation();choose(matches[active]);return}
+  if(!['ArrowDown','ArrowUp'].includes(e.key))return;
+  e.preventDefault();e.stopPropagation();active=active<0?(e.key==='ArrowDown'?0:matches.length-1):(active+(e.key==='ArrowDown'?1:-1)+matches.length)%matches.length;
+  [...list.children].forEach((o,i)=>{o.setAttribute('aria-selected',String(i===active));o.style.background=i===active?'#ceebed':''});
+  const o=list.children[active];input.setAttribute('aria-activedescendant',o.id);o.scrollIntoView({block:'nearest'})
+ });
+ close();return {close,explain}
+}
+
+// Existing panels can use reviewed starter terms until they supply their own list.
+function defaultTerms(kind){
+ const data={
+  intro:[3,'Diskret','Möjliga värden är åtskilda, som antalet elever i en klass.','Kan antalet vara 2,5?'],
+  lada:[2,'Lådprincipen','Fler föremål än lådor ger minst två föremål i någon låda.','Vad är garanterat med fem föremål och fyra lådor?'],
+  val:[2,'Multiplikationsprincipen','Multiplicera antalet val i varje steg när antalet alternativ i nästa steg är samma för varje tidigare val.','Hur många par ger tre tröjor och två byxor?'],
+  fusion:[3,'Fission','En tung atomkärna delas i lättare kärnor.','Hur kan en neutron sätta igång en ny klyvning?'],
+  medical:[3,'Röntgen','Röntgenstrålning dämpas olika mycket i olika vävnader.','Hur uppstår kontrasten i bilden?'],
+  ac:[2,'Generator','En generator omvandlar mekanisk energi till elektrisk energi genom induktion.','Vad ändras när spolen roterar?'],
+  em:[4,'Våglängd','Avståndet mellan två på varandra följande vågtoppar.','Vad händer vid dubbla frekvensen och oförändrad fart?'],
+  sine:[3,'Sinussatsen','Kvoten mellan en sida och sinus för motstående vinkel är lika för alla tre paren.','Vilket helt par känner du?'],
+  ambiguous:[2,'Två fall','Två olika vinklar mellan 0° och 180° kan ha samma sinus.','Ryms båda med den redan kända vinkeln?'],
+  cosine:[1,'Cosinussatsen','Sambandet mellan tre sidor och en vinkel är a² = b² + c² − 2bc cos A.','Vilket samband får du vid 90°?'],
+  permutation:[2,'Permutation','En ordning av olika föremål.','Ger ett platsbyte ett nytt utfall?'],
+  combination:[3,'Kombination','Ett urval där ordningen saknar betydelse.','Hur många gånger har samma grupp räknats om du räknar alla ordningar?'],
+  probability:[6,'Fyrfältstabell','En tabell som delar upp utfallen efter två egenskaper med två alternativ vardera.','Vad visar en radsumma?'],
+  nuclear:[1,'Atomnummer','Antalet protoner i kärnan.','Vad är lika hos isotoper av samma grundämne?'],
+  triangle:[2,'Hypotenusa','Sidan mitt emot den räta vinkeln.','Byter den plats om du väljer den andra spetsiga vinkeln?'],
+  exact:[2,'Pythagoras sats','I en rätvinklig triangel är summan av kateternas kvadrater lika med hypotenusans kvadrat.','Vilken sida är hypotenusan?'],
+  circle:[3,'Enhetscirkel','En cirkel med radien ett och centrum i origo.','Vilka koordinater har punkten längst till höger?'],
+  decay:[5,'Aktivitet','Antalet sönderfall per tidsenhet, mätt i becquerel.','Hur ändras aktiviteten efter en halveringstid?'],
+  newton:[3,'Acceleration','Hastighetens förändring per tidsenhet. Accelerationen har samma riktning som kraftresultanten.','Vad händer med accelerationen om massan fördubblas vid samma kraftresultant?'],
+  materia:[3,'Jonisation','En atom eller molekyl blir laddad när den tar upp eller förlorar elektroner.','Vilket tecken får jonen om en elektron lossnar?'],
+  dos:[5,'Absorberad dos','Energi som strålningen avger per kilogram i materialet.','Vad händer om samma energi fördelas över dubbla massan?'],
+  trig:[4,'Sinusekvation','En ekvation där den okända vinkeln finns i sinus.','Vilka punkter på enhetscirkeln har samma höjd?'],
+  area:[3,'Areasatsen','Multiplicera två sidlängder med sinus för den mellanliggande vinkeln och dela med två.','Vilken vinkel ligger mellan sidorna?']
+ }[kind];
+ if(!data)return [];
+ const [slide,term,definition,question]=data;
+ return [{slide,term,definition,question}]
+}
+
+function mount({host,kind,rows,concepts,getIndex,request,display,openLesson,face,ready=()=>true}){
  const doc=host.ownerDocument,el=(tag,txt)=>{const x=doc.createElement(tag);if(txt)x.textContent=txt;return x};
  const group=el('div');group.className='jafla-query';group.setAttribute('data-focus-exclude','');
  const label=el('label','Fråga Jafla om lektionen');const input=el('input');input.type='search';input.id='jafla-free-question';input.placeholder='Skriv en fråga eller ett begrepp';input.maxLength=350;input.autocomplete='off';label.htmlFor=input.id;
@@ -1913,16 +2017,32 @@ function mount({host,kind,rows,getIndex,request,display,openLesson,face,ready=()
   if(face)face(mode==='practice'?2:1);display(i,mode);
  }
  function select(i,mode){if(!rows[i]||rows[i].protected||protection(rows[i].title))return;pending={i,mode};if(i===getIndex()){show(i,mode);return}feedback.replaceChildren(el('p','Öppnar bild '+(i+1)+' …'));request(i);}
+ const induction=kind==='induktion'||kind==='flux';
+ const authored=rows.flatMap((r,i)=>(r.concepts||[]).map(c=>({...c,slide:i+1})));
+ const source=concepts??(authored.length?authored:induction?inductionTerms:defaultTerms(kind));
+ const items=source.filter(c=>rows[c.slide-1]&&!rows[c.slide-1].protected&&!protection(rows[c.slide-1].title));
+ const menu=items.length?suggest({el,group,input,feedback,items,select,getIndex,ready}):null;
+ let lastIndex=getIndex();
  function run(){
+  menu?.close();
   if(!ready()){feedback.replaceChildren(el('p','Öppna en giltig lektionsbild först.'));return}
   pending=null;question=input.value.trim();queryMode=modeOf(question);const r=rank(kind,rows,question,getIndex());feedback.replaceChildren();
+  if(menu&&r.reason!=='protected'&&['explain','why'].includes(queryMode)){
+   const q=fold(question), literal=question.toLocaleLowerCase('sv-SE');
+   let c=items.find(c=>[c.term,...(c.aliases||[])].some(n=>n.toLocaleLowerCase('sv-SE')===literal));
+   if(induction){
+    const target=/90|vinkel|normalen/.test(q)?'Ytans normal':/minustecken|varfor minus/.test(q)?'Lenz lag':/virvelstrom/.test(q)?'Virvelströmmar':/utan strom/.test(q)?'Rörelseinduktion':/3 v|tre volt/.test(q)?'Flödesändring per sekund':null;
+    if(target)c=items.find(x=>x.term===target);
+   }
+   if(c&&(!r.certain||/90|minustecken|virvelstrom|utan strom|3 v|tre volt/.test(q))){menu.explain(c);return}
+  }
   if(!r.hits.length){if(face)face(0);feedback.append(el('p',r.reason==='protected'?'Jag hjälper dig att repetera materialet, inte med bedömningsfacit. Välj ett begrepp.':'Jag hittar ingen tillräckligt säker lektionskoppling. Skriv ett begrepp eller precisera frågan.'));return;}
   if(r.certain){select(r.hits[0].i,queryMode);return}
   feedback.append(el('p','Vilken av de här delarna menar du?'));
   for(const hit of r.hits){const b=el('button','Bild '+(hit.i+1)+' · '+rows[hit.i].title);b.type='button';b.onclick=()=>select(hit.i,queryMode);feedback.append(b);}
  }
  ask.onclick=run;input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();run()}});
- return {context(i){if(pending){if(i===pending.i)show(i,pending.mode);}else if(shownIndex!==null&&i!==shownIndex){shownIndex=null;feedback.replaceChildren();}},failed(){pending=null;feedback.replaceChildren(el('p','Bilden kunde inte öppnas. Använd lektionens bildväljare.'));}};
+ return {context(i){if(lastIndex!==i){lastIndex=i;menu?.close();feedback.replaceChildren()}if(pending){if(i===pending.i)show(i,pending.mode);}else if(shownIndex!==null&&i!==shownIndex){shownIndex=null;feedback.replaceChildren();}},failed(){pending=null;feedback.replaceChildren(el('p','Bilden kunde inte öppnas. Använd lektionens bildväljare.'));}};
 }
 root.JaflaLocalGuide={rank,mount,protection,fold};
 if(typeof module!=='undefined'&&module.exports)module.exports=root.JaflaLocalGuide;

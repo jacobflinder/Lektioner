@@ -481,7 +481,7 @@
       "index": 11,
       "title": "Fältet genom en yta beskrivs med flöde",
       "model": "flux",
-      "focus": "Identifiera fältet och den genomträngda ytan. Definiera flödet innan du räknar på dess förändring.",
+      "focus": "Vinkeln mäts från ytans normal. Vid 90° ligger fältet längs ytan och komponenten genom ytan är noll.",
       "protected": false,
       "sourceSlide": "",
       "sourcePath": "fy2/kapitel-3/induktion/"
@@ -517,7 +517,7 @@
       "index": 15,
       "title": "Induktionsströmmen motverkar förändringen",
       "model": "lenz",
-      "focus": "Bestäm först vilken ändring som ska motverkas. Använd sedan strömriktningen för rätt inducerat fält.",
+      "focus": "Välj positiv normal inåt och positivt omlopp medurs. Ökar flödet inåt blir spänningen negativ. Fältet som motverkar ökningen pekar utåt och strömmen går moturs. När flödet inåt minskar går strömmen medurs.",
       "protected": false,
       "sourceSlide": "",
       "sourcePath": "fy2/kapitel-3/induktion/"
@@ -535,7 +535,7 @@
       "index": 17,
       "title": "Varför blir det skillnad?",
       "model": "lenz",
-      "focus": "Jämför förloppen med samma rörelse men olika ledande omgivning. Energi överförs bland annat till värme när virvelströmmar bromsar.",
+      "focus": "Magneten ändrar flödet genom tänkta ringar i röret. Virvelströmmar i rörväggen ger ett fält som bromsar magneten. Vart tar energin vägen?",
       "protected": false,
       "sourceSlide": "",
       "sourcePath": "fy2/kapitel-3/induktion/"
