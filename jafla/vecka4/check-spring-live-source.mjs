@@ -49,7 +49,7 @@ try{
    await reveal.click();
    assert.equal(await explanation.locator('.stages p').count(),1,'Jafla reveals one calculation step at a time '+path);
    await panel.locator('header img[src$="pose-1.jpg"]').waitFor({state:'visible',timeout:5000});
-   assert.match(await avatar.getAttribute('src'),/pose-1\\.jpg$/u,'Jafla avatar responds to the explanation state '+path);
+   assert.match(await avatar.getAttribute('src'),/pose-1\.jpg$/u,'Jafla avatar responds to the explanation state '+path);
    const figure=panel.locator('#source-figure img').first();
    await figure.waitFor({state:'visible',timeout:8000});
    assert.ok(await figure.evaluate(img=>img.complete&&img.naturalWidth>0),'Current lesson figure renders inside Jafla '+path);
