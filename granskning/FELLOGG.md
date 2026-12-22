@@ -354,3 +354,10 @@ Lokal kontroll av FY2-003-IND-22. Chrome passerade 672 kontroller av fysik och g
 
 ### V2-2027-FIG-001 · 2026-12-22 · P2
 Fem lektioner på vecka 2, bas ef79c56. Stegvisa undervisningsfigurer saknades i delar av resonemangen, och endast ett startbegrepp per lektionsspecifik Jafla-panel var tillgängligt för förslag. Åtgärdat med gemensam figurkälla, 29 begrepp och frivilligt bildbyte. Testat i Chrome/WebKit på fyra bredder. Pekarklick efter panelens höjdanpassning verifierat i Chrome på mobil. Originalunderlag och full manuell omgranskning kvarstår enligt granskning/vecka2-figurer.md. Status Åtgärdad, publiceringskontroll återstår.
+
+
+### FY1-009-JAFLA-003 – Ofullständiga svar i kärnstabilitet
+- Upptäckt 2026-12-16 via lärarens skärmbild av Jafla, bild 2. Slutsvar i tolv övningsinstanser slutade med en lös etikett i stället för en fullständig ämnesförklaring.
+- Källfil i PR #618: `fy1/kapitel-9/karnreaktioner/jafla-panel.html`, blob `473d4e800de4956124f49f9c0a806985f075b766`.
+- Rättelsen ingår i PR #618: alla tolv instanser av de fyra frågetyperna har fullständiga, motiverade avslut. Samma PR:s `.github/qa/jafla-karnreaktioner.cjs` innehåller riktad regression för de fyra svaren.
+- Status: rättad i PR-grenen; full CI, käll- och bildgranskning samt sampublicering återstår. Ingen AI-attest har förnyats.
