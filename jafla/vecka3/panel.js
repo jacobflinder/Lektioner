@@ -100,7 +100,11 @@ window.addEventListener('message',event=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();send('j15-close')}});
 function setFace(n){document.querySelector('header img').src='../avatar/pose-'+n+'.jpg'}
-const localGuide=JaflaLocalGuide.mount({host:document.querySelector('main'),kind:lessonId,rows:(J15Slides[lessonId]||[]).map(r=>({title:r.title,protected:r.protected,body:[r.focus,J15Models[r.model]?.explain,J15Models[r.model]?.summary,r.support?.explain,r.support?.summary].join(' ')})),getIndex:()=>current?.index??-1,ready:()=>!!current,request:index=>send('j15-guide-nav',{index}),display:(i,m)=>show(m==='practice'?'practice':m==='summary'?'summary':'explain'),openLesson:()=>send('j15-view-slide'),face:setFace});
+const localGuide=JaflaLocalGuide.mount({
+ figureFor:c=>{
+  try{return window.parent.jaflaFigure?.(c.slide,c.term)}catch{return null}
+ },
+ host:document.querySelector('main'),kind:lessonId,rows:(J15Slides[lessonId]||[]).map(r=>({title:r.title,protected:r.protected,body:[r.focus,J15Models[r.model]?.explain,J15Models[r.model]?.summary,r.support?.explain,r.support?.summary].join(' ')})),getIndex:()=>current?.index??-1,ready:()=>!!current,request:index=>send('j15-guide-nav',{index}),display:(i,m)=>show(m==='practice'?'practice':m==='summary'?'summary':'explain'),openLesson:()=>send('j15-view-slide'),face:setFace});
 send('j15-ready');
 
 let heightQueued=false,lastPanelHeight=0;

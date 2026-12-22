@@ -19,7 +19,7 @@ for(const [id,rows] of Object.entries(map)){
   const now=extract(merged),old=extract(before),reviewed=JSON.parse(fs.readFileSync(path.join(__dirname,'reviewed-induction-start.json')));
   assert.deepEqual(now.pages.slice(0,2),reviewed.pages,'Teacher-selected conventional-current method from PR571');
   assert.deepEqual(now.pages.slice(2),old.pages.slice(2),'Other 22 induction slides preserved');
-  assert.equal(require('node:crypto').createHash('sha256').update(now.rest).digest('hex'),'ad3ef58e5fcdcb5a3636396cebcdfadb7ba96982113c9a91ae0f31b29fafc579','Reviewed induction engine with classroom route');
+  assert.equal(require('node:crypto').createHash('sha256').update(now.rest).digest('hex'),'fb989be7245071d2b2afd5a09a0a5ee03b07cb7a8ac75b195f38ac64006b39e5','Reviewed induction engine with classroom route');
  }else assert.equal(current.replace(tag,''),before,'Existing lesson HTML unchanged except launcher: '+file);
  count+=rows.length;
 }

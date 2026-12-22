@@ -315,3 +315,14 @@ Följ [gemensam innehållsjämförelse](innehall-fore-efter.md) per lektion. Jä
 Exempel på tillämpning (inte nya obligatoriska stoffmoment): Fy1 – krafter och komposanter, rörelse, energi, elektriska fält; Fy2 – interferens, induktion, magnetfält, svängning; Ma3c – sekant till tangent och rektangelsummor till integral; Ma4 – enhetscirkel, komplexa tal, rotationer och de Moivres formel; Ma5 – talföljder, kombinatorik, induktionsbevis och differentialekvationer. Välj utifrån källorna och elevens behov. Bevara samtliga tidigare kurskrav och lärarens metodnorm.
 
 Detta tillägg utvidgar kvalitetskravet till Ma5 och alla nya/befintliga lektioner vid granskning, men ändrar inte det historiska 41-lektionsregistret eller dess status. Följ även [den bindande gemensamma lektionsinstruktionen](../AGENTS.md).
+
+## Visuella förklaringar i alla kurser
+
+Gäller också Ma5 och framtida kurser. Planera utifrån det led som är svårt att förstå.
+
+1. Låt eleven förutsäga resultatet med en tydlig utgångsbild. Ange vad som hålls konstant och vad som ändras.
+2. Visa varje centralt samband visuellt. Använd exempelvis en kraftbild, en graf, en tallinje, ett träddiagram eller en markerad omformning. I bevis ska figuren stödja motiveringen och aldrig ensam bevisa en allmän sats.
+3. Bygg vidare på samma figur i elevens takt. Visa först förändringen, sedan följden och till sist sambandet. Sätt storheter, riktningar och enheter vid rätt objekt. Visa motsvarande rad i härledningen intill. Håll texten fri från linjer, pilar och andra etiketter.
+4. Behåll färg och symbol för samma objekt. Koppla motsvarande intervall i flera grafer med gemensamma gränser och markeringar. Använd text eller symbol som också fungerar utan färg.
+5. Låt eleven pröva ett ändrat villkor och motivera resultatet. Återanvänd samma figur eller ett tydligt märkt jämförelsefall i Jafla med en kontrollfråga. Återställ utan kvarvarande svar.
+6. Granska ordinarie visning, alla steg, återställning, repetition och Jafla på mobil, surfplatta och projektor. Kontrollera särskilt att ingen dold lösning blir synlig i förtid och att figuren går att läsa när förklaringen öppnas.

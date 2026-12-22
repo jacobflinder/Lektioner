@@ -7,7 +7,7 @@ const dir='fy2-qa-screenshots';fs.mkdirSync(dir,{recursive:true});
 const errors=[],warnings=[];function check(ok,msg){if(!ok)errors.push(msg)}
 const sharedAssetLessons=new Set(['laddade-partiklar','jordens-magnetfalt','induktion','raknestuga-kraft-jordfalt','demonstrationer-elektromagnetism']);
 (async()=>{
- const browser=await chromium.launch({headless:true});
+ const browser=await chromium.launch({headless:true,channel:process.env.FY2_BROWSER_CHANNEL});
  try{
   for(const [lesson,expected] of lessons){
    for(const vp of [{width:1440,height:900},{width:768,height:1024}]){
