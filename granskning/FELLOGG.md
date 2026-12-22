@@ -352,3 +352,9 @@ Alla fyra utkast är blockerade för publicering tills K01–K26 är verifierade
 P2. Bild 20 och 22 tappar grafen. Virvelströmmar gav ingen träff i vecka 3. Långa genomgångar och upprepat 358–366 för varje mål. Åtgärd i arbetsversionen är sammanhållen graf, 14 huvudbilder och begreppsregister. Öppen för bokkontroll och verifiering av rendering före publicering.
 
 Lokal kontroll av FY2-003-IND-22. Chrome passerade 672 kontroller av fysik och gränssnitt. Klassrum provat vid 390, 768, 1280 och 1920 px. Jafla provad i Fy2 och Fy1. Bokkontroll och Pages kvarstår.
+
+
+### JAF-SPRING-CSP-001 – Inlineformat stoppades av panelens CSP
+- Upptäckt 2026-12-22 i PR #615, `fy2/kapitel-3/qa/figure-interaction-magnetism-v2.cjs`. Prioritet P2. Den strikta `style-src 'self'`-policyn blockerade ett inbäddat `<style>`-block i `jafla/vecka4/panel.html`; kontrollen av noll JavaScript-fel underkändes.
+- Åtgärd: tog bort det inbäddade blocket. Regeln finns redan i `jafla/vecka4/supplement.css`, som panelen läser från samma ursprung. Ingen lektionsmatematik eller figur ändrades.
+- Status: rättad i PR-grenen `e2ab17d36a5cf80d72e0244738f0cc094eca6d64`; automatisk omkörning av CI saknas ännu. Stäng först när Chromium och WebKit-kontrollerna på den committen passerat.
