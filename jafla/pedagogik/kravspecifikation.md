@@ -23,3 +23,9 @@ AI-arkitektur: billig modell som startpunkt, högre resonemang när det behövs;
 
 ## Kvalitetsgrind
 Separat från kodtest: ämnesriktighet, metodtrohet, bildavläsning, rimliga villkor, pedagogik, källhänvisning, sekretess och kostnad. Planera minst 100 lärartestfall (20 per kurs), inklusive korrekta och felaktiga foton, svåra bevis, enheter/tecken, okända uppgifter, provförsök och promptinjektion. Testa verklig modell och mät tokenkostnad, tid och fel. Ingen elevlansering innan godkänd lärargranskning, dataskydd och säkerhet. Redovisa blockerande luckor; publicering av en pilot betyder inte godkännande.
+
+## Begrepp i varje ny lektion
+
+Använd den gemensamma källfilen jafla-local-guide.js och dess mount-funktion i alla kurser. Skicka concepts från lektionskällan, exempelvis `[{term:"Area",symbol:"A",aliases:["yta"],slide:1,definition:"Storleken på en yta.",question:"Vad händer om bredden fördubblas?"}]`. slide är ettbaserat. Granska kopplingen efter omnumrering. För gemensam panel får begreppen också lagras på respektive rad i rows som concepts. Återanvänd samma källa för förslag och Alla begrepp. Synka inbäddade kopior. Ta med symboler, vardagsord, alternativa stavningar, elevens typiska varför-frågor och missuppfattningar. Ge ett kort direkt svar, följt av figur, motivering i klickbara steg och kontrollfråga. Skydda prov och dolt facit.
+
+Prova första bokstaven, avgränsning, radering, å/ä/ö, alias, fri fråga, utebliven träff, pekskärm, tangentbord och skärmläsarstöd. Visa högst fem förslag och låt eleven välja aktivt innan navigering. Kontrollera på annan lektion när delad kod ändras.

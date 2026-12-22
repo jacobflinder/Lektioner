@@ -30,10 +30,17 @@ svg text{font-family:system-ui,sans-serif;fill:#284c5a}svg .bfield{stroke:#08768
 @media(max-width:550px){.slide[data-title="Olika lutningar"] .grid{grid-template-columns:minmax(0,1fr)}.slide[data-title="Olika lutningar"] .grid>.panel{min-width:0}.slide[data-title="Olika lutningar"] .math-sm{font-size:clamp(16px,4.2vw,20px)}}
 html[data-focus-pedagogical="fy2-kap3-bundled"] #pf-ui[data-pf-docked="true"]{left:clamp(0px,var(--pf-dock-left,0px),max(0px,calc(100vw - 56px)))}
 </style><link rel="stylesheet" href="../../../gemensamt/fokuslage.css" data-focus-asset><script defer src="../../../gemensamt/fokuslage.js" data-focus-asset></script><style id="reasoning-layout">.lesson-motivation{margin:16px 0;padding:14px 16px;border:1px solid #c8dce0;border-radius:12px;background:#fff}.lesson-motivation summary{font-weight:750;color:#164b59;cursor:pointer}.lesson-motivation .reasoning-body{min-width:0}.lesson-motivation math[display="block"]{display:block;max-width:100%;margin:16px auto;padding:3px 0;line-height:1.55;font-size:clamp(1.05rem,2vw,1.42rem);overflow-x:auto}.lesson-motivation p{margin:12px 0}.lesson-motivation[open] summary{margin-bottom:14px}@media(max-width:600px){body:has(.lesson-motivation[open])>nav{position:static}.lesson-motivation{padding:12px}.lesson-motivation math[display="block"]{margin:14px auto;font-size:1.08rem}}</style><script defer src="../../../jafla/vecka3/launcher.js" data-jafla15-vecka3></script><link rel="stylesheet" href="jafla.css"></head>
-<body data-subject="induktion">
+<style>
+body.repeat .class-extra,body:not(.repeat) .long-only,body:not(.repeat) #rod-show,body:not(.repeat) #rod-result{display:none!important}
+.class-extra{margin-block:12px}.visual-column{min-width:0}.explain-steps button,.explain-steps button:hover,.explain-steps button:focus{background:#075e69;color:white}
+.class-extra svg{width:100%;height:auto;display:block}
+body:not(.repeat) .slide.active .repeat-card:has(#transfer-u){display:block}
+.slide .class-extra[hidden]{display:none}
+@media(min-width:850px){.grid>.diagram,.visual-column{align-self:start;position:sticky;top:15px}}
+</style><body data-subject="induktion">
 <header><div class="brand">FYSIK 2 · ELEKTROMAGNETISM<span>Induktion · Rörelse, flödesändring, Faradays lag och Lenz lag</span></div><div class="controls"><button id="class" class="selected" aria-pressed="true">Klassrum</button><button id="repetition" aria-pressed="false">Repetition</button><button id="teacher" aria-pressed="false">Lärarstöd</button><button id="fullscreen">Helskärm</button><button id="settings">Arbetsbild</button></div></header>
 <nav class="crumb"><a href="../../">Fysik, nivå 2</a> › <a href="../">Elektromagnetism</a> › <strong>Induktion</strong></nav>
-<div class="mode-banner"><div class="only-class"><b>Klassrum:</b> Tänk själv → diskutera → förutsäg → pröva eller demonstrera → gemensam återkoppling. <a href="./lararstod.html" target="_blank" rel="noopener">Separat lärarstöd</a>.</div><div class="only-repeat"><b>Repetition:</b> samma fysik i egen takt med frivilliga självtester och ledtrådar. Inga elevsvar skickas eller lagras.</div></div>
+<div class="mode-banner"><div class="only-class"><b>Klassrum:</b> 14 huvudbilder · Förutsäg och pröva. Välj Repetition för alla 24 moment. <a href="./lararstod.html" target="_blank" rel="noopener">Separat lärarstöd</a>.</div><div class="only-repeat"><b>Repetition:</b> samma fysik i egen takt med frivilliga självtester och ledtrådar. Inga elevsvar skickas eller lagras.</div></div>
 <aside id="editor" class="editor" hidden><b>Ändra hänvisningar inför nästa undervisningstillfälle</b><div class="controls"><label>Dagens lässidor<input type="text" data-ref-input="read" value="171–182"></label><label>Bokens uppgifter<input type="text" data-ref-input="tasks" value="358–366"></label><label>Inför nästa lektion<input type="text" data-ref-input="next" value="Fritt fallande magnet genom spole"></label></div><button id="apply" class="primary">Uppdatera arbetsbilder</button> <button id="download">Hämta fristående HTML</button><p class="small">Hänvisningarna ändras endast i denna vy. Inga elevuppgifter skickas.</p></aside>
 <main class="stage" id="slides"></main>
 <footer class="foot"><div class="controls"><button id="prev">← Föregående</button><strong class="mono" id="counter">1 / 1</strong></div><div class="controls"><select id="jump" aria-label="Hoppa till bild"></select><button id="reset">Återställ bild</button><button id="step" class="primary">Visa nästa steg</button><button id="next">Nästa bild →</button></div></footer>
@@ -44,17 +51,121 @@ html[data-focus-pedagogical="fy2-kap3-bundled"] #pf-ui[data-pf-docked="true"]{le
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id.startsWith('#')?id.slice(1):id),slides=[...document.querySelectorAll('.slide')];let current=0,repeat=false,showTeacher=false;
-function render(){slides.forEach((s,i)=>s.classList.toggle('active',i===current));$('#counter').textContent=(current+1)+' / '+slides.length;$('#jump').value=String(current);$('#prev').disabled=current===0;$('#next').disabled=current===slides.length-1;const a=slides[current].querySelector('.answer:not(.open)');$('#step').textContent=a?'Visa nästa steg':current===slides.length-1?'Slut':'Nästa bild';$('#step').disabled=!a&&current===slides.length-1;}
+// Original lesson indices also identify the 24 Jafla and repetition contexts.
+const route=[1,4,6,7,8,10,12,14,15,16,18,19,21,24].map(n=>n-1);
+const page=n=>slides[n-1], find=(n,q)=>page(n).querySelector(q);
+
+function add(host,tag,html,cls=''){
+ const e=document.createElement(tag);e.className='class-extra '+cls;e.innerHTML=html;host.append(e);return e
+}
+function sequence(host,steps,label='Visa nästa steg',paint=()=>{}){
+ const box=add(host,'div','','explain-steps'),btn=document.createElement('button'),out=document.createElement('div');
+ btn.type='button';out.setAttribute('aria-live','polite');box.append(out,btn);
+ let i=0;
+ function set(n){i=n;out.replaceChildren(...steps.slice(0,i).map(x=>x.cloneNode(true)));btn.textContent=i===0?label:i===steps.length?'Börja om':'Visa nästa steg';paint(i)}
+ btn.onclick=()=>{set(i===steps.length?0:i+1);render()};set(0);
+ const owner=host.closest('.slide');owner.addEventListener('lesson:reset',()=>set(0));document.addEventListener('fy2:mode',()=>set(0));
+ return {next:()=>{if(i<steps.length){set(i+1);return true}return false},pending:()=>i<steps.length}
+}
+function lines(...values){return values.map(value=>{const p=document.createElement('p');p.textContent=value;return p})}
+function insertBeforePanel(n,txt){const el=add(page(n),'p',txt,'question');page(n).querySelector('h1').after(el)}
+const actions=new Map();
+function steps(n,host,parts,label,paint){actions.set(n-1,sequence(host,parts,label,paint))}
+function swap(id,answer,yes){
+ const a=$(id),b=$(answer);
+ if(!a.innerHTML)return;if(!a.dataset.original)a.dataset.original=a.innerHTML;
+ a.innerHTML=yes?b.innerHTML:a.dataset.original
+}
+steps(1,find(1,'.panel'),[...page(2).querySelectorAll('.panel p')],'Visa strömriktningen',i=>swap('ind-electron-start','ind-electron-answer',i>=2));
+insertBeforePanel(6,'Rita först plus och minus på den öppna staven. Varför fortsätter inte laddningarna att samlas?');
+const pair=find(6,'details.panel:last-child');
+if(pair&&pair.textContent.includes('samma spänning')){pair.classList.add('long-only');const copy=pair.cloneNode(true);copy.className='panel class-extra';copy.removeAttribute('id');page(8).append(copy)}
+const proof=find(7,'.ind-proof');proof.classList.add('long-only');
+const proofHost=add(proof.parentElement,'div','');proof.before(proofHost);
+steps(7,proofHost,[...lines('Överskottet av elektroner nedtill ger ett elektriskt fält nedåt. På en negativ laddning verkar då den elektriska kraften uppåt.','Vid jämvikt är krafterna lika stora. I ett homogent elektriskt fält är fältstyrkan spänningens belopp delat med längden.'),...proof.children],'Varför pekar krafterna åt olika håll?');
+steps(8,find(8,'.panel'),[find(9,'.panel p'),...find(9,'.ind-result-proof').children,find(9,'.panel p:last-child')],'Omvandla längden',i=>swap('ind-rod-example','ind-rod-result',i>=4));
+add(page(10),'div','<p>Rita av tabellen. Förutsäg först åt vilket håll visaren slår och hur stort utslaget blir. Behåll samma magnetpol vänd mot spolen.</p><table style="width:100%;text-align:left"><thead><tr><th>Magneten</th><th>Din gissning</th><th>Observation</th></tr></thead><tbody>'+['Stilla','In långsamt','In snabbt','Ut igen'].map(label=>'<tr><th scope="row">'+label+'</th><td>…</td><td>…</td></tr>').join('')+'</tbody></table>','panel');
+steps(10,page(10),[...page(11).querySelectorAll('p')],'Jämför med försöket');
+for(const id of ['ind-flux-graph','ind-flux-angle']){
+ const el=$(id),column=document.createElement('div');
+ column.className='visual-column';el.before(column);column.append(el)
+}
+const angle=add(find(12,'#ind-flux-angle').parentElement,'div','','controls');
+$('ind-flux-angle').after(angle);
+for(const value of [0,90,180]){
+ const b=document.createElement('button');b.textContent=value+'°';b.onclick=()=>{$('flux-theta').value=value;$('flux-theta').dispatchEvent(new Event('input',{bubbles:true}))};angle.append(b)
+}
+const angleNote=add(page(12),'p','Vid 0° pekar fältet längs normalen. Vid 90° går det längs ytan. Vid 180° pekar det mot normalen. Prova samma area och fältstyrka i alla tre lägen.');angle.after(angleNote);
+insertBeforePanel(14,'Skissa flöde och spänning före, under och efter rörelsen. Vad finns kvar när staven stannar?');
+const passage=$('passage'),home=document.createComment('passage');passage.before(home);
+const plot=add($('ind-loop').parentElement,'div','');$('ind-loop').after(plot);
+let plotStage=0;
+function curves(){
+ const t=+$('loop-t').value;
+ plot.innerHTML=plotStage?timePlot([['Φ (mWb)','12','30','M96 88H196L421 32H596'],...(plotStage===2?[['U (mV)','−40','0','M96 32H196M196 88H421M421 32H596']]:[])],t):''
+}
+function timePlot(rows,t){
+ return rows.map(([name,low,high,path])=>'<svg role="img" aria-label="'+name+' som funktion av tiden" viewBox="0 0 655 135"><path d="M96 12V100H605" fill="none" stroke="#496470" stroke-width="2"/><text x="5" y="18" font-size="17">'+name+'</text><text x="85" y="40" text-anchor="end">'+high+'</text><text x="85" y="93" text-anchor="end">'+low+'</text><path d="'+path+'" stroke="#006d76" stroke-width="5" fill="none"/><path d="M'+(96+500*t)+' 10v90" stroke="#ba501f" stroke-width="3"/><g font-size="17"><text x="94" y="121">0</text><text x="183" y="121">0,2</text><text x="406" y="121">0,65</text><text x="580" y="121">1 s</text></g></svg>').join('')
+}
+new MutationObserver(curves).observe($('ind-loop'),{childList:true});
+const curveBtn=add($('loop-show').parentElement,'button','Visa flödesgraf');$('loop-show').before(curveBtn);
+curveBtn.onclick=()=>{plotStage=(plotStage+1)%3;curveBtn.textContent=['Visa flödesgraf','Lägg till spänningsgraf','Dölj grafer'][plotStage];curves()};
+function resetPlot(){plotStage=0;curveBtn.textContent='Visa flödesgraf';curves()}
+page(14).addEventListener('lesson:reset',resetPlot);$('loop-reset').addEventListener('click',resetPlot);
+const far=add(page(15),'details','<summary>Hur läser vi av förändringen?</summary>'+timePlot([['Φ (mWb)','12','30','M96 88H196L421 32H596']],.65)+'<p>Från 0,20 till 0,65 s ökar flödet från 12 till 30 mWb. Dela ökningen 18 mWb med tiden 0,45 s. Varje varv bidrar med 40 mV. Seriekopplade lika varv ger tillsammans N gånger så stor spänning. Med positiv normal inåt är positivt omlopp medurs. Det ökande flödet ger negativ spänning.</p><p>Återvänd till svetsen. Varifrån kommer energin? Var i uppställningen ändras flödet?</p>','panel');find(15,'h1').after(far);
+document.addEventListener('fy2:mode',()=>{if(repeat&&window.Fy2Physics)$('ind-lenz').innerHTML=window.Fy2Physics.loopMotion(.45,true)});
+const lp=find(16,'.panel'),lpParts=[...lp.children];lpParts.forEach(x=>x.classList.add('long-only'));
+steps(16,lp,lines('Flödet in i bilden ökar. Vilket fält kan motverka ökningen?','Strömmen måste ge ett fält ut ur bilden. Rikta höger tumme utåt.','Fingrarna följer strömmen moturs. Den går uppåt i staven.','Magnetkraften på staven verkar åt vänster. För konstant fart måste vi dra åt höger. Arbetet övergår i värme i kretsen.'),'Undersök förändringen',i=>{
+ if(!window.Fy2Physics||repeat)return;
+ const {A,T,loopMotion}=window.Fy2Physics;
+ const arrows=(i>=2?T(184,198,'⊙ utåt','#08798d',20):'')+(i>=4?A(393,112,315,112,'#a34123',4)+T(295,94,'Kraft','#a34123',18):'');
+ $('ind-lenz').innerHTML=loopMotion(.45,i>=3).replace('</svg>',arrows+'</svg>')
+});
+const ring=add(page(18),'details','<summary>Jämför med ringen</summary>'+page(17).innerHTML.split('</h1>')[1],'panel');
+add(page(18),'details','<summary>Varför bromsas magneten?</summary><p>Se röret som många slutna ringar. När magneten närmar sig en ring ökar flödets belopp. När den avlägsnar sig minskar det. Virvelströmmarna i ringarna ger fält som bromsar rörelsen i båda fallen. Röret värms upp.</p>','panel');
+steps(19,find(19,'.panel'),[...find(20,'.panel').children],'Markera flödesändringen',i=>{
+ const svg=find(19,'svg');svg.querySelector('.triangle')?.remove();
+ if(i)svg.insertAdjacentHTML('beforeend','<g class="triangle" fill="#993f21" font-size="17"><path d="M110 214H480V75" stroke="#993f21" stroke-width="3" stroke-dasharray="6 4" fill="none"/><text x="200" y="240">Δt = 1,7 s</text><text x="488" y="155">ΔΦ = 33 mWb</text></g>')
+});
+const graph=add($('ind-flux-graph').parentElement,'div','');$('ind-flux-graph').after(graph);
+const intervals=['M85 92H244','M244 62H403','M403 17H509'];
+steps(21,find(21,'.panel'),[...page(22).querySelectorAll('.panel p')],'Jämför intervall 1',i=>{
+ graph.innerHTML=i?'<svg role="img" aria-label="Spänningen i de visade intervallen" viewBox="0 0 690 150"><path d="M85 5V115H615M85 62H615" stroke="#416671" fill="none"/><g font-size="18"><text x="5" y="19">U (V)</text><text x="50" y="27">3</text><text x="50" y="67">0</text><text x="40" y="99">−2</text><text x="230" y="138">0,3</text><text x="390" y="138">0,6</text><text x="495" y="138">0,8</text><text x="570" y="138">t (s)</text></g><path d="'+intervals.slice(0,i).join('')+'" fill="none" stroke="#a34123" stroke-width="5"/></svg>':'';
+ if(i&&i<=3){$('flux-time').value=[.15,.45,.7][i-1];$('flux-time').dispatchEvent(new Event('input'))}
+});
+$('flux-time-reset').addEventListener('click',()=>{page(21).dispatchEvent(new Event('lesson:reset'));render()});
+const recap=add(page(21),'p','På en böjd graf ger tangentens lutning förändringen per sekund just då. Multiplicera med −N för att få den momentana spänningen.');
+const tangentBtn=add(page(21),'button','Fördjupning · tangentens lutning');tangentBtn.onclick=()=>go(22);
+const transfer=find(22,'.repeat-card'),transferHome=document.createComment('transfer');transfer.before(transferHome);
+page(24).querySelectorAll('[data-goal-exercise]').forEach((p,i)=>p.textContent=['Öva med staven och kontrollera polariteten.','Öva med spolen och flödesgrafens tre intervall.','Öva med slingan och förklara bromskraften.'][i]);
+const resetClass=()=>{resetPlot();for(const d of document.querySelectorAll('.class-extra details,details.class-extra'))d.open=false};
+function layout(){
+ const options=[...$('jump').options];
+ slides.forEach((s,i)=>{
+  const k=route.indexOf(i),nr=repeat?i+1:k+1;
+  options[i].hidden=!repeat&&k<0;options[i].textContent=(nr||'Extra')+'. '+s.dataset.title;
+  const badge=s.querySelector('.kicker');if(badge)badge.textContent=(nr?String(nr).padStart(2,'0'):'Extra')+(repeat?'':' · Repetition '+(i+1))+' · '+badge.textContent.split(' · ').pop()
+ });
+ if(repeat){home.after(passage);transferHome.after(transfer)}else{page(16).append(passage);page(21).append(transfer)}
+ resetClass()
+}
+function adjacent(dir){
+ if(repeat)return current+dir;
+ if(current===22)return dir<0?20:23;
+ return dir>0?route.find(i=>i>current)??23:route.filter(i=>i<current).pop()??0
+}
+
+function render(){slides.forEach((s,i)=>s.classList.toggle('active',i===current));$('#counter').textContent=repeat?(current+1)+' / '+slides.length:route.includes(current)?(route.indexOf(current)+1)+' / '+route.length:'Fördjupning';$('#jump').value=String(current);$('#prev').disabled=current===0;$('#next').disabled=current===slides.length-1;const a=slides[current].querySelector('.answer:not(.open)');$('#step').textContent=(a||(!repeat&&actions.get(current)?.pending()))?'Visa nästa steg':current===slides.length-1?'Slut':'Nästa bild';$('#step').disabled=!a&&current===slides.length-1;}
 function go(n){current=Math.max(0,Math.min(slides.length-1,n));if(!repeat)slides[current].querySelectorAll('.answer.open').forEach(x=>x.classList.remove('open'));render();window.scrollTo(0,0)}
-function reveal(){const a=slides[current].querySelector('.answer:not(.open)');if(a){a.classList.add('open');render()}else if(current<slides.length-1)go(current+1)}
-$('#prev').onclick=()=>go(current-1);$('#next').onclick=()=>go(current+1);$('#step').onclick=reveal;
+function reveal(){if(!repeat&&actions.get(current)?.next()){render();return}const a=slides[current].querySelector('.answer:not(.open)');if(a){a.classList.add('open');render()}else if(current<slides.length-1)go(adjacent(1))}
+$('#prev').onclick=()=>go(adjacent(-1));$('#next').onclick=()=>go(adjacent(1));$('#step').onclick=reveal;
 $('#reset').onclick=()=>{slides[current].querySelectorAll('.answer.open').forEach(x=>x.classList.remove('open'));slides[current].dispatchEvent(new Event('lesson:reset'));render()};
 slides.forEach((s,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+'. '+s.dataset.title;$('#jump').appendChild(o)});$('#jump').onchange=e=>go(+e.target.value);
 document.querySelectorAll('[data-reveal]').forEach(btn=>btn.onclick=()=>{btn.nextElementSibling?.classList.toggle('open');render()});
-function mode(r){repeat=r;document.body.classList.toggle('repeat',r);$('#class').classList.toggle('selected',!r);$('#repetition').classList.toggle('selected',r);$('#class').setAttribute('aria-pressed',String(!r));$('#repetition').setAttribute('aria-pressed',String(r));document.dispatchEvent(new Event('fy2:mode'))}$('#class').onclick=()=>mode(false);$('#repetition').onclick=()=>mode(true);
+function mode(r){repeat=r;document.body.classList.toggle('repeat',r);$('#class').classList.toggle('selected',!r);$('#repetition').classList.toggle('selected',r);$('#class').setAttribute('aria-pressed',String(!r));$('#repetition').setAttribute('aria-pressed',String(r));layout();document.dispatchEvent(new Event('fy2:mode'));go(!repeat&&!route.includes(current)?adjacent(-1):current)}$('#class').onclick=()=>mode(false);$('#repetition').onclick=()=>mode(true);
 $('#teacher').onclick=()=>{showTeacher=!showTeacher;document.body.classList.toggle('show-teacher',showTeacher);$('#teacher').setAttribute('aria-pressed',String(showTeacher))};
 $('#fullscreen').onclick=()=>document.fullscreenElement?document.exitFullscreen().catch(()=>{}):document.documentElement.requestFullscreen().catch(()=>{});
-document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,button,summary')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();reveal()}if(e.key==='ArrowLeft'){e.preventDefault();go(current-1)}});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,button,summary')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();reveal()}if(e.key==='ArrowLeft'){e.preventDefault();go(adjacent(-1))}});
 document.querySelectorAll('[data-quiz]').forEach(box=>{const msg=box.querySelector('.feedback');box.querySelectorAll('button[data-choice]').forEach(b=>b.onclick=()=>{box.querySelectorAll('button[data-choice]').forEach(x=>x.classList.remove('selected','good','wrong'));b.classList.add('selected');if(repeat||box.dataset.open==='yes'){const ok=b.dataset.choice===box.dataset.correct;msg.innerHTML=(ok?'Rätt. ':'Inte riktigt. ')+(ok?box.dataset.why:box.dataset.hint);b.classList.add(ok?'good':'wrong')}else msg.textContent='Markerat. Förklara för en kamrat innan återkopplingen visas.'});let show=box.querySelector('[data-feedback]');if(!show){show=document.createElement('button');show.type='button';show.textContent='Visa återkoppling';show.dataset.feedback='';box.appendChild(show)}show.onclick=()=>{box.dataset.open=box.dataset.open==='yes'?'no':'yes';if(box.dataset.open==='yes'){msg.innerHTML=box.dataset.why;const right=box.querySelector('button[data-choice="'+box.dataset.correct+'"]');if(right)right.classList.add('good');}else{msg.textContent='Förutsäg först.';box.querySelectorAll('button.good').forEach(x=>x.classList.remove('good'))}show.textContent=box.dataset.open==='yes'?'Dölj återkoppling':'Visa återkoppling';};box.closest('.slide')?.addEventListener('lesson:reset',()=>{box.querySelectorAll('button.selected').forEach(b=>b.classList.remove('selected','good','wrong'));box.dataset.open='no';msg.textContent='Förutsäg och motivera.'})});
 if($('#settings'))$('#settings').onclick=()=>{$('#editor').hidden=!$('#editor').hidden};if($('#apply'))$('#apply').onclick=()=>{document.querySelectorAll('#editor [data-ref-input]').forEach(el=>document.querySelectorAll('[data-ref="'+el.dataset.refInput+'"]').forEach(x=>x.textContent=el.value.trim()||'Ej angivet'));$('#editor').hidden=true};
 let timerDuration=1200,remaining=1200,timerInterval=null,deadline=0;
@@ -165,6 +276,7 @@ function fieldOnRod(charges=false,moving=true,L=.20,B=.40,v=3){
  T(rodX+rodW+21+vArrow,cy+7,'v','#218a73',mobile?22:20):T(mobile?280:380,cy+10,'v = 0','#26846e',20))+
  T(18,mobile?35:38,'B = '+fmt(b,2)+' T · in i bilden','#0e788e',mobile?20:18)+
  T(mobile?18:480,mobile?61:68,'L = '+fmt(length*100,0)+' cm','#476c78',mobile?18:17);
+ if(moving&&v>0)out+=T(mobile?240:345,mobile?35:38,'v = '+fmt(v,1)+' m/s','#126758',16);
  if(charges){
   for(let j=0;j<3;j++){
    out+=T(rodX+7,top+24+j*19,'+','#b65540',20)+T(rodX+7,bot-14-j*19,'−','#0c7d93',20);
@@ -238,7 +350,7 @@ function fluxAngle(B=.4,area=.08,deg=0){
 function fluxPiece(t){
  const x=u=>85+530*u,y=u=>252-50*u,phi=u=>u<.3?10*u:u<.6?3:u<.8?3*(.8-u)/.2:0,pts=[[0,0],[.3,3],[.6,3],[.8,0],[1,0]];
  const slope=t<.3?10:t<.6?0:t<.8?-15:0,U=[.3,.6,.8].some(k=>Math.abs(t-k)<1e-10)?NaN:slope===0?0:-.2*slope;
- let s=A(85,258,640,258,'#6d8a94',2)+A(85,258,85,40,'#6d8a94',2)+T(24,36,'Φ (mWb)','#0c7690')+T(608,288,'t (s)','#50717c')+
+ let s=T(56,107,'3','#08798d',17)+T(56,254,'0','#08798d',17)+A(85,258,640,258,'#6d8a94',2)+A(85,258,85,40,'#6d8a94',2)+T(24,36,'Φ (mWb)','#0c7690')+T(608,288,'t (s)','#50717c')+
  '<path d="'+pts.map((p,i)=>(i?'L':'M')+x(p[0])+' '+y(p[1])).join('')+'" stroke="#078498" stroke-width="5" fill="none"/>';
  for(const z of [.3,.6,.8])s+=T(x(z)-10,290,fmt(z,1),'#52707c',14);
  s+='<circle cx="'+x(t)+'" cy="'+y(phi(t))+'" r="7" fill="#bc6748" stroke="white" stroke-width="2"/>';
@@ -254,11 +366,11 @@ function tangent(t){
  T(23,40,'Φ (mWb)','#0b8095')+T(609,288,'t (s)','#57717c');
  return {html:S(s,690,330,'Flöde som sinusformad kurva med korrekt tangentlutning'),phi:phi(t),U:-.2*slope};
 }
-function loopMotion(t){
+function loopMotion(t,showI=false){
  const fract=t<=.2?0:t>=.65?1:(t-.2)/.45,xx=305+158*fract,yy=130;
  let s=field(11,6,61,68,54,42)+L(160,yy,xx,yy,'#aa704b',5)+L(160,yy+150,xx,yy+150,'#aa704b',5)+L(160,yy,160,yy+150,'#aa704b',5)+L(xx,yy,xx,yy+150,'#c17045',9)+
  T(xx+12,yy+72,'stav','#9f654a')+T(18,36,'B in i bilden','#08798d');
- if(t>.2&&t<.65)s+=A(xx+15,220,xx+75,220,'#228a71',4)+A(xx,260,xx,150,'#b66a46',4)+T(xx+28,148,'I uppåt','#a76545',16);
+ if(t>.2&&t<.65)s+=A(xx+15,220,xx+75,220,'#228a71',4)+T(xx+82,220,'v','#228a71',16);if(showI)s+=A(xx,260,xx,150,'#b66a46',4)+T(xx+28,148,'I uppåt','#a76545',16);
  return S(s,690,360,'Stav glider på skenor och ökar arean i magnetfält');
 }
 window.Fy2Physics={fmt,L,A,T,S,field,particle,fieldOnRod,compass,components,fluxAngle,fluxPiece,tangent,loopMotion};
@@ -351,7 +463,7 @@ $("flux-angle-reset").onclick=resetAngle;
 $("ind-flux-angle").closest(".slide").addEventListener("lesson:reset",resetAngle);
 let loopShown=false;
 $("ind-loop-predict").innerHTML=loopMotion(.35);
-$("ind-lenz").innerHTML=loopMotion(.45);
+if(document.body.classList.contains("repeat"))$("ind-lenz").innerHTML=loopMotion(.45,true);
 function renderLoop(){
  const t=Number($("loop-t").value),moving=t>=.2&&t<.65,fraction=t<=.2?0:t>=.65?1:(t-.2)/.45;
  const phi=12+18*fraction,emf=moving?-.04:0;
@@ -504,7 +616,7 @@ $('pass-reset').onclick=resetPass;$('passage').closest('.slide').addEventListene
 window.addEventListener('load',()=>{
  const total=document.querySelectorAll('#slides > section.slide').length;
  const navigation=document.getElementById('counter')?.textContent||'';
- if(total<2||!navigation.includes(' / '+total)){
+ if(total<2||!navigation.includes(' / 14')&&!navigation.includes(' / '+total)){
   const message=document.createElement('p');message.setAttribute('role','alert');
   message.style.cssText='margin:12px auto;max-width:900px;background:#fff1df;padding:15px;color:#8a301b;font:16px system-ui;border:2px solid #a84a33;border-radius:10px';
   message.textContent='Något gick fel när lektionsbilderna skulle startas. Ladda om sidan eller meddela läraren.';
