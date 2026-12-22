@@ -4,6 +4,7 @@ on:
     branches:
       - ht-after-halloween-to-christmas-2026
       - spring-through-summer-and-fy1-ak1-2026
+      - main
   workflow_dispatch:
   pull_request:
     paths:
@@ -119,9 +120,6 @@ on:
       - 'fy1/kapitel-9/**'
       - 'fy2/kapitel-2/**'
       - 'fy2/kapitel-3/**'
-  push:
-    branches: [main]
-    paths: ['jafla/vecka4/**', '.github/workflows/jafla-vecka4.yml']
   workflow_dispatch:
 permissions:
   contents: read
