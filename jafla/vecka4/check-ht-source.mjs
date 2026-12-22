@@ -27,8 +27,30 @@ try{
    if(await page.locator('script[data-start-bridge-ht]').count()){
     const bridge=page.locator('.lesson-start-bridge, .slide.active [data-start-question]').first();
     await bridge.waitFor({state:'visible'});
-    assert.ok((await bridge.locator('details summary').first().textContent()).includes('Visa återblick'),'Missing previous-lesson recall for '+route.path);
-    assert.equal(await bridge.locator('details').first().evaluate(element=>element.open),false,'Recall should stay closed until requested');
+    const recallDetails=bridge.locator('details').first();
+    if(await recallDetails.count()){
+     const control=recallDetails.locator('summary').first();
+     assert.ok(await control.isVisible(),'The previous-lesson recall must be clickable for '+route.path);
+     assert.match(await control.innerText(),/Visa (?:återblick|samband|återkoppling)/iu,'Missing previous-lesson recall for '+route.path);
+     assert.equal(await recallDetails.evaluate(element=>element.open),false,'Recall should stay closed until requested on '+route.path);
+     await control.click();
+     const recall=recallDetails.locator('[data-start-recall]').first();
+     await recall.waitFor({state:'visible'});
+     assert.ok((await recall.innerText()).trim().length>0,'The previous-lesson recall must contain an explanation for '+route.path);
+     await control.click();
+     assert.equal(await recallDetails.evaluate(element=>element.open),false,'Recall should close after review on '+route.path);
+    }else{
+     const control=bridge.locator('button[data-disclose],button[data-reveal]').first();
+     assert.equal(await control.count(),1,'An existing start question needs a clickable recall control for '+route.path);
+     assert.match(await control.innerText(),/Visa (?:återblick|samband|återkoppling)/iu,'Missing previous-lesson recall for '+route.path);
+     const targetId=await control.getAttribute('aria-controls');
+     assert.ok(targetId,'Recall control must identify its answer for '+route.path);
+     const recall=page.locator('#'+targetId);
+     assert.equal(await recall.isVisible(),false,'Recall should stay hidden until requested on '+route.path);
+     await control.click();
+     await recall.waitFor({state:'visible'});
+     assert.ok((await recall.innerText()).trim().length>0,'The previous-lesson recall must contain an explanation for '+route.path);
+    }
    }
    await page.locator('button[data-jafla-source-help]').click();
    const panel=page.frameLocator('[data-jafla-source-dialog]>iframe');
