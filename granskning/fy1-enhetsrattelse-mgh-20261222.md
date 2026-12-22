@@ -14,7 +14,7 @@ Kontrollräkning: 500 kg × 9,82 m/s² × 15 m = 73 650 J, 5,0 kg × 9,82 m/s² 
 
 ## Regression och avgränsning
 
-Tre Playwright-kontroller testar det öppnade mellanledet och bekräftar höjden i meter samt resultatet i joule. Befintliga kontroller och övriga lektionsinnehåll behålls. Jaflas metodkort och källbindningar uppdateras till den ändrade källan; publication review är avgränsad till denna rättelse.
+Tre Playwright-kontroller testar det öppnade mellanledet och bekräftar höjden i meter samt resultatet i joule. Den befintliga exakta källsnapshoten uppdateras med endast dessa tre dokumenterade textbyten; andra ändringar i lektionsfilerna avvisas av regressionen. Befintliga kontroller och övriga lektionsinnehåll behålls. Jaflas metodkort och källbindningar uppdateras till den ändrade källan; publication review är avgränsad till denna rättelse.
 
 Detta dokument verifierar inte hela Fy1 Åk1 eller samtliga punkter K01–K26. CI-körning, visuell kontroll av renderade bilder och kontroll av publicerad version återstår innan felloggens poster kan stängas. Ingen lärarattest eller AI-approval skapas.
 
