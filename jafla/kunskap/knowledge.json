@@ -13346,7 +13346,7 @@
         "vinkelberäkning"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "9194e2117d646c7f33630d6c6157f41eccf36061",
+      "blob": "9f9c5fe374122a376ba783169c824129c34e9bdc",
       "location": "Arcusoperationerna",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
       "body": "v=arcsin(a/c), v=arccos(b/c), v=arctan(a/b). Välj kvot efter kända sidor. Räknaren i DEG.",
@@ -13372,7 +13372,7 @@
         "trianglar"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "9194e2117d646c7f33630d6c6157f41eccf36061",
+      "blob": "9f9c5fe374122a376ba783169c824129c34e9bdc",
       "location": "Nu räknar du i boken",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
       "body": "S.219–220. Nivå 1 4101–4106, nivå 2 4107–4109, nivå 3 4110–4111. Alla uppgifter och deluppgifter på minst två hela nivåer.",
@@ -13391,7 +13391,7 @@
         "tangens"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "9194e2117d646c7f33630d6c6157f41eccf36061",
+      "blob": "9f9c5fe374122a376ba783169c824129c34e9bdc",
       "location": "Sinus, cosinus och tangens",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
       "body": "För vinkeln v: a motstående katet, b närliggande katet, c hypotenusa. sin v=a/c, cos v=b/c, tan v=a/b. Likformighet: ka/kc=a/c, kb/kc=b/c, ka/kb=a/b. Kvoterna beror på vinkeln, inte triangelns storlek.",
@@ -13430,7 +13430,7 @@
         "sinus"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "9194e2117d646c7f33630d6c6157f41eccf36061",
+      "blob": "9f9c5fe374122a376ba783169c824129c34e9bdc",
       "location": "Bestäm hypotenusan",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
       "body": "sin 35°=8,0/x ⇒x sin 35°=8,0 ⇒x=8,0/sin 35°≈13,9 dm. Hypotenusan är längsta sidan. Gradläge.",
@@ -13457,7 +13457,7 @@
         "deltrianglar"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "9194e2117d646c7f33630d6c6157f41eccf36061",
+      "blob": "9f9c5fe374122a376ba783169c824129c34e9bdc",
       "location": "Bestäm vinklarna i triangeln BCD",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
       "body": "AB=8+5=13 m. Pythagoras: CB=√205 m. cos ACB=6/√205, ACB≈65,22°. cos CBD=13/√205, CBD≈24,78°. CD=10 m, cos ACD=6/10, ACD≈53,13°. DCB=ACB−ACD≈65,22°−53,13°=12,09°. BDC=180°−CBD−DCB≈180°−24,78°−12,09°=143,13°. Behåll orundade mellanvärden. Original-PDF visar Pythagoras och arccos i större triangeln; fullföljd mindre triangel och vinkelsumma är en metodtrogen komplettering.",
@@ -22925,7 +22925,7 @@
     "lessons": [
       {
         "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-        "blob": "9194e2117d646c7f33630d6c6157f41eccf36061",
+        "blob": "9f9c5fe374122a376ba783169c824129c34e9bdc",
         "locations": [
           {
             "title": "Sinus, cosinus och tangens",
