@@ -223,7 +223,11 @@ function mount({host,kind,rows,concepts,figureFor,getIndex,request,display,openL
     if(target)c=items.find(x=>x.term===target);
     if(c&&figureFor){menu.explain(c);return}
    }
-   if(c&&(!r.certain||/90|minustecken|virvelstrom|utan strom|3 v|tre volt/.test(q))){menu.explain(c);return}
+   if(!c&&figureFor&&!induction){
+    const matches=items.filter(c=>[c.term,...(c.aliases||[])].some(n=>fold(n).length>=4&&(' '+q+' ').includes(' '+fold(n)+' ')));
+    if(matches.length===1)c=matches[0];
+   }
+   if(c&&(figureFor||!r.certain||/90|minustecken|virvelstrom|utan strom|3 v|tre volt/.test(q))){menu.explain(c);return}
   }
   if(!r.hits.length){if(face)face(0);feedback.append(el('p',r.reason==='protected'?'Jag hjälper dig att repetera materialet, inte med bedömningsfacit. Välj ett begrepp.':'Jag hittar ingen tillräckligt säker lektionskoppling. Skriv ett begrepp eller precisera frågan.'));return;}
   if(r.certain){select(r.hits[0].i,queryMode);return}

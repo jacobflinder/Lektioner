@@ -16,7 +16,7 @@
  };
  const openLesson=()=>sendGuide('jafla:guide-view');
  const host=document.getElementById('help-menu')||document.querySelector('main');
- const guide=JaflaLocalGuide.mount({host,kind,rows,getIndex,ready:()=>getIndex()>=0,request:index=>sendGuide('jafla:guide-nav',{index}),display:(i,m)=>{
+ const guide=JaflaLocalGuide.mount({host,kind,rows,concepts:window.Week2Figures?.concepts(kind),figureFor:window.Week2Figures?c=>window.Week2Figures.figure(kind,c.term):undefined,getIndex,ready:()=>getIndex()>=0,request:index=>sendGuide('jafla:guide-nav',{index}),display:(i,m)=>{
   const key=m==='practice'?'example':m==='why'?'why':m==='summary'?'summary':'basic';
   const label={example:'Ett enklare exempel',why:'Förklara varför',summary:'Sammanfattning',basic:'Förklaring till bilden'}[key];
   if(m==='practice'&&__PRACTICE__){ownAnswer();return}

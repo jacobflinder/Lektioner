@@ -1833,7 +1833,11 @@ function mount({host,kind,rows,concepts,figureFor,getIndex,request,display,openL
     if(target)c=items.find(x=>x.term===target);
     if(c&&figureFor){menu.explain(c);return}
    }
-   if(c&&(!r.certain||/90|minustecken|virvelstrom|utan strom|3 v|tre volt/.test(q))){menu.explain(c);return}
+   if(!c&&figureFor&&!induction){
+    const matches=items.filter(c=>[c.term,...(c.aliases||[])].some(n=>fold(n).length>=4&&(' '+q+' ').includes(' '+fold(n)+' ')));
+    if(matches.length===1)c=matches[0];
+   }
+   if(c&&(figureFor||!r.certain||/90|minustecken|virvelstrom|utan strom|3 v|tre volt/.test(q))){menu.explain(c);return}
   }
   if(!r.hits.length){if(face)face(0);feedback.append(el('p',r.reason==='protected'?'Jag hjälper dig att repetera materialet, inte med bedömningsfacit. Välj ett begrepp.':'Jag hittar ingen tillräckligt säker lektionskoppling. Skriv ett begrepp eller precisera frågan.'));return;}
   if(r.certain){select(r.hits[0].i,queryMode);return}
@@ -1997,7 +2001,7 @@ root.JaflaLessonBridge={navigate,capture,render,boxFigure,watch};
  };
  const openLesson=()=>sendGuide('jafla:guide-view');
  const host=document.getElementById('help-menu')||document.querySelector('main');
- const guide=JaflaLocalGuide.mount({host,kind,rows,getIndex,ready:()=>getIndex()>=0,request:index=>sendGuide('jafla:guide-nav',{index}),display:(i,m)=>{
+ const guide=JaflaLocalGuide.mount({host,kind,rows,concepts:window.Week2Figures?.concepts(kind),figureFor:window.Week2Figures?c=>window.Week2Figures.figure(kind,c.term):undefined,getIndex,ready:()=>getIndex()>=0,request:index=>sendGuide('jafla:guide-nav',{index}),display:(i,m)=>{
   const key=m==='practice'?'example':m==='why'?'why':m==='summary'?'summary':'basic';
   const label={example:'Ett enklare exempel',why:'Förklara varför',summary:'Sammanfattning',basic:'Förklaring till bilden'}[key];
   if(m==='practice'&&J15.map[J15Kind]?.[i]){ownAnswer();return}

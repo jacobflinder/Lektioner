@@ -351,3 +351,6 @@ Lokal kontroll av FY2-003-IND-22. Chrome passerade 672 kontroller av fysik och g
 18aed19, fy2/kapitel-3/induktion/index.html, huvudbilder 3–4, 6–7, 9–11 och 13. Vid genomgången saknades bland annat en bild av bromskrafterna och gemensam intervallmarkering. Begreppssvaren i Jaflas lokala guide gav enbart text. Visa orsak och följd stegvis i lektionen och återanvänd de granskade figurerna i svaren.
 - Rättat i sol/induktion-figurer. Första körningen avslöjade även en ogiltig dokumentreferens när panelen importerade SVG. Korrigerad till svarsrutans ägardokument. Tidsaxlarnas marginaler gjordes lika.
 - Verifierad och stängd lokalt. induktion-figurer.cjs godkänd i 390, 768, 1280 och 1440 px. 672 kontroller i deep-review-fy2-28.cjs godkända. Pages-kontroll överlämnas till Luna.
+
+### V2-2027-FIG-001 · 2026-12-22 · P2
+Fem lektioner på vecka 2, bas ef79c56. Stegvisa undervisningsfigurer saknades i delar av resonemangen, och endast ett startbegrepp per lektionsspecifik Jafla-panel var tillgängligt för förslag. Åtgärdat med gemensam figurkälla, 29 begrepp och frivilligt bildbyte. Testat i Chrome/WebKit på fyra bredder. Pekarklick efter panelens höjdanpassning verifierat i Chrome på mobil. Originalunderlag och full manuell omgranskning kvarstår enligt granskning/vecka2-figurer.md. Status Åtgärdad, publiceringskontroll återstår.
