@@ -40,6 +40,11 @@
         "before": "sub(E,'tillförd')",
         "after": "sub('<mrow>'+E+'</mrow>','tillförd')",
         "reason": "Group the existing Δ and quantity into one MathML base; preserve the index and all calculation values."
+      },
+      {
+        "before": "quantity(15,joule)",
+        "after": "quantity(15,u('m'))",
+        "reason": "Correct the height factor to meters as labeled in the figure; preserve all numeric values and later calculations."
       }
     ]
   },
@@ -66,6 +71,11 @@
         "before": "      pendulumModel.querySelector('#pendulum-position').textContent = position;",
         "after": "      pendulumModel.querySelector('#pendulum-position').innerHTML = degrees === 0 ? 'botten' : '<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>'+Math.abs(degrees)+'</mn><mo>°</mo></mrow></math> '+(degrees<0?'vänster':'höger');",
         "reason": "Typeset only the dynamic angle, keep original direction words, aria-valuetext and numerical model."
+      },
+      {
+        "before": "quantity('2,0',J)),quantity('98,2',J)",
+        "after": "quantity('2,0',u('m'))),quantity('98,2',J)",
+        "reason": "Correct only the height factor to meters as labeled in the figure; preserve the energy result and later calculations."
       }
     ]
   },
@@ -79,7 +89,14 @@
     "model": "extra-vinschens-effekt",
     "path": "fy1/kapitel-5/extra-vinschens-effekt/index.html",
     "script": "fy1/kapitel-5/extra-vinschens-effekt/extra-vinschens-effekt.js",
-    "slides": 8
+    "slides": 8,
+    "scriptRepairs": [
+      {
+        "before": "quantity('2,0',J),quantity('392,8',J)",
+        "after": "quantity('2,0',u('m')),quantity('392,8',J)",
+        "reason": "Correct only the height factor to meters as labeled in the figure; preserve the useful-energy result."
+      }
+    ]
   },
   {
     "model": "laboration-impuls-och-rorelsemangd",

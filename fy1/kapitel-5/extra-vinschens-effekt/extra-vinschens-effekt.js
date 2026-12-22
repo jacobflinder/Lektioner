@@ -67,7 +67,7 @@
     activity:[
       {title:'Samma last, samma höjd',label:'Läs av figuren',
         body:`<p>Använd <i>g</i> = 9,82 m/s². Den nyttiga energin är lastens ökning av lägesenergi.</p>${question('Markera vad som är givet i figuren. Beräkna den nyttiga energin innan du går vidare.')}`,side:setup,
-        steps:[`${eq(useful,v('m')+v('g')+o('Δ')+v('h'))}${eq(useful,n(20)+o('·')+n('9,82')+o('·')+quantity('2,0',J),quantity('392,8',J))}`]},
+        steps:[`${eq(useful,v('m')+v('g')+o('Δ')+v('h'))}${eq(useful,n(20)+o('·')+n('9,82')+o('·')+quantity('2,0',u('m')),quantity('392,8',J))}`]},
       {title:'Hur mycket effekt går till lyftet?',label:'Genomarbetat exempel',
         body:`<p>Verkningsgraden anger nyttig andel av den tillförda effekten. Vinschen har först verkningsgraden 50 %.</p>${eq(eta,f(Pn,Pt))}${question('Lös ut den nyttiga effekten. Vilken effekt får du använda tillsammans med lastens 392,8 J för att räkna lyfttiden?')}`,
         steps:[`${eq(Pn,eta+Pt,n('0,50')+o('·')+quantity(120,watt),quantity(60,watt))}${eq(t,f(useful,Pn),f(quantity('392,8',J),quantity(60,watt)))}${eq(t+o('≈')+quantity('6,5',seconds))}`]},
