@@ -150,11 +150,64 @@ const lessons=[
  ['fy2/kapitel-3/jordens-magnetfalt','live-ht-fy2-jordens-magnetfalt'],
  ['fy2/kapitel-3/laddade-partiklar','live-ht-fy2-laddade-partiklar'],
  ['fy2/kapitel-3/raknestuga-kraft-jordfalt','live-ht-fy2-raknestuga-kraft-jordfalt'],
+ ['fy1/kapitel-2/si-systemet','live-vt27-fy1-kapitel-2-si-systemet'],
+ ['fy1/kapitel-2/densitet','live-vt27-fy1-kapitel-2-densitet'],
+ ['fy1/kapitel-2/matnoggrannhet','live-vt27-fy1-kapitel-2-matnoggrannhet'],
+ ['fy1/kapitel-2/storheter-och-enheter','live-vt27-fy1-kapitel-2-storheter-och-enheter'],
+ ['fy1/kapitel-3/hastighet','live-vt27-fy1-kapitel-3-hastighet'],
+ ['fy1/kapitel-3/s-t-graf','live-vt27-fy1-kapitel-3-s-t-graf'],
+ ['fy1/kapitel-3/acceleration','live-vt27-fy1-kapitel-3-acceleration'],
+ ['fy1/kapitel-3/v-t-och-a-t-grafer','live-vt27-fy1-kapitel-3-v-t-och-a-t-grafer'],
+ ['fy1/kapitel-3/hastigheten-for-en-vagn','live-vt27-fy1-kapitel-3-hastigheten-for-en-vagn'],
+ ['fy1/kapitel-3/konstant-acceleration','live-vt27-fy1-kapitel-3-konstant-acceleration'],
+ ['fy1/kapitel-4/newtons-forsta-lag','live-vt27-fy1-kapitel-4-newtons-forsta-lag'],
+ ['fy1/kapitel-4/olika-krafter','live-vt27-fy1-kapitel-4-olika-krafter'],
+ ['fy1/kapitel-4/vagn-och-vikt','live-vt27-fy1-kapitel-4-vagn-och-vikt'],
+ ['fy1/kapitel-4/extra-ovning-newtons-lagar','live-vt27-fy1-kapitel-4-extra-ovning-newtons-lagar'],
+ ['fy1/kapitel-4/tyngdkraft-och-normalkraft','live-vt27-fy1-kapitel-4-tyngdkraft-och-normalkraft'],
+ ['fy1/kapitel-4/phet-newtons-andra-lag','live-vt27-fy1-kapitel-4-phet-newtons-andra-lag'],
+ ['fy1/kapitel-4/hookes-lag-och-gravitationslagen','live-vt27-fy1-kapitel-4-hookes-lag-och-gravitationslagen'],
+ ['fy1/kapitel-4/friktion','live-vt27-fy1-kapitel-4-friktion'],
+ ['fy1/kapitel-4/lutande-plan','live-vt27-fy1-kapitel-4-lutande-plan'],
+ ['fy1/kapitel-4/kraftmoment-och-tyngdpunkt','live-vt27-fy1-kapitel-4-kraftmoment-och-tyngdpunkt'],
+ ['fy1/kapitel-4/extra-ovning-kraftkapitlet','live-vt27-fy1-kapitel-4-extra-ovning-kraftkapitlet'],
+ ['fy1/kapitel-5/arbete-och-energi','live-vt27-fy1-kapitel-5-arbete-och-energi'],
+ ['fy1/kapitel-5/bokarbete-arbete-och-energi','live-vt27-fy1-kapitel-5-bokarbete-arbete-och-energi'],
+ ['fy1/kapitel-5/lage-och-rorelseenergi','live-vt27-fy1-kapitel-5-lage-och-rorelseenergi'],
+ ['fy1/kapitel-5/effekt-och-verkningsgrad','live-vt27-fy1-kapitel-5-effekt-och-verkningsgrad'],
+ ['fy1/kapitel-5/extra-ovning-energi','live-vt27-fy1-kapitel-5-extra-ovning-energi'],
+ ['fy1/kapitel-5/extra-vagnens-energi','live-vt27-fy1-kapitel-5-extra-vagnens-energi'],
+ ['fy1/kapitel-5/extra-vinschens-effekt','live-vt27-fy1-kapitel-5-extra-vinschens-effekt'],
+ ['ma4/kapitel-1/forskjutna-kurvor','live-vt27-ma4-kapitel-1-forskjutna-kurvor'],
+ ['ma4/kapitel-1/summan-av-sinus-och-cosinus','live-vt27-ma4-kapitel-1-summan-av-sinus-och-cosinus'],
+ ['ma4/kapitel-1/tangensfunktioner','live-vt27-ma4-kapitel-1-tangensfunktioner'],
+ ['ma4/kapitel-1/radianer-och-trigonometriska-ekvationer','live-vt27-ma4-kapitel-1-radianer-och-trigonometriska-ekvationer'],
+ ['ma4/kapitel-1/trigonometriska-modeller','live-vt27-ma4-kapitel-1-trigonometriska-modeller'],
+ ['ma4/kapitel-2/deriveringsregler-repetition','live-vt27-ma4-kapitel-2-deriveringsregler-repetition'],
+ ['ma4/kapitel-2/derivatan-av-sinus-och-cosinus','live-vt27-ma4-kapitel-2-derivatan-av-sinus-och-cosinus'],
+ ['ma4/kapitel-2/kedjeregeln','live-vt27-ma4-kapitel-2-kedjeregeln'],
+ ['ma5/kapitel-2/bevis/induktion/exempel','live-vt27-ma5-kapitel-2-bevis-induktion-exempel'],
+ ['ma5/kapitel-3/repetition','live-vt27-ma5-kapitel-3-repetition'],
+ ['ma5/kapitel-3/implicit-derivering','live-vt27-ma5-kapitel-3-implicit-derivering'],
+ ['ma5/kapitel-3/partiell-integration','live-vt27-ma5-kapitel-3-partiell-integration'],
+ ['ma5/kapitel-3/substitution','live-vt27-ma5-kapitel-3-substitution'],
+ ['ma5/kapitel-4/primitiva-funktioner','live-vt27-ma5-kapitel-4-primitiva-funktioner'],
+ ['ma5/kapitel-4/verifiering','live-vt27-ma5-kapitel-4-verifiering'],
+ ['ma5/kapitel-4/homogena-forsta-ordningen','live-vt27-ma5-kapitel-4-homogena-forsta-ordningen'],
+ ['ma5/kapitel-4/inhomogena-forsta-ordningen','live-vt27-ma5-kapitel-4-inhomogena-forsta-ordningen'],
+ ['ma5/kapitel-4/homogena-andra-ordningen','live-vt27-ma5-kapitel-4-homogena-andra-ordningen'],
+ ['ma5/kapitel-4/inhomogena-andra-ordningen','live-vt27-ma5-kapitel-4-inhomogena-andra-ordningen'],
+ ['fy2/kapitel-4/rontgen','live-vt27-fy2-kapitel-4-rontgen'],
+ ['fy2/kapitel-4/partiklars-vagegenskaper','live-vt27-fy2-kapitel-4-partiklars-vagegenskaper'],
+ ['fy2/kapitel-4/atomens-elektronstruktur','live-vt27-fy2-kapitel-4-atomens-elektronstruktur'],
+ ['fy2/kapitel-4/kvanttal-pauliprincipen','live-vt27-fy2-kapitel-4-kvanttal-pauliprincipen'],
+ ['fy2/kapitel-5/grupparbete','live-vt27-fy2-kapitel-5-grupparbete'],
 ];
 const launcherTag=/<script\b(?=[^>]*\bdata-jafla-source-help\b)(?=[^>]*\bsrc=["'][^"']*\/jafla\/vecka4\/launcher\.js["'])[^>]*><\/script>/u;
 const sha256=text=>createHash('sha256').update(text,'utf8').digest('hex');
 const gitBlobSha1=text=>createHash('sha1').update('blob '+Buffer.byteLength(text,'utf8')+'\0','utf8').update(text,'utf8').digest('hex');
-const dynamicIds=new Set(["live-ht-mato1c-vaxande-och-avtagande","live-ht-mato1c-extrempunkter-och-terrasspunkter","live-ht-mato1c-andraderivatan","live-ht-mato1c-andraderivatans-roll-for-grafen","live-ht-mato1c-funktionens-graf-och-derivatornas-grafer","live-ht-mato1c-storsta-och-minsta-varde","live-ht-mato1c-extremvardesproblem-polynomfunktioner","live-ht-mato1c-modellering-och-fler-extremvardesproblem","live-ht-mato1c-blandade-problem","live-ht-mato1c-deriverbarhet","live-ht-mato1c-primitiva-funktioner","live-ht-mato1c-primitiva-funktioner-med-villkor","live-ht-mato1c-integraler-och-area","live-ht-mato1c-integralberakning-med-primitiv-funktion","live-ht-mato1c-mer-om-integraler","live-ht-mato1c-tillampningar-av-integraler","live-ht-ma4-polar-multiplikation-division","live-ht-ma4-multiplicera-dividera-med-i","live-ht-ma4-de-moivre","live-ht-ma4-ekvationen-zn-a","live-ht-ma4-eulers-formel","live-ht-ma4-andragradsekvationer","live-ht-ma4-polynomdivision","live-ht-ma4-faktorsatsen","live-ht-ma4-hogre-grad","live-ht-fy1-coulombs-lag","live-ht-fy1-elektriska-kretsar","live-ht-fy1-serie-parallell","live-ht-fy1-effekt","live-ht-fy1-elektriska-falt","live-ht-fy1-potential","live-ht-fy1-standardmodellen","live-ht-fy1-elektromagnetisk-stralning","live-ht-fy1-isotoper-och-nuklider","live-ht-fy1-karnreaktioner","live-ht-fy2-vagor-aterblick","live-ht-fy2-elektriska-falt","live-ht-fy2-magnetism","live-ht-fy2-strom-ger-magnetfalt","live-ht-fy2-spolar-och-solenoider","live-ht-fy2-jordens-magnetfalt","live-ht-fy2-laddade-partiklar","live-ht-fy2-raknestuga-kraft-jordfalt"]);
+const dynamicIds=new Set(["live-ht-fy1-coulombs-lag","live-ht-fy1-effekt","live-ht-fy1-elektriska-falt","live-ht-fy1-elektriska-kretsar","live-ht-fy1-elektromagnetisk-stralning","live-ht-fy1-isotoper-och-nuklider","live-ht-fy1-karnreaktioner","live-ht-fy1-potential","live-ht-fy1-serie-parallell","live-ht-fy1-standardmodellen","live-ht-fy2-elektriska-falt","live-ht-fy2-jordens-magnetfalt","live-ht-fy2-laddade-partiklar","live-ht-fy2-magnetism","live-ht-fy2-raknestuga-kraft-jordfalt","live-ht-fy2-spolar-och-solenoider","live-ht-fy2-strom-ger-magnetfalt","live-ht-fy2-vagor-aterblick","live-ht-ma4-andragradsekvationer","live-ht-ma4-de-moivre","live-ht-ma4-ekvationen-zn-a","live-ht-ma4-eulers-formel","live-ht-ma4-faktorsatsen","live-ht-ma4-hogre-grad","live-ht-ma4-multiplicera-dividera-med-i","live-ht-ma4-polar-multiplikation-division","live-ht-ma4-polynomdivision","live-ht-mato1c-andraderivatan","live-ht-mato1c-andraderivatans-roll-for-grafen","live-ht-mato1c-blandade-problem","live-ht-mato1c-deriverbarhet","live-ht-mato1c-extrempunkter-och-terrasspunkter","live-ht-mato1c-extremvardesproblem-polynomfunktioner","live-ht-mato1c-funktionens-graf-och-derivatornas-grafer","live-ht-mato1c-integralberakning-med-primitiv-funktion","live-ht-mato1c-integraler-och-area","live-ht-mato1c-mer-om-integraler","live-ht-mato1c-modellering-och-fler-extremvardesproblem","live-ht-mato1c-primitiva-funktioner","live-ht-mato1c-primitiva-funktioner-med-villkor","live-ht-mato1c-storsta-och-minsta-varde","live-ht-mato1c-tillampningar-av-integraler","live-ht-mato1c-vaxande-och-avtagande","live-vt27-fy1-kapitel-2-densitet","live-vt27-fy1-kapitel-2-matnoggrannhet","live-vt27-fy1-kapitel-2-si-systemet","live-vt27-fy1-kapitel-2-storheter-och-enheter","live-vt27-fy1-kapitel-3-acceleration","live-vt27-fy1-kapitel-3-hastighet","live-vt27-fy1-kapitel-3-hastigheten-for-en-vagn","live-vt27-fy1-kapitel-3-konstant-acceleration","live-vt27-fy1-kapitel-3-s-t-graf","live-vt27-fy1-kapitel-3-v-t-och-a-t-grafer","live-vt27-fy1-kapitel-4-extra-ovning-kraftkapitlet","live-vt27-fy1-kapitel-4-extra-ovning-newtons-lagar","live-vt27-fy1-kapitel-4-friktion","live-vt27-fy1-kapitel-4-hookes-lag-och-gravitationslagen","live-vt27-fy1-kapitel-4-kraftmoment-och-tyngdpunkt","live-vt27-fy1-kapitel-4-lutande-plan","live-vt27-fy1-kapitel-4-newtons-forsta-lag","live-vt27-fy1-kapitel-4-olika-krafter","live-vt27-fy1-kapitel-4-phet-newtons-andra-lag","live-vt27-fy1-kapitel-4-tyngdkraft-och-normalkraft","live-vt27-fy1-kapitel-4-vagn-och-vikt","live-vt27-fy1-kapitel-5-arbete-och-energi","live-vt27-fy1-kapitel-5-bokarbete-arbete-och-energi","live-vt27-fy1-kapitel-5-effekt-och-verkningsgrad","live-vt27-fy1-kapitel-5-extra-ovning-energi","live-vt27-fy1-kapitel-5-extra-vagnens-energi","live-vt27-fy1-kapitel-5-extra-vinschens-effekt","live-vt27-fy1-kapitel-5-lage-och-rorelseenergi","live-vt27-fy2-kapitel-4-atomens-elektronstruktur","live-vt27-fy2-kapitel-4-kvanttal-pauliprincipen","live-vt27-fy2-kapitel-4-partiklars-vagegenskaper","live-vt27-fy2-kapitel-4-rontgen","live-vt27-fy2-kapitel-5-grupparbete","live-vt27-ma4-kapitel-1-forskjutna-kurvor","live-vt27-ma4-kapitel-1-radianer-och-trigonometriska-ekvationer","live-vt27-ma4-kapitel-1-summan-av-sinus-och-cosinus","live-vt27-ma4-kapitel-1-tangensfunktioner","live-vt27-ma4-kapitel-1-trigonometriska-modeller","live-vt27-ma4-kapitel-2-derivatan-av-sinus-och-cosinus","live-vt27-ma4-kapitel-2-deriveringsregler-repetition","live-vt27-ma4-kapitel-2-kedjeregeln","live-vt27-ma5-kapitel-2-bevis-induktion-exempel","live-vt27-ma5-kapitel-3-implicit-derivering","live-vt27-ma5-kapitel-3-partiell-integration","live-vt27-ma5-kapitel-3-repetition","live-vt27-ma5-kapitel-3-substitution","live-vt27-ma5-kapitel-4-homogena-andra-ordningen","live-vt27-ma5-kapitel-4-homogena-forsta-ordningen","live-vt27-ma5-kapitel-4-inhomogena-andra-ordningen","live-vt27-ma5-kapitel-4-inhomogena-forsta-ordningen","live-vt27-ma5-kapitel-4-primitiva-funktioner","live-vt27-ma5-kapitel-4-verifiering"]);
+const springRoutes=new Set(["fy1/kapitel-2/si-systemet","fy1/kapitel-2/densitet","fy1/kapitel-2/matnoggrannhet","fy1/kapitel-2/storheter-och-enheter","fy1/kapitel-3/hastighet","fy1/kapitel-3/s-t-graf","fy1/kapitel-3/acceleration","fy1/kapitel-3/v-t-och-a-t-grafer","fy1/kapitel-3/hastigheten-for-en-vagn","fy1/kapitel-3/konstant-acceleration","fy1/kapitel-4/newtons-forsta-lag","fy1/kapitel-4/newtons-andra-lag","fy1/kapitel-4/olika-krafter","fy1/kapitel-4/vagn-och-vikt","fy1/kapitel-4/extra-ovning-newtons-lagar","fy1/kapitel-4/tyngdkraft-och-normalkraft","fy1/kapitel-4/phet-newtons-andra-lag","fy1/kapitel-4/hookes-lag-och-gravitationslagen","fy1/kapitel-4/friktion","fy1/kapitel-4/lutande-plan","fy1/kapitel-4/kraftmoment-och-tyngdpunkt","fy1/kapitel-4/extra-ovning-kraftkapitlet","fy1/kapitel-5/arbete-och-energi","fy1/kapitel-5/bokarbete-arbete-och-energi","fy1/kapitel-5/lage-och-rorelseenergi","fy1/kapitel-5/effekt-och-verkningsgrad","fy1/kapitel-5/extra-ovning-energi","fy1/kapitel-5/extra-vagnens-energi","fy1/kapitel-5/extra-vinschens-effekt","ma4/kapitel-1/forskjutna-kurvor","ma4/kapitel-1/summan-av-sinus-och-cosinus","ma4/kapitel-1/tangensfunktioner","ma4/kapitel-1/radianer-och-trigonometriska-ekvationer","ma4/kapitel-1/trigonometriska-modeller","ma4/kapitel-2/deriveringsregler-repetition","ma4/kapitel-2/derivatan-av-sinus-och-cosinus","ma4/kapitel-2/kedjeregeln","ma4/kapitel-2/produktregeln","ma4/kapitel-2/kvotregeln","ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner","ma5/kapitel-2/bevis/induktion/exempel","ma5/kapitel-3/repetition","ma5/kapitel-3/implicit-derivering","ma5/kapitel-3/partiell-integration","ma5/kapitel-3/substitution","ma5/kapitel-4/primitiva-funktioner","ma5/kapitel-4/verifiering","ma5/kapitel-4/homogena-forsta-ordningen","ma5/kapitel-4/inhomogena-forsta-ordningen","ma5/kapitel-4/homogena-andra-ordningen","ma5/kapitel-4/inhomogena-andra-ordningen","fy2/kapitel-4/rontgen","fy2/kapitel-4/partiklars-vagegenskaper","fy2/kapitel-4/atomens-elektronstruktur","fy2/kapitel-4/kvanttal-pauliprincipen","fy2/kapitel-5/grupparbete"]);
 const manifest={};
 const launcher=fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)),'launcher.js'),'utf8');
 const liveMap=launcher.match(/const liveIds=\{([^}]+)\}/u);
@@ -169,7 +222,7 @@ for(const [directory,id] of lessons){
  if(dynamicIds.has(id)){
   if(!/<script\b[^>]*\bsrc=["'][^"']*\/gemensamt\/fokuslage\.js(?:[?#][^"']*)?["'][^>]*>/iu.test(index))throw new Error(`Dynamic HT loader missing shared focus script: ${indexPath}`);
   entries.set(indexPath,{gitSha1:gitBlobSha1(index)});
-  const bridgePath='gemensamt/start-brygga-ht.js';
+  const bridgePath=springRoutes.has(directory)?'gemensamt/start-brygga-vt.js':'gemensamt/start-brygga-ht.js';
   entries.set(bridgePath,sha256(fs.readFileSync(path.join(root,bridgePath),'utf8')));
  }else{
   const attached=[...index.matchAll(new RegExp(launcherTag.source,'gu'))];
@@ -187,10 +240,9 @@ for(const [directory,id] of lessons){
  }
  manifest[id]=[...entries].sort(([a],[b])=>a.localeCompare(b)).map(([sourcePath,sha])=>dynamicIds.has(id)&&sourcePath===indexPath?({path:sourcePath,gitSha1:sha.gitSha1}):({path:sourcePath,sha256:sha}));
 }
-const bridgePath='gemensamt/start-brygga-ht.js';
-const bridgeStylesPath='gemensamt/start-brygga-ht.css';
+const bridges=[['gemensamt/start-brygga-ht.js','gemensamt/start-brygga-ht.css'],['gemensamt/start-brygga-vt.js','gemensamt/start-brygga-vt.css']];
 for(const entries of Object.values(manifest)){
- if(entries.some(entry=>entry.path===bridgePath))entries.push({path:bridgeStylesPath,sha256:sha256(fs.readFileSync(path.join(root,bridgeStylesPath),'utf8'))});
+ for(const [bridgePath,bridgeStylesPath] of bridges)if(entries.some(entry=>entry.path===bridgePath))entries.push({path:bridgeStylesPath,sha256:sha256(fs.readFileSync(path.join(root,bridgePath),'utf8'))});
  entries.sort((a,b)=>a.path.localeCompare(b.path));
 }
 const actual=JSON.stringify(manifest,null,2)+'\n';
