@@ -1914,6 +1914,11 @@
     }
   },
   "shared": {
+    "fy1/kapitel-2/qa/lesson-storheter-enheter.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "62932baa06644a07d2eb0094a0527cf8e4eb3b56c1dfb7b2aa692d6723ca55fb",
+      "note": "QA-regressionen kontrollerar SI-storheter, minst fyra mätningar och de fyra grafiska mätuppställningarna i lektionen. Filen innehåller endast assertions och ändrar inte elevinnehåll, formler eller facit."
+    },
     "fy1/kapitel-4/qa/lesson-lutande-plan.cjs": {
       "sourceDigest": "5b7f88fe811e07d39ed5ef902b9af9c5169ec9d6c0ef1388bf1904391d169e06",
       "kind": "technical-only",
@@ -1924,40 +1929,20 @@
       "kind": "technical-only",
       "note": "Regressionsprov utanför elevkoden, uppdaterat för vinkelreglage och tvådimensionell friktionsgeometri. Ingen ämnespåverkan på andra lektioner."
     },
-    "mato1c/kapitel-4/qa/chapter4-browser.cjs": {
-      "sourceDigest": "c947bd9aa0176323b7c0e12141c35e53066eca18cf795838754f2e0fa7ee21e2",
+    "fy1/kapitel-5/qa/lesson-effekt-och-verkningsgrad.cjs": {
       "kind": "technical-only",
-      "note": "Testkod utanför elevlektionen. Mäter varje öppnat steg, undantar endast avsiktligt dolda lösningsled och skalkvot, öppnar och kontrollerar skalkvoten vid 1, 2 och 3. Inga ämnesändringar i övriga lektioner. 2026-12-22: Selector for the side-label check now selects the SVG containing the side label, because the updated lesson includes multiple explanatory SVGs. No lesson or pedagogical assertions weakened; full chapter test passes."
+      "sourceDigest": "d65885eb9bc5cd390aaafa588a2886ae0b46788a679bf21c648db5351744a45a",
+      "note": "QA-regression only: asserts the displayed height unit and resulting joule value in the associated lesson. No shared production code or lesson behavior changes."
     },
-    "fy2/kapitel-3/qa/deep-review-fy2-28.cjs": {
+    "fy1/kapitel-5/qa/lesson-extra-ovning-energi.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "291cc5d3985ef87e035fc927426f5aeb58b546892d3d823c1f934fd6d493263e",
-      "note": "Enbart regressionstest. Den tidigare positiva testladdningen med efterföljande kraftvändning ersätts av kontroll av den redan beslutade konventionella strömriktningen, samtliga finger-/fältriktningar och ingen andra vändning. SVG-kontrollen av faktisk kraftpil nedåt, övriga fysik- och layoutkrav bevaras. Lokalt PASS 672 kontroller, 67 skärmbilder i installerad Chrome med lokal favicon-hantering; inga elevresurser ändras av testfilen.\nRegressionsprov utanför elevkoden. Kontroll av lärarens handregel och faktisk samvisning av figur/formel på rätt rullposition; ingen ändring av kraven på synlighet eller överlappning. Omtest 50009401311 visade figurer på y=24–358/355 och första formler på y=361/360; centrering i hela viewporten placerade formeln några pixlar utanför den kortare figuren. Testet scrollar nu formeln till y=200 (inne i figurens läsområde), samma krav på faktisk synlighet och överlappning. Ingen elevkod ändrad.\nProv av båda visningslägena för induktion."
+      "sourceDigest": "fd6fa59f558f78b63188179b92a5124c1a63f3f74b82c72b1b44c63970d40d20",
+      "note": "QA-regression only: asserts the displayed height unit and resulting joule value in the associated lesson. No shared production code or lesson behavior changes."
     },
-    "fy2/kapitel-3/qa/browser-smoke.cjs": {
+    "fy1/kapitel-5/qa/lesson-extra-vinschens-effekt.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "88c7f5c807a16ecf9318026f6f01388e90a9d8fefa3a40407095b2f425ae06f9",
-      "note": "Enbart testets exakta resurstillåtelselista. Jaflas launcher.js med explicit data-markör och samma-origins launcher.css tillåts endast för induktionslektionen. Exakt två Jafla-resurser krävs. Kontroll av alla andra resurser, inbäddade skript, fokusläge, geometri och interaktioner bevarad. Inga elevresurser ändras av QA-filen.\nRegressionsprov utanför elevkoden. Uppdaterad kontroll av lärarens handregel; ingen ändring av ämneskrav eller elevmaterial från testfilen.\nSammanfogning: fyra exakt namngivna lokala resurser på induktion, inga andra; separat öppning av båda panelerna, endast en öppen i taget, bibehållen sandbox för fördjupning. Ny browserkontroll krävs.\nProv av båda visningslägena för induktion.\n2026-12-23: Källpinnen uppdaterad till aktuell testfil. Kontrollen är fortsatt en browser smoke-test för uttryckligen tillåtna lokala Jafla-resurser; den ändrar inget elevmaterial.\n2026-12-23: Tillåt endast den befintliga same-origin-kursstilmallen `../gemensamt/lektion.css` utöver de redan namngivna resurserna. Testet avvisar fortsatt övriga externa skript och stilmallar; inga elevsidor ändras.\n2026-12-23: Exakta same-origin HT/Jafla-stödfiler tillåts endast för de tre lektioner där bryggan laddas dynamiskt.\n2026-12-23: Browser smoke-testen väntar nu på DOMContentLoaded i stället för nätverks-idle innan den testar lektionsbilderna. Kontrollerna av sidantal, navigation, figurer och resurser är oförändrade; sena nätverksanrop ger inte längre en falsk timeout."
-    },
-    "gemensamt/fokuslage.js": {
-      "kind": "technical-only",
-      "sourceDigest": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64",
-      "note": "Teknisk ruttkoppling för att ladda rätt terminsbrygga och undvika dubbla Jafla-paneler. Lektionsfrågor och lärandestöd ligger i separata bryggfiler.\n2026-12-23: Enskilda offlineexporter tar nu bort den valfria startbryggan och online-Jafla från den sparade kopian, så lektionsinnehåll och modeller öppnas utan nätanslutning. Den publicerade sidan behåller funktionerna.\n2026-12-23: Offlineexportens borttagning av nätstödet hålls utanför Jafla-panelernas inbäddade fokusmotor."
-    },
-    "fy2/kapitel-2/harmoniska-svangningar-fortsattning/modell.js": {
-      "sourceDigest": "bb77edd208eeb9f3f7ca0d92c579e8dcfe0d4c565056ca1e9127ecba771670d5",
-      "kind": "technical-only",
-      "note": "Local pendulum controls update the illustration and calculated period. They add no shared lesson cards or remote service."
-    },
-    "fy2/kapitel-2/pendlar-och-resonans/modell.js": {
-      "sourceDigest": "01ce8a9d28bf7cbbdf178910d1ef331a395882fad90c089ad0a975a8832335da",
-      "kind": "technical-only",
-      "note": "Local resonance controls update a qualitative response graph. They add no shared lesson cards or remote service."
-    },
-    "fy2/kapitel-2/qa/browser.cjs": {
-      "kind": "technical-only",
-      "sourceDigest": "6481384caf71f947ccd262d0124675e6113db31a1966fcba6c4309b104acc6bd",
-      "note": "Browser-QA-scriptet kontrollerar lektionslayout och interaktioner; det ändrar ingen elevsynlig undervisning eller Jafla-stöd."
+      "sourceDigest": "020e959341664a96fe70e24c828dac93f1aa827d268ab0ae54d06e2584a40399",
+      "note": "QA-regression only: asserts the displayed height unit and resulting joule value in the associated lesson. No shared production code or lesson behavior changes."
     },
     "fy2/kapitel-1/qa/centralrorelse-browser.cjs": {
       "kind": "technical-only",
@@ -1980,50 +1965,40 @@
         "fy2/kapitel-1/vertikalt-och-horisontellt-kast/index.html"
       ]
     },
-    "fy2/kapitel-4/qa/concept-browser.cjs": {
+    "fy2/kapitel-2/harmoniska-svangningar-fortsattning/modell.js": {
+      "sourceDigest": "bb77edd208eeb9f3f7ca0d92c579e8dcfe0d4c565056ca1e9127ecba771670d5",
       "kind": "technical-only",
-      "sourceDigest": "9f4996149ba4199261feb5553ccab9f707602aa79b2ba4098d466bf58d55f4e2",
-      "note": "Endast webbläsarkontroller ändrade: fotoeffektens 619, 620 och 621 nm kontrolleras på vardera sidan om den idealiserade tröskeln. Lektion och modell påverkas inte av testfilen."
+      "note": "Local pendulum controls update the illustration and calculated period. They add no shared lesson cards or remote service."
     },
-    "ma4/kapitel-1/qa/additions-och-subtraktionsformler.cjs": {
+    "fy2/kapitel-2/pendlar-och-resonans/modell.js": {
+      "sourceDigest": "01ce8a9d28bf7cbbdf178910d1ef331a395882fad90c089ad0a975a8832335da",
       "kind": "technical-only",
-      "sourceDigest": "32a32a3ca1fa3e8632dfd1c5880d7779a473480292edde82a6e9721761847495",
-      "note": "Testselektorerna riktas mot ordinarie lösningsblock när Jafla har egna tilläggsblock. Assertions för originallektionens fyra samband, lösningar och tilläggsbevis bevaras."
+      "note": "Local resonance controls update a qualitative response graph. They add no shared lesson cards or remote service."
     },
-    "ma4/kapitel-1/qa/ekvationer-och-formler.cjs": {
+    "fy2/kapitel-2/qa/browser.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "0fa50b16182b1ad842470a45da27b559792b74be17c645d51ac911412d096b94",
-      "note": "Testselektorerna riktas mot ordinarie lektionslösning och den ursprungliga faktoriseringens figur. Ämnessida och elevinnehåll är oförändrade."
+      "sourceDigest": "6481384caf71f947ccd262d0124675e6113db31a1966fcba6c4309b104acc6bd",
+      "note": "Browser-QA-scriptet kontrollerar lektionslayout och interaktioner; det ändrar ingen elevsynlig undervisning eller Jafla-stöd."
     },
-    "ma4/kapitel-1/qa/enhetscirkeln.cjs": {
+    "fy2/kapitel-3/qa/browser-smoke.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "953a5725c6c48d8529ea9199714fe2a458d1ce81affcc054eb1bbd0f0c87ebc8",
-      "note": "Testselektorerna avgränsas till ordinarie lektionslösning när Jafla-stöd finns på samma sida. Kontrollerna för vinkelvarv, intervall och återställning bevaras."
+      "sourceDigest": "88c7f5c807a16ecf9318026f6f01388e90a9d8fefa3a40407095b2f425ae06f9",
+      "note": "Enbart testets exakta resurstillåtelselista. Jaflas launcher.js med explicit data-markör och samma-origins launcher.css tillåts endast för induktionslektionen. Exakt två Jafla-resurser krävs. Kontroll av alla andra resurser, inbäddade skript, fokusläge, geometri och interaktioner bevarad. Inga elevresurser ändras av QA-filen.\nRegressionsprov utanför elevkoden. Uppdaterad kontroll av lärarens handregel; ingen ändring av ämneskrav eller elevmaterial från testfilen.\nSammanfogning: fyra exakt namngivna lokala resurser på induktion, inga andra; separat öppning av båda panelerna, endast en öppen i taget, bibehållen sandbox för fördjupning. Ny browserkontroll krävs.\nProv av båda visningslägena för induktion.\n2026-12-23: Källpinnen uppdaterad till aktuell testfil. Kontrollen är fortsatt en browser smoke-test för uttryckligen tillåtna lokala Jafla-resurser; den ändrar inget elevmaterial.\n2026-12-23: Tillåt endast den befintliga same-origin-kursstilmallen `../gemensamt/lektion.css` utöver de redan namngivna resurserna. Testet avvisar fortsatt övriga externa skript och stilmallar; inga elevsidor ändras.\n2026-12-23: Exakta same-origin HT/Jafla-stödfiler tillåts endast för de tre lektioner där bryggan laddas dynamiskt.\n2026-12-23: Browser smoke-testen väntar nu på DOMContentLoaded i stället för nätverks-idle innan den testar lektionsbilderna. Kontrollerna av sidantal, navigation, figurer och resurser är oförändrade; sena nätverksanrop ger inte längre en falsk timeout."
     },
-    "ma4/kapitel-1/qa/formler-for-dubbla-vinkeln.cjs": {
+    "fy2/kapitel-3/qa/deep-review-fy2-28.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "94ca8e105fc8f2563fde125961136c6cc6ffc56f010cccf3233ecd5f6a37f3d5",
-      "note": "Testselektorerna avgränsas till ordinarie lösningsblock. Kontrollerna för kvadrantval, formel och återställning bevaras; ingen elevsida ändras."
+      "sourceDigest": "291cc5d3985ef87e035fc927426f5aeb58b546892d3d823c1f934fd6d493263e",
+      "note": "Enbart regressionstest. Den tidigare positiva testladdningen med efterföljande kraftvändning ersätts av kontroll av den redan beslutade konventionella strömriktningen, samtliga finger-/fältriktningar och ingen andra vändning. SVG-kontrollen av faktisk kraftpil nedåt, övriga fysik- och layoutkrav bevaras. Lokalt PASS 672 kontroller, 67 skärmbilder i installerad Chrome med lokal favicon-hantering; inga elevresurser ändras av testfilen.\nRegressionsprov utanför elevkoden. Kontroll av lärarens handregel och faktisk samvisning av figur/formel på rätt rullposition; ingen ändring av kraven på synlighet eller överlappning. Omtest 50009401311 visade figurer på y=24–358/355 och första formler på y=361/360; centrering i hela viewporten placerade formeln några pixlar utanför den kortare figuren. Testet scrollar nu formeln till y=200 (inne i figurens läsområde), samma krav på faktisk synlighet och överlappning. Ingen elevkod ändrad.\nProv av båda visningslägena för induktion."
     },
-    "ma4/kapitel-1/qa/trigonometri-och-trianglar.cjs": {
+    "fy2/kapitel-3/qa/figure-interaction-elektriska-falt-v2.cjs": {
+      "sourceDigest": "6ba36734767c080b02987e38166d34c06d760b0d87dc234f67076e800e75e23d",
       "kind": "technical-only",
-      "sourceDigest": "cdd0d7c1ba665fb8113710c38f5fcc589ba3afbe7eb568be82fb93c6aff5724f",
-      "note": "Testselektorerna avgränsas till den ordinarie lösningen så att extra Jafla-detaljer inte blandas in. Testet fortsätter kontrollera triangelvärden, lösning och layout."
+      "note": "Teknisk browser-QA-kontroll, ingen ändring av elevlektionen. Väntar på synligt svarsfält i iframe och sidans DOM; fysik- och interaktionskontrollerna ligger kvar."
     },
-    "ma4/kapitel-1/qa/trigonometriska-ekvationer.cjs": {
+    "fy2/kapitel-3/qa/induktion-figurer.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "d189dfdbb7c8807c6b90a8c51f0b6d0f42ac96d4351df686b6cc94f829387cae",
-      "note": "Testselektorerna riktas mot ordinarie lösningsblock och bokarbete trots Jafla-tillägg. Tester av återkoppling, figurer, perioder och uppgiftsintervall bevaras."
-    },
-    "ma4/kapitel-1/qa/trigonometriska-ettan.cjs": {
-      "kind": "technical-only",
-      "sourceDigest": "decd49fa27864135045b8ca085e5baafca236495ba12dc6ff6a59ab50d6c5815",
-      "note": "Navigationsprovet följer nu den faktiska ordningen där målsidan är sist och kontrollerar att framåtknappen stängs där. Testet verifierar även korslänken till avslutningen; ingen lektionsfil ändras."
-    },
-    "ma5/kapitel-2/talfoljder/qa/browser.cjs": {
-      "kind": "technical-only",
-      "sourceDigest": "42a5cf0a8ca18244252d5dbb0052dce194c807146ef7e618ae236f368969eacb",
-      "note": "Endast Browser-QA för Ma5 talföljder. Väntar in att lektionsnavigationen stabiliseras och kontrollerar sedan att exakt rätt bild visas; påverkar inte elevmaterial, Jafla-kort eller publicerade lektionsresurser."
+      "note": "Ny separat Playwright-kontroll av klassrumsfigurer och begreppssvar i fyra bredder. Körs endast i QA.",
+      "sourceDigest": "71a9bfd60908ff166f7760a2077e41727440bd54d84f9199dc38f39cb88de80f"
     },
     "fy2/kapitel-4/_shared/models.js": {
       "kind": "content",
@@ -2033,95 +2008,32 @@
       ],
       "note": "Innehållspåverkande rättelse i den befintliga fotoelektriska modellen. Visad energi och rörelseenergi får tre decimaler endast nära 620 nm; 619, 620 och 621 nm ger skilda, korrekta fall. Figuren markerar fotoelektron vid och över idealiserad tröskel; 620 nm anges som precis vid tröskeln. Övriga modellgrenar och lektionssidor påverkas inte."
     },
-    "ma5/kapitel-2/talfoljder/talföljder.js": {
-      "kind": "content",
-      "sourceDigest": "873575bcf3866e71762aee4c936fab4e547c4e35f53249641cfce8b3a8adc451",
-      "affectedLessons": [
-        "ma5/kapitel-2/talfoljder/aritmetiska/index.html",
-        "ma5/kapitel-2/talfoljder/geometriska/index.html"
-      ],
-      "note": "Innehållspåverkande stöd för de två härledningarna av summaformler. Befintliga steg visas ett i taget; knappen Visa hela härledningen öppnar samtliga led, återställningen börjar om och knapparna spärras vid slutet. Matematiska led och ordningsföljd ändras inte."
-    },
-    "ma4/kapitel-2/qa/verify-lesson.cjs": {
+    "fy2/kapitel-4/qa/concept-browser.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "8d71455b635f9ea64db24e4b475f3995dba03a91fc5f964800da3fd86df72098",
-      "note": "QA-hjälparen öppnar den redan befintliga stängda genomgången endast när den testar ett val, stänger den igen och behåller skärmbildsgranskningen av den initiala vyn."
+      "sourceDigest": "9f4996149ba4199261feb5553ccab9f707602aa79b2ba4098d466bf58d55f4e2",
+      "note": "Endast webbläsarkontroller ändrade: fotoeffektens 619, 620 och 621 nm kontrolleras på vardera sidan om den idealiserade tröskeln. Lektion och modell påverkas inte av testfilen."
     },
-    "mato1c/kapitel-1/qa.cjs": {
+    "gemensamt/fokuslage.js": {
       "kind": "technical-only",
-      "sourceDigest": "635d29679d934e7514c3f5fcc6efcbe2c4eb0169dce0878305d3da8ed3a1715c",
-      "note": "Kapiteltestets bildantal följer fem tillagda avslutningsbilder. De nativa återblicksdetaljerna rullas fram och öppnas med Enter efter fokus, eftersom den fasta bottennavigeringen annars kan fånga pekarklick. Endast regressionskontroll ändrad; inget elevinnehåll."
+      "sourceDigest": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64",
+      "note": "Teknisk ruttkoppling för att ladda rätt terminsbrygga och undvika dubbla Jafla-paneler. Lektionsfrågor och lärandestöd ligger i separata bryggfiler.\n2026-12-23: Enskilda offlineexporter tar nu bort den valfria startbryggan och online-Jafla från den sparade kopian, så lektionsinnehåll och modeller öppnas utan nätanslutning. Den publicerade sidan behåller funktionerna.\n2026-12-23: Offlineexportens borttagning av nätstödet hålls utanför Jafla-panelernas inbäddade fokusmotor."
     },
-    "ma4/kapitel-2/produktregeln/style.css": {
+    "gemensamt/lektionsfigurer-vecka2.js": {
       "kind": "content",
-      "sourceDigest": "58dea03a7887b5b7c58c21bf578d5a6421cc8d3f4f8ebd5fefdd217bc5541392",
+      "sourceDigest": "41bf7ab4e16b320d348bf3269311a0d167806fbc80371d2dac83b6ef67036beb",
       "affectedLessons": [
-        "ma4/kapitel-2/produktregeln/index.html"
+        "fy1/kapitel-9/karnreaktioner/index.html",
+        "fy1/kapitel-9/aktivitet-och-halveringstid/index.html",
+        "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
+        "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html",
+        "mato1c/kapitel-4/enhetscirkeln/index.html"
       ],
-      "reviewedLessons": [
-        "ma4/kapitel-2/produktregeln/index.html"
-      ],
-      "note": "K07/K21: öppning av den separata introduktionsgenomgången lämnar elevens startkontroll synlig och användbar. Övriga svarspaneler fortsätter att dölja övningsformuläret när facit visas."
+      "note": "Stegvisa undervisningsfigurer med samma begreppsfigur i Jafla. Reaktionsbalans, massdefekt, exponentiellt sönderfall, trianglar och enhetscirkel. Se granskning/vecka2-figurer.md. Uppföljning av vinkelbyte, beta plus, trigonometriska kvoter och kol-14. Se granskning/vecka2-figurer.md. Chromium/WebKit 390 px: fem figurlektioner och 29 sökbara begrepp kontrollerade."
     },
-    "ma4/kapitel-2/kvotregeln/style.css": {
-      "kind": "content",
-      "sourceDigest": "07cc20023c5a5e765afa2d4f428b2ad3a46fd833ea32370859b8ba2a00932bca",
-      "affectedLessons": [
-        "ma4/kapitel-2/kvotregeln/index.html"
-      ],
-      "reviewedLessons": [
-        "ma4/kapitel-2/kvotregeln/index.html"
-      ],
-      "note": "K07/K21: öppning av den separata introduktionsgenomgången lämnar elevens startkontroll synlig och användbar. Övriga svarspaneler fortsätter att dölja övningsformuläret när facit visas."
-    },
-    "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/style.css": {
-      "kind": "content",
-      "sourceDigest": "47c4eb1299f3638c0a63e9253ffa2c0eb12573146d24e2f06342dde738c5c4aa",
-      "affectedLessons": [
-        "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html"
-      ],
-      "reviewedLessons": [
-        "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html"
-      ],
-      "note": "K07/K21: öppning av den separata introduktionsgenomgången lämnar elevens startkontroll synlig och användbar. Övriga svarspaneler fortsätter att dölja övningsformuläret när facit visas."
-    },
-    "ma4/kapitel-2/derivator-och-grafer/style.css": {
-      "kind": "content",
-      "sourceDigest": "035e97c12a1acd693eca1342ec3c4c3812cc8a4ca5e9d4e68b2d00cc2e73e61a",
-      "affectedLessons": [
-        "ma4/kapitel-2/derivator-och-grafer/index.html"
-      ],
-      "reviewedLessons": [
-        "ma4/kapitel-2/derivator-och-grafer/index.html"
-      ],
-      "note": "K07/K21: öppning av den separata introduktionsgenomgången lämnar elevens startkontroll synlig och användbar. Övriga svarspaneler fortsätter att dölja övningsformuläret när facit visas."
-    },
-    "ma4/kapitel-2/derivator-och-tillampningar/style.css": {
-      "kind": "content",
-      "sourceDigest": "8d7958e2fb844150960d8e058d46a9a821d3cef6195a3694d899d5b9628fc4f4",
-      "affectedLessons": [
-        "ma4/kapitel-2/derivator-och-tillampningar/index.html"
-      ],
-      "reviewedLessons": [
-        "ma4/kapitel-2/derivator-och-tillampningar/index.html"
-      ],
-      "note": "K07/K21: öppning av den separata introduktionsgenomgången lämnar elevens startkontroll synlig och användbar. Övriga svarspaneler fortsätter att dölja övningsformuläret när facit visas."
-    },
-    "ma4/kapitel-2/tillampningar-med-kedjeregeln/style.css": {
-      "kind": "content",
-      "sourceDigest": "af94bf663a6610a28b71eed1a22f105b94dd43a0b445593aae5ea572b58087d1",
-      "affectedLessons": [
-        "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html"
-      ],
-      "reviewedLessons": [
-        "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html"
-      ],
-      "note": "K07/K21: öppning av den separata introduktionsgenomgången lämnar elevens startkontroll synlig och användbar. Övriga svarspaneler fortsätter att dölja övningsformuläret när facit visas."
-    },
-    "jafla/tests/local-guide-smoke.cjs": {
+    "gemensamt/start-brygga-ht.css": {
       "kind": "technical-only",
-      "sourceDigest": "1f2309e8ae9c5ccc2c8adc2aaeafc2b9b77c024872c445767fdaa0d24782e84a",
-      "note": "Browser-QA väntar in avataren via Playwrights iframe-context. Testet testar bildladdningen inifrån den sandboxade v2/v1.5-ramen och ändrar inte tillåtelselistan eller sandboxskyddet.\nRegressionstest: lokalt sökprov väntar nu 10 sekunder i stället för 4,5 efter en enstaka tidsgräns vid surfplattebredd. Endast testets väntetid ändrad; ingen elevresurs eller lektionskod ändrad.\n2026-12-22: Smoke-testet känner nu igen det befintliga begreppssvaret och klickar på \"Visa i lektionen\" innan det kontrollerar navigeringen. Det ändrar bara testflödet, inte produktkod, lektionstext, Jaflas sandbox eller svarspolicy. WebKit- och Chromium-kontrollerna på uppdaterad PR måste fortfarande passera.\n2026-12-22: V2/V3 täckning kontrolleras nu per lektionsrutt så att listan Alla begrepp inte stannar vid ett enstaka exempelbegrepp."
+      "sourceDigest": "c24665ee96d91f9f52b0e8509053d9b56f6e67ddd6036b390d5ee20a13331c28",
+      "note": "Extern formatmall för startbryggans kort. Den ersätter injicerade inline-stilar och håller samma fråga och återblick med mindre höjd i klassrumsvyn."
     },
     "gemensamt/start-brygga-ht.js": {
       "kind": "content",
@@ -2218,283 +2130,10 @@
       ],
       "note": "Innehållsgranskning av föregående-lektionskoppling och startfrågor för de berörda HT-lektionerna. Den dynamiska startbryggan laddas via en extern, CSP-kompatibel formatmall."
     },
-    "mato1c/kapitel-2/qa.cjs": {
+    "gemensamt/start-brygga-vt.css": {
+      "sourceDigest": "c24665ee96d91f9f52b0e8509053d9b56f6e67ddd6036b390d5ee20a13331c28",
       "kind": "technical-only",
-      "sourceDigest": "ea3bb3d75cb803a3df7c9375cde338a0aaec64bb578295962253e0a11a4fe72c",
-      "note": "Endast regressionskontrollens selectors och bildantal; filen ändrar inte lektion, startfråga eller Jafla-innehåll."
-    },
-    "ma4/kapitel-4/qa/browser-smoke.cjs": {
-      "sourceDigest": "e8fadf7ef508843927bb6428acc7a4c5d0f314fc03776168e3828d74b9f8fb7c",
-      "kind": "technical-only",
-      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/deep-review-ma4-01.cjs": {
-      "sourceDigest": "27caea9afdb7ddf40ca9bd9ee0388317a97a790cd7828e4811f8b6c372a4e516",
-      "kind": "technical-only",
-      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/deep-review-ma4-02.cjs": {
-      "sourceDigest": "874953732eeb558486a10016c6829a7c40389de1c9406330a39c953089496564",
-      "kind": "technical-only",
-      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/equation-spacing-ma4-01-03.cjs": {
-      "sourceDigest": "9dc087267f3a011e1294b9a6cdfd289b166617aa6b231c213562e66f6e72bec5",
-      "kind": "technical-only",
-      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/figure-interaction-mult-division-v23.cjs": {
-      "sourceDigest": "260e2c90d92cb14da4ab93163e99a8ca46bd3970daeb210dfc1f8df3bc3a22d9",
-      "kind": "technical-only",
-      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/figure-interaction-polar-form-v23.cjs": {
-      "sourceDigest": "053ac6e475eb8d3c4ee32a50b840a56db0ca88284fea58d205eb66781eb3d1c5",
-      "kind": "technical-only",
-      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/deep-review-ma4-03.cjs": {
-      "sourceDigest": "d5cd99e21aba20c8536286456ca805cb7e0ea9477951242c86934da7c5ab122e",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/deep-review-ma4-04.cjs": {
-      "sourceDigest": "4a1201d1733f9706083e0d4327105d5e4d39fb1c8b2b82b63838048d79c02503",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/deep-review-ma4-05.cjs": {
-      "sourceDigest": "09fe47074057fc49531b4f0fb0c2bb4de1d6b57313e83fc85922f2bbbadf3870",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/deep-review-ma4-06.cjs": {
-      "sourceDigest": "5b64da810de1c089206d473e14f917e8b5662081db50017954f14f116643e5a3",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/deep-review-ma4-07.cjs": {
-      "sourceDigest": "dfe76e4ae12241b211fa1eeb57f78025d5f51c094d16e2d8e9dcdaec1374ccd8",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/deep-review-ma4-08.cjs": {
-      "sourceDigest": "699f0fc13972897d8359fefa70314af2314d1b77c536004beb3c588c35c576fd",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/deep-review-ma4-09.cjs": {
-      "sourceDigest": "507ccae85af595832b9c18329a96915215c5faa74be54c19b5cb2dde43863cef",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/deep-review-ma4-10.cjs": {
-      "sourceDigest": "48c5764f09b5a687c3d591c393e05d1c296b2e2bbf89b9d036b26558a2cf5f16",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/deep-review-ma4-11.cjs": {
-      "sourceDigest": "edb989076149a267df74b9627c896c26ecbdca79896a75ca9106217aed184cf0",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/deep-review-ma4-12.cjs": {
-      "sourceDigest": "f4c7594aae958798d1fba41a4f892281efeefd71bf4b5b0d938d2f71794212d2",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/deep-review-ma4-13.cjs": {
-      "sourceDigest": "403196d6c496dd64fab1732330468bf5ed48418490a170b251d09ed6846ca86f",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/deep-review-ma4-14.cjs": {
-      "sourceDigest": "b92748b50f2d6f40f25414c4a199ad803e22a05aa4cd4d99da76443d36de9537",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/deep-review-ma4-15.cjs": {
-      "sourceDigest": "2b6e2454f532f099bd43cdbc82bc8fc79526ce6f5bf9bbb81e5cd74faee30618",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/faktorsatsen-visibility-regression.cjs": {
-      "sourceDigest": "bf043ef7bacb114710f5c9338d197182636ac45bcc8ad1b144004e2dab4a9c01",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/figure-interaction-de-moivre-v23.cjs": {
-      "sourceDigest": "04647430bba1cea497fb4e06c5ba7f702df18bfdef222b044f434909fce89565",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/figure-interaction-enhetscirkeln-v23.cjs": {
-      "sourceDigest": "25556fce8832d72880ba0df1b959b9035196eee910fa5ddddc6d624f1ddd9ee8",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/figure-interaction-euler-v23.cjs": {
-      "sourceDigest": "18855fec5887a5f9360c3c05ee096eed200dc6fc0d1d9925dab11b1f0c94fa49",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/figure-interaction-faktorsatsen-v23.cjs": {
-      "sourceDigest": "8dc92f95dc4eaed80aa011520982db04b6147bbd8faa488f52c818ae35f1a9f5",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/figure-interaction-hogre-grad-v23.cjs": {
-      "sourceDigest": "2150036ee49fe83c5c4cf6f1d78efd488392f6bff25786cbcbd4223540201859",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/figure-interaction-komplexa-i-v23.cjs": {
-      "sourceDigest": "e910959995e1e5749e81f55891c5a1f2116fb52452743fdaa56d8272c7e8dfe7",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/figure-interaction-konjugat-v23.cjs": {
-      "sourceDigest": "610fcc736b7f575721afab48ae1085e6b98e0f979c09d92cec3ea79cb69e7a66",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/figure-interaction-polar-mul-div-v23.cjs": {
-      "sourceDigest": "63ac5d15a0973425892f5edcc8f644a30145bb706e037d525e0c50c876e286c7",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/figure-interaction-polynomdivision-v23.cjs": {
-      "sourceDigest": "660ade794b2c6a29bf1d700c78d734b4dfa4f00d1041f48ca274e7a17f62c334",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/figure-interaction-polynomdivision.cjs": {
-      "sourceDigest": "7d2e21316cf9d5ad84b41a203cfecb0315b73b3d2121a09b7a3c36e31b93bc6d",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/figure-interaction-quadratic-v23.cjs": {
-      "sourceDigest": "2e21b6f5e8e1612f67e718ef820dae435819acc92103263551c071f711a62f7f",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/figure-interaction-roots-zn-a-v23.cjs": {
-      "sourceDigest": "11bd052b16ed553f67faeaf34c25470e1e94fbd15251c7b6cb6f78c089ad19a2",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/figure-interaction-rotation-i-v23.cjs": {
-      "sourceDigest": "aa04e3a52530d3f071c79ef46f72519b30613aa47380a38bfddb36c84e900007",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/figure-interaction-vektorer-v23.cjs": {
-      "sourceDigest": "c612a4eb16553d103c396293ac1214fa0574f366779c502ddfa4feeccfce7ce4",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/math-typography-pair-01.cjs": {
-      "sourceDigest": "ab1524032d55984a872150a2f9221bd1a735cdb84a64bd96e1f2df8cf16af7ea",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/math-typography-pair-02.cjs": {
-      "sourceDigest": "6d7b20767a84e3102e842555492f5028bdb1b0fec1846a1f873c7c9595c9db1c",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/math-typography-pair-03.cjs": {
-      "sourceDigest": "fbc53a052ee4e9f7ca227bd8ff508a5778631b62ad6648c39289bfa9c9a8b6f3",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/math-typography-pair-04.cjs": {
-      "sourceDigest": "574226138062a48fbf1693817c207a2eeb846ce64bb3459df7b82de1baabcadb",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/math-typography-pair-05.cjs": {
-      "sourceDigest": "63a3b36e05df121ed6d5fa3a006e149690474f401f9021f84b0de950e10929fe",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/math-typography-pair-06.cjs": {
-      "sourceDigest": "e010882ba685c145449edb91f06ccad4d74d6394b7a96874b61b92d2c452b9c6",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/math-typography-pair-07.cjs": {
-      "sourceDigest": "1f8a50c96f4ba1f83c383e465d29cbe5c31695f40e68cd693a0f7c9400ede19f",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/understand-browser.cjs": {
-      "sourceDigest": "11a8eb0321642ed43d4bb7134f70830d9618dd61d9bd06dee7ae6e0a5ffc9a32",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "ma4/kapitel-4/qa/unit-circle-browser.cjs": {
-      "sourceDigest": "51364950888d60bc37a4d1b9121ff195aa7e5aebbe79d3400de1eebcd180361e",
-      "kind": "technical-only",
-      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
-    },
-    "fy1/kapitel-5/qa/lesson-effekt-och-verkningsgrad.cjs": {
-      "kind": "technical-only",
-      "sourceDigest": "d65885eb9bc5cd390aaafa588a2886ae0b46788a679bf21c648db5351744a45a",
-      "note": "QA-regression only: asserts the displayed height unit and resulting joule value in the associated lesson. No shared production code or lesson behavior changes."
-    },
-    "fy1/kapitel-5/qa/lesson-extra-ovning-energi.cjs": {
-      "kind": "technical-only",
-      "sourceDigest": "fd6fa59f558f78b63188179b92a5124c1a63f3f74b82c72b1b44c63970d40d20",
-      "note": "QA-regression only: asserts the displayed height unit and resulting joule value in the associated lesson. No shared production code or lesson behavior changes."
-    },
-    "fy1/kapitel-5/qa/lesson-extra-vinschens-effekt.cjs": {
-      "kind": "technical-only",
-      "sourceDigest": "020e959341664a96fe70e24c828dac93f1aa827d268ab0ae54d06e2584a40399",
-      "note": "QA-regression only: asserts the displayed height unit and resulting joule value in the associated lesson. No shared production code or lesson behavior changes."
-    },
-    "fy2/kapitel-3/qa/induktion-figurer.cjs": {
-      "kind": "technical-only",
-      "note": "Ny separat Playwright-kontroll av klassrumsfigurer och begreppssvar i fyra bredder. Körs endast i QA.",
-      "sourceDigest": "71a9bfd60908ff166f7760a2077e41727440bd54d84f9199dc38f39cb88de80f"
-    },
-    "gemensamt/lektionsfigurer-vecka2.js": {
-      "kind": "content",
-      "sourceDigest": "41bf7ab4e16b320d348bf3269311a0d167806fbc80371d2dac83b6ef67036beb",
-      "affectedLessons": [
-        "fy1/kapitel-9/karnreaktioner/index.html",
-        "fy1/kapitel-9/aktivitet-och-halveringstid/index.html",
-        "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-        "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html",
-        "mato1c/kapitel-4/enhetscirkeln/index.html"
-      ],
-      "note": "Stegvisa undervisningsfigurer med samma begreppsfigur i Jafla. Reaktionsbalans, massdefekt, exponentiellt sönderfall, trianglar och enhetscirkel. Se granskning/vecka2-figurer.md. Uppföljning av vinkelbyte, beta plus, trigonometriska kvoter och kol-14. Se granskning/vecka2-figurer.md. Chromium/WebKit 390 px: fem figurlektioner och 29 sökbara begrepp kontrollerade."
-    },
-    "jafla/vecka4/panel.html": {
-      "kind": "technical-only",
-      "sourceDigest": "1fa20ac49711517e99a00d44b2f41260f5958b9fbe1fcc4c65612d879565fe7e",
-      "note": "2026-12-22: Panelens oförändrade CSS-regler flyttades från inline-block till samma-origin panel.css så att panelens befintliga style-src 'self'-CSP inte blockerar dem. Inga frågor, svar eller beteenden ändrades; CI kontrollerar att CSP-varningen försvinner."
-    },
-    "jafla/vecka4/panel.css": {
-      "kind": "technical-only",
-      "sourceDigest": "aa47308566d9995a8c281071f295dfb9e3d14cd394216b0ee53207af67ec612b",
-      "note": "Samma-origin stylesheet med panelens tidigare CSS deklarationer, flyttade ur inline-style för att följa sandboxens CSP. Deklarationerna är oförändrade och ändrar inte frågor eller svar."
-    },
-    "jafla/pedagogik/jafla-local-guide.js": {
-      "kind": "content",
-      "sourceDigest": "f1c004ab3d2564a89294cdc36da8396dc9e627e39d68cef0121473000541a00c",
-      "affectedLessons": [
-        "fy1/kapitel-4/newtons-andra-lag/index.html"
-      ],
-      "note": "Newtons begrepp System och omgivning pekar på lektionens faktiska bild 8, Välj system innan du räknar. De sju tidigare begreppssvaren behålls. Begreppsmeny och hänvisning provade i webbläsare."
-    },
-    "jafla/vecka4/launcher.js": {
-      "kind": "content",
-      "sourceDigest": "e747580ed0a72f4a69acbeee0730d2f15afd8304befa19790e8105822f9ec547",
-      "affectedLessons": [
-        "fy2/kapitel-3/avslutning-elektromagnetism/index.html"
-      ],
-      "note": "På effektivvärdets bild visas nu toppvärdet ≈325 V, U_eff=Û/√2≈230 V samt likspänning 230 V med samma genomsnittliga effekt i samma resistor. Datafigur skickas när källbilden saknar synligt grafiskt objekt.\n2026-12-23: Aktuella live-ID-rutter är versionsbundna till respektive lektionsadress. Ändringen väljer befintliga Jafla-moduler och ändrar inte lektionernas begrepp, beräkningar, frågor eller facit."
+      "note": "Extern formatmall för vårens startfråga och återblick; ändrar endast presentation och responsiv läsbarhet."
     },
     "gemensamt/start-brygga-vt.js": {
       "sourceDigest": "f2827ed48c3b58efa8c5eaa473bf1e5acb2157592105b759b11989c0a73bfcbf",
@@ -2617,35 +2256,386 @@
         "ma5/kapitel-4/verifiering/index.html"
       ]
     },
-    "gemensamt/start-brygga-vt.css": {
-      "sourceDigest": "c24665ee96d91f9f52b0e8509053d9b56f6e67ddd6036b390d5ee20a13331c28",
-      "kind": "technical-only",
-      "note": "Extern formatmall för vårens startfråga och återblick; ändrar endast presentation och responsiv läsbarhet."
-    },
-    "gemensamt/start-brygga-ht.css": {
-      "kind": "technical-only",
-      "sourceDigest": "c24665ee96d91f9f52b0e8509053d9b56f6e67ddd6036b390d5ee20a13331c28",
-      "note": "Extern formatmall för startbryggans kort. Den ersätter injicerade inline-stilar och håller samma fråga och återblick med mindre höjd i klassrumsvyn."
-    },
-    "fy1/kapitel-2/qa/lesson-storheter-enheter.cjs": {
-      "kind": "technical-only",
-      "sourceDigest": "62932baa06644a07d2eb0094a0527cf8e4eb3b56c1dfb7b2aa692d6723ca55fb",
-      "note": "QA-regressionen kontrollerar SI-storheter, minst fyra mätningar och de fyra grafiska mätuppställningarna i lektionen. Filen innehåller endast assertions och ändrar inte elevinnehåll, formler eller facit."
-    },
-    "mato1c/kapitel-3/qa/figure-interaction-extrema-v23.cjs": {
-      "kind": "technical-only",
-      "sourceDigest": "e99bc4152e7cdb4f31f17acc4b23a58dcbed7a5d38a6b5c5380161e68363222a",
-      "note": "2026-12-23: Browser-QA väntar på att MathML-renderingen markerar sidan redo innan de första geometriassertionerna körs. Ändringen hanterar testtiming och avlägsnar ett nätverksidle-beroende; elevkod och lektionsinnehåll är oförändrade."
+    "jafla/pedagogik/jafla-local-guide.js": {
+      "kind": "content",
+      "sourceDigest": "f1c004ab3d2564a89294cdc36da8396dc9e627e39d68cef0121473000541a00c",
+      "affectedLessons": [
+        "fy1/kapitel-4/newtons-andra-lag/index.html"
+      ],
+      "note": "Newtons begrepp System och omgivning pekar på lektionens faktiska bild 8, Välj system innan du räknar. De sju tidigare begreppssvaren behålls. Begreppsmeny och hänvisning provade i webbläsare."
     },
     "jafla/pedagogik/sync-jafla15.mjs": {
       "kind": "technical-only",
       "sourceDigest": "79004da5162e1056afa99248edc0e65fd344d75724d761c2cf446bc276d374fa",
       "note": "Jafla-panelernas inbäddade fokusmotor utelämnar enbart offlineexportens externa resursstädning. Lektionernas innehåll och paneler lämnas oförändrade."
     },
-    "mato1c/kapitel-3/qa/figure-interaction-deriverbarhet-v23.cjs": {
+    "jafla/tests/local-guide-smoke.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "4a324844007a8007916d11f896a2859c9883b4a6c68569c3ed63adb01ca4b54d",
-      "note": "Browser-QA väntar på lektionens MathML-initiering efter DOM-inläsning i stället för att kräva networkidle. Matematik och elevmaterial ändras inte."
+      "sourceDigest": "1f2309e8ae9c5ccc2c8adc2aaeafc2b9b77c024872c445767fdaa0d24782e84a",
+      "note": "Browser-QA väntar in avataren via Playwrights iframe-context. Testet testar bildladdningen inifrån den sandboxade v2/v1.5-ramen och ändrar inte tillåtelselistan eller sandboxskyddet.\nRegressionstest: lokalt sökprov väntar nu 10 sekunder i stället för 4,5 efter en enstaka tidsgräns vid surfplattebredd. Endast testets väntetid ändrad; ingen elevresurs eller lektionskod ändrad.\n2026-12-22: Smoke-testet känner nu igen det befintliga begreppssvaret och klickar på \"Visa i lektionen\" innan det kontrollerar navigeringen. Det ändrar bara testflödet, inte produktkod, lektionstext, Jaflas sandbox eller svarspolicy. WebKit- och Chromium-kontrollerna på uppdaterad PR måste fortfarande passera.\n2026-12-22: V2/V3 täckning kontrolleras nu per lektionsrutt så att listan Alla begrepp inte stannar vid ett enstaka exempelbegrepp."
+    },
+    "jafla/vecka4/launcher.js": {
+      "kind": "content",
+      "sourceDigest": "e747580ed0a72f4a69acbeee0730d2f15afd8304befa19790e8105822f9ec547",
+      "affectedLessons": [
+        "fy2/kapitel-3/avslutning-elektromagnetism/index.html"
+      ],
+      "note": "På effektivvärdets bild visas nu toppvärdet ≈325 V, U_eff=Û/√2≈230 V samt likspänning 230 V med samma genomsnittliga effekt i samma resistor. Datafigur skickas när källbilden saknar synligt grafiskt objekt.\n2026-12-23: Aktuella live-ID-rutter är versionsbundna till respektive lektionsadress. Ändringen väljer befintliga Jafla-moduler och ändrar inte lektionernas begrepp, beräkningar, frågor eller facit."
+    },
+    "jafla/vecka4/panel.css": {
+      "kind": "technical-only",
+      "sourceDigest": "aa47308566d9995a8c281071f295dfb9e3d14cd394216b0ee53207af67ec612b",
+      "note": "Samma-origin stylesheet med panelens tidigare CSS deklarationer, flyttade ur inline-style för att följa sandboxens CSP. Deklarationerna är oförändrade och ändrar inte frågor eller svar."
+    },
+    "jafla/vecka4/panel.html": {
+      "kind": "technical-only",
+      "sourceDigest": "1fa20ac49711517e99a00d44b2f41260f5958b9fbe1fcc4c65612d879565fe7e",
+      "note": "2026-12-22: Panelens oförändrade CSS-regler flyttades från inline-block till samma-origin panel.css så att panelens befintliga style-src 'self'-CSP inte blockerar dem. Inga frågor, svar eller beteenden ändrades; CI kontrollerar att CSP-varningen försvinner."
+    },
+    "ma4/kapitel-1/qa/additions-och-subtraktionsformler.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "32a32a3ca1fa3e8632dfd1c5880d7779a473480292edde82a6e9721761847495",
+      "note": "Testselektorerna riktas mot ordinarie lösningsblock när Jafla har egna tilläggsblock. Assertions för originallektionens fyra samband, lösningar och tilläggsbevis bevaras."
+    },
+    "ma4/kapitel-1/qa/ekvationer-och-formler.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "0fa50b16182b1ad842470a45da27b559792b74be17c645d51ac911412d096b94",
+      "note": "Testselektorerna riktas mot ordinarie lektionslösning och den ursprungliga faktoriseringens figur. Ämnessida och elevinnehåll är oförändrade."
+    },
+    "ma4/kapitel-1/qa/enhetscirkeln.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "953a5725c6c48d8529ea9199714fe2a458d1ce81affcc054eb1bbd0f0c87ebc8",
+      "note": "Testselektorerna avgränsas till ordinarie lektionslösning när Jafla-stöd finns på samma sida. Kontrollerna för vinkelvarv, intervall och återställning bevaras."
+    },
+    "ma4/kapitel-1/qa/formler-for-dubbla-vinkeln.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "94ca8e105fc8f2563fde125961136c6cc6ffc56f010cccf3233ecd5f6a37f3d5",
+      "note": "Testselektorerna avgränsas till ordinarie lösningsblock. Kontrollerna för kvadrantval, formel och återställning bevaras; ingen elevsida ändras."
+    },
+    "ma4/kapitel-1/qa/trigonometri-och-trianglar.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "cdd0d7c1ba665fb8113710c38f5fcc589ba3afbe7eb568be82fb93c6aff5724f",
+      "note": "Testselektorerna avgränsas till den ordinarie lösningen så att extra Jafla-detaljer inte blandas in. Testet fortsätter kontrollera triangelvärden, lösning och layout."
+    },
+    "ma4/kapitel-1/qa/trigonometriska-ekvationer.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "d189dfdbb7c8807c6b90a8c51f0b6d0f42ac96d4351df686b6cc94f829387cae",
+      "note": "Testselektorerna riktas mot ordinarie lösningsblock och bokarbete trots Jafla-tillägg. Tester av återkoppling, figurer, perioder och uppgiftsintervall bevaras."
+    },
+    "ma4/kapitel-1/qa/trigonometriska-ettan.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "decd49fa27864135045b8ca085e5baafca236495ba12dc6ff6a59ab50d6c5815",
+      "note": "Navigationsprovet följer nu den faktiska ordningen där målsidan är sist och kontrollerar att framåtknappen stängs där. Testet verifierar även korslänken till avslutningen; ingen lektionsfil ändras."
+    },
+    "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/style.css": {
+      "kind": "content",
+      "sourceDigest": "47c4eb1299f3638c0a63e9253ffa2c0eb12573146d24e2f06342dde738c5c4aa",
+      "affectedLessons": [
+        "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html"
+      ],
+      "reviewedLessons": [
+        "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html"
+      ],
+      "note": "K07/K21: öppning av den separata introduktionsgenomgången lämnar elevens startkontroll synlig och användbar. Övriga svarspaneler fortsätter att dölja övningsformuläret när facit visas."
+    },
+    "ma4/kapitel-2/derivator-och-grafer/style.css": {
+      "kind": "content",
+      "sourceDigest": "035e97c12a1acd693eca1342ec3c4c3812cc8a4ca5e9d4e68b2d00cc2e73e61a",
+      "affectedLessons": [
+        "ma4/kapitel-2/derivator-och-grafer/index.html"
+      ],
+      "reviewedLessons": [
+        "ma4/kapitel-2/derivator-och-grafer/index.html"
+      ],
+      "note": "K07/K21: öppning av den separata introduktionsgenomgången lämnar elevens startkontroll synlig och användbar. Övriga svarspaneler fortsätter att dölja övningsformuläret när facit visas."
+    },
+    "ma4/kapitel-2/derivator-och-tillampningar/style.css": {
+      "kind": "content",
+      "sourceDigest": "8d7958e2fb844150960d8e058d46a9a821d3cef6195a3694d899d5b9628fc4f4",
+      "affectedLessons": [
+        "ma4/kapitel-2/derivator-och-tillampningar/index.html"
+      ],
+      "reviewedLessons": [
+        "ma4/kapitel-2/derivator-och-tillampningar/index.html"
+      ],
+      "note": "K07/K21: öppning av den separata introduktionsgenomgången lämnar elevens startkontroll synlig och användbar. Övriga svarspaneler fortsätter att dölja övningsformuläret när facit visas."
+    },
+    "ma4/kapitel-2/kvotregeln/style.css": {
+      "kind": "content",
+      "sourceDigest": "07cc20023c5a5e765afa2d4f428b2ad3a46fd833ea32370859b8ba2a00932bca",
+      "affectedLessons": [
+        "ma4/kapitel-2/kvotregeln/index.html"
+      ],
+      "reviewedLessons": [
+        "ma4/kapitel-2/kvotregeln/index.html"
+      ],
+      "note": "K07/K21: öppning av den separata introduktionsgenomgången lämnar elevens startkontroll synlig och användbar. Övriga svarspaneler fortsätter att dölja övningsformuläret när facit visas."
+    },
+    "ma4/kapitel-2/produktregeln/style.css": {
+      "kind": "content",
+      "sourceDigest": "58dea03a7887b5b7c58c21bf578d5a6421cc8d3f4f8ebd5fefdd217bc5541392",
+      "affectedLessons": [
+        "ma4/kapitel-2/produktregeln/index.html"
+      ],
+      "reviewedLessons": [
+        "ma4/kapitel-2/produktregeln/index.html"
+      ],
+      "note": "K07/K21: öppning av den separata introduktionsgenomgången lämnar elevens startkontroll synlig och användbar. Övriga svarspaneler fortsätter att dölja övningsformuläret när facit visas."
+    },
+    "ma4/kapitel-2/qa/verify-lesson.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "8d71455b635f9ea64db24e4b475f3995dba03a91fc5f964800da3fd86df72098",
+      "note": "QA-hjälparen öppnar den redan befintliga stängda genomgången endast när den testar ett val, stänger den igen och behåller skärmbildsgranskningen av den initiala vyn."
+    },
+    "ma4/kapitel-2/tillampningar-med-kedjeregeln/style.css": {
+      "kind": "content",
+      "sourceDigest": "af94bf663a6610a28b71eed1a22f105b94dd43a0b445593aae5ea572b58087d1",
+      "affectedLessons": [
+        "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html"
+      ],
+      "reviewedLessons": [
+        "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html"
+      ],
+      "note": "K07/K21: öppning av den separata introduktionsgenomgången lämnar elevens startkontroll synlig och användbar. Övriga svarspaneler fortsätter att dölja övningsformuläret när facit visas."
+    },
+    "ma4/kapitel-4/qa/browser-smoke.cjs": {
+      "sourceDigest": "e8fadf7ef508843927bb6428acc7a4c5d0f314fc03776168e3828d74b9f8fb7c",
+      "kind": "technical-only",
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-01.cjs": {
+      "sourceDigest": "27caea9afdb7ddf40ca9bd9ee0388317a97a790cd7828e4811f8b6c372a4e516",
+      "kind": "technical-only",
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-02.cjs": {
+      "sourceDigest": "874953732eeb558486a10016c6829a7c40389de1c9406330a39c953089496564",
+      "kind": "technical-only",
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-03.cjs": {
+      "sourceDigest": "d5cd99e21aba20c8536286456ca805cb7e0ea9477951242c86934da7c5ab122e",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-04.cjs": {
+      "sourceDigest": "4a1201d1733f9706083e0d4327105d5e4d39fb1c8b2b82b63838048d79c02503",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-05.cjs": {
+      "sourceDigest": "09fe47074057fc49531b4f0fb0c2bb4de1d6b57313e83fc85922f2bbbadf3870",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-06.cjs": {
+      "sourceDigest": "5b64da810de1c089206d473e14f917e8b5662081db50017954f14f116643e5a3",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-07.cjs": {
+      "sourceDigest": "dfe76e4ae12241b211fa1eeb57f78025d5f51c094d16e2d8e9dcdaec1374ccd8",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-08.cjs": {
+      "sourceDigest": "699f0fc13972897d8359fefa70314af2314d1b77c536004beb3c588c35c576fd",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-09.cjs": {
+      "sourceDigest": "507ccae85af595832b9c18329a96915215c5faa74be54c19b5cb2dde43863cef",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-10.cjs": {
+      "sourceDigest": "48c5764f09b5a687c3d591c393e05d1c296b2e2bbf89b9d036b26558a2cf5f16",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-11.cjs": {
+      "sourceDigest": "edb989076149a267df74b9627c896c26ecbdca79896a75ca9106217aed184cf0",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-12.cjs": {
+      "sourceDigest": "f4c7594aae958798d1fba41a4f892281efeefd71bf4b5b0d938d2f71794212d2",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-13.cjs": {
+      "sourceDigest": "403196d6c496dd64fab1732330468bf5ed48418490a170b251d09ed6846ca86f",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-14.cjs": {
+      "sourceDigest": "b92748b50f2d6f40f25414c4a199ad803e22a05aa4cd4d99da76443d36de9537",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/deep-review-ma4-15.cjs": {
+      "sourceDigest": "2b6e2454f532f099bd43cdbc82bc8fc79526ce6f5bf9bbb81e5cd74faee30618",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/equation-spacing-ma4-01-03.cjs": {
+      "sourceDigest": "9dc087267f3a011e1294b9a6cdfd289b166617aa6b231c213562e66f6e72bec5",
+      "kind": "technical-only",
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/faktorsatsen-visibility-regression.cjs": {
+      "sourceDigest": "bf043ef7bacb114710f5c9338d197182636ac45bcc8ad1b144004e2dab4a9c01",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-de-moivre-v23.cjs": {
+      "sourceDigest": "04647430bba1cea497fb4e06c5ba7f702df18bfdef222b044f434909fce89565",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-enhetscirkeln-v23.cjs": {
+      "sourceDigest": "25556fce8832d72880ba0df1b959b9035196eee910fa5ddddc6d624f1ddd9ee8",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-euler-v23.cjs": {
+      "sourceDigest": "18855fec5887a5f9360c3c05ee096eed200dc6fc0d1d9925dab11b1f0c94fa49",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-faktorsatsen-v23.cjs": {
+      "sourceDigest": "8dc92f95dc4eaed80aa011520982db04b6147bbd8faa488f52c818ae35f1a9f5",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-hogre-grad-v23.cjs": {
+      "sourceDigest": "2150036ee49fe83c5c4cf6f1d78efd488392f6bff25786cbcbd4223540201859",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-komplexa-i-v23.cjs": {
+      "sourceDigest": "e910959995e1e5749e81f55891c5a1f2116fb52452743fdaa56d8272c7e8dfe7",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-konjugat-v23.cjs": {
+      "sourceDigest": "610fcc736b7f575721afab48ae1085e6b98e0f979c09d92cec3ea79cb69e7a66",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-mult-division-v23.cjs": {
+      "sourceDigest": "260e2c90d92cb14da4ab93163e99a8ca46bd3970daeb210dfc1f8df3bc3a22d9",
+      "kind": "technical-only",
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-polar-form-v23.cjs": {
+      "sourceDigest": "053ac6e475eb8d3c4ee32a50b840a56db0ca88284fea58d205eb66781eb3d1c5",
+      "kind": "technical-only",
+      "note": "Endast regressionsprov utanför elevkoden. Sidladdningen väntar nu på DOM-redo i stället för nätverks-idle efter återkommande sidladdningstimeouter. Innehålls-, matematik- och layoutassertioner är oförändrade; inga elevresurser ändras.\nMa4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-polar-mul-div-v23.cjs": {
+      "sourceDigest": "63ac5d15a0973425892f5edcc8f644a30145bb706e037d525e0c50c876e286c7",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-polynomdivision-v23.cjs": {
+      "sourceDigest": "660ade794b2c6a29bf1d700c78d734b4dfa4f00d1041f48ca274e7a17f62c334",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-polynomdivision.cjs": {
+      "sourceDigest": "7d2e21316cf9d5ad84b41a203cfecb0315b73b3d2121a09b7a3c36e31b93bc6d",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-quadratic-v23.cjs": {
+      "sourceDigest": "2e21b6f5e8e1612f67e718ef820dae435819acc92103263551c071f711a62f7f",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-roots-zn-a-v23.cjs": {
+      "sourceDigest": "11bd052b16ed553f67faeaf34c25470e1e94fbd15251c7b6cb6f78c089ad19a2",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-rotation-i-v23.cjs": {
+      "sourceDigest": "aa04e3a52530d3f071c79ef46f72519b30613aa47380a38bfddb36c84e900007",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/figure-interaction-vektorer-v23.cjs": {
+      "sourceDigest": "c612a4eb16553d103c396293ac1214fa0574f366779c502ddfa4feeccfce7ce4",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/math-typography-pair-01.cjs": {
+      "sourceDigest": "ab1524032d55984a872150a2f9221bd1a735cdb84a64bd96e1f2df8cf16af7ea",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/math-typography-pair-02.cjs": {
+      "sourceDigest": "6d7b20767a84e3102e842555492f5028bdb1b0fec1846a1f873c7c9595c9db1c",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/math-typography-pair-03.cjs": {
+      "sourceDigest": "fbc53a052ee4e9f7ca227bd8ff508a5778631b62ad6648c39289bfa9c9a8b6f3",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/math-typography-pair-04.cjs": {
+      "sourceDigest": "574226138062a48fbf1693817c207a2eeb846ce64bb3459df7b82de1baabcadb",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/math-typography-pair-05.cjs": {
+      "sourceDigest": "63a3b36e05df121ed6d5fa3a006e149690474f401f9021f84b0de950e10929fe",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/math-typography-pair-06.cjs": {
+      "sourceDigest": "e010882ba685c145449edb91f06ccad4d74d6394b7a96874b61b92d2c452b9c6",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/math-typography-pair-07.cjs": {
+      "sourceDigest": "1f8a50c96f4ba1f83c383e465d29cbe5c31695f40e68cd693a0f7c9400ede19f",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/understand-browser.cjs": {
+      "sourceDigest": "11a8eb0321642ed43d4bb7134f70830d9618dd61d9bd06dee7ae6e0a5ffc9a32",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma4/kapitel-4/qa/unit-circle-browser.cjs": {
+      "sourceDigest": "51364950888d60bc37a4d1b9121ff195aa7e5aebbe79d3400de1eebcd180361e",
+      "kind": "technical-only",
+      "note": "Ma4 kapitel 4: lokala QA-test väntar nu på page load i stället för networkidle/DOMContentLoaded efter återkommande sidnavigeringstimeouter. Sidinnehåll, uträkningar, interaktioner och visuella assertions är oförändrade; endast testets readiness-villkor ändras."
+    },
+    "ma5/kapitel-2/talfoljder/qa/browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "42a5cf0a8ca18244252d5dbb0052dce194c807146ef7e618ae236f368969eacb",
+      "note": "Endast Browser-QA för Ma5 talföljder. Väntar in att lektionsnavigationen stabiliseras och kontrollerar sedan att exakt rätt bild visas; påverkar inte elevmaterial, Jafla-kort eller publicerade lektionsresurser."
+    },
+    "ma5/kapitel-2/talfoljder/talföljder.js": {
+      "kind": "content",
+      "sourceDigest": "873575bcf3866e71762aee4c936fab4e547c4e35f53249641cfce8b3a8adc451",
+      "affectedLessons": [
+        "ma5/kapitel-2/talfoljder/aritmetiska/index.html",
+        "ma5/kapitel-2/talfoljder/geometriska/index.html"
+      ],
+      "note": "Innehållspåverkande stöd för de två härledningarna av summaformler. Befintliga steg visas ett i taget; knappen Visa hela härledningen öppnar samtliga led, återställningen börjar om och knapparna spärras vid slutet. Matematiska led och ordningsföljd ändras inte."
+    },
+    "mato1c/kapitel-1/qa.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "635d29679d934e7514c3f5fcc6efcbe2c4eb0169dce0878305d3da8ed3a1715c",
+      "note": "Kapiteltestets bildantal följer fem tillagda avslutningsbilder. De nativa återblicksdetaljerna rullas fram och öppnas med Enter efter fokus, eftersom den fasta bottennavigeringen annars kan fånga pekarklick. Endast regressionskontroll ändrad; inget elevinnehåll."
+    },
+    "mato1c/kapitel-2/qa.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "ea3bb3d75cb803a3df7c9375cde338a0aaec64bb578295962253e0a11a4fe72c",
+      "note": "Endast regressionskontrollens selectors och bildantal; filen ändrar inte lektion, startfråga eller Jafla-innehåll."
     },
     "mato1c/kapitel-3/qa/andraderivatan-browser.cjs": {
       "kind": "technical-only",
@@ -2737,10 +2727,20 @@
       "sourceDigest": "aac90df46291fdf827bb0df35b626c165264007a407bb7a539834528d65a69d2",
       "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
     },
+    "mato1c/kapitel-3/qa/figure-interaction-deriverbarhet-v23.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "4a324844007a8007916d11f896a2859c9883b4a6c68569c3ed63adb01ca4b54d",
+      "note": "Browser-QA väntar på lektionens MathML-initiering efter DOM-inläsning i stället för att kräva networkidle. Matematik och elevmaterial ändras inte."
+    },
     "mato1c/kapitel-3/qa/figure-interaction-extrema-model-v23.cjs": {
       "kind": "technical-only",
       "sourceDigest": "e59bd1e2dd654b1f8fd02724d0042fa0c401b703a753cd14f56115f95c59facf",
       "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller.\n2026-12-23: Väntar på MathML i återkopplingen efter att eleven lämnat sitt svar."
+    },
+    "mato1c/kapitel-3/qa/figure-interaction-extrema-v23.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "e99bc4152e7cdb4f31f17acc4b23a58dcbed7a5d38a6b5c5380161e68363222a",
+      "note": "2026-12-23: Browser-QA väntar på att MathML-renderingen markerar sidan redo innan de första geometriassertionerna körs. Ändringen hanterar testtiming och avlägsnar ett nätverksidle-beroende; elevkod och lektionsinnehåll är oförändrade."
     },
     "mato1c/kapitel-3/qa/figure-interaction-global-extrema-v23.cjs": {
       "kind": "technical-only",
@@ -2826,6 +2826,11 @@
       "kind": "technical-only",
       "sourceDigest": "5ffbe35a4385f2fd0874bda9549a40803e966e533b77df7e3ffc249a2f11cede",
       "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-4/qa/chapter4-browser.cjs": {
+      "sourceDigest": "c947bd9aa0176323b7c0e12141c35e53066eca18cf795838754f2e0fa7ee21e2",
+      "kind": "technical-only",
+      "note": "Testkod utanför elevlektionen. Mäter varje öppnat steg, undantar endast avsiktligt dolda lösningsled och skalkvot, öppnar och kontrollerar skalkvoten vid 1, 2 och 3. Inga ämnesändringar i övriga lektioner. 2026-12-22: Selector for the side-label check now selects the SVG containing the side label, because the updated lesson includes multiple explanatory SVGs. No lesson or pedagogical assertions weakened; full chapter test passes."
     }
   },
   "exclusions": {
