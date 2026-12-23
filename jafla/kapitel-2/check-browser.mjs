@@ -72,7 +72,16 @@ try {
       } else {
         const stepButton = exercise.locator('#step');
         while (!(await stepButton.isDisabled())) await stepButton.click();
-        const finalStep = await exercise.locator('#steps > section:last-child .math-lines').textContent();
+        let finalStep;
+        try {
+          finalStep = await exercise.locator('#steps > section:last-child .math-lines').textContent();
+        } catch (error) {
+          const prompt = await exercise.locator('#prompt').textContent().catch(() => '?');
+          const shown = await exercise.locator('#steps').textContent().catch(() => '?');
+          throw new Error(lesson.slug + ' at ' + width + 'px, localFile=' + localFile +
+            ': final worked step has no visible mathematical line; prompt=' + prompt +
+            '; shown steps=' + shown, { cause: error });
+        }
         const expected = finalStep?.match(/(?:≈|=)\s*(-?\d+(?:[.,]\d+)?)/)?.[1];
         assert.ok(expected, lesson.slug + ' final worked step exposes a numeric answer');
         await exercise.locator('#answer').fill(expected);
