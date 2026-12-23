@@ -1927,8 +1927,8 @@
     },
     "fy2/kapitel-3/qa/browser-smoke.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "70a32482ba3f6d7de153c0a661a6984929a22eed325e8312eb5f60d9007a6504",
-      "note": "Enbart testets exakta resurstillåtelselista. Jaflas launcher.js med explicit data-markör och samma-origins launcher.css tillåts endast för induktionslektionen. Exakt två Jafla-resurser krävs. Kontroll av alla andra resurser, inbäddade skript, fokusläge, geometri och interaktioner bevarad. Inga elevresurser ändras av QA-filen.\nRegressionsprov utanför elevkoden. Uppdaterad kontroll av lärarens handregel; ingen ändring av ämneskrav eller elevmaterial från testfilen.\nSammanfogning: fyra exakt namngivna lokala resurser på induktion, inga andra; separat öppning av båda panelerna, endast en öppen i taget, bibehållen sandbox för fördjupning. Ny browserkontroll krävs.\nProv av båda visningslägena för induktion.\n2026-12-23: Källpinnen uppdaterad till aktuell testfil. Kontrollen är fortsatt en browser smoke-test för uttryckligen tillåtna lokala Jafla-resurser; den ändrar inget elevmaterial."
+      "sourceDigest": "5a60ad3fdb696ee3a9cdb5b0e3c9b880e4dc334445e025d5d2fe38f1ee8358ed",
+      "note": "Enbart testets exakta resurstillåtelselista. Jaflas launcher.js med explicit data-markör och samma-origins launcher.css tillåts endast för induktionslektionen. Exakt två Jafla-resurser krävs. Kontroll av alla andra resurser, inbäddade skript, fokusläge, geometri och interaktioner bevarad. Inga elevresurser ändras av QA-filen.\nRegressionsprov utanför elevkoden. Uppdaterad kontroll av lärarens handregel; ingen ändring av ämneskrav eller elevmaterial från testfilen.\nSammanfogning: fyra exakt namngivna lokala resurser på induktion, inga andra; separat öppning av båda panelerna, endast en öppen i taget, bibehållen sandbox för fördjupning. Ny browserkontroll krävs.\nProv av båda visningslägena för induktion.\n2026-12-23: Källpinnen uppdaterad till aktuell testfil. Kontrollen är fortsatt en browser smoke-test för uttryckligen tillåtna lokala Jafla-resurser; den ändrar inget elevmaterial.\n2026-12-23: Tillåt endast den befintliga same-origin-kursstilmallen `../gemensamt/lektion.css` utöver de redan namngivna resurserna. Testet avvisar fortsatt övriga externa skript och stilmallar; inga elevsidor ändras."
     },
     "gemensamt/fokuslage.js": {
       "kind": "technical-only",
@@ -2622,6 +2622,11 @@
       "kind": "technical-only",
       "sourceDigest": "62932baa06644a07d2eb0094a0527cf8e4eb3b56c1dfb7b2aa692d6723ca55fb",
       "note": "QA-regressionen kontrollerar SI-storheter, minst fyra mätningar och de fyra grafiska mätuppställningarna i lektionen. Filen innehåller endast assertions och ändrar inte elevinnehåll, formler eller facit."
+    },
+    "mato1c/kapitel-3/qa/figure-interaction-extrema-v23.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "e99bc4152e7cdb4f31f17acc4b23a58dcbed7a5d38a6b5c5380161e68363222a",
+      "note": "2026-12-23: Browser-QA väntar på att MathML-renderingen markerar sidan redo innan de första geometriassertionerna körs. Ändringen hanterar testtiming och avlägsnar ett nätverksidle-beroende; elevkod och lektionsinnehåll är oförändrade."
     }
   },
   "exclusions": {

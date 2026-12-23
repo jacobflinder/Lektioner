@@ -32,6 +32,7 @@ const sharedAssetLessons=new Set(['laddade-partiklar','jordens-magnetfalt','indu
       if(lesson==='induktion'){await page.locator('#j15-open').waitFor({state:'visible'});await page.locator('#jafla-launch').waitFor({state:'visible'});}
       const state=await page.evaluate(lesson=>{
        const week3Asset=e=>lesson==='induktion'&&(e.matches('script[src="../../../jafla/vecka3/launcher.js"][data-jafla15-vecka3]')||(e.tagName==='LINK'&&e.rel==='stylesheet'&&e.href===new URL('../../../jafla/vecka3/launcher.css',location.href).href));
+       const localCourseStyle=e=>e.matches('link[rel="stylesheet"][href="../gemensamt/lektion.css"]')&&new URL(e.href).origin===location.origin;
        const slides=[...document.querySelectorAll('#slides > .slide')];
        return {
         bundled:document.querySelectorAll('script[data-fy2-bundled]').length,
@@ -39,7 +40,7 @@ const sharedAssetLessons=new Set(['laddade-partiklar','jordens-magnetfalt','indu
         hidden:slides.length>1 && getComputedStyle(slides[1]).display==='none',
         counter:document.getElementById('counter')?.textContent,
         navigationOptions:document.querySelectorAll('#jump option').length,
-        externalAssets:[...document.querySelectorAll('script[src],link[rel="stylesheet"][href]')].filter(e=>!e.matches('script[src="../../../gemensamt/fokuslage.js"][data-focus-asset],link[rel="stylesheet"][href="../../../gemensamt/fokuslage.css"][data-focus-asset]')&&!(lesson==='induktion'&&e.matches('script[src="jafla.js"][defer],link[rel="stylesheet"][href="jafla.css"]')&&new URL(e.src||e.href).origin===location.origin)&&!week3Asset(e)).length,
+        externalAssets:[...document.querySelectorAll('script[src],link[rel="stylesheet"][href]')].filter(e=>!e.matches('script[src="../../../gemensamt/fokuslage.js"][data-focus-asset],link[rel="stylesheet"][href="../../../gemensamt/fokuslage.css"][data-focus-asset]')&&!(lesson==='induktion'&&e.matches('script[src="jafla.js"][defer],link[rel="stylesheet"][href="jafla.css"]')&&new URL(e.src||e.href).origin===location.origin)&&!week3Asset(e)&&!localCourseStyle(e)).length,
         jaflaAssets:document.querySelectorAll('script[src="jafla.js"][defer],link[rel="stylesheet"][href="jafla.css"]').length,
         week3Assets:[...document.querySelectorAll('script[src],link[rel="stylesheet"][href]')].filter(week3Asset).length,
         focusAssets:document.querySelectorAll('script[src="../../../gemensamt/fokuslage.js"][data-focus-asset],link[rel="stylesheet"][href="../../../gemensamt/fokuslage.css"][data-focus-asset]').length,
