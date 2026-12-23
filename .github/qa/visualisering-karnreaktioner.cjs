@@ -85,9 +85,12 @@ async function chain(p,tag){
  // reactions. The publication sync check separately proves it matches the shared templates.
  const unitReviewedPanel=execFileSync('git',['show','8ac3b5942270c98d9dd04134475ee076ac1983e4:'+root+'jafla-panel.html'],{encoding:'utf8',maxBuffer:10*1024*1024});
  const withoutRuntime=h=>{
-  const start=h.indexOf('/* Jafla 1.5:'),end=h.indexOf('function context(',start);
+  const poseStart=h.indexOf('const poses=['),poseEnd=h.indexOf('];',poseStart);
+  ok(poseStart>=0&&poseEnd>poseStart&&h.indexOf('const poses=[',poseStart+1)<0,'bounded generated avatar assets');
+  const withoutPoses=h.slice(0,poseStart)+'const poses=[];'+h.slice(poseEnd+2);
+  const start=withoutPoses.indexOf('/* Jafla 1.5:'),end=withoutPoses.indexOf('function context(',start);
   ok(start>=0&&end>start,'bounded Jafla runtime anchors');
-  return h.slice(0,start)+h.slice(end);
+  return withoutPoses.slice(0,start)+withoutPoses.slice(end);
  };
  eq(withoutRuntime(unitReviewedPanel),withoutRuntime(previousPanel),'unit repair changes only shared runtime and UI');
  const stripLocal=h=>h.replace(/\n?\/\* Jafla local CSS begin \*\/[\s\S]*?\/\* Jafla local CSS end \*\/\n?/,'').replace(/\n?\/\* Jafla local guide begin \*\/[\s\S]*?\/\* Jafla local guide end \*\/\n?/,'');
