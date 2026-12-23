@@ -652,7 +652,7 @@
       copy.querySelector('#pf-ui')?.remove();
       copy.querySelectorAll('[data-focus-asset]').forEach(e=>e.remove());
       // Keep exported lessons self-contained; optional online support remains on the published page.
-      copy.querySelectorAll('script[data-start-bridge-ht],script[data-jafla-source-help],.lesson-start-bridge,#lesson-start-bridge-style,[data-jafla-source-status],[data-jafla-source-dialog],[data-jafla-source-frame],.jafla-source-figures,[src*="/jafla/"],[href*="/jafla/"],[id^="jafla-"],[id^="j15-"]').forEach(e=>e.remove());
+      copy.querySelectorAll('script[data-start-bridge-ht],[data-jafla-source-help],.lesson-start-bridge,#lesson-start-bridge-style,[data-jafla-source-status],[data-jafla-source-dialog],[data-jafla-source-frame],.jafla-source-figures,[src*="/jafla/"],[href*="/jafla/"],[id^="jafla-"],[id^="j15-"]').forEach(e=>e.remove());
       copy.removeAttribute('data-focus-pedagogical');
       for(const e of [copy,...copy.querySelectorAll('[data-pf-block],[data-pf-ink],[data-pf-graphic]')]){
         for(const a of [...e.attributes])if(a.name.startsWith('data-pf-'))e.removeAttribute(a.name);
