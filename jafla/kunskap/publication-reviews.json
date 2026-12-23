@@ -2052,7 +2052,7 @@
     },
     "gemensamt/start-brygga-ht.js": {
       "kind": "content",
-      "sourceDigest": "e28783ae8c0bf63a522a8bf0c2b12f4ed44d8abd6d859e31d988b31bbe7ac9f4",
+      "sourceDigest": "605522d3a64a0922591980186d31d0bf141092fe0567a57ab9162cdfd840feb2",
       "affectedLessons": [
         "mato1c/kapitel-1/funktioner/index.html",
         "mato1c/kapitel-1/polynomfunktioner/index.html",
@@ -2143,7 +2143,7 @@
         "fy1/kapitel-7/uppgifter-och-labbrapport/index.html",
         "fy1/kapitel-7/repetition-tryck-och-varme/index.html"
       ],
-      "note": "Innehållsgranskning av föregående-lektionskoppling och startfrågor för de berörda HT-lektionerna. Den dynamiska startbryggan laddas via en extern, CSP-kompatibel formatmall."
+      "note": "Innehållsgranskning av föregående-lektionskoppling och startfrågor för de berörda HT-lektionerna. Den dynamiska startbryggan laddas via en extern, CSP-kompatibel formatmall. The installer retries while delayed lesson shells create their first slide; question and recall wording are unchanged."
     },
     "gemensamt/start-brygga-vt.css": {
       "sourceDigest": "c24665ee96d91f9f52b0e8509053d9b56f6e67ddd6036b390d5ee20a13331c28",
@@ -2851,6 +2851,11 @@
       "kind": "technical-only",
       "sourceDigest": "11808cfe860b7604cf7941280fa3cefc9b91f1d672a3c67e441ed99bdab5a070",
       "note": "Teknisk Browser-QA. Mäter att startfrågan och Jafla-knappen ryms i viewporten på fyra bredder och kontrollerar Jafla-beteenden, även för Ma4-bilder som växlas med hidden. Ingen ändring av elevinnehåll."
+    },
+    "jafla/vecka4/check-ht-source.mjs": {
+      "kind": "technical-only",
+      "sourceDigest": "7a6674dc7fe89bf358e3a23351b79712c826d6c2dffabf6f9d43359918f7adc7",
+      "note": "HT browser regression now validates either the generated previous-lesson bridge or a native marked start question, and reports the route when neither renders. The lesson content assertions remain in place."
     }
   },
   "exclusions": {

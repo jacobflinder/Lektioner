@@ -337,12 +337,26 @@
     return true;
   }
   const installWhenReady = () => {
-    if (install()) return;
-    const observer = new MutationObserver(() => {
-      if (install()) observer.disconnect();
-    });
+    let observer;
+    let interval;
+    let timeout;
+    const stop = () => {
+      observer?.disconnect();
+      if (interval) clearInterval(interval);
+      if (timeout) clearTimeout(timeout);
+      window.removeEventListener('load', attempt);
+    };
+    const attempt = () => {
+      if (!install()) return false;
+      stop();
+      return true;
+    };
+    if (attempt()) return;
+    observer = new MutationObserver(attempt);
     observer.observe(document.documentElement, { childList: true, subtree: true });
-    setTimeout(() => observer.disconnect(), 5000);
+    interval = setInterval(attempt, 100);
+    timeout = setTimeout(stop, 29000);
+    window.addEventListener('load', attempt, { once: true });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installWhenReady, { once: true });
   else installWhenReady();
