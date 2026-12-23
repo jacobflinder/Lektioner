@@ -46,10 +46,12 @@ try{
    assert.equal(await reveal.isDisabled(),true,'Jafla must wait for an attempt '+path);
    await attempt.fill('Jag markerar det som är givet och väljer ett samband.');
    assert.equal(await reveal.isDisabled(),false,'A student attempt should unlock step one '+path);
+   assert.ok((await avatar.getAttribute('src')).endsWith('pose-5.jpg'),'Jafla encourages a learner attempt '+path);
    await reveal.click();
    assert.equal(await explanation.locator('.stages p').count(),1,'Jafla reveals one calculation step at a time '+path);
-   await panel.locator('header img[src$="pose-1.jpg"]').waitFor({state:'visible',timeout:5000});
-   assert.match(await avatar.getAttribute('src'),/pose-1\.jpg$/u,'Jafla avatar responds to the explanation state '+path);
+   await panel.locator('header img[src$="pose-3.jpg"],header img[src$="pose-4.jpg"],header img[src$="pose-6.jpg"]').waitFor({state:'visible',timeout:5000});
+   const successPose=await avatar.getAttribute('src');
+   assert.ok(['pose-3.jpg','pose-4.jpg','pose-6.jpg'].some(pose=>successPose.endsWith(pose)),'Jafla celebrates a revealed reasoning step '+path);
    const figure=panel.locator('#source-figure img').first();
    await figure.waitFor({state:'visible',timeout:8000});
    assert.ok(await figure.evaluate(img=>img.complete&&img.naturalWidth>0),'Current lesson figure renders inside Jafla '+path);
