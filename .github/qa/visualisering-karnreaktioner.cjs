@@ -55,7 +55,10 @@ async function chain(p,tag){
  await step.click();await pause(p);eq(await layers.evaluateAll(es=>es.filter(e=>!e.hasAttribute('hidden')).length),1,'can replay');await p.locator('#reset').click();await pause(p);
 }
 (async()=>{
- eq((await fs.readFile(file,'utf8')).replace('\n  <script src="visualisering.js"></script>',''),old(file),'exact additive HTML change only');
+ const html=await fs.readFile(file,'utf8');
+ const figureTag='\n<script defer src="../../../gemensamt/lektionsfigurer-vecka2.js" data-week2-kind="nuclear"></script>';
+ eq(html.split(figureTag).length,2,'one additive week-2 nuclear explanation script');
+ eq(html.replace(figureTag,'').replace('\n  <script src="visualisering.js"></script>',''),old(file),'exact original HTML plus reviewed visualization and figure additions');
  for(const name of ['karnreaktioner.js','beta-modell.js'])eq(await fs.readFile(root+name,'utf8'),old(root+name),'original content preserved '+name);
  // The separate support panel has an intentionally revised runtime and twelve
  // reviewed completions of truncated explanations on slide 2.
