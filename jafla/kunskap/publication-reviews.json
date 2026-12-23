@@ -1990,6 +1990,16 @@
       "sourceDigest": "291cc5d3985ef87e035fc927426f5aeb58b546892d3d823c1f934fd6d493263e",
       "note": "Enbart regressionstest. Den tidigare positiva testladdningen med efterföljande kraftvändning ersätts av kontroll av den redan beslutade konventionella strömriktningen, samtliga finger-/fältriktningar och ingen andra vändning. SVG-kontrollen av faktisk kraftpil nedåt, övriga fysik- och layoutkrav bevaras. Lokalt PASS 672 kontroller, 67 skärmbilder i installerad Chrome med lokal favicon-hantering; inga elevresurser ändras av testfilen.\nRegressionsprov utanför elevkoden. Kontroll av lärarens handregel och faktisk samvisning av figur/formel på rätt rullposition; ingen ändring av kraven på synlighet eller överlappning. Omtest 50009401311 visade figurer på y=24–358/355 och första formler på y=361/360; centrering i hela viewporten placerade formeln några pixlar utanför den kortare figuren. Testet scrollar nu formeln till y=200 (inne i figurens läsområde), samma krav på faktisk synlighet och överlappning. Ingen elevkod ändrad.\nProv av båda visningslägena för induktion."
     },
+    "fy2/kapitel-3/qa/deep-review-fy2-34.cjs": {
+      "sourceDigest": "c7243c4113a28cf2451d871a4213b2b8030b48f394ec5f930e70f10ec5523af1",
+      "kind": "technical-only",
+      "note": "Teknisk QA-kontroll, ingen ändring av elevlektionen. Väntar på DOM och aktiv bild i stället för nätverks-idle; fysik-, MathML- och interaktionskontrollerna är kvar."
+    },
+    "fy2/kapitel-3/qa/deep-review-fy2-35.cjs": {
+      "sourceDigest": "a02fc3910e2afcf78ac5d8f353633bf9046cc25cea91469c4405e7e37f3ca513",
+      "kind": "technical-only",
+      "note": "Teknisk QA-kontroll, ingen ändring av elevlektionen. Väntar på DOM och aktiv bild i stället för nätverks-idle; fysik-, MathML- och interaktionskontrollerna är kvar."
+    },
     "fy2/kapitel-3/qa/figure-interaction-elektriska-falt-v2.cjs": {
       "sourceDigest": "6ba36734767c080b02987e38166d34c06d760b0d87dc234f67076e800e75e23d",
       "kind": "technical-only",
