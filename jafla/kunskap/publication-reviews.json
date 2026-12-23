@@ -1902,6 +1902,15 @@
       ],
       "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.\n2026-12-23: K05-uppföljning av den versionsbundna vårterminsbryggan: startfråga och återblick för rutten är kontrollerade mot föregående lektionsinnehåll. Ordinarie undervisningskort och facit är oförändrade.",
       "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy2/kapitel-4/raknestuga-v7-v8/index.html": {
+      "kind": "content",
+      "sourceDigest": "ad0833fdb18b50ed032d3a43f8f922571e307e22619f7a94ebeabbd2f464d7ac",
+      "cardIds": [
+        "fy2-optics-review"
+      ],
+      "note": "Riktad K05-ändring: lade till en klickbar återblick om brytningslagen i starten. Kontrollerade kopplingen till tidigare lektion, stängd startvy och MathML-formeln; uppgiftsinnehåll och befintlig granskning är oförändrade.",
+      "coverage": "K05-tillägget återknyter till brytningslagen: vinklar mäts från normalen och Snells lag visas som MathML. Den befintliga verkstadsuppgiften om vågor, gitter, diffraktion och brytning finns kvar; detta är en riktad kontroll av tillägget, inte en ny fullständig K01–K26- eller originalgranskning."
     }
   },
   "shared": {
