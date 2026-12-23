@@ -66,6 +66,7 @@ try {
       await panel.locator('[data-mode="practice"]').click();
       const exercise = panel.frameLocator('#practice-host iframe');
       await exercise.locator('#answer-form').waitFor();
+      await exercise.locator('#options input[type="radio"]:visible, #answer:visible').first().waitFor({ state: 'visible' });
       const options = exercise.locator('#options input[type="radio"]');
       if (await options.count()) {
         await options.first().check();
