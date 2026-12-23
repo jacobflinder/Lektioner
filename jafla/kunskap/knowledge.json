@@ -6979,7 +6979,7 @@
         "induktionslag"
       ],
       "path": "fy2/kapitel-3/induktion/index.html",
-      "blob": "ca64a0dbcdc1e3a7ee80406eac499ffbe906eb03",
+      "blob": "b115998aa0227aa8fe6d7b36ffb3e9ea21e0c320",
       "location": "Magnetiskt flöde genom en yta",
       "url": "fy2/kapitel-3/induktion/",
       "body": "Φ=BA cos θ relativt vald normal. U_med=−NΔΦ/Δt, momentant u=−N dΦ/dt. Flödets ändringstakt avgör spänningen, inte dess storlek. Konstant flöde ger noll. Omvandla mWb till Wb. Tecken relativt vald positiv omloppsriktning.",
@@ -7169,7 +7169,7 @@
         "induktion"
       ],
       "path": "fy2/kapitel-3/induktion/index.html",
-      "blob": "ca64a0dbcdc1e3a7ee80406eac499ffbe906eb03",
+      "blob": "b115998aa0227aa8fe6d7b36ffb3e9ea21e0c320",
       "location": "Visa vad du kan – nästa demo",
       "url": "fy2/kapitel-3/induktion/",
       "body": "Läs 171–182; uppgifter 358–366 under denna och nästa lektion. Förbered demo med fallande magnet genom spole. Inga exitfrågor eller facit.",
@@ -7189,7 +7189,7 @@
         "spänning"
       ],
       "path": "fy2/kapitel-3/induktion/index.html",
-      "blob": "ca64a0dbcdc1e3a7ee80406eac499ffbe906eb03",
+      "blob": "b115998aa0227aa8fe6d7b36ffb3e9ea21e0c320",
       "location": "På en böjd graf – tangenten",
       "url": "fy2/kapitel-3/induktion/",
       "body": "Bestäm ΔΦ/Δt över rätlinjigt intervall, multiplicera med −N. För böjd graf använd tangentens lutning dΦ/dt. Positiv lutning ger negativ u med vald orientering. Flödesmaximum ger momentan nollspänning. Grafmodellen är inte uppmätt signal.",
@@ -7435,7 +7435,7 @@
         "energiprincipen"
       ],
       "path": "fy2/kapitel-3/induktion/index.html",
-      "blob": "ca64a0dbcdc1e3a7ee80406eac499ffbe906eb03",
+      "blob": "b115998aa0227aa8fe6d7b36ffb3e9ea21e0c320",
       "location": "Lenz lag och energin",
       "url": "fy2/kapitel-3/induktion/",
       "body": "Inducerad ströms magnetiska verkan motverkar förändringen i flöde, inte alltid själva fältet. När flödet inåt ökar ger strömmen fält utåt (moturs). I rörlig stav uppstår bromsande kraft; tillfört mekaniskt arbete blir elektrisk energi/värme.",
@@ -7563,7 +7563,7 @@
         "stav"
       ],
       "path": "fy2/kapitel-3/induktion/index.html",
-      "blob": "ca64a0dbcdc1e3a7ee80406eac499ffbe906eb03",
+      "blob": "b115998aa0227aa8fe6d7b36ffb3e9ea21e0c320",
       "location": "Laddningsseparationen når jämvikt",
       "url": "fy2/kapitel-3/induktion/",
       "body": "Stav, v och B parvis vinkelräta. Magnetkraft på elektron separerar laddningar tills elektrisk kraft balanserar. |q|vB=|q|U/L ⇒ vB=U/L ⇒ U=BLv (belopp). Stav åt höger och B inåt: tummen åt vänster (konventionell strömriktning), pekfingret inåt, långfingret nedåt direkt. Elektroner samlas nedtill; övre änden positiv. Vänd v: polaritet vänds. Spänning kan finnas utan sluten krets.",
@@ -22426,7 +22426,7 @@
       },
       {
         "path": "fy2/kapitel-3/induktion/index.html",
-        "blob": "ca64a0dbcdc1e3a7ee80406eac499ffbe906eb03",
+        "blob": "b115998aa0227aa8fe6d7b36ffb3e9ea21e0c320",
         "locations": [
           {
             "title": "Laddningsseparationen når jämvikt",
