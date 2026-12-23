@@ -90,7 +90,7 @@ async function roleState(p,v){
    }
    if(version==='after'&&i===1){
     await focus(p,'pf-toggle');await focus(p,'pf-none');
-    await roleState(p,'B');await shot(p,tag+'-role-B');await slide.locator('details > summary').click();await pause(p);await roleState(p,'A');await shot(p,tag+'-role-A');await focus(p,'pf-toggle');continue;
+    await roleState(p,'B');await shot(p,tag+'-role-B');await slide.locator('details:not(.week2-explanation) > summary').click();await pause(p);await roleState(p,'A');await shot(p,tag+'-role-A');await focus(p,'pf-toggle');continue;
    }
    if(version==='after')await focus(p,'pf-toggle');
    for(const id of ids){
