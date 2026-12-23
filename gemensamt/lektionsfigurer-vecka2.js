@@ -6,36 +6,51 @@
   const line=(x,y,X,Y,color=ink,width=2,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+color+'" stroke-width="'+width+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
   const dot=(x,y,r,color)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"/>';
   const svg=(label,h,body)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 '+h+'" role="img" aria-label="'+label+'" width="100%" font-family="system-ui,sans-serif"><rect width="340" height="'+h+'" rx="10" fill="#eff6f5"/>'+body+'</svg>';
-  const triangle=(n,mode)=>{
-    const x=65,y=155,X=265,Y=45;
-    let body=line(x,y,X,y,n>=1?blue:ink,4)+line(X,y,X,Y,n>=1?orange:ink,4)+line(X,Y,x,y,n>=1?green:ink,4)+
-      '<path d="M248 155V138H265" fill="none" stroke="'+ink+'" stroke-width="2"/>'+
-      text(mode==='swap'?245:108,mode==='swap'?82:148,'v');
-    if(n>=1)body+=text(165,180,mode==='swap'?'b · motstående':'b · närliggande',blue)+text(301,96,'a',orange)+text(301,116,mode==='swap'?'närl.':'motst.',orange)+text(155,87,'c',green);
-    if(n>=2)body+=text(170,213,mode==='swap'?'sin v = b/c, cos v = a/c':'sin v = a/c, cos v = b/c')+
-      text(170,238,mode==='swap'?'tan v = b/a':'tan v = a/b');
-    return svg('Rätvinklig triangel med markerad referensvinkel',260,body);
-  };
+  function triangle(n,mode){
+    const swap=mode==='swap',opp=swap?'b':'a',adj=swap?'a':'b';
+    const vertical=n?(swap?blue:orange):ink,horizontal=n?(swap?orange:blue):ink;
+    let body=line(57,155,257,155,horizontal,4)+line(257,155,257,45,vertical,4)+line(257,45,57,155,n?green:ink,4)+
+      '<path d="M240 155V138H257" fill="none" stroke="'+ink+'" stroke-width="2"/>'+
+      '<path d="'+(swap?'M257 75 A30 30 0 0 1 230.7 59.46':'M85.04 139.58 A32 32 0 0 1 89 155')+'" fill="none" stroke="'+ink+'" stroke-width="2"/>'+
+      text(swap?235:107,swap?90:147,'v');
+    if(n>=1)body+=text(157,180,swap?'b · motstående':'b · närliggande',horizontal)+text(298,96,'a',vertical)+text(298,116,swap?'närl.':'motst.',vertical)+text(148,88,'c',green);
+    if(n>=2)body+=mode==='arcus'
+      ?text(170,213,'tan v = a/b')+text(170,238,'v = arctan(a/b)')
+      :text(170,213,'sin v = '+opp+'/c, cos v = '+adj+'/c')+text(170,238,'tan v = '+opp+'/'+adj);
+    return svg('Rätvinklig triangel med vinkeln v '+(swap?'uppe till höger':'nere till vänster'),260,body);
+  }
   function special(n,mode){
-    const is45=mode==='square',x=84,y=180,X=is45?228:170,Y=is45?36:31;
+    const is45=mode==='square'||mode==='sin45',x=is45?96:145,y=180,X=is45?240:231,Y=is45?36:31;
+    const steps={
+      square:['d² = 1² + 1² = 2','d = √2'],
+      sin45:['sin 45° = 1/√2 = √2/2','cos 45° = 1/√2 = √2/2'],
+      equilateral:['h² = 2² − 1² = 3','h = √3'],
+      ratios:['sin 30° = cos 60° = 1/2','sin 60° = cos 30° = √3/2'],
+      tangent:['tan 60° = √3/1 = √3','tan 30° = 1/√3 = √3/3']
+    };
+    const derive=mode==='square'||mode==='equilateral';
     let body=line(x,y,X,y,blue,4)+line(x,y,x,Y,orange,4)+line(x,Y,X,y,green,4)+
-      '<path d="M84 163H101V180" fill="none" stroke="'+ink+'"/>'+
-      text(128,203,'1',blue)+text(56,102,is45?'1':n?'√3':'h',orange)+text(is45?182:162,91,is45?(n?'√2':'d'):'2',green)+text(X-19,y-9,is45?'45°':'60°')+text(x+23,Y+41,is45?'45°':'30°');
+      '<path d="M'+x+' 163h17v17" fill="none" stroke="'+ink+'"/>'+
+      text((x+X)/2,203,'1',blue)+text(x-24,112,is45?'1':derive&&n<2?'h':'√3',orange)+
+      text(is45?200:219,104,is45?(derive&&n<2?'d':'√2'):'2',green)+
+      text(X-(is45?44:32),y-9,is45?'45°':'60°')+text(x+(is45?24:21),Y+(is45?56:84),is45?'45°':'30°');
     if(is45)body+=line(X,y,X,Y,'#92aaa9',1,'5 4')+line(X,Y,x,Y,'#92aaa9',1,'5 4');
     else body+=line(x,Y,2*x-X,y,'#92aaa9',1,'5 4')+line(2*x-X,y,x,y,'#92aaa9',1,'5 4');
-    if(n>=2)body+=text(170,233,is45?'d² = 1² + 1²':'h² = 2² − 1²')+text(170,258,is45?'d = √2':'h = √3');
+    if(n>=1)body+=text(170,233,steps[mode][0]);
+    if(n>=2)body+=text(170,258,steps[mode][1]);
     return svg(is45?'Halv kvadrat med kateterna 1':'Halv liksidig triangel med hypotenusan 2',278,body);
   }
   function circle(n,mode){
     const cx=170,cy=142,r=92;
     const px=cx+Math.round(r*.8),py=cy-Math.round(r*.6);
     let b='<circle cx="170" cy="142" r="92" fill="none" stroke="'+ink+'" stroke-width="2"/>'+line(52,cy,293,cy)+line(cx,260,cx,20)+text(304,147,'x')+text(181,19,'y')+
-      line(cx,cy,px,py,green,3)+dot(px,py,5,green)+text(px+15,py-12,'P')+text(196,106,'1',green);
-    if(n>=1)b+=line(px,py,px,cy,orange,3,'5 3')+line(cx,cy,px,cy,blue,4)+text(209,161,'cos v',blue)+text(px+23,115,'sin v',orange);
+      line(cx,cy,px,py,green,3)+dot(px,py,5,green)+text(px+15,py-12,'P')+text(196,106,'1',green)+
+      '<path d="M192 142 A22 22 0 0 0 187.6 128.8" fill="none" stroke="'+ink+'" stroke-width="2"/>'+text(205,136,'v');
+    if(n>=1)b+=line(px,py,px,cy,orange,3,'5 3')+line(cx,cy,px,cy,blue,4)+text(209,161,'cos v',blue)+text(px+42,115,'sin v',orange);
     if(n>=2){
       if(mode==='y')b+=line(cx,cy,2*cx-px,py,green,3)+dot(2*cx-px,py,5,green)+line(2*cx-px,py,px,py,orange,2,'5 3')+text(97,py-12,'Q')+text(170,281,'Samma y · motsatt x');
       else if(mode==='x')b+=line(cx,cy,px,2*cy-py,green,3)+dot(px,2*cy-py,5,green)+line(px,py,px,2*cy-py,orange,2,'5 3')+text(px+14,2*cy-py+22,'Q')+text(170,281,'Samma x · motsatt y');
-      else b+=text(170,281,'P = (cos v, sin v)');
+      else b+=text(170,281,mode==='tangent'?'tan v = sin v / cos v   (cos v ≠ 0)':'P = (cos v, sin v)');
     }
     return svg('Enhetscirkel med koordinatprojektioner och eventuell spegling',300,b);
   }
@@ -46,7 +61,8 @@
     for(let i=1;i<=60;i++){let t=i/20;d+='L'+x(t)+' '+y(Math.pow(.5,t));}
     b+='<path d="'+d+'" stroke="'+green+'" stroke-width="3" fill="none"/>';
     for(let i=0;i<=Math.min(n,3);i++){const h=Math.pow(.5,i);b+=dot(x(i),y(h),5,orange)+line(45,y(h),x(i),y(h),orange,1,'4 4')+line(x(i),180,x(i),y(h),blue,1,'4 4')+text(x(i),200,String(i))+text(23,y(h)+5,['1','½','¼','⅛'][i]);}
-    return svg('Exponentiell sönderfallskurva, tid i halveringstider',222,b);
+    if(mode==='carbon'&&n>0)b+=text(170,248,n+' · 5 730 år = '+['','5 730','11 460','17 190'][n]+' år');
+    return svg('Exponentiell sönderfallskurva, tid i halveringstider',mode==='carbon'?264:228,b);
   }
   function balance(n,mode){
     if(mode==='mass'){
@@ -83,28 +99,28 @@
       [5,'Aktivitet','A',['becquerel','bq','sönderfall per sekund'],'Antalet sönderfall per sekund. Vid konstant sönderfallskonstant är A proportionell mot N.','Om A₀ = 800 Bq, hur stor är A efter två halveringstider?',decay,'activity'],
       [6,'Sönderfallslagen','N',['exponentialfunktion','sönderfall'],'N = N₀ · (1/2) upphöjt till t/T½. Varje lika långt tidsintervall ger samma relativa minskning.','Är antalet som sönderfaller lika stort varje halveringstid?',decay,'number'],
       [7,'Sönderfallskonstant','λ',['lambda'],'Sönderfallskonstanten är ln 2 delat med halveringstiden. Den anger sönderfallstakten per kvarvarande kärna.','Vad händer med λ när halveringstiden fördubblas?',decay,'number'],
-      [10,'Kol-14','¹⁴C',['datering','kol14'],'Efter döden upphör upptaget av kol, medan kol-14 fortsätter att sönderfalla.','Om 1/8 av kol-14 återstår, hur många år har gått?',decay,'number']
+      [10,'Kol-14','¹⁴C',['datering','kol14'],'Efter döden upphör upptaget av kol, medan kol-14 fortsätter att sönderfalla.','Om 1/8 av kol-14 återstår, hur många år har gått? Använd halveringstiden 5 730 år.',decay,'carbon']
     ],
     triangle:[
       [2,'Hypotenusa','c',['hypotenusan'],'Sidan mittemot den räta vinkeln.','Byter den namn om du byter spetsig vinkel?',triangle,'normal'],
-      [2,'Motstående katet','a',['katet','motstående'],'Kateten mittemot den valda spetsiga vinkeln.','Vilken katet blir motstående om du byter spetsig vinkel?',triangle,'swap'],
+      [2,'Motstående katet','b',['katet','motstående'],'Kateten mittemot den valda spetsiga vinkeln. Här är det b.','Vilken katet blir motstående om du byter spetsig vinkel?',triangle,'swap'],
       [3,'Sinus','sin',['sin v'],'Motstående katet dividerad med hypotenusan.','Vad händer med kvoten om alla sidor fördubblas?',triangle,'normal'],
       [3,'Cosinus','cos',['cos v','närliggande katet'],'Närliggande katet dividerad med hypotenusan.','Vilka två sidor ska du använda för den andra spetsiga vinkeln?',triangle,'normal'],
       [3,'Tangens','tan',['tan v'],'Motstående katet dividerad med närliggande katet.','Vilken kvot får du i en rätvinklig likbent triangel?',triangle,'normal'],
-      [7,'Arcusoperation','arcsin',['arccos','arctan','vinkel'],'Arcusoperationen ger vinkeln utifrån den kända trigonometriska kvoten.','Vilken arcusoperation passar när båda kateterna är givna?',triangle,'normal']
+      [7,'Arcusoperation','arcsin',['arccos','arctan','vinkel'],'Arcusoperationen ger vinkeln utifrån den kända trigonometriska kvoten.','Vilken arcusoperation passar när båda kateterna är givna?',triangle,'arcus']
     ],
     exact:[
       [2,'Pythagoras sats','',['pythagoras'],'Kvadraten på hypotenusan är summan av kvadraterna på kateterna.','Vad blir hypotenusan när båda kateterna är 2?',special,'square'],
-      [3,'Exakt sinus för 45°','sin 45°',['45 grader','sin 45'],'Läs motstående katet 1 och hypotenusa √2. Kvoten kan skrivas √2/2.','Varför har cos 45° samma värde?',special,'square'],
+      [3,'Exakt sinus för 45°','sin 45°',['45 grader','sin 45'],'Läs motstående katet 1 och hypotenusa √2. Kvoten kan skrivas √2/2.','Varför har cos 45° samma värde?',special,'sin45'],
       [4,'Halv liksidig triangel','',['30 grader','60 grader'],'Dela en liksidig triangel med sidan 2 längs höjden. Kateterna blir 1 och √3.','Vilken katet är motstående 30°?',special,'equilateral'],
-      [5,'Exakta trigonometriska värden','',['sin 30','cos 60','sin 60','cos 30'],'Använd kvoterna i den halva liksidiga triangeln med hypotenusan 2.','Varför är sin 30° och cos 60° lika?',special,'equilateral'],
-      [6,'Tangens','tan',['tan 30','tan 60'],'Dividera sinus med cosinus för samma vinkel.','Vilka kateter bildar kvoten för 60°?',special,'equilateral']
+      [5,'Exakta trigonometriska värden','',['sin 30','cos 60','sin 60','cos 30'],'Använd kvoterna i den halva liksidiga triangeln med hypotenusan 2.','Varför är sin 30° och cos 60° lika?',special,'ratios'],
+      [6,'Tangens','tan',['tan 30','tan 60'],'Dividera sinus med cosinus för samma vinkel.','Vilka kateter bildar kvoten för 60°?',special,'tangent']
     ],
     circle:[
       [3,'Enhetscirkel','r=1',['cirkel'],'Cirkeln har centrum i origo och radien ett.','Vilka koordinater har punkten längst till höger?',circle,'normal'],
       [4,'Sinus','sin',['y koordinat'],'Sinus är y-koordinaten på enhetscirkeln.','Vilket tecken har sinus under x-axeln?',circle,'normal'],
       [4,'Cosinus','cos',['x koordinat'],'Cosinus är x-koordinaten på enhetscirkeln.','Vilket tecken har cosinus till vänster om y-axeln?',circle,'normal'],
-      [4,'Tangens','tan',['sin genom cos'],'Tangens är sinus dividerat med cosinus när cosinus inte är noll.','Varför är tan 90° odefinierad?',circle,'normal'],
+      [4,'Tangens','tan',['sin genom cos'],'Tangens är sinus dividerat med cosinus när cosinus inte är noll.','Varför är tan 90° odefinierad?',circle,'tangent'],
       [7,'Spegling i y-axeln','',['sinusekvation','samma sinus'],'Punkterna har samma y-koordinat och motsatta x-koordinater.','Vilken vinkel har samma sinus som 30° mellan 0° och 180°?',circle,'y'],
       [8,'Spegling i x-axeln','',['cosinusekvation','samma cosinus'],'Punkterna har samma x-koordinat och motsatta y-koordinater.','Vilken positiv vinkel under 360° har samma cosinus som 40°?',circle,'x']
     ]
@@ -118,8 +134,8 @@
   }
   const prompts={
     nuclear:{1:'Vad anger A och Z i helium-4?',3:'Hur förändras A och Z?',4:'Vad händer med A och Z när en neutron blir en proton?',5:'Vad ändras när kärnan avger en gammafoton?',7:'Kontrollera båda sidor av reaktionen.',8:'Vilken massa är större, de fria nukleonernas eller kärnans?'},
-    decay:{4:'Förutsäg antalet kvar efter en, två och tre halveringstider.',5:'Hur ändras aktiviteten efter en halveringstid?',6:'Är minskningen lika stor i varje intervall?',7:'Hur hänger halveringstid och kurvans form ihop?',10:'Hur stor andel kol-14 finns kvar efter två halveringstider?'},
-    triangle:{2:'Vilka sidor byter namn när du byter vinkel?',3:'Vilka två sidor ingår i varje kvot?',7:'Vilka två sidor behöver du för att bestämma vinkeln?'},
+    decay:{4:'Förutsäg andelen som återstår efter en, två och tre halveringstider.',5:'Hur ändras aktiviteten efter en halveringstid?',6:'Är minskningen lika stor i varje intervall?',7:'Hur hänger halveringstid och kurvans form ihop?',10:'Hur stor andel kol-14 finns kvar efter två halveringstider?'},
+    triangle:{2:'Vilka sidor byter namn när du byter vinkel?',3:'Vilka två sidor ingår i varje kvot?',7:'Hur bestämmer du vinkeln när du känner kateterna?'},
     exact:{2:'Bestäm diagonalen med Pythagoras.',3:'Vilka sidor bildar sinus och cosinus?',4:'Bestäm höjden i den liksidiga triangeln.',5:'Läs de exakta kvoterna från samma triangel.',6:'Vilka kateter ska du dividera?'},
     circle:{3:'Vad betyder radien ett?',4:'Var läser du av sinus och cosinus?',7:'Vilken koordinat behålls vid spegling?',8:'Vilken koordinat behålls vid spegling?'}
   };
@@ -133,23 +149,39 @@
       const q=document.createElement('p');q.textContent=prompt;
       const holder=document.createElement('div'),next=document.createElement('button'),caption=document.createElement('p');
       next.type='button';next.textContent='Visa nästa steg';
-      let stage=0;
+      const comparison=kind==='nuclear'&&number==='4'?find(kind,'Beta plus'):
+        kind==='triangle'&&number==='2'?find(kind,'Motstående katet'):null;
+      const swap=comparison?document.createElement('button'):null;
+      let stage=0,current=s;
       const maxStep=kind==='decay'?3:2;
-      const paint=()=>{holder.replaceChildren(figure(kind,s[1],stage));caption.textContent=stage===maxStep?s[4]:stage===0?'Förutsäg innan du går vidare.':'Följ markeringen. Förklara vad som har ändrats.';next.textContent=stage===maxStep?'Börja om':'Visa nästa steg';};
+      caption.setAttribute('aria-live','polite');
+      box.dataset.reasoning='motivation';
+      box.id='week2-'+kind+'-'+number;
+      const paint=()=>{
+        holder.replaceChildren(figure(kind,current[1],stage));
+        const other=current!==s;
+        q.textContent=other?(kind==='nuclear'?'Vad händer med A och Z när en proton blir en neutron?':'Vilken katet ligger nu mittemot v?'):prompt;
+        if(swap)swap.textContent=kind==='nuclear'?(other?'Tillbaka till beta minus':'Jämför med beta plus'):'Byt referensvinkel';
+        let message=stage===0?'Förutsäg innan du går vidare.':'Följ markeringen. Förklara vad som har ändrats.';
+        if(kind==='decay'&&stage>0)message=['','Hälften återstår.','Hälften av en halv är en fjärdedel.','Hälften av en fjärdedel är en åttondel.'][stage];
+        if(kind==='triangle'&&stage===1)message='Orange markerar motstående katet och blått närliggande katet. Hypotenusan är grön.';
+        if(kind==='nuclear'&&number==='4'&&stage===1)message='Jämför laddningstalen på var sida om pilen. Hur stor är summan till höger?';
+        if(stage===maxStep)message=kind==='decay'?message+' '+current[4]:current[4];
+        caption.textContent=message;
+        next.textContent=stage===maxStep?'Börja om':'Visa nästa steg';
+      };
       next.addEventListener('click',()=>{stage=stage===maxStep?0:stage+1;paint();});
-      box.append(summary,q,holder,caption,next);paint();
-      if(kind==='nuclear'&&Number(number)===4){
-        const swap=document.createElement('button');swap.type='button';swap.textContent='Jämför med beta plus';
-        swap.onclick=()=>holder.replaceChildren(figure(kind,'Beta plus',2));box.append(swap);
+      box.append(summary,q,holder,caption,next);
+      if(swap){
+        swap.type='button';
+        swap.onclick=()=>{current=current===s?comparison:s;paint();};
+        box.append(swap);
       }
-      if(kind==='triangle'&&Number(number)===2){
-        const swap=document.createElement('button');swap.type='button';swap.textContent='Byt referensvinkel';
-        swap.onclick=()=>holder.replaceChildren(figure(kind,'Motstående katet',2));box.append(swap);
-      }
+      paint();
       const target=slide.querySelector('.illustrated-solution,.grid,.layout')||slide.querySelector('h1');
       target?.after(box);
-      slide.addEventListener('lesson:reset',()=>{box.open=false;stage=0;paint();});
-      new MutationObserver(()=>{if(!slide.classList.contains('active')){box.open=false;stage=0;paint();}}).observe(slide,{attributes:true,attributeFilter:['class']});
+      slide.addEventListener('lesson:reset',()=>{box.open=false;current=s;stage=0;paint();});
+      new MutationObserver(()=>{if(!slide.classList.contains('active')){box.open=false;current=s;stage=0;paint();}}).observe(slide,{attributes:true,attributeFilter:['class']});
     }
   }
   root.Week2Figures={concepts,figure,attach};

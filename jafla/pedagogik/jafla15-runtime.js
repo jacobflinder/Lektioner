@@ -596,3 +596,13 @@ function bindJ15Answer(form,input,button,check){
  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();run()}});
  form.addEventListener('submit',e=>e.preventDefault());
 }
+
+// A first attempt gets a welcoming gesture. Only a checked answer gets a celebration.
+let j15SuccessIndex=0;
+function j15React(correct,empty=false){
+ const pose=empty?2:correct?[3,4,6][j15SuccessIndex++%3]:5;
+ const face=document.getElementById('face');
+ if(face && face.getAttribute('src')!==poses[pose])face.src=poses[pose];
+ const status=document.getElementById('avatar-status');
+ if(status)status.textContent=empty?'Pröva själv!':correct?'Bra jobbat! Förklara hur du tänkte.':'Bra att du försöker!';
+}

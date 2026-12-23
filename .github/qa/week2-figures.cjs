@@ -32,7 +32,16 @@ const lessons=[
             await box.locator('button').first().click();
             assert.ok(await holder.locator('svg').isVisible());
           }
-          assert.notEqual(await snapshot(),initial);
+          const last=await snapshot();
+          assert.notEqual(last,initial);
+          if((kind==='nuclear'&&n===4)||(kind==='triangle'&&n===2)){
+            const swap=box.locator('button').nth(1);
+            await swap.click();
+            assert.notEqual(await snapshot(),last);
+            assert.match(await box.locator('p').last().innerText(),kind==='nuclear'?/positron/:/Här är det b/);
+            await swap.click();
+            assert.equal(await snapshot(),last);
+          }
           assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'overflow '+lesson+' '+width);
           await box.locator('button').first().click();
           assert.equal(await snapshot(),initial);

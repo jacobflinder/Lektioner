@@ -31,7 +31,13 @@ const localGuide=fs.readFileSync('jafla/pedagogik/jafla-local-guide.js','utf8');
 const localBridge=fs.readFileSync('jafla/pedagogik/jafla-lesson-bridge.js','utf8');
 const localCSS=fs.readFileSync('jafla/pedagogik/jafla-local-guide.css','utf8');
 const localAdapter=fs.readFileSync('jafla/pedagogik/jafla-local-panel-adapter.js','utf8');
+// The panels only allow data images. Keep the four extra poses in sync with week 3.
+const reactions=[3,4,5,6].map(n=>'data:image/jpeg;base64,'+fs.readFileSync('jafla/avatar/pose-'+n+'.jpg','base64'));
 function syncLocal(html,kind){
+ html=html.replace(/const poses=(\[.*?\]);/,(_,json)=>{
+  const initial=JSON.parse(json).slice(0,3);
+  return 'const poses='+JSON.stringify([...initial,...reactions])+';';
+ });
  const newton=kind==='newton';
  const rows=newton?"[...topics.map(t=>({title:t.title,body:[t.basic,t.why,t.intro].join(' '),protected:false})),{title:'Avslut',body:'',protected:true}]":"data.map((t,i)=>({title:t.title,body:[t.basic,t.alt,t.why,t.summary,t.prereq].join(' '),protected:i===data.length-1}))";
  const adapter=localAdapter.replace('__NEWTON__',String(newton)).replace('__KIND__',JSON.stringify(kind)).replace('__ROWS__',rows).replace('__INDEX__',newton?'embeddedIndex':'index').replace('__PRACTICE__',newton?'practice.supported.includes(i)':'J15.map[J15Kind]?.[i]');

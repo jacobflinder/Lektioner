@@ -114,7 +114,8 @@
     },
     "jaflaAdditions": [
       "<link rel=\"stylesheet\" href=\"jafla.css\">",
-      "<script src=\"jafla.js\"></script>\n"
+      "<script src=\"jafla.js\"></script>\n",
+      "<script defer src=\"../../../gemensamt/lektionsfigurer-vecka2.js\" data-week2-kind=\"nuclear\"></script>\n"
     ]
   },
   {

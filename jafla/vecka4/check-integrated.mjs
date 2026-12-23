@@ -30,7 +30,9 @@ try{
    assert.match(await panel.locator('.jafla-query-results').innerText(),/samma medelvärda effekt/i);
    await panel.getByRole('button',{name:'Visa i lektionen',exact:true}).click();
    await panel.locator('#context').filter({hasText:/Bild 6 ·/}).waitFor();
-   await panel.locator('#source-figure img').first().waitFor();
+   const effectiveFigure=panel.locator('#source-figure img').first();
+   await effectiveFigure.waitFor();
+   assert.match(await effectiveFigure.getAttribute('alt'),/effektivvärde/i);
   }
   await panel.locator('#close').click();await p.locator('#j15-dialog').waitFor({state:'hidden'});
  }

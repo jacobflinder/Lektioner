@@ -12,6 +12,25 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ## Öppna fynd
 
+### JAFLA-V4-FIGUR-001 – effektivvärdet saknade begreppsfigur
+- 2026-12-22, P2, växelströmslektionens bild 6. Den ursprungliga bildens innehåll saknar synligt grafiskt objekt för Jaflas skärmbild. Vid begreppet effektivvärde behövs en figur som skiljer toppvärdet cirka 325 V från effektivvärdet 230 V och visar att 230 V likspänning ger samma medeleffekt i samma resistor. Ny förklaringsfigur tillagd och integrationsprov väntar.
+
+### JAFLA-V3-FIGUR-006 – givna värden, okänd vinkel och begrepp
+- 2026-12-22, P2, #618 d634739. Strålning möter materia, uppgifter om skikt, visar alltid tre skikt. I Areasatsens övning med två okända vinklar står 30° i figuren. Bara induktionssidan har en egen figurleverantör för begrepp. Anpassa figuren efter givna data och komplettera begreppsstödet. Vid visuell granskning av vecka 2 låg även etiketten sin v över cirkeln. Rättat. V3-provet öppnar alla 55 nya begreppsfigurer och kontrollerar att samtliga SVG-etiketter ryms i bildytan. Chromium och WebKit: 87 bildkopplingar, åtta hjälplägen, SVG-etiketter, avatarens försöks-/rättposer, otillåtna lägen och återställning godkända.
+
+### JAFLA-V2-BEGREPP-001 – begrepp hänvisar till bild utanför lektionen
+- 2026-12-22, P2, Newtons andra lag. Begreppet System och omgivning pekade på bild 11 trots att lektionsserien har tio bilder. Kopplingen ändrad till bild 8, Välj system innan du räknar. Begreppsmenyn visar åter sju relevanta begrepp; webbläsarkontroll av menyn godkänd.
+
+### JAFLA-V2-REAKTION-004 – äldre paneler saknar uppmuntran
+- 2026-12-22, P2, #618 d634739. De sju inbäddade panelerna har tre poser. Vid försök och rätt svar i egen träning står avataren kvar i samma läge. Kopplat elevens försök till uppmuntran och rätt svar till tre varierande positiva miner/tecken. Testet kräver pose 5 vid försök och pose 3, 4 eller 6 efter rätt svar. Faktiskt mobiltryck/musklick och rätt återkoppling provat i kärnreaktioner; samtliga sju panelers fulla browsermatris körs efter PR-uppdateringen.
+
+### JAFLA-V2-FIGUR-005 – jämförelse visar fel förklaring
+- 2026-12-22, P2, #618 d634739. Kärnreaktioner bild 4 och Rätvinkliga trianglar bild 2 byter enbart SVG och hoppar till slutsteget. Eleven kan då se beta plus ihop med texten för beta minus. Specialtriangelns vänstra spets ligger utanför bilden och flera kvoter saknar räkneled i figuren. Samordnade figur, steg och text, förtydligade beräkningarna och gjorde reglagebyte/reset till en sammanhållen förklaring. Chromium/WebKit vid 390 px godkände samtliga fem figurlektioner och begreppssökningar.
+
+### JAFLA-V3-AVATAR-003 – avbrutet prov av elevens återkoppling
+- 2026-12-22, P2, PR #618. I jafla/vecka3/check-integrated.mjs på cdb8667 bröts en sträng mitt i kontrollen av avatarens bild. En dubblerad avslutning låg kvar på d634739. Båda motorerna stoppades före integrationsprovet.
+- Rättat i provet för Strålning möter materia, bild 1. Övningen öppnar. Chromium och WebKit verifierar startpose, uppmuntran vid fel försök och alla tre korrekta poser. 87 lektionsbilder, åtta hjälplägen och återställning passerade integrationskontrollen.
+
 ### FY2-004-201 – Fotoelektrisk effekt: avrundning döljer tröskelvillkoret
 - Upptäckt 2026-12-17, bild 7, modellkod blob `124244c778047a811077ba2cb1af58c6fe892a57`, PR #536. P2. Vid 621 nm visades den motsägande avrundade jämförelsen 2,00 eV < 2,0 eV trots att modellen ger 1,9968 eV. Vid 619 nm doldes den positiva rörelseenergin. Rättelse: tre decimaler nära tröskeln, explicit likhetsfall 620 nm, befintlig figur och modell bevarade. Modellkoden har körts för samtliga 451 heltalsvärden med simulerad DOM; nya faktiska webbläsarkontroller för 619–621 nm tillagda. Status: Åtgärdad (rendering, webbläsare och livekontroll återstår).
 

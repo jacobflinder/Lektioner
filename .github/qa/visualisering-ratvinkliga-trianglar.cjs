@@ -60,7 +60,7 @@ async function roleState(p,v){
  const theta=Math.atan2(225,350),x0=v==='A'?88:438,y0=v==='A'?268:43;const endX=v==='A'?x0+46*Math.cos(theta):x0-46*Math.cos(theta),endY=v==='A'?y0-46*Math.sin(theta):y0+46*Math.sin(theta);
  near(a.path.at(-2),endX,'angle endpoint x '+v);near(a.path.at(-1),endY,'angle endpoint y '+v);
  equal(await p.locator('[data-trig-angle="'+v+'"]').getAttribute('aria-pressed'),'true','selected angle');
- equal(await p.locator('.slide.active details').evaluate(e=>e.open),false,'previous feedback closed');
+ equal(await p.locator('.slide.active details:not(.week2-explanation)').evaluate(e=>e.open),false,'previous feedback closed');
  await check(p,'role '+v);
 }
 (async()=>{
