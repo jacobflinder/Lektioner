@@ -3893,6 +3893,10 @@
       "sha256": "0eb160038fa31ab7e9736c8f17bfcf7573a062496ea055a438612d0915d587e6"
     },
     {
+      "path": "gemensamt/lektionsfigurer-vecka2.js",
+      "sha256": "41bf7ab4e16b320d348bf3269311a0d167806fbc80371d2dac83b6ef67036beb"
+    },
+    {
       "path": "gemensamt/start-brygga-ht.css",
       "sha256": "c24665ee96d91f9f52b0e8509053d9b56f6e67ddd6036b390d5ee20a13331c28"
     },
