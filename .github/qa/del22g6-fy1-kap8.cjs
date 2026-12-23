@@ -10,7 +10,9 @@ const addon='<link rel="stylesheet" href="../../../gemensamt/fokuslage.css" data
 async function exactSource(){for(const f of ledger){
  let original=git('show',baseline+':'+f.path);
  for(const edit of f.htmlRepairs||[]){assert.equal(original.split(edit.before).length,2);original=original.replace(edit.before,()=>edit.after)}
- assert.equal((await fs.readFile(f.path,'utf8')).replace(' data-focus-pedagogical="fy1-kap8"','').replace(addon,''),original,f.path);
+ let actual=(await fs.readFile(f.path,'utf8')).replace(' data-focus-pedagogical="fy1-kap8"','').replace(addon,'');
+ for(const addition of f.jaflaAdditions||[]){assert.equal(actual.split(addition).length,2,f.path+' exact Jafla addition');actual=actual.replace(addition,'')}
+ assert.equal(actual,original,f.path);
  if(f.htmlRepairs?.length)await fs.writeFile('/tmp/before/'+f.path,original);
  for(const path of f.files){let expected=git('show',baseline+':'+path);const repairs=f.dependencyRepairs?.[path]||[];for(const edit of repairs){assert.equal(expected.split(edit.before).length,2,path+' unique edit');expected=expected.replace(edit.before,()=>edit.after)}assert.equal(await fs.readFile(path,'utf8'),expected,path);if(repairs.length)await fs.writeFile('/tmp/before/'+path,expected);}
 }}
@@ -40,7 +42,7 @@ async function level(p,v){if(await p.locator('#pf-panel').isHidden())await p.loc
 
 
 (async()=>{await exactSource();await fs.mkdir(out,{recursive:true});const browser=await ({chromium,webkit}[engine]).launch();const ctx=await browser.newContext({viewport:{width,height},hasTouch:width===390,reducedMotion:'reduce'}),old=await browser.newContext({viewport:{width,height},hasTouch:width===390,reducedMotion:'reduce'});const results=[];
-try{for(const f of ledger){const slug=f.model,url=f.path.replace(/index.html$/,''),p=await ctx.newPage(),a=await old.newPage(),errors=[];p.setDefaultTimeout(12000);a.setDefaultTimeout(12000);for(const q of [p,a]){await q.route('https://www.youtube-nocookie.com/**',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Media fixture</title>'}));q.on('pageerror',e=>errors.push(e.message));q.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});}const s=p.locator('.slide.active'),os=a.locator('.slide.active');let visits=0,steps=0,raw=[];
+try{for(const f of ledger){const slug=f.model,url=f.path.replace(/index.html$/,''),p=await ctx.newPage(),a=await old.newPage(),errors=[];p.setDefaultTimeout(12000);a.setDefaultTimeout(12000);for(const q of [p,a]){await q.route('https://www.youtube-nocookie.com/**',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Media fixture</title>'}));for(const path of ['**/gemensamt/start-brygga-ht.js','**/jafla/vecka4/launcher.js'])await q.route(path,r=>r.fulfill({contentType:'text/javascript',body:'/* Focus-only baseline comparison. */'}));q.on('pageerror',e=>errors.push(e.message));q.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});}const s=p.locator('.slide.active'),os=a.locator('.slide.active');let visits=0,steps=0,raw=[];
 const both=async(sel)=>{await p.locator(sel).click();await a.locator(sel).click();await Promise.all([pause(p),pause(a)]);steps++};
 const input=async(sel,value)=>{for(const q of [p,a])await q.locator(sel).evaluate((e,v)=>{e.value=String(v);e.dispatchEvent(new Event(e.tagName==='SELECT'?'change':'input',{bubbles:true}))},value);await Promise.all([pause(p),pause(a)]);steps++};
 const check=async(n)=>{const x=await compare(p,a,n+' dim',false);raw.push({state:n,text:x.raw});await panel(p,'pf-all');await compare(p,a,n+' all');await shot(p,n);await panel(p,'pf-none')};

@@ -8,6 +8,14 @@ try{
   const panel=p.frameLocator('#j15-dialog>iframe');await panel.locator('#context').filter({hasText:'Bild 1 · '+l.slides[0].title}).waitFor();
   const face=async expected=>{const avatar=panel.locator('header img');assert.match(await avatar.getAttribute('src'),new RegExp('pose-'+expected+'\\.jpg$'),'avatar pose '+l.id+' '+expected);assert.ok(await avatar.evaluate(async img=>{if(!img.complete)await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('avatar image load timeout')),10000);img.addEventListener('load',()=>{clearTimeout(timer);resolve()}, {once:true});img.addEventListener('error',()=>{clearTimeout(timer);reject(new Error('avatar image failed to load'))}, {once:true})});if(typeof img.decode==='function')await img.decode();return img.complete&&img.naturalWidth>0}),'avatar image loaded '+l.id+' '+expected)};
   await face(0);
+  if(l.id==='ac'){
+   await panel.locator('[data-mode=difficult]').click();
+   const attempt=panel.locator('#message textarea[aria-label="Mitt första steg i lösningen"]');
+   await attempt.fill('Jag markerar de givna storheterna och väljer ett samband.');
+   await face(5);
+   await panel.getByRole('button',{name:'Visa första steget'}).click();
+   await face(3);
+  }
   assert.equal(await panel.locator('[data-mode]').count(),8);
   await panel.getByRole('button',{name:'Förklara bilden',exact:true}).click();await face(1);assert.ok((await panel.locator('#response').textContent()).length>100);
   await panel.getByRole('button',{name:'Egen uppgift',exact:true}).click();await face(2);

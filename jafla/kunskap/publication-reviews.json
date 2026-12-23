@@ -45,15 +45,16 @@
       "coverage": "JAFLA-KALLKARTA.md: alla 14 bilder i ordinarie webblektion, nuklidnotation, stabilitet, alfa/beta/gamma/elektroninfångning, emission, A/Z-balans, massdefekt, full SI-kedja på bild 9, neutral atommassa på bild 10 med kortare omvandling först efter SI, bindningsenergi per nukleon, sönderfallskedja med A före Z, bokarbete 930–939 och slutbild endast generell repetition. Originalets metoder, bokuppgifter och aktiviteter oförändrade; inga kopior av bokuppgift 937 och inga bedömningsfacit. Nya stöd på bild 10 och 12: tre teckenriktiga bokföringsfall respektive tre steg på separata proportionella talaxlar; samma befintliga räkneled och metoder.\nAlla 14 bilder enligt JAFLA-KALLKARTA.md: nuklidnotation, stabilitet, sönderfall, reaktionsbalans, massdefekt/SI, atommassa, bindningsenergi, kedjor, bokarbete och avslut. 156 äldre facit kontrollerade, fem dubbletter ersatta inom samma stoff; ordinarie sida oförändrad. Se granskning/vecka2-figurer.md, samtliga fem lektioner. Befintliga uttryck, exempel och bokhänvisningar bevarade; nya figurer för redan behandlade begrepp."
     },
     "fy1/kapitel-4/lutande-plan/index.html": {
-      "sourceDigest": "d68bece3831ba214e3d03f0308be07d5970bbb9c897c0c780ad2fccea6e3b28c",
       "kind": "content",
-      "note": "Omgranskat tre befintliga källkort mot den ändrade elevkoden. Begrepp, räkneexempel, notation, mål, kontrollfrågor och bokarbete bevarade; förtydligad geometri, koordinataxlar, komposanter och villkor för normalkraft. Ingen ny lärarattest. Den tidigare originalkartan är underlag för visuell revision, inte ny direkt originalgranskning.",
+      "sourceDigest": "d67f9739ac1cd3ceaee51774aa08c5ff4817e1f87c667681449a6a396e74fec7",
       "cardIds": [
+        "fy1-force-incline-book",
         "fy1-force-incline-components",
         "fy1-force-incline-methods",
-        "fy1-force-incline-book"
+        "vt27-fy1-kapitel-4-lutande-plan-start"
       ],
-      "coverage": "granskning/fy1-lutande-plan-visualisering-20261215.md – källkarta, alla åtta bilder, de tre kortens täckning och före/efter. Visuell slutkontroll hanteras separat."
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
     },
     "fy1/kapitel-9/stralning-moter-materia/index.html": {
       "kind": "technical-only",
@@ -621,36 +622,39 @@
     },
     "ma4/kapitel-2/produktregeln/index.html": {
       "kind": "content",
-      "sourceDigest": "290c386d58abfbada31bb327647c50515a7b12c585429c4a93253d4afb37c7c5",
+      "sourceDigest": "1a362ed2f6e38ab338feb48d875962ad5121c0827c4dc2ac413f05c0315977fe",
       "cardIds": [
         "ma4-aug-product-application",
         "ma4-aug-product-proof",
-        "ma4-aug-product-rule"
+        "ma4-aug-product-rule",
+        "vt27-ma4-kapitel-2-produktregeln-start"
       ],
-      "note": "Ma4-originalgranskning hade redan genomförts enligt lärarens anvisning; denna jämförelse använder den befintliga webblektionen. Startfråga med klickbar återblick och öppningsinnehåll efter tänketid; samma tre mål återges sist med uppgift. Befintligt innehåll bevarat.",
-      "coverage": "Jämförelsebas: den befintliga Ma4-webblektionen och granskningen ma4-repetition-v38.md. Enligt lärarens beslut görs ingen ny originaljämförelse. K05 tillför startfråga med klickbar återblick, öppningsinnehåll efter tänketid och samma tre mål sist med uppgiftskoppling; resterande webbinnehåll bevaras."
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
     },
     "ma4/kapitel-2/kvotregeln/index.html": {
       "kind": "content",
-      "sourceDigest": "a94f0fdd239bbb6caf2dd3f5818e54a714684836a780ca6f1dbb7541579b60fb",
+      "sourceDigest": "40f56b2db22a602aff5a60d7d371d7a57152925fad761ba73bafea3a0688ed23",
       "cardIds": [
         "ma4-aug-quotient-rewrite",
         "ma4-aug-quotient-rule",
-        "ma4-aug-quotient-tangent"
+        "ma4-aug-quotient-tangent",
+        "vt27-ma4-kapitel-2-kvotregeln-start"
       ],
-      "note": "Ma4-originalgranskning hade redan genomförts enligt lärarens anvisning; denna jämförelse använder den befintliga webblektionen. Startfråga med klickbar återblick och öppningsinnehåll efter tänketid; samma tre mål återges sist med uppgift. Befintligt innehåll bevarat.",
-      "coverage": "Jämförelsebas: den befintliga Ma4-webblektionen och granskningen ma4-repetition-v38.md. Enligt lärarens beslut görs ingen ny originaljämförelse. K05 tillför startfråga med klickbar återblick, öppningsinnehåll efter tänketid och samma tre mål sist med uppgiftskoppling; resterande webbinnehåll bevaras."
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
     },
     "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "86a7f4358bcb2d8a1ff4603b04a3d1085e21119c3b31d9a19b9a4e333d5ac75d",
+      "sourceDigest": "b590dd77a10ee96b71621226f594b3734000d0f3b82d458dded9e7b7e75139a1",
       "cardIds": [
         "ma4-aug-exp-derivatives",
         "ma4-aug-ln-proof",
-        "ma4-aug-log-domain"
+        "ma4-aug-log-domain",
+        "vt27-ma4-kapitel-2-derivatan-av-exponential-och-logaritmfunktioner-start"
       ],
-      "note": "Ma4-originalgranskning hade redan genomförts enligt lärarens anvisning; denna jämförelse använder den befintliga webblektionen. Startfråga med klickbar återblick och öppningsinnehåll efter tänketid; samma tre mål återges sist med uppgift. Befintligt innehåll bevarat.",
-      "coverage": "Jämförelsebas: den befintliga Ma4-webblektionen och granskningen ma4-repetition-v38.md. Enligt lärarens beslut görs ingen ny originaljämförelse. K05 tillför startfråga med klickbar återblick, öppningsinnehåll efter tänketid och samma tre mål sist med uppgiftskoppling; resterande webbinnehåll bevaras."
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
     },
     "ma4/kapitel-2/derivator-och-grafer/index.html": {
       "kind": "content",
@@ -762,7 +766,7 @@
     },
     "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/index.html": {
       "kind": "content",
-      "sourceDigest": "b07175bb0eac9b0e57af7b457222f4bc947cf40700667448f189e488b6c2510d",
+      "sourceDigest": "d3148acb6d7838765bfdac71aa218ae942a7e9bccbf529a0365e48f3bd39ab4b",
       "cardIds": [
         "fy1-energy-lab-bag-error",
         "fy1-energy-lab-bag-mass",
@@ -776,7 +780,7 @@
     },
     "fy1/kapitel-6/arkimedes-princip/index.html": {
       "kind": "content",
-      "sourceDigest": "f91e5bcbfc520ad82d81c8d7590dcca5654853862ab3d7577a4f4a53edbb48a1",
+      "sourceDigest": "ffee4060a9c8e8609a3c143999067b29067667f1fedda2d3102d8bb3321fa7b7",
       "cardIds": [
         "fy1-thermal-buoyancy-book",
         "fy1-thermal-buoyancy-demo",
@@ -790,7 +794,7 @@
     },
     "fy1/kapitel-6/extra-tryck-och-gaser/index.html": {
       "kind": "content",
-      "sourceDigest": "29089336ce40ff99190829bcb4df04710303b3541891b29789acef427db25fb4",
+      "sourceDigest": "ac547da5c17eee77f91216fee7dc6ec4da999b46e3f98a0248299b5384fd0b59",
       "cardIds": [
         "fy1-thermal-pressure-extra-book",
         "fy1-thermal-pressure-gas-link",
@@ -803,7 +807,7 @@
     },
     "fy1/kapitel-6/ideala-gaslagen/index.html": {
       "kind": "content",
-      "sourceDigest": "fdc5d33d708f9654127dbc4d39d6d6d99fde998a197951eaef578fcf1c64bf64",
+      "sourceDigest": "75a915404c43667ca8a97fae29da18826a07fe2e70bf2d88d4fcc7405f45180f",
       "cardIds": [
         "fy1-thermal-gas-book",
         "fy1-thermal-gas-boyle",
@@ -818,7 +822,7 @@
     },
     "fy1/kapitel-6/tryck/index.html": {
       "kind": "content",
-      "sourceDigest": "6df94caa9636676c965bc878fe6a1e48a5dda799f83a4f3904f4a2ffa42bd749",
+      "sourceDigest": "255a9d1895b4c6bf4331874caff59277de556a19ef177b29d39b23f140dff7cf",
       "cardIds": [
         "fy1-thermal-barometer",
         "fy1-thermal-hydraulics",
@@ -832,7 +836,7 @@
     },
     "fy1/kapitel-7/laboration-specifik-varmekapacitet/index.html": {
       "kind": "content",
-      "sourceDigest": "737dff0bf87576195435269486f486dafda0eae3f482d7968ee5c5d4f299a52c",
+      "sourceDigest": "8e04c335af06c3af5e275d7c00c2d19bc68527a9888a59c7ba9ad43ecd9f343d",
       "cardIds": [
         "fy1-thermal-calorimetry-derive",
         "fy1-thermal-calorimetry-errors",
@@ -845,7 +849,7 @@
     },
     "fy1/kapitel-7/repetition-tryck-och-varme/index.html": {
       "kind": "content",
-      "sourceDigest": "2f4ef7ad58e7e115f9dff9337dde43c742c7651c35bd027400fd9ec7b24b4afd",
+      "sourceDigest": "30f0cc5f21fbde909e327f2cb69c78d4e0705cafb3f1f0f15bea8196b16f2957",
       "cardIds": [
         "fy1-thermal-repeat-condensation",
         "fy1-thermal-repeat-gas-buoyancy",
@@ -859,7 +863,7 @@
     },
     "fy1/kapitel-7/smalta-och-stelna/index.html": {
       "kind": "content",
-      "sourceDigest": "67cc9a8f124c5fc7dde9b4338828b5ebdf94752a587ddf5042cdc00530ea1d8c",
+      "sourceDigest": "6124604ef03666755e757fbab2bf37fe7e64be58324727e0e949f034f8446811",
       "cardIds": [
         "fy1-thermal-phase-balance",
         "fy1-thermal-phase-book",
@@ -873,7 +877,7 @@
     },
     "fy1/kapitel-7/uppgifter-och-labbrapport/index.html": {
       "kind": "content",
-      "sourceDigest": "c96ab527140b047b9f363d37288c6f54cef1f675ff2cda4169934e850f0940fe",
+      "sourceDigest": "78a6fa5e5adf9ca141e2f1232f256a8e557c5d7ee6e032930425462279e089a7",
       "cardIds": [
         "fy1-thermal-heat-coast",
         "fy1-thermal-report-book",
@@ -887,7 +891,7 @@
     },
     "ma4/kapitel-2/asymptoter/index.html": {
       "kind": "content",
-      "sourceDigest": "a2241d89ed32b9fd57c5df9bf15ebdddf21c1f8c02b32a83ec20b0911434af33",
+      "sourceDigest": "3bc791af2ee957b5161870e192aa0100bd5ea4ee8ff2f8204cffd5aafdc68e13",
       "cardIds": [
         "ht26-ma4-asymptoter"
       ],
@@ -896,7 +900,7 @@
     },
     "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/index.html": {
       "kind": "content",
-      "sourceDigest": "6fbb42e221a2904c7b7ddb8ebf3789b8cdae377a4c093a610a5d35a3b1b22853",
+      "sourceDigest": "6cc11115e89f1d24f7851b9cc529d97b97f48b2ea2c085abd13a70e60ff4acb8",
       "cardIds": [
         "ht26-ma4-dominerande-term"
       ],
@@ -905,7 +909,7 @@
     },
     "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/index.html": {
       "kind": "content",
-      "sourceDigest": "49137700fe4331df656cd220b538e2eedda415a07eb059845c77fb673a151118",
+      "sourceDigest": "566f53142838ed0fc5508b93fe01bf87047c52e4c81b2a5b4f23b7899e890ec9",
       "cardIds": [
         "ht26-ma4-skissa-derivata"
       ],
@@ -914,7 +918,7 @@
     },
     "ma4/kapitel-3/area-under-x-axeln/index.html": {
       "kind": "content",
-      "sourceDigest": "e1f76b5e0a6a43d4481901e831f05322d647d7f1ec16062875ea67ea5c68c2fa",
+      "sourceDigest": "97c2ff8a93d68b5cf89ac51a46477ab98ab12f92613af047f892fed03e4c2b89",
       "cardIds": [
         "ht26-ma4-area-under"
       ],
@@ -923,7 +927,7 @@
     },
     "ma4/kapitel-3/arean-mellan-tva-kurvor/index.html": {
       "kind": "content",
-      "sourceDigest": "3f93f0832c371bc16593633bc825b43bcef4606583adeca998058616ee10f183",
+      "sourceDigest": "556d8fa3b9e094cf6a79cd1143c9364b4bf40c095a72319bd379292449fdc815",
       "cardIds": [
         "ht26-ma4-area-between"
       ],
@@ -932,7 +936,7 @@
     },
     "ma4/kapitel-3/integralberakningar/index.html": {
       "kind": "content",
-      "sourceDigest": "1cddf5713621a49e968e6d8bd6215fb4f2053e5fe2a05c429a20ad4a33688131",
+      "sourceDigest": "e5326739fcba59fcba153ec469a20cbcaa1cb35718ac60f86ec63859b00339ee",
       "cardIds": [
         "ht26-ma4-integralberakningar"
       ],
@@ -941,7 +945,7 @@
     },
     "ma4/kapitel-3/integraler-och-storheter/index.html": {
       "kind": "content",
-      "sourceDigest": "98aade156940bb7872685c5802f0f7c46f3dcc226d08cf926d50bed0ec635a9c",
+      "sourceDigest": "e4a6cc61538d21d97b70e9a5df2e5f6eab61b595d0f49f2c31c20af4cd9527d8",
       "cardIds": [
         "ht26-ma4-integraler-storheter"
       ],
@@ -950,7 +954,7 @@
     },
     "ma4/kapitel-3/primitiva-funktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "d8fd25f981b15fc88741f3dff832355dbe6c8548002e4caf67b731f1ae851499",
+      "sourceDigest": "712e24ba9e0e75281e53845bc4238d101e1a1348b47a24058c3b14ce34c5bb7e",
       "cardIds": [
         "ht26-ma4-primitiva"
       ],
@@ -959,7 +963,7 @@
     },
     "ma4/kapitel-3/rotationsvolymer/index.html": {
       "kind": "content",
-      "sourceDigest": "03ea4eb19046975405a051dad9fcc2755e57d8898c0b476e4e9aedde6558cb98",
+      "sourceDigest": "a2428d877aebe32446a5b6ce5ff8ec672241062e6dc8d1c3394b2f8089db20da",
       "cardIds": [
         "ht26-ma4-rotationsvolymer"
       ],
@@ -968,7 +972,7 @@
     },
     "ma4/kapitel-3/sannolikhetsfordelning/index.html": {
       "kind": "content",
-      "sourceDigest": "f6a71eae54eecc00b5582ea5c73c50abba5a56a859fd14f168f3b5c06eac2428",
+      "sourceDigest": "78372604214a65b8d6d1cb05210d0603e6012d658cfa92736319444cff88a281",
       "cardIds": [
         "ht26-ma4-sannolikhetsfordelning"
       ],
@@ -977,7 +981,7 @@
     },
     "ma4/kapitel-4/komplexa-tal-och-i/index.html": {
       "kind": "content",
-      "sourceDigest": "62541c179cd32a2659d625cb6cba8d46b4bca9879c97a067c755380132a2a318",
+      "sourceDigest": "d3f79811016fdb22d6b9b579cca7837d4b6b183f09c139e1dd503c79854871e1",
       "cardIds": [
         "ht26-ma4-komplexa-i"
       ],
@@ -986,7 +990,7 @@
     },
     "ma4/kapitel-4/komplexa-tal-som-vektorer/index.html": {
       "kind": "content",
-      "sourceDigest": "be8c14c4cfa036e351fda1dde521b6be9142ea9e13b98514c8db0448e752c04b",
+      "sourceDigest": "0c43b9bdfba365b4293306a8c2a6f2f8a1c7b45d69c8bbb4772456d9fe8f13f0",
       "cardIds": [
         "ht26-ma4-komplexa-vektorer"
       ],
@@ -995,7 +999,7 @@
     },
     "ma4/kapitel-4/konjugat-och-absolutbelopp/index.html": {
       "kind": "content",
-      "sourceDigest": "2d28f6fa67d9b3c2cb05e0b33188c3e24b22e2d9268d270621496feccd805653",
+      "sourceDigest": "4be5e16219d94ae1e4111857ecb5fa1e5f4268cd7557b12847ad35f3688f8cb9",
       "cardIds": [
         "complex"
       ],
@@ -1004,7 +1008,7 @@
     },
     "ma4/kapitel-4/multiplikation-division-komplexa/index.html": {
       "kind": "content",
-      "sourceDigest": "ef21a6aeba0c029999c5879b564aecd35ec359867219db2e36e2619c6d5ff145",
+      "sourceDigest": "7bd7f91cc05625d043ea5bbafa8ce980f06537eccb74e38607f32ab38b1f0a1f",
       "cardIds": [
         "ht26-ma4-komplexdivision"
       ],
@@ -1013,7 +1017,7 @@
     },
     "ma4/kapitel-4/polar-form/index.html": {
       "kind": "content",
-      "sourceDigest": "b63931984485f81364fb41b27816d2aa868879219587d8d161ecd75d5d3ebe09",
+      "sourceDigest": "529e704273e42a72e24b5409b720faf33b6ab7d39012f3bdb4254c08981f920d",
       "cardIds": [
         "ht26-ma4-polar"
       ],
@@ -1022,7 +1026,7 @@
     },
     "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html": {
       "kind": "content",
-      "sourceDigest": "1802d0efbc51da29d3632f4f2d140208233029aa21e8f7a5fa1f99ea7e1ad8a2",
+      "sourceDigest": "d2a55b32b37f84025aa31ea99f406a0674f848c3f938c36ee46de926f949a992",
       "cardIds": [
         "ma3c-algebra-mgn",
         "ma3c-algebra-mgn-book",
@@ -1035,7 +1039,7 @@
     },
     "mato1c/kapitel-1/forkorta-rationella-uttryck/index.html": {
       "kind": "content",
-      "sourceDigest": "72813959a140a9123e6b1c454b5534083aceaa3b4f494b9c6d4a867d277211be",
+      "sourceDigest": "b4a9bbdb681bf6dea036027c12c4e9c9b4c0e0f9431484290703b70b36d0bd4c",
       "cardIds": [
         "ma3c-algebra-cancel",
         "ma3c-algebra-cancel-book",
@@ -1048,7 +1052,7 @@
     },
     "mato1c/kapitel-1/funktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "7eda89cf28fa753c229f6342e51b2a2aca3aeab4047418a057e76dd3596818b8",
+      "sourceDigest": "1a6d0decff7455ff2ff9a490d0cc81c812bb3e373258f45e166e25afa8941077",
       "cardIds": [
         "ma3c-algebra-function-argument",
         "ma3c-algebra-function-book",
@@ -1060,7 +1064,7 @@
     },
     "mato1c/kapitel-1/gransvarde/index.html": {
       "kind": "content",
-      "sourceDigest": "d919c1121cf0608c519bb11bb3e73cffe4bc0efcd719a5837935c8c892e4196c",
+      "sourceDigest": "e0818f35989162e157c9fa0628be469687e3023fa523498c197ba8131f7083d9",
       "cardIds": [
         "ma3c-algebra-limit-book",
         "ma3c-algebra-limit-cancel",
@@ -1072,7 +1076,7 @@
     },
     "mato1c/kapitel-1/kontinuerliga-funktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "22f0339201cc42dc252c13a7b4f6da5e8075b7f499dedbd19542974f1c1059c4",
+      "sourceDigest": "e98998faf7ec70983b4f864908f73ec3a682675cfb4873d244c68130d7b471eb",
       "cardIds": [
         "ma3c-algebra-continuous",
         "ma3c-algebra-continuous-book",
@@ -1083,7 +1087,7 @@
     },
     "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html": {
       "kind": "content",
-      "sourceDigest": "31ebc55b7e157c7defd6ffdba840105196d49e4533fa5aecf98a502e82ee76c0",
+      "sourceDigest": "f1409bc10b6b130db368f2ad0cb833c7e958c328595c29d7f28fc1f35ce6b530",
       "cardIds": [
         "ma3c-algebra-inverse-power",
         "ma3c-algebra-multiply-book",
@@ -1096,7 +1100,7 @@
     },
     "mato1c/kapitel-1/polynomfunktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "884a9a66f2507023cece090a662691f0139ca79ccb4f9c461c897f12faa72fcb",
+      "sourceDigest": "62cc3b902f44bfdeb30413673aa3615a3ade4491e6aee4eac50515ac2d8ba2bc",
       "cardIds": [
         "ma3c-algebra-poly-book",
         "ma3c-algebra-poly-construct",
@@ -1109,7 +1113,7 @@
     },
     "mato1c/kapitel-1/rationella-uttryck/index.html": {
       "kind": "content",
-      "sourceDigest": "7cf5bbf59e98eb5af460c62a10f2bc29f06ea8317720c6399465f700362b1a41",
+      "sourceDigest": "3e2ac044b4feec3e297f3cdebef61272494ab5c63f61767723c5cf69fad218e7",
       "cardIds": [
         "ma3c-algebra-rational-book",
         "ma3c-algebra-rational-construct",
@@ -1121,7 +1125,7 @@
     },
     "mato1c/kapitel-1/tangent-och-sekant/index.html": {
       "kind": "content",
-      "sourceDigest": "a5062afcb394fe7f7a530b7bcc14de12fe8acec6c2f5c4359fd8823abbe99ec1",
+      "sourceDigest": "0282831df1c64b758ff1b80a6cdcf1cd6f8b9369948b7283f88a5fc4e71555ea",
       "cardIds": [
         "ma3c-algebra-difference-h",
         "ma3c-algebra-secant",
@@ -1133,7 +1137,7 @@
     },
     "mato1c/kapitel-2/andringskvoter/index.html": {
       "kind": "content",
-      "sourceDigest": "12aa3c67382399940f5728526945f6bb7d755e90cd79faf0c0a8691cc8b15c1b",
+      "sourceDigest": "c8d076816cb97694a37b84aceb7e6d7edcfdc15675f603d068538e54a0b358a4",
       "cardIds": [
         "ma3c-deriv-andringskvoter-1",
         "ma3c-deriv-andringskvoter-2",
@@ -1146,7 +1150,7 @@
     },
     "mato1c/kapitel-2/begreppet-derivata/index.html": {
       "kind": "content",
-      "sourceDigest": "7153c387158062c68372df489ae442ad5bd46e4f675a67e4a9cf9783472f8778",
+      "sourceDigest": "187f122f253d13e6483ce2d2fb15649734ea5589b3468747c32b05bff3f5eb3c",
       "cardIds": [
         "ma3c-deriv-begreppet-derivata-1",
         "ma3c-deriv-begreppet-derivata-2",
@@ -1159,7 +1163,7 @@
     },
     "mato1c/kapitel-2/derivatans-definition/index.html": {
       "kind": "content",
-      "sourceDigest": "e5ae3a15fd6e267a1481fd117f954a700bc1eaa9c2f5dadc5c7c8f5d5b486bec",
+      "sourceDigest": "6d98e9a21174023d5b3dfe5fb07b0521b06c5493e2ba34fa9259141555a3850d",
       "cardIds": [
         "ma3c-deriv-book-derivatans-definition",
         "ma3c-deriv-derivatans-definition-1",
@@ -1171,7 +1175,7 @@
     },
     "mato1c/kapitel-2/deriveringsregler/index.html": {
       "kind": "content",
-      "sourceDigest": "e3a1f7cd346a42db1b24474d9f9b89152e598a5e53dee2995eba025c6b1c1f09",
+      "sourceDigest": "752d0ab5a52f10ebd43e13e6d690b0eeebd2ff920fba31a0b598989fa3f27ecb",
       "cardIds": [
         "ma3c-deriv-book-deriveringsregler",
         "ma3c-deriv-deriveringsregler-1",
@@ -1185,7 +1189,7 @@
     },
     "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html": {
       "kind": "content",
-      "sourceDigest": "883c732e301c68e577d133452682c68bef025a3866152035d23297c1d69cff94",
+      "sourceDigest": "5524fc658524b173328863685960002b55a69c5c5a560d2e5ac64542107e00ac",
       "cardIds": [
         "ma3c-deriv-book-exponentialfunktioner-och-logaritmer",
         "ma3c-deriv-exponentialfunktioner-och-logaritmer-1",
@@ -1200,7 +1204,7 @@
     },
     "mato1c/kapitel-2/mer-om-polynom/index.html": {
       "kind": "content",
-      "sourceDigest": "d4a33b50c9006b5fd7e901d1f13f0d9ec1b70335cc63f5cd0509f329fa662f80",
+      "sourceDigest": "f01d8cfaddae1bf6d8201591e603b85f04432bdc1e6b1e80105be6bf5b9b144f",
       "cardIds": [
         "ma3c-deriv-book-mer-om-polynom",
         "ma3c-deriv-mer-om-polynom-1",
@@ -1214,7 +1218,7 @@
     },
     "mato1c/kapitel-2/numerisk-derivering/index.html": {
       "kind": "content",
-      "sourceDigest": "3760c5802479db2e490deef616c7c8c71532de050591f68a66830ba662ef2a13",
+      "sourceDigest": "057087ef66487c26220937bc41d2a158b9d4a88bc48c76a47112488fcd4d9240",
       "cardIds": [
         "ma3c-deriv-book-numerisk-derivering",
         "ma3c-deriv-numerisk-derivering-1",
@@ -1226,7 +1230,7 @@
     },
     "mato1c/kapitel-2/potensfunktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "2c63aee603a765ad03debbc3f860e87a44a7913e073386ad33f90a919e4a0857",
+      "sourceDigest": "6d61bbc30808605f6244c3cf4d90384b882fccf9a83dc780228cbdc2b503d1c5",
       "cardIds": [
         "ma3c-deriv-book-potensfunktioner",
         "ma3c-deriv-potensfunktioner-1",
@@ -1239,7 +1243,7 @@
     },
     "mato1c/kapitel-2/tangenter-och-derivata/index.html": {
       "kind": "content",
-      "sourceDigest": "29536d2b33b2cd118e17eec324b2bf90d93c407d61896dfc8f80128f2314690f",
+      "sourceDigest": "921069615651cba80673f8aa3bf457e246d244e292210c72ccbe8b62f7ca5a3d",
       "cardIds": [
         "ma3c-deriv-book-tangenter-och-derivata",
         "ma3c-deriv-tangenter-och-derivata-1",
@@ -1251,7 +1255,7 @@
     },
     "mato1c/kapitel-2/tillampningar/index.html": {
       "kind": "content",
-      "sourceDigest": "844c5ffcc47258327973cd80b2200449480d365f40598fac6940540b28e15cd8",
+      "sourceDigest": "bec0a075dc3b87d43460d250e369536574d9a3b0ab233e7af0878f8a9837b3c3",
       "cardIds": [
         "ma3c-deriv-book-tillampningar",
         "ma3c-deriv-tillampningar-1",
@@ -1298,7 +1302,7 @@
     },
     "fy1/kapitel-5/effekt-och-verkningsgrad/index.html": {
       "kind": "content",
-      "sourceDigest": "fa285e67b20862e0011c31d2ffdebe00ae89ef7f70b3b420cba22c9e4ed6d96a",
+      "sourceDigest": "bee1b2e371441e1c405b5cd969d72ecc5ec470698f02db9a30f6ddc75ba48443",
       "cardIds": [
         "fy1-energy-power-book",
         "fy1-energy-power-cost",
@@ -1306,34 +1310,597 @@
         "fy1-energy-power-efficiency",
         "fy1-energy-power-kwh",
         "fy1-energy-power-lift-method",
-        "fy1-energy-power-uphill"
+        "fy1-energy-power-uphill",
+        "vt27-fy1-kapitel-5-effekt-och-verkningsgrad-start"
       ],
-      "note": "Avgränsad P1-rättelse: höjdfaktorn i mgh anges i meter och nyttig energi i joule. Samtliga tal och senare beräkningsled är oförändrade. Riktat regressionstest tillagt; CI och verifiering av publicerad rendering återstår.",
-      "coverage": "Versionsbunden kontroll endast av höjdenheten i det angivna räkneledet: h/Δh i m, mgh i J, samma givet värde och oförändrade resultat/metod. Riktat browser-test kontrollerar öppnat mellanled. Detta är inte en full K01–K26-granskning eller ny originalattest."
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
     },
     "fy1/kapitel-5/extra-ovning-energi/index.html": {
       "kind": "content",
-      "sourceDigest": "482be7cfa90f35f9f9bd82edc3735fa246d3e7f45632c254b6827f9e131a754f",
+      "sourceDigest": "cce5118b07d2ae2d8d1fac926652fc2db8c21ef6d7e6c0f67b331f101778a8d4",
       "cardIds": [
         "fy1-energy-extra-energy-book",
         "fy1-energy-extra-motor",
         "fy1-energy-extra-pendulum",
         "fy1-energy-extra-ramp",
-        "fy1-energy-extra-spring"
+        "fy1-energy-extra-spring",
+        "vt27-fy1-kapitel-5-extra-ovning-energi-start"
       ],
-      "note": "Avgränsad P1-rättelse: höjdfaktorn i mgh anges i meter och nyttig energi i joule. Samtliga tal och senare beräkningsled är oförändrade. Riktat regressionstest tillagt; CI och verifiering av publicerad rendering återstår.",
-      "coverage": "Versionsbunden kontroll endast av höjdenheten i det angivna räkneledet: h/Δh i m, mgh i J, samma givet värde och oförändrade resultat/metod. Riktat browser-test kontrollerar öppnat mellanled. Detta är inte en full K01–K26-granskning eller ny originalattest."
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
     },
     "fy1/kapitel-5/extra-vinschens-effekt/index.html": {
       "kind": "content",
-      "sourceDigest": "b6c4a6c605eefad8a1103f6993d24204bb59e8a8bec44f4933698fffe1140a9c",
+      "sourceDigest": "2341b99dee7dba89eefae93e16524348fec43e451b13a0a07680cdd3ed56fe59",
       "cardIds": [
         "fy1-energy-winch-book",
         "fy1-energy-winch-energy",
-        "fy1-energy-winch-power-time"
+        "fy1-energy-winch-power-time",
+        "vt27-fy1-kapitel-5-extra-vinschens-effekt-start"
       ],
-      "note": "Avgränsad P1-rättelse: höjdfaktorn i mgh anges i meter och nyttig energi i joule. Samtliga tal och senare beräkningsled är oförändrade. Riktat regressionstest tillagt; CI och verifiering av publicerad rendering återstår.",
-      "coverage": "Versionsbunden kontroll endast av höjdenheten i det angivna räkneledet: h/Δh i m, mgh i J, samma givet värde och oförändrade resultat/metod. Riktat browser-test kontrollerar öppnat mellanled. Detta är inte en full K01–K26-granskning eller ny originalattest."
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy2/kapitel-4/rontgen/index.html": {
+      "kind": "content",
+      "sourceDigest": "a8d979ce36fb59c45ea8073b7b11dc9a97797918de181014656eeec4a2b61051",
+      "cardIds": [
+        "fy2-xray-book",
+        "fy2-xray-limit",
+        "fy2-xray-spectrum",
+        "vt27-fy2-kapitel-4-rontgen-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-5/arbete-och-energi/index.html": {
+      "kind": "content",
+      "sourceDigest": "0125c05dadf9e4e8f4c82474ade32c9117bb0dad32f4814b0b7a725ab67f2df0",
+      "cardIds": [
+        "fy1-energy-work-book",
+        "fy1-energy-work-definition",
+        "fy1-energy-work-energy-transfer",
+        "fy1-energy-work-golden-rule",
+        "fy1-energy-work-graph",
+        "fy1-energy-work-oblique",
+        "fy1-energy-work-potential",
+        "vt27-fy1-kapitel-5-arbete-och-energi-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-3/s-t-graf/index.html": {
+      "kind": "content",
+      "sourceDigest": "140f092a3ade59abb6e990111fff66ad8bc5b54351ae1721fdaf8cf3d24f8b93",
+      "cardIds": [
+        "fy1-motion-st-book",
+        "fy1-motion-st-graph",
+        "fy1-motion-st-sketch",
+        "fy1-motion-tangent",
+        "vt27-fy1-kapitel-3-s-t-graf-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-3/hastigheten-for-en-vagn/index.html": {
+      "kind": "content",
+      "sourceDigest": "013111e9b20db12035d9be634204b3b572bb179113deacc5956c86fcf634d4a6",
+      "cardIds": [
+        "fy1-motion-cart-capstone",
+        "fy1-motion-cart-film",
+        "fy1-motion-cart-precision",
+        "vt27-fy1-kapitel-3-hastigheten-for-en-vagn-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "ma5/kapitel-4/verifiering/index.html": {
+      "kind": "content",
+      "sourceDigest": "a6b302cdad0dbb8b7a91075b7dff83b72b30d0896ec8223e0291ad721b23e079",
+      "cardIds": [
+        "vt27-ma5-kapitel-4-verifiering-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-3/konstant-acceleration/index.html": {
+      "kind": "content",
+      "sourceDigest": "e508478aeb74b9fa09c96e82eaadb2f63b3bfa1152d92aa15d21776186ea510b",
+      "cardIds": [
+        "fy1-motion-constant-book",
+        "fy1-motion-constant-fall",
+        "fy1-motion-constant-position-law",
+        "fy1-motion-constant-speed-law",
+        "fy1-motion-no-time-example",
+        "fy1-motion-no-time-proof",
+        "vt27-fy1-kapitel-3-konstant-acceleration-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "ma5/kapitel-4/inhomogena-forsta-ordningen/index.html": {
+      "kind": "content",
+      "sourceDigest": "089e1a3f276249ab53b68f6145b7efdb586c307d80a8210bd9bf6ddd7b1a2324",
+      "cardIds": [
+        "vt27-ma5-kapitel-4-inhomogena-forsta-ordningen-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "ma5/kapitel-3/substitution/index.html": {
+      "kind": "content",
+      "sourceDigest": "cbe16d62d3de1b1ca10f3c1e0b2cf2ecc8cefdc5f6c7f91d06b62d651aeaa667",
+      "cardIds": [
+        "vt27-ma5-kapitel-3-substitution-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "ma4/kapitel-1/trigonometriska-modeller/index.html": {
+      "kind": "content",
+      "sourceDigest": "1047f76be1146c5473f25b516ca876c59602ad81d2d81f8db52256af3c5b2792",
+      "cardIds": [
+        "vt27-ma4-kapitel-1-trigonometriska-modeller-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-4/olika-krafter/index.html": {
+      "kind": "content",
+      "sourceDigest": "4687becfd80b247e3e207e9fa456f096aeeabc045c88d2b0fc5554af65f5593b",
+      "cardIds": [
+        "fy1-force-lab-force-contact",
+        "fy1-force-lab-force-free",
+        "fy1-force-lab-force-protocol",
+        "fy1-force-lab-force-report",
+        "fy1-force-lab-force-slope-filter",
+        "fy1-force-lab-force-supports",
+        "vt27-fy1-kapitel-4-olika-krafter-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-4/newtons-forsta-lag/index.html": {
+      "kind": "content",
+      "sourceDigest": "f06088f7e399024ba9a1ab556484d88eec33b72fcd855c3a697541a946e6bca7",
+      "cardIds": [
+        "fy1-force-components",
+        "fy1-force-diagram",
+        "fy1-force-inertia",
+        "fy1-force-inertia-book",
+        "vt27-fy1-kapitel-4-newtons-forsta-lag-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-2/si-systemet/index.html": {
+      "kind": "content",
+      "sourceDigest": "4fae762f043febafd14b2b7ae639333438e800a90901e10e31395a6dd3f74702",
+      "cardIds": [
+        "fy1-si-base",
+        "fy1-si-book",
+        "fy1-si-dimensions",
+        "fy1-si-light",
+        "fy1-si-models",
+        "fy1-si-prefix",
+        "vt27-fy1-kapitel-2-si-systemet-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter. 2026-12-22: rättat obelagd föregångare 'Fysikens mätstorheter'; planeringen namnger ingen föregående lektion inför detta första pass i Andra chansen-kedjan. Tidigare mätkunskaper aktiveras i stället.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Första SI-passet saknar namngiven föregångare i planeringen och använder en ärlig aktivering av tidigare mätkunskaper. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-4/vagn-och-vikt/index.html": {
+      "kind": "content",
+      "sourceDigest": "49208bee31a031a4aecbe0f258c9a6acded66d746f2d36f0ad3a28ae35f5dad2",
+      "cardIds": [
+        "fy1-force-cart-acceleration",
+        "fy1-force-cart-measurement",
+        "fy1-force-cart-report",
+        "fy1-force-cart-setup",
+        "fy1-force-cart-tension",
+        "vt27-fy1-kapitel-4-vagn-och-vikt-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-2/densitet/index.html": {
+      "kind": "content",
+      "sourceDigest": "acad9cf8d06d6773730da0df82783b9ed1f7d1768bdd2439481ef4ab682d9b49",
+      "cardIds": [
+        "fy1-density-book",
+        "fy1-density-convert",
+        "fy1-density-definition",
+        "fy1-density-slope",
+        "vt27-fy1-kapitel-2-densitet-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter. 2026-12-22 K05-källstickprov: planering v. 4 placerar SI-systemet 20 jan. före Densitet 23 jan. Startfrågan jämför massa vid samma volym och återblicken använder ρ=m/V. Den befintliga källkartan anger 27 g per 10 cm³ och 54 g per 20 cm³; dessa värden stämmer med densitetsmodellen.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-3/v-t-och-a-t-grafer/index.html": {
+      "kind": "content",
+      "sourceDigest": "74f2ca345e3a7548d9cbf7a74b43cda447a873eb52c9801508cf3368c652f4fd",
+      "cardIds": [
+        "fy1-motion-at-area",
+        "fy1-motion-three-methods",
+        "fy1-motion-vt-area",
+        "fy1-motion-vt-at-book",
+        "fy1-motion-vt-slope",
+        "vt27-fy1-kapitel-3-v-t-och-a-t-grafer-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-4/extra-ovning-newtons-lagar/index.html": {
+      "kind": "content",
+      "sourceDigest": "d45c7f111de6f69f4a2490e45eee4f9daa509d5c16ca641800fe0ac4d1c2cb81",
+      "cardIds": [
+        "fy1-force-review-force-law",
+        "fy1-force-review-mass-weight",
+        "fy1-force-review-motion-graphs",
+        "fy1-force-review-newton-book",
+        "vt27-fy1-kapitel-4-extra-ovning-newtons-lagar-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-2/matnoggrannhet/index.html": {
+      "kind": "content",
+      "sourceDigest": "bb8c7bcd597c9d0a3fa31a595ea56530be4fcdff38a40116dcb96c2169f0ffb7",
+      "cardIds": [
+        "fy1-precision-book",
+        "fy1-precision-football",
+        "fy1-precision-interval",
+        "fy1-precision-midpoint",
+        "vt27-fy1-kapitel-2-matnoggrannhet-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter. 2026-12-22 K05/K03-stickprov: planeringen placerar Densitet 23 jan. före Mätnoggrannhet 27 jan. Frågan om fler siffror och noggrannhet knyter till originalets värdesiffror och regeln att vänta med avrundningen till slutsvaret. Fotbollsexemplet räknades oberoende från O=68,5–69,5 cm och m=420–445 g: ρ_min=0,0740877 och ρ_max=0,0819859 g/cm³; mittvärde 0,0780368 och halva bredden 0,0039491 ger 0,078±0,004 g/cm³. Detta är ett avgränsat stickprov, inte full K03-granskning.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "ma5/kapitel-4/homogena-forsta-ordningen/index.html": {
+      "kind": "content",
+      "sourceDigest": "d53d198535f559117221710597edb588b160ec8e73efd1170afc233776d3130e",
+      "cardIds": [
+        "ode",
+        "vt27-ma5-kapitel-4-homogena-forsta-ordningen-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy2/kapitel-5/grupparbete/index.html": {
+      "kind": "content",
+      "sourceDigest": "2333d6e3c353e4963d78dc3f89915e017c88fff7209aac8651a2e72703be52c1",
+      "cardIds": [
+        "fy2-astro-topics",
+        "fy2-astro-work",
+        "vt27-fy2-kapitel-5-grupparbete-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-5/bokarbete-arbete-och-energi/index.html": {
+      "kind": "content",
+      "sourceDigest": "1fa30ee0b4d8c88dbf170104a7b7c007f813fd905e032d3704aa701a0988ea12",
+      "cardIds": [
+        "fy1-energy-book-area",
+        "fy1-energy-book-height",
+        "fy1-energy-book-photo",
+        "fy1-energy-book-vector",
+        "vt27-fy1-kapitel-5-bokarbete-arbete-och-energi-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-3/acceleration/index.html": {
+      "kind": "content",
+      "sourceDigest": "5b6d7313fda066942f392ecd85c1ea7b0c3b7361680cf3893f7a48ba7a9208b8",
+      "cardIds": [
+        "fy1-motion-acceleration",
+        "fy1-motion-acceleration-book",
+        "fy1-motion-fall-estimate",
+        "fy1-motion-freefall-principle",
+        "vt27-fy1-kapitel-3-acceleration-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "ma5/kapitel-4/homogena-andra-ordningen/index.html": {
+      "kind": "content",
+      "sourceDigest": "b176d2aba931458616d9cf0ef6ce07aa3ff548df36065ceb6fabb906df5735fe",
+      "cardIds": [
+        "vt27-ma5-kapitel-4-homogena-andra-ordningen-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "ma5/kapitel-2/bevis/induktion/exempel/index.html": {
+      "kind": "content",
+      "sourceDigest": "b6e8bc3639a0c548a0f4ae2bd9b604e4222481f95d6abb0fa6731ead7710d331",
+      "cardIds": [
+        "vt27-ma5-kapitel-2-bevis-induktion-exempel-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-4/friktion/index.html": {
+      "kind": "content",
+      "sourceDigest": "01f16789170c4e9ecb960bc5059f55d2618c213572c70d8a33975cd77001f0eb",
+      "cardIds": [
+        "fy1-force-friction",
+        "fy1-force-friction-book",
+        "fy1-force-friction-horizontal",
+        "fy1-force-friction-oblique",
+        "vt27-fy1-kapitel-4-friktion-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "ma4/kapitel-1/summan-av-sinus-och-cosinus/index.html": {
+      "kind": "content",
+      "sourceDigest": "312ede5e01df23ca2585f25125da2b7fbd6dffc455d4ae7d191a74fce9e97fdb",
+      "cardIds": [
+        "vt27-ma4-kapitel-1-summan-av-sinus-och-cosinus-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-4/phet-newtons-andra-lag/index.html": {
+      "kind": "content",
+      "sourceDigest": "efa9e4548d1816764f7cae3552db63bf799f9aec80cf843e44bd019544ece7f4",
+      "cardIds": [
+        "fy1-force-phet-force-compare",
+        "fy1-force-phet-force-friction",
+        "fy1-force-phet-force-report",
+        "fy1-force-phet-force-setup",
+        "vt27-fy1-kapitel-4-phet-newtons-andra-lag-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy2/kapitel-4/kvanttal-pauliprincipen/index.html": {
+      "kind": "content",
+      "sourceDigest": "1a383569c743b521bfcf8c5c75a24102480af5e95a5028736ae4cb6268534a1c",
+      "cardIds": [
+        "fy2-orbital",
+        "fy2-pauli",
+        "fy2-quantum-book",
+        "fy2-quantum-numbers",
+        "vt27-fy2-kapitel-4-kvanttal-pauliprincipen-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy2/kapitel-4/atomens-elektronstruktur/index.html": {
+      "kind": "content",
+      "sourceDigest": "ea93f2b4bd235e4192c7a7e3d1c1fe5d69e023215757c93257a89148a3a9620f",
+      "cardIds": [
+        "fy2-balmer",
+        "fy2-bohr",
+        "fy2-bohr-book",
+        "fy2-spectra",
+        "vt27-fy2-kapitel-4-atomens-elektronstruktur-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "ma5/kapitel-4/primitiva-funktioner/index.html": {
+      "kind": "content",
+      "sourceDigest": "5c6e13419051051c2a0d43a98224b2559960ff98bd352234e0f463e1613cc4fa",
+      "cardIds": [
+        "vt27-ma5-kapitel-4-primitiva-funktioner-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-3/hastighet/index.html": {
+      "kind": "content",
+      "sourceDigest": "a63275da8cba352ab9544e839542dea9b47cb2f7fefb6319a729ad7735775312",
+      "cardIds": [
+        "fy1-motion-displacement",
+        "fy1-motion-relative",
+        "fy1-motion-sound",
+        "fy1-motion-speed-book",
+        "fy1-motion-speed-time",
+        "fy1-motion-vectors",
+        "vt27-fy1-kapitel-3-hastighet-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy2/kapitel-4/partiklars-vagegenskaper/index.html": {
+      "kind": "content",
+      "sourceDigest": "70bfdadedbd8668ef0acb52c0f63019340cb8b0f2c06b8df37377fd4a6107e4d",
+      "cardIds": [
+        "fy2-atom-history",
+        "fy2-debroglie",
+        "fy2-matter-wave",
+        "fy2-matterwave-book",
+        "vt27-fy2-kapitel-4-partiklars-vagegenskaper-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "ma5/kapitel-4/inhomogena-andra-ordningen/index.html": {
+      "kind": "content",
+      "sourceDigest": "ad8866ed959198037fce42c4a79445a43267615759bf6fb0c83981983c438a2d",
+      "cardIds": [
+        "vt27-ma5-kapitel-4-inhomogena-andra-ordningen-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-4/kraftmoment-och-tyngdpunkt/index.html": {
+      "kind": "content",
+      "sourceDigest": "ea8bd2ed5f2368415324d5864f46bf73e3b249ce2aa1069aa4144c0060d654c2",
+      "cardIds": [
+        "fy1-force-centre-of-gravity",
+        "fy1-force-torque",
+        "fy1-force-torque-balance",
+        "fy1-force-torque-book",
+        "vt27-fy1-kapitel-4-kraftmoment-och-tyngdpunkt-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "ma4/kapitel-1/radianer-och-trigonometriska-ekvationer/index.html": {
+      "kind": "content",
+      "sourceDigest": "69a9e05bb66e73e1492ab063b2eb76d5aa9628f18232137c0822fe572e8cd4f4",
+      "cardIds": [
+        "vt27-ma4-kapitel-1-radianer-och-trigonometriska-ekvationer-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-5/lage-och-rorelseenergi/index.html": {
+      "kind": "content",
+      "sourceDigest": "620073f7474ef65701965d321409aff60c168be81787d56c877ca3bbd1e56258",
+      "cardIds": [
+        "fy1-energy-kinetic-book",
+        "fy1-energy-kinetic-car",
+        "fy1-energy-kinetic-derivation",
+        "fy1-energy-kinetic-square",
+        "fy1-energy-mechanical-fall",
+        "fy1-energy-mechanical-fall-example",
+        "vt27-fy1-kapitel-5-lage-och-rorelseenergi-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "ma5/kapitel-3/partiell-integration/index.html": {
+      "kind": "content",
+      "sourceDigest": "3e7d6c1e378458bf139961aac2e3f1f85a179bacab823d80a8a3ba107059e3fe",
+      "cardIds": [
+        "vt27-ma5-kapitel-3-partiell-integration-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "ma4/kapitel-1/tangensfunktioner/index.html": {
+      "kind": "content",
+      "sourceDigest": "6455bfba6d778f9b4d583548b19016e2f9c4bdf38c24f104c66338ec3610dd15",
+      "cardIds": [
+        "vt27-ma4-kapitel-1-tangensfunktioner-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-4/hookes-lag-och-gravitationslagen/index.html": {
+      "kind": "content",
+      "sourceDigest": "4fe9fc4cecb86f6a4e625dbc05078367479a4053da021d722d0047693fd6a4b3",
+      "cardIds": [
+        "fy1-force-gravitation",
+        "fy1-force-gravity-g",
+        "fy1-force-hooke",
+        "fy1-force-hooke-book",
+        "fy1-force-spring-combinations",
+        "vt27-fy1-kapitel-4-hookes-lag-och-gravitationslagen-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "ma5/kapitel-3/repetition/index.html": {
+      "kind": "content",
+      "sourceDigest": "3392eaed8bacf8cf012c8064ec93cf958f112ebd97bca4c27a5436c809ae3101",
+      "cardIds": [
+        "vt27-ma5-kapitel-3-repetition-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-4/extra-ovning-kraftkapitlet/index.html": {
+      "kind": "content",
+      "sourceDigest": "c6781ce89aa999a5e2d699a4ef5d250e90a173b1cb650eec7d9792a92fc8028e",
+      "cardIds": [
+        "fy1-force-review-equilibrium",
+        "fy1-force-review-force-book",
+        "fy1-force-review-force-system",
+        "fy1-force-review-sleds",
+        "vt27-fy1-kapitel-4-extra-ovning-kraftkapitlet-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-4/tyngdkraft-och-normalkraft/index.html": {
+      "kind": "content",
+      "sourceDigest": "ebcfd58360b62f2dda6654a1c0c93dc7f0655a2dd68f6b8a7b39792a146c46ac",
+      "cardIds": [
+        "fy1-force-elevator",
+        "fy1-force-normal-book",
+        "fy1-force-two-cars",
+        "fy1-force-weight-normal",
+        "vt27-fy1-kapitel-4-tyngdkraft-och-normalkraft-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "ma5/kapitel-3/implicit-derivering/index.html": {
+      "kind": "content",
+      "sourceDigest": "2fd1c15ec94cae485760c770bf4541560b52ec7ccb9684d89f147f97fb9dea9f",
+      "cardIds": [
+        "vt27-ma5-kapitel-3-implicit-derivering-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "ma4/kapitel-2/kedjeregeln/index.html": {
+      "kind": "content",
+      "sourceDigest": "e88217fbf1ebd400406d6662a61e368b796a03be606b665c118ed30d76d9d506",
+      "cardIds": [
+        "vt27-ma4-kapitel-2-kedjeregeln-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "ma4/kapitel-2/derivatan-av-sinus-och-cosinus/index.html": {
+      "kind": "content",
+      "sourceDigest": "a4562ba91aeec4da7abee1840c9b0476919b483194f6f5b79de3b42c9a63f67a",
+      "cardIds": [
+        "vt27-ma4-kapitel-2-derivatan-av-sinus-och-cosinus-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "ma4/kapitel-1/forskjutna-kurvor/index.html": {
+      "kind": "content",
+      "sourceDigest": "1a13c489a9a1eeab1f9fa2de9bd865357ad93a456d2202499a670fe20ac6292f",
+      "cardIds": [
+        "vt27-ma4-kapitel-1-forskjutna-kurvor-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-5/extra-vagnens-energi/index.html": {
+      "kind": "content",
+      "sourceDigest": "dc364589e64fd40dd18b4cede7d97124e9981b81af1af0bb723d9a968858c34b",
+      "cardIds": [
+        "fy1-energy-cart-energy-book",
+        "fy1-energy-cart-turn",
+        "fy1-energy-cart-work-energy",
+        "fy1-energy-cart-work-speed",
+        "vt27-fy1-kapitel-5-extra-vagnens-energi-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "fy1/kapitel-2/storheter-och-enheter/index.html": {
+      "kind": "content",
+      "sourceDigest": "f1c908dc3a0b97a3b870c02a8d70596cb990f31f4d2ea3bc4af9dede9ce315c1",
+      "cardIds": [
+        "fy1-measurement-book",
+        "fy1-measurement-tools",
+        "fy1-solve-method",
+        "vt27-fy1-kapitel-2-storheter-och-enheter-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter. 2026-12-22 K01/K06-rättelse: originalets minilabb kräver minst fyra SI-storheter; den webbinstruktion som angav fyra är ändrad så att de fyra ritade mätuppställningarna är exempel. Jaflas mätkort följer den nya sidkällan. Detta är en avgränsad rättelse och inte full K01–K26-attest. Originalets förklaring att ström, substansmängd och ljusstyrka är svårare att mäta i klassrummet är bevarad; elever väljer dem bara med passande instrument.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+    },
+    "ma4/kapitel-2/deriveringsregler-repetition/index.html": {
+      "kind": "content",
+      "sourceDigest": "067762e815fb84a33c4311af39fc32127025233bb5a3a1fa7aad4df50d350d1b",
+      "cardIds": [
+        "vt27-ma4-kapitel-2-deriveringsregler-repetition-start"
+      ],
+      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter.",
+      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
     }
   },
   "shared": {
@@ -1359,13 +1926,13 @@
     },
     "fy2/kapitel-3/qa/browser-smoke.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "70a32482ba3f6d7de153c0a661a6984929a22eed325e8312eb5f60d9007a6504",
-      "note": "Enbart testets exakta resurstillåtelselista. Jaflas launcher.js med explicit data-markör och samma-origins launcher.css tillåts endast för induktionslektionen. Exakt två Jafla-resurser krävs. Kontroll av alla andra resurser, inbäddade skript, fokusläge, geometri och interaktioner bevarad. Inga elevresurser ändras av QA-filen.\nRegressionsprov utanför elevkoden. Uppdaterad kontroll av lärarens handregel; ingen ändring av ämneskrav eller elevmaterial från testfilen.\nSammanfogning: fyra exakt namngivna lokala resurser på induktion, inga andra; separat öppning av båda panelerna, endast en öppen i taget, bibehållen sandbox för fördjupning. Ny browserkontroll krävs.\nProv av båda visningslägena för induktion. Testköraren kan använda lokalt installerad Chrome med FY2_BROWSER_CHANNEL. Samma kontroller."
+      "sourceDigest": "53bc2dc432e5c6fe486d2ec98d7e9082ab7d97f9de4c69d2da070938967facb3",
+      "note": "Enbart testets exakta resurstillåtelselista. Jaflas launcher.js med explicit data-markör och samma-origins launcher.css tillåts endast för induktionslektionen. Exakt två Jafla-resurser krävs. Kontroll av alla andra resurser, inbäddade skript, fokusläge, geometri och interaktioner bevarad. Inga elevresurser ändras av QA-filen.\nRegressionsprov utanför elevkoden. Uppdaterad kontroll av lärarens handregel; ingen ändring av ämneskrav eller elevmaterial från testfilen.\nSammanfogning: fyra exakt namngivna lokala resurser på induktion, inga andra; separat öppning av båda panelerna, endast en öppen i taget, bibehållen sandbox för fördjupning. Ny browserkontroll krävs.\nProv av båda visningslägena för induktion."
     },
     "gemensamt/fokuslage.js": {
       "kind": "technical-only",
-      "sourceDigest": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4",
-      "note": "Gemensam fokusresurs: kodgranskning visar tillägg för sandlådans Jafla-panel, ursprungsvaliderade meddelanden om fokusläge, inget elevsvar eller elevdata och ingen lokal lagring i inbäddad panel. Ordinarie fokusläge bevarat. 8/8 Jafla browser-matris godkänd på 2926e656; bred kursregression omkörs. Ingen ämnesändring eller slutlig visuell attest."
+      "sourceDigest": "0eb160038fa31ab7e9736c8f17bfcf7573a062496ea055a438612d0915d587e6",
+      "note": "Teknisk ruttkoppling för att ladda rätt terminsbrygga och undvika dubbla Jafla-paneler. Lektionsfrågor och lärandestöd ligger i separata bryggfiler."
     },
     "fy2/kapitel-2/harmoniska-svangningar-fortsattning/modell.js": {
       "sourceDigest": "bb77edd208eeb9f3f7ca0d92c579e8dcfe0d4c565056ca1e9127ecba771670d5",
@@ -1548,7 +2115,7 @@
     },
     "gemensamt/start-brygga-ht.js": {
       "kind": "content",
-      "sourceDigest": "113f7b600899092da4e78ec83d9fa083020d9f1322b34e60db3d230f14bf5392",
+      "sourceDigest": "e28783ae8c0bf63a522a8bf0c2b12f4ed44d8abd6d859e31d988b31bbe7ac9f4",
       "affectedLessons": [
         "mato1c/kapitel-1/funktioner/index.html",
         "mato1c/kapitel-1/polynomfunktioner/index.html",
@@ -1639,7 +2206,7 @@
         "fy1/kapitel-7/uppgifter-och-labbrapport/index.html",
         "fy1/kapitel-7/repetition-tryck-och-varme/index.html"
       ],
-      "note": "PR #610: de 43 publika HT-startfrågorna jämförda med lektionsordning och föregående ämnessteg. Fyra tidigare länkar rättade mot planeringen. Tre prov-/veckokollvägar hålls utanför den publika granskningsomfattningen.\n2026-12-21: En återblick i Fy1:s repetition av tryck och värme förtydligades efter MathML-kontrollen: uppvärmning utan fasbyte kopplas nu i ord till massa, specifik värmekapacitet och temperaturändring; fasövergång hålls åtskild. Råformeln togs bort ur vanlig text. De 42 övriga registrerade återblickarna är oförändrade.\n2026-12-21: Två ytterligare återblickar i Fy1:s laboration om specifik värmekapacitet och smälta/stelna förtydligades. Beskrivningarna skiljer energin vid temperaturändring från energin vid fasövergång utan råformel i vanlig text.\n2026-12-21: Fokusläge för startbryggan delar nu upp starttext och återblick i egna innehållsblock. När eleven öppnar återblicken får den nyss visade texten fullt fokus; övriga 42 återblickar behåller samma formuleringar."
+      "note": "Innehållsgranskning av föregående-lektionskoppling och startfrågor för de berörda HT-lektionerna. Den dynamiska startbryggan laddas via en extern, CSP-kompatibel formatmall."
     },
     "mato1c/kapitel-2/qa.cjs": {
       "kind": "technical-only",
@@ -1918,6 +2485,137 @@
         "fy2/kapitel-3/avslutning-elektromagnetism/index.html"
       ],
       "note": "På effektivvärdets bild visas nu toppvärdet ≈325 V, U_eff=Û/√2≈230 V samt likspänning 230 V med samma genomsnittliga effekt i samma resistor. Datafigur skickas när källbilden saknar synligt grafiskt objekt."
+    },
+    "gemensamt/start-brygga-vt.js": {
+      "sourceDigest": "f2827ed48c3b58efa8c5eaa473bf1e5acb2157592105b759b11989c0a73bfcbf",
+      "kind": "content",
+      "affectedLessons": [
+        "fy1/kapitel-2/densitet/index.html",
+        "fy1/kapitel-2/matnoggrannhet/index.html",
+        "fy1/kapitel-2/si-systemet/index.html",
+        "fy1/kapitel-2/storheter-och-enheter/index.html",
+        "fy1/kapitel-3/acceleration/index.html",
+        "fy1/kapitel-3/hastighet/index.html",
+        "fy1/kapitel-3/hastigheten-for-en-vagn/index.html",
+        "fy1/kapitel-3/konstant-acceleration/index.html",
+        "fy1/kapitel-3/s-t-graf/index.html",
+        "fy1/kapitel-3/v-t-och-a-t-grafer/index.html",
+        "fy1/kapitel-4/extra-ovning-kraftkapitlet/index.html",
+        "fy1/kapitel-4/extra-ovning-newtons-lagar/index.html",
+        "fy1/kapitel-4/friktion/index.html",
+        "fy1/kapitel-4/hookes-lag-och-gravitationslagen/index.html",
+        "fy1/kapitel-4/kraftmoment-och-tyngdpunkt/index.html",
+        "fy1/kapitel-4/lutande-plan/index.html",
+        "fy1/kapitel-4/newtons-andra-lag/index.html",
+        "fy1/kapitel-4/newtons-forsta-lag/index.html",
+        "fy1/kapitel-4/olika-krafter/index.html",
+        "fy1/kapitel-4/phet-newtons-andra-lag/index.html",
+        "fy1/kapitel-4/tyngdkraft-och-normalkraft/index.html",
+        "fy1/kapitel-4/vagn-och-vikt/index.html",
+        "fy1/kapitel-5/arbete-och-energi/index.html",
+        "fy1/kapitel-5/bokarbete-arbete-och-energi/index.html",
+        "fy1/kapitel-5/effekt-och-verkningsgrad/index.html",
+        "fy1/kapitel-5/extra-ovning-energi/index.html",
+        "fy1/kapitel-5/extra-vagnens-energi/index.html",
+        "fy1/kapitel-5/extra-vinschens-effekt/index.html",
+        "fy1/kapitel-5/lage-och-rorelseenergi/index.html",
+        "fy2/kapitel-4/atomens-elektronstruktur/index.html",
+        "fy2/kapitel-4/kvanttal-pauliprincipen/index.html",
+        "fy2/kapitel-4/partiklars-vagegenskaper/index.html",
+        "fy2/kapitel-4/rontgen/index.html",
+        "fy2/kapitel-5/grupparbete/index.html",
+        "ma4/kapitel-1/forskjutna-kurvor/index.html",
+        "ma4/kapitel-1/radianer-och-trigonometriska-ekvationer/index.html",
+        "ma4/kapitel-1/summan-av-sinus-och-cosinus/index.html",
+        "ma4/kapitel-1/tangensfunktioner/index.html",
+        "ma4/kapitel-1/trigonometriska-modeller/index.html",
+        "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html",
+        "ma4/kapitel-2/derivatan-av-sinus-och-cosinus/index.html",
+        "ma4/kapitel-2/deriveringsregler-repetition/index.html",
+        "ma4/kapitel-2/kedjeregeln/index.html",
+        "ma4/kapitel-2/kvotregeln/index.html",
+        "ma4/kapitel-2/produktregeln/index.html",
+        "ma5/kapitel-2/bevis/induktion/exempel/index.html",
+        "ma5/kapitel-3/implicit-derivering/index.html",
+        "ma5/kapitel-3/partiell-integration/index.html",
+        "ma5/kapitel-3/repetition/index.html",
+        "ma5/kapitel-3/substitution/index.html",
+        "ma5/kapitel-4/homogena-andra-ordningen/index.html",
+        "ma5/kapitel-4/homogena-forsta-ordningen/index.html",
+        "ma5/kapitel-4/inhomogena-andra-ordningen/index.html",
+        "ma5/kapitel-4/inhomogena-forsta-ordningen/index.html",
+        "ma5/kapitel-4/primitiva-funktioner/index.html",
+        "ma5/kapitel-4/verifiering/index.html"
+      ],
+      "note": "Terminsbryggan tillför en lektionsspecifik startfråga, föregående lektionslänk och öppningsbar återblick för vårens planerade lektioner och Fy1 Åk1 inför Andra chansen. K05-omgranskning hittade och rättade tre otydliga övergångar i Ma5: induktionskontroll till derivering/integrering, produktregeln till partiell integration och metodvalet från partiell integration till substitution. Riktad återkoppling och aktuell rendering behöver fortfarande verifieras i browser-QA. 2026-12-22 K09-omgranskning: bryggtexterna uttrycker samband i ord och innehåller inte otypograferade ekvationer; formler hämtas från sidans MathML.",
+      "reviewedLessons": [
+        "fy1/kapitel-2/densitet/index.html",
+        "fy1/kapitel-2/matnoggrannhet/index.html",
+        "fy1/kapitel-2/si-systemet/index.html",
+        "fy1/kapitel-2/storheter-och-enheter/index.html",
+        "fy1/kapitel-3/acceleration/index.html",
+        "fy1/kapitel-3/hastighet/index.html",
+        "fy1/kapitel-3/hastigheten-for-en-vagn/index.html",
+        "fy1/kapitel-3/konstant-acceleration/index.html",
+        "fy1/kapitel-3/s-t-graf/index.html",
+        "fy1/kapitel-3/v-t-och-a-t-grafer/index.html",
+        "fy1/kapitel-4/extra-ovning-kraftkapitlet/index.html",
+        "fy1/kapitel-4/extra-ovning-newtons-lagar/index.html",
+        "fy1/kapitel-4/friktion/index.html",
+        "fy1/kapitel-4/hookes-lag-och-gravitationslagen/index.html",
+        "fy1/kapitel-4/kraftmoment-och-tyngdpunkt/index.html",
+        "fy1/kapitel-4/lutande-plan/index.html",
+        "fy1/kapitel-4/newtons-andra-lag/index.html",
+        "fy1/kapitel-4/newtons-forsta-lag/index.html",
+        "fy1/kapitel-4/olika-krafter/index.html",
+        "fy1/kapitel-4/phet-newtons-andra-lag/index.html",
+        "fy1/kapitel-4/tyngdkraft-och-normalkraft/index.html",
+        "fy1/kapitel-4/vagn-och-vikt/index.html",
+        "fy1/kapitel-5/arbete-och-energi/index.html",
+        "fy1/kapitel-5/bokarbete-arbete-och-energi/index.html",
+        "fy1/kapitel-5/effekt-och-verkningsgrad/index.html",
+        "fy1/kapitel-5/extra-ovning-energi/index.html",
+        "fy1/kapitel-5/extra-vagnens-energi/index.html",
+        "fy1/kapitel-5/extra-vinschens-effekt/index.html",
+        "fy1/kapitel-5/lage-och-rorelseenergi/index.html",
+        "fy2/kapitel-4/atomens-elektronstruktur/index.html",
+        "fy2/kapitel-4/kvanttal-pauliprincipen/index.html",
+        "fy2/kapitel-4/partiklars-vagegenskaper/index.html",
+        "fy2/kapitel-4/rontgen/index.html",
+        "fy2/kapitel-5/grupparbete/index.html",
+        "ma4/kapitel-1/forskjutna-kurvor/index.html",
+        "ma4/kapitel-1/radianer-och-trigonometriska-ekvationer/index.html",
+        "ma4/kapitel-1/summan-av-sinus-och-cosinus/index.html",
+        "ma4/kapitel-1/tangensfunktioner/index.html",
+        "ma4/kapitel-1/trigonometriska-modeller/index.html",
+        "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html",
+        "ma4/kapitel-2/derivatan-av-sinus-och-cosinus/index.html",
+        "ma4/kapitel-2/deriveringsregler-repetition/index.html",
+        "ma4/kapitel-2/kedjeregeln/index.html",
+        "ma4/kapitel-2/kvotregeln/index.html",
+        "ma4/kapitel-2/produktregeln/index.html",
+        "ma5/kapitel-2/bevis/induktion/exempel/index.html",
+        "ma5/kapitel-3/implicit-derivering/index.html",
+        "ma5/kapitel-3/partiell-integration/index.html",
+        "ma5/kapitel-3/repetition/index.html",
+        "ma5/kapitel-3/substitution/index.html",
+        "ma5/kapitel-4/homogena-andra-ordningen/index.html",
+        "ma5/kapitel-4/homogena-forsta-ordningen/index.html",
+        "ma5/kapitel-4/inhomogena-andra-ordningen/index.html",
+        "ma5/kapitel-4/inhomogena-forsta-ordningen/index.html",
+        "ma5/kapitel-4/primitiva-funktioner/index.html",
+        "ma5/kapitel-4/verifiering/index.html"
+      ]
+    },
+    "gemensamt/start-brygga-vt.css": {
+      "sourceDigest": "c24665ee96d91f9f52b0e8509053d9b56f6e67ddd6036b390d5ee20a13331c28",
+      "kind": "technical-only",
+      "note": "Extern formatmall för vårens startfråga och återblick; ändrar endast presentation och responsiv läsbarhet."
+    },
+    "gemensamt/start-brygga-ht.css": {
+      "kind": "technical-only",
+      "sourceDigest": "c24665ee96d91f9f52b0e8509053d9b56f6e67ddd6036b390d5ee20a13331c28",
+      "note": "Extern formatmall för startbryggans kort. Den ersätter injicerade inline-stilar och håller samma fråga och återblick med mindre höjd i klassrumsvyn."
     }
   },
   "exclusions": {

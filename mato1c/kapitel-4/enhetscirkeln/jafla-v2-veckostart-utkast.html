@@ -705,16 +705,6 @@ function bindJ15Answer(form,input,button,check){
  form.addEventListener('submit',e=>e.preventDefault());
 }
 
-// A first attempt gets a welcoming gesture. Only a checked answer gets a celebration.
-let j15SuccessIndex=0;
-function j15React(correct,empty=false){
- const pose=empty?2:correct?[3,4,6][j15SuccessIndex++%3]:5;
- const face=document.getElementById('face');
- if(face && face.getAttribute('src')!==poses[pose])face.src=poses[pose];
- const status=document.getElementById('avatar-status');
- if(status)status.textContent=empty?'Pröva själv!':correct?'Bra jobbat! Förklara hur du tänkte.':'Bra att du försöker!';
-}
-
 const J15=createJafla15();
 const J15Kind="circle";
 function ownAnswer(){
@@ -737,7 +727,7 @@ function ownAnswer(){
   const preview=document.createElement('div');preview.className='j15-preview';preview.setAttribute('aria-label','Matematisk förhandsvisning');
   const previewLabel=document.createElement('span');previewLabel.textContent='Så läser Jafla ditt uttryck:';
   const display=document.createElement('div');preview.append(previewLabel,display);preview.hidden=true;
-  const refresh=()=>{if(!input.readOnly)j15React(false, !input.value.trim());
+  const refresh=()=>{
    if(!input.value.trim()){preview.hidden=true;display.replaceChildren();return}
    preview.hidden=false;
    try{display.innerHTML=J15.previewAnswer(q,input.value)}catch{display.textContent='Uttrycket är ännu inte fullständigt eller entydigt.'}
@@ -768,7 +758,7 @@ function ownAnswer(){
    if(correct||!input.value.trim())return;
    const a=J15.assess(q,input.value);
    feedback(a.text);
-   j15React(a.status==='correct');if(a.status==='unsupported')return;
+   if(a.status==='unsupported')return;
    attempts++;
    if(a.status==='correct'){
     correct=true;diagnosis.hide();diagnoseButton.disabled=true;check.disabled=true;input.readOnly=true;tools.querySelectorAll('button').forEach(b=>b.disabled=true);
@@ -864,7 +854,7 @@ function follow(label,key){$('follow').append(button(label,()=>choose(key,label)
 function choose(key,label,advance=false,retry=false){if(index<0)return;if(key==='test'&&J15.map[J15Kind]?.[index]){ownAnswer();return}clear();mode=key;$('heading').textContent=label;$('result').hidden=false;$('face').src=poses[key==='quiz'||key==='challenge'||key==='test'?2:1];const t=data[index];
 if(['basic','alt','why','summary','prereq'].includes(key)){$('explain').innerHTML=t[key];if(key==='basic'){follow('Jag fattar fortfarande inte','alt');follow('Visa ett exempel steg för steg','example')}if(key==='alt'&&t.problems[0].length)follow('Visa ett enklare exempel','easier');return}
 const level=key==='easier'?0:key==='challenge'?2:1;const bank=t.problems[level];if(!bank.length)return;const candidates=['test','quiz'].includes(key)&&bank.length>1?bank.slice(1):key==='example'?[bank[0]]:bank;if(retry){variant=Math.min(variant,candidates.length-1)}else{variant=advance?(variant+1)%candidates.length:0;for(let j=0;j<candidates.length-1&&seenBaseExercises.has(exerciseKey(candidates[variant]));j++)variant=(variant+1)%candidates.length;}problem=candidates[variant];const repeat=seenBaseExercises.has(exerciseKey(problem));seenBaseExercises.add(exerciseKey(problem));lastExercise=exerciseKey(problem);if(!problem)return;$('explain').innerHTML='<p>'+problem.prompt+'</p>';$('figure').innerHTML=problem.figure;
-const interactive=['quiz','test','challenge'].includes(key);if(interactive&&repeat){const note=document.createElement('p');note.textContent='Den här frågan har du redan sett.';$('explain').append(note)}if(interactive){const opts=problem.options.slice();for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}for(const opt of opts){const b=button('',()=>{for(const other of $('choices').children)other.setAttribute('aria-pressed','false');b.setAttribute('aria-pressed','true');$('feedback').textContent=opt.feedback;j15React(opt.correct);$('feedback').hidden=false});b.innerHTML=opt.text;b.setAttribute('aria-pressed','false');$('choices').append(b)}$('nav').append(button('Ge mig en ledtråd',()=>{$('feedback').textContent=problem.hint;$('feedback').hidden=false}))}
+const interactive=['quiz','test','challenge'].includes(key);if(interactive&&repeat){const note=document.createElement('p');note.textContent='Den här frågan har du redan sett.';$('explain').append(note)}if(interactive){const opts=problem.options.slice();for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}for(const opt of opts){const b=button('',()=>{for(const other of $('choices').children)other.setAttribute('aria-pressed','false');b.setAttribute('aria-pressed','true');$('feedback').textContent=opt.feedback;$('feedback').hidden=false});b.innerHTML=opt.text;b.setAttribute('aria-pressed','false');$('choices').append(b)}$('nav').append(button('Ge mig en ledtråd',()=>{$('feedback').textContent=problem.hint;$('feedback').hidden=false}))}
 const reveal=button('Visa nästa steg',()=>{if(nextStep>=problem.steps.length)return;const s=problem.steps[nextStep],article=document.createElement('article');article.className='solution-step';article.innerHTML='<h3>Steg '+(nextStep+1)+' · '+s.title+'</h3>'+s.body;let pair=$('steps').lastElementChild;if(nextStep===0){pair=document.createElement('div');pair.className='solution-pair';const side=document.createElement('div');side.append(...$('figure').childNodes);const work=document.createElement('div');work.className='pair-steps';pair.append(side,work);$('steps').append(pair)}if(s.figure)pair.firstElementChild.innerHTML=s.figure;pair.lastElementChild.append(article);nextStep++;if(nextStep===problem.steps.length){reveal.disabled=true;reveal.textContent='Hela lösningen visas'}});
 $('nav').append(reveal);if(interactive)$('nav').append(button('Försök igen med samma fråga',()=>choose(key,label,false,true)));if(candidates.length>1)$('nav').append(button('Ny variant',()=>choose(key,label,true)));if(key==='example'&&t.problems[0].length)follow('Visa ett enklare exempel','easier');if(key==='easier')follow('Testa om jag förstått','test');if(J15.map[J15Kind]?.[index])$('nav').append(button('Träna på nya uppgifter',ownAnswer));
 }
@@ -1540,6 +1530,8 @@ let last=0;const measure=()=>{const height=Math.max(120,Math.ceil(document.query
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+
+
 
 /* Jafla shared focus end */
 

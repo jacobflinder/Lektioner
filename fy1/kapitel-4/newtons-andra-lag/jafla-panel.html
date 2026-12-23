@@ -357,7 +357,7 @@ function appendPairedStep(section,views,lineCount){
 }
 function revealNext(){if(!current||stepIndex>=current.steps.length-1)return;stepIndex++;if(stepIndex===0){$('choices').hidden=true;$('hint').hidden=true;$('feedback').hidden=true;}const st=current.steps[stepIndex],section=document.createElement('article');section.className='solution-step';section.innerHTML=`<div class="step-kicker">Steg ${stepIndex+1} av ${current.steps.length}</div><h3>${esc(st.title)}</h3><p>${rich(st.say)}</p>${st.math.map(block).join('')}`;appendPairedStep(section,st.views||current.figures.map(()=>0),st.math.length);annotateMath(section);$('math').hidden=false;$('step-status').hidden=false;$('step-status').textContent=`${stepIndex+1} av ${current.steps.length} steg`;const complete=stepIndex===current.steps.length-1;$('solution').textContent=complete?'Hela lösningen visas':'Visa nästa steg';$('solution').disabled=complete;setPose(complete?0:2,complete?'Kontrollera hela lösningen.':'Följ ett steg i taget.');section.setAttribute('tabindex','-1');section.focus({preventScroll:true});}
 function prepareProblem(p,quiz,lead=''){current=p;lastLegacyPrompt=p.prompt;const isSystem=p.figures.some(f=>f.kind==='cart');$('explain').innerHTML=(lead?`<p>${rich(lead)}</p><p class="task-label">Vi provar ett exempel:</p>`:'')+`<p>${rich(p.prompt)}</p>`;$('given').innerHTML=rich(p.given);$('given').hidden=false;renderFigures(p.figures.map((f,i)=>isSystem&&i>0?-1:0));$('solution').hidden=false;$('solution').disabled=false;$('solution').textContent=quiz?'Visa lösningen steg för steg':'Visa steg 1';$('hint').hidden=!quiz;$('hint').disabled=false;$('hint').textContent='Ge mig en ledtråd';$('new').hidden=!quiz;
- if(quiz){const opts=[p.correct,...p.wrongs].filter(Boolean);let rot=variant%opts.length;for(const option of opts.slice(rot).concat(opts.slice(0,rot))){const b=button(option.text,()=>{for(const other of $('choices').children)other.setAttribute('aria-pressed','false');b.setAttribute('aria-pressed','true');if(option===p.correct){showFeedback('Rätt för just den här uppgiften. Kan du förklara varför? Kontrollera din lösning steg för steg.');j15React(true);}else{showFeedback(option.feedback||p.hints[0]);j15React(false);}});b.innerHTML=option.html.includes('<math')?option.html:rich(option.text);b.setAttribute('aria-pressed','false');$('choices').append(b);}}}
+ if(quiz){const opts=[p.correct,...p.wrongs].filter(Boolean);let rot=variant%opts.length;for(const option of opts.slice(rot).concat(opts.slice(0,rot))){const b=button(option.text,()=>{for(const other of $('choices').children)other.setAttribute('aria-pressed','false');b.setAttribute('aria-pressed','true');if(option===p.correct){showFeedback('Rätt för just den här uppgiften. Kan du förklara varför? Kontrollera din lösning steg för steg.');setPose(0,'Bra, kontrollera resonemanget.');}else{showFeedback(option.feedback||p.hints[0]);setPose(2,'Vi tittar på det igen.');}});b.innerHTML=option.html.includes('<math')?option.html:rich(option.text);b.setAttribute('aria-pressed','false');$('choices').append(b);}}}
 function choose(label,key){if(embeddedIndex===9&&!['summary','prereq'].includes(key))return;const i=Number(context.value),t=topics[i];clear();mode=label;modeKey=key;$('result').hidden=false;$('heading').textContent=label;for(const b of $('actions').children){const parent=key==='still'?'basic':key==='easier'?'example':key;b.setAttribute('aria-pressed',String(b.dataset.key===parent&&(parent!=='quiz'||b.textContent===label)));}setPose(['challenge','quiz','still','easier'].includes(key)?2:1,({summary:'Vi samlar det viktigaste.',basic:'Vi börjar med det viktiga.',still:'Vi tar det på ett annat sätt.',example:'Vi tittar på ett exempel.',easier:'Vi tar ett ännu enklare exempel.',challenge:'Dags att tänka ett steg längre.',quiz:'Pröva själv!',why:'Vi tittar på varför det fungerar.',prereq:'Vad behöver du kunna sedan tidigare?'})[key]);
  if(key==='summary'){showSummary(i);}else if(key==='quiz'||key==='challenge'){let candidate;for(let attempt=0;attempt<5;attempt++){variant++;candidate=problem(i,key,1+variant%5);if(candidate.prompt!==lastLegacyPrompt)break;}prepareProblem(candidate,true);}else if(key==='example'||key==='easier'){prepareProblem(problem(i,key),false);}else if(key==='still'){prepareProblem(problem(i,'easier'),false,alternate[i]);}else if(key==='basic'){$('explain').innerHTML=rich(basics[i]);if(i===2){$('math').innerHTML=block(law);annotateMath($('math'));$('math').hidden=false;$('work-area').hidden=false;}}else{$('explain').innerHTML=rich(t[key]);if(key==='why'&&i===2){$('figures').innerHTML=circleDiagram();$('work-area').hidden=false;}}
  const f=$('followup');function follow(text,k,secondary=false){const b=button(text,()=>{choose(text,k);$('heading').focus();});if(secondary)b.className='secondary';f.append(b);f.hidden=false;}
@@ -995,16 +995,6 @@ function bindJ15Answer(form,input,button,check){
  form.addEventListener('submit',e=>e.preventDefault());
 }
 
-// A first attempt gets a welcoming gesture. Only a checked answer gets a celebration.
-let j15SuccessIndex=0;
-function j15React(correct,empty=false){
- const pose=empty?2:correct?[3,4,6][j15SuccessIndex++%3]:5;
- const face=document.getElementById('face');
- if(face && face.getAttribute('src')!==poses[pose])face.src=poses[pose];
- const status=document.getElementById('avatar-status');
- if(status)status.textContent=empty?'Pröva själv!':correct?'Bra jobbat! Förklara hur du tänkte.':'Bra att du försöker!';
-}
-
 /* Newton's second law: source-aligned Jafla 1.5 module. No API or storage.
  * Lesson baseline: newtons-andra-lag.js, ea5ee47871142cd74cf82bffdff52b95b1d4ed80.
  * Positive direction before resultant; kg; parallelogram/Pythagoras;
@@ -1109,7 +1099,7 @@ function ownAnswer(){
   const check=document.createElement('button');check.type='button';check.textContent='Kontrollera';form.append(label,check);
   const keys=document.createElement('div');keys.className='j15-keyboard';keys.setAttribute('role','group');keys.setAttribute('aria-label','Matematiska tecken');
   const preview=document.createElement('div');preview.className='j15-preview';preview.hidden=true;
-  const refresh=()=>{if(!input.readOnly)j15React(false, !input.value.trim());preview.hidden=!input.value.trim();if(preview.hidden){preview.replaceChildren();return}try{preview.innerHTML='<small>Så läser Jafla ditt uttryck:</small>'+engine.previewAnswer(q,input.value)}catch{preview.textContent='Uttrycket är ännu inte fullständigt eller entydigt.'}};
+  const refresh=()=>{preview.hidden=!input.value.trim();if(preview.hidden){preview.replaceChildren();return}try{preview.innerHTML='<small>Så läser Jafla ditt uttryck:</small>'+engine.previewAnswer(q,input.value)}catch{preview.textContent='Uttrycket är ännu inte fullständigt eller entydigt.'}};
   function insert(text,offset=text.length){if(input.readOnly)return;let a=input.selectionStart??input.value.length,b=input.selectionEnd??a;if(input.value.length-b+a+text.length>input.maxLength)return;input.setRangeText(text,a,b,'end');input.focus();input.setSelectionRange(a+offset,a+offset);refresh()}
   for(const [name,desc,str,offset] of [['a/b','Infoga bråk','/()',2],['√','Infoga kvadratrot','√()',2],['²','Kvadrera','^2',2],['10ⁿ','Tiopotens','×10^()',5],['( )','Parenteser','()',1],['−','Minustecken','−',1],['·','Multiplikation','·',1],[',','Decimaltecken',',',1]]){const b=button(name,()=>insert(str,offset));b.setAttribute('aria-label',desc);b.addEventListener('pointerdown',e=>e.preventDefault());keys.append(b)}
   input.addEventListener('input',refresh);
@@ -1120,7 +1110,7 @@ function ownAnswer(){
   $('choices').append(form,keys,preview,feedback);
   const diagnosis=mountJ15Diagnosis(engine,q,engine.diagnose(q,'newton',i,taskSerial,taskLevel),$('choices'),()=>{usedHelp=true;streak=0});
   const diagnoseButton=button('Undersök mina mellanled',()=>diagnosis.start());
-  bindJ15Answer(form,input,check,()=>{if(correct||!input.value.trim())return;const a=engine.assess(q,input.value);say(a.text);j15React(a.status==='correct');if(a.status==='unsupported')return;attempts++;if(a.status==='correct'){correct=true;diagnosis.hide();diagnoseButton.disabled=true;input.readOnly=true;check.disabled=true;keys.querySelectorAll('button').forEach(b=>b.disabled=true);if(attempts===1&&!usedHelp){if(++streak>=2){level=Math.min(2,level+1);streak=0;say(a.text+' Två uppgifter utan ledtråd!')}}else{streak=0;say(a.text+' Pröva en ny uppgift utan ledtråd.')}}else{streak=0;if(a.status==='wrong'){diagnosis.start();if(++wrong===2)level=Math.max(0,level-1)}}});
+  bindJ15Answer(form,input,check,()=>{if(correct||!input.value.trim())return;const a=engine.assess(q,input.value);say(a.text);if(a.status==='unsupported')return;attempts++;if(a.status==='correct'){correct=true;diagnosis.hide();diagnoseButton.disabled=true;input.readOnly=true;check.disabled=true;keys.querySelectorAll('button').forEach(b=>b.disabled=true);if(attempts===1&&!usedHelp){if(++streak>=2){level=Math.min(2,level+1);streak=0;say(a.text+' Två uppgifter utan ledtråd!')}}else{streak=0;say(a.text+' Pröva en ny uppgift utan ledtråd.')}}else{streak=0;if(a.status==='wrong'){diagnosis.start();if(++wrong===2)level=Math.max(0,level-1)}}});
   const hint=button('Ge mig en ledtråd',()=>{usedHelp=true;streak=0;say(q.hint)});
   const reveal=button('Visa nästa steg',()=>{if(stepIndex>=q.steps.length)return;usedHelp=true;streak=0;let s=q.steps[stepIndex++];if(s.figure)$('figures').innerHTML=s.figure;const article=document.createElement('article');article.className='solution-step';const title=document.createElement('h3');title.textContent='Steg '+stepIndex+' · '+s.title;const body=document.createElement('div');body.innerHTML=s.body;article.append(title,body);$('math').append(article);annotateMath(article);if(stepIndex===q.steps.length){reveal.disabled=true;reveal.textContent='Hela lösningen visas'}});
   controls.append(diagnoseButton,hint,reveal,button('Ny uppgift',()=>{if(!correct)streak=0;next()}),button('Till förklaringen',()=>choose('Jag fattar inte','basic')));
@@ -1797,6 +1787,8 @@ refreshOwn();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+
+
 
 /* Jafla shared focus end */
 
