@@ -10,3 +10,7 @@
 #jafla-drawer .jafla-close{min-height:44px;padding:8px 14px;font:650 15px system-ui,sans-serif}
 #jafla-drawer iframe{display:block;width:100%;height:420px;min-height:120px;border:0;background:#f4f7f8}
 @media print{#jafla-inline{display:none!important}}
+/* Leave room to scroll the last action clear of the mobile viewport edge. */
+@media screen and (max-width: 768px) {
+  #jafla-inline:has(#jafla-drawer:not([hidden])) { padding-bottom: 48px }
+}

@@ -55,7 +55,10 @@ async function chain(p,tag){
  await step.click();await pause(p);eq(await layers.evaluateAll(es=>es.filter(e=>!e.hasAttribute('hidden')).length),1,'can replay');await p.locator('#reset').click();await pause(p);
 }
 (async()=>{
- eq((await fs.readFile(file,'utf8')).replace('\n  <script src="visualisering.js"></script>',''),old(file),'exact additive HTML change only');
+ const html=await fs.readFile(file,'utf8');
+ const figureTag='\n<script defer src="../../../gemensamt/lektionsfigurer-vecka2.js" data-week2-kind="nuclear"></script>';
+ eq(html.split(figureTag).length,2,'one additive week-2 nuclear explanation script');
+ eq(html.replace(figureTag,'').replace('\n  <script src="visualisering.js"></script>',''),old(file),'exact original HTML plus reviewed visualization and figure additions');
  for(const name of ['karnreaktioner.js','beta-modell.js'])eq(await fs.readFile(root+name,'utf8'),old(root+name),'original content preserved '+name);
  // The separate support panel has an intentionally revised runtime and twelve
  // reviewed completions of truncated explanations on slide 2.
@@ -77,14 +80,21 @@ async function chain(p,tag){
  ok(reviewedPanel.split(oldCosine).length===2,'known shared math-line change');
  const oldSupport="  if(!result.hidden&&heading)requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!result.hidden){heading.focus({preventScroll:true});heading.scrollIntoView({block:'start',behavior:'instant'});}}));",newSupport="  // Move keyboard focus during the activation, not on a later animation frame.\n  // Delayed focus must never interrupt a learner who has already started typing.\n  if(!result.hidden&&heading){\n   heading.focus({preventScroll:true});\n   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!result.hidden&&document.activeElement===heading)heading.scrollIntoView({block:'start',behavior:'instant'});}));\n  }";
  ok(reviewedPanel.split(oldSupport).length===2,'known support focus change');
- const previousPanel=reviewedPanel.replace(oldCosine,newCosine).replace(oldSupport,newSupport);
- // JAFLA15-UNIT-001: the shared answer engine/UI were separately tested and
- // visually checked in all eight Jafla 1.5 browser jobs at this exact revision.
- const unitReviewedPanel=execFileSync('git',['show','f6e94495c8070cc9011b03e01cc157f8197c7d1a:'+root+'jafla-panel.html'],{encoding:'utf8',maxBuffer:10*1024*1024});
+ const oldChoice="b.setAttribute('aria-pressed','true');$('feedback').textContent=opt.feedback;$('feedback').hidden=false";
+ const newChoice="b.setAttribute('aria-pressed','true');$('feedback').textContent=opt.feedback;j15React(opt.correct);$('feedback').hidden=false";
+ ok(reviewedPanel.split(oldChoice).length===2,'known positive reaction for concept answer');
+ const previousPanel=reviewedPanel.replace(oldCosine,newCosine).replace(oldSupport,newSupport).replace(oldChoice,newChoice);
+ // Use the PR's reviewed panel snapshot, which includes the approved avatar
+ // reactions. The publication sync check separately proves it matches the shared templates.
+ const unitReviewedPanel=execFileSync('git',['show','8ac3b5942270c98d9dd04134475ee076ac1983e4:'+root+'jafla-panel.html'],{encoding:'utf8',maxBuffer:10*1024*1024});
  const withoutRuntime=h=>{
-  const start=h.indexOf('/* Jafla 1.5:'),end=h.indexOf('function context(',start);
+  const withoutLocal=h.replace(/\n?\/\* Jafla local CSS begin \*\/[\s\S]*?\/\* Jafla local CSS end \*\/\n?/,'').replace(/\n?\/\* Jafla local guide begin \*\/[\s\S]*?\/\* Jafla local guide end \*\/\n?/,'');
+  const poseStart=withoutLocal.indexOf('const poses=['),poseEnd=withoutLocal.indexOf('];',poseStart);
+  ok(poseStart>=0&&poseEnd>poseStart&&withoutLocal.indexOf('const poses=[',poseStart+1)<0,'bounded generated avatar assets');
+  const withoutPoses=withoutLocal.slice(0,poseStart)+'const poses=[];'+withoutLocal.slice(poseEnd+2);
+  const start=withoutPoses.indexOf('/* Jafla 1.5:'),end=withoutPoses.indexOf('function context(',start);
   ok(start>=0&&end>start,'bounded Jafla runtime anchors');
-  return h.slice(0,start)+h.slice(end);
+  return withoutPoses.slice(0,start)+withoutPoses.slice(end);
  };
  eq(withoutRuntime(unitReviewedPanel),withoutRuntime(previousPanel),'unit repair changes only shared runtime and UI');
  const stripLocal=h=>h.replace(/\n?\/\* Jafla local CSS begin \*\/[\s\S]*?\/\* Jafla local CSS end \*\/\n?/,'').replace(/\n?\/\* Jafla local guide begin \*\/[\s\S]*?\/\* Jafla local guide end \*\/\n?/,'');

@@ -20,7 +20,7 @@ function ownAnswer(){
   const preview=document.createElement('div');preview.className='j15-preview';preview.setAttribute('aria-label','Matematisk förhandsvisning');
   const previewLabel=document.createElement('span');previewLabel.textContent='Så läser Jafla ditt uttryck:';
   const display=document.createElement('div');preview.append(previewLabel,display);preview.hidden=true;
-  const refresh=()=>{
+  const refresh=()=>{if(!input.readOnly)j15React(false, !input.value.trim());
    if(!input.value.trim()){preview.hidden=true;display.replaceChildren();return}
    preview.hidden=false;
    try{display.innerHTML=J15.previewAnswer(q,input.value)}catch{display.textContent='Uttrycket är ännu inte fullständigt eller entydigt.'}
@@ -51,7 +51,7 @@ function ownAnswer(){
    if(correct||!input.value.trim())return;
    const a=J15.assess(q,input.value);
    feedback(a.text);
-   if(a.status==='unsupported')return;
+   j15React(a.status==='correct');if(a.status==='unsupported')return;
    attempts++;
    if(a.status==='correct'){
     correct=true;diagnosis.hide();diagnoseButton.disabled=true;check.disabled=true;input.readOnly=true;tools.querySelectorAll('button').forEach(b=>b.disabled=true);

@@ -26,15 +26,23 @@ function syncFocus(html){
  return syncSupport(html);
 }
 
+const week2Figures=fs.readFileSync('gemensamt/lektionsfigurer-vecka2.js','utf8');
 const localGuide=fs.readFileSync('jafla/pedagogik/jafla-local-guide.js','utf8');
 const localBridge=fs.readFileSync('jafla/pedagogik/jafla-lesson-bridge.js','utf8');
 const localCSS=fs.readFileSync('jafla/pedagogik/jafla-local-guide.css','utf8');
 const localAdapter=fs.readFileSync('jafla/pedagogik/jafla-local-panel-adapter.js','utf8');
+// The panels only allow data images. Keep the four extra poses in sync with week 3.
+const reactions=[3,4,5,6].map(n=>'data:image/jpeg;base64,'+fs.readFileSync('jafla/avatar/pose-'+n+'.jpg','base64'));
 function syncLocal(html,kind){
+ html=html.replace(/const poses=(\[.*?\]);/,(_,json)=>{
+  const initial=JSON.parse(json).slice(0,3);
+  return 'const poses='+JSON.stringify([...initial,...reactions])+';';
+ });
  const newton=kind==='newton';
  const rows=newton?"[...topics.map(t=>({title:t.title,body:[t.basic,t.why,t.intro].join(' '),protected:false})),{title:'Avslut',body:'',protected:true}]":"data.map((t,i)=>({title:t.title,body:[t.basic,t.alt,t.why,t.summary,t.prereq].join(' '),protected:i===data.length-1}))";
  const adapter=localAdapter.replace('__NEWTON__',String(newton)).replace('__KIND__',JSON.stringify(kind)).replace('__ROWS__',rows).replace('__INDEX__',newton?'embeddedIndex':'index').replace('__PRACTICE__',newton?'practice.supported.includes(i)':'J15.map[J15Kind]?.[i]');
- const js='/* Jafla local guide begin */\n'+localGuide+'\n'+localBridge+'\n'+adapter+'\n/* Jafla local guide end */';
+ const figures=['nuclear','decay','triangle','exact','circle'].includes(kind)?week2Figures+'\n':'';
+ const js='/* Jafla local guide begin */\n'+figures+localGuide+'\n'+localBridge+'\n'+adapter+'\n/* Jafla local guide end */';
  const css='/* Jafla local CSS begin */\n'+localCSS+'\n/* Jafla local CSS end */';
  function replaceBlock(h,start,end,value,closing){const a=h.indexOf(start);if(a>=0){const b=h.indexOf(end,a)+end.length;return h.slice(0,a)+value+h.slice(b)}const i=h.lastIndexOf(closing);return h.slice(0,i)+'\n'+value+'\n'+h.slice(i)}
  html=replaceBlock(html,'/* Jafla local CSS begin */','/* Jafla local CSS end */',css,'</style>');

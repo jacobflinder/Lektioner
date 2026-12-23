@@ -60,12 +60,12 @@ async function roleState(p,v){
  const theta=Math.atan2(225,350),x0=v==='A'?88:438,y0=v==='A'?268:43;const endX=v==='A'?x0+46*Math.cos(theta):x0-46*Math.cos(theta),endY=v==='A'?y0-46*Math.sin(theta):y0+46*Math.sin(theta);
  near(a.path.at(-2),endX,'angle endpoint x '+v);near(a.path.at(-1),endY,'angle endpoint y '+v);
  equal(await p.locator('[data-trig-angle="'+v+'"]').getAttribute('aria-pressed'),'true','selected angle');
- equal(await p.locator('.slide.active details').evaluate(e=>e.open),false,'previous feedback closed');
+ equal(await p.locator('.slide.active details:not(.week2-explanation)').evaluate(e=>e.open),false,'previous feedback closed');
  await check(p,'role '+v);
 }
 (async()=>{
  const before=old(file),after=await fs.readFile(file,'utf8');
- const splitSections=x=>[...x.matchAll(/<section class="slide(?: active)?"[\s\S]*?<\/section>/g)].map(m=>m[0]);const a=splitSections(after),b=splitSections(before);equal(a.length,10,'ten slides');equal(b.length,10,'ten baseline slides');for(let i=0;i<10;i++)if(i!==8)equal(a[i],b[i],'unchanged original slide '+(i+1));ok(a[8].includes('Pythagoras')&&a[8].includes('arccos')&&!a[8].includes('arctan'),'documented source-method restoration');equal(after.replace(a[8],b[8]).replace('<script src="visualisering.js" defer></script>\n',''),before,'only documented section change and script tag');
+ const splitSections=x=>[...x.matchAll(/<section class="slide(?: active)?"[\s\S]*?<\/section>/g)].map(m=>m[0]);const a=splitSections(after),b=splitSections(before);equal(a.length,10,'ten slides');equal(b.length,10,'ten baseline slides');for(let i=0;i<10;i++)if(i!==8)equal(a[i],b[i],'unchanged original slide '+(i+1));ok(a[8].includes('Pythagoras')&&a[8].includes('arccos')&&!a[8].includes('arctan'),'documented source-method restoration');equal(after.replace(a[8],b[8]).replace('<script src="visualisering.js" defer></script>\n','').replace('<script defer src="../../../gemensamt/lektionsfigurer-vecka2.js" data-week2-kind="triangle"></script>\n',''),before,'only documented section change and script tags');
  const panelData=x=>JSON.parse(x.match(/const data=(.*);\nconst poses=/)[1]);const pd=panelData(await fs.readFile(root+'jafla-panel.html','utf8')),od=panelData(old(root+'jafla-panel.html'));for(let i=0;i<10;i++)if(i!==8)assert.deepEqual(pd[i],od[i],'unchanged Jafla slide '+i);for(const q of pd[8].problems.flat()){ok(q.steps.some(s=>s.body.includes('arccos'))&&!q.steps.some(s=>s.body.includes('arctan')),'source method in each Jafla variant');equal(q.options.filter(o=>o.correct).length,1,'unique answer');}
  await fs.mkdir(dir,{recursive:true});const browser=await ({chromium,webkit}[engine]).launch();
  try{
@@ -90,7 +90,7 @@ async function roleState(p,v){
    }
    if(version==='after'&&i===1){
     await focus(p,'pf-toggle');await focus(p,'pf-none');
-    await roleState(p,'B');await shot(p,tag+'-role-B');await slide.locator('details > summary').click();await pause(p);await roleState(p,'A');await shot(p,tag+'-role-A');await focus(p,'pf-toggle');continue;
+    await roleState(p,'B');await shot(p,tag+'-role-B');await slide.locator('details:not(.week2-explanation) > summary').click();await pause(p);await roleState(p,'A');await shot(p,tag+'-role-A');await focus(p,'pf-toggle');continue;
    }
    if(version==='after')await focus(p,'pf-toggle');
    for(const id of ids){

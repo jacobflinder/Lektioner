@@ -471,6 +471,8 @@ async function verifySharedFocus(page,frame,kind,width){
    assert.equal(await frame.locator('.j15-keyboard button').count(),q.pairAngles?9:8);
    await frame.getByRole('button',{name:'Infoga kvadratrot',exact:true}).click();
    assert.equal(await input.inputValue(),'√()');
+   const pose=async()=>frame.locator('#face').evaluate(async img=>{await img.decode();return img.naturalWidth>0?poses.indexOf(img.src):-1});
+   assert.equal(await pose(),5,'Uppmuntran när eleven försöker');
    await input.fill('√2/2');
    await preview.locator('math mfrac msqrt').waitFor();
    assert.equal(await frame.locator('.solution-step').count(),0);
@@ -494,6 +496,7 @@ async function verifySharedFocus(page,frame,kind,width){
     await preview.locator('math mi[mathvariant="normal"]').waitFor();
    }else await input.fill(q.expected);
    await frame.getByRole('button',{name:'Kontrollera',exact:true}).click();
+   assert.ok([3,4,6].includes(await pose()),'Positiv gest vid rätt svar');
    assert.match(await frame.locator('#feedback').textContent(),/^Rätt!/);
    for(let j=0;j<q.steps.length;j++){
     const before=await frame.locator('.solution-step').evaluateAll(a=>a.map(e=>e.innerHTML));

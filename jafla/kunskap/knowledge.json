@@ -13108,10 +13108,10 @@
         "enhetscirkeln"
       ],
       "path": "mato1c/kapitel-4/enhetscirkeln/index.html",
-      "blob": "d43e38ae6bcf06367405d881f2b74a414823eea5",
-      "location": "Socrative 326 och bokarbete",
+      "blob": "ccb6e2dd5a4e5faf69aad0884f566df53d2fbe35",
+      "location": "Bokarbete: enhetscirkeln s. 224–225",
       "url": "mato1c/kapitel-4/enhetscirkeln/",
-      "body": "S.224–225. Nivå 1 4203–4208, nivå 2 4209–4213, nivå 3 4214–4215. Minst två hela nivåer inklusive deluppgifter under momentet. Socrative enligt källan; inga frågor/svar.",
+      "body": "S. 224–225. Nivå 1 4203–4208, nivå 2 4209–4213, nivå 3 4214–4215. Minst två hela nivåer inklusive deluppgifter under momentet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13127,7 +13127,7 @@
         "enhetscirkeln"
       ],
       "path": "mato1c/kapitel-4/enhetscirkeln/index.html",
-      "blob": "d43e38ae6bcf06367405d881f2b74a414823eea5",
+      "blob": "ccb6e2dd5a4e5faf69aad0884f566df53d2fbe35",
       "location": "Pythagoras ger cirkelns ekvation",
       "url": "mato1c/kapitel-4/enhetscirkeln/",
       "body": "Centrum (a,b), radie r: r²=(x−a)²+(y−b)². I origo och r=1 fås x²+y²=1.",
@@ -13152,7 +13152,7 @@
         "koordinater"
       ],
       "path": "mato1c/kapitel-4/enhetscirkeln/index.html",
-      "blob": "d43e38ae6bcf06367405d881f2b74a414823eea5",
+      "blob": "ccb6e2dd5a4e5faf69aad0884f566df53d2fbe35",
       "location": "Sinus och cosinus är koordinater",
       "url": "mato1c/kapitel-4/enhetscirkeln/",
       "body": "P=(cos v,sin v); tan v=y/x=sin v/cos v, x≠0. Identiteten cos²v+sin²v=1 från x²+y²=1. Positiv vinkel moturs, negativ medurs.",
@@ -13182,7 +13182,7 @@
         "lösningsserier"
       ],
       "path": "mato1c/kapitel-4/enhetscirkeln/index.html",
-      "blob": "d43e38ae6bcf06367405d881f2b74a414823eea5",
+      "blob": "ccb6e2dd5a4e5faf69aad0884f566df53d2fbe35",
       "location": "Flera hela varv – samma lösningar",
       "url": "mato1c/kapitel-4/enhetscirkeln/",
       "body": "Samma punkt efter n·360°, n heltal. sin v=0,4 ger v≈23,58°+n·360° eller 156,42°+n·360°. cos v=−0,2 ger v≈101,54°+n·360° eller 258,46°+n·360°. Kontrollera angivet intervall.",
@@ -13206,7 +13206,7 @@
         "symmetrier"
       ],
       "path": "mato1c/kapitel-4/enhetscirkeln/index.html",
-      "blob": "d43e38ae6bcf06367405d881f2b74a414823eea5",
+      "blob": "ccb6e2dd5a4e5faf69aad0884f566df53d2fbe35",
       "location": "Vad händer på andra sidan y-axeln?",
       "url": "mato1c/kapitel-4/enhetscirkeln/",
       "body": "Spegling i y-axeln: sin(180°−v)=sin v, cos(180°−v)=−cos v. Spegling i x-axeln: cos(−v)=cos v, sin(−v)=−sin v. Tecknen följer koordinaterna.",
@@ -13232,7 +13232,7 @@
         "60°"
       ],
       "path": "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html",
-      "blob": "564c262306f74c3dd2fa675457967ad2db8a7aa9",
+      "blob": "9138eae340cc6c49fdc6b384a11ce31c52aea6f4",
       "location": "Värden för 30° och 60°",
       "url": "mato1c/kapitel-4/exakta-trigonometriska-varden/",
       "body": "Halvera liksidig triangel med sida 2. Hypotenusa 2, kort katet 1, höjd h=√(2²−1²)=√3. sin 30°=cos 60°=1/2, cos 30°=sin 60°=√3/2. tan 30°=1/√3=√3/3, tan 60°=√3.",
@@ -13260,7 +13260,7 @@
         "45°"
       ],
       "path": "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html",
-      "blob": "564c262306f74c3dd2fa675457967ad2db8a7aa9",
+      "blob": "9138eae340cc6c49fdc6b384a11ce31c52aea6f4",
       "location": "Sinus och cosinus för 45°",
       "url": "mato1c/kapitel-4/exakta-trigonometriska-varden/",
       "body": "Kateter 1 och 1, hypotenusa d=√(1²+1²)=√2. sin 45°=cos 45°=1/√2=√2/2. tan 45°=1.",
@@ -13287,7 +13287,7 @@
         "värden"
       ],
       "path": "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html",
-      "blob": "564c262306f74c3dd2fa675457967ad2db8a7aa9",
+      "blob": "9138eae340cc6c49fdc6b384a11ce31c52aea6f4",
       "location": "Boken: exakta värden",
       "url": "mato1c/kapitel-4/exakta-trigonometriska-varden/",
       "body": "S.221. Nivå 1 4113–4115, nivå 2 4116–4118, nivå 3 4119. Samtliga uppgifter och deluppgifter på minst två hela nivåer.",
@@ -13307,7 +13307,7 @@
         "värden"
       ],
       "path": "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html",
-      "blob": "564c262306f74c3dd2fa675457967ad2db8a7aa9",
+      "blob": "9138eae340cc6c49fdc6b384a11ce31c52aea6f4",
       "location": "Fyll i tabellen själv",
       "url": "mato1c/kapitel-4/exakta-trigonometriska-varden/",
       "body": "För 0°,30°,45°,60°,90°: sin är 0,1/2,√2/2,√3/2,1. cos samma i omvänd ordning. tan är 0,1/√3,1,√3,odefinierad. tan v=sin v/cos v när cos v≠0.",
@@ -13346,7 +13346,7 @@
         "vinkelberäkning"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "670b12ded55234b6b49e7276d0844194c46690ab",
+      "blob": "9f9c5fe374122a376ba783169c824129c34e9bdc",
       "location": "Arcusoperationerna",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
       "body": "v=arcsin(a/c), v=arccos(b/c), v=arctan(a/b). Välj kvot efter kända sidor. Räknaren i DEG.",
@@ -13372,7 +13372,7 @@
         "trianglar"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "670b12ded55234b6b49e7276d0844194c46690ab",
+      "blob": "9f9c5fe374122a376ba783169c824129c34e9bdc",
       "location": "Nu räknar du i boken",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
       "body": "S.219–220. Nivå 1 4101–4106, nivå 2 4107–4109, nivå 3 4110–4111. Alla uppgifter och deluppgifter på minst två hela nivåer.",
@@ -13391,7 +13391,7 @@
         "tangens"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "670b12ded55234b6b49e7276d0844194c46690ab",
+      "blob": "9f9c5fe374122a376ba783169c824129c34e9bdc",
       "location": "Sinus, cosinus och tangens",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
       "body": "För vinkeln v: a motstående katet, b närliggande katet, c hypotenusa. sin v=a/c, cos v=b/c, tan v=a/b. Likformighet: ka/kc=a/c, kb/kc=b/c, ka/kb=a/b. Kvoterna beror på vinkeln, inte triangelns storlek.",
@@ -13430,7 +13430,7 @@
         "sinus"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "670b12ded55234b6b49e7276d0844194c46690ab",
+      "blob": "9f9c5fe374122a376ba783169c824129c34e9bdc",
       "location": "Bestäm hypotenusan",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
       "body": "sin 35°=8,0/x ⇒x sin 35°=8,0 ⇒x=8,0/sin 35°≈13,9 dm. Hypotenusan är längsta sidan. Gradläge.",
@@ -13457,10 +13457,10 @@
         "deltrianglar"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "670b12ded55234b6b49e7276d0844194c46690ab",
+      "blob": "9f9c5fe374122a376ba783169c824129c34e9bdc",
       "location": "Bestäm vinklarna i triangeln BCD",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
-      "body": "AB=8+5=13 m. Pythagoras: CB=√205 m. cos ACB=6/√205, ACB≈65,22°. cos CBD=13/√205, CBD≈24,78°. CD=10 m, cos ACD=6/10, ACD≈53,13°. DCB=ACB−ACD≈65,22°−53,13°=12,09°. BDC=180°−CBD−DCB≈180°−24,78°−12,09°=143,13°. Behåll orundade mellanvärden. Original-PDF visar Pythagoras och arccos i större triangeln; fullföljd mindre triangel och vinkelsumma är en metodtrogen komplettering.",
+      "body": "AB=8+5=13 m. Pythagoras: CB=√205 m. cos ACB=6/√205, ACB≈65,22°. cos CBD=13/√205, CBD≈24,78°. CD=10 m, cos ACD=6/10, ACD≈53,13°. DCB=ACB−ACD≈65,22°−53,13°=12,09°. BDC=180°−CBD−DCB≈180°−24,78°−12,09°=143,13°. Behåll orundade mellanvärden.",
       "review": "Original-PDF s.2 återläst 2026-12-15; metod återförd, visuell verifiering och lärarattest återstår.",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -22925,7 +22925,7 @@
     "lessons": [
       {
         "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-        "blob": "670b12ded55234b6b49e7276d0844194c46690ab",
+        "blob": "9f9c5fe374122a376ba783169c824129c34e9bdc",
         "locations": [
           {
             "title": "Sinus, cosinus och tangens",
@@ -22969,7 +22969,7 @@
       },
       {
         "path": "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html",
-        "blob": "564c262306f74c3dd2fa675457967ad2db8a7aa9",
+        "blob": "9138eae340cc6c49fdc6b384a11ce31c52aea6f4",
         "locations": [
           {
             "title": "Sinus och cosinus för 45°",
@@ -23006,7 +23006,7 @@
       },
       {
         "path": "mato1c/kapitel-4/enhetscirkeln/index.html",
-        "blob": "d43e38ae6bcf06367405d881f2b74a414823eea5",
+        "blob": "ccb6e2dd5a4e5faf69aad0884f566df53d2fbe35",
         "locations": [
           {
             "title": "Pythagoras ger cirkelns ekvation",

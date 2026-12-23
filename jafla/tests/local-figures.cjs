@@ -7,16 +7,16 @@ const origin=process.env.JAFLA_ORIGIN||'http://127.0.0.1:8875';
 const widths=(process.env.WIDTHS||'390,768,1280,1920').split(',').map(Number);
 const engine=process.env.BROWSER==='webkit'?webkit:chromium;
 const cases=[
- ['mato1c/kapitel-4/ratvinkliga-trianglar','motstående katet',true],
- ['mato1c/kapitel-4/areasatsen','areasatsen',false],
- ['ma5/kapitel-1/kombinatorik-och-sannolikhetslara','fyrfältstabell',false],
- ['ma5/kapitel-1/ladprincipen','lådprincipen',false],
- ['fy1/kapitel-9/fusion-och-fission','kedjereaktion',false]
+ ['mato1c/kapitel-4/ratvinkliga-trianglar','motstående katet',true,2],
+ ['mato1c/kapitel-4/areasatsen','areasatsen',false,3],
+ ['ma5/kapitel-1/kombinatorik-och-sannolikhetslara','fyrfältstabell',false,6],
+ ['ma5/kapitel-1/ladprincipen','lådprincipen',false,2],
+ ['fy1/kapitel-9/fusion-och-fission','kedjereaktion',false,null]
 ];
 (async()=>{
  const browser=await engine.launch(process.env.BROWSER==='webkit'?{}:{executablePath:process.env.CHROMIUM||chromium.executablePath(),args:['--no-sandbox']});
  let checked=0;const inventory=[];
- try{for(const width of widths)for(const [path,question,v2] of cases){
+ try{for(const width of widths)for(const [path,question,v2,target] of cases){
   const context=await browser.newContext({viewport:{width,height:width>=1920?1080:width>=1280?800:900}});
   await context.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
   const page=await context.newPage();
@@ -27,16 +27,34 @@ const cases=[
    await panel.locator('#jafla-free-question').fill(question);
    await panel.getByRole('button',{name:'Hitta förklaring'}).click();
    const result=panel.locator('.jafla-query-results');
-   await result.getByText(/Från bild|Vilken av/).waitFor();
-   if((await result.innerText()).includes('Vilken av'))await result.locator('button').first().click();
+   await result.getByText(/Vilken av|Från bild|Visa i lektionen/).waitFor();
+   const lessonButton=result.getByRole('button',{name:'Visa i lektionen'});
+   if(await lessonButton.count())await lessonButton.click();
+   if((await result.innerText()).includes('Vilken av')){
+    const match=target?result.getByRole('button',{name:new RegExp('^Bild '+target+' ·')}):result.locator('button').first();
+    await match.click();
+   }
+   await result.getByText(/Från bild/).waitFor();
    const imgs=panel.locator('.jafla-source-figures img');
    await imgs.first().waitFor();
    await imgs.first().evaluate(img=>img.decode());
    const snapshot=()=>imgs.evaluateAll(nodes=>nodes.map(img=>decodeURIComponent(img.src)).join('\n'));
-   const source=page.locator('.slide:visible svg').first();
+   const currentSlide=page.locator('.slide.active').first();
+   const source=currentSlide.locator('svg').first();
    if(await source.count()){
-    const labels=await page.locator('.slide:visible svg foreignObject[data-del14-label]').evaluateAll(nodes=>nodes.filter(n=>n.getBoundingClientRect().width>0).map(n=>n.getAttribute('data-del14-label')));
-    let texts='';for(let attempt=0;attempt<160;attempt++){texts=await snapshot();if(labels.every(label=>texts.includes('data-del14-label="'+label+'"')))break;await page.waitForTimeout(25)}for(const label of labels)assert.ok(texts.includes('data-del14-label="'+label+'"'),'MathML label '+label);
+    const labels=await currentSlide.locator('svg foreignObject[data-del14-label]').evaluateAll(nodes=>nodes.filter(n=>n.getBoundingClientRect().width>0).map(n=>n.getAttribute('data-del14-label')));
+    let copiedLabels=[];
+    for(let attempt=0;attempt<160;attempt++){
+     copiedLabels=await imgs.evaluateAll(nodes=>nodes.flatMap(img=>{
+      if(!img.src.startsWith('data:image/svg+xml'))return [];
+      const source=decodeURIComponent(img.src.slice(img.src.indexOf(',')+1));
+      const parsed=new DOMParser().parseFromString(source,'image/svg+xml');
+      return [...parsed.querySelectorAll('foreignObject')].map(node=>node.getAttribute('data-del14-label')||node.textContent.replace(/\\s+/g,' ').trim());
+     }));
+     if(labels.every(label=>copiedLabels.includes(label)))break;
+     await page.waitForTimeout(25);
+    }
+    for(const label of labels)assert.ok(copiedLabels.includes(label),'MathML label '+label);
     // Change the visible source after the initial response, without a click.
     await source.evaluate(svg=>{
      svg.dataset.snapshotProbe='updated-without-click';

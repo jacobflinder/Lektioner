@@ -1,7 +1,8 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const lessonId=new URL(location.href).searchParams.get('lesson');
-let current=null,mode=null,viewGeneration=0,serial=0,frame=null;
+let current=null,mode=null,viewGeneration=0,serial=0,frame=null,positiveFaceIndex=0;
+const encourage=()=>setFace(5),celebrate=()=>setFace([3,4,6][positiveFaceIndex++%3]);
 const origin=location.origin;
 const shownTasks=new Set(),practiceViews=new Map();
 const send=(type,extra={})=>{if(parent!==window)parent.postMessage({type,...extra},origin)};
@@ -49,7 +50,7 @@ function mountPractice(kind,model){
   view.append(text('p',model.challenge));
   const label=text('label','Skriv eller förklara muntligt hur du tänker.'),input=document.createElement('textarea');input.setAttribute('aria-label','Mitt resonemang');label.append(input);view.append(label);
   const details=document.createElement('details');details.append(text('summary','Jämför med förklaringen'),text('p',model.answer));
-  if(kind==='test'){details.hidden=true;const done=text('button','Jag har gjort mitt försök');done.type='button';done.disabled=true;input.addEventListener('input',()=>{done.disabled=!input.value.trim()});done.onclick=()=>{details.hidden=false;done.disabled=true};view.append(done)}
+  if(kind==='test'){details.hidden=true;const done=text('button','Jag har gjort mitt försök');done.type='button';done.disabled=true;input.addEventListener('input',()=>{if(input.value.trim())encourage();done.disabled=!input.value.trim()});done.onclick=()=>{details.hidden=false;done.disabled=true;celebrate()};view.append(done)}
   view.append(details,text('p','Jämför ditt resonemang med förklaringen. Du eller din lärare bedömer motiveringen.'));return;
  }
  let version=kind==='example'?0:++serial;
@@ -71,7 +72,7 @@ function show(kind){
   const steps=[m.prior,m.explain,current.focus];let index=0;
   const list=document.createElement('div');list.className='stages';const button=text('button','Nästa förklaring');button.type='button';
   const next=()=>{list.append(text('p',steps[index++]));button.disabled=index===steps.length;button.textContent=button.disabled?'Alla delar visas':'Nästa förklaring'};
-  out.append(list,button);button.onclick=next;next();sourceFigure();return;
+  out.append(list,button);button.onclick=()=>{celebrate();next()};next();sourceFigure();return;
  }
  if(kind==='explain'){
   out.append(text('p',current.focus),text('p',m.explain));const formula=math(m.formula);if(formula)out.append(formula);
@@ -102,6 +103,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();
 function setFace(n){document.querySelector('header img').src='../avatar/pose-'+n+'.jpg'}
 const localGuide=JaflaLocalGuide.mount({
  figureFor:c=>{
+  const example=conceptFigure(lessonId,c);
+  if(example)return example;
   try{return window.parent.jaflaFigure?.(c.slide,c.term)}catch{return null}
  },
  host:document.querySelector('main'),kind:lessonId,rows:(J15Slides[lessonId]||[]).map(r=>({title:r.title,protected:r.protected,body:[r.focus,J15Models[r.model]?.explain,J15Models[r.model]?.summary,r.support?.explain,r.support?.summary].join(' ')})),getIndex:()=>current?.index??-1,ready:()=>!!current,request:index=>send('j15-guide-nav',{index}),display:(i,m)=>show(m==='practice'?'practice':m==='summary'?'summary':'explain'),openLesson:()=>send('j15-view-slide'),face:setFace});

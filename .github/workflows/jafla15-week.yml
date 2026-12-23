@@ -6,6 +6,8 @@ on:
       - 'jafla/pedagogik/jafla15-*.mjs'
       - 'jafla/pedagogik/sync-jafla15.mjs'
       - 'jafla/pedagogik/jafla-support-order.js'
+      - 'gemensamt/lektionsfigurer-vecka2.js'
+      - '.github/qa/week2-figures.cjs'
       - 'gemensamt/fokuslage.js'
       - 'gemensamt/fokuslage.css'
       - '.github/qa/jafla15-cas.mjs'
@@ -42,6 +44,10 @@ jobs:
           python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/jafla15.log 2>&1 &
           curl --fail --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:8123/ >/dev/null
       - run: node .github/qa/jafla15-week.cjs
+        env:
+          ENGINE: ${{ matrix.engine }}
+          WIDTH: ${{ matrix.width }}
+      - run: node .github/qa/week2-figures.cjs
         env:
           ENGINE: ${{ matrix.engine }}
           WIDTH: ${{ matrix.width }}

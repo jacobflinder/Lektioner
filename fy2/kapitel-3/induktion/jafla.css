@@ -18,3 +18,7 @@ html:has(#jafla-inline){scroll-padding-bottom:calc(var(--jafla-nav-height,80px) 
 body:has(#jafla-inline){padding-bottom:calc(var(--jafla-nav-height,80px) + 24px)}
 #jafla-inline{scroll-margin-bottom:calc(var(--jafla-nav-height,80px) + 18px)}
 #jafla-drawer iframe{scroll-margin-bottom:calc(var(--jafla-nav-height,80px) + 18px)}
+/* Leave room to scroll the last action clear of the mobile viewport edge. */
+@media screen and (max-width: 768px) {
+  #jafla-inline:has(#jafla-drawer:not([hidden])) { padding-bottom: 48px }
+}

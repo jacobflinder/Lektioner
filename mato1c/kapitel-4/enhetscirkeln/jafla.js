@@ -144,7 +144,7 @@ const titleOf=s=>s?(s.dataset.title):'';
 if(!stage||!nav||slides.map(titleOf).join('\u0000')!==titles.join('\u0000'))return;
 // Exact draft source guard; fail closed if lesson content changes.
 try{const url=new URL(location.href);url.search='';url.hash='';const enc=new TextEncoder();async function blob(path,strip=[]){const response=await fetch(path,{cache:'no-store',credentials:'omit',redirect:'error'});if(!response.ok)throw Error('source unavailable');let source=await response.text();for(const tag of strip){if(source.split(tag).length!==2)throw Error('source differs');source=source.replace(tag,'');}const bytes=enc.encode(source),prefix=enc.encode('blob '+bytes.length+'\0'),joined=new Uint8Array(prefix.length+bytes.length);joined.set(prefix);joined.set(bytes,prefix.length);return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',joined)),b=>b.toString(16).padStart(2,'0')).join('');}
-if(await blob(url,["<link rel=\"stylesheet\" href=\"jafla.css\">","<script src=\"jafla.js\" defer></script>\n"])!=="a370a67fcf693f401acdbcb5fbca489fc7194496")return;
+if(await blob(url,["<link rel=\"stylesheet\" href=\"jafla.css\">","<script src=\"jafla.js\" defer></script>\n"])!=="6c4530f54da1cf13428c435f63103a9a8ee5d114")return;
 for(const [p,sha] of [])if(await blob(new URL(p,url))!==sha)return;
 }catch{return;}
 const launcher=document.createElement('button');launcher.type='button';launcher.id='jafla-launch';launcher.setAttribute('data-focus-exclude','');launcher.setAttribute('aria-controls','jafla-drawer');launcher.setAttribute('aria-expanded','false');

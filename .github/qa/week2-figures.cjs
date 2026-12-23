@@ -1,0 +1,85 @@
+const {chromium,webkit}=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const base=process.env.QA_BASE||'http://127.0.0.1:8123/';
+const lessons=[
+  ['fy1/kapitel-9/karnreaktioner','nuclear','Alfasönderfall',3],
+  ['fy1/kapitel-9/aktivitet-och-halveringstid','decay','Halveringstid',4],
+  ['mato1c/kapitel-4/ratvinkliga-trianglar','triangle','Sinus',3],
+  ['mato1c/kapitel-4/exakta-trigonometriska-varden','exact','Pythagoras sats',2],
+  ['mato1c/kapitel-4/enhetscirkeln','circle','Spegling i y-axeln',7]
+];
+(async()=>{
+  const browser=await (process.env.ENGINE==='webkit'?webkit:chromium).launch({channel:process.env.QA_CHANNEL});
+  try {
+    for(const width of (process.env.WIDTH?[Number(process.env.WIDTH)]:[390,768,1280,1440])){
+      for(const [lesson,kind,term,number] of lessons){
+        const page=await browser.newPage({viewport:{width,height:900}});
+        const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+        await page.goto(base+lesson+'/');
+        await page.locator('.week2-explanation').first().waitFor({state:'attached'});
+        const concepts=await page.evaluate(k=>Week2Figures.concepts(k),kind);
+        const slides=page.locator('main .slide');
+        for(const n of [...new Set(concepts.map(c=>c.slide))]){
+          await page.selectOption('#jump',{index:n-1});
+          const box=slides.nth(n-1).locator('.week2-explanation');
+          await box.locator('summary').click();
+          const holder=box.locator('.week2-figure');
+          const snapshot=()=>holder.locator('svg').evaluate(svg=>[...svg.querySelectorAll('line,path,text,circle')].map(e=>[e.tagName,e.getAttribute('stroke'),e.getAttribute('fill'),e.textContent].join('|')).join('\n'));
+          const initial=await snapshot();
+          const count=kind==='decay'?3:2;
+          for(let step=0;step<count;step++){
+            await box.locator('button').first().click();
+            assert.ok(await holder.locator('svg').isVisible());
+          }
+          const last=await snapshot();
+          assert.notEqual(last,initial);
+          if((kind==='nuclear'&&n===4)||(kind==='triangle'&&n===2)){
+            const swap=box.locator('button').nth(1);
+            await swap.click();
+            assert.notEqual(await snapshot(),last);
+            assert.match(await box.locator('p').last().innerText(),kind==='nuclear'?/positron/:/Här är det b/);
+            await swap.click();
+            assert.equal(await snapshot(),last);
+          }
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'overflow '+lesson+' '+width);
+          await box.locator('button').first().click();
+          assert.equal(await snapshot(),initial);
+          await box.locator('summary').click();
+        }
+        await page.selectOption('#jump',{index:number-1});
+        await page.locator('#jafla-launch').click();
+        const panel=page.frameLocator('#jafla-drawer iframe');
+        const input=panel.locator('#jafla-free-question');
+        await input.fill(term.slice(0,1));
+        await panel.locator('[role=option]').first().waitFor();
+        await input.fill(term);await input.press('ArrowDown');await input.press('Enter');
+        await panel.locator('.jafla-query-results figure svg').waitFor();
+        for(const c of concepts){
+          await input.fill(c.term);await input.press('Enter');
+          await panel.locator('.jafla-query-results figure svg').waitFor();
+          assert.equal(await panel.locator('.jafla-query-results strong').innerText(),c.term);
+          assert.equal(await page.locator('main .slide.active h1').innerText(),await slides.nth(number-1).locator('h1').innerText());
+        }
+        await input.fill('Vad betyder '+term+'?');await input.press('Enter');
+        await panel.locator('.jafla-query-results figure svg').waitFor();
+        if(process.env.SHOTS)await panel.locator('.jafla-query-results').screenshot({path:path.join(process.env.SHOTS,lesson.split('/').pop()+'-'+width+'.png')});
+        await input.fill('xyz');assert.equal(await panel.locator('.jafla-query-results figure').count(),0);
+        const destination=concepts.find(c=>c.slide!==number);
+        await input.fill(destination.term);await input.press('Enter');
+        const link=panel.getByRole('button',{name:'Visa i lektionen',exact:true});
+        await link.waitFor();
+        // Panelen rapporterar sin nya höjd asynkront till lektionsramen.
+        await link.scrollIntoViewIfNeeded();
+        await page.waitForTimeout(500);
+        await link.click();
+        await slides.nth(destination.slide-1).waitFor({state:'visible'});
+        assert.ok(await slides.nth(destination.slide-1).evaluate(s=>s.classList.contains('active')));
+        assert.equal(await slides.nth(number-1).locator('.week2-explanation').evaluate(s=>s.open),false);
+        assert.deepEqual(errors,[]);
+        await page.close();
+        console.log('PASS',width,lesson,concepts.length+' begrepp');
+      }
+    }
+  }finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

@@ -12,6 +12,25 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ## Öppna fynd
 
+### JAFLA-V4-FIGUR-001 – effektivvärdet saknade begreppsfigur
+- 2026-12-22, P2, växelströmslektionens bild 6. Den ursprungliga bildens innehåll saknar synligt grafiskt objekt för Jaflas skärmbild. Vid begreppet effektivvärde behövs en figur som skiljer toppvärdet cirka 325 V från effektivvärdet 230 V och visar att 230 V likspänning ger samma medeleffekt i samma resistor. Ny förklaringsfigur tillagd och integrationsprov väntar.
+
+### JAFLA-V3-FIGUR-006 – givna värden, okänd vinkel och begrepp
+- 2026-12-22, P2, #618 d634739. Strålning möter materia, uppgifter om skikt, visar alltid tre skikt. I Areasatsens övning med två okända vinklar står 30° i figuren. Bara induktionssidan har en egen figurleverantör för begrepp. Anpassa figuren efter givna data och komplettera begreppsstödet. Vid visuell granskning av vecka 2 låg även etiketten sin v över cirkeln. Rättat. V3-provet öppnar alla 55 nya begreppsfigurer och kontrollerar att samtliga SVG-etiketter ryms i bildytan. Chromium och WebKit: 87 bildkopplingar, åtta hjälplägen, SVG-etiketter, avatarens försöks-/rättposer, otillåtna lägen och återställning godkända.
+
+### JAFLA-V2-BEGREPP-001 – begrepp hänvisar till bild utanför lektionen
+- 2026-12-22, P2, Newtons andra lag. Begreppet System och omgivning pekade på bild 11 trots att lektionsserien har tio bilder. Kopplingen ändrad till bild 8, Välj system innan du räknar. Begreppsmenyn visar åter sju relevanta begrepp; webbläsarkontroll av menyn godkänd.
+
+### JAFLA-V2-REAKTION-004 – äldre paneler saknar uppmuntran
+- 2026-12-22, P2, #618 d634739. De sju inbäddade panelerna har tre poser. Vid försök och rätt svar i egen träning står avataren kvar i samma läge. Kopplat elevens försök till uppmuntran och rätt svar till tre varierande positiva miner/tecken. Testet kräver pose 5 vid försök och pose 3, 4 eller 6 efter rätt svar. Faktiskt mobiltryck/musklick och rätt återkoppling provat i kärnreaktioner; samtliga sju panelers fulla browsermatris körs efter PR-uppdateringen.
+
+### JAFLA-V2-FIGUR-005 – jämförelse visar fel förklaring
+- 2026-12-22, P2, #618 d634739. Kärnreaktioner bild 4 och Rätvinkliga trianglar bild 2 byter enbart SVG och hoppar till slutsteget. Eleven kan då se beta plus ihop med texten för beta minus. Specialtriangelns vänstra spets ligger utanför bilden och flera kvoter saknar räkneled i figuren. Samordnade figur, steg och text, förtydligade beräkningarna och gjorde reglagebyte/reset till en sammanhållen förklaring. Chromium/WebKit vid 390 px godkände samtliga fem figurlektioner och begreppssökningar.
+
+### JAFLA-V3-AVATAR-003 – avbrutet prov av elevens återkoppling
+- 2026-12-22, P2, PR #618. I jafla/vecka3/check-integrated.mjs på cdb8667 bröts en sträng mitt i kontrollen av avatarens bild. En dubblerad avslutning låg kvar på d634739. Båda motorerna stoppades före integrationsprovet.
+- Rättat i provet för Strålning möter materia, bild 1. Övningen öppnar. Chromium och WebKit verifierar startpose, uppmuntran vid fel försök och alla tre korrekta poser. 87 lektionsbilder, åtta hjälplägen och återställning passerade integrationskontrollen.
+
 ### FY2-004-201 – Fotoelektrisk effekt: avrundning döljer tröskelvillkoret
 - Upptäckt 2026-12-17, bild 7, modellkod blob `124244c778047a811077ba2cb1af58c6fe892a57`, PR #536. P2. Vid 621 nm visades den motsägande avrundade jämförelsen 2,00 eV < 2,0 eV trots att modellen ger 1,9968 eV. Vid 619 nm doldes den positiva rörelseenergin. Rättelse: tre decimaler nära tröskeln, explicit likhetsfall 620 nm, befintlig figur och modell bevarade. Modellkoden har körts för samtliga 451 heltalsvärden med simulerad DOM; nya faktiska webbläsarkontroller för 619–621 nm tillagda. Status: Åtgärdad (rendering, webbläsare och livekontroll återstår).
 
@@ -351,3 +370,35 @@ Lokal kontroll av FY2-003-IND-22. Chrome passerade 672 kontroller av fysik och g
 18aed19, fy2/kapitel-3/induktion/index.html, huvudbilder 3–4, 6–7, 9–11 och 13. Vid genomgången saknades bland annat en bild av bromskrafterna och gemensam intervallmarkering. Begreppssvaren i Jaflas lokala guide gav enbart text. Visa orsak och följd stegvis i lektionen och återanvänd de granskade figurerna i svaren.
 - Rättat i sol/induktion-figurer. Första körningen avslöjade även en ogiltig dokumentreferens när panelen importerade SVG. Korrigerad till svarsrutans ägardokument. Tidsaxlarnas marginaler gjordes lika.
 - Verifierad och stängd lokalt. induktion-figurer.cjs godkänd i 390, 768, 1280 och 1440 px. 672 kontroller i deep-review-fy2-28.cjs godkända. Pages-kontroll överlämnas till Luna.
+
+### V2-2027-FIG-001 · 2026-12-22 · P2
+Fem lektioner på vecka 2, bas ef79c56. Stegvisa undervisningsfigurer saknades i delar av resonemangen, och endast ett startbegrepp per lektionsspecifik Jafla-panel var tillgängligt för förslag. Åtgärdat med gemensam figurkälla, 29 begrepp och frivilligt bildbyte. Testat i Chrome/WebKit på fyra bredder. Pekarklick efter panelens höjdanpassning verifierat i Chrome på mobil. Originalunderlag och full manuell omgranskning kvarstår enligt granskning/vecka2-figurer.md. Status Åtgärdad, publiceringskontroll återstår.
+
+
+### FY1-009-JAFLA-003 – Ofullständiga svar i kärnstabilitet
+- Upptäckt 2026-12-16 via lärarens skärmbild av Jafla, bild 2. Slutsvar i tolv övningsinstanser slutade med en lös etikett i stället för en fullständig ämnesförklaring.
+- Källfil i PR #618: `fy1/kapitel-9/karnreaktioner/jafla-panel.html`, blob `473d4e800de4956124f49f9c0a806985f075b766`.
+- Rättelsen ingår i PR #618: alla tolv instanser av de fyra frågetyperna har fullständiga, motiverade avslut. Samma PR:s `.github/qa/jafla-karnreaktioner.cjs` innehåller riktad regression för de fyra svaren.
+- Status: rättad i PR-grenen; full CI, käll- och bildgranskning samt sampublicering återstår. Ingen AI-attest har förnyats.
+
+
+
+### V2-2027-FIG-002 · 2026-12-22 · P2 · Rättad, browser-omtest återstår
+- Jafla startade inte på Ma3c rätvinkliga trianglar efter att sidans arccos-rader fått en läsbarhetsklass och visualisering.js fått en CSS-regel. Två fail-closed kontrollsummor i jafla.js var gamla: den för sidans HTML och den separata Git-blobben för visualisering.js.
+- Belägg: PR #618, run 51124249262, Chromium 390 px, timeout när #jafla-launch väntades. Rättelse: sidans SHA uppdaterades i dc73c357; visualiseringens SHA uppdaterades i 30c55b5. Exakta källhashar dokumenteras i versionsbunden granskningspost.
+- Omtest för aktuell PR-revision ligger i Jafla 1.5 och triangellektionens browser-QA. Status stängs efter att båda motorerna passerat.
+
+### JAFLA-CSP-001 · 2026-12-22 · P2 · Rättad, browser-omtest återstår
+- Jafla-panelens inline style-block blockerades av dess egen CSP, style-src 'self', och gav konsolfel.
+- Belägg: samma fel på main i Actions-run 51054554836/job 157634912482 och i PR #618-run 51125104729. Rättelse i f8c6519: de befintliga CSS-deklarationerna flyttade till samma-origin panel.css och panel.html länkar den filen. Inga frågor eller svar ändrades. Delade granskningsposter binder båda filerna.
+- Aktuell Fy2- och Jafla-browser-QA måste passera innan status stängs.
+
+### JAFLA-SMOKE-001 · 2026-12-22 · P3 · Rättad, browser-omtest återstår
+- Rökprovet klassade ett korrekt begreppssvar som fel när guiden visade den befintliga knappen ”Visa i lektionen”. Testet klickade inte vidare till den redan erbjudna bildkopplingen.
+- Belägg: Jafla local question guide-run 51114294749. Testet uppdaterades i ebfc6d7 för att känna igen och klicka på knappen innan det kontrollerar målbilden. Produktionskod och svarspolicy ändrades inte av denna rättelse.
+- Aktuell Chromium/WebKit-körning 51126603740 ska passera innan status stängs.
+
+### V2-2027-FIG-003 · 2026-12-22 · P2 · Rättad, browser-omtest återstår
+- Jafla startade inte i Fy1 9.4 Kärnreaktioner. Den fail-closed kontrollen i `jafla.js` väntade på lektionsdatans äldre fingerprint `14cb3b42`; den nuvarande lektionsdatan, inklusive avgränsade MathML-rättelser och den interaktiva betamodellen, ger `607259ad`.
+- Rättat genom att binda startkontrollen till den aktuella datan. Ingen lektionsfråga, uträkning, förklaring eller facit ändrades och detta skapar ingen ny innehållsattest.
+- Belägg: Jafla 1.5-run 51124934141, Chromium 768 px, timeout när `#jafla-launch` väntades. Ny Chromium/WebKit-körning på aktuell PR-revision krävs innan fyndet stängs.

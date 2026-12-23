@@ -195,7 +195,7 @@ window.addEventListener('message',e=>{
  }
  if(e.data?.type==='j15-view-slide'){current()?.scrollIntoView({block:'start',behavior:'instant'})}
 });
-const watchedDocuments=new WeakSet();function watchFrame(child){try{const frameURL=new URL(child.getAttribute('src')||child.src,location.href);if(localFile?frameURL.protocol!=='file:':frameURL.origin!==location.origin)return;const doc=child.contentDocument;if(!doc||watchedDocuments.has(doc))return;watchedDocuments.add(doc);for(const event of ['input','change','click'])doc.addEventListener(event,()=>{if(!dialog.hidden&&figureRequest)setTimeout(snapshot,30)},true)}catch{}}
+const watchedDocuments=new WeakSet();function watchFrame(child){try{const frameURL=new URL(child.getAttribute('src')||child.src,location.href);if(localFile?frameURL.protocol!=='file:':frameURL.origin!==location.origin)return;const childOrigin=child.contentWindow.location.origin;if(localFile?childOrigin!=='null'&&childOrigin!==location.origin:childOrigin!==location.origin)return;const doc=child.contentDocument;if(!doc||watchedDocuments.has(doc))return;watchedDocuments.add(doc);for(const event of ['input','change','click'])doc.addEventListener(event,()=>{if(!dialog.hidden&&figureRequest)setTimeout(snapshot,30)},true)}catch{}}
 for(const child of document.querySelectorAll('.slide iframe')){watchFrame(child);child.addEventListener('load',()=>watchFrame(child))}
 for(const event of ['input','change','click'])document.addEventListener(event,()=>{if(!dialog.hidden&&figureRequest)setTimeout(snapshot,30)},true);
 new MutationObserver(sync).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','aria-hidden']});
