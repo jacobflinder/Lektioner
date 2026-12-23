@@ -1985,6 +1985,11 @@
       "sourceDigest": "88c7f5c807a16ecf9318026f6f01388e90a9d8fefa3a40407095b2f425ae06f9",
       "note": "Enbart testets exakta resurstillåtelselista. Jaflas launcher.js med explicit data-markör och samma-origins launcher.css tillåts endast för induktionslektionen. Exakt två Jafla-resurser krävs. Kontroll av alla andra resurser, inbäddade skript, fokusläge, geometri och interaktioner bevarad. Inga elevresurser ändras av QA-filen.\nRegressionsprov utanför elevkoden. Uppdaterad kontroll av lärarens handregel; ingen ändring av ämneskrav eller elevmaterial från testfilen.\nSammanfogning: fyra exakt namngivna lokala resurser på induktion, inga andra; separat öppning av båda panelerna, endast en öppen i taget, bibehållen sandbox för fördjupning. Ny browserkontroll krävs.\nProv av båda visningslägena för induktion.\n2026-12-23: Källpinnen uppdaterad till aktuell testfil. Kontrollen är fortsatt en browser smoke-test för uttryckligen tillåtna lokala Jafla-resurser; den ändrar inget elevmaterial.\n2026-12-23: Tillåt endast den befintliga same-origin-kursstilmallen `../gemensamt/lektion.css` utöver de redan namngivna resurserna. Testet avvisar fortsatt övriga externa skript och stilmallar; inga elevsidor ändras.\n2026-12-23: Exakta same-origin HT/Jafla-stödfiler tillåts endast för de tre lektioner där bryggan laddas dynamiskt.\n2026-12-23: Browser smoke-testen väntar nu på DOMContentLoaded i stället för nätverks-idle innan den testar lektionsbilderna. Kontrollerna av sidantal, navigation, figurer och resurser är oförändrade; sena nätverksanrop ger inte längre en falsk timeout."
     },
+    "fy2/kapitel-3/qa/deep-review-fy2-27.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "d0a6a5223647faeb0fc18dce0dd751b0b6323ae27ad4035b1db3d2791b75a967",
+      "note": "Browser QA only; no lesson content changed.\n2026-12-23: Replaces a network-idle wait that timed out with DOMContentLoaded and a visible lesson-navigation readiness check."
+    },
     "fy2/kapitel-3/qa/deep-review-fy2-28.cjs": {
       "kind": "technical-only",
       "sourceDigest": "291cc5d3985ef87e035fc927426f5aeb58b546892d3d823c1f934fd6d493263e",
@@ -2841,6 +2846,11 @@
       "sourceDigest": "c947bd9aa0176323b7c0e12141c35e53066eca18cf795838754f2e0fa7ee21e2",
       "kind": "technical-only",
       "note": "Testkod utanför elevlektionen. Mäter varje öppnat steg, undantar endast avsiktligt dolda lösningsled och skalkvot, öppnar och kontrollerar skalkvoten vid 1, 2 och 3. Inga ämnesändringar i övriga lektioner. 2026-12-22: Selector for the side-label check now selects the SVG containing the side label, because the updated lesson includes multiple explanatory SVGs. No lesson or pedagogical assertions weakened; full chapter test passes."
+    },
+    "jafla/vecka4/check-spring-live-source.mjs": {
+      "kind": "technical-only",
+      "sourceDigest": "11808cfe860b7604cf7941280fa3cefc9b91f1d672a3c67e441ed99bdab5a070",
+      "note": "Teknisk Browser-QA. Mäter att startfrågan och Jafla-knappen ryms i viewporten på fyra bredder och kontrollerar Jafla-beteenden, även för Ma4-bilder som växlas med hidden. Ingen ändring av elevinnehåll."
     }
   },
   "exclusions": {

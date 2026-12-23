@@ -23,7 +23,7 @@ try{
   if(!customPanel)await page.waitForFunction(()=>{const b=document.querySelector('button[data-jafla-source-help]');return b&&!b.disabled&&!document.querySelector('[data-jafla-source-status]')},null,{timeout:12000});
   for(const width of [390,768,1280,1920]){
    await page.setViewportSize({width,height:width===1920?1080:900});
-   const rects=await page.evaluate(()=>{const card=document.querySelector('.lesson-start-bridge, .slide.active [data-start-question]'),button=document.querySelector('button[data-jafla-source-help],#jafla-launch');const rect=e=>{if(!e)return null;const r=e.getBoundingClientRect();return{left:r.left,right:r.right,width:r.width}};return{viewport:innerWidth,card:rect(card),button:rect(button)}});
+   const rects=await page.evaluate(()=>{const card=[...document.querySelectorAll('.lesson-start-bridge, .slide [data-start-question]')].find(e=>e.getClientRects().length&&!e.closest('[hidden]')),button=document.querySelector('button[data-jafla-source-help],#jafla-launch');const rect=e=>{if(!e)return null;const r=e.getBoundingClientRect();return{left:r.left,right:r.right,width:r.width}};return{viewport:innerWidth,card:rect(card),button:rect(button)}});
    assert.ok(rects.card&&rects.card.left>=-2&&rects.card.right<=width+2,'Start question clips '+path+' at '+width+'px '+JSON.stringify(rects));
    assert.ok(rects.button&&rects.button.left>=-2&&rects.button.right<=width+2,'Jafla button clips '+path+' at '+width+'px '+JSON.stringify(rects));
   }
