@@ -159,6 +159,7 @@ function coords(d){return [...d.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map(m=>[
      }
      await page.locator('[data-price="100"]').click();await page.locator('#ticket-check').click();
      ok((await page.locator('#ticket-feedback').innerText()).includes('Rätt'),'correct price feedback');
+     await page.locator('#ticket-feedback math').waitFor({state:'attached'});
      ok(await page.locator('#ticket-feedback math').count()===1,'semantic dynamic derivative feedback');
     }
     if(n===7){

@@ -2730,8 +2730,8 @@
     },
     "mato1c/kapitel-3/qa/figure-interaction-extrema-model-v23.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "bf88d928a07bcc0c1acdc6e7dbf380404c7df9b4dacac9526183941732c3f43c",
-      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+      "sourceDigest": "e59bd1e2dd654b1f8fd02724d0042fa0c401b703a753cd14f56115f95c59facf",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller.\n2026-12-23: Väntar på MathML i återkopplingen efter att eleven lämnat sitt svar."
     },
     "mato1c/kapitel-3/qa/figure-interaction-global-extrema-v23.cjs": {
       "kind": "technical-only",
