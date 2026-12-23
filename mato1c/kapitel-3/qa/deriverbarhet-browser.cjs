@@ -11,9 +11,9 @@ fs.mkdirSync(out,{recursive:true});
  async function ok(condition,reason){assert.ok(condition,reason);n++}
  async function go(k){await page.selectOption('#jump',String(k-1));await ok(await page.locator('.slide.active').count()===1,'Ett aktivt avsnitt '+k)}
  try{
-  await page.goto(base+'/mato1c/kapitel-3/',{waitUntil:'networkidle'});
+  await page.goto(base+'/mato1c/kapitel-3/',{waitUntil:'domcontentloaded'});
   await ok(await page.locator('a[href="deriverbarhet/"]').count()===1,'Lektionslänk i index');
-  await page.goto(url,{waitUntil:'networkidle'});
+  await page.goto(url,{waitUntil:'domcontentloaded'});
   await ok(await page.locator('.slide').count()===12,'12 avsnitt');
   await ok(await page.locator('#start').isVisible(),'Tre startgrafer');
   await ok(await page.locator('#start-a path').count()===1,'Mjuk parabel');

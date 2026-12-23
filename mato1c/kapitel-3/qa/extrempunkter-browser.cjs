@@ -15,9 +15,9 @@ fs.mkdirSync(out,{recursive:true});
  async function ok(yes,message){assert.ok(yes,message);checks.push(message)}
  async function step(n){await page.selectOption('#jump',String(n-1));await ok(await page.locator('.slide.active').count()===1,'Enbart ett aktivt steg '+n)}
  try{
-  await page.goto(root+'/mato1c/kapitel-3/',{waitUntil:'networkidle'});
+  await page.goto(root+'/mato1c/kapitel-3/',{waitUntil:'domcontentloaded'});
   await ok(await page.locator('a[href="extrempunkter-och-terrasspunkter/"]').count()===1,'Kapitelöversikten länkar nya lektionen');
-  await page.goto(base,{waitUntil:'networkidle'});
+  await page.goto(base,{waitUntil:'domcontentloaded'});
   await ok(await page.locator('.slide').count()===9,'Nio lektionssteg');
   await ok(await page.locator('#start').isVisible(),'Starten är först');
   await ok(await page.locator('#graph-a path').count()>0&&await page.locator('#graph-b path').count()>0&&await page.locator('#graph-c path').count()>0,'Alla tre graferna ritade');

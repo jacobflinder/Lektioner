@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
       const page = await browser.newPage({viewport:{width,height}, deviceScaleFactor:1});
       const errors=[];
       page.on('pageerror', err => errors.push(err.message));
-      await page.goto('http://127.0.0.1:8123/mato1c/kapitel-3/integralberakning-med-primitiv-funktion/', {waitUntil:'networkidle'});
+      await page.goto('http://127.0.0.1:8123/mato1c/kapitel-3/integralberakning-med-primitiv-funktion/', {waitUntil:'domcontentloaded'});
       await page.locator('#next').click();
       assert.equal(await page.locator('section.slide.active').getAttribute('data-title'),'Fundamentalsatsen');
       const math=page.locator('#fundamental-step-notation');

@@ -23,7 +23,7 @@ const widths=[[390,844],[768,900],[1280,800],[1920,1080]];
   return [+points[130][1],+points[130][2]];
  };
  try{
-  await page.goto(url,{waitUntil:'networkidle'});
+  await page.goto(url,{waitUntil:'domcontentloaded'});
   check(await page.locator('.slide').count()===12,'Twelve steps with all original math and two optional extensions');
   check(await page.locator('math').count()>=50,'Semantic equations and inline expressions rendered');
   check(await page.locator('[data-formula] math[display="block"]').count()>=45,'All displayed formulas semantic');

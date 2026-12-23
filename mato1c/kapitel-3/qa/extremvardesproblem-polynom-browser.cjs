@@ -14,9 +14,9 @@ const out='mato1c-qa-screenshots';fs.mkdirSync(out,{recursive:true});
  const ok=async(x,label)=>{assert.ok(x,label);n++};
  const step=async(k)=>{await page.selectOption('#jump',String(k-1));await ok(await page.locator('.slide.active').count()===1,'En aktiv slide '+k)};
  try{
-  await page.goto(root+'/mato1c/kapitel-3/',{waitUntil:'networkidle'});
+  await page.goto(root+'/mato1c/kapitel-3/',{waitUntil:'domcontentloaded'});
   await ok(await page.locator('a[href="extremvardesproblem-polynomfunktioner/"]').count()===1,'Kapitelindex länkar lektion 7');
-  await page.goto(url,{waitUntil:'networkidle'});
+  await page.goto(url,{waitUntil:'domcontentloaded'});
   await ok(await page.locator('.slide').count()===10,'Tio lektionssteg');
   await ok(await page.locator('#start').isVisible(),'Lektion startar med modellfråga');
   await ok(!await page.locator('#start-answer').isVisible(),'Startens facit dolt');

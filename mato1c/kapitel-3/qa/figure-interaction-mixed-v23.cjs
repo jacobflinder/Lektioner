@@ -106,7 +106,7 @@ const slides=['start','goal','water','water-feedback','robot','robot-feedback','
    ok(h(x)>=-1,'quadratic global minimum '+j);
   }
   for(const [w,height] of sizes){
-   await page.setViewportSize({width:w,height});await page.goto(url,{waitUntil:'networkidle'});
+   await page.setViewportSize({width:w,height});await page.goto(url,{waitUntil:'domcontentloaded'});
    same(await page.locator('.slide').count(),11,'all original slides');
    ok(await page.locator('.slide math').count()>105,'semantic MathML retained');
    same(await page.locator('html').getAttribute('data-mixed-problems-math'),'ready','MathML initialization');

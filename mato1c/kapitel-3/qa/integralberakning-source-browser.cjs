@@ -26,7 +26,7 @@ const viewports=[[390,844],[768,900],[1280,800],[1920,1080]];
     yes(result.page<=2,tag+' no horizontal document overflow '+label+': '+JSON.stringify(result));
     yes(result.equations.length===0,tag+' full equations visible without internal horizontal scroll '+label+': '+JSON.stringify(result.equations));
    };
-   await page.goto(url,{waitUntil:'networkidle'});
+   await page.goto(url,{waitUntil:'domcontentloaded'});
    yes(await page.locator('section.slide').count()===9,tag+' nine lesson sections');
    yes(await page.locator('[data-lesson-goals] > li').count()===3,tag+' exactly three objectives');
    for(let n=1;n<=9;n++){await go(n);await overflow('slide '+n)}

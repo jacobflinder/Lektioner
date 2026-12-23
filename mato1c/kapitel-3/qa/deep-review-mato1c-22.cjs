@@ -37,7 +37,7 @@ const arr=await page.locator(sel+' circle').last().evaluate(e=>[Number(e.getAttr
 ok(eq(arr[0],x,1e-6)&&eq(arr[1],y,1e-6),'real SVG geometry '+sel+' '+arr+' expected '+x+'/'+y);
 };
 try{
-await page.goto(url,{waitUntil:'networkidle'});
+await page.goto(url,{waitUntil:'domcontentloaded'});
 ok(await page.locator('.slide').count()===11,'eleven slides');
 ok(await page.evaluate(()=>document.documentElement.dataset.mixedProblemsMath)==='ready','math polish initialized');
 ok(await page.locator('.slide .mathline math').count()>=95,'semantic MathML display coverage');

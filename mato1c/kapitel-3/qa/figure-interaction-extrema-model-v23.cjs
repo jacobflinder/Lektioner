@@ -118,7 +118,7 @@ function coords(d){return [...d.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map(m=>[
   for(let t=0;t<=4;t+=.025)ok(H(t)<=45+1e-8,'rocket valid time '+t);
   for(let x=0;x<=6;x+=.025)ok(V(x)<=4+1e-8,'profit valid domain '+x);
   for(const [w,h] of views){
-   await page.setViewportSize({width:w,height:h});await page.goto(url,{waitUntil:'networkidle'});
+   await page.setViewportSize({width:w,height:h});await page.goto(url,{waitUntil:'domcontentloaded'});
    eq(await page.locator('.slide').count(),10,'ten original slides');
    ok(await page.locator('.slide math').count()>=85,'all semantic mathematical source equations');
    for(let n=1;n<=10;n++){

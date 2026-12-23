@@ -2637,6 +2637,186 @@
       "kind": "technical-only",
       "sourceDigest": "4a324844007a8007916d11f896a2859c9883b4a6c68569c3ed63adb01ca4b54d",
       "note": "Browser-QA väntar på lektionens MathML-initiering efter DOM-inläsning i stället för att kräva networkidle. Matematik och elevmaterial ändras inte."
+    },
+    "mato1c/kapitel-3/qa/andraderivatan-browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "ed3e6b03c46d722b7719adb97c478d626b9c7e4a313f214208a2ca765721bc97",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/andraderivatans-roll-browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "194d6bd93afa2b176ea17cbbc035c1b8a245cc225f341dcd268df9b893073b53",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/blandade-problem-browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "7a26d26c0a52cb0367aa09bfbe174cb26d0327ba1a53351dc944143a64fdd710",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/browser-smoke.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "bd37218f02b0e666d065840a0f903c36875a7bfc7d550f066575ec25a0280778",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/deep-review-mato1c-16.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "90ac22732c4ee8af02122842de11761a7a959efe3bcd8891c7b48b453ed16d77",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/deep-review-mato1c-17.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "23215030a4274be914435b53a6b5d2d5116f7cab3c5d212a5c5b94b368b3fc6b",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/deep-review-mato1c-18.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "71a7ee13087b6174412b2b929bb07ee7c6345565c730b4049d088f49d0b6b881",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/deep-review-mato1c-19.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "a392b380236512a9a0a6abbc1143bc8e2b8e7ec73d67436aebee941b83a7f17b",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/deep-review-mato1c-20.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "592e9b9195242b2259d4164412661d3e44d59a3c1c024ac0816cf455892bd3af",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/deep-review-mato1c-21.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "ccc0d5bd09981de0ec18f0fbf2bea6e69e6c88456dff9b6a2a6b090db5f03afb",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/deep-review-mato1c-22.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "c56929192d2f88aa51a5991eff703e430417f58b86f788f35c988bd234a8158e",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/deep-review-mato1c-23.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "faf6beb6de8be5968d3dd434a07352a1d282652f2823185c664215f7145fbc0d",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/deep-review-mato1c-24.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "f8bfee17d46297f7536e5ca31f6956277755ef4c0acf9ec6c5deac6e94922202",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/deep-review-mato1c-25.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "97e16ec42b318c4d1a346592b3f21173e161ac4eeacc4b0194555edd10f238d0",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/deriverbarhet-browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "873fefa939698740172edf64981e3abc723a458ea8f9964ae93be9d625345a3d",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/extrempunkter-browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "6508a8b67a4fecece70bfefd7d9a871df811a9c706d0cca951b0a2fe5969c9a0",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/extremvardesproblem-polynom-browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "6554e299d8d618f616d07c0028edac31012a1bb6cf0dbbd036b7ee18bceca2a2",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/figure-interaction-derivative-graphs-v23.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "aac90df46291fdf827bb0df35b626c165264007a407bb7a539834528d65a69d2",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/figure-interaction-extrema-model-v23.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "bf88d928a07bcc0c1acdc6e7dbf380404c7df9b4dacac9526183941732c3f43c",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/figure-interaction-global-extrema-v23.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "a2bbd8fbd776bfd6d69c6ee653c4942cc7298d4eab944f7ce417bb702039cec0",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/figure-interaction-graph-role-v23.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "d83e6be03144c4a8c71359da2dc5251063c168a29cff4ef7448f2e10c76c5165",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/figure-interaction-growing-v23.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "073d00b226eacd7be7d5b983d2af22a5edb3cdb8b07a45dfbd8611f11d647b7f",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/figure-interaction-mixed-v23.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "531668d18e4c9abe3cfa7ba18abfc49164d004d3c8b229c3906e9a01f53fb346",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/figure-interaction-modeling-v23.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "79e92f3bab39ba1c8bf764bc77dab951f0ecceebafbba500f18759ddfdfd523c",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/figure-interaction-second-derivative-v23.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "12e2e3cca2109e4d38029f5aef08b84cd94bf7aa8a477506266a4956b22a0c92",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/funktionens-graf-browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "163ed8356e5f34ad960d3f1ce4d02a57e72d610e76dc4a5c35da90ae769be99e",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/integralberakning-notation-browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "d1af15d5e26a9568c20d4bcc88a98de3f236f6fefcfb6b00a200d873005b053a",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/integralberakning-source-browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "39bdefac2e76a4c83d2ceab6e631354fe2182fe7eda039f32dd0a1e22eba638a",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/integraler-area-v23-browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "5dd8e15d708c52d1d8afaa194c7c8ed06b5ba548e5423d1055e8610253868585",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/math-typography-browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "4dedfb2473a2dc7483d1007474f6e6baaf2ece5d32d99aeaf44d681d075163ad",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/math-typography-deep-browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "e606d6a056b0a24be243257af305b44f4fbef2af5bb3e97e475077222cb748c2",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/modellering-fler-extremvardesproblem-browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "791498e68e5cec2835123932c50a3ab97b1e357ca53d7d7e2f7959eab4ec82d6",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/primitiva-funktioner-browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "56d61e000abe7d77a6f3f7e15fe54d72d30cdd6b99b810e0df2d2ac88fc63291",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/primitiva-funktioner-v23-browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "58efd66b0f2b34eee37851b2cb6895a0ddc494c8be1596e29dd921e477653c15",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/primitiva-villkor-v23-browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "b3a7a910d646da403c60eb721e1574405f90fc418fc784f5218a4fff821daa4b",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+    },
+    "mato1c/kapitel-3/qa/storsta-minsta-browser.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "5ffbe35a4385f2fd0874bda9549a40803e966e533b77df7e3ffc249a2f11cede",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
     }
   },
   "exclusions": {

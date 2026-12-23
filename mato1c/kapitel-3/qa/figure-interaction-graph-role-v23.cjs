@@ -87,7 +87,7 @@ const models={f:{f:x=>x*x,d:x=>2*x},g:{f:x=>-x*x,d:x=>-2*x},c:{f:x=>x*x*x-3*x+2,
   ok(fpp.includes('= '+(6*x).toFixed(2).replace('.',',').replace('-','−')),'correct second derivative MathML '+view+' '+x);
  };
  try{
-  const response=await page.goto(URL,{waitUntil:'networkidle'});
+  const response=await page.goto(URL,{waitUntil:'domcontentloaded'});
   ok(response.status()===200,'lesson loads');
   ok(await page.locator('.slide').count()===12,'all twelve teaching sections');
   ok(await page.locator('.slide[data-optional="true"]').count()===2,'both optional extension sections');

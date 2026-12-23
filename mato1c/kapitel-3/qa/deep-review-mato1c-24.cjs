@@ -45,7 +45,7 @@ const dot=await page.locator('#tangent-graph g[clip-path] circle').last().evalua
 ok(close(dot[0],X(x))&&close(dot[1],Y(f(x))),'true tangent contact at curve x='+x);
 };
 try{
-await page.goto(url,{waitUntil:'networkidle'});
+await page.goto(url,{waitUntil:'domcontentloaded'});
 ok(await page.locator('.slide').count()===10,'exact ten lesson slides');
 ok(await page.evaluate(()=>document.documentElement.dataset.growingMath)==='ready','semantic MathML initialization '+errors.join('; '));
 ok(await page.locator('.slide math').count()>=60,'at least 60 semantic local MathML expressions');

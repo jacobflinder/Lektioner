@@ -16,9 +16,9 @@ fs.mkdirSync(out,{recursive:true});
  async function ok(condition,message){assert.ok(condition,message);checks++}
  async function go(n){await page.selectOption('#jump',String(n-1));await ok(await page.locator('.slide.active').count()===1,'Ett aktivt steg '+n)}
  try{
-  await page.goto(root+'/mato1c/kapitel-3/',{waitUntil:'networkidle'});
+  await page.goto(root+'/mato1c/kapitel-3/',{waitUntil:'domcontentloaded'});
   await ok(await page.locator('a[href="funktionens-graf-och-derivatornas-grafer/"]').count()===1,'Kapitelindex har lektion 5');
-  await page.goto(lesson,{waitUntil:'networkidle'});
+  await page.goto(lesson,{waitUntil:'domcontentloaded'});
   await ok(await page.locator('.slide').count()===8,'Åtta lektionssteg');
   await ok(await page.locator('#start').isVisible(),'Startuppgift först');
   await ok(!await page.locator('#start-answer').isVisible(),'Dolt facit på start');

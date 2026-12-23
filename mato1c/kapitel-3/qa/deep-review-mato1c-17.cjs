@@ -70,7 +70,7 @@ assert.ok(close(models.r[1](3),0)&&models.r[2](3)<0&&close(models.r[0](3),5),'Ex
   for(let i=0;i<n;i++)await group.locator('[data-seq-next]').click();
  };
  try{
-  const res=await page.goto(URL,{waitUntil:'networkidle',timeout:30000});
+  const res=await page.goto(URL,{waitUntil:'domcontentloaded',timeout:30000});
   assert.equal(res.status(),200);checks++;
   assert.equal(await page.locator('.slide').count(),12);checks++;
   assert.equal(await page.locator('.slide[data-optional="true"]').count(),2);checks++;

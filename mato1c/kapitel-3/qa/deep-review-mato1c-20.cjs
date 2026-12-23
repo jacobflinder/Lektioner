@@ -33,7 +33,7 @@ const near=(a,b,eps=1e-6)=>Math.abs(a-b)<eps;
   data.forEach(x=>ok(x.gap>=15.9,'16px separate mathematics '+container+' '+x.gap.toFixed(1)+' '+x.labels.join(' → ')));
  };
  try{
- await page.goto(url,{waitUntil:'networkidle'});
+ await page.goto(url,{waitUntil:'domcontentloaded'});
  ok(await page.locator('.slide').count()===10,'ten slides');
  ok(await page.evaluate(()=>document.documentElement.dataset.realWorldExtremaMath)==='ready','local math script initialized');
  ok(await page.locator('.slide math').count()>=85,'at least 85 semantic math nodes');

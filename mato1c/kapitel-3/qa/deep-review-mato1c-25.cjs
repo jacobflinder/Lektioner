@@ -53,7 +53,7 @@ const actual=async(key,x)=>{
  ok(eq(marker0[0],X(0))&&eq(marker0[1],Y(model.f(0))),'stationary circle correctly anchored '+key+'/'+x);
 };
 try{
-await page.goto(url,{waitUntil:'networkidle'});
+await page.goto(url,{waitUntil:'domcontentloaded'});
 ok(await page.locator('.slide').count()===9,'all nine slides exist');
 ok(await page.evaluate(()=>document.documentElement.dataset.extremaMath)==='ready','local MathML ready '+errors.join('; '));
 ok(await page.locator('.slide math').count()>=75,'semantic MathML coverage');

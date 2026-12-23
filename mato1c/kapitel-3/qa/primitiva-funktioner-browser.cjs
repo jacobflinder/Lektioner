@@ -16,9 +16,9 @@ fs.mkdirSync(evidence,{recursive:true});
  const ok=(condition,label)=>{assert.ok(condition,label);checks++};
  const go=async n=>{await page.selectOption('#jump',String(n-1));ok(await page.locator('.slide.active').count()===1,'Ett aktivt steg '+n)};
  try{
-  await page.goto(base+'/mato1c/kapitel-3/',{waitUntil:'networkidle'});
+  await page.goto(base+'/mato1c/kapitel-3/',{waitUntil:'domcontentloaded'});
   ok(await page.locator('a[href="primitiva-funktioner/"]').count()===1,'Länk från befintligt kapitelindex');
-  await page.goto(url,{waitUntil:'networkidle'});
+  await page.goto(url,{waitUntil:'domcontentloaded'});
   ok(await page.locator('.slide').count()===12,'12 fullständiga lektionssteg, två valbara');
   ok(await page.locator('.slide.active').count()===1,'Startfrågan synlig');
   ok(!await page.locator('#start-answer').isVisible(),'Startfacit fördröjt');
