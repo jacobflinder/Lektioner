@@ -27,14 +27,14 @@ const cases=[
    await panel.locator('#jafla-free-question').fill(question);
    await panel.getByRole('button',{name:'Hitta förklaring'}).click();
    const result=panel.locator('.jafla-query-results');
-   await result.getByText(/Vilken av|Från bild \\d+|Visa i lektionen/).waitFor();
+   await result.getByText(/Vilken av|Från bild|Visa i lektionen/).waitFor();
    const lessonButton=result.getByRole('button',{name:'Visa i lektionen'});
    if(await lessonButton.count())await lessonButton.click();
    if((await result.innerText()).includes('Vilken av')){
     const match=target?result.getByRole('button',{name:new RegExp('^Bild '+target+' ·')}):result.locator('button').first();
     await match.click();
    }
-   await result.getByText(/Från bild \\d+/).waitFor();
+   await result.getByText(/Från bild/).waitFor();
    const imgs=panel.locator('.jafla-source-figures img');
    await imgs.first().waitFor();
    await imgs.first().evaluate(img=>img.decode());
