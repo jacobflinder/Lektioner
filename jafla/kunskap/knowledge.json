@@ -5297,7 +5297,7 @@
         "enhetsanalys"
       ],
       "path": "fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js",
-      "blob": "e4a7ce6d107c1b5b98375a6c319cd6e5397b0ada",
+      "blob": "92df4688b1c13ca4f48639280fbdb5e7b22d82fd",
       "location": "Bild 5, Bild 6",
       "url": "fy1/kapitel-2/storheter-och-enheter/#bild-5",
       "body": "Planera: rita vid behov en figur, skriv givet och sökt, välj samband och uppskattningar. Genomför: skriv sambandet före insättning, låt enheterna följa med. Analysera: kontrollera enhet, storleksordning, noggrannhet och rimliga värdesiffror. Presentera: redovisa mellanled som någon annan kan följa och ett svar som besvarar frågan. Vid konstant hastighet ger s=v·t sträcka eftersom (m/s)·s=m. Division av hastighet med tid ger däremot m/s², inte en sträcka.",
@@ -18126,7 +18126,7 @@
       },
       {
         "path": "fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js",
-        "blob": "e4a7ce6d107c1b5b98375a6c319cd6e5397b0ada",
+        "blob": "92df4688b1c13ca4f48639280fbdb5e7b22d82fd",
         "cards": [
           {
             "id": "fy1-measurement-tools",
