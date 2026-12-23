@@ -1927,13 +1927,13 @@
     },
     "fy2/kapitel-3/qa/browser-smoke.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "5a60ad3fdb696ee3a9cdb5b0e3c9b880e4dc334445e025d5d2fe38f1ee8358ed",
-      "note": "Enbart testets exakta resurstillåtelselista. Jaflas launcher.js med explicit data-markör och samma-origins launcher.css tillåts endast för induktionslektionen. Exakt två Jafla-resurser krävs. Kontroll av alla andra resurser, inbäddade skript, fokusläge, geometri och interaktioner bevarad. Inga elevresurser ändras av QA-filen.\nRegressionsprov utanför elevkoden. Uppdaterad kontroll av lärarens handregel; ingen ändring av ämneskrav eller elevmaterial från testfilen.\nSammanfogning: fyra exakt namngivna lokala resurser på induktion, inga andra; separat öppning av båda panelerna, endast en öppen i taget, bibehållen sandbox för fördjupning. Ny browserkontroll krävs.\nProv av båda visningslägena för induktion.\n2026-12-23: Källpinnen uppdaterad till aktuell testfil. Kontrollen är fortsatt en browser smoke-test för uttryckligen tillåtna lokala Jafla-resurser; den ändrar inget elevmaterial.\n2026-12-23: Tillåt endast den befintliga same-origin-kursstilmallen `../gemensamt/lektion.css` utöver de redan namngivna resurserna. Testet avvisar fortsatt övriga externa skript och stilmallar; inga elevsidor ändras."
+      "sourceDigest": "831d115e2838e0b53403010d784deb723105e3ddb9032e838fafbf825f1ba956",
+      "note": "Enbart testets exakta resurstillåtelselista. Jaflas launcher.js med explicit data-markör och samma-origins launcher.css tillåts endast för induktionslektionen. Exakt två Jafla-resurser krävs. Kontroll av alla andra resurser, inbäddade skript, fokusläge, geometri och interaktioner bevarad. Inga elevresurser ändras av QA-filen.\nRegressionsprov utanför elevkoden. Uppdaterad kontroll av lärarens handregel; ingen ändring av ämneskrav eller elevmaterial från testfilen.\nSammanfogning: fyra exakt namngivna lokala resurser på induktion, inga andra; separat öppning av båda panelerna, endast en öppen i taget, bibehållen sandbox för fördjupning. Ny browserkontroll krävs.\nProv av båda visningslägena för induktion.\n2026-12-23: Källpinnen uppdaterad till aktuell testfil. Kontrollen är fortsatt en browser smoke-test för uttryckligen tillåtna lokala Jafla-resurser; den ändrar inget elevmaterial.\n2026-12-23: Tillåt endast den befintliga same-origin-kursstilmallen `../gemensamt/lektion.css` utöver de redan namngivna resurserna. Testet avvisar fortsatt övriga externa skript och stilmallar; inga elevsidor ändras.\n2026-12-23: Exakta same-origin HT/Jafla-stödfiler tillåts endast för de tre lektioner där bryggan laddas dynamiskt."
     },
     "gemensamt/fokuslage.js": {
       "kind": "technical-only",
-      "sourceDigest": "fc7db805170d4c089506ac2ffbdc4640d4bb1110c612c4f851acd88bf2f44156",
-      "note": "Teknisk ruttkoppling för att ladda rätt terminsbrygga och undvika dubbla Jafla-paneler. Lektionsfrågor och lärandestöd ligger i separata bryggfiler.\n2026-12-23: Enskilda offlineexporter tar nu bort den valfria startbryggan och online-Jafla från den sparade kopian, så lektionsinnehåll och modeller öppnas utan nätanslutning. Den publicerade sidan behåller funktionerna."
+      "sourceDigest": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64",
+      "note": "Teknisk ruttkoppling för att ladda rätt terminsbrygga och undvika dubbla Jafla-paneler. Lektionsfrågor och lärandestöd ligger i separata bryggfiler.\n2026-12-23: Enskilda offlineexporter tar nu bort den valfria startbryggan och online-Jafla från den sparade kopian, så lektionsinnehåll och modeller öppnas utan nätanslutning. Den publicerade sidan behåller funktionerna.\n2026-12-23: Offlineexportens borttagning av nätstödet hålls utanför Jafla-panelernas inbäddade fokusmotor."
     },
     "fy2/kapitel-2/harmoniska-svangningar-fortsattning/modell.js": {
       "sourceDigest": "bb77edd208eeb9f3f7ca0d92c579e8dcfe0d4c565056ca1e9127ecba771670d5",
@@ -2627,6 +2627,16 @@
       "kind": "technical-only",
       "sourceDigest": "e99bc4152e7cdb4f31f17acc4b23a58dcbed7a5d38a6b5c5380161e68363222a",
       "note": "2026-12-23: Browser-QA väntar på att MathML-renderingen markerar sidan redo innan de första geometriassertionerna körs. Ändringen hanterar testtiming och avlägsnar ett nätverksidle-beroende; elevkod och lektionsinnehåll är oförändrade."
+    },
+    "jafla/pedagogik/sync-jafla15.mjs": {
+      "kind": "technical-only",
+      "sourceDigest": "79004da5162e1056afa99248edc0e65fd344d75724d761c2cf446bc276d374fa",
+      "note": "Jafla-panelernas inbäddade fokusmotor utelämnar enbart offlineexportens externa resursstädning. Lektionernas innehåll och paneler lämnas oförändrade."
+    },
+    "mato1c/kapitel-3/qa/figure-interaction-deriverbarhet-v23.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "4a324844007a8007916d11f896a2859c9883b4a6c68569c3ed63adb01ca4b54d",
+      "note": "Browser-QA väntar på lektionens MathML-initiering efter DOM-inläsning i stället för att kräva networkidle. Matematik och elevmaterial ändras inte."
     }
   },
   "exclusions": {
