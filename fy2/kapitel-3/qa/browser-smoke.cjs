@@ -17,7 +17,7 @@ const sharedAssetLessons=new Set(['laddade-partiklar','jordens-magnetfalt','indu
     page.on('console',e=>{if(e.type()==='error')consoleErrors.push(e.text())});
     page.on('response',r=>{if(r.status()>=400&&r.url().includes('/fy2/kapitel-3/'))consoleErrors.push('HTTP '+r.status()+' '+r.url())});
     try{
-     const res=await page.goto(base+lesson+'/',{waitUntil:'networkidle',timeout:30000});
+     const res=await page.goto(base+lesson+'/',{waitUntil:'domcontentloaded',timeout:30000});
      check(!!res&&res.status()===200,label+' HTTP status');
      const n=await page.locator('.slide').count();
      check(n===expected,label+' slide count '+n+' expected '+expected);
