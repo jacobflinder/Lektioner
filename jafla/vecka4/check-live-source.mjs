@@ -42,8 +42,9 @@ try{
   if(await recall.count()){
    const recallSummary=recall.locator('summary');
    await recallSummary.click();
-   assert.ok(await recall.locator('[data-start-recall]').isVisible(),'Recall did not open for '+path);
+   assert.equal(await recall.evaluate(element=>element.open),true,'Recall did not open for '+path);
    await recallSummary.click();
+   assert.equal(await recall.evaluate(element=>element.open),false,'Recall did not close for '+path);
   }else{
    const recallButton=startSupport.locator('button[data-reveal][aria-controls]').first();
    const recallPanel=startSupport.locator('[data-start-recall]').first();
