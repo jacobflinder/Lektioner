@@ -2744,8 +2744,8 @@
     },
     "mato1c/kapitel-3/qa/figure-interaction-extrema-model-v23.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "e59bd1e2dd654b1f8fd02724d0042fa0c401b703a753cd14f56115f95c59facf",
-      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller.\n2026-12-23: Väntar på MathML i återkopplingen efter att eleven lämnat sitt svar."
+      "sourceDigest": "f0d125f26f3e7797ca1125703f967a3431102b29bf65245fa6f1df664f25113b",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller.\n2026-12-23: Väntar på MathML i återkopplingen efter att eleven lämnat sitt svar.\n2026-12-23: The feedback check now targets the exact accessible derivative MathML formula."
     },
     "mato1c/kapitel-3/qa/figure-interaction-extrema-v23.cjs": {
       "kind": "technical-only",

@@ -10,7 +10,7 @@ const errors=[];page.on('pageerror',error=>errors.push(error.stack||error.messag
 try{
  for(const path of paths){
   await page.goto(origin+'/'+path,{waitUntil:'domcontentloaded'});
-  const start=page.locator('.lesson-start-bridge, .slide.active [data-start-question]').first();
+  const start=page.locator('.lesson-start-bridge:visible, .slide:not([hidden]) [data-start-question]:visible').first();
   await start.waitFor({state:'visible',timeout:12000});
   assert.match(await start.textContent(),/Startfråga/u,'Missing start question '+path);
   const recall=start.locator('details').first();
