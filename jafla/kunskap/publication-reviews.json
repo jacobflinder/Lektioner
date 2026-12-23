@@ -2799,8 +2799,8 @@
     },
     "mato1c/kapitel-3/qa/integralberakning-source-browser.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "39bdefac2e76a4c83d2ceab6e631354fe2182fe7eda039f32dd0a1e22eba638a",
-      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
+      "sourceDigest": "787eff7957029cea948b88f8e57b41aa83db2cf3f8cc55f3497412becaa341d5",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller.\n2026-12-23: Wrong-order feedback QA now asserts the two semantic MathML values f(1)=7 and g(1)=2, rather than relying on serialized HTML formatting."
     },
     "mato1c/kapitel-3/qa/integraler-area-v23-browser.cjs": {
       "kind": "technical-only",
