@@ -39,9 +39,10 @@ const cases=[
    await imgs.first().waitFor();
    await imgs.first().evaluate(img=>img.decode());
    const snapshot=()=>imgs.evaluateAll(nodes=>nodes.map(img=>decodeURIComponent(img.src)).join('\n'));
-   const source=page.locator('.slide:visible svg').first();
+   const source=currentSlide.locator('svg').first();
    if(await source.count()){
-    const labels=await page.locator('.slide:visible svg foreignObject[data-del14-label]').evaluateAll(nodes=>nodes.filter(n=>n.getBoundingClientRect().width>0).map(n=>n.getAttribute('data-del14-label')));
+    const currentSlide=page.locator('.slide.active').first();
+    const labels=await currentSlide.locator('svg foreignObject[data-del14-label]').evaluateAll(nodes=>nodes.filter(n=>n.getBoundingClientRect().width>0).map(n=>n.getAttribute('data-del14-label')));
     let texts='';for(let attempt=0;attempt<160;attempt++){texts=await snapshot();if(labels.every(label=>texts.includes('data-del14-label="'+label+'"')))break;await page.waitForTimeout(25)}for(const label of labels)assert.ok(texts.includes('data-del14-label="'+label+'"'),'MathML label '+label);
     // Change the visible source after the initial response, without a click.
     await source.evaluate(svg=>{
