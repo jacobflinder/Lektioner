@@ -1932,8 +1932,8 @@
     },
     "gemensamt/fokuslage.js": {
       "kind": "technical-only",
-      "sourceDigest": "0eb160038fa31ab7e9736c8f17bfcf7573a062496ea055a438612d0915d587e6",
-      "note": "Teknisk ruttkoppling för att ladda rätt terminsbrygga och undvika dubbla Jafla-paneler. Lektionsfrågor och lärandestöd ligger i separata bryggfiler."
+      "sourceDigest": "1edb0fe9d1ad5ba608ebd8cbfe70da4dfe5ac601b91cc9c56d509193e6f5d79c",
+      "note": "Teknisk ruttkoppling för att ladda rätt terminsbrygga och undvika dubbla Jafla-paneler. Lektionsfrågor och lärandestöd ligger i separata bryggfiler.\n2026-12-23: Enskilda offlineexporter tar nu bort den valfria startbryggan och online-Jafla från den sparade kopian, så lektionsinnehåll och modeller öppnas utan nätanslutning. Den publicerade sidan behåller funktionerna."
     },
     "fy2/kapitel-2/harmoniska-svangningar-fortsattning/modell.js": {
       "sourceDigest": "bb77edd208eeb9f3f7ca0d92c579e8dcfe0d4c565056ca1e9127ecba771670d5",
