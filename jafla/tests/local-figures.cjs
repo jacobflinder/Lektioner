@@ -43,7 +43,18 @@ const cases=[
    const source=currentSlide.locator('svg').first();
    if(await source.count()){
     const labels=await currentSlide.locator('svg foreignObject[data-del14-label]').evaluateAll(nodes=>nodes.filter(n=>n.getBoundingClientRect().width>0).map(n=>n.getAttribute('data-del14-label')));
-    let texts='';for(let attempt=0;attempt<160;attempt++){texts=await snapshot();if(labels.every(label=>texts.includes('data-del14-label="'+label+'"')))break;await page.waitForTimeout(25)}for(const label of labels)assert.ok(texts.includes('data-del14-label="'+label+'"'),'MathML label '+label);
+    let copiedLabels=[];
+    for(let attempt=0;attempt<160;attempt++){
+     copiedLabels=await imgs.evaluateAll(nodes=>nodes.flatMap(img=>{
+      if(!img.src.startsWith('data:image/svg+xml'))return [];
+      const source=decodeURIComponent(img.src.slice(img.src.indexOf(',')+1));
+      const parsed=new DOMParser().parseFromString(source,'image/svg+xml');
+      return [...parsed.querySelectorAll('foreignObject')].map(node=>node.getAttribute('data-del14-label')||node.textContent.replace(/\\s+/g,' ').trim());
+     }));
+     if(labels.every(label=>copiedLabels.includes(label)))break;
+     await page.waitForTimeout(25);
+    }
+    for(const label of labels)assert.ok(copiedLabels.includes(label),'MathML label '+label);
     // Change the visible source after the initial response, without a click.
     await source.evaluate(svg=>{
      svg.dataset.snapshotProbe='updated-without-click';
