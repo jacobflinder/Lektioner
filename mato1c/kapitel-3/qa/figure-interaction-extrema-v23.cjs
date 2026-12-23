@@ -64,7 +64,7 @@ const close=(a,b,t=.01)=>Number.isFinite(a)&&Math.abs(a-b)<=t;
   ok(maths.length===2&&maths[0].includes('='+expectedDerivative)&&maths[1].includes('='+expectedFunction),'numeric model values rendered as real MathML '+label+' '+JSON.stringify(maths));
  };
  try{
-  const response=await page.goto(url,{waitUntil:'networkidle'});ok(response.status()===200,'lesson loads');
+  const response=await page.goto(url,{waitUntil:'domcontentloaded'});ok(response.status()===200,'lesson loads');await page.locator('html[data-extrema-math="ready"]').waitFor();
   ok(await page.locator('.slide').count()===9,'all nine slides preserved');
   ok(await page.locator('html').getAttribute('data-extrema-math')==='ready','math initialized');
   ok(await page.locator('#extrema-book-support math').count()===6,'six real MathML formulas in optional support');

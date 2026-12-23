@@ -179,7 +179,7 @@ const sharedAssetLessons=new Set(['laddade-partiklar','jordens-magnetfalt','indu
   check(rod1.result!==rod0.result&&rod1.result.includes('Samband'),'Induction: solved calculation does not update after length change');
   await induction.close();
   const earth=await browser.newPage();
-  await earth.goto(base+'jordens-magnetfalt/',{waitUntil:'networkidle'});
+  await earth.goto(base+'jordens-magnetfalt/',{waitUntil:'domcontentloaded'});
   await earth.locator('#jump').selectOption('5');
   await earth.locator('#earth-components-reveal').click();
   const earth0=await earth.locator('#earth-components-result').textContent();
