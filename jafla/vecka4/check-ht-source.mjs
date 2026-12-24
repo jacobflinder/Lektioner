@@ -25,6 +25,30 @@ try{
   for(const route of routes){
    await page.goto(origin+'/'+route.path+'/',{waitUntil:'domcontentloaded'});
    console.log('HT source route',width,route.path);
+   // Fy2 chapter 2 uses its own verified Jafla launcher and panel.
+   if(await page.locator('script[data-jafla-kapitel-2]').count()){
+    const launcher=page.locator('#j15-open');
+    await launcher.waitFor({state:'visible',timeout:30000});
+    try{
+     await page.waitForFunction(()=>{const b=document.querySelector('#j15-open'),s=document.querySelector('#j15-source-status');return b&&(!b.disabled||s&&!s.classList.contains('j15-checking'))},null,{timeout:90000});
+    }catch(error){console.error('Chapter 2 Jafla verification timeout',route.path);throw error}
+    assert.equal(await launcher.isDisabled(),false,'Chapter 2 Jafla verification failed for '+route.path);
+    assert.equal(await page.locator('#j15-source-status').count(),0,'Chapter 2 source status should clear after verification');
+    await launcher.click();
+    await page.locator('#j15-dialog:not([hidden]) iframe').waitFor({state:'visible'});
+    const panel=page.frameLocator('#j15-dialog>iframe');
+    await panel.locator('#context').filter({hasText:/Bild 1 ·/}).waitFor({state:'visible'});
+    const explain=panel.locator('[data-mode="explain"]');
+    assert.equal(await explain.isEnabled(),true,'Chapter 2 explanation should be available on the first image');
+    await explain.click();
+    await panel.locator('#message h2').filter({hasText:'Förklaring till bilden'}).waitFor({state:'visible'});
+    assert.ok((await panel.locator('#message').textContent()).trim().length>30,'Chapter 2 explanation should contain teaching content');
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Chapter 2 Jafla should fit viewport width '+width);
+    await panel.locator('#close').click();
+    assert.equal(await launcher.getAttribute('aria-expanded'),'false');
+    checks++;
+    continue;
+   }
    const localLauncher=page.locator('#jafla-launch');
    if(await localLauncher.count()){
     await localLauncher.waitFor({state:'visible',timeout:30000});
