@@ -2042,7 +2042,7 @@
     },
     "gemensamt/fokuslage.js": {
       "kind": "technical-only",
-      "sourceDigest": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64",
+      "sourceDigest": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978",
       "note": "Teknisk ruttkoppling för att ladda rätt terminsbrygga och undvika dubbla Jafla-paneler. Lektionsfrågor och lärandestöd ligger i separata bryggfiler.\n2026-12-23: Enskilda offlineexporter tar nu bort den valfria startbryggan och online-Jafla från den sparade kopian, så lektionsinnehåll och modeller öppnas utan nätanslutning. Den publicerade sidan behåller funktionerna.\n2026-12-23: Offlineexportens borttagning av nätstödet hålls utanför Jafla-panelernas inbäddade fokusmotor."
     },
     "gemensamt/lektionsfigurer-vecka2.js": {
