@@ -6694,7 +6694,7 @@
         "missvisning"
       ],
       "path": "fy2/kapitel-3/jordens-magnetfalt/index.html",
-      "blob": "0cfb3341ffa2bee365cea194cb5fe5fe8c34037e",
+      "blob": "ad5310c53f04563b8d34d9424aa038afb8cdcc99",
       "location": "Två vinklar i två plan",
       "url": "fy2/kapitel-3/jordens-magnetfalt/",
       "body": "Inklination i är lutning från horisontalplanet i vertikalt plan. Missvisning D är vinkeln mellan geografiskt norr och magnetiskt norr i horisontalplanet. Horisontell kompass följer B_h. Vid magnetiska poler B_h=0; ideal dipols magnetiska ekvator B_v=0.",
@@ -6712,7 +6712,7 @@
         "magnetfält"
       ],
       "path": "fy2/kapitel-3/jordens-magnetfalt/index.html",
-      "blob": "0cfb3341ffa2bee365cea194cb5fe5fe8c34037e",
+      "blob": "ad5310c53f04563b8d34d9424aa038afb8cdcc99",
       "location": "Arbeta med boken och avsluta",
       "url": "fy2/kapitel-3/jordens-magnetfalt/",
       "body": "Läs s. 167–170; uppgifter 351–357. Inför nästa 171–182.",
@@ -6729,7 +6729,7 @@
         "komponenter"
       ],
       "path": "fy2/kapitel-3/jordens-magnetfalt/index.html",
-      "blob": "0cfb3341ffa2bee365cea194cb5fe5fe8c34037e",
+      "blob": "ad5310c53f04563b8d34d9424aa038afb8cdcc99",
       "location": "Fältets komponenter",
       "url": "fy2/kapitel-3/jordens-magnetfalt/",
       "body": "B_h=B cos i, B_v=B sin i med tecken enligt valt koordinatsystem. B=42 μT, i=73° är källans övningsvärden, inte lokal mätning. B_h≈12,3 μT.",
@@ -6748,7 +6748,7 @@
         "jordfält"
       ],
       "path": "fy2/kapitel-3/jordens-magnetfalt/index.html",
-      "blob": "0cfb3341ffa2bee365cea194cb5fe5fe8c34037e",
+      "blob": "ad5310c53f04563b8d34d9424aa038afb8cdcc99",
       "location": "Från komponent till hela fältet",
       "url": "fy2/kapitel-3/jordens-magnetfalt/",
       "body": "För vinkelräta horisontella fält: B_h=B_sp/tan α, därefter B=B_h/cos i. Kontrollera att B≥B_h. Skilj α ovanifrån från i i vertikalplanet.",
