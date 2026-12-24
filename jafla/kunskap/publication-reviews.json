@@ -2886,7 +2886,7 @@
     },
     "fy2/kapitel-3/qa/deep-review-fy2-26.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "41f582e5e6249277e07712ffbc81b70736f516e04f45ed00bd1768e815be9433",
+      "sourceDigest": "61067b3184854355c872bec277d34bc0c7352f334c639b33426ec8b2b74bc0d0",
       "note": "\n2026-12-24: Webbläsarkontrollen har anpassats till den exakta Jafla-startaren eller till den aktuella lösningens egen sammanfattningsknapp. Lektionsinnehållet är oförändrat."
     },
     "ma4/kapitel-1/qa/forskjutna-kurvor.cjs": {
@@ -2933,6 +2933,11 @@
       "kind": "technical-only",
       "sourceDigest": "acd267da9eaea80404d0d82e07f6a1a685323b8bfe64a8fc8a71249bcb3408cf",
       "note": "Kontrollerar befintlig lektionsfunktion och hanterar lösningspaneler och skyddade lägen korrekt."
+    },
+    "ma4/kapitel-1/qa/summan-av-sinus-och-cosinus.cjs": {
+      "kind": "technical-only",
+      "note": "Kontrollerar befintlig lektionsfunktion och väljer rätt lösningspanel vid test.",
+      "sourceDigest": "e47ad4e95211e30047f0de8226bc3742fafe1b507731a33fcbf94e8a7cf78d08"
     }
   },
   "exclusions": {
