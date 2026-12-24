@@ -107,7 +107,7 @@
     },
     "fy2/kapitel-3/jordens-magnetfalt/index.html": {
       "kind": "technical-only",
-      "sourceDigest": "e3950f32e68e9056639ade4aed8386d81901a865951bc59ad3134dabae05e517",
+      "sourceDigest": "f9ea881730fb4faeaea5a9d8eb0fc046fb3b33a526ea9d235b76204c348b2ac5",
       "cardIds": [
         "fy2-compass",
         "fy2-earth",
@@ -115,7 +115,7 @@
         "fy2-earth-component",
         "fy2-earth-inverse"
       ],
-      "note": "2026-12-24: CSS-only layout adjustment for large displays (min-width 1600px and min-height 1000px): the lesson stage padding is reduced to 24px. No lesson text, MathML, examples, figures, activities or answers were edited. This records the technical layout change, not a new content review."
+      "note": "2026-12-24: CSS-only layout adjustment for large displays (min-width 1600px and min-height 1000px): the lesson stage padding is reduced to 16px. No lesson text, MathML, examples, figures, activities or answers were edited. This records the technical layout change, not a new content review."
     },
     "fy2/kapitel-3/induktion/index.html": {
       "kind": "content",
