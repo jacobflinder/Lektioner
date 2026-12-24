@@ -23,7 +23,7 @@ const path='fy2-qa-screenshots';fs.mkdirSync(path,{recursive:true});
  page.on('pageerror',err=>errors.push(err.message));
  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
  try{
-  const res=await page.goto('http://127.0.0.1:8123/fy2/kapitel-3/magnetism/',{waitUntil:'networkidle'});
+  const res=await page.goto('http://127.0.0.1:8123/fy2/kapitel-3/magnetism/',{waitUntil:'domcontentloaded'});
   ok(res.status()===200,'lesson HTTP 200');
   ok(await page.locator('section.slide').count()===10,'original ten lesson steps preserved');
   const titles=await page.locator('section.slide').evaluateAll(a=>a.map(e=>e.getAttribute('data-title')));

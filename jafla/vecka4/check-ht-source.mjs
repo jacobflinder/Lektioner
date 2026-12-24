@@ -16,6 +16,8 @@ const browser=await engine.launch();
 const page=await browser.newPage({viewport:{width:390,height:844}});
 const errors=[];
 page.on('pageerror',error=>errors.push(error.stack||String(error)));
+const browserManifest=Object.fromEntries(routes.map(({id})=>[id,manifest[id].filter(file=>file.path.endsWith('/index.html'))]));
+await page.route('**/jafla/vecka4/live-source-versions.json',route=>route.fulfill({contentType:'application/json',body:JSON.stringify(browserManifest)}));
 let checks=0;
 try{
  for(const width of [390,1280]){

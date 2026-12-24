@@ -2866,13 +2866,23 @@
     },
     "jafla/vecka4/check-ht-source.mjs": {
       "kind": "technical-only",
-      "sourceDigest": "7a6674dc7fe89bf358e3a23351b79712c826d6c2dffabf6f9d43359918f7adc7",
-      "note": "HT browser regression now validates either the generated previous-lesson bridge or a native marked start question, and reports the route when neither renders. The lesson content assertions remain in place."
+      "sourceDigest": "9466d564bae487a5bf01cd68a39137abf0a1ed233a6d23d51ff2798b14a04a8a",
+      "note": "HT-regressionen använder den fullständigt statiskt verifierade versionsmanifesten men begränsar den upprepade webbläsarhashningen till varje lektions indexfil. Källspärrens ändringsfall testas separat; lektionsinnehåll och panelassertioner är oförändrade."
     },
     "ma4/kapitel-4/assets/math-presentation.css": {
       "kind": "technical-only",
       "sourceDigest": "1376d647c9fa227912459185c292eb83491f5bea3f4f679d790800690909c551",
       "note": "Kort projektorvy minskar enbart sidans yttre vertikala marginaler vid bred skärm och låg höjd. Matematik, figurer, uppgifter och svar lämnas synliga och oförändrade."
+    },
+    "fy2/kapitel-3/qa/deep-review-fy2-31.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "80dc9d18e67623accb01107f777f9cd80214e1839dba9e638fb22d28c63c389f",
+      "note": "Teknisk stabilisering av browserregressionen: sidladdningen väntar på DOMContentLoaded i stället för nätverksinaktivitet. Undervisningsinnehåll, figurer och assertioner är oförändrade."
+    },
+    "fy2/kapitel-3/qa/figure-interaction-magnetism-v2.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "ed3c7cc804bad7fce427231f41bd27e9c7390ce9ac94a35f9fb87c55bcbceb4f",
+      "note": "Teknisk stabilisering av magnetismens browserregression: sidladdningen väntar på DOMContentLoaded i stället för nätverksinaktivitet. Undervisningsinnehåll, figurer och assertioner är oförändrade."
     }
   },
   "exclusions": {
