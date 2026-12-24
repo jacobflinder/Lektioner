@@ -75,7 +75,7 @@ const viewports=[[390,844],[768,900],[1280,800],[1920,1080]];
    await page.locator('#probe').evaluate(el=>{el.value='1';el.dispatchEvent(new Event('input',{bubbles:true}))});
    await shot(page,tag+'-two-curves');
    await page.locator('.choices button').nth(1).click();
-   await page.locator('#curveFeedback').waitFor({state:'visible'});const wrongFeedbackMath=await page.locator('#curveFeedback math').evaluateAll(nodes=>nodes.map(e=>e.textContent.replace(/\\s+/g,'').replace(/−/g,'-')));yes(wrongFeedbackMath.length===2&&wrongFeedbackMath.includes('f(1)=7')&&wrongFeedbackMath.includes('g(1)=2'),tag+' wrong area order feedback prompts correct numerical comparison '+JSON.stringify(wrongFeedbackMath));
+   await page.locator('#curveFeedback').waitFor({state:'visible'});const wrongFeedbackMath=await page.locator('#curveFeedback math').evaluateAll(nodes=>nodes.map(e=>e.textContent.replace(/\s+/g,'').replace(/−/g,'-')));yes(wrongFeedbackMath.length===2&&wrongFeedbackMath.includes('f(1)=7')&&wrongFeedbackMath.includes('g(1)=2'),tag+' wrong area order feedback prompts correct numerical comparison '+JSON.stringify(wrongFeedbackMath));
    await page.locator('.choices button').first().click();
    yes((await semanticText(page.locator('#curveFeedback'),'innerText')).includes('större arean minus den mindre'),tag+' upper minus lower feedback');
    await go(6);

@@ -2799,8 +2799,8 @@
     },
     "mato1c/kapitel-3/qa/integralberakning-source-browser.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "787eff7957029cea948b88f8e57b41aa83db2cf3f8cc55f3497412becaa341d5",
-      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller.\n2026-12-23: Wrong-order feedback QA now asserts the two semantic MathML values f(1)=7 and g(1)=2, rather than relying on serialized HTML formatting."
+      "sourceDigest": "9d35eeab2aa475b8e6ff34c1baefe4baf71cce9e4a60ed74210557b4af5f8912",
+      "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller.\n2026-12-23: Wrong-order feedback QA now asserts the two semantic MathML values f(1)=7 and g(1)=2, rather than relying on serialized HTML formatting.\n2026-12-23: Feedbackkontrollen normaliserar vitrum i MathML-texten och verifierar fortfarande de två exakta funktionsvärdena."
     },
     "mato1c/kapitel-3/qa/integraler-area-v23-browser.cjs": {
       "kind": "technical-only",
@@ -2856,6 +2856,11 @@
       "kind": "technical-only",
       "sourceDigest": "7a6674dc7fe89bf358e3a23351b79712c826d6c2dffabf6f9d43359918f7adc7",
       "note": "HT browser regression now validates either the generated previous-lesson bridge or a native marked start question, and reports the route when neither renders. The lesson content assertions remain in place."
+    },
+    "ma4/kapitel-4/assets/math-presentation.css": {
+      "kind": "technical-only",
+      "sourceDigest": "1376d647c9fa227912459185c292eb83491f5bea3f4f679d790800690909c551",
+      "note": "Kort projektorvy minskar enbart sidans yttre vertikala marginaler vid bred skärm och låg höjd. Matematik, figurer, uppgifter och svar lämnas synliga och oförändrade."
     }
   },
   "exclusions": {

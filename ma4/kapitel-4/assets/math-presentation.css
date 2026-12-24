@@ -34,3 +34,5 @@ body.classroom .ma4-equation math{font-size:clamp(1.35rem,2.9vw,1.95rem)}
    Separera semantiskt och visuellt: MathML-renderaren slår ihop &nbsp;-avstånd. */
 .math-givens{display:grid;row-gap:clamp(16px,2.5vw,24px);justify-items:start;margin:18px 0 24px}
 .math-givens > .math{min-width:0;margin:0}
+
+@media (min-width:1050px) and (max-height:850px){main{margin-top:8px!important;margin-bottom:8px!important}.stage{padding-top:14px!important;padding-bottom:14px!important}}
