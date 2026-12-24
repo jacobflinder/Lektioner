@@ -218,8 +218,8 @@
     },
     "fy2/kapitel-3/avslutning-elektromagnetism/index.html": {
       "kind": "content",
-      "sourceDigest": "5134b4f183ade6b1a8af2c33bcf4b60feb7bec5a5523d28cd3a94f7058d865a8",
-      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest. I denna uppdatering tillkommer en Jafla-bild till effektivvärdet: topp ≈325 V, U_eff≈230 V samt likspänningens likvärdiga medeleffekt. Lektionssidan och klassrummets uppgiftsinnehåll ändras inte. Figuren har renderats och kontrollerats i Chromium.\n2026-12-23: Jaflas live-ruttmappning är kontrollerad för den här lektionen; den väljer befintlig panel och ändrar inte lektionens matematik, exempel eller facit.",
+      "sourceDigest": "134494ddbe4dc3941bc77fc925c913834a3608f38cbb74f2c25ec1e9255fcc98",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest. I denna uppdatering tillkommer en Jafla-bild till effektivvärdet: topp ≈325 V, U_eff≈230 V samt likspänningens likvärdiga medeleffekt. Lektionssidan och klassrummets uppgiftsinnehåll ändras inte. Figuren har renderats och kontrollerats i Chromium.\n2026-12-23: Jaflas live-ruttmappning är kontrollerad för den här lektionen; den väljer befintlig panel och ändrar inte lektionens matematik, exempel eller facit.\n2026-12-24: Källdigest omräknad efter additiv registrering av andra lektioner i startaren. Denna lektionsmaterial och befintliga Jafla-stöd är oförändrade.",
       "cardIds": [
         "fy2-ac",
         "fy2-acbook",
@@ -2303,11 +2303,11 @@
     },
     "jafla/vecka4/launcher.js": {
       "kind": "content",
-      "sourceDigest": "e747580ed0a72f4a69acbeee0730d2f15afd8304befa19790e8105822f9ec547",
+      "sourceDigest": "306298f00c76df4cfa9fe4be4a1cb1ca84b12849e238500a0c3d66d748816474",
       "affectedLessons": [
         "fy2/kapitel-3/avslutning-elektromagnetism/index.html"
       ],
-      "note": "På effektivvärdets bild visas nu toppvärdet ≈325 V, U_eff=Û/√2≈230 V samt likspänning 230 V med samma genomsnittliga effekt i samma resistor. Datafigur skickas när källbilden saknar synligt grafiskt objekt.\n2026-12-23: Aktuella live-ID-rutter är versionsbundna till respektive lektionsadress. Ändringen väljer befintliga Jafla-moduler och ändrar inte lektionernas begrepp, beräkningar, frågor eller facit."
+      "note": "På effektivvärdets bild visas nu toppvärdet ≈325 V, U_eff=Û/√2≈230 V samt likspänning 230 V med samma genomsnittliga effekt i samma resistor. Datafigur skickas när källbilden saknar synligt grafiskt objekt.\n2026-12-23: Aktuella live-ID-rutter är versionsbundna till respektive lektionsadress. Ändringen väljer befintliga Jafla-moduler och ändrar inte lektionernas begrepp, beräkningar, frågor eller facit.\n2026-12-24: Den gemensamma startaren har fått åtta additiva, fullständiga lektionsvägar. Befintliga kopplingar, källkontroll och elevinnehåll är oförändrade.\n2026-12-24: Två befintliga interaktiva verkstäder utan bilder i lektionsnavigeringen har fått en gemensam Jafla-koppling till deras synliga huvudvy och flik. Snabbkoll markeras som skyddad."
     },
     "jafla/vecka4/panel.css": {
       "kind": "technical-only",
@@ -2316,8 +2316,8 @@
     },
     "jafla/vecka4/panel.html": {
       "kind": "technical-only",
-      "sourceDigest": "1fa20ac49711517e99a00d44b2f41260f5958b9fbe1fcc4c65612d879565fe7e",
-      "note": "2026-12-22: Panelens oförändrade CSS-regler flyttades från inline-block till samma-origin panel.css så att panelens befintliga style-src 'self'-CSP inte blockerar dem. Inga frågor, svar eller beteenden ändrades; CI kontrollerar att CSP-varningen försvinner."
+      "sourceDigest": "4cfd808322d9a22adf75ab2cf9d84a89ac1562b09b85e3600db690b437beed83",
+      "note": "2026-12-22: Panelens oförändrade CSS-regler flyttades från inline-block till samma-origin panel.css så att panelens befintliga style-src 'self'-CSP inte blockerar dem. Inga frågor, svar eller beteenden ändrades; CI kontrollerar att CSP-varningen försvinner.\n2026-12-24: Laddar den gemensamma normmodulen före paneldata. Ändringen är teknisk."
     },
     "ma4/kapitel-1/qa/additions-och-subtraktionsformler.cjs": {
       "kind": "technical-only",

@@ -38,6 +38,7 @@ function setContext(index,reset=false,title=null,count=null,rows=null){
   const signature=JSON.stringify(next);
   if(signature!==sourceSignature){
    sourceRows=next;sourceSignature=signature;
+   globalThis.J15NormTasks?.mountConcepts(document.querySelector('main'),lessonId,sourceRows,index=>send('j15-guide-nav',{index}));
    const authored=globalThis.J15LiveSlides?.[lessonId]||[];
    liveGuideRows.splice(0,liveGuideRows.length,...sourceRows.map((r,i)=>{
     const a=authored[i],stepText=steps=>(steps||[]).map(step=>typeof step==='string'?step:step?.text);return {title:r.title.replace(/\bSocrative\b/giu,'klassfråga'),protected:a?.protected===true||r.protected===true,body:[r.body,a?.focus,...(a?.questions||[]).flatMap(q=>[q.prompt,...stepText(q.stages||q.steps)]),a?.worked?.prompt,...stepText(a?.worked?.stages||a?.worked?.steps)].filter(Boolean).join(' ')};
@@ -46,7 +47,7 @@ function setContext(index,reset=false,title=null,count=null,rows=null){
  }
  const authoredRows=globalThis.J15LiveSlides?.[lessonId]||null;
  const sourceHelpRows=liveSource&&sourceRows.length&&globalThis.J15SourceLessonHelp?.row
-  ?sourceRows.map((source,i)=>globalThis.J15SourceLessonHelp.row(source,i,lessonId)):null;
+  ?sourceRows.map((source,i)=>{const row=globalThis.J15SourceLessonHelp.row(source,i,lessonId);return globalThis.J15NormTasks?.decorate(lessonId,row,source,i)||row}):null;
  const rowsNow=liveSource?(authoredRows||sourceHelpRows):J15Slides[lessonId],sourceRow=rowsNow?.[index];
  const norm=s=>typeof s==='string'?s.replace(/\s+/g,' ').trim():'';
  const aligned=!liveSource||(Array.isArray(rowsNow)&&sourceRows.length===rowsNow.length&&norm(sourceRows[index]?.title)===norm(sourceRow?.title));
@@ -101,7 +102,7 @@ function showSlideQuestion(question){
   input.addEventListener('input',()=>{if(input.value.trim())encourage();button.disabled=!input.value.trim()});
  }
  button.onclick=()=>{if(index<steps.length){appendStep(stages,steps[index],index+1);index++;button.disabled=index===steps.length;button.textContent=button.disabled?'Alla lösningssteg visas':'Visa nästa steg'}};
- explanation.append(button);out.append(explanation);
+ explanation.append(button);if(question.figure){const illustration=document.createElement('div');illustration.className='norm-example-figure';illustration.innerHTML=question.figure;out.append(illustration)}out.append(explanation);
 }
 function sourceFigure(){const fig=document.createElement('div');fig.id='source-figure';fig.hidden=true;$('message').insertBefore(fig,$('message').querySelector('h2')?.nextSibling||null);send('j15-request-figure',{index:current.index,generation:viewGeneration})}
 function show(kind){

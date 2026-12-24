@@ -1,0 +1,47 @@
+name: Jafla normstöd
+on:
+  pull_request:
+    paths:
+      - 'jafla/vecka4/**'
+      - 'fy1/kapitel-4/newtons-tredje-lag/**'
+      - 'fy1/kapitel-7/varme-och-temperatur/**'
+      - 'fy2/kapitel-2/grundton-overtoner-klang/**'
+      - 'fy2/kapitel-3/demonstrationer-elektromagnetism/**'
+      - 'fy2/kapitel-3/raknestuga/**'
+      - 'ma4/kapitel-1/sinus-och-cosinusfunktioner/**'
+      - 'ma4/kapitel-1/trigonometriska-ekvationer-och-digitala-verktyg/**'
+      - 'ma4/kapitel-4/enhetscirkeln/**'
+      - '.github/workflows/jafla-normstod.yml'
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: jafla-normstod-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Kontrollera matematik och källbindning
+        run: |
+          node jafla/vecka4/build-live-source-versions.mjs --check
+          node jafla/vecka4/check-norm-tasks.mjs
+      - name: Kontrollera paneler i webbläsare
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          python3 -m http.server 8874 --bind 127.0.0.1 >/tmp/jafla-norm-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8874/jafla/vecka4/ >/dev/null && break; sleep 1; done
+          node jafla/vecka4/check-norm-browser.mjs
