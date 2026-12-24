@@ -6501,7 +6501,7 @@
         "spole"
       ],
       "path": "fy2/kapitel-3/jordens-magnetfalt/index.html",
-      "blob": "0cfb3341ffa2bee365cea194cb5fe5fe8c34037e",
+      "blob": "ad5310c53f04563b8d34d9424aa038afb8cdcc99",
       "location": "Tre steg till avvikelsen",
       "url": "fy2/kapitel-3/jordens-magnetfalt/",
       "body": "Vertikal cirkulär spole i nord–syd-planet; spolfält horisontellt och vinkelrätt mot B_h. Först B_h=B cos i; sedan r=d/2 och B_sp=μ₀NI/(2r); slutligen α=arctan(B_sp/B_h). Källans N=3, I=1,5 A, d=12 cm ger B_sp≈47,1 μT och med B_h≈12,3 μT α≈75,4°. Vänd strömmen: nålen vrids åt andra sidan.",
