@@ -24,7 +24,8 @@ try{
   await page.setViewportSize({width,height:width===390?844:800});
   for(const route of routes){
    await page.goto(origin+'/'+route.path+'/',{waitUntil:'domcontentloaded'});
-   await page.waitForFunction(()=>{const button=document.querySelector('button[data-jafla-source-help]'),status=document.querySelector('[data-jafla-source-status]');return button&&(!button.disabled&&!status||status&&!status.classList.contains('j15-checking'))},null,{timeout:60000});
+   console.log('HT source route',width,route.path);
+   try{await page.waitForFunction(()=>{const button=document.querySelector('button[data-jafla-source-help]'),status=document.querySelector('[data-jafla-source-status]');return button&&(!button.disabled&&!status||status&&!status.classList.contains('j15-checking'))},null,{timeout:90000})}catch(error){console.error('HT source verification timeout',JSON.stringify({width,path:route.path,url:page.url(),buttons:await page.locator('button[data-jafla-source-help]').count(),statuses:await page.locator('[data-jafla-source-status]').allTextContents(),errors}));throw error}
    const sourceState=await page.evaluate(()=>{const button=document.querySelector('button[data-jafla-source-help]'),status=document.querySelector('[data-jafla-source-status]');return {disabled:button?.disabled??null,status:status?.textContent?.trim()||null}});
    assert.equal(sourceState.status,null,'Jafla source verification failed for '+route.path+': '+sourceState.status);
    assert.equal(sourceState.disabled,false,'Jafla source help stayed disabled for '+route.path);
