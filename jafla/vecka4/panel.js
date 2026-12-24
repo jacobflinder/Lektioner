@@ -54,8 +54,8 @@ function setContext(index,reset=false,title=null,count=null,rows=null){
  if(!sourceRow||count!==rowsNow.length||norm(title)!==norm(sourceRow.title)||!aligned){
   current=null;mode=null;questionReady(false);practiceViews.clear();$('practice-host').replaceChildren();const questionHost=$('slide-questions');if(questionHost){questionHost.replaceChildren();questionHost.hidden=true}clear();$('context').textContent='Hjälpen behöver uppdateras för den här bilden.';$('guard').hidden=true;for(const b of document.querySelectorAll('[data-mode]'))b.disabled=true;$('message').append(text('p','Fortsätt med lektionsmaterialet. Den här bildens Jafla-frågor behöver kontrolleras.'));return;
  }
- if(current?.index===index&&!reset)return;
  const row=liveSource?{...sourceRow,index,protected:sourceRow.protected===true||sourceRows[index]?.protected===true}:sourceRow;
+ if(current?.index===index&&current.protected===row.protected&&!reset)return;
  current={...row,index};mode=null;questionReady(true);practiceViews.clear();$('practice-host').replaceChildren();clear();$('context').textContent='Bild '+(index+1)+' · '+row.title;$('guard').hidden=!row.protected;
  renderQuestionBank(row);
  for(const b of document.querySelectorAll('[data-mode]')){b.hidden=false;b.disabled=row.protected&&!['summary','prior'].includes(b.dataset.mode);}

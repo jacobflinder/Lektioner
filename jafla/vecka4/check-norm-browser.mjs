@@ -36,6 +36,8 @@ try{
     await page.locator('#tab-challenge').click();
     await panel.locator('#guard').waitFor({state:'visible'});
     assert(await panel.locator('[data-mode=practice]').isDisabled(),'Snabbkoll ska vara skyddad');
+    await page.locator('#tab-train').click();await panel.locator('#guard').waitFor({state:'hidden'});
+    assert(!(await panel.locator('[data-mode=practice]').isDisabled()),'Övningsstöd ska återställas');
    }
    assert.deepEqual(errors,[],lesson.id+' webbläsarfel');
    count++;

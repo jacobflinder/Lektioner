@@ -2351,7 +2351,7 @@
     },
     "ma4/kapitel-1/qa/trigonometriska-ettan.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "decd49fa27864135045b8ca085e5baafca236495ba12dc6ff6a59ab50d6c5815",
+      "sourceDigest": "42d9839f48e000e7bd5935df0f5e96ded7f8878a871ba9a9417a8b1c6df1b0c7",
       "note": "Navigationsprovet följer nu den faktiska ordningen där målsidan är sist och kontrollerar att framåtknappen stängs där. Testet verifierar även korslänken till avslutningen; ingen lektionsfil ändras."
     },
     "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/style.css": {
@@ -2886,7 +2886,7 @@
     },
     "fy2/kapitel-3/qa/deep-review-fy2-26.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "61067b3184854355c872bec277d34bc0c7352f334c639b33426ec8b2b74bc0d0",
+      "sourceDigest": "41f582e5e6249277e07712ffbc81b70736f516e04f45ed00bd1768e815be9433",
       "note": "\n2026-12-24: Webbläsarkontrollen har anpassats till den exakta Jafla-startaren eller till den aktuella lösningens egen sammanfattningsknapp. Lektionsinnehållet är oförändrat."
     },
     "ma4/kapitel-1/qa/forskjutna-kurvor.cjs": {
@@ -2894,10 +2894,45 @@
       "sourceDigest": "95096a4ef29afbe9d0b71ac4508b74114a06cda719541f178959700a752243ad",
       "note": "\n2026-12-24: Webbläsarkontrollen har anpassats till den exakta Jafla-startaren eller till den aktuella lösningens egen sammanfattningsknapp. Lektionsinnehållet är oförändrat."
     },
-    "ma4/kapitel-1/qa/summan-av-sinus-och-cosinus.cjs": {
+    "jafla/vecka4/panel.js": {
       "kind": "technical-only",
-      "sourceDigest": "e47ad4e95211e30047f0de8226bc3742fafe1b507731a33fcbf94e8a7cf78d08",
-      "note": "Kontrollerar befintlig lektionsfunktion och väljer rätt lösningspanel när återblicken också har en sammanfattning."
+      "sourceDigest": "31935c6e4fb663fc7bdd0fa50d0b6125d72b646689df96f2299eb6acf345d4a8",
+      "note": "Kontrollerar befintlig lektionsfunktion och hanterar lösningspaneler och skyddade lägen korrekt."
+    },
+    "ma4/kapitel-1/qa/enhetscirkeln-symmetrier.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "7ca253675699f95f496deada3c0272431a06f5c6ba99e034b672f16fa58adc03",
+      "note": "Kontrollerar befintlig lektionsfunktion och hanterar lösningspaneler och skyddade lägen korrekt."
+    },
+    "ma4/kapitel-1/qa/geogebra.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "36f13281215e7b7c78bf8bee1251b4875e777e67e989f6fc822908a9d4fb13fa",
+      "note": "Kontrollerar befintlig lektionsfunktion och hanterar lösningspaneler och skyddade lägen korrekt."
+    },
+    "ma4/kapitel-1/qa/radianer-och-trigonometriska-ekvationer.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "65d3bfca61acb0360d01b61b13f6b229e8c80f992b59ef890fe2ffea50de6ac0",
+      "note": "Kontrollerar befintlig lektionsfunktion och hanterar lösningspaneler och skyddade lägen korrekt."
+    },
+    "ma4/kapitel-1/qa/sinus-och-cosinusfunktioner.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "c1e18ef802a9107a240f43574977bab230f9a081e4fab80566817cfcb00105e3",
+      "note": "Kontrollerar befintlig lektionsfunktion och hanterar lösningspaneler och skyddade lägen korrekt."
+    },
+    "ma4/kapitel-1/qa/tangensfunktioner.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "dd245e05b28ba60c4456c981ec35c4fe34ca185616e2437ddb29f0610f507834",
+      "note": "Kontrollerar befintlig lektionsfunktion och hanterar lösningspaneler och skyddade lägen korrekt."
+    },
+    "ma4/kapitel-1/qa/trigonometriska-ekvationer-och-digitala-verktyg.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "b562884687c7904f068a47c184a92f447c5b6df550ab197e8c67b76b3cec5c0a",
+      "note": "Kontrollerar befintlig lektionsfunktion och hanterar lösningspaneler och skyddade lägen korrekt."
+    },
+    "ma4/kapitel-1/qa/trigonometriska-modeller.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "acd267da9eaea80404d0d82e07f6a1a685323b8bfe64a8fc8a71249bcb3408cf",
+      "note": "Kontrollerar befintlig lektionsfunktion och hanterar lösningspaneler och skyddade lägen korrekt."
     }
   },
   "exclusions": {

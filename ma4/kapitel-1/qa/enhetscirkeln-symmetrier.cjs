@@ -158,7 +158,7 @@ async function main() {
         await submit(section, test.wrong, test.hint);
         await submit(section, test.right, test.correct || /Det stämmer/);
         await save(`${id}-fore`);
-        await section.locator('summary').press('Enter');
+        await section.locator('.answer-body').locator('xpath=..').locator(':scope > summary').press('Enter');
         assert.equal(await section.locator('.answer-body').isVisible(), true);
         if (await overlay.count()) assert.equal(await overlay.isVisible(), true);
         if (index < 4 || id === 'ekvation') await geometry(section, id);
