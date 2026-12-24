@@ -105,6 +105,18 @@
       ],
       "note": "Jafla vecka 3 tillagd som lokal deterministisk hjälp under lektionen. check-source.cjs verifierar bevarat lektionsinnehåll, figurer, motor och aktiviteter mot 9b5e92c. 87 bildkopplingar i support-map.json. Inga nya AI-godkännanden. Se jafla/vecka3/PROTOKOLL.md och PUBLICERINGSGRANSKNING.md."
     },
+    "fy2/kapitel-3/jordens-magnetfalt/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "d33c8f6c906b278c5c90318f6144f0a5ec5986a447d43dc83364621d26853803",
+      "cardIds": [
+        "fy2-compass",
+        "fy2-earth",
+        "fy2-earth-book",
+        "fy2-earth-component",
+        "fy2-earth-inverse"
+      ],
+      "note": "2026-12-24: CSS-only layout adjustment for large displays (min-width 1600px and min-height 1000px): the lesson stage padding is reduced to 24px. No lesson text, MathML, examples, figures, activities or answers were edited. This records the technical layout change, not a new content review."
+    },
     "fy2/kapitel-3/induktion/index.html": {
       "kind": "content",
       "sourceDigest": "4d3753c52f5eb2d7c9894fd1d1f25bf7781db95e045928ed3455a034068a0b41",
