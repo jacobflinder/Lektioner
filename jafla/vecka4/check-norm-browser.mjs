@@ -30,7 +30,8 @@ try{
    if(options){const correct=await practice.locator('body').evaluate(()=>q.correct);await practice.locator('#options input').nth(correct).check();}
    else {await input.fill(expected);assert((await practice.locator('#preview').innerHTML()).length>0,lesson.id+' matematikförhandsvisning');}
    await practice.locator('#check').click();
-   await practice.locator('#feedback').filter({hasText:'stämmer'}).waitFor();
+   await practice.locator('#feedback').filter({hasText:/^(Rätt!|Valet stämmer\.)/}).waitFor();
+   assert(await practice.locator('#check').isDisabled(),lesson.id+' korrekt svar');
    if(lesson.id==='live-norm-enhetscirkel'){
     await page.locator('#tab-challenge').click();
     await panel.locator('#guard').waitFor({state:'visible'});
