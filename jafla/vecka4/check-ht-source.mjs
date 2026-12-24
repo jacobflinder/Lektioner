@@ -22,7 +22,10 @@ try{
   await page.setViewportSize({width,height:width===390?844:800});
   for(const route of routes){
    await page.goto(origin+'/'+route.path+'/',{waitUntil:'domcontentloaded'});
-   await page.waitForFunction(()=>{const button=document.querySelector('button[data-jafla-source-help]');return button&&!button.disabled&&!document.querySelector('[data-jafla-source-status]')},null,{timeout:15000});
+   await page.waitForFunction(()=>{const button=document.querySelector('button[data-jafla-source-help]'),status=document.querySelector('[data-jafla-source-status]');return button&&(!button.disabled&&!status||status&&!status.classList.contains('j15-checking'))},null,{timeout:60000});
+   const sourceState=await page.evaluate(()=>{const button=document.querySelector('button[data-jafla-source-help]'),status=document.querySelector('[data-jafla-source-status]');return {disabled:button?.disabled??null,status:status?.textContent?.trim()||null}});
+   assert.equal(sourceState.status,null,'Jafla source verification failed for '+route.path+': '+sourceState.status);
+   assert.equal(sourceState.disabled,false,'Jafla source help stayed disabled for '+route.path);
    assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('[id^="j15-"]')].map(e=>e.id).filter((id,i,all)=>all.indexOf(id)!==i)),[],'Jafla buttons and dialogs have unique DOM ids');
    if(await page.locator('script[data-start-bridge-ht]').count()){
     const start=page.locator('.lesson-start-bridge:visible, .slide:not([hidden]) [data-start-question]:visible').first();

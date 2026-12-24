@@ -17,7 +17,7 @@ fs.mkdirSync('fy2-qa-screenshots',{recursive:true});
  const gap=(a,d=15)=>a.length>1&&a.slice(1).every((r,i)=>r.top-a[i].bottom>=d);
  const text=id=>page.locator('#'+id).textContent();
  try{
-  let r=await page.goto('http://127.0.0.1:8123/fy2/kapitel-3/magnetism/',{waitUntil:'networkidle'});
+  let r=await page.goto('http://127.0.0.1:8123/fy2/kapitel-3/magnetism/',{waitUntil:'domcontentloaded'});
   test(r?.status()===200,'lesson HTTP 200');
   const titles=['Varför fastnar magneten?','Magnetfält och kompass','Magnetiska material','Magnetiska domäner','Flöde och flödestäthet','Beräkna flödestätheten','Bokarbete','Hitta felet','Mindmap och samband','Utcheckning och nästa steg'];
   test(await page.locator('section.slide').count()===10,'all ten slides');
