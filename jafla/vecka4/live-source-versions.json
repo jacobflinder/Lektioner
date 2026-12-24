@@ -2,7 +2,7 @@
   "live-ma3c-tillampningar": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "mato1c/kapitel-4/assets/del14-math.js",
@@ -20,7 +20,7 @@
   "live-ma5-binomialsatsen": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
@@ -34,7 +34,7 @@
   "live-ma5-mangder": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
@@ -52,7 +52,7 @@
   "live-ma5-mangdoperatorer": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
@@ -70,7 +70,7 @@
   "live-ma5-venndiagram": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
@@ -88,7 +88,7 @@
   "live-ma5-delbarhet": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
@@ -114,7 +114,7 @@
   "live-ma5-faktorer": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
@@ -140,7 +140,7 @@
   "live-ma5-kongruens": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
@@ -166,7 +166,7 @@
   "live-ma5-talsystem": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
@@ -200,7 +200,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     }
   ],
   "live-fy2-diffraktion": [
@@ -210,7 +210,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     }
   ],
   "live-fy2-cd": [
@@ -224,7 +224,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     }
   ],
   "live-fy2-brytning": [
@@ -242,7 +242,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     }
   ],
   "live-fy2-raknestuga": [
@@ -256,7 +256,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     }
   ],
   "live-fy2-andra-chansen": [
@@ -270,13 +270,13 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     }
   ],
   "live-ma4-trianglar": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/assets/del15-math.js",
@@ -298,7 +298,7 @@
   "live-ma4-enhetscirkeln": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/assets/del15-math.js",
@@ -324,7 +324,7 @@
   "live-ma4-trigekvationer": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/assets/del15-math.js",
@@ -346,7 +346,7 @@
   "live-ma4-symmetrier": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/assets/del15-math.js",
@@ -372,7 +372,7 @@
   "live-ma4-ettan": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/assets/del15-math.js",
@@ -398,7 +398,7 @@
   "live-ma4-additionsformler": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/additions-och-subtraktionsformler/index.html",
@@ -424,7 +424,7 @@
   "live-ma4-dubbla-vinkeln": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/assets/del15-math.js",
@@ -450,7 +450,7 @@
   "live-ma4-formler": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/assets/del15-math.js",
@@ -472,7 +472,7 @@
   "live-ma5-talfoljd-intro": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
@@ -498,7 +498,7 @@
   "live-ma5-rekursion": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
@@ -524,7 +524,7 @@
   "live-ma5-aritmetisk": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
@@ -550,7 +550,7 @@
   "live-ma5-geometrisk": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
@@ -576,7 +576,7 @@
   "live-ma5-tillampningar": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
@@ -602,7 +602,7 @@
   "live-ma5-direkta-bevis": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
@@ -624,7 +624,7 @@
   "live-ma5-indirekta-bevis": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
@@ -646,7 +646,7 @@
   "live-ma5-induktion": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
@@ -680,7 +680,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     }
   ],
   "live-fy2-fotoelektrisk": [
@@ -698,7 +698,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     }
   ],
   "live-fy2-compton": [
@@ -716,13 +716,13 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     }
   ],
   "live-augusti-ma3c-introduktion": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "mato1c/kapitel-1/introduktion/index.html",
@@ -736,7 +736,7 @@
   "live-augusti-ma3c-polynom": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "mato1c/kapitel-1/lektion.js",
@@ -750,7 +750,7 @@
   "live-augusti-ma3c-ekvationer": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "mato1c/kapitel-1/ekvationer/index.html",
@@ -764,7 +764,7 @@
   "live-augusti-ma3c-faktorisering": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
@@ -778,7 +778,7 @@
   "live-augusti-ma3c-absolutbelopp": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "mato1c/kapitel-1/absolutbelopp/index.html",
@@ -792,7 +792,7 @@
   "live-augusti-ma4-produktregeln": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/assets/practice.js",
@@ -814,7 +814,7 @@
   "live-augusti-ma4-kvotregeln": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/assets/practice.js",
@@ -836,7 +836,7 @@
   "live-augusti-ma4-exp-log": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/assets/practice.js",
@@ -858,7 +858,7 @@
   "live-augusti-ma4-grafer": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/assets/practice.js",
@@ -884,7 +884,7 @@
   "live-augusti-ma4-tillampningar": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/assets/practice.js",
@@ -910,7 +910,7 @@
   "live-augusti-ma4-kedjeregeln": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "ma4/kapitel-1/assets/practice.js",
@@ -960,7 +960,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     }
   ],
   "live-augusti-fy1-effekt-verkningsgrad": [
@@ -990,7 +990,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     }
   ],
   "live-augusti-fy1-rorelsemangd-impuls": [
@@ -1020,7 +1020,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     }
   ],
   "live-augusti-fy1-stotar": [
@@ -1050,7 +1050,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     }
   ],
   "live-augusti-fy2-cirkular": [
@@ -1064,7 +1064,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     }
   ],
   "live-augusti-fy2-cirkular-fortsatt": [
@@ -1078,7 +1078,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     }
   ],
   "live-ht-fy1-laboration-impuls-och-rorelsemangd": [
@@ -1108,7 +1108,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1146,7 +1146,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1184,7 +1184,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1222,7 +1222,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1260,7 +1260,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1298,7 +1298,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1336,7 +1336,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1378,7 +1378,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1420,7 +1420,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1462,7 +1462,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1504,7 +1504,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1530,7 +1530,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     }
   ],
   "live-ht-fy2-gravitation-och-keplers-lagar-fortsatter": [
@@ -1544,7 +1544,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     }
   ],
   "live-ht-fy2-snett-kast": [
@@ -1558,7 +1558,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     }
   ],
   "live-ht-fy2-vertikalt-och-horisontellt-kast": [
@@ -1576,7 +1576,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     }
   ],
   "live-ht-fy2-traffa-hinken": [
@@ -1590,13 +1590,13 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     }
   ],
   "live-ht-ma4-olika-typer-av-grafer-och-dominerande-term": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1630,7 +1630,7 @@
   "live-ht-ma4-asymptoter": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1664,7 +1664,7 @@
   "live-ht-ma4-skissa-grafer-med-derivata-och-asymptoter": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1698,7 +1698,7 @@
   "live-ht-ma4-primitiva-funktioner": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1732,7 +1732,7 @@
   "live-ht-ma4-area-under-x-axeln": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1766,7 +1766,7 @@
   "live-ht-ma4-integralberakningar": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1800,7 +1800,7 @@
   "live-ht-ma4-arean-mellan-tva-kurvor": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1834,7 +1834,7 @@
   "live-ht-ma4-integraler-och-storheter": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1868,7 +1868,7 @@
   "live-ht-ma4-sannolikhetsfordelning": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1902,7 +1902,7 @@
   "live-ht-ma4-rotationsvolymer": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1936,7 +1936,7 @@
   "live-ht-ma4-komplexa-tal-och-i": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -1970,7 +1970,7 @@
   "live-ht-ma4-konjugat-och-absolutbelopp": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2008,7 +2008,7 @@
   "live-ht-ma4-komplexa-tal-som-vektorer": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2046,7 +2046,7 @@
   "live-ht-ma4-multiplikation-division-komplexa": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2080,7 +2080,7 @@
   "live-ht-ma4-polar-form": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2118,7 +2118,7 @@
   "live-ht-mato1c-forkorta-rationella-uttryck": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2140,7 +2140,7 @@
   "live-ht-mato1c-funktioner": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2162,7 +2162,7 @@
   "live-ht-mato1c-polynomfunktioner": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2184,7 +2184,7 @@
   "live-ht-mato1c-rationella-uttryck": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2206,7 +2206,7 @@
   "live-ht-mato1c-ekvationer-och-rationella-uttryck": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2228,7 +2228,7 @@
   "live-ht-mato1c-gransvarde": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2250,7 +2250,7 @@
   "live-ht-mato1c-multiplicera-och-dividera-rationella-uttryck": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2272,7 +2272,7 @@
   "live-ht-mato1c-tangent-och-sekant": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2298,7 +2298,7 @@
   "live-ht-mato1c-kontinuerliga-funktioner": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2320,7 +2320,7 @@
   "live-ht-mato1c-repetition-infor-provet": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2342,7 +2342,7 @@
   "live-ht-mato1c-andringskvoter": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2364,7 +2364,7 @@
   "live-ht-mato1c-begreppet-derivata": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2386,7 +2386,7 @@
   "live-ht-mato1c-derivatans-definition": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2408,7 +2408,7 @@
   "live-ht-mato1c-deriveringsregler": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2430,7 +2430,7 @@
   "live-ht-mato1c-numerisk-derivering": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2452,7 +2452,7 @@
   "live-ht-mato1c-mer-om-polynom": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2474,7 +2474,7 @@
   "live-ht-mato1c-potensfunktioner": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2496,7 +2496,7 @@
   "live-ht-mato1c-tangenter-och-derivata": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2518,7 +2518,7 @@
   "live-ht-mato1c-exponentialfunktioner-och-logaritmer": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2540,7 +2540,7 @@
   "live-ht-mato1c-tillampningar": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2562,7 +2562,7 @@
   "live-ht-mato1c-vaxande-och-avtagande": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2600,7 +2600,7 @@
   "live-ht-mato1c-extrempunkter-och-terrasspunkter": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2638,7 +2638,7 @@
   "live-ht-mato1c-andraderivatan": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2676,7 +2676,7 @@
   "live-ht-mato1c-andraderivatans-roll-for-grafen": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2714,7 +2714,7 @@
   "live-ht-mato1c-funktionens-graf-och-derivatornas-grafer": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2752,7 +2752,7 @@
   "live-ht-mato1c-storsta-och-minsta-varde": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2790,7 +2790,7 @@
   "live-ht-mato1c-extremvardesproblem-polynomfunktioner": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2828,7 +2828,7 @@
   "live-ht-mato1c-modellering-och-fler-extremvardesproblem": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2866,7 +2866,7 @@
   "live-ht-mato1c-blandade-problem": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2904,7 +2904,7 @@
   "live-ht-mato1c-deriverbarhet": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2942,7 +2942,7 @@
   "live-ht-mato1c-primitiva-funktioner": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -2984,7 +2984,7 @@
   "live-ht-mato1c-primitiva-funktioner-med-villkor": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3026,7 +3026,7 @@
   "live-ht-mato1c-integraler-och-area": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3068,7 +3068,7 @@
   "live-ht-mato1c-integralberakning-med-primitiv-funktion": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3094,7 +3094,7 @@
   "live-ht-mato1c-mer-om-integraler": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3124,7 +3124,7 @@
   "live-ht-mato1c-tillampningar-av-integraler": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3154,7 +3154,7 @@
   "live-ht-ma4-polar-multiplikation-division": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3192,7 +3192,7 @@
   "live-ht-ma4-multiplicera-dividera-med-i": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3230,7 +3230,7 @@
   "live-ht-ma4-de-moivre": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3268,7 +3268,7 @@
   "live-ht-ma4-ekvationen-zn-a": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3310,7 +3310,7 @@
   "live-ht-ma4-eulers-formel": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3348,7 +3348,7 @@
   "live-ht-ma4-andragradsekvationer": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3386,7 +3386,7 @@
   "live-ht-ma4-polynomdivision": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3424,7 +3424,7 @@
   "live-ht-ma4-faktorsatsen": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3458,7 +3458,7 @@
   "live-ht-ma4-hogre-grad": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3528,7 +3528,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3570,7 +3570,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3612,7 +3612,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3658,7 +3658,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3704,7 +3704,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3750,7 +3750,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3780,7 +3780,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3814,7 +3814,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3848,7 +3848,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3890,7 +3890,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/lektionsfigurer-vecka2.js",
@@ -3916,7 +3916,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3942,7 +3942,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3968,7 +3968,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -3998,7 +3998,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -4028,7 +4028,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -4046,7 +4046,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -4064,7 +4064,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -4082,7 +4082,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-ht.css",
@@ -4108,7 +4108,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4138,7 +4138,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4168,7 +4168,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4198,7 +4198,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4232,7 +4232,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4266,7 +4266,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4300,7 +4300,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4334,7 +4334,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4368,7 +4368,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4402,7 +4402,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4440,7 +4440,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4478,7 +4478,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4516,7 +4516,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4554,7 +4554,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4592,7 +4592,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4630,7 +4630,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4668,7 +4668,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4706,7 +4706,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4744,7 +4744,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4782,7 +4782,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4820,7 +4820,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4858,7 +4858,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4896,7 +4896,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4934,7 +4934,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -4972,7 +4972,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5010,7 +5010,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5048,7 +5048,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5086,7 +5086,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5100,7 +5100,7 @@
   "live-vt27-ma4-kapitel-1-forskjutna-kurvor": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5138,7 +5138,7 @@
   "live-vt27-ma4-kapitel-1-summan-av-sinus-och-cosinus": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5172,7 +5172,7 @@
   "live-vt27-ma4-kapitel-1-tangensfunktioner": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5210,7 +5210,7 @@
   "live-vt27-ma4-kapitel-1-radianer-och-trigonometriska-ekvationer": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5244,7 +5244,7 @@
   "live-vt27-ma4-kapitel-1-trigonometriska-modeller": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5278,7 +5278,7 @@
   "live-vt27-ma4-kapitel-2-deriveringsregler-repetition": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5312,7 +5312,7 @@
   "live-vt27-ma4-kapitel-2-derivatan-av-sinus-och-cosinus": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5350,7 +5350,7 @@
   "live-vt27-ma4-kapitel-2-kedjeregeln": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5380,7 +5380,7 @@
   "live-vt27-ma5-kapitel-2-bevis-induktion-exempel": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5410,7 +5410,7 @@
   "live-vt27-ma5-kapitel-3-repetition": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5440,7 +5440,7 @@
   "live-vt27-ma5-kapitel-3-implicit-derivering": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5470,7 +5470,7 @@
   "live-vt27-ma5-kapitel-3-partiell-integration": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5500,7 +5500,7 @@
   "live-vt27-ma5-kapitel-3-substitution": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5530,7 +5530,7 @@
   "live-vt27-ma5-kapitel-4-primitiva-funktioner": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5560,7 +5560,7 @@
   "live-vt27-ma5-kapitel-4-verifiering": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5590,7 +5590,7 @@
   "live-vt27-ma5-kapitel-4-homogena-forsta-ordningen": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5620,7 +5620,7 @@
   "live-vt27-ma5-kapitel-4-inhomogena-forsta-ordningen": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5650,7 +5650,7 @@
   "live-vt27-ma5-kapitel-4-homogena-andra-ordningen": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5680,7 +5680,7 @@
   "live-vt27-ma5-kapitel-4-inhomogena-andra-ordningen": [
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5722,7 +5722,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5748,7 +5748,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5774,7 +5774,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5800,7 +5800,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
@@ -5822,7 +5822,7 @@
     },
     {
       "path": "gemensamt/fokuslage.js",
-      "sha256": "f8a2fa8a9b64733f464aead7a05e3325bac1ba26ea81bb0039d6922a59858d64"
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
       "path": "gemensamt/start-brygga-vt.css",
