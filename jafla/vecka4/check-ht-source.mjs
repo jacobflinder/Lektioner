@@ -25,6 +25,16 @@ try{
   for(const route of routes){
    await page.goto(origin+'/'+route.path+'/',{waitUntil:'domcontentloaded'});
    console.log('HT source route',width,route.path);
+   const localLauncher=page.locator('#jafla-launch');
+   if(await localLauncher.count()){
+    await localLauncher.waitFor({state:'visible',timeout:30000});
+    assert.equal(await localLauncher.isDisabled(),false,'Local Jafla launcher stayed disabled for '+route.path);
+    await localLauncher.click();
+    await page.locator('#jafla-drawer:not([hidden]) iframe').waitFor({state:'visible',timeout:30000});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Local Jafla should fit viewport width '+width+' on '+route.path);
+    checks++;
+    continue;
+   }
    try{await page.waitForFunction(()=>{const button=document.querySelector('button[data-jafla-source-help]'),status=document.querySelector('[data-jafla-source-status]');return button&&(!button.disabled&&!status||status&&!status.classList.contains('j15-checking'))},null,{timeout:90000})}catch(error){console.error('HT source verification timeout',JSON.stringify({width,path:route.path,url:page.url(),buttons:await page.locator('button[data-jafla-source-help]').count(),statuses:await page.locator('[data-jafla-source-status]').allTextContents(),errors}));throw error}
    const sourceState=await page.evaluate(()=>{const button=document.querySelector('button[data-jafla-source-help]'),status=document.querySelector('[data-jafla-source-status]');return {disabled:button?.disabled??null,status:status?.textContent?.trim()||null}});
    assert.equal(sourceState.status,null,'Jafla source verification failed for '+route.path+': '+sourceState.status);
