@@ -517,18 +517,36 @@ function mountConcepts(host,id,rows,navigate){
  if(box.dataset.signature===signature)return;box.dataset.signature=signature;box.replaceChildren();
  if(!list.length){box.hidden=true;return}box.hidden=false;
  const heading=document.createElement('h2');heading.textContent='Lektionens begrepp';
- const label=document.createElement('label');label.textContent='Välj ett begrepp';
- const select=document.createElement('select');select.setAttribute('aria-label','Välj ett begrepp');
- const first=document.createElement('option');first.value='';first.textContent='Välj…';select.append(first);
- list.forEach((c,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=c.term;select.append(option)});
+ const label=document.createElement('label');label.htmlFor='norm-concept-search';label.textContent='Sök bland lektionens begrepp';
+ const input=document.createElement('input');input.id='norm-concept-search';input.type='text';input.autocomplete='off';input.placeholder='Skriv en bokstav eller ett begrepp';
+ input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('aria-expanded','false');input.setAttribute('aria-controls','norm-concept-options');
+ const options=document.createElement('ul');options.id='norm-concept-options';options.setAttribute('role','listbox');options.setAttribute('aria-label','Begreppsförslag');options.hidden=true;
+ const status=document.createElement('p');status.className='norm-concept-status';status.setAttribute('role','status');
  const details=document.createElement('div');details.setAttribute('aria-live','polite');
- select.addEventListener('change',()=>{details.replaceChildren();if(select.value==='')return;const c=list[Number(select.value)];
+ let matches=[],active=-1;
+ function close(){options.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1;status.textContent=''}
+ function activate(i){active=i;[...options.children].forEach((el,n)=>el.setAttribute('aria-selected',String(n===i)));
+  if(i>=0){input.setAttribute('aria-activedescendant',options.children[i].id);options.children[i].scrollIntoView({block:'nearest'})}else input.removeAttribute('aria-activedescendant')}
+ function choose(i){const c=matches[i];if(!c)return;input.value=c.term;close();details.replaceChildren();
   const definition=document.createElement('p');definition.textContent=c.definition;
   const question=document.createElement('p');question.textContent=c.question;
   const open=document.createElement('button');open.type='button';open.textContent='Visa i lektionen';open.onclick=()=>navigate(c.slide-1);
-  details.append(definition,question,open);
+  details.append(definition,question,open)}
+ function suggest(){const query=fold(input.value.trim());matches=list.filter(c=>fold(c.term).includes(query));options.replaceChildren();active=-1;input.removeAttribute('aria-activedescendant');
+  matches.forEach((c,i)=>{const item=document.createElement('li');item.id='norm-concept-option-'+i;item.setAttribute('role','option');item.setAttribute('aria-selected','false');item.textContent=c.term;
+   item.addEventListener('pointerdown',e=>e.preventDefault());item.addEventListener('click',()=>choose(i));options.append(item)});
+  options.hidden=!matches.length;input.setAttribute('aria-expanded',String(!!matches.length));
+  status.textContent=matches.length?matches.length+' begrepp visas.':'Inga begrepp matchar sökningen.'}
+ input.addEventListener('focus',suggest);
+ input.addEventListener('input',()=>{details.replaceChildren();suggest()});
+ input.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(!options.hidden||status.textContent){e.preventDefault();e.stopPropagation();close()}return}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(options.hidden)suggest();if(!matches.length)return;
+   activate(e.key==='ArrowDown'?Math.min(active+1,matches.length-1):active<0?matches.length-1:Math.max(0,active-1));return}
+  if(e.key==='Enter'&&!options.hidden&&matches.length){e.preventDefault();choose(active<0?0:active)}
  });
- label.append(select);box.append(heading,label,details);
+ box.addEventListener('focusout',e=>{if(!box.contains(e.relatedTarget))close()});
+ label.append(input);box.append(heading,label,options,status,details);
 }
 root.J15NormTasks=Object.freeze({lessons:lessons.map(({id,title,course,route,topics})=>({id,title,course,path:route+'/',topics,summary:title})),concepts,topic,task,lookup,decorate,mountConcepts});
 })(globalThis);
