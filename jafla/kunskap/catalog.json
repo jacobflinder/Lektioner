@@ -4,7 +4,7 @@
   "scope": "Navigation metadata from technical register and five plans; no lesson or assessment bodies.",
   "sources": {
     "granskning/fokuslage-register.md": "5e953b65862038671b6b0f2414154c171d0adee4",
-    "fy1/planering/index.html": "1a36b22843c441748f6ff117219eb815da1d0df4",
+    "fy1/planering/index.html": "f6f80a8575f8d52ddbee733d9d11bb817fa071f3",
     "fy2/planering/index.html": "1beb688153dbf138fa18452ce5dc02ceda15dce2",
     "mato1c/planering/index.html": "7a7aea9abd208481c5e89463a73bf0599730589d",
     "ma4/planering/index.html": "0a762d4a8b389932a683daf6c463404555e532cb",
@@ -250,7 +250,7 @@
     {
       "kind": "lesson",
       "course": "Fy1",
-      "title": "Elastiska och oelastiska stötar",
+      "title": "Stötar",
       "titleStatus": "planering",
       "path": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/index.html",
       "url": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/",
@@ -304,7 +304,7 @@
     {
       "kind": "lesson",
       "course": "Fy1",
-      "title": "Repetition 5.1–5.3 – arbete och mekanisk energi",
+      "title": "Repetition",
       "titleStatus": "planering",
       "path": "fy1/kapitel-5/repetition-arbete-och-energi/index.html",
       "url": "fy1/kapitel-5/repetition-arbete-och-energi/",
@@ -313,7 +313,7 @@
     {
       "kind": "lesson",
       "course": "Fy1",
-      "title": "Repetition 5.1–5.3 – effekt och verkningsgrad",
+      "title": "Repetition",
       "titleStatus": "planering",
       "path": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/index.html",
       "url": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/",
@@ -376,7 +376,7 @@
     {
       "kind": "lesson",
       "course": "Fy1",
-      "title": "Repetition – tryck och värme",
+      "title": "Repetition tryck och värme",
       "titleStatus": "planering",
       "path": "fy1/kapitel-7/repetition-tryck-och-varme/index.html",
       "url": "fy1/kapitel-7/repetition-tryck-och-varme/",
@@ -403,7 +403,7 @@
     {
       "kind": "lesson",
       "course": "Fy1",
-      "title": "Värme och temperatur 1",
+      "title": "Värme och temperatur",
       "titleStatus": "planering",
       "path": "fy1/kapitel-7/varme-och-temperatur/index.html",
       "url": "fy1/kapitel-7/varme-och-temperatur/",
@@ -412,7 +412,7 @@
     {
       "kind": "lesson",
       "course": "Fy1",
-      "title": "8.1 Coulombs lag",
+      "title": "Coulombs lag",
       "titleStatus": "planering",
       "path": "fy1/kapitel-8/coulombs-lag/index.html",
       "url": "fy1/kapitel-8/coulombs-lag/",
@@ -421,7 +421,7 @@
     {
       "kind": "lesson",
       "course": "Fy1",
-      "title": "8.4 Elektrisk effekt",
+      "title": "Elektrisk effekt",
       "titleStatus": "planering",
       "path": "fy1/kapitel-8/effekt/index.html",
       "url": "fy1/kapitel-8/effekt/",
@@ -430,7 +430,7 @@
     {
       "kind": "lesson",
       "course": "Fy1",
-      "title": "8.5 Elektriska fält",
+      "title": "Elektriska fält",
       "titleStatus": "planering",
       "path": "fy1/kapitel-8/elektriska-falt/index.html",
       "url": "fy1/kapitel-8/elektriska-falt/",
@@ -439,7 +439,7 @@
     {
       "kind": "lesson",
       "course": "Fy1",
-      "title": "8.2 Elektriska kretsar",
+      "title": "Elektriska kretsar",
       "titleStatus": "planering",
       "path": "fy1/kapitel-8/elektriska-kretsar/index.html",
       "url": "fy1/kapitel-8/elektriska-kretsar/",
@@ -448,7 +448,7 @@
     {
       "kind": "lesson",
       "course": "Fy1",
-      "title": "8.6 Potential",
+      "title": "Potential",
       "titleStatus": "planering",
       "path": "fy1/kapitel-8/potential/index.html",
       "url": "fy1/kapitel-8/potential/",
@@ -457,7 +457,7 @@
     {
       "kind": "lesson",
       "course": "Fy1",
-      "title": "8.3 Serie- och parallellkoppling",
+      "title": "Serie- och parallellkoppling",
       "titleStatus": "planering",
       "path": "fy1/kapitel-8/serie-parallell/index.html",
       "url": "fy1/kapitel-8/serie-parallell/",
@@ -2526,7 +2526,7 @@
     {
       "kind": "plan",
       "course": "Fy1",
-      "title": "Extra/repetition",
+      "title": "Repetition – kapitel 2: SI-systemet, mätningar och enheter",
       "date": "2027-02-10",
       "week": null,
       "assessment": false,
@@ -2546,7 +2546,7 @@
     {
       "kind": "plan",
       "course": "Fy1",
-      "title": "Repetition",
+      "title": "Repetition – kapitel 3: Rörelse",
       "date": "2027-02-17",
       "week": null,
       "assessment": false,
@@ -2566,10 +2566,60 @@
     {
       "kind": "plan",
       "course": "Fy1",
+      "title": "Repetition – kapitel 4: Newtons lagar",
+      "date": "2027-02-24",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Repetition – kapitel 4: Krafter",
+      "date": "2027-03-08",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
       "title": "Andra chansen – kapitel 4",
       "date": "2027-03-10",
       "week": null,
       "assessment": true,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Repetition – arbete och energi",
+      "date": "2027-03-15",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Repetition – effekt och verkningsgrad",
+      "date": "2027-03-17",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Repetition – rörelsemängd, impuls och stötar",
+      "date": "2027-03-22",
+      "week": null,
+      "assessment": false,
       "url": "fy1/planering/",
       "source": "fy1/planering/index.html"
     },
@@ -2586,6 +2636,56 @@
     {
       "kind": "plan",
       "course": "Fy1",
+      "title": "Repetition – tryck",
+      "date": "2027-04-05",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Repetition – Arkimedes princip och gaslagen",
+      "date": "2027-04-07",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Repetition – värme och temperatur",
+      "date": "2027-04-12",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Repetition – fasomvandlingar",
+      "date": "2027-04-14",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Repetition – tryck och värme",
+      "date": "2027-04-19",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
       "title": "Andra chansen – kapitel 6–7",
       "date": "2027-04-21",
       "week": null,
@@ -2596,10 +2696,130 @@
     {
       "kind": "plan",
       "course": "Fy1",
+      "title": "Repetition – Coulombs lag",
+      "date": "2027-04-26",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Repetition – elektriska kretsar",
+      "date": "2027-04-28",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Repetition – serie- och parallellkopplingar, effekt",
+      "date": "2027-05-03",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Repetition – elektriska fält och potential",
+      "date": "2027-05-05",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
       "title": "Andra chansen – kapitel 8",
       "date": "2027-05-10",
       "week": null,
       "assessment": true,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Individuell träning och repetition",
+      "date": "2027-05-12",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Individuell träning och repetition",
+      "date": "2027-05-17",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Individuell träning och repetition",
+      "date": "2027-05-19",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Individuell träning och repetition",
+      "date": "2027-05-24",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Individuell träning och repetition",
+      "date": "2027-05-26",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Individuell träning och repetition",
+      "date": "2027-05-31",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Individuell träning och repetition",
+      "date": "2027-06-02",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Avslutande repetition",
+      "date": "2027-06-07",
+      "week": null,
+      "assessment": false,
       "url": "fy1/planering/",
       "source": "fy1/planering/index.html"
     },

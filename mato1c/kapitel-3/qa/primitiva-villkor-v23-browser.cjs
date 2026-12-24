@@ -34,7 +34,7 @@ fs.mkdirSync(out,{recursive:true});
   }
  };
  try{
-  await page.goto(url,{waitUntil:'networkidle'});
+  await page.goto(url,{waitUntil:'domcontentloaded'});
   check(await page.locator('.slide').count()===12,'12 slides');
   check(await page.locator('.slide[data-optional="true"]').count()===2,'Two graph extras clearly optional');
   check(await page.locator('math').count()>=42,'Semantic MathML present');

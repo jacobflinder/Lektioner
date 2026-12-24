@@ -26,7 +26,7 @@ const viewports=[[390,844],[768,900],[1280,800],[1920,1080]];
     yes(result.page<=2,tag+' no horizontal document overflow '+label+': '+JSON.stringify(result));
     yes(result.equations.length===0,tag+' full equations visible without internal horizontal scroll '+label+': '+JSON.stringify(result.equations));
    };
-   await page.goto(url,{waitUntil:'networkidle'});
+   await page.goto(url,{waitUntil:'domcontentloaded'});
    yes(await page.locator('section.slide').count()===9,tag+' nine lesson sections');
    yes(await page.locator('[data-lesson-goals] > li').count()===3,tag+' exactly three objectives');
    for(let n=1;n<=9;n++){await go(n);await overflow('slide '+n)}
@@ -75,7 +75,7 @@ const viewports=[[390,844],[768,900],[1280,800],[1920,1080]];
    await page.locator('#probe').evaluate(el=>{el.value='1';el.dispatchEvent(new Event('input',{bubbles:true}))});
    await shot(page,tag+'-two-curves');
    await page.locator('.choices button').nth(1).click();
-   yes(await page.locator('#curveFeedback math').count()===2&&(await page.locator('#curveFeedback').innerHTML()).includes('<mn>7</mn>'),tag+' wrong area order feedback prompts correct numerical comparison');
+   await page.locator('#curveFeedback').waitFor({state:'visible'});const wrongFeedbackMath=await page.locator('#curveFeedback math').evaluateAll(nodes=>nodes.map(e=>e.textContent.replace(/\s+/g,'').replace(/−/g,'-')));yes(wrongFeedbackMath.length===2&&wrongFeedbackMath.includes('f(1)=7')&&wrongFeedbackMath.includes('g(1)=2'),tag+' wrong area order feedback prompts correct numerical comparison '+JSON.stringify(wrongFeedbackMath));
    await page.locator('.choices button').first().click();
    yes((await semanticText(page.locator('#curveFeedback'),'innerText')).includes('större arean minus den mindre'),tag+' upper minus lower feedback');
    await go(6);

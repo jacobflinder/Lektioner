@@ -17,7 +17,7 @@ const sharedAssetLessons=new Set(['laddade-partiklar','jordens-magnetfalt','indu
     page.on('console',e=>{if(e.type()==='error')consoleErrors.push(e.text())});
     page.on('response',r=>{if(r.status()>=400&&r.url().includes('/fy2/kapitel-3/'))consoleErrors.push('HTTP '+r.status()+' '+r.url())});
     try{
-     const res=await page.goto(base+lesson+'/',{waitUntil:'networkidle',timeout:30000});
+     const res=await page.goto(base+lesson+'/',{waitUntil:'domcontentloaded',timeout:30000});
      check(!!res&&res.status()===200,label+' HTTP status');
      const n=await page.locator('.slide').count();
      check(n===expected,label+' slide count '+n+' expected '+expected);
@@ -32,6 +32,9 @@ const sharedAssetLessons=new Set(['laddade-partiklar','jordens-magnetfalt','indu
       if(lesson==='induktion'){await page.locator('#j15-open').waitFor({state:'visible'});await page.locator('#jafla-launch').waitFor({state:'visible'});}
       const state=await page.evaluate(lesson=>{
        const week3Asset=e=>lesson==='induktion'&&(e.matches('script[src="../../../jafla/vecka3/launcher.js"][data-jafla15-vecka3]')||(e.tagName==='LINK'&&e.rel==='stylesheet'&&e.href===new URL('../../../jafla/vecka3/launcher.css',location.href).href));
+       const dynamicSupportRoutes=new Set(['laddade-partiklar','jordens-magnetfalt','raknestuga-kraft-jordfalt']);
+       const dynamicSupportPaths=new Set(['/gemensamt/start-brygga-ht.js','/gemensamt/start-brygga-ht.css','/jafla/vecka4/launcher.js','/jafla/vecka4/launcher.css','/jafla/vecka3/launcher.css']);
+       const dynamicSupportAsset=e=>{if(!dynamicSupportRoutes.has(lesson))return false;try{const url=new URL(e.src||e.href,location.href);return url.origin===location.origin&&dynamicSupportPaths.has(url.pathname)}catch{return false}};
        const slides=[...document.querySelectorAll('#slides > .slide')];
        return {
         bundled:document.querySelectorAll('script[data-fy2-bundled]').length,
@@ -39,7 +42,7 @@ const sharedAssetLessons=new Set(['laddade-partiklar','jordens-magnetfalt','indu
         hidden:slides.length>1 && getComputedStyle(slides[1]).display==='none',
         counter:document.getElementById('counter')?.textContent,
         navigationOptions:document.querySelectorAll('#jump option').length,
-        externalAssets:[...document.querySelectorAll('script[src],link[rel="stylesheet"][href]')].filter(e=>!e.matches('script[src="../../../gemensamt/fokuslage.js"][data-focus-asset],link[rel="stylesheet"][href="../../../gemensamt/fokuslage.css"][data-focus-asset]')&&!(lesson==='induktion'&&e.matches('script[src="jafla.js"][defer],link[rel="stylesheet"][href="jafla.css"]')&&new URL(e.src||e.href).origin===location.origin)&&!week3Asset(e)).length,
+        externalAssets:[...document.querySelectorAll('script[src],link[rel="stylesheet"][href]')].filter(e=>!e.matches('script[src="../../../gemensamt/fokuslage.js"][data-focus-asset],link[rel="stylesheet"][href="../../../gemensamt/fokuslage.css"][data-focus-asset]')&&!(lesson==='induktion'&&e.matches('script[src="jafla.js"][defer],link[rel="stylesheet"][href="jafla.css"]')&&new URL(e.src||e.href).origin===location.origin)&&!week3Asset(e)&&!dynamicSupportAsset(e)).length,
         jaflaAssets:document.querySelectorAll('script[src="jafla.js"][defer],link[rel="stylesheet"][href="jafla.css"]').length,
         week3Assets:[...document.querySelectorAll('script[src],link[rel="stylesheet"][href]')].filter(week3Asset).length,
         focusAssets:document.querySelectorAll('script[src="../../../gemensamt/fokuslage.js"][data-focus-asset],link[rel="stylesheet"][href="../../../gemensamt/fokuslage.css"][data-focus-asset]').length,
@@ -179,7 +182,7 @@ const sharedAssetLessons=new Set(['laddade-partiklar','jordens-magnetfalt','indu
   check(rod1.result!==rod0.result&&rod1.result.includes('Samband'),'Induction: solved calculation does not update after length change');
   await induction.close();
   const earth=await browser.newPage();
-  await earth.goto(base+'jordens-magnetfalt/',{waitUntil:'networkidle'});
+  await earth.goto(base+'jordens-magnetfalt/',{waitUntil:'domcontentloaded'});
   await earth.locator('#jump').selectOption('5');
   await earth.locator('#earth-components-reveal').click();
   const earth0=await earth.locator('#earth-components-result').textContent();

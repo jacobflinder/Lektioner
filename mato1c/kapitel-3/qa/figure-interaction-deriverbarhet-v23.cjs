@@ -133,7 +133,7 @@ const pathPoints=d=>[...d.matchAll(/[ML](-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)/g)
   ok(F(2,4,-4)===4&&F(2,4,0)===4&&4*2+0===8,'original exit pitfall');
 
   for(const [w,height] of sizes){
-   await page.setViewportSize({width:w,height});await page.goto(url,{waitUntil:'networkidle'});
+   await page.setViewportSize({width:w,height});await page.goto(url,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.documentElement.dataset.differentiabilityMath==='ready');
    eq(await page.locator('.slide').count(),12,'original 12 slides');
    eq(await page.locator('html').getAttribute('data-differentiability-math'),'ready','semantic MathML initialized');
    eq(await page.locator('svg').count(),13,'all 13 source-consistent diagram surfaces');

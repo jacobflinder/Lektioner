@@ -1,10 +1,24 @@
 name: Jafla week 4
 on:
+  push:
+    branches:
+      - ht-after-halloween-to-christmas-2026
+      - spring-through-summer-and-fy1-ak1-2026
+      - main
+  workflow_dispatch:
   pull_request:
     paths:
       - 'jafla/vecka4/**'
       - '.github/workflows/jafla-vecka4.yml'
+      - '.github/workflows/del22g7-fy1-kap9-qa.yml'
+      - '.github/workflows/del22g6-fy1-kap8-qa.yml'
+      - '.github/workflows/fy2-browser-qa.yml'
+      - '.github/workflows/ma4-browser-qa.yml'
+      - '.github/workflows/mato1c-browser-qa.yml'
       - 'gemensamt/fokuslage.*'
+      - 'gemensamt/start-brygga-ht.js'
+      - 'gemensamt/start-brygga-vt.js'
+      - 'gemensamt/start-brygga-vt.css'
       - 'jafla/vecka3/math.js'
       - 'jafla/vecka3/style.css'
       - 'jafla/vecka3/panel.css'
@@ -102,10 +116,12 @@ on:
       - 'mato1c/kapitel-2/tangenter-och-derivata/**'
       - 'mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/**'
       - 'mato1c/kapitel-2/tillampningar/**'
-  push:
-    branches: [main]
-    paths: ['jafla/vecka4/**', '.github/workflows/jafla-vecka4.yml']
-  workflow_dispatch:
+      - 'mato1c/kapitel-3/**'
+      - 'ma4/kapitel-4/**'
+      - 'fy1/kapitel-8/**'
+      - 'fy1/kapitel-9/**'
+      - 'fy2/kapitel-2/**'
+      - 'fy2/kapitel-3/**'
 permissions:
   contents: read
 concurrency:
@@ -134,6 +150,7 @@ jobs:
           node .github/qa/jafla-v4-compat.test.cjs
           node jafla/vecka4/check-source.cjs
           node jafla/vecka4/check-augusti-source.mjs
+          node jafla/vecka4/check-spring-source.mjs
           node jafla/vecka4/check.cjs
           node jafla/vecka3/check.cjs
       - name: Serve lessons
@@ -145,6 +162,7 @@ jobs:
           ENGINE: ${{ matrix.engine }}
         run: |
           node jafla/vecka4/check-live-source.mjs
+          node jafla/vecka4/check-spring-live-source.mjs
           node jafla/vecka4/check-ht-source.mjs
           node jafla/vecka4/check-lesson-structure.mjs
           node jafla/vecka4/check-integrated.mjs

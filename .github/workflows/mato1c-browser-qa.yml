@@ -3,10 +3,14 @@ on:
   push:
     paths:
       - "mato1c/**"
+      - "gemensamt/fokuslage.*"
+      - "gemensamt/start-brygga-ht.js"
       - ".github/workflows/mato1c-browser-qa.yml"
   pull_request:
     paths:
       - "mato1c/**"
+      - "gemensamt/fokuslage.*"
+      - "gemensamt/start-brygga-ht.js"
       - ".github/workflows/mato1c-browser-qa.yml"
   workflow_dispatch:
 concurrency:

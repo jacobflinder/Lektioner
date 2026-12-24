@@ -71,7 +71,7 @@ const close=(a,b,t=.0051)=>Math.abs(a-b)<=t;
   ok(close(await numerical('#value-slope'),df(result.x)),'model derivative numeric value equals graph '+label);
  };
  try{
-  const resp=await page.goto(URL,{waitUntil:'networkidle'});ok(resp.status()===200,'lesson responds 200');
+  const resp=await page.goto(URL,{waitUntil:'domcontentloaded'});ok(resp.status()===200,'lesson responds 200');
   ok(await page.locator('.slide').count()===10,'exact ten original slides');
   ok(await page.locator('html').getAttribute('data-growing-math')==='ready','MathML loaded');
   ok(await page.locator('#book-support math').count()===4,'four semantic formula cards inside bookwork');

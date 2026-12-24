@@ -98,7 +98,7 @@ const slides=['start','goal','box-explore','box-solution','rectangle-start',
    ok(exC(i/20)>=6-1e-7,'global exit rational '+i);
   }
   for(const [w,h] of views){
-   await page.setViewportSize({width:w,height:h});await page.goto(url,{waitUntil:'networkidle'});
+   await page.setViewportSize({width:w,height:h});await page.goto(url,{waitUntil:'domcontentloaded'});
    eq(await page.locator('.slide').count(),12,'twelve original frames');
    ok(await page.locator('.slide .eq math').count()>=85,'original + independent second-derivative MathML');
    for(let n=1;n<=12;n++){

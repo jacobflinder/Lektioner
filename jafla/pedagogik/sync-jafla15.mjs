@@ -5,7 +5,17 @@
 import fs from 'node:fs';
 const runtime=fs.readFileSync('jafla/pedagogik/jafla15-runtime.js','utf8');
 const ui=fs.readFileSync('jafla/pedagogik/jafla15-ui-template.js','utf8');
-const focusJS=fs.readFileSync('gemensamt/fokuslage.js','utf8');
+const focusSource=fs.readFileSync('gemensamt/fokuslage.js','utf8');
+const exportBegin='/* Offline export cleanup begin */',exportEnd='/* Offline export cleanup end */';
+const exportStart=focusSource.indexOf(exportBegin),exportStop=focusSource.indexOf(exportEnd,exportStart);
+if((exportStart>=0)!==(exportStop>=0)||exportStop>=0&&exportStop<exportStart)throw Error('Invalid offline export cleanup markers in shared focus source');
+const exportLineStart=exportStart>=0?focusSource.lastIndexOf('\n',exportStart)+1:-1;
+const exportBlockEnd=exportStop>=0?focusSource.indexOf('\n',exportStop+exportEnd.length):-1;
+const panelFocusSource=exportStart>=0?focusSource.slice(0,exportLineStart)+focusSource.slice(exportBlockEnd>=0?exportBlockEnd+1:exportStop+exportEnd.length):focusSource;
+const htLoaderBegin='/* HT dynamic loader begin */',htLoaderEnd='/* HT dynamic loader end */';
+const htLoaderStart=panelFocusSource.indexOf(htLoaderBegin),htLoaderStop=panelFocusSource.indexOf(htLoaderEnd,htLoaderStart);
+if((htLoaderStart>=0)!==(htLoaderStop>=0)||htLoaderStop>=0&&htLoaderStop<htLoaderStart)throw Error('Invalid HT loader markers in shared focus source');
+const focusJS=htLoaderStart>=0?panelFocusSource.slice(0,htLoaderStart).replace(/\n$/u,'')+panelFocusSource.slice(htLoaderStop+htLoaderEnd.length).replace(/^\n/u,''):panelFocusSource;
 const focusCSS=fs.readFileSync('gemensamt/fokuslage.css','utf8');
 const supportOrder=fs.readFileSync('jafla/pedagogik/jafla-support-order.js','utf8');
 const supportBegin='/* Jafla support order begin */',supportEnd='/* Jafla support order end */';
@@ -15,6 +25,8 @@ function syncSupport(html){
  const i=html.lastIndexOf('</script>');if(i<0)throw Error('Missing Jafla script');return html.slice(0,i)+'\n'+block+'\n'+html.slice(i);
 }
 const focusMarker='/* Jafla shared focus begin */',focusEnd='/* Jafla shared focus end */',cssMarker='/* Jafla shared focus CSS begin */',cssEnd='/* Jafla shared focus CSS end */';
+// Blank lines at the generated shared-focus boundaries carry no panel content.
+const comparableFocusWhitespace=html=>html.replace(/(?:\r?\n)+(?=\/\* Jafla shared focus (?:begin|end) \*\/)/g,'\n');
 function syncFocus(html){
  if(!/<html\b[^>]*data-focus-pedagogical="jafla-panel"/.test(html))html=html.replace(/<html\b([^>]*)>/,'<html$1 data-focus-pedagogical="jafla-panel">');
  const css=cssMarker+'\n'+focusCSS+'\n'+cssEnd;
@@ -55,7 +67,7 @@ for(const [path,kind] of panels){
  const start=html.indexOf('/* Jafla 1.5:'),end=html.indexOf('function context(',start);
  if(start<0||end<=start)throw Error('Missing Jafla runtime anchors: '+path);
  const out=syncLocal(syncFocus(html.slice(0,start)+runtime+'\n'+ui.replace('__J15_LESSON_KIND__',JSON.stringify(kind))+html.slice(end)),kind);
- if(process.argv.includes('--check')){if(out!==html)throw Error('Outdated Jafla inline copy: '+path)}
+ if(process.argv.includes('--check')){if(comparableFocusWhitespace(out)!==comparableFocusWhitespace(html))throw Error('Outdated Jafla inline copy: '+path)}
  else if(out!==html)fs.writeFileSync(path,out);
 }
 const newtonPath='fy1/kapitel-4/newtons-andra-lag/jafla-panel.html';
@@ -65,6 +77,6 @@ const newtonHTML=fs.readFileSync(newtonPath,'utf8');
 const start=newtonHTML.indexOf('/* Jafla 1.5:'),focusStart=newtonHTML.indexOf(focusMarker,start),end=focusStart>=0?focusStart:newtonHTML.lastIndexOf('</script>');
 if(start<0||end<=start)throw Error('Missing Newton integration');
 const out=syncLocal(syncFocus(newtonHTML.slice(0,start)+runtime+'\n'+newtonModule+'\n'+newtonUI+'\n'+(focusStart>=0?'\n':'')+newtonHTML.slice(end)),'newton');
-if(process.argv.includes('--check')){if(out!==newtonHTML)throw Error('Outdated Newton inline copy')}
+if(process.argv.includes('--check')){if(comparableFocusWhitespace(out)!==comparableFocusWhitespace(newtonHTML))throw Error('Outdated Newton inline copy')}
 else if(out!==newtonHTML)fs.writeFileSync(newtonPath,out);
 console.log('PASS seven inline runtime/UI and shared focus copies');

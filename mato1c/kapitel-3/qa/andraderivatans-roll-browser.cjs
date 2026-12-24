@@ -12,9 +12,9 @@ const out='mato1c-qa-screenshots';fs.mkdirSync(out,{recursive:true});
  async function ok(condition,message){assert.ok(condition,message);checks++}
  async function go(n){await page.selectOption('#jump',String(n-1));await ok(await page.locator('.slide.active').count()===1,'Precis en aktiv slide i steg '+n)}
  try{
-  await page.goto(root+'/mato1c/kapitel-3/',{waitUntil:'networkidle'});
+  await page.goto(root+'/mato1c/kapitel-3/',{waitUntil:'domcontentloaded'});
   await ok(await page.locator('a[href="andraderivatans-roll-for-grafen/"]').count()===1,'Kapitelindex länkar L4');
-  await page.goto(url,{waitUntil:'networkidle'});
+  await page.goto(url,{waitUntil:'domcontentloaded'});
   await ok(await page.locator('.slide').count()===12,'Tolv didaktiska avsnitt');
   await ok(await page.locator('#start').isVisible(),'Startfrågan visas först');
   await ok(!await page.locator('#start-answer').isVisible(),'Facit på start döljs');

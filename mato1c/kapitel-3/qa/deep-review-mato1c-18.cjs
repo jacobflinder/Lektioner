@@ -31,7 +31,7 @@ const hpp=x=>2*x-4;
   values.forEach(v=>test(v>=15.9,'rendered math gap >=16px: '+v.toFixed(2)));
  };
  try{
- await page.goto(url,{waitUntil:'networkidle'});
+ await page.goto(url,{waitUntil:'domcontentloaded'});
  test(await page.locator('.slide').count()===8,'eight frames');
  test(await page.evaluate(()=>document.documentElement.dataset.threeGraphsMath)==='ready','local semantic math init');
  test(await page.locator('.slide math').count()>=75,'semantic mathematics on all frames');

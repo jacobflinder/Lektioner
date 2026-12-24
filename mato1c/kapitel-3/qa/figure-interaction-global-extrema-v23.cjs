@@ -90,7 +90,7 @@ function linePoints(d){return [...d.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map(
   return state;
  };
  try{
-  await page.goto(url,{waitUntil:'networkidle'});
+  await page.goto(url,{waitUntil:'domcontentloaded'});
   equal(await page.locator('.slide').count(),9,'all nine original lesson slides');
   equal(await page.evaluate(()=>document.documentElement.dataset.globalExtremaMath),'v23-ready','math-v23 startup');
   ok(await page.locator('.slide math').count()>95,'semantic MathML throughout lesson');

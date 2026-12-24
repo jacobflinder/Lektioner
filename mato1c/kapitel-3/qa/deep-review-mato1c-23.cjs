@@ -30,7 +30,7 @@ const spacing=async id=>{
 };
 const coords=async(id,index,x,y)=>{const c=await page.locator('#'+id+' circle').nth(index).evaluate(el=>[+el.getAttribute('cx'),+el.getAttribute('cy')]);ok(close(c[0],x)&&close(c[1],y),'SVG point '+id+' index '+index)};
 try{
-await page.goto(url,{waitUntil:'networkidle'});
+await page.goto(url,{waitUntil:'domcontentloaded'});
 ok(await page.locator('.slide').count()===12,'exact twelve frames');
 ok(await page.evaluate(()=>document.documentElement.dataset.differentiabilityMath)==='ready','math renderer initialized: '+errors.join(' | '));
 ok(await page.locator('.slide math').count()>=72,'at least 72 semantic formula nodes');

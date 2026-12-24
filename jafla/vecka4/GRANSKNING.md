@@ -63,3 +63,15 @@ Publiceringsgranskning 2026-12-18: historiska fokus-/källtester har en uttryckl
 - Startfråga och klickbar återblick är tillagda på 46 Ma3c-, Ma4- och Fy1-sidor. Fy2:s 13 sidor hade redan en sådan koppling.
 - Källmanifestet omfattar respektive lektionssida och de lokala scriptsidor den laddar. `build-live-source-versions.mjs --check` ska köras efter att manifestet har byggts.
 - `check-ht-source.mjs` öppnar alla 51 nya HT-sidor i Chromium/WebKit vid 390 och 1280 px och kontrollerar Jafla-koppling, försök före hjälp, stegvis lösning, MathML, figur och startåterblick där sådan lagts till.
+
+
+## Tillägg: HT 2026 efter höstlovet till jullovet
+
+- Planeringarna innehåller 43 ordinarie webblektioner i perioden: Ma3c 16, Ma4 9, Fy1 10 och Fy2 8. Prov, veckokoll och extra tid är inte räknade som nya webblektioner. Fy1:s laborationsinstruktion ligger kvar separat.
+- Samtliga 43 sidor får den gemensamma startbryggan med en kort återblick kopplad till föregående undervisningsmoment. Ordinarie lektionsbilder och innehåll är bevarade.
+- Källbunden Jafla öppnas från alla 43 sidor och följer den aktiva bilden. MathML och synlig figur förs över till stödet. Matematiska och fysikaliska förklaringar visar fyra steg efter elevens eget försök; stödtexterna är ämnesspecifika för denna period.
+- `live-source-versions.json` omfattar nu 94 HT-rutter. Manifestet binder varje sidkälla och dess lokala skript. `check-ht-source.mjs` verifierar aktivering, återblick, stegvis hjälp, MathML, figur och bredd vid 390 och 1280 px.
+- Befintliga lektionssidor är baslinjen för detta tillägg. Det registrerar inte en ny fullständig original-/bok-/klassrumsattest för samtliga K01–K26; kursvisa innehålls- och interaktionsregressioner körs separat.
+
+
+För lektionerna efter höstlovet laddas startbrygga och Jafla via den gemensamma fokusmotorn på en uttrycklig lista med 43 rutter. Därmed ligger sidornas befintliga HTML orörd; Jafla-manifestet verifierar varje sådan HTML-fil med dess Git-blob och verifierar övriga skript med SHA-256. QA:n väntar tills de dynamiskt anslutna kontrollerna har startat.

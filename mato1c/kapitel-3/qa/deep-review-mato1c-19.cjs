@@ -25,7 +25,7 @@ const eq=(a,b,t=1e-7)=>Math.abs(a-b)<t;
   vals.forEach(n=>ok(n>=15.9,'16px math separation '+id+' = '+n.toFixed(2)));
  };
  try{
- await page.goto(url,{waitUntil:'networkidle'});
+ await page.goto(url,{waitUntil:'domcontentloaded'});
  ok(await page.locator('.slide').count()===9,'9 slides');
  ok(await page.evaluate(()=>document.documentElement.dataset.globalExtremaMath)==='v23-ready','local v2.3 MathML');
  ok(await page.locator('.slide math').count()>70,'semantic MathML count');

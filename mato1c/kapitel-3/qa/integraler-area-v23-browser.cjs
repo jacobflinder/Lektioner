@@ -20,7 +20,7 @@ const set=async(id,v)=>page.locator('#'+id).evaluate((e,value)=>{e.value=String(
 const shot=async(label)=>{await page.screenshot({path:out+'/v23-integraler-area-'+label+'.png',fullPage:false});images++};
 const coords=(points)=>points.trim().split(' ').map(p=>p.split(',').map(Number));
 try{
- await page.goto(url,{waitUntil:'networkidle'});
+ await page.goto(url,{waitUntil:'domcontentloaded'});
  yes(await page.locator('.slide').count()===12,'Exactly 12 lesson slides');
  yes(await page.locator('.slide[data-optional="true"]').count()===3,'Exactly 9 core slides and 3 optional visualizations');
  yes(await page.locator('[data-integral] math msubsup').count()>=4,'Proper stacked integral limits in semantic MathML');

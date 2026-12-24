@@ -36,7 +36,7 @@ const cs=await page.locator(sel+' circle').last().evaluate(e=>[Number(e.getAttri
 ok(close(cs[0],X(x))&&close(cs[1],Y(fn(x))),sel+' SVG geometry at '+x);
 };
 try{
-await page.goto(url,{waitUntil:'networkidle'});
+await page.goto(url,{waitUntil:'domcontentloaded'});
 ok(await page.locator('.slide').count()===12,'all 12 slides');
 ok(await page.evaluate(()=>document.documentElement.dataset.modelingExtremaMath)==='ready','MathML script initialized');
 ok(await page.locator('.slide .eq math').count()>=75,'at least 75 semantic math formula blocks');

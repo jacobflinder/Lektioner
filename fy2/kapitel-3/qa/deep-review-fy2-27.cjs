@@ -27,7 +27,8 @@ const close=(a,b,tol=1e-5)=>Number.isFinite(a)&&Math.abs(a-b)<=tol;
  const range=async(id,value)=>page.locator(id).evaluate((e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}))},value);
  const viewport=async()=>page.evaluate(()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth}));
  try{
-  const response=await page.goto(url,{waitUntil:'networkidle'});
+  const response=await page.goto(url,{waitUntil:'domcontentloaded'});
+   await page.locator('#index-btn').waitFor({state:'visible'});
   test((await page.locator('.mathml-rest math mn').allTextContents()).join('|')==='0|160 000|320 000','speed scale three native numeric labels');
   test(response.status()===200,'HTTP 200');
   test(await page.locator('main.stage > section.slide').count()===9,'nine source lesson slides');

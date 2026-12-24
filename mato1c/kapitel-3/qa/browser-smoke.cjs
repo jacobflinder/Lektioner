@@ -21,13 +21,13 @@ fs.mkdirSync(out,{recursive:true});
  }
  async function check(condition,message){assert.ok(condition,message)}
  try{
-   await page.goto(root+'/',{waitUntil:'networkidle'});
+   await page.goto(root+'/',{waitUntil:'domcontentloaded'});
    await check(await page.locator('a[href="mato1c/"]').count()===1,'Startsidan länkar kursen');
-   await page.goto(root+'/mato1c/',{waitUntil:'networkidle'});
+   await page.goto(root+'/mato1c/',{waitUntil:'domcontentloaded'});
    await check(await page.locator('a[href="kapitel-3/"]').count()===1,'Kursen länkar kapitel 3');
-   await page.goto(root+'/mato1c/kapitel-3/',{waitUntil:'networkidle'});
+   await page.goto(root+'/mato1c/kapitel-3/',{waitUntil:'domcontentloaded'});
    await check(await page.locator('a[href="vaxande-och-avtagande/"]').count()===1,'Kapitlet länkar lektionen');
-   await page.goto(base,{waitUntil:'networkidle'});
+   await page.goto(base,{waitUntil:'domcontentloaded'});
    await check(await page.locator('.slide').count()===10,'Tio lektionssteg');
    await check(await page.locator('#start').isVisible(),'Startfrågan visas först');
    await page.screenshot({path:out+'/desktop-start.png',fullPage:true});

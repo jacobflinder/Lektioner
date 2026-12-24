@@ -13,9 +13,9 @@ page.on('request',r=>{if(!r.url().startsWith(root))foreign.push(r.url())});
 async function ok(value,message){assert.ok(value,message);checks++}
 async function go(n){await page.selectOption('#jump',String(n-1));await ok(await page.locator('.slide.active').count()===1,'Endast ett aktivt avsnitt '+n)}
 try{
- await page.goto(root+'/mato1c/kapitel-3/',{waitUntil:'networkidle'});
+ await page.goto(root+'/mato1c/kapitel-3/',{waitUntil:'domcontentloaded'});
  await ok(await page.locator('a[href="modellering-och-fler-extremvardesproblem/"]').count()===1,'Kapitelnavigation innehåller lektion 8');
- await page.goto(url,{waitUntil:'networkidle'});
+ await page.goto(url,{waitUntil:'domcontentloaded'});
  await ok(await page.locator('.slide').count()===12,'Tolv lektionsavsnitt');
  await ok(await page.locator('#start').isVisible(),'Startfråga först');
  await ok(await page.locator('#box-start rect').count()>=6,'Klippmallen renderas');

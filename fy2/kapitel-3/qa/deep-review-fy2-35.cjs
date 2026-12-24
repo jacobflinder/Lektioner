@@ -23,7 +23,8 @@ fs.mkdirSync(outdir,{recursive:true});
  page.on('console',e=>{if(e.type()==='error')errors.push('console '+e.text())});
  page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:8123/')&&!r.url().startsWith('data:')&&!r.url().startsWith('blob:'))foreign.push(r.url())});
  try{
-  const res=await page.goto(url,{waitUntil:'networkidle',timeout:30000});
+  const res=await page.goto(url,{waitUntil:'domcontentloaded'});
+  await active().waitFor({state:'visible'});
   ok(res.status()===200,'HTTP 200');
   ok(await page.locator('.slide').count()===19,'original 18 regular slides plus optional Ampere law');
   ok(await page.locator('.slide[data-optional]').count()===1,'exactly one optional slide');

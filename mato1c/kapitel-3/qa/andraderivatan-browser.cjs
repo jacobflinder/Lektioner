@@ -19,9 +19,9 @@ async function go(n){
  await ok((await page.locator('.slide.active').count())===1,'Precis en aktiv slide vid steg '+n);
 }
 try{
- await page.goto(root+'/mato1c/kapitel-3/',{waitUntil:'networkidle'});
+ await page.goto(root+'/mato1c/kapitel-3/',{waitUntil:'domcontentloaded'});
  await ok(await page.locator('a[href="andraderivatan/"]').count()===1,'Kapitlet länkar lektion 3');
- await page.goto(lesson,{waitUntil:'networkidle'});
+ await page.goto(lesson,{waitUntil:'domcontentloaded'});
  await ok(await page.locator('.slide').count()===8,'Åtta lektionssteg');
  await ok(await page.locator('#start').isVisible(),'Startfrågan först');
  await ok(await page.locator('#start-f path').count()===1 && await page.locator('#start-g path').count()===1,'Startens två matematiska grafer');

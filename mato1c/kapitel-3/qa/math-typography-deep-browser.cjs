@@ -20,7 +20,7 @@ fs.mkdirSync(dir,{recursive:true});
    const errors=[],outside=[];
    page.on('pageerror',err=>errors.push(err.message));
    page.on('request',req=>{if(!req.url().startsWith(root+'/'))outside.push(req.url())});
-   await page.goto(root+'/mato1c/kapitel-3/'+slug+'/',{waitUntil:'networkidle'});
+   await page.goto(root+'/mato1c/kapitel-3/'+slug+'/',{waitUntil:'domcontentloaded'});
    const slides=page.locator('.slide'),numSlides=await slides.count();
    let numSteps=0,numSequences=0,mostDense={slide:0,count:0};
    for(let i=0;i<numSlides;i++){

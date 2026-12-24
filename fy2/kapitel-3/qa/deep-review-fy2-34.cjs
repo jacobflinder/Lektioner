@@ -30,7 +30,8 @@ page.on('pageerror',e=>exceptions.push(e.message));
 page.on('console',e=>{if(e.type()==='error')exceptions.push(e.text())});
 page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:8123/')&&!r.url().startsWith('data:')&&!r.url().startsWith('blob:'))foreign.push(r.url())});
 try{
- const response=await page.goto(url,{waitUntil:'networkidle',timeout:30000});
+ const response=await page.goto(url,{waitUntil:'domcontentloaded'});
+ await active().waitFor({state:'visible'});
  ok(response&&response.status()===200,'HTTP 200');
  ok(await page.locator('.slide').count()===15,'all original 15 slides');
  const titles=['Hur får vi en magnet av en tråd?','Båda bidragen pekar åt höger','Från strömvarv till elektromagnet','Åt vilket håll pekar fältet?','Samma strömvarv, två perspektiv','Fingrarna följer strömmen','Vad gör järnkärnan med fältet?','Vad ändras när järnkärnan sätts in?','Permeabilitet och magnetfält','Platt spole eller lång solenoid?','Hur starkt är fältet i mitten?','Hur stor ström behövs?','En platt spole med fem varv','Cirka 63 mikrotesla','Tillämpa och följ upp'];

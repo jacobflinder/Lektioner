@@ -96,7 +96,7 @@ const ids = ['start','goal','explore','examples','own','feedback','book','exit']
   ok(label.includes('= '+number),'numeric MathML matches displayed tangent slope '+where+'/'+key+'/'+x+' '+label);
  };
  try{
-  const response=await page.goto(URL,{waitUntil:'networkidle'});ok(response.status()===200,'page loads');
+  const response=await page.goto(URL,{waitUntil:'domcontentloaded'});ok(response.status()===200,'page loads');
   ok(await page.locator('.slide').count()===8,'all eight original teaching steps');
   ok(await page.locator('html').getAttribute('data-andraderivatan-math-ml')==='ready','local MathML ready');
   ok(await page.locator('#examples msup:has(mi:text-is("e"))').count()===5,'five semantically correct e^(2x) example expressions');

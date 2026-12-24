@@ -27,7 +27,7 @@ const formulaSelector=':is(p.math, p.mathline, p.math-display, p.math-work, p.ma
    const errors=[],foreign=[];
    page.on('pageerror',e=>errors.push(e.message));
    page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:8123/'))foreign.push(r.url())});
-   await page.goto(url(slug),{waitUntil:'networkidle'});
+   await page.goto(url(slug),{waitUntil:'domcontentloaded'});
    const slides=page.locator('.slide');
    let selected=false;
    for(let i=0;i<await slides.count();i++){

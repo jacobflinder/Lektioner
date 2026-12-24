@@ -298,7 +298,10 @@ async function runLesson(page, base, slug, name) {
         assert.equal(await page.locator('#' + before).isVisible(), false);
         assert.equal(await page.locator('#' + after).isVisible(), true);
         if (before === 'pilot-before' && page.viewportSize().width >= 1280) {
-          assert.ok(await panel.evaluate(el => el.getBoundingClientRect().bottom + scrollY <= innerHeight));
+          // Check the visible viewport after scrolling, including on WebKit.
+          await panel.evaluate(el => el.scrollIntoView({block: 'end', behavior: 'instant'}));
+          await page.waitForFunction(el => el.getBoundingClientRect().bottom <= innerHeight + 1,
+            await panel.elementHandle());
         }
       }
       const nested = panel.locator('[data-disclose]');

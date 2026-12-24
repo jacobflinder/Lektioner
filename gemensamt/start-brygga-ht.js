@@ -231,22 +231,65 @@
       previous: 'Laborationsuppgifter och labbrapport',
       question: 'Välj en uppgift om tryck och en om värme. Hur avgör du från frågan vilken modell som ska användas?',
       recall: 'Tryckuppgifter kopplas till kraft per area, vätsketryck eller gaslag. Vid uppvärmning utan fasbyte kopplas energin till massan, den specifika värmekapaciteten och temperaturändringen. Vid fasövergång används energi för att byta fas.'
-    }
+    },
+    "mato1c/kapitel-3/vaxande-och-avtagande": { previous: "Tillämpningar", question: "Om f(t) beskriver en storhet i en modell, vad visar tecknet på f′(t) om förändringen just då?", recall: "I tillämpningar kopplade vi derivatan till momentan förändring. Positiv derivata betyder att funktionsvärdet ökar, negativ derivata att det minskar." },
+    "mato1c/kapitel-3/extrempunkter-och-terrasspunkter": { previous: "Växande och avtagande", question: "När derivatan går från positiv till negativ vid x=a, vad händer med funktionen kring a?", recall: "Funktionen växer där f′>0 och avtar där f′<0. Ett teckenbyte från plus till minus ger en lokal maximipunkt; minus till plus ger en lokal minimipunkt." },
+    "mato1c/kapitel-3/andraderivatan": { previous: "Extrempunkter och terrasspunkter", question: "Om f′(a)=0, räcker det ensamt för att avgöra om punkten är max, min eller terrass?", recall: "Nej. Kontrollera hur f′ ändrar tecken på var sin sida. Andraderivatan kan ge ett snabbare test när f′(a)=0 och f″(a)≠0." },
+    "mato1c/kapitel-3/andraderivatans-roll-for-grafen": { previous: "Andraderivatan", question: "Vad kan du säga om grafens böjning när f″(x) är positiv respektive negativ?", recall: "f″>0 betyder att f′ ökar och grafen är konvex uppåt; f″<0 betyder att f′ minskar och grafen är konkav nedåt. Nollvärde ensamt visar inte ett inflexionsställe." },
+    "mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer": { previous: "Andraderivatans roll för grafen", question: "Om f′ växer på ett intervall, vad säger det om tecknet på f″ och om hur f lutar?", recall: "När f′ växer är f″ positiv där den är definierad. Själva tecknet på f′ visar om f växer eller avtar; f″ beskriver hur lutningen förändras." },
+    "mato1c/kapitel-3/storsta-och-minsta-varde": { previous: "Funktionens graf och derivatornas grafer", question: "På ett slutet intervall, vilka x-värden måste du jämföra för att hitta största och minsta värdet?", recall: "Undersök stationära punkter och punkter där derivatan saknas inne i intervallet, samt båda ändpunkterna. Jämför funktionsvärdena, inte bara x-värdena." },
+    "mato1c/kapitel-3/extremvardesproblem-polynomfunktioner": { previous: "Största och minsta värde", question: "När en polynomfunktion ska optimeras på ett intervall, hur hittar du kandidaterna innan du jämför funktionsvärden?", recall: "Bestäm intervallet, lös f′(x)=0 och ta med ändpunkterna. Beräkna f(x) för alla kandidater och välj det största eller minsta värdet som uppgiften frågar efter." },
+    "mato1c/kapitel-3/modellering-och-fler-extremvardesproblem": { previous: "Extremvärdesproblem med polynomfunktioner", question: "I ett optimeringsproblem, hur gör du om en textbeskrivning till en funktion med ett tillåtet intervall?", recall: "Välj variabel, skriv bivillkoret och uttryck storheten som ska optimeras som en funktion av variabeln. Ange det intervall som följer av situationens begränsningar innan du deriverar." },
+    "mato1c/kapitel-3/blandade-problem": { previous: "Extremvärdesproblem med modellering och fler extremvärdesproblem", question: "Vad i frågan hjälper dig avgöra om du ska undersöka en derivata, ett extremvärde eller en modell?", recall: "En fråga om momentan förändring leder ofta till f′. Ett största eller minsta värde kräver kandidater och jämförelse. Modellering kräver dessutom variabel, samband och rimliga villkor." },
+    "mato1c/kapitel-3/deriverbarhet": { previous: "Blandade problem", question: "Om en graf har ett hörn vid x=a, kan den ändå ha en bestämd tangentlutning där?", recall: "Kontrollera vänster- och högerderivatan. Om de inte är lika finns ingen gemensam tangentlutning, även om funktionen själv är kontinuerlig." },
+    "mato1c/kapitel-3/primitiva-funktioner": { previous: "Deriverbarhet", question: "Vilken funktion har derivatan 6x, och hur kan du kontrollera ditt förslag?", recall: "En primitiv funktion till 6x är 3x²+C. Derivera förslaget och kontrollera att derivatan blir det givna uttrycket; alla konstanter C ger samma derivata." },
+    "mato1c/kapitel-3/primitiva-funktioner-med-villkor": { previous: "Primitiva funktioner", question: "Om F′(x)=f(x), vilken extra uppgift behöver du för att bestämma konstanten i F(x)?", recall: "Integrera först och skriv +C. Använd sedan ett villkor, till exempel F(a)=b, för att beräkna C." },
+    "mato1c/kapitel-3/integraler-och-area": { previous: "Primitiva funktioner med villkor", question: "Om grafen ligger under x-axeln på ett intervall, blir den bestämda integralen positiv eller negativ där?", recall: "Den bestämda integralen är tecknad area. Geometrisk area är alltid icke-negativ och kan kräva att intervallet delas där funktionen byter tecken." },
+    "mato1c/kapitel-3/integralberakning-med-primitiv-funktion": { previous: "Integral och area", question: "När du känner en primitiv funktion F till f, hur beräknar du integralen från a till b?", recall: "Använd huvudsatsen: ∫ₐᵇ f(x) dx = F(b)−F(a). Sätt in övre gränsen först och dra sedan bort värdet vid den undre gränsen." },
+    "mato1c/kapitel-3/mer-om-integraler": { previous: "Integralberäkning med primitiv funktion", question: "Om f byter tecken inne i integrationsintervallet, varför kan du behöva dela upp integralen?", recall: "En bestämd integral summerar tecknade areor. Dela vid nollstället om du söker geometrisk area; då adderar du positiva delareor." },
+    "mato1c/kapitel-3/tillampningar-av-integraler": { previous: "Mer om integraler", question: "Om v(t) är en hastighet, vad beskriver integralen av v(t) över ett tidsintervall?", recall: "Integralen av hastighet ger förflyttning med tecken. Den totala sträckan kräver att riktning och teckenbyten hanteras separat." },
+    "ma4/kapitel-4/polar-multiplikation-division": { previous: "Polär form", question: "Vid multiplikation i polär form, hur kombineras beloppen och argumenten?", recall: "Beloppen multipliceras och argumenten adderas. Vid division beloppen divideras och argumenten subtraheras; redovisa argumentet modulo 2π." },
+    "ma4/kapitel-4/multiplicera-dividera-med-i": { previous: "Multiplikation och division i polär form", question: "Vad händer med en komplex vektor när den multipliceras med i?", recall: "Multiplikation med i roterar vektorn 90° moturs utan att ändra beloppet. Division med i roterar 90° medurs." },
+    "ma4/kapitel-4/de-moivre": { previous: "Multiplicera och dividera med i", question: "Om multiplikation med i vrider argumentet 90°, vad händer med argumentet när ett komplext tal upphöjs till n?", recall: "De Moivres formel säger att beloppet upphöjs till n och argumentet multipliceras med n: (r(cos v+i sin v))ⁿ=rⁿ(cos nv+i sin nv)." },
+    "ma4/kapitel-4/ekvationen-zn-a": { previous: "de Moivres formel", question: "När zⁿ=a löses i polär form, vilka argument måste du ta med för att få alla rötter?", recall: "Skriv a med belopp och argument och lägg till hela varv 2πk. Ta n-te roten ur beloppet och dividera varje argument med n för k=0,…,n−1." },
+    "ma4/kapitel-4/eulers-formel": { previous: "Ekvationen zⁿ = a", question: "Hur kan samma komplexa tal skrivas både med cosinus och sinus och med exponentialfunktion?", recall: "Eulers formel är eⁱᵛ=cos v+i sin v. Den kopplar polär form till exponentialform och gör argument och belopp tydliga." },
+    "ma4/kapitel-4/andragradsekvationer": { previous: "Eulers formel", question: "Vad avgör om en andragradsekvation får reella eller komplexa rötter?", recall: "Diskriminanten b²−4ac avgör typen av rötter. Om den är negativ skrivs rötterna med i; kontrollera sedan lösningarna genom insättning." },
+    "ma4/kapitel-4/polynomdivision": { previous: "Andragradsekvationer", question: "Om x=a är en rot till ett polynom P(x), vad kan du då säga om faktorn x−a?", recall: "Faktorsatsen säger att P(a)=0 precis när x−a är en faktor. Polynomdivision kan sänka graden när en sådan rot är känd." },
+    "ma4/kapitel-4/faktorsatsen": { previous: "Polynomdivision", question: "Vad måste resten bli när P(x) divideras med x−a och a är ett nollställe?", recall: "Resten är P(a). Om P(a)=0 går divisionen jämnt och x−a är en faktor." },
+    "ma4/kapitel-4/hogre-grad": { previous: "Faktorsatsen", question: "Om du redan känner en rot till ett polynom av högre grad, hur kan det hjälpa dig hitta de andra?", recall: "Faktorsatsen ger en faktor x−a. Dividera bort faktorn för att få ett polynom av lägre grad och fortsätt med en metod som passar den återstående ekvationen." },
+    "fy1/kapitel-8/coulombs-lag": { previous: "Repetition – tryck och värme", question: "Tryck beräknas som kraft delad med area. Hur tror du den elektriska kraften ändras om avståndet mellan två laddningar fördubblas?", recall: "Tryckmodellen p=F/A kopplar kraft till area. Coulombs lag är en annan kraftmodell: kraftens belopp är proportionellt mot laddningarna och omvänt proportionellt mot avståndets kvadrat." },
+    "fy1/kapitel-8/elektriska-kretsar": { previous: "Coulombs lag", question: "I Coulombs lag gav en laddning upphov till en kraft på en annan. Vilka storheter beskriver nu hur laddning rör sig i en ledare?", recall: "Ström är laddning per tid, I=ΔQ/Δt. Spänning beskriver energi per laddning, och resistans kopplar spänning till ström." },
+    "fy1/kapitel-8/serie-parallell": { previous: "Laboration – elektriska kretsar", question: "I labben mätte ni spänning och ström. Vad förväntar du dig skiljer sig mellan komponenter i serie och i parallell?", recall: "I en seriekoppling är strömmen samma genom komponenterna och spänningarna fördelas. I parallella grenar är spänningen samma över grenarna och strömmen fördelas." },
+    "fy1/kapitel-8/effekt": { previous: "Serie- och parallellkoppling", question: "När spänning och ström fördelas olika i kretsar, hur kan du beräkna den elektriska effekten?", recall: "Elektrisk effekt är energi per tid. I en krets gäller P=UI; enheter är watt, volt och ampere." },
+    "fy1/kapitel-8/elektriska-falt": { previous: "Elektrisk effekt", question: "Spänning handlar om energi per laddning. Hur kan du beskriva kraften på en laddning innan den rör sig genom en krets?", recall: "Det elektriska fältet definieras som kraft per positiv testladdning, E=F/q. Fältets riktning är den riktning en positiv testladdning skulle påverkas." },
+    "fy1/kapitel-8/potential": { previous: "Elektriska fält", question: "Om en laddning flyttas mellan två punkter i ett elektriskt fält, vad avgör hur dess elektriska potentiella energi förändras?", recall: "Potentialskillnad är ändring i energi per laddning. För en laddning q gäller ΔE=qΔV; tecknet beror på laddning och riktning." },
+    "fy1/kapitel-9/standardmodellen": { previous: "Potential", question: "Vilka partiklar i atomen bär positiv respektive negativ laddning, och vad har neutronen för laddning?", recall: "Protonen är positiv, elektronen negativ och neutronen neutral. Potential beskriver energi per laddning; standardmodellen går vidare till vilka partiklar materia och växelverkan består av." },
+    "fy1/kapitel-9/elektromagnetisk-stralning": { previous: "Standardmodellen", question: "En foton saknar elektrisk laddning men bär energi. Hur påverkas fotonens energi när frekvensen ökar?", recall: "Fotonenergin är E=hf. Högre frekvens innebär större energi; elektromagnetisk strålning kan beskrivas både som våg och som fotoner." },
+    "fy1/kapitel-9/isotoper-och-nuklider": { previous: "Elektromagnetisk strålning", question: "Två atomkärnor tillhör samma grundämne men har olika masstal. Vad måste då skilja mellan dem?", recall: "Samma grundämne har samma protonantal. Olika masstal betyder olika neutronantal; nuklidsymbolen anger protoner och nukleoner." },
+    "fy1/kapitel-9/karnreaktioner": { previous: "Isotoper och nuklider", question: "I en kärnreaktion bildas nya nuklider. Vilka tal måste balanseras på båda sidor av reaktionspilen?", recall: "Bevara nukleontalet och laddningstalet när kärnreaktioner balanseras. Kontrollera dessutom energiändringen och eventuell massdefekt." },
+    "fy2/kapitel-2/vagor-aterblick": { previous: "Vågor och interferens", question: "När två vågor möts, hur hittar du den resulterande förskjutningen i en punkt?", recall: "Superpositionsprincipen säger att förskjutningarna adderas med tecken. Konstruktiv interferens förstärker och destruktiv interferens försvagar." },
+    "fy2/kapitel-3/elektriska-falt": { previous: "Vågor och återkoppling på veckokollen", question: "I kast delar vi rörelsen i horisontell och vertikal komponent. Vilka delar av rörelsen påverkas när en laddad partikel går in i ett elektriskt fält?", recall: "Kastet kan delas upp i oberoende komponenter. I ett elektriskt fält får en laddning kraft qE och acceleration a=qE/m i fältets riktning för positiv laddning." },
+    "fy2/kapitel-3/magnetism": { previous: "Elektriska fält och kaströrelse i fält", question: "I ett elektriskt fält påverkas även en stillastående laddning. Vad behöver vara annorlunda för att en magnetisk kraft ska verka på en laddad partikel?", recall: "Elektrisk kraft qE verkar även på en stillastående laddning. Den magnetiska kraften qvB sin θ kräver rörelse och beror på vinkeln mellan hastighet och fält." },
+    "fy2/kapitel-3/strom-ger-magnetfalt": { previous: "Magnetism: magnetiskt flöde och flödestäthet", question: "Hur kan du förutsäga riktningen på magnetfältet runt en rak ledare när strömriktningen vänds?", recall: "Magnetfältet runt en lång rak ledare går i cirklar. Högerhandsregeln kopplar tummen till strömriktningen och fingrarnas krökning till fältets riktning." },
+    "fy2/kapitel-3/spolar-och-solenoider": { previous: "Ström ger magnetfält och lång rak ledare", question: "Om en ström går genom många täta varv, hur kan de enskilda varvens magnetfält tillsammans skapa ett tydligare fält?", recall: "Fälten från strömvarven överlagras. I en lång spole blir fältet ungefär jämnt inuti och svagare utanför; högerhandsregeln ger polernas riktning." },
+    "fy2/kapitel-3/jordens-magnetfalt": { previous: "Spolar och solenoider", question: "En kompassnål ställer in sig efter det lokala magnetfältet. Hur kan en spole användas som modell för att förstå jordens fält?", recall: "En strömförande spole har nord- och sydpol och ett magnetfält som liknar en stavmagnet. Jordens fält kan därför beskrivas med fältlinjer och magnetiska poler." },
+    "fy2/kapitel-3/laddade-partiklar": { previous: "Jordens magnetfält", question: "Om en laddad partikel rör sig vinkelrätt mot ett magnetfält, åt vilket håll verkar kraften jämfört med hastigheten och fältet?", recall: "Lorentzkraften står vinkelrätt mot både hastigheten och magnetfältet. Dess riktning följer högerhandsregeln för positiv laddning och vänds för negativ." },
+    "fy2/kapitel-3/raknestuga-kraft-jordfalt": { previous: "Laddade partiklar i magnetfält", question: "Vilket samband använder du för att avgöra om en laddad partikel böjs, och vad ska du kontrollera i enheten?", recall: "Magnetisk kraft är F=qvB sin θ. Jämför den med andra krafter och kontrollera att q, v och B anges i enheter som ger newton." },
   };
 
   function ensureStyles() {
     if (document.getElementById('lesson-start-bridge-style')) return;
-    const style = document.createElement('style');
-    style.id = 'lesson-start-bridge-style';
-    style.textContent = [
-      '.lesson-start-bridge{border-inline-start:4px solid #2877a8;border-radius:.45rem;background:rgba(40,119,168,.08);padding:.7rem 1rem;margin:.75rem 0 1rem;line-height:1.5}',
-      '.lesson-start-bridge-label{font-size:.82em;font-weight:700;letter-spacing:.03em;margin:0 0 .35rem}',
-      '.lesson-start-bridge-question{font-size:1.04em;font-weight:600;margin:.1rem 0 .7rem}',
-      '.lesson-start-bridge-recall{margin-top:.25rem}',
-      '.lesson-start-bridge-recall summary{cursor:pointer;font-weight:600}',
-      '.lesson-start-bridge-recall p{margin:.5rem 0 0}'
-    ].join('');
-    document.head.append(style);
+    const script = document.querySelector('script[data-start-bridge-ht]') ||
+      [...document.scripts].find(candidate => {
+        try { return new URL(candidate.src, location.href).pathname.endsWith('/gemensamt/start-brygga-ht.js'); }
+        catch { return false; }
+      });
+    if (!script?.src) return;
+    const link = document.createElement('link');
+    link.id = 'lesson-start-bridge-style';
+    link.rel = 'stylesheet';
+    link.href = new URL('start-brygga-ht.css', script.src).href;
+    document.head.append(link);
   }
   function routeKey() {
     const parts = location.pathname.split('/').filter(Boolean);
@@ -257,8 +300,9 @@
   function install() {
     ensureStyles();
     const item = lessons[routeKey()];
-    if (!item || document.querySelector('.lesson-start-bridge')) return true;
     const slide = document.querySelector('.slide.active') || document.querySelector('.slide') || document.querySelector('#stage .slide');
+    // Keep an original start question intact instead of creating a second one.
+    if (!item || document.querySelector('.lesson-start-bridge') || slide?.querySelector('[data-start-question]')) return true;
     if (!slide) return false;
     const heading = slide.querySelector('h1,h2');
     if (!heading) return false;
@@ -293,12 +337,26 @@
     return true;
   }
   const installWhenReady = () => {
-    if (install()) return;
-    const observer = new MutationObserver(() => {
-      if (install()) observer.disconnect();
-    });
+    let observer;
+    let interval;
+    let timeout;
+    const stop = () => {
+      observer?.disconnect();
+      if (interval) clearInterval(interval);
+      if (timeout) clearTimeout(timeout);
+      window.removeEventListener('load', attempt);
+    };
+    const attempt = () => {
+      if (!install()) return false;
+      stop();
+      return true;
+    };
+    if (attempt()) return;
+    observer = new MutationObserver(attempt);
     observer.observe(document.documentElement, { childList: true, subtree: true });
-    setTimeout(() => observer.disconnect(), 5000);
+    interval = setInterval(attempt, 100);
+    timeout = setTimeout(stop, 29000);
+    window.addEventListener('load', attempt, { once: true });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installWhenReady, { once: true });
   else installWhenReady();

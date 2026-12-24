@@ -178,7 +178,7 @@ function points(d){return [...d.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map(m=>(
  };
  try{
   for(const [width,height] of views){
-   await page.setViewportSize({width,height});await page.goto(url,{waitUntil:'networkidle'});
+   await page.setViewportSize({width,height});await page.goto(url,{waitUntil:'domcontentloaded'});
    eq(await page.locator('.slide').count(),8,'eight preserved slides');
    eq(await page.locator('html').getAttribute('data-three-graphs-math'),'ready','semantic typesetter loaded');
    ok(await page.locator('.slide math').count()>=82,'all known maths rendered as MathML');

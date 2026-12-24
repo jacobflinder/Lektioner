@@ -17,7 +17,8 @@ const close=(a,b,t=.05)=>Number.isFinite(a)&&Math.abs(a-b)<=t;
  const img=async tag=>{await page.screenshot({path:out+'/fy2-electric-v2-'+tag+'.png',fullPage:true});shots++};
  const rect=async sel=>page.locator(sel).boundingBox();
  try{
-  let response=await page.goto('http://127.0.0.1:8123/fy2/kapitel-3/elektriska-falt/',{waitUntil:'networkidle'});
+  let response=await page.goto('http://127.0.0.1:8123/fy2/kapitel-3/elektriska-falt/',{waitUntil:'domcontentloaded'});
+   await page.locator('#index-btn').waitFor({state:'visible'});
   ok(response.status()===200,'HTTP 200');
   ok(await page.locator('main .slide').count()===9,'all nine original lesson slides');
   ok(await page.locator('.practice-card').count()===9,'original nine practice questions preserved');

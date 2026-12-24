@@ -66,7 +66,7 @@ assert.ok(d(f,-1)<0&&d(x=>2*x,-1)>0&&!almost(d(f,-1),0),'Avtagande trots positiv
   for(let i=0;i<n;i++)await node.locator('[data-seq-next]').click();
  };
  try{
-  const response=await page.goto(BASE,{waitUntil:'networkidle',timeout:30000});assert.equal(response.status(),200);
+  const response=await page.goto(BASE,{waitUntil:'domcontentloaded',timeout:30000});assert.equal(response.status(),200);
   assert.equal(await page.locator('.slide').count(),8,'Åtta bevarade lektionsbilder');
   assert.equal(await page.locator('#jump option').count(),8);
   assert.equal(await page.locator('html').getAttribute('data-andraderivatan-math-ml'),'ready','MathML lokal på varje relevant uttryck');

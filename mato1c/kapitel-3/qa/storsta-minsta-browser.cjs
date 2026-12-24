@@ -14,9 +14,9 @@ const evidence='mato1c-qa-screenshots';fs.mkdirSync(evidence,{recursive:true});
  const ok=async(val,reason)=>{assert.ok(val,reason);checks++};
  const go=async(n)=>{await page.selectOption('#jump',String(n-1));await ok(await page.locator('.slide.active').count()===1,'Ett aktivt steg '+n)};
  try{
-  await page.goto(root+'/mato1c/kapitel-3/',{waitUntil:'networkidle'});
+  await page.goto(root+'/mato1c/kapitel-3/',{waitUntil:'domcontentloaded'});
   await ok(await page.locator('a[href="storsta-och-minsta-varde/"]').count()===1,'Kapitelöversikten länkar lektionen');
-  await page.goto(url,{waitUntil:'networkidle'});
+  await page.goto(url,{waitUntil:'domcontentloaded'});
   await ok(await page.locator('.slide').count()===9,'Nio lektionssteg');
   await ok(await page.locator('#start').isVisible(),'Startfrågan först');
   await ok(!await page.locator('#start-answer').isVisible(),'Startens lösning dold');

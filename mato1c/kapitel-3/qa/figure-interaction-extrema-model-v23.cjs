@@ -118,7 +118,7 @@ function coords(d){return [...d.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map(m=>[
   for(let t=0;t<=4;t+=.025)ok(H(t)<=45+1e-8,'rocket valid time '+t);
   for(let x=0;x<=6;x+=.025)ok(V(x)<=4+1e-8,'profit valid domain '+x);
   for(const [w,h] of views){
-   await page.setViewportSize({width:w,height:h});await page.goto(url,{waitUntil:'networkidle'});
+   await page.setViewportSize({width:w,height:h});await page.goto(url,{waitUntil:'domcontentloaded'});
    eq(await page.locator('.slide').count(),10,'ten original slides');
    ok(await page.locator('.slide math').count()>=85,'all semantic mathematical source equations');
    for(let n=1;n<=10;n++){
@@ -159,7 +159,9 @@ function coords(d){return [...d.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map(m=>[
      }
      await page.locator('[data-price="100"]').click();await page.locator('#ticket-check').click();
      ok((await page.locator('#ticket-feedback').innerText()).includes('Rätt'),'correct price feedback');
-     ok(await page.locator('#ticket-feedback math').count()===1,'semantic dynamic derivative feedback');
+     const derivativeFeedback=page.locator('#ticket-feedback math[aria-label="I′(x)=1000−10x"]');
+     await derivativeFeedback.waitFor({state:'attached'});
+     ok(await derivativeFeedback.count()===1,'semantic dynamic derivative feedback');
     }
     if(n===7){
      await page.locator('#rocket-time').fill('1');await page.locator('#rocket-height').fill('45');

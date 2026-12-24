@@ -13,9 +13,9 @@ const out='mato1c-qa-screenshots';fs.mkdirSync(out,{recursive:true});
  async function ok(b,msg){assert.ok(b,msg);checks++}
  async function go(n){await page.selectOption('#jump',String(n-1));await ok(await page.locator('.slide.active').count()===1,'Precis en aktiv slide '+n)}
  try{
-  await page.goto(root+'/mato1c/kapitel-3/',{waitUntil:'networkidle'});
+  await page.goto(root+'/mato1c/kapitel-3/',{waitUntil:'domcontentloaded'});
   await ok(await page.locator('a[href="blandade-problem/"]').count()===1,'Kapitelindex länkar L9');
-  await page.goto(url,{waitUntil:'networkidle'});
+  await page.goto(url,{waitUntil:'domcontentloaded'});
   await ok(await page.locator('.slide').count()===11,'Elva lektionssteg');
   await ok(await page.locator('#start').isVisible(),'Starten först');
   await page.screenshot({path:out+'/lesson9-start-desktop.png',fullPage:true});
