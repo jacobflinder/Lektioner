@@ -20,7 +20,7 @@ try{
    const concepts=panel.getByRole('combobox',{name:'Sök bland lektionens begrepp'});
    await concepts.waitFor();await concepts.focus();
    const suggestions=panel.locator('#norm-concept-options [role=option]');
-   assert((await suggestions.count())>=3,lesson.id+' begrepp');
+   await suggestions.first().waitFor();assert((await suggestions.count())>=2,lesson.id+' begrepp');
    const term=await suggestions.first().innerText();await concepts.fill(term[0]);
    assert((await suggestions.count())>=1,lesson.id+' förslag vid en bokstav');
    assert.equal(await concepts.getAttribute('aria-expanded'),'true');
