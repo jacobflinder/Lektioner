@@ -218,8 +218,8 @@
     },
     "fy2/kapitel-3/avslutning-elektromagnetism/index.html": {
       "kind": "content",
-      "sourceDigest": "5134b4f183ade6b1a8af2c33bcf4b60feb7bec5a5523d28cd3a94f7058d865a8",
-      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest. I denna uppdatering tillkommer en Jafla-bild till effektivvärdet: topp ≈325 V, U_eff≈230 V samt likspänningens likvärdiga medeleffekt. Lektionssidan och klassrummets uppgiftsinnehåll ändras inte. Figuren har renderats och kontrollerats i Chromium.\n2026-12-23: Jaflas live-ruttmappning är kontrollerad för den här lektionen; den väljer befintlig panel och ändrar inte lektionens matematik, exempel eller facit.",
+      "sourceDigest": "134494ddbe4dc3941bc77fc925c913834a3608f38cbb74f2c25ec1e9255fcc98",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest. I denna uppdatering tillkommer en Jafla-bild till effektivvärdet: topp ≈325 V, U_eff≈230 V samt likspänningens likvärdiga medeleffekt. Lektionssidan och klassrummets uppgiftsinnehåll ändras inte. Figuren har renderats och kontrollerats i Chromium.\n2026-12-23: Jaflas live-ruttmappning är kontrollerad för den här lektionen; den väljer befintlig panel och ändrar inte lektionens matematik, exempel eller facit.\n2026-12-24: Källdigest omräknad efter additiv registrering av andra lektioner i startaren. Denna lektionsmaterial och befintliga Jafla-stöd är oförändrade.",
       "cardIds": [
         "fy2-ac",
         "fy2-acbook",
@@ -1994,8 +1994,8 @@
     },
     "fy2/kapitel-3/qa/browser-smoke.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "88c7f5c807a16ecf9318026f6f01388e90a9d8fefa3a40407095b2f425ae06f9",
-      "note": "Enbart testets exakta resurstillåtelselista. Jaflas launcher.js med explicit data-markör och samma-origins launcher.css tillåts endast för induktionslektionen. Exakt två Jafla-resurser krävs. Kontroll av alla andra resurser, inbäddade skript, fokusläge, geometri och interaktioner bevarad. Inga elevresurser ändras av QA-filen.\nRegressionsprov utanför elevkoden. Uppdaterad kontroll av lärarens handregel; ingen ändring av ämneskrav eller elevmaterial från testfilen.\nSammanfogning: fyra exakt namngivna lokala resurser på induktion, inga andra; separat öppning av båda panelerna, endast en öppen i taget, bibehållen sandbox för fördjupning. Ny browserkontroll krävs.\nProv av båda visningslägena för induktion.\n2026-12-23: Källpinnen uppdaterad till aktuell testfil. Kontrollen är fortsatt en browser smoke-test för uttryckligen tillåtna lokala Jafla-resurser; den ändrar inget elevmaterial.\n2026-12-23: Tillåt endast den befintliga same-origin-kursstilmallen `../gemensamt/lektion.css` utöver de redan namngivna resurserna. Testet avvisar fortsatt övriga externa skript och stilmallar; inga elevsidor ändras.\n2026-12-23: Exakta same-origin HT/Jafla-stödfiler tillåts endast för de tre lektioner där bryggan laddas dynamiskt.\n2026-12-23: Browser smoke-testen väntar nu på DOMContentLoaded i stället för nätverks-idle innan den testar lektionsbilderna. Kontrollerna av sidantal, navigation, figurer och resurser är oförändrade; sena nätverksanrop ger inte längre en falsk timeout."
+      "sourceDigest": "43e92af1d85accb44efd78e50dfa6c45608820cd2f2e5833ad449900b6656291",
+      "note": "Enbart testets exakta resurstillåtelselista. Jaflas launcher.js med explicit data-markör och samma-origins launcher.css tillåts endast för induktionslektionen. Exakt två Jafla-resurser krävs. Kontroll av alla andra resurser, inbäddade skript, fokusläge, geometri och interaktioner bevarad. Inga elevresurser ändras av QA-filen.\nRegressionsprov utanför elevkoden. Uppdaterad kontroll av lärarens handregel; ingen ändring av ämneskrav eller elevmaterial från testfilen.\nSammanfogning: fyra exakt namngivna lokala resurser på induktion, inga andra; separat öppning av båda panelerna, endast en öppen i taget, bibehållen sandbox för fördjupning. Ny browserkontroll krävs.\nProv av båda visningslägena för induktion.\n2026-12-23: Källpinnen uppdaterad till aktuell testfil. Kontrollen är fortsatt en browser smoke-test för uttryckligen tillåtna lokala Jafla-resurser; den ändrar inget elevmaterial.\n2026-12-23: Tillåt endast den befintliga same-origin-kursstilmallen `../gemensamt/lektion.css` utöver de redan namngivna resurserna. Testet avvisar fortsatt övriga externa skript och stilmallar; inga elevsidor ändras.\n2026-12-23: Exakta same-origin HT/Jafla-stödfiler tillåts endast för de tre lektioner där bryggan laddas dynamiskt.\n2026-12-23: Browser smoke-testen väntar nu på DOMContentLoaded i stället för nätverks-idle innan den testar lektionsbilderna. Kontrollerna av sidantal, navigation, figurer och resurser är oförändrade; sena nätverksanrop ger inte längre en falsk timeout.\n2026-12-24: Webbläsarkontrollen har anpassats till den exakta Jafla-startaren eller till den aktuella lösningens egen sammanfattningsknapp. Lektionsinnehållet är oförändrat."
     },
     "fy2/kapitel-3/qa/deep-review-fy2-27.cjs": {
       "kind": "technical-only",
@@ -2303,11 +2303,11 @@
     },
     "jafla/vecka4/launcher.js": {
       "kind": "content",
-      "sourceDigest": "e747580ed0a72f4a69acbeee0730d2f15afd8304befa19790e8105822f9ec547",
+      "sourceDigest": "306298f00c76df4cfa9fe4be4a1cb1ca84b12849e238500a0c3d66d748816474",
       "affectedLessons": [
         "fy2/kapitel-3/avslutning-elektromagnetism/index.html"
       ],
-      "note": "På effektivvärdets bild visas nu toppvärdet ≈325 V, U_eff=Û/√2≈230 V samt likspänning 230 V med samma genomsnittliga effekt i samma resistor. Datafigur skickas när källbilden saknar synligt grafiskt objekt.\n2026-12-23: Aktuella live-ID-rutter är versionsbundna till respektive lektionsadress. Ändringen väljer befintliga Jafla-moduler och ändrar inte lektionernas begrepp, beräkningar, frågor eller facit."
+      "note": "På effektivvärdets bild visas nu toppvärdet ≈325 V, U_eff=Û/√2≈230 V samt likspänning 230 V med samma genomsnittliga effekt i samma resistor. Datafigur skickas när källbilden saknar synligt grafiskt objekt.\n2026-12-23: Aktuella live-ID-rutter är versionsbundna till respektive lektionsadress. Ändringen väljer befintliga Jafla-moduler och ändrar inte lektionernas begrepp, beräkningar, frågor eller facit.\n2026-12-24: Den gemensamma startaren har fått åtta additiva, fullständiga lektionsvägar. Befintliga kopplingar, källkontroll och elevinnehåll är oförändrade.\n2026-12-24: Två befintliga interaktiva verkstäder utan bilder i lektionsnavigeringen har fått en gemensam Jafla-koppling till deras synliga huvudvy och flik. Snabbkoll markeras som skyddad."
     },
     "jafla/vecka4/panel.css": {
       "kind": "technical-only",
@@ -2316,8 +2316,8 @@
     },
     "jafla/vecka4/panel.html": {
       "kind": "technical-only",
-      "sourceDigest": "1fa20ac49711517e99a00d44b2f41260f5958b9fbe1fcc4c65612d879565fe7e",
-      "note": "2026-12-22: Panelens oförändrade CSS-regler flyttades från inline-block till samma-origin panel.css så att panelens befintliga style-src 'self'-CSP inte blockerar dem. Inga frågor, svar eller beteenden ändrades; CI kontrollerar att CSP-varningen försvinner."
+      "sourceDigest": "4cfd808322d9a22adf75ab2cf9d84a89ac1562b09b85e3600db690b437beed83",
+      "note": "2026-12-22: Panelens oförändrade CSS-regler flyttades från inline-block till samma-origin panel.css så att panelens befintliga style-src 'self'-CSP inte blockerar dem. Inga frågor, svar eller beteenden ändrades; CI kontrollerar att CSP-varningen försvinner.\n2026-12-24: Laddar den gemensamma normmodulen före paneldata. Ändringen är teknisk."
     },
     "ma4/kapitel-1/qa/additions-och-subtraktionsformler.cjs": {
       "kind": "technical-only",
@@ -2351,7 +2351,7 @@
     },
     "ma4/kapitel-1/qa/trigonometriska-ettan.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "decd49fa27864135045b8ca085e5baafca236495ba12dc6ff6a59ab50d6c5815",
+      "sourceDigest": "42d9839f48e000e7bd5935df0f5e96ded7f8878a871ba9a9417a8b1c6df1b0c7",
       "note": "Navigationsprovet följer nu den faktiska ordningen där målsidan är sist och kontrollerar att framåtknappen stängs där. Testet verifierar även korslänken till avslutningen; ingen lektionsfil ändras."
     },
     "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/style.css": {
@@ -2883,6 +2883,61 @@
       "kind": "technical-only",
       "sourceDigest": "ed3c7cc804bad7fce427231f41bd27e9c7390ce9ac94a35f9fb87c55bcbceb4f",
       "note": "Teknisk stabilisering av magnetismens browserregression: sidladdningen väntar på DOMContentLoaded i stället för nätverksinaktivitet. Undervisningsinnehåll, figurer och assertioner är oförändrade."
+    },
+    "fy2/kapitel-3/qa/deep-review-fy2-26.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "61067b3184854355c872bec277d34bc0c7352f334c639b33426ec8b2b74bc0d0",
+      "note": "\n2026-12-24: Webbläsarkontrollen har anpassats till den exakta Jafla-startaren eller till den aktuella lösningens egen sammanfattningsknapp. Lektionsinnehållet är oförändrat."
+    },
+    "ma4/kapitel-1/qa/forskjutna-kurvor.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "95096a4ef29afbe9d0b71ac4508b74114a06cda719541f178959700a752243ad",
+      "note": "\n2026-12-24: Webbläsarkontrollen har anpassats till den exakta Jafla-startaren eller till den aktuella lösningens egen sammanfattningsknapp. Lektionsinnehållet är oförändrat."
+    },
+    "jafla/vecka4/panel.js": {
+      "kind": "technical-only",
+      "sourceDigest": "31935c6e4fb663fc7bdd0fa50d0b6125d72b646689df96f2299eb6acf345d4a8",
+      "note": "Kontrollerar befintlig lektionsfunktion och hanterar lösningspaneler och skyddade lägen korrekt."
+    },
+    "ma4/kapitel-1/qa/enhetscirkeln-symmetrier.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "7ca253675699f95f496deada3c0272431a06f5c6ba99e034b672f16fa58adc03",
+      "note": "Kontrollerar befintlig lektionsfunktion och hanterar lösningspaneler och skyddade lägen korrekt."
+    },
+    "ma4/kapitel-1/qa/geogebra.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "36f13281215e7b7c78bf8bee1251b4875e777e67e989f6fc822908a9d4fb13fa",
+      "note": "Kontrollerar befintlig lektionsfunktion och hanterar lösningspaneler och skyddade lägen korrekt."
+    },
+    "ma4/kapitel-1/qa/radianer-och-trigonometriska-ekvationer.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "65d3bfca61acb0360d01b61b13f6b229e8c80f992b59ef890fe2ffea50de6ac0",
+      "note": "Kontrollerar befintlig lektionsfunktion och hanterar lösningspaneler och skyddade lägen korrekt."
+    },
+    "ma4/kapitel-1/qa/sinus-och-cosinusfunktioner.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "c1e18ef802a9107a240f43574977bab230f9a081e4fab80566817cfcb00105e3",
+      "note": "Kontrollerar befintlig lektionsfunktion och hanterar lösningspaneler och skyddade lägen korrekt."
+    },
+    "ma4/kapitel-1/qa/tangensfunktioner.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "dd245e05b28ba60c4456c981ec35c4fe34ca185616e2437ddb29f0610f507834",
+      "note": "Kontrollerar befintlig lektionsfunktion och hanterar lösningspaneler och skyddade lägen korrekt."
+    },
+    "ma4/kapitel-1/qa/trigonometriska-ekvationer-och-digitala-verktyg.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "b562884687c7904f068a47c184a92f447c5b6df550ab197e8c67b76b3cec5c0a",
+      "note": "Kontrollerar befintlig lektionsfunktion och hanterar lösningspaneler och skyddade lägen korrekt."
+    },
+    "ma4/kapitel-1/qa/trigonometriska-modeller.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "acd267da9eaea80404d0d82e07f6a1a685323b8bfe64a8fc8a71249bcb3408cf",
+      "note": "Kontrollerar befintlig lektionsfunktion och hanterar lösningspaneler och skyddade lägen korrekt."
+    },
+    "ma4/kapitel-1/qa/summan-av-sinus-och-cosinus.cjs": {
+      "kind": "technical-only",
+      "note": "Kontrollerar befintlig lektionsfunktion och väljer rätt lösningspanel vid test.",
+      "sourceDigest": "e47ad4e95211e30047f0de8226bc3742fafe1b507731a33fcbf94e8a7cf78d08"
     }
   },
   "exclusions": {

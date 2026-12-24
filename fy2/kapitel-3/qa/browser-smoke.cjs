@@ -34,15 +34,17 @@ const sharedAssetLessons=new Set(['laddade-partiklar','jordens-magnetfalt','indu
        const week3Asset=e=>lesson==='induktion'&&(e.matches('script[src="../../../jafla/vecka3/launcher.js"][data-jafla15-vecka3]')||(e.tagName==='LINK'&&e.rel==='stylesheet'&&e.href===new URL('../../../jafla/vecka3/launcher.css',location.href).href));
        const dynamicSupportRoutes=new Set(['laddade-partiklar','jordens-magnetfalt','raknestuga-kraft-jordfalt']);
        const dynamicSupportPaths=new Set(['/gemensamt/start-brygga-ht.js','/gemensamt/start-brygga-ht.css','/jafla/vecka4/launcher.js','/jafla/vecka4/launcher.css','/jafla/vecka3/launcher.css']);
+       const normAsset=e=>{if(lesson!=='demonstrationer-elektromagnetism')return false;if(e.matches('script[src="../../../jafla/vecka4/launcher.js"][data-jafla-source-help]'))return true;try{const u=new URL(e.src||e.href,location.href);return e.tagName==='LINK'&&e.rel==='stylesheet'&&u.origin===location.origin&&['/jafla/vecka4/launcher.css','/jafla/vecka3/launcher.css'].includes(u.pathname)}catch{return false}};
        const dynamicSupportAsset=e=>{if(!dynamicSupportRoutes.has(lesson))return false;try{const url=new URL(e.src||e.href,location.href);return url.origin===location.origin&&dynamicSupportPaths.has(url.pathname)}catch{return false}};
        const slides=[...document.querySelectorAll('#slides > .slide')];
        return {
+        normAssets:[...document.querySelectorAll('script[src],link[rel="stylesheet"][href]')].filter(normAsset).length,
         bundled:document.querySelectorAll('script[data-fy2-bundled]').length,
         styled:getComputedStyle(document.body).fontFamily.includes('system-ui'),
         hidden:slides.length>1 && getComputedStyle(slides[1]).display==='none',
         counter:document.getElementById('counter')?.textContent,
         navigationOptions:document.querySelectorAll('#jump option').length,
-        externalAssets:[...document.querySelectorAll('script[src],link[rel="stylesheet"][href]')].filter(e=>!e.matches('script[src="../../../gemensamt/fokuslage.js"][data-focus-asset],link[rel="stylesheet"][href="../../../gemensamt/fokuslage.css"][data-focus-asset]')&&!(lesson==='induktion'&&e.matches('script[src="jafla.js"][defer],link[rel="stylesheet"][href="jafla.css"]')&&new URL(e.src||e.href).origin===location.origin)&&!week3Asset(e)&&!dynamicSupportAsset(e)).length,
+        externalAssets:[...document.querySelectorAll('script[src],link[rel="stylesheet"][href]')].filter(e=>!e.matches('script[src="../../../gemensamt/fokuslage.js"][data-focus-asset],link[rel="stylesheet"][href="../../../gemensamt/fokuslage.css"][data-focus-asset]')&&!(lesson==='induktion'&&e.matches('script[src="jafla.js"][defer],link[rel="stylesheet"][href="jafla.css"]')&&new URL(e.src||e.href).origin===location.origin)&&!week3Asset(e)&&!dynamicSupportAsset(e)&&!normAsset(e)).length,
         jaflaAssets:document.querySelectorAll('script[src="jafla.js"][defer],link[rel="stylesheet"][href="jafla.css"]').length,
         week3Assets:[...document.querySelectorAll('script[src],link[rel="stylesheet"][href]')].filter(week3Asset).length,
         focusAssets:document.querySelectorAll('script[src="../../../gemensamt/fokuslage.js"][data-focus-asset],link[rel="stylesheet"][href="../../../gemensamt/fokuslage.css"][data-focus-asset]').length,
@@ -58,6 +60,7 @@ const sharedAssetLessons=new Set(['laddade-partiklar','jordens-magnetfalt','indu
       check(state.counter==='1 / '+expected,label+' counter not initialized: '+state.counter);
       check(state.navigationOptions===expected,label+' jump selector has '+state.navigationOptions+' options, expected '+expected);
       check(!state.warning,label+' lesson start warning is visible');
+      check(state.normAssets===(lesson==='demonstrationer-elektromagnetism'?3:0),label+' exact Jafla assets');
       check(state.externalAssets===0,label+' bundled page relies on unapproved external scripts or CSS');
       check(state.focusAssets===(state.focusMode?2:0),label+' exact opt-in focus asset count');
       if(lesson==='induktion'){

@@ -27,7 +27,7 @@ async function main() {
         if (width >= 1280) await page.locator('#mode').click();
         await page.locator('#jump').selectOption(id);
         const slide = page.locator(`#${id}`);
-        if (id === 'period') await slide.locator('summary').press('Enter');
+        if (id === 'period') await slide.locator('details.answer > summary').press('Enter');
         const link = slide.locator('a[data-geogebra]');
         if (slug === 'forskjutna-kurvor') {
           const instructions = await link.locator('..').textContent();

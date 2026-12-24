@@ -6,3 +6,7 @@ math[display="inline"]{display:inline math;font-size:1.08em;padding:0;vertical-a
 
 
 .jafla-slide-questions{margin:12px 0;padding:14px;border:1px solid #b8cbd3;border-radius:10px;background:#f4f8fa}.jafla-slide-questions h2{margin:0 0 8px;font-size:1.05rem}.jafla-slide-questions p{margin:6px 0 10px}.jafla-slide-question-list{display:grid;gap:8px}.jafla-slide-question-list button{min-height:44px;text-align:left;white-space:normal;line-height:1.35}.stages{display:grid;gap:8px;margin:12px 0}.stages p{padding:10px;border-left:3px solid #437f91;background:#f4f8fa;line-height:1.55}.practice-view textarea,#message textarea{display:block;width:100%;min-height:76px;margin:6px 0;font:inherit}
+
+#visual figure,.norm-example-figure figure{margin:1rem 0;padding:.75rem;border:1px solid #b3cbd3;border-radius:12px;background:#f4f8fa;max-width:560px}
+#visual figure svg,.norm-example-figure figure svg{display:block;width:100%;height:auto;max-height:380px}
+#visual figcaption,.norm-example-figure figcaption{font-size:.9rem;line-height:1.45;color:#294c5b;margin-top:.4rem}

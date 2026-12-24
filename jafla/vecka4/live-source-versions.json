@@ -5832,5 +5832,185 @@
       "path": "gemensamt/start-brygga-vt.js",
       "sha256": "f2827ed48c3b58efa8c5eaa473bf1e5acb2157592105b759b11989c0a73bfcbf"
     }
+  ],
+  "live-norm-newton3": [
+    {
+      "path": "fy1/gemensamt/app.js",
+      "sha256": "972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"
+    },
+    {
+      "path": "fy1/kapitel-2/lektion.js",
+      "sha256": "f70a8fbeeea4620cf287650182116bf3ca0d4335ed1ac56760f33fa5f21ea61d"
+    },
+    {
+      "path": "fy1/kapitel-3/rorelse.js",
+      "sha256": "d275e8df4aa3b8484ac0b7acb17c0066bf2917dee1f35e3a38577e775f400f18"
+    },
+    {
+      "path": "fy1/kapitel-4/kraftdiagram.js",
+      "sha256": "db92231150fa8c15b0ee003218c2b44cfa6730a635479e376decbe73aaba11bf"
+    },
+    {
+      "path": "fy1/kapitel-4/newtons-tredje-lag/index.html",
+      "sha256": "66c175cd93601ef3ac7ad97dd65b58c80e179196e9c83697e3ecadfd1ad0c856"
+    },
+    {
+      "path": "fy1/kapitel-4/newtons-tredje-lag/newtons-tredje-lag.js",
+      "sha256": "0f90a43ce53d08e82361e726a971d6e36fefa1753d8d50d0684e590174979dce"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
+    }
+  ],
+  "live-norm-varme": [
+    {
+      "path": "fy1/gemensamt/app.js",
+      "sha256": "972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"
+    },
+    {
+      "path": "fy1/kapitel-2/lektion.js",
+      "sha256": "f70a8fbeeea4620cf287650182116bf3ca0d4335ed1ac56760f33fa5f21ea61d"
+    },
+    {
+      "path": "fy1/kapitel-3/rorelse.js",
+      "sha256": "d275e8df4aa3b8484ac0b7acb17c0066bf2917dee1f35e3a38577e775f400f18"
+    },
+    {
+      "path": "fy1/kapitel-4/kraftdiagram.js",
+      "sha256": "db92231150fa8c15b0ee003218c2b44cfa6730a635479e376decbe73aaba11bf"
+    },
+    {
+      "path": "fy1/kapitel-7/varme-mathml.js",
+      "sha256": "d8f0b02f1a5b9da84ebe88c513ea133925f6f3de629a31fa6e199b8c97deb894"
+    },
+    {
+      "path": "fy1/kapitel-7/varme-och-temperatur/index.html",
+      "sha256": "75cdadfd4e02a159dbed7085da991ff2644843e288e5eec377cd6acf91e14b2f"
+    },
+    {
+      "path": "fy1/kapitel-7/varme-och-temperatur/varme-och-temperatur.js",
+      "sha256": "cff2df579c49fd2b19e19dafbbf4b4ad68ba7d7f8a7a9c1eb21070617af854f1"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
+    }
+  ],
+  "live-norm-klang": [
+    {
+      "path": "fy2/kapitel-2/grundton-overtoner-klang/index.html",
+      "sha256": "a7d97c3e8da21283805191ece469837213944c5486bb934f6936b71e78342a81"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
+    }
+  ],
+  "live-norm-emdemo": [
+    {
+      "path": "fy2/kapitel-3/demonstrationer-elektromagnetism/index.html",
+      "sha256": "710b513df1bf7d019377e2a806d0d86f0088fd76cb7122f742c13271ad18f761"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
+    }
+  ],
+  "live-norm-emrakna": [
+    {
+      "path": "fy2/kapitel-3/raknestuga/index.html",
+      "sha256": "7b3980ed606ed148f8eec855e861c550e7ea1a892573efba49d76fc643d96ff6"
+    },
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
+    }
+  ],
+  "live-norm-sincos": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/del15-math.js",
+      "sha256": "d48bde0ddd9abcbe1357e4561fb7e104265afbd89666b20110ceeccc25c097fa"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/geogebra.js",
+      "sha256": "9d0aaf415657adf1346bca2e0ac2b9d719e2de7be580ef5d0fde1b871fb047dc"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/sinus-och-cosinusfunktioner/grafer.js",
+      "sha256": "45e8fe6d52e3181a5eea24229926a7f1107ada9d530ccdb5d69e331bb4006c7f"
+    },
+    {
+      "path": "ma4/kapitel-1/sinus-och-cosinusfunktioner/index.html",
+      "sha256": "d112aac88edb741bfe240f175057f3172697d7595fb2a1abbc644f6894e64a08"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    }
+  ],
+  "live-norm-trigverk": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/del15-math.js",
+      "sha256": "d48bde0ddd9abcbe1357e4561fb7e104265afbd89666b20110ceeccc25c097fa"
+    },
+    {
+      "path": "ma4/kapitel-1/assets/practice.js",
+      "sha256": "b9e68a46a231fd5489f371fe6bc34b6204981e73220f2fe6f4983ebae3e8463c"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometriska-ekvationer-och-digitala-verktyg/index.html",
+      "sha256": "dc416a20f024bb920bb1b0e30c2170fa82524a3475f704371545a4270dad876b"
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometriska-ekvationer-och-digitala-verktyg/skarningar.js",
+      "sha256": "391d0cc2f34cbb6f75b7a697b086427187ade843792449c79dbba9edd9a691cb"
+    }
+  ],
+  "live-norm-enhetscirkel": [
+    {
+      "path": "gemensamt/fokuslage.js",
+      "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
+    },
+    {
+      "path": "ma4/kapitel-4/assets/del18-math.js",
+      "sha256": "c421360452c459295117fddcfb40145828bbc2a4ce26804bf7995cc38bcf9775"
+    },
+    {
+      "path": "ma4/kapitel-4/assets/math-presentation.js",
+      "sha256": "de399cd56536aeb205ec81f5d5051090dd4a372a266952b1066b9062f6ba52eb"
+    },
+    {
+      "path": "ma4/kapitel-4/enhetscirkeln/index.html",
+      "sha256": "513a5bd64d6ebac14de1cd840bcf6efe6a1e1ce77c35aca7be55497f68037f5d"
+    },
+    {
+      "path": "ma4/kapitel-4/enhetscirkeln/math-polish.js",
+      "sha256": "89a8e73d2c8f34a26cf5683253ecf7866df0615cc57a1fe6e523a87ea284de84"
+    },
+    {
+      "path": "ma4/kapitel-4/enhetscirkeln/understand.js",
+      "sha256": "37de8c15c39425a5fc37daf978a857106a5f2a18fae7afc72f7fa54a190dc8f0"
+    },
+    {
+      "path": "ma4/kapitel-4/enhetscirkeln/unit-circle.js",
+      "sha256": "435b246af877f836811f85433093c1d70f59cba52c9bde45e073ed1be34736b9"
+    }
   ]
 }

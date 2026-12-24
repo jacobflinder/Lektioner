@@ -202,6 +202,14 @@ const lessons=[
  ['fy2/kapitel-4/atomens-elektronstruktur','live-vt27-fy2-kapitel-4-atomens-elektronstruktur'],
  ['fy2/kapitel-4/kvanttal-pauliprincipen','live-vt27-fy2-kapitel-4-kvanttal-pauliprincipen'],
  ['fy2/kapitel-5/grupparbete','live-vt27-fy2-kapitel-5-grupparbete'],
+ ['fy1/kapitel-4/newtons-tredje-lag','live-norm-newton3'],
+ ['fy1/kapitel-7/varme-och-temperatur','live-norm-varme'],
+ ['fy2/kapitel-2/grundton-overtoner-klang','live-norm-klang'],
+ ['fy2/kapitel-3/demonstrationer-elektromagnetism','live-norm-emdemo'],
+ ['fy2/kapitel-3/raknestuga','live-norm-emrakna'],
+ ['ma4/kapitel-1/sinus-och-cosinusfunktioner','live-norm-sincos'],
+ ['ma4/kapitel-1/trigonometriska-ekvationer-och-digitala-verktyg','live-norm-trigverk'],
+ ['ma4/kapitel-4/enhetscirkeln','live-norm-enhetscirkel'],
 ];
 const launcherTag=/<script\b(?=[^>]*\bdata-jafla-source-help\b)(?=[^>]*\bsrc=["'][^"']*\/jafla\/vecka4\/launcher\.js["'])[^>]*><\/script>/u;
 const sha256=text=>createHash('sha256').update(text,'utf8').digest('hex');

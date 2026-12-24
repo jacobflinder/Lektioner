@@ -55,6 +55,7 @@ function diagram(kind,v={}){
  return b?'<figure><svg viewBox="0 0 390 300" role="img" aria-label="'+caption+'">'+b+'</svg><figcaption>'+caption+'</figcaption></figure>':'';
 }
 function task(id,topic,serial=0){
+ if(globalThis.J15NormTasks?.lookup(id))return globalThis.J15NormTasks.task(id,topic,serial);
  const k=((serial%5)+5)%5+2;let q={id:id+'-'+topic,unit:'',exact:true,tolerance:0,expected:'0',errors:[],steps:[],hint:'Utgå från definitionen och skriv ett mellanled på papper.',follow:'Förklara varför metoden passar.',figure:'',checkpoint:null};
  const step=(title,text,math='')=>({title,text,math}),cp=(prompt,expected,help)=>({prompt,expected:String(expected),help});
  const set=(prompt,expected,unit,hint,steps,figure='',checkpoint=null)=>Object.assign(q,{prompt,expected:String(expected),unit,hint,steps,figure,checkpoint});
@@ -183,3 +184,5 @@ function task(id,topic,serial=0){
  if(!q.steps.length)throw Error('Missing week 4 task '+id+'/'+topic);
  return q;
 }
+
+V4.push(...(globalThis.J15NormTasks?.lessons||[]));

@@ -131,7 +131,7 @@ async function main() {
         if (await solution.count()) {
           assert.equal(await solution.isVisible(), false);
           await save(`${id}-fore`);
-          await slide.locator('summary').press('Enter');
+          await solution.locator('xpath=..').locator(':scope > summary').press('Enter');
           assert.equal(await solution.isVisible(), true);
           if (id === 'tecken') assert.equal(await slide.locator('.figure-reveal').isVisible(), true);
           await layout(page, slide, width, height);

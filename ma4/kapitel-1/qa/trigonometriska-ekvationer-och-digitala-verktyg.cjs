@@ -112,7 +112,7 @@ async function main() {
         const solution = slide.locator('.answer-body');
         if (await solution.count()) {
           assert.equal(await solution.isVisible(), false);
-          await slide.locator('summary').press('Enter');
+          await solution.locator('xpath=..').locator(':scope > summary').press('Enter');
           assert.equal(await solution.isVisible(), true);
           if (await marks.count()) {
             assert.equal(await marks.isVisible(), true);
