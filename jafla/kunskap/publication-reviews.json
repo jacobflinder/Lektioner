@@ -1994,8 +1994,8 @@
     },
     "fy2/kapitel-3/qa/browser-smoke.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "88c7f5c807a16ecf9318026f6f01388e90a9d8fefa3a40407095b2f425ae06f9",
-      "note": "Enbart testets exakta resurstillåtelselista. Jaflas launcher.js med explicit data-markör och samma-origins launcher.css tillåts endast för induktionslektionen. Exakt två Jafla-resurser krävs. Kontroll av alla andra resurser, inbäddade skript, fokusläge, geometri och interaktioner bevarad. Inga elevresurser ändras av QA-filen.\nRegressionsprov utanför elevkoden. Uppdaterad kontroll av lärarens handregel; ingen ändring av ämneskrav eller elevmaterial från testfilen.\nSammanfogning: fyra exakt namngivna lokala resurser på induktion, inga andra; separat öppning av båda panelerna, endast en öppen i taget, bibehållen sandbox för fördjupning. Ny browserkontroll krävs.\nProv av båda visningslägena för induktion.\n2026-12-23: Källpinnen uppdaterad till aktuell testfil. Kontrollen är fortsatt en browser smoke-test för uttryckligen tillåtna lokala Jafla-resurser; den ändrar inget elevmaterial.\n2026-12-23: Tillåt endast den befintliga same-origin-kursstilmallen `../gemensamt/lektion.css` utöver de redan namngivna resurserna. Testet avvisar fortsatt övriga externa skript och stilmallar; inga elevsidor ändras.\n2026-12-23: Exakta same-origin HT/Jafla-stödfiler tillåts endast för de tre lektioner där bryggan laddas dynamiskt.\n2026-12-23: Browser smoke-testen väntar nu på DOMContentLoaded i stället för nätverks-idle innan den testar lektionsbilderna. Kontrollerna av sidantal, navigation, figurer och resurser är oförändrade; sena nätverksanrop ger inte längre en falsk timeout."
+      "sourceDigest": "43e92af1d85accb44efd78e50dfa6c45608820cd2f2e5833ad449900b6656291",
+      "note": "Enbart testets exakta resurstillåtelselista. Jaflas launcher.js med explicit data-markör och samma-origins launcher.css tillåts endast för induktionslektionen. Exakt två Jafla-resurser krävs. Kontroll av alla andra resurser, inbäddade skript, fokusläge, geometri och interaktioner bevarad. Inga elevresurser ändras av QA-filen.\nRegressionsprov utanför elevkoden. Uppdaterad kontroll av lärarens handregel; ingen ändring av ämneskrav eller elevmaterial från testfilen.\nSammanfogning: fyra exakt namngivna lokala resurser på induktion, inga andra; separat öppning av båda panelerna, endast en öppen i taget, bibehållen sandbox för fördjupning. Ny browserkontroll krävs.\nProv av båda visningslägena för induktion.\n2026-12-23: Källpinnen uppdaterad till aktuell testfil. Kontrollen är fortsatt en browser smoke-test för uttryckligen tillåtna lokala Jafla-resurser; den ändrar inget elevmaterial.\n2026-12-23: Tillåt endast den befintliga same-origin-kursstilmallen `../gemensamt/lektion.css` utöver de redan namngivna resurserna. Testet avvisar fortsatt övriga externa skript och stilmallar; inga elevsidor ändras.\n2026-12-23: Exakta same-origin HT/Jafla-stödfiler tillåts endast för de tre lektioner där bryggan laddas dynamiskt.\n2026-12-23: Browser smoke-testen väntar nu på DOMContentLoaded i stället för nätverks-idle innan den testar lektionsbilderna. Kontrollerna av sidantal, navigation, figurer och resurser är oförändrade; sena nätverksanrop ger inte längre en falsk timeout.\n2026-12-24: Webbläsarkontrollen har anpassats till den exakta Jafla-startaren eller till den aktuella lösningens egen sammanfattningsknapp. Lektionsinnehållet är oförändrat."
     },
     "fy2/kapitel-3/qa/deep-review-fy2-27.cjs": {
       "kind": "technical-only",
@@ -2883,6 +2883,16 @@
       "kind": "technical-only",
       "sourceDigest": "ed3c7cc804bad7fce427231f41bd27e9c7390ce9ac94a35f9fb87c55bcbceb4f",
       "note": "Teknisk stabilisering av magnetismens browserregression: sidladdningen väntar på DOMContentLoaded i stället för nätverksinaktivitet. Undervisningsinnehåll, figurer och assertioner är oförändrade."
+    },
+    "fy2/kapitel-3/qa/deep-review-fy2-26.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "41f582e5e6249277e07712ffbc81b70736f516e04f45ed00bd1768e815be9433",
+      "note": "\n2026-12-24: Webbläsarkontrollen har anpassats till den exakta Jafla-startaren eller till den aktuella lösningens egen sammanfattningsknapp. Lektionsinnehållet är oförändrat."
+    },
+    "ma4/kapitel-1/qa/forskjutna-kurvor.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "95096a4ef29afbe9d0b71ac4508b74114a06cda719541f178959700a752243ad",
+      "note": "\n2026-12-24: Webbläsarkontrollen har anpassats till den exakta Jafla-startaren eller till den aktuella lösningens egen sammanfattningsknapp. Lektionsinnehållet är oförändrat."
     }
   },
   "exclusions": {
