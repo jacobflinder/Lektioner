@@ -2866,8 +2866,8 @@
     },
     "jafla/vecka4/check-ht-source.mjs": {
       "kind": "technical-only",
-      "sourceDigest": "50fe2ee69c3442a5c5402c72e58bc12e71f5d88fea515acee85fd5824a6144d8",
-      "note": "HT-regressionen använder den fullständigt statiskt verifierade versionsmanifesten men begränsar upprepad webbläsarhashning till lektionsfilen. Lektioner med befintlig lokal Jafla verifieras via sin lokala launcher och panel, inklusive Fy2 kapitel 2. Övriga går igenom source-help-flödet. Rutt, bredd, knapp- och statusläge loggas vid timeout. Lektionsinnehåll och V2/V3 ändras inte."
+      "sourceDigest": "fbff312bd876ec8f81fcb78a7965ef9007137dbd36f8751dcd5f6f5a96a3592f",
+      "note": "HT-regressionen använder den fullständigt statiskt verifierade versionsmanifesten men begränsar upprepad webbläsarhashning till lektionsfilen. Lektioner med befintlig lokal Jafla verifieras via sin lokala launcher och panel, inklusive Fy2 kapitel 2. Befintliga återblickar testas med både details och knappar. Övriga går igenom source-help-flödet. Rutt, bredd, knapp- och statusläge loggas vid timeout. Lektionsinnehåll och V2/V3 ändras inte."
     },
     "ma4/kapitel-4/assets/math-presentation.css": {
       "kind": "technical-only",

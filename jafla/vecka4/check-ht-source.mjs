@@ -45,7 +45,7 @@ try{
     assert.ok((await panel.locator('#message').textContent()).trim().length>30,'Chapter 2 explanation should contain teaching content');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Chapter 2 Jafla should fit viewport width '+width);
     await panel.locator('#close').click();
-    assert.equal(await launcher.getAttribute('aria-expanded'),'false');
+    await page.waitForFunction(()=>document.querySelector('#j15-open')?.getAttribute('aria-expanded')==='false');
     checks++;
     continue;
    }
@@ -76,10 +76,24 @@ try{
      assert.equal(await bridge.locator('details').evaluate(element=>element.open),false,'Recall should stay closed until requested');
     }else{
      const existing=page.locator('.slide:not([hidden]) [data-start-question]:visible').first();
-     const recall=existing.locator('details').first();
-     assert.ok(await recall.count(),'Missing clickable previous-lesson recall for '+route.path);
-     assert.match(await recall.locator('summary').textContent(),/Visa återblick/u,'Missing previous-lesson recall label for '+route.path);
-     assert.equal(await recall.evaluate(element=>element.open),false,'Recall should stay closed until requested');
+     const details=existing.locator('details').first();
+     if(await details.count()){
+      assert.match(await details.locator('summary').textContent(),/Visa (återblick|startfrågans återkoppling)/u,'Missing recall label for '+route.path);
+      assert.equal(await details.evaluate(element=>element.open),false,'Recall should stay closed until requested');
+      await details.locator('summary').click();
+      assert.equal(await details.evaluate(element=>element.open),true,'Recall should open on request');
+      await details.locator('summary').click();
+     }else{
+      const recall=existing.locator('[data-start-recall]').first();
+      const toggle=existing.locator('button[aria-controls]').first();
+      assert.ok(await recall.count()&&await toggle.count(),'Missing clickable previous-lesson recall for '+route.path);
+      assert.equal(await toggle.getAttribute('aria-controls'),await recall.getAttribute('id'),'Recall button should control the recall');
+      assert.equal(await toggle.getAttribute('aria-expanded'),'false','Recall should stay closed until requested');
+      await toggle.click();
+      await recall.waitFor({state:'visible'});
+      await toggle.click();
+      await recall.waitFor({state:'hidden'});
+     }
     }
    }
    await page.locator('button[data-jafla-source-help]').click();
