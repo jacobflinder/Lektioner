@@ -475,7 +475,7 @@ PR #623, första CI. Ett filglob i den nya arbetsgången startade öppengranskni
 - Belägg i befintlig webblektion och lektionsuppdrag 4. Sex samband visas samtidigt, cirkelsteg och uträkning styrs separat, och intervalluppgiften saknar tallinje.
 - Rättelse på arbetsgrenen. Koordinatval före spegling, kumulativ lösning och cirkel, en symmetri åt gången och dynamisk tallinje med båda serierna. Befintliga exempel, MathML-led och tabell bevaras.
 - Jaflas förenklade intervallfigur hade olika skala för intervallets färgfält och punkter. Skalan är samordnad och regressionen kontrollerar att 390° ligger utanför och 510° innanför.
-- Linux-WebKit 320 px rapporterade senare horisontell skroll på bild 5. Svarsfältets box-sizing, width och max-width är nu explicit bundna till behållaren. Omtest krävs på denna revision.
+- Linux-WebKit 320 px rapporterade senare horisontell skroll på bild 5. Svarsfältets box-sizing, width och max-width är nu explicit bundna till behållaren. Layoutdiagnostik visade därefter att det långa MathML-ledet på bild 5 var 284 px brett och nådde till x = 343 px i en 320 px-vy. Kedjan är uppdelad i två fullständiga MathML-rader med samma värden och metod. Omtest krävs på denna revision.
 - Mobilinspektion visade för små tallinjeetiketter. ViewBox och labelstorlek rättade och ny bild inspekterad. Status Åtgärdad, oberoende slutgranskning och publicering återstår.
 
 ### MA3C-VT27-TRIG-002 – uppmuntran knöts till korrekt svar
