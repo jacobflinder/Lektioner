@@ -474,6 +474,7 @@ PR #623, första CI. Ett filglob i den nya arbetsgången startade öppengranskni
 - Upptäckt 2026-12-25. Prioritet P2. Lektion Trigonometriska ekvationer, bilder 2, 4–9. Bas motsvarande main 8492e8588426484863ea65fe886d8a38429b87cf.
 - Belägg i befintlig webblektion och lektionsuppdrag 4. Sex samband visas samtidigt, cirkelsteg och uträkning styrs separat, och intervalluppgiften saknar tallinje.
 - Rättelse på arbetsgrenen. Koordinatval före spegling, kumulativ lösning och cirkel, en symmetri åt gången och dynamisk tallinje med båda serierna. Befintliga exempel, MathML-led och tabell bevaras.
+- Jaflas förenklade intervallfigur hade olika skala för intervallets färgfält och punkter. Skalan är samordnad och regressionen kontrollerar att 390° ligger utanför och 510° innanför.
 - Linux-WebKit 320 px rapporterade senare horisontell skroll på bild 5. Svarsfältets box-sizing, width och max-width är nu explicit bundna till behållaren. Omtest krävs på denna revision.
 - Mobilinspektion visade för små tallinjeetiketter. ViewBox och labelstorlek rättade och ny bild inspekterad. Status Åtgärdad, oberoende slutgranskning och publicering återstår.
 
