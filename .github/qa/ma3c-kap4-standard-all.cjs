@@ -25,7 +25,14 @@ async function source(){
   const end=section(now).at(-1);assert.ok(end.includes('aria-labelledby="goals-and-exercises"'),name+' ends with goals');
  }
 }
-async function panel(p,id){if(await p.locator('#pf-panel').isHidden())await p.locator('#pf-handle').click();await p.locator('#'+id).click();await pause(p);if(await p.locator('#pf-panel').isVisible())await p.locator('#pf-close').click()}
+async function clickControl(p,h){await h.press('Enter');}
+async function panel(p,id){
+ await pause(p);
+ const box=p.locator('#pf-panel');
+ if(await box.getAttribute('hidden')!==null){await p.locator('#pf-handle').press('Enter');await box.waitFor({state:'visible'});}
+ await p.locator('#'+id).press('Enter');await pause(p);
+ if(await box.isVisible())await p.locator('#pf-close').press('Enter');
+}
 async function jump(p,i){await p.locator('#jump').selectOption({index:i});await pause(p)}
 async function byTitle(p,t){const i=await p.locator('.slide[data-title="'+t+'"]').evaluate(e=>[...document.querySelectorAll('.slide')].indexOf(e));await jump(p,i)}
 async function check(p,label){
@@ -113,23 +120,23 @@ async function testNew(p,name){
     // Existing reveal buttons plus all new proofs and exit checks; preserve prior state.
     const ctrls=await active.locator('[data-reveal], details > summary').elementHandles();
     for(const [k,h] of ctrls.entries()){
-     if(!await h.isVisible()||!await h.isEnabled())continue;
+     if(!await h.isVisible()||!await h.isEnabled()||await h.evaluate(e=>!!e.parentElement.parentElement.closest('details:not([open])')))continue;
      const target=await h.getAttribute('data-reveal');
      if(target){
       const t=p.locator('#'+target),before=await h.getAttribute('aria-expanded');
       if(before==='true')continue;
-      await h.click();await pause(p);assert.ok(await t.isVisible(),name+' reveal '+target);
+      await clickControl(p,h);await pause(p);assert.ok(await t.isVisible(),name+' reveal '+target);
       if(target!=='unit-series'){
        const flags=await t.evaluate(e=>[...(e.matches('[data-pf-block]')?[e]:[]),...e.querySelectorAll('[data-pf-block]')].filter(b=>b.getClientRects().length&&!b.closest('details:not([open])')).map(b=>b.getAttribute('data-pf-active')));
        if(flags.length)assert.ok(flags.every(x=>x==='true'),name+' newly revealed focus '+target);
       }
       await check(p,name+' '+(j+1)+' '+target);await shot(p,name+'-'+(j+1)+'-'+target);
-      await h.click();await pause(p);assert.equal(await h.getAttribute('aria-expanded'),'false');
+      await clickControl(p,h);await pause(p);assert.equal(await h.getAttribute('aria-expanded'),'false');
      }else{
       const open=await h.evaluate(e=>e.parentElement.open);if(open)continue;
-      await h.click();await pause(p);assert.equal(await h.evaluate(e=>e.parentElement.open),true);
+      await clickControl(p,h);await pause(p);assert.equal(await h.evaluate(e=>e.parentElement.open),true);
       await check(p,name+' '+(j+1)+' details '+k);await shot(p,name+'-'+(j+1)+'-details-'+k);
-      await h.click();await pause(p);assert.equal(await h.evaluate(e=>e.parentElement.open),false);
+      await clickControl(p,h);await pause(p);assert.equal(await h.evaluate(e=>e.parentElement.open),false);
      }
     }
     await panel(p,'pf-all');await check(p,name+' '+(j+1)+' focus all');await panel(p,'pf-toggle');
