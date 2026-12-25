@@ -28,7 +28,7 @@ jobs:
           python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/exact-http.log 2>&1 &
           curl --fail --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:8123/ >/dev/null
           python3 .github/qa/ma3c-vt27-exakta-source.py
-          node .github/qa/ma3c-vt27-exakta*
+          node .github/qa/ma3c-vt27-exakta.cjs
         env:
           ENGINE: ${{ matrix.engine }}
           WIDTH: ${{ matrix.width }}

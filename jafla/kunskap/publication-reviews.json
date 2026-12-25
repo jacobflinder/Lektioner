@@ -2305,8 +2305,8 @@
     },
     "jafla/tests/local-guide-smoke.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "ecedaeabccbe6dc0c63515facbec63eea90a1281fd797f5195d32c32e2773604",
-      "note": "Regressionsprov för frågeguiden. Väntar på synlig begreppslista och kontrollerar 14 begrepp för rätvinkliga trianglar. Ingen ändring av elevinnehåll eller Jaflas funktion."
+      "sourceDigest": "f8ac4c6a2da7606caaf9cc4719ef072a2660045d75edf2aae0d0a311cd01bf66",
+      "note": "Regressionsprov för frågeguiden. Kontrollerar även 20 begrepp för enhetscirkeln och 16 för exakta värden, inklusive återanvända gemensamma begrepp. Ingen ändring av elevinnehåll eller bedömning."
     },
     "jafla/vecka4/launcher.js": {
       "kind": "content",

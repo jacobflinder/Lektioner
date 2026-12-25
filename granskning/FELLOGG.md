@@ -465,3 +465,7 @@ Upptäckt i PR #622, revision d3237132, 2026-12-25. Prioritet P2. Status åtgär
 - Enhetscirkeln: huvudfigurens punkt på bild 2 placerad på radien. Etiketter och beräkningsspalt justerade. Geometrin visar signerade koordinater och positiva sidlängder.
 - Jafla behåller gemensamma begrepp och har lokala förklaringar samt varierade korta reaktioner. Reducerad rörelse respekteras. Äldre uppgifter och facit bevarade.
 - Riktade webbläsarprov och källkontroller redovisas i respektive testprotokoll. Slutlig PR-CI och Pages ska verifieras efter publicering.
+
+### MA3C-VT27-V2-CI-001 – 2026-12-25
+
+PR #623, första CI. Ett filglob i den nya arbetsgången startade öppengranskningen i stället för matristestet. Jaflas gemensamma regression väntade fem begrepp för exakta värden trots att elva lokala begrepp lagts till. Båda är rättade. Kapiteltestets synlighetskontroll använder även webbläsarens checkVisibility för MathML utan renderad ruta. Ny CI på slutlig revision ska verifiera ändringarna.

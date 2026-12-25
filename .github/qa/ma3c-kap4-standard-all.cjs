@@ -38,7 +38,7 @@ async function byTitle(p,t){const i=await p.locator('.slide[data-title="'+t+'"]'
 async function check(p,label){
  const a=await p.evaluate(()=>{
  const s=document.querySelector('.slide.active');
- const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('[hidden],details:not([open])')&&!e.closest('.answer:not(.on)');
+ const visible=e=>e.getClientRects().length&&(!e.checkVisibility||e.checkVisibility({checkVisibilityCSS:true}))&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('[hidden],details:not([open])')&&!e.closest('.answer:not(.on)');
  const math=[...s.querySelectorAll('math')].filter(visible).filter(e=>{const b=e.getBoundingClientRect();return b.left< -2||b.right>innerWidth+2||e.namespaceURI!=='http://www.w3.org/1998/Math/MathML'||b.width<=0}).map(e=>e.outerHTML.slice(0,250));
  const malformed=[...s.querySelectorAll('mfrac,msup,msub,mroot,mover,munder')].filter(e=>e.children.length!==2).map(e=>e.outerHTML.slice(0,180));
  return {scroll:document.documentElement.scrollWidth,math,malformed,nested:s.querySelectorAll('[data-pf-block] [data-pf-block]').length};
