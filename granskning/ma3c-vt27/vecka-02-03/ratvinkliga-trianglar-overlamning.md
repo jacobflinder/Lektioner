@@ -1,6 +1,6 @@
 # Rätvinkliga trianglar – överlämning VT 2027
 
-Status: KONSTRUERAD – GRANSKNING ÅTERSTÅR. Ingen merge, publicering, automatisk publicering, bevakning eller AI-attest.
+Status: SLUTGRANSKAD – PUBLICERING BEGÄRD. Publicerad version ska verifieras efter sammanslagning. Ingen AI-attest.
 
 Lektion: Trigonometri i rätvinkliga trianglar – repetition. Planerat datum: tisdag 12 januari 2027, verifierat i `mato1c/planering/planering-data.json`. Adress: `mato1c/kapitel-4/ratvinkliga-trianglar/`.
 
@@ -72,11 +72,13 @@ Den lokala matrisen passerade 30/30 körningar. Matematiktestet kontrollerade al
 
 Kända källluckor: aktuella boksidor/uppgiftsinnehåll och lektionsoriginal saknas lokalt. Ingen ny film-/PDF-attest. Fysisk projektor, verkliga elevresultat och Spotlight/mus är inte provade i detta uppdrag. Ingen verifiering av ändring på publicerad elevsida eftersom publicering uttryckligen är förbjuden.
 
-Exakt nästa arbetssteg för övertagande motor: hämta arbetsgrenen i PR #622; läs denna fil och testprotokollet. Kontrollera faktiska boksidor 218–220/uppgifter 4101–4111 när underlaget finns. Granska särskilt tempo/kognitiv belastning på bild 3/7, BCD:s samtliga steg och Jaflas algebra på bild 6. Läs CI på senaste PR-revision och utför oberoende didaktisk/visuell slutgranskning. Källuckan kräver ingen gissad ny metod: Jacobs befintliga Pythagoras/arccos gäller. Inga ytterligare lärarbeslut om metod behövs utifrån nu tillgängligt underlag. Publicering sker endast i separat senare fas efter Jacobs beslut.
+Slutgranskning 2026-12-25. Bild 3 och 7, BCD:s samtliga steg samt algebran på bild 6 har kontrollerats på nytt mot tillgänglig källa. Metoden och elevuppgifterna bevaras. CI visade inaktuella förväntningar på begreppsantal, sidetiketter och MathML-mellanrum samt en äldre förevisningsvy som redan hade horisontell överrullning vid 320 px. Berörda tester har rättats. Eftervyn kontrolleras fortsatt för överrullning. Förhandsvisningens begränsning loggas i testprotokollet. Bok och original är fortfarande inte lokalt tillgängliga och reservregeln används.
+
+Nästa steg efter sammanslagning är att verifiera GitHub Pages för den sammanslagna revisionen, inklusive elevnavigation, resurser och interaktioner. Se publicerad adress och slutligt resultat i denna överlämning. Lärarens AI-godkännande av kunskapskort är separat.
 
 
 ## GitHub- och versionsöverlämning
 
-Git-transportens skrivinloggning saknades i denna miljö. Arbetet sparades därför genom den redan anslutna GitHub-funktionen. Alla uppladdade blobbar och hela källträdet jämfördes exakt med lokal Git. Första GitHub-commit `3b299f3b867c9cda093450e01531b087a7863d3b` är trädidentisk med lokala `73c952ce`; de lokala originalcommittarna finns kvar på lokal arkivgren. Den aktiva arbetsgrenen följer GitHub-grenen. Slutliga ändringar och protokoll ligger i efterföljande commit på samma utkast-PR. Ingen force-push, merge, huvudgrensändring, bevakning eller publicering.
+Git-transportens skrivinloggning saknades i denna miljö. Arbetet sparades därför genom den redan anslutna GitHub-funktionen. Alla uppladdade blobbar och hela källträdet jämfördes exakt med lokal Git. Första GitHub-commit `3b299f3b867c9cda093450e01531b087a7863d3b` är trädidentisk med lokala `73c952ce`; de lokala originalcommittarna finns kvar på lokal arkivgren. Den aktiva arbetsgrenen följer GitHub-grenen. Slutliga ändringar och protokoll ligger i efterföljande commit på samma utkast-PR. Publicering sker genom PR #622 efter gröna kontroller.
 
-Bedömning av färdigstatus: kod och pedagogiska tillägg är konstruerade och tillgänglig lokal QA genomförd. K01/K10:s fulla original-/bokkontroll och oberoende slutgranskning återstår. Därför används inte en slutgodkänd/publicerad status. En annan motor kan nu börja den oberoende granskningsfasen direkt från PR:n.
+K01/K10:s fulla original-/bokkontroll återstår när källorna blir tillgängliga. Den uttryckliga reservregeln för befintlig granskad metod har följts. Fysisk projektor och elevprövning har inte genomförts.

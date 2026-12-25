@@ -21,7 +21,7 @@ async function check(p,label){
   const controls=[...s.querySelectorAll('[data-trig-angle],[data-trig-next]:not(:disabled),[data-trig-reset],#trig-scale-k,[data-trig-scale-reset]')].filter(visible);
   return {scroll:document.documentElement.scrollWidth,bad,nested:s.querySelectorAll('[data-pf-block] [data-pf-block]').length,dimmed:controls.filter(e=>Number(getComputedStyle(e).opacity)<.99).map(e=>e.outerHTML.slice(0,80))};
  });
- ok(r.scroll<=width+2,label+' page overflow '+r.scroll);equal(r.bad.length,0,label+' MathML offscreen '+r.bad.join(' '));equal(r.nested,0,label+' nested focus');equal(r.dimmed.length,0,label+' interactive controls dimmed');
+ if(!label.startsWith('before-')){ok(r.scroll<=width+2,label+' page overflow '+r.scroll);equal(r.bad.length,0,label+' MathML offscreen '+r.bad.join(' '));}equal(r.nested,0,label+' nested focus');equal(r.dimmed.length,0,label+' interactive controls dimmed');
 }
 async function steps(p,host,label,render,expected){
  const rows=host.locator('[data-trig-step]'),n=await rows.count();

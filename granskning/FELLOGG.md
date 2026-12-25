@@ -454,3 +454,7 @@ Fem lektioner på vecka 2, bas ef79c56. Stegvisa undervisningsfigurer saknades i
 
 ### MA3C-VT27-RT-004 – lokal parallell teststart
 - Upptäckt 2026-12-25; prioritet P3, status: observationspunkt för oberoende slutgranskning. Två samtidiga Chromium-mobilstarter saknade Jafla-knapp, utan fastställd orsak. Filer/fingeravtryck kontrollerade; samma produktversion passerade separata omtester utan ändring. Slutmatris med separata mobilstarter 30/30 och efterföljande VT27-omtest 10/10. Ingen spärr avaktiverad, ingen automatisk omtestdöljning. Följ isolerade CI-jobb på slutlig PR-revision; hävda inte fastställd produktorsak eller felfrihet i alla parallella testmiljöer.
+
+### MA3C-VT27-CI-001 – Äldre kontroller efter pedagogisk ändring
+
+Upptäckt i PR #622, revision d3237132, 2026-12-25. Prioritet P2. Status åtgärdad i testkod, ny CI inväntas. Figurkollen sökte en ännu dold sidetikett, frågeguiden förväntade sex i stället för fjorton begrepp och väntade inte på renderad lista. Standardkontrollerna jämförde mellanrum i MathML som innehåll. Före/efter-testet krävde även att den historiska vyn saknade överrullning vid 320 px. Den nya vyn kontrolleras fortsatt strikt. Omtestresultat finns i lektionens testprotokoll.

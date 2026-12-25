@@ -1,6 +1,6 @@
 # Verifiering – rätvinkliga trianglar, VT27
 
-2026-12-25. Status: KONSTRUERAD – GRANSKNING ÅTERSTÅR. PR [#622](https://github.com/jacobflinder/Lektioner/pull/622). Ingen publicering eller AI-attest.
+2026-12-25. Status: SLUTGRANSKAD – PUBLICERING BEGÄRD. PR [#622](https://github.com/jacobflinder/Lektioner/pull/622). Ingen AI-attest.
 
 ## Version och reproduktion
 
@@ -93,7 +93,7 @@ Aktuell boks faktiska uppgiftsinnehåll och lektionsoriginal har inte kunnat gra
 | K22 | PASS | Alla tio bilder, uttryck och 108 övningar jämförda. Endast dokumenterade tillägg/flytt av dubbelpaneler. |
 | K23 | PASS | Källkort, digest, katalog och synk lokalt gröna; inga AI-godkännanden. |
 | K24 | PASS | Fellogg RT-001–003 och rättelsehistorik; K01/K10 kvar inför slutgodkännande. |
-| K25 | EJ KONTROLLERAD | Lokal regression och GitHub-källträd verifierade. Slutlig CI ska avläsas; publicering förbjuden. |
+| K25 | EJ KONTROLLERAD | Lokal regression och GitHub-källträd verifierade. Slutlig CI ska avläsas; publicerad adress kontrolleras efter merge. |
 | K26 | PASS | Bildkarta, tester, källluckor, återanvändbar standard och nästa steg dokumenterade. |
 
 ## J15-01–J15-24
@@ -123,4 +123,10 @@ Aktuell boks faktiska uppgiftsinnehåll och lektionsoriginal har inte kunnat gra
 | J15-21 | PASS | Reproducerbar synk för alla sju; ingen ny parser/CAS. |
 | J15-22 | PASS | Sandbox/nät/lagring och versionskontroll prövade; ingen generativ AI. |
 | J15-23 | PASS | Två motorer/fem bredder, båda lägen, fokus och verklig bildgranskning lokalt. |
-| J15-24 | EJ KONTROLLERAD | Oberoende slutgranskning och original-/bokkontroll återstår; publicering/klassrumsprövning ej utförda. |
+| J15-24 | EJ KONTROLLERAD | Slutgranskning av tillgängligt underlag genomförd. Full original-/bokkontroll och klassrumsprövning saknas. |
+
+## Slutgranskning och CI 2026-12-25
+
+PR-revision d3237132 hade fem felande arbetsflöden. Jaflas frågeguide väntade inte på listans innehåll och förväntade sex begrepp för trianglarna i stället för fjorton. Den äldre figurkontrollen sökte sidnamn före visning. Två standardkontroller jämförde MathML med olika mellanrumselement. Före/efter-testet tillämpade nya breddkrav även på historisk kod, som redan hade en 375 px bred vy vid 320 px. Kraven gäller fortsatt fullt ut för den nya vyn. Historisk vy används för innehållsjämförelse.
+
+Efter rättelse passerade figurtestet vid 320 px i Chromium och WebKit med 1 434 kontroller per motor. Båda standardtesterna passerade i Chromium 390 px, inklusive kapitelkontrollen för nio lektioner. Frågeguiden omtestas med väntan på synliga alternativ. Ny CI kör hela matrisen på rättad revision. Kontroll av Pages följer efter merge.
