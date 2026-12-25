@@ -17,7 +17,7 @@
     },
     "mato1c/kapitel-4/ratvinkliga-trianglar/index.html": {
       "kind": "content",
-      "sourceDigest": "5eaef02e2a841aa9ab240c5a7eeccd4ece705429a94015211a90c10447c22c38",
+      "sourceDigest": "29a92c39cc537283bfff66a4a5acd1ad725996c405e3ec0a4027b92373955d9f",
       "cardIds": [
         "ma3c-trig-ratvinkliga-trianglar-arcus",
         "ma3c-trig-ratvinkliga-trianglar-book",
@@ -169,7 +169,7 @@
     },
     "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html": {
       "kind": "content",
-      "sourceDigest": "6ced41e13565723a6ad9691aa3d96f4c8fd73b306e7044d95647589fa4bde844",
+      "sourceDigest": "da7e3aa6fc8da58aece8524a9aadaab05a4c0bb1c8d7e7c43047ce766dcd5ca9",
       "cardIds": [
         "ma3c-trig-exakta-trigonometriska-varden-30-60",
         "ma3c-trig-exakta-trigonometriska-varden-45",
@@ -181,7 +181,7 @@
     },
     "mato1c/kapitel-4/enhetscirkeln/index.html": {
       "kind": "content",
-      "sourceDigest": "2c853b812ff6a2890ff40c9fd0362e7efdb360434072fdda648d0c480ac484fa",
+      "sourceDigest": "998bd81ebcefba3590d802076df68325da440895e084508cd810e3693a782e01",
       "cardIds": [
         "ma3c-trig-enhetscirkeln-book",
         "ma3c-trig-enhetscirkeln-circle",
@@ -2295,18 +2295,18 @@
     },
     "jafla/pedagogik/sync-jafla15.mjs": {
       "kind": "content",
-      "sourceDigest": "7f10b3f281b5c552bb66e5c92cdb7e408be67bac1fe3498881d2dc1af7746231",
+      "sourceDigest": "2986a65674b5a0a2fb8c708f8cb450fdbc08769913c91848788fc7863edc44c7",
       "affectedLessons": [
         "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
         "mato1c/kapitel-4/enhetscirkeln/index.html",
         "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html"
       ],
-      "note": "2026-12-25: avgränsade adaptrar för de tre Ma3c-lektionernas begrepp och figurer. Exakta värden behåller gemensamma begrepp och kompletterar med lokala förklaringar. Parser, diagnostik och övriga paneler är oförändrade. Ingen ny AI-attest."
+      "note": "Avgränsade adaptrar för Ma3c. Exakta värden förenar gemensamma och lokala begrepp med samma namn och behåller frågevarianterna. Parser och diagnostik är oförändrade."
     },
     "jafla/tests/local-guide-smoke.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "f8ac4c6a2da7606caaf9cc4719ef072a2660045d75edf2aae0d0a311cd01bf66",
-      "note": "Regressionsprov för frågeguiden. Kontrollerar även 20 begrepp för enhetscirkeln och 16 för exakta värden, inklusive återanvända gemensamma begrepp. Ingen ändring av elevinnehåll eller bedömning."
+      "sourceDigest": "6fa26208d984ad5bc3193421ec76ff356a6d7cc4ac6a46d294fca0eda08da07f",
+      "note": "Regressionsprov för frågeguiden. Kontrollerar 20 begrepp för enhetscirkeln och 15 unika begrepp för exakta värden. Ingen ändring av elevinnehåll eller bedömning."
     },
     "jafla/vecka4/launcher.js": {
       "kind": "content",
@@ -2863,7 +2863,7 @@
     },
     "mato1c/kapitel-4/qa/chapter4-browser.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "a4b555fec779777a18058a2efe0fab8a09d62de40f4b73e12612b9e239b20678",
+      "sourceDigest": "ce809830f446c1bd64a4b07bd736ecfbcee441abb13e6eef1c00e2738f47ad83",
       "note": "Regressionsprov för elevvyn. Kontrollerar synliga sidetiketter och MathML. Dolda steg i den stegvisa härledningen kontrolleras när de visas."
     },
     "jafla/vecka4/check-spring-live-source.mjs": {

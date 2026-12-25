@@ -2278,7 +2278,7 @@ root.JaflaLessonBridge={navigate,capture,render,boxFigure,watch};
  };
  const openLesson=()=>sendGuide('jafla:guide-view');
  const host=document.getElementById('help-menu')||document.querySelector('main');
- const guide=JaflaLocalGuide.mount({host,kind,rows,concepts:[...(window.Week2Figures?.concepts(kind)||[]),...data.flatMap(t=>t.concepts||[])],figureFor:window.ExactSupport?.figureFor,getIndex,ready:()=>getIndex()>=0,request:index=>sendGuide('jafla:guide-nav',{index}),display:(i,m)=>{
+ const guide=JaflaLocalGuide.mount({host,kind,rows,concepts:(()=>{const base=window.Week2Figures?.concepts(kind)||[];for(const c of data.flatMap(t=>t.concepts||[])){const same=base.find(x=>x.term===c.term);if(same)same.aliases=[...new Set([...(same.aliases||[]),...(c.aliases||[])])];else base.push(c)}return base})(),figureFor:window.ExactSupport?.figureFor,getIndex,ready:()=>getIndex()>=0,request:index=>sendGuide('jafla:guide-nav',{index}),display:(i,m)=>{
   const key=m==='practice'?'example':m==='why'?'why':m==='summary'?'summary':'basic';
   const label={example:'Ett enklare exempel',why:'Förklara varför',summary:'Sammanfattning',basic:'Förklaring till bilden'}[key];
   if(m==='practice'&&J15.map[J15Kind]?.[i]){ownAnswer();return}
