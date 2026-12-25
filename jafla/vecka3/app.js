@@ -10,7 +10,7 @@ V3.forEach(x=>addOption($('lesson'),x.course+' · '+x.title,x.id));
 const setFace=n=>{document.querySelector(".avatar").src="../avatar/pose-"+n+".jpg"};
 let effortIndex=0,effortInputAt=0;
 const effortWords=['Bra att du provar!','Kämpa på, vi tar nästa steg tillsammans!','Bra att du fortsätter undersöka!','Du får prova igen. Jag hjälper dig vidare!'];
-const encourage=()=>{if(lesson?.id!=='trig'){setFace(5);return}setFace([6,5,3,4][effortIndex%4]);let note=document.getElementById('effort-note');if(!note){note=document.createElement('p');note.id='effort-note';note.setAttribute('role','status');document.querySelector('.avatar').after(note)}note.textContent=effortWords[effortIndex++%4];if(embedded)parent.postMessage({type:'j15-effort'},location.origin)};
+const encourage=()=>{if(!['trig','area'].includes(lesson?.id)){setFace(5);return}setFace([6,5,3,4][effortIndex%4]);let note=document.getElementById('effort-note');if(!note){note=document.createElement('p');note.id='effort-note';note.setAttribute('role','status');document.querySelector('.avatar').after(note)}note.textContent=effortWords[effortIndex++%4];if(embedded)parent.postMessage({type:'j15-effort'},location.origin)};
 const celebrate=()=>setFace(positiveFaces[positiveFaceIndex++%positiveFaces.length]);
 function begin(solo=false){
  setFace(2);
@@ -39,9 +39,9 @@ $('cp-answer').oninput=()=>{if($('cp-answer').value.trim())encourage()};
 $('answer-form').onsubmit=e=>{e.preventDefault();let result;
  if(q.options){const selected=$('options').querySelector(':checked');if(!selected)return;result={status:Number(selected.value)===q.correct?'correct':'wrong',text:Number(selected.value)===q.correct?'Valet stämmer. Motivera varför.':'Valet stämmer inte. Jämför med definitionen eller undersök ett mellanled.'}}
  else result=engine.assess(q,$('answer').value);
- if(lesson.id==='trig')encourage();else if(result.status==='correct')celebrate();else encourage();
+ if(['trig','area'].includes(lesson.id))encourage();else if(result.status==='correct')celebrate();else encourage();
  $('feedback').textContent=(lesson.id==='trig'?result.text.replace(/^Rätt!/, 'Svaret stämmer.'):result.text)+(result.status==='correct'?(independent&&!assisted&&repeated?' Rätt på en tidigare visad uppgift. Motivera metoden igen.':independent&&!assisted?' Du klarade just denna uppgift utan öppnad hjälp. Motivera nu metoden.':' Gör också en ny uppgift utan hjälp.'):'');
- if(lesson.id==='trig')$('feedback').textContent=result.text.replace(/^Rätt!/, 'Svaret stämmer.');
+ if(['trig','area'].includes(lesson.id))$('feedback').textContent=result.text.replace(/^Rätt!/, 'Svaret stämmer.');
  if(result.status==='unsupported')return;
  if(result.status==='correct')$('check').disabled=true;
  if(independent&&result.status!=='correct'){$('support').hidden=false;independent=false;assisted=true;$('mode').textContent='Eget försök genomfört. Du kan nu använda stöd. Den här uppgiften räknas därefter som övning med hjälp.'}

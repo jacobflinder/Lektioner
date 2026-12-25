@@ -102,8 +102,9 @@ window.addEventListener('message',event=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();send('j15-close')}});
 function setFace(n){const image=document.querySelector('header img');image.src='../avatar/pose-'+n+'.jpg';image.alt=['Jafla lyssnar','Jafla förklarar','Jafla ger en ledtråd','Jafla uppmuntrar ditt arbete','Jafla ler','Jafla erbjuder hjälp','Jafla hejar med näven upp'][n]||'Jafla'}
 const localGuide=JaflaLocalGuide.mount({
- concepts:lessonId==='trig'?window.parent.TrigSupport?.concepts:undefined,
+ concepts:lessonId==='trig'?window.parent.TrigSupport?.concepts:lessonId==='area'?window.parent.AreaSupport?.concepts:undefined,
  figureFor:c=>{
+  if(lessonId==='area'&&window.parent.AreaSupport)return window.parent.jaflaFigure(c.slide,c.term);
   if(lessonId==='trig'&&window.parent.TrigSupport)return window.parent.jaflaFigure(c.slide,c.term);
   const example=conceptFigure(lessonId,c);
   if(example)return example;
@@ -117,7 +118,7 @@ function reportHeight(){if(heightQueued)return;heightQueued=true;requestAnimatio
 new ResizeObserver(reportHeight).observe(document.querySelector('main'));new ResizeObserver(reportHeight).observe(document.querySelector('header'));window.addEventListener('resize',reportHeight);reportHeight();
 
 // Uppmuntran avser elevens försök, frågor och uthållighet, oavsett resultat.
-if(lessonId==='trig'){
+if(lessonId==='trig'||lessonId==='area'){
  const phrases=['Bra att du provar!','Kämpa på, vi tar ett steg i taget!','Fortsätt undersöka, ditt försök hjälper dig vidare!','Bra att du frågar! Vi reder ut nästa steg tillsammans.','Du får prova igen. Jag hjälper dig vidare!'];
  const poses=[6,5,3,4,6];let effort=0,lastInput=0;
  const note=document.createElement('p');note.setAttribute('role','status');note.id='jafla-effort';document.querySelector('header').after(note);
