@@ -51,7 +51,7 @@ async function inspectLayout(page,id,width,i){
    while(p){
     if(p.classList?.contains('answer')&&!p.classList.contains('on'))return false;
     // Explicitly hidden new controls/results are checked after reveal, not as zero-width formulae.
-    if(p.hidden&&(p.hasAttribute?.('data-trig-step')||p.hasAttribute?.('data-trig-final')||p.hasAttribute?.('data-trig-scale-result')))return false;
+    if(p.hidden&&(p.classList?.contains('exact-step')||p.hasAttribute?.('data-trig-step')||p.hasAttribute?.('data-trig-final')||p.hasAttribute?.('data-trig-scale-result')))return false;
     if(p.tagName==='DETAILS'&&!p.open&&!p.querySelector(':scope > summary')?.contains(el))return false;
     p=p.parentElement;
    }

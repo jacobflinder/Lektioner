@@ -2863,8 +2863,8 @@
     },
     "mato1c/kapitel-4/qa/chapter4-browser.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "8e736cf575f6ca90db8d0b4eb3d463e73700404fa89ac374c318fd78dcf3b648",
-      "note": "Regressionsprov för elevvyn. Kontrollerar sidetiketter efter visning och räknar även MathML i figurer. Inga lektionsfiler eller beräkningsmetoder ändras av testet."
+      "sourceDigest": "61c83c655c4f3c947f43cbe006f7e194674e905d017dda14bc9314b08315d9ea",
+      "note": "Regressionsprov för elevvyn. Kontrollerar synliga sidetiketter och MathML. Dolda steg i den stegvisa härledningen kontrolleras när de visas."
     },
     "jafla/vecka4/check-spring-live-source.mjs": {
       "kind": "technical-only",
