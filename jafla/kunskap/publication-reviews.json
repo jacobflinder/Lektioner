@@ -2306,8 +2306,8 @@
     },
     "jafla/tests/local-guide-smoke.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "6fa26208d984ad5bc3193421ec76ff356a6d7cc4ac6a46d294fca0eda08da07f",
-      "note": "Regressionsprov för frågeguiden. Kontrollerar 20 begrepp för enhetscirkeln och 15 unika begrepp för exakta värden. Ingen ändring av elevinnehåll eller bedömning."
+      "sourceDigest": "819e335f43594d3765d0c3017e7e0ae4fbf207edaf0bf5e4a04eb9ed7a68445f",
+      "note": "Befintligt tvärkursprov för begrepp, sökning, figurer och navigation. Den granskade trigonometrilektionens förväntade begreppsantal är 18, med övriga provfall bevarade. Endast testkod, ingen ändring av elevinnehåll."
     },
     "jafla/vecka4/launcher.js": {
       "kind": "content",
