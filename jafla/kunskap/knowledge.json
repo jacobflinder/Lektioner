@@ -17527,7 +17527,7 @@
         "sidroller"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/visualisering.js",
-      "blob": "f8eef3a62f219d6c97e29604774f465be5be2549",
+      "blob": "1b83f98a4bb5ef7da770ce5ba714b05fdcc8d5c3",
       "location": "rat-komplement; markDefinition; renderArc; setTwoView",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
       "body": "För spetsig vinkel v: sin v=cos(90°−v), eftersom samma katet är motstående till v och närliggande till den andra spetsiga vinkeln; hypotenusan är gemensam. Detta är ett geometriskt bevis med vinkelsumman, inte numerisk kontroll. Likformighetsreglaget förkortar samma positiva skalfaktor i båda leden av kvoten. Arcusmodellen håller hypotenusan 10 och ändrar vinkeln 10–80 grader med synkron geometri, kvot och omvänd operation. BCD-vyerna flyttar inga punkter; stora ACB och mindre ACD isoleras före vinkelskillnaden vid C.",
