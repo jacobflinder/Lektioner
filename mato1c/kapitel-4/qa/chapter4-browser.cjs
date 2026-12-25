@@ -251,6 +251,7 @@ async function inspectLayout(page,id,width,i){
    }
    if(lesson.id==='ratvinkliga-trianglar'){
     await page.locator('#jump').selectOption('1');
+    await page.getByRole('button',{name:'Visa sidnamnen',exact:true}).click();
     const withinSvg=await page.locator('.slide.active svg').evaluateAll(svgs=>{
      const svg=svgs.find(svg=>[...svg.querySelectorAll('text')].some(text=>text.textContent==='a · motstående'));
      if(!svg)return false;
@@ -267,7 +268,7 @@ async function inspectLayout(page,id,width,i){
      await page.locator('#jump').selectOption(slide);
      const fig=page.locator('.slide.active [data-right-triangle] svg');
      assert((await fig.locator('path').count())>=3,`Rätvinkliga bild ${Number(slide)+1}: figur bredvid matematiken`);checks++;
-     assert((await fig.locator('text').count())>=3,`Rätvinkliga bild ${Number(slide)+1}: märkta sidor`);checks++;
+     assert((await fig.locator('text, foreignObject math').count())>=3,`Rätvinkliga bild ${Number(slide)+1}: märkta sidor`);checks++;
     }
    }
    if(lesson.id==='enhetscirkeln'){

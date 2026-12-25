@@ -17,10 +17,35 @@ const lessons=[
         const page=await browser.newPage({viewport:{width,height:900}});
         const errors=[];page.on('pageerror',e=>errors.push(String(e)));
         await page.goto(base+lesson+'/');
-        await page.locator('.week2-explanation').first().waitFor({state:'attached'});
-        const concepts=await page.evaluate(k=>Week2Figures.concepts(k),kind);
+        let concepts;
+        if(kind==='triangle'){
+          // VT27 integrates the existing explanations into the primary figures.
+          assert.equal(await page.locator('.week2-explanation').count(),0,'no duplicate triangle models');
+          await page.selectOption('#jump','1');
+          await page.locator('[data-trig-angle="B"]').click();
+          await page.getByRole('button',{name:'Visa sidnamnen',exact:true}).click();
+          assert.match(await page.locator('[data-trig-role-layer]').textContent(),/b · motstående/);
+          await page.locator('[data-trig-angle="A"]').click();
+          assert.doesNotMatch(await page.locator('[data-trig-role-layer]').textContent(),/motstående|närliggande/);
+          await page.selectOption('#jump','2');await page.locator('[data-reveal="rat-definitions"]').click();
+          await page.locator('#rat-definitions [data-trig-next]').click();await page.locator('#rat-definitions [data-trig-next]').click();
+          for(const [f,sides] of [['sin',['a','c']],['cos',['b','c']],['tan',['a','b']]]){
+            await page.locator('[data-trig-function="'+f+'"]').click();
+            assert.deepEqual(await page.locator('.slide.active [data-ratio-side]').evaluateAll(es=>es.map(e=>e.dataset.ratioSide)),sides);
+          }
+          await page.locator('[data-reveal="rat-definitions"]').click();
+          await page.selectOption('#jump','6');
+          const initial=await page.locator('.slide.active svg > path').first().getAttribute('d');
+          await page.locator('#trig-arc-angle').evaluate(e=>{e.value=80;e.dispatchEvent(new Event('input',{bubbles:true}))});
+          assert.notEqual(await page.locator('.slide.active svg > path').first().getAttribute('d'),initial);
+          await page.locator('[data-arc-direction]').click();assert.match(await page.locator('[data-arc-readout]').textContent(),/arcsin.*80°/);
+          await page.locator('[data-arc-reset]').click();assert.equal(await page.locator('#trig-arc-angle').inputValue(),'42');
+        }else{
+          await page.locator('.week2-explanation').first().waitFor({state:'attached'});
+          concepts=await page.evaluate(k=>Week2Figures.concepts(k),kind);
+        }
         const slides=page.locator('main .slide');
-        for(const n of [...new Set(concepts.map(c=>c.slide))]){
+        for(const n of [...new Set((concepts||[]).map(c=>c.slide))]){
           await page.selectOption('#jump',{index:n-1});
           const box=slides.nth(n-1).locator('.week2-explanation');
           await box.locator('summary').click();
@@ -51,6 +76,7 @@ const lessons=[
         await page.locator('#jafla-launch').click();
         const panel=page.frameLocator('#jafla-drawer iframe');
         const input=panel.locator('#jafla-free-question');
+        await input.waitFor();if(kind==='triangle')concepts=await panel.locator('body').evaluate(()=>data.flatMap(t=>t.concepts||[]));
         await input.fill(term.slice(0,1));
         await panel.locator('[role=option]').first().waitFor();
         await input.fill(term);await input.press('ArrowDown');await input.press('Enter');
@@ -75,7 +101,8 @@ const lessons=[
         await link.click();
         await slides.nth(destination.slide-1).waitFor({state:'visible'});
         assert.ok(await slides.nth(destination.slide-1).evaluate(s=>s.classList.contains('active')));
-        assert.equal(await slides.nth(number-1).locator('.week2-explanation').evaluate(s=>s.open),false);
+        if(kind==='triangle')assert.equal(await page.locator('#rat-definitions').evaluate(e=>e.classList.contains('on')),false);
+        else assert.equal(await slides.nth(number-1).locator('.week2-explanation').evaluate(s=>s.open),false);
         assert.deepEqual(errors,[]);
         await page.close();
         console.log('PASS',width,lesson,concepts.length+' begrepp');

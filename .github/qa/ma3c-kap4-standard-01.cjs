@@ -8,7 +8,7 @@ const baseline='180a5b220d38070a59d6d3a4b17f6c3e2415a41b';
 const width=Number(process.env.QA_WIDTH||390),height={390:844,768:1024,1280:800,1920:1080}[width],engine=process.env.QA_BROWSER||'chromium';
 const dir='ma3c-standard-qa/'+engine+'-'+width;
 const pause=p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r)))));
-async function panel(p,id){if(await p.locator('#pf-panel').isHidden())await p.locator('#pf-handle').click();await p.locator('#'+id).click();await pause(p);if(await p.locator('#pf-panel').isVisible())await p.locator('#pf-close').click()}
+async function panel(p,id){await pause(p);if(await p.locator('#pf-panel').isHidden())await p.locator('#pf-handle').click();await pause(p);await p.locator('#'+id).click();await pause(p);if(await p.locator('#pf-panel').isVisible())await p.locator('#pf-close').click()}
 async function check(p,label){
  const result=await p.evaluate(()=>{
  const slide=document.querySelector('.slide.active');
@@ -24,9 +24,10 @@ async function check(p,label){
  const after=await fs.readFile(file,'utf8');
  const maths=x=>[...x.matchAll(/<math\b[\s\S]*?<\/math>/g)].map(m=>m[0]);
  const withoutCorrectedSlide=x=>x.replace(/<section class="slide" data-title="Två trianglar tillsammans"[\s\S]*?<\/section>/,'');
- const newMath=maths(withoutCorrectedSlide(after));let at=0;
+ const normalize=x=>x.replace(/<mspace[^>]*\/>/g,'');
+ const newMath=maths(withoutCorrectedSlide(after)).map(normalize);let at=0;
  const corrected=after.match(/<section class="slide" data-title="Två trianglar tillsammans"[\s\S]*?<\/section>/)[0];assert.ok(corrected.includes('Pythagoras')&&corrected.includes('arccos')&&!corrected.includes('arctan')&&corrected.includes('143,1°'),'documented original-method correction');assert.equal(maths(corrected).length,14,'all restored math lines');for(const v of ['205','14,32','65,22°','24,78°','53,13°','12,09°','143,13°'])assert.ok(corrected.includes(v),'restored method value '+v);
- for(const expr of maths(withoutCorrectedSlide(before))){const i=newMath.indexOf(expr,at);assert.ok(i>=at,'original expression lost: '+expr);at=i+1}
+ for(const expr of maths(withoutCorrectedSlide(before))){const i=newMath.indexOf(normalize(expr),at);assert.ok(i>=at,'original expression lost: '+expr);at=i+1}
  assert.equal((before.match(/<section class="slide/g)||[]).length,(after.match(/<section class="slide/g)||[]).length);
  await fs.mkdir(dir,{recursive:true});
  const browser=await ({chromium,webkit}[engine]).launch();const ctx=await browser.newContext({viewport:{width,height},hasTouch:width===390,reducedMotion:'reduce'});const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
@@ -43,10 +44,11 @@ async function check(p,label){
   await panel(p,'pf-toggle');
   const controls=await p.locator('.slide.active [data-reveal], .slide.active details > summary').elementHandles();
   for(let j=0;j<controls.length;j++){
-   const h=controls[j];if(!await h.isVisible())continue;
+   const h=controls[j];if(!await h.isVisible()||await h.evaluate(e=>!!e.parentElement.parentElement.closest('details:not([open])')))continue;
    const target=await h.getAttribute('data-reveal');
    if(target)assert.equal(await p.locator('#'+target).isVisible(),false);
    else assert.equal(await h.evaluate(e=>e.parentElement.open),false);
+   await h.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await pause(p);
    await h.click();await pause(p);
    if(target){
     const t=p.locator('#'+target);assert.equal(await t.isVisible(),true);
@@ -55,6 +57,7 @@ async function check(p,label){
    }else assert.equal(await h.evaluate(e=>e.parentElement.open),true);
    await check(p,'slide '+i+' opened '+j);
    await p.screenshot({path:dir+'/slide-'+(i+1)+'-open-'+j+'.png',fullPage:true,animations:'disabled'});
+   await h.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await pause(p);
    await h.click();await pause(p);
    if(target)assert.equal(await p.locator('#'+target).isVisible(),false);
    else assert.equal(await h.evaluate(e=>e.parentElement.open),false);

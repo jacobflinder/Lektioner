@@ -13346,12 +13346,12 @@
         "vinkelberäkning"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "9f9c5fe374122a376ba783169c824129c34e9bdc",
+      "blob": "979085a7d470b62b7934dff620187a38450be455",
       "location": "Arcusoperationerna",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
-      "body": "v=arcsin(a/c), v=arccos(b/c), v=arctan(a/b). Välj kvot efter kända sidor. Räknaren i DEG.",
-      "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "body": "v=arcsin(a/c), v=arccos(b/c), v=arctan(a/b). Välj kvot efter kända sidor. Räknaren i DEG. Sinus går från vinkel till kvot; arcsin går tillbaka till den spetsiga vinkeln. sin⁻¹ är räknarens beteckning för arcsin, inte reciproken. DEG-kontroll: sin 30°=0,5. Bild 8 använder arccos(12/20).",
+      "review": "Omgranskat mot befintlig metod 2026-12-25; utkast, oberoende slutgranskning och lärarbeslut återstår. Original och aktuell bok saknas lokalt.",
+      "scope": "Lektionsspecifikt metodstöd från arbetsutkast; inga bedömningsfacit eller bokuppgifter kopieras.",
       "workedMath": [
         "<math display=\"block\"><mrow><mi>v</mi><mo>=</mo><mi>arcsin</mi><mo>&#x2061;</mo><mo>(</mo><mfrac><mi>a</mi><mi>c</mi></mfrac><mo>)</mo></mrow></math>",
         "<math display=\"block\"><mrow><mi>v</mi><mo>=</mo><mi>arccos</mi><mo>&#x2061;</mo><mo>(</mo><mfrac><mi>b</mi><mi>c</mi></mfrac><mo>)</mo></mrow></math>",
@@ -13372,12 +13372,12 @@
         "trianglar"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "9f9c5fe374122a376ba783169c824129c34e9bdc",
+      "blob": "979085a7d470b62b7934dff620187a38450be455",
       "location": "Nu räknar du i boken",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
-      "body": "S.219–220. Nivå 1 4101–4106, nivå 2 4107–4109, nivå 3 4110–4111. Alla uppgifter och deluppgifter på minst två hela nivåer.",
-      "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "body": "S.218–220 enligt Jacobs uppdrag och aktuell planering. Nivå 1 4101–4106, nivå 2 4107–4109, nivå 3 4110–4111. Alla uppgifter och deluppgifter på minst två hela nivåer. Minst 20 minuters eget arbete. Återstående arbete klart före nästa lektion. Uppgifternas innehåll har inte kunnat kontrolleras mot aktuell bok.",
+      "review": "Omgranskat mot befintlig metod 2026-12-25; utkast, oberoende slutgranskning och lärarbeslut återstår. Original och aktuell bok saknas lokalt.",
+      "scope": "Lektionsspecifikt metodstöd från arbetsutkast; inga bedömningsfacit eller bokuppgifter kopieras."
     },
     {
       "id": "ma3c-trig-ratvinkliga-trianglar-ratios",
@@ -13391,12 +13391,12 @@
         "tangens"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "9f9c5fe374122a376ba783169c824129c34e9bdc",
+      "blob": "979085a7d470b62b7934dff620187a38450be455",
       "location": "Sinus, cosinus och tangens",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
       "body": "För vinkeln v: a motstående katet, b närliggande katet, c hypotenusa. sin v=a/c, cos v=b/c, tan v=a/b. Likformighet: ka/kc=a/c, kb/kc=b/c, ka/kb=a/b. Kvoterna beror på vinkeln, inte triangelns storlek.",
-      "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "review": "Omgranskat mot befintlig metod 2026-12-25; utkast, oberoende slutgranskning och lärarbeslut återstår. Original och aktuell bok saknas lokalt.",
+      "scope": "Lektionsspecifikt metodstöd från arbetsutkast; inga bedömningsfacit eller bokuppgifter kopieras.",
       "workedMath": [
         "<math display=\"block\"><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi><mo>=</mo><mfrac><mi>a</mi><mi>c</mi></mfrac></mrow></math>",
         "<math display=\"block\"><mrow><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi><mo>=</mo><mfrac><mi>b</mi><mi>c</mi></mfrac></mrow></math>",
@@ -13430,15 +13430,16 @@
         "sinus"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "9f9c5fe374122a376ba783169c824129c34e9bdc",
+      "blob": "979085a7d470b62b7934dff620187a38450be455",
       "location": "Bestäm hypotenusan",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
-      "body": "sin 35°=8,0/x ⇒x sin 35°=8,0 ⇒x=8,0/sin 35°≈13,9 dm. Hypotenusan är längsta sidan. Gradläge.",
-      "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "body": "sin 35°=8,0/x ⇒x sin 35°=8,0 ⇒x=8,0/sin 35°≈13,9 dm. Hypotenusan är längsta sidan. Gradläge. Multiplicera båda leden med x (positiv längd) innan du dividerar med det positiva sinusvärdet.",
+      "review": "Omgranskat mot befintlig metod 2026-12-25; utkast, oberoende slutgranskning och lärarbeslut återstår. Original och aktuell bok saknas lokalt.",
+      "scope": "Lektionsspecifikt metodstöd från arbetsutkast; inga bedömningsfacit eller bokuppgifter kopieras.",
       "workedMath": [
         "<math display=\"inline\"><mi>x</mi></math>",
         "<math display=\"block\"><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>35°</mn><mo>=</mo><mfrac><mn>8,0</mn><mi>x</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>·</mo><mi>sin</mi><mo>&#x2061;</mo><mn>35°</mn><mo>=</mo><mi>x</mi><mo>·</mo><mfrac><mn>8,0</mn><mi>x</mi></mfrac></mrow></math>",
         "<math display=\"block\"><mrow><mi>x</mi><mo>·</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>35°</mn><mo>=</mo><mn>8,0</mn></mrow></math>",
         "<math display=\"block\"><mrow><mi>x</mi><mo>=</mo><mfrac><mn>8,0</mn><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>35°</mn></mrow></mfrac></mrow></math>",
         "<math display=\"block\"><mrow><mi>x</mi><mo>≈</mo><mn>13,9</mn><mtext> dm</mtext></mrow></math>"
@@ -13457,12 +13458,12 @@
         "deltrianglar"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "9f9c5fe374122a376ba783169c824129c34e9bdc",
+      "blob": "979085a7d470b62b7934dff620187a38450be455",
       "location": "Bestäm vinklarna i triangeln BCD",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
       "body": "AB=8+5=13 m. Pythagoras: CB=√205 m. cos ACB=6/√205, ACB≈65,22°. cos CBD=13/√205, CBD≈24,78°. CD=10 m, cos ACD=6/10, ACD≈53,13°. DCB=ACB−ACD≈65,22°−53,13°=12,09°. BDC=180°−CBD−DCB≈180°−24,78°−12,09°=143,13°. Behåll orundade mellanvärden.",
-      "review": "Original-PDF s.2 återläst 2026-12-15; metod återförd, visuell verifiering och lärarattest återstår.",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "review": "Omgranskat mot befintlig metod 2026-12-25; utkast, oberoende slutgranskning och lärarbeslut återstår. Original och aktuell bok saknas lokalt.",
+      "scope": "Lektionsspecifikt metodstöd från arbetsutkast; inga bedömningsfacit eller bokuppgifter kopieras.",
       "workedMath": [
         "<math display=\"block\"><mrow><mi>AB</mi><mo>=</mo><mn>8</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>13</mn><mtext> m</mtext></mrow></math>",
         "<math display=\"block\"><mrow><msup><mi>CB</mi><mn>2</mn></msup><mo>=</mo><msup><mn>6</mn><mn>2</mn></msup><mo>+</mo><msup><mn>13</mn><mn>2</mn></msup><mo>=</mo><mn>205</mn></mrow></math>",
@@ -17479,6 +17480,59 @@
       "review": "source-bound pilot; teacher review pending",
       "scope": "Avgränsad startfråga och återblick; inte fullständigt facit eller originalkällgranskning",
       "url": "fy2/kapitel-5/grupparbete/"
+    },
+    {
+      "id": "ma3c-trig-ratvinkliga-trianglar-kateter",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Beräkna kateter med tangens och cosinus",
+      "keywords": [
+        "motstående",
+        "närliggande",
+        "tangens",
+        "cosinus",
+        "ekvation",
+        "multiplicera"
+      ],
+      "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
+      "blob": "979085a7d470b62b7934dff620187a38450be455",
+      "location": "Bestäm den motstående kateten / Bestäm den närliggande kateten",
+      "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
+      "body": "Bild 4: tan 36°=x/9,0. Multiplicera båda leden med 9,0 och få x=9,0 tan 36°≈6,54 cm. Bild 5: cos 52°=x/14. Multiplicera båda leden med 14 och få x=14 cos 52°≈8,62 cm. Välj sidroller före kvot, visa definition före insättning, och pröva geometrisk rimlighet.",
+      "review": "Omgranskat mot befintlig metod 2026-12-25; utkast, oberoende slutgranskning och lärarbeslut återstår. Original och aktuell bok saknas lokalt.",
+      "scope": "Lektionsspecifikt metodstöd från arbetsutkast; inga bedömningsfacit eller bokuppgifter kopieras.",
+      "workedMath": [
+        "<math display=\"inline\"><mi>x</mi></math>",
+        "<math display=\"block\"><mrow><mi>tan</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>36°</mn><mo>=</mo><mfrac><mi>x</mi><mn>9,0</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mn>9,0</mn><mo>·</mo><mi>tan</mi><mo>&#x2061;</mo><mn>36°</mn><mo>=</mo><mn>9,0</mn><mo>·</mo><mfrac><mi>x</mi><mn>9,0</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>=</mo><mn>9,0</mn><mo>·</mo><mi>tan</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>36°</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>≈</mo><mn>6,54</mn><mtext> cm</mtext></mrow></math>",
+        "<math display=\"block\"><mrow><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>52°</mn><mo>=</mo><mfrac><mi>x</mi><mn>14</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mn>14</mn><mo>·</mo><mi>cos</mi><mo>&#x2061;</mo><mn>52°</mn><mo>=</mo><mn>14</mn><mo>·</mo><mfrac><mi>x</mi><mn>14</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>=</mo><mn>14</mn><mo>·</mo><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>52°</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>≈</mo><mn>8,62</mn><mtext> cm</mtext></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-ratvinkliga-trianglar-visuellt",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Likformighet, sidroller, komplementvinklar och arcus i samma triangel",
+      "keywords": [
+        "komplementvinklar",
+        "sinus",
+        "cosinus",
+        "likformighet",
+        "arcus",
+        "sidroller"
+      ],
+      "path": "mato1c/kapitel-4/ratvinkliga-trianglar/visualisering.js",
+      "blob": "1b83f98a4bb5ef7da770ce5ba714b05fdcc8d5c3",
+      "location": "rat-komplement; markDefinition; renderArc; setTwoView",
+      "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
+      "body": "För spetsig vinkel v: sin v=cos(90°−v), eftersom samma katet är motstående till v och närliggande till den andra spetsiga vinkeln; hypotenusan är gemensam. Detta är ett geometriskt bevis med vinkelsumman, inte numerisk kontroll. Likformighetsreglaget förkortar samma positiva skalfaktor i båda leden av kvoten. Arcusmodellen håller hypotenusan 10 och ändrar vinkeln 10–80 grader med synkron geometri, kvot och omvänd operation. BCD-vyerna flyttar inga punkter; stora ACB och mindre ACD isoleras före vinkelskillnaden vid C.",
+      "review": "Omgranskat mot befintlig metod 2026-12-25; utkast, oberoende slutgranskning och lärarbeslut återstår. Original och aktuell bok saknas lokalt.",
+      "scope": "Lektionsspecifikt metodstöd från arbetsutkast; inga bedömningsfacit eller bokuppgifter kopieras."
     }
   ],
   "coverage": {
@@ -24381,7 +24435,7 @@
     "lessons": [
       {
         "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-        "blob": "9f9c5fe374122a376ba783169c824129c34e9bdc",
+        "blob": "979085a7d470b62b7934dff620187a38450be455",
         "locations": [
           {
             "title": "Sinus, cosinus och tangens",
@@ -24415,6 +24469,20 @@
             "title": "Nu räknar du i boken",
             "cardIds": [
               "ma3c-trig-ratvinkliga-trianglar-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bestäm den motstående kateten",
+            "cardIds": [
+              "ma3c-trig-ratvinkliga-trianglar-kateter"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bestäm den närliggande kateten",
+            "cardIds": [
+              "ma3c-trig-ratvinkliga-trianglar-kateter"
             ],
             "status": "method-support"
           }

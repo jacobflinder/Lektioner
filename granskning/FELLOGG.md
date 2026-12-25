@@ -431,3 +431,30 @@ Fem lektioner på vecka 2, bas ef79c56. Stegvisa undervisningsfigurer saknades i
 ### JAFLA-V3-AVATAR-003 – avbrutet prov av elevens återkoppling
 - 2026-12-22, P2, PR #618. I jafla/vecka3/check-integrated.mjs på cdb8667 bröts en sträng mitt i kontrollen av avatarens bild. En dubblerad avslutning låg kvar på d634739. Båda motorerna stoppades före integrationsprovet.
 - Rättat i provet för Strålning möter materia, bild 1. Övningen öppnar. Chromium och WebKit verifierar startpose, uppmuntran vid fel försök och alla tre korrekta poser. 87 lektionsbilder, åtta hjälplägen och återställning passerade integrationskontrollen.
+
+### MA3C-VT27-RT-001 – pedagogiska luckor i referenslektionen
+- Upptäckt 2026-12-25. Bas: 4d0ef91a. Prioritet P2. Omfattning bild 1–10 och Jafla.
+- Belägg: sidroller namngavs före elevens försök; definitionerna saknade valbar figurkoppling; bild 7 hade ingen reglerbar framåt/bakåt-koppling; BCD saknade isoleringsval; slutkontrollen prövade inte deltrianglar; Jaflas bild 4–6 hade generiskt algebra-/förkunskapsstöd.
+- Rättelse på arbetsgren: sidvalsformulär med felåterkoppling, täljar-/nämnarmarkering, komplementvinkelbevis, funktionsval, extra algebraiska led, arcusreglage och DEG-kontroll, geometriskt oförändrade BCD-vyer, individuell kontroll av tre mål, 14 lokala begrepp och stöd med samma uppgiftsvärden.
+- Status: Åtgärdad och lokalt verifierad; 30/30 i huvudmatris och 10/10 efter sista etikettflytten. Se överlämningsprotokoll. Ingen publicering eller AI-attest.
+
+### MA3C-VT27-RT-002 – layout, dubblering och saknad bokverifiering
+- Upptäckt 2026-12-25 vid rendering i Chromium/WebKit 390 px. Bas: arbetsgren ovan. Prioritet P2.
+- Belägg: nya sidval saknade sammanhållen layout; tidigare vecka-2-script skapade ytterligare figurer för redan förbättrade huvudfigurer; aktuell bok s.218–220 finns inte lokalt. Uppgift–mål-kopplingar hade tidigare markerats utan kontroll mot uppgifterna.
+- Rättelse: grid och 44 px sidval, ingen automatisk extrakopia i denna lektion (figurmodulen och panelens stöd bevaras), mål kopplas till verifierbara egna aktiviteter/slutkontroll. Uppgiftsintervallen och sidorna följer Jacobs uttryckliga uppdrag och aktuell planering; ingen ny attest av bokinnehållet.
+- Status: layout/överflödig dubblering åtgärdad och lokalt verifierad. Bokverifiering kvar som öppen källlucka för oberoende slutgranskning. Se överlämningsfil.
+
+### MA3C-VT27-RT-003 – etikett och fokusknapp i ändlägen
+- Upptäckt 2026-12-25 genom faktisk bildinspektion/test. Prioritet P2. Bild 7 samt fokusknapp i WebKit vid 1280/1920 px.
+- Belägg: vid 80° korsade hypotenusans etikett den branta sidan. Fokusknappen hade i WebKit mätt högerkant 1285 px i 1280 px viewport; klick träffade rullningslisten och öppnade inte panelen.
+- Rättelse: hypotenusans etikett flyttas med en normal till sidan och ges fri marginal; figurernas etiketter förstorade. Enbart denna lektions flytande fokusknapp får 24 px marginal; dockad mobilknapp och gemensam fokusmotor oförändrade. Inget force-klick eller avaktiverad kontroll.
+- Verifiering: riktad WebKit 1280, båda lägen, 748 kontroller PASS efter rättelse. Slutlig matris och skärmbilder redovisas i VT27-protokollet. Inga publiceringspåståenden.
+
+- RT-003 slutkontroll: hypotenusanamnet flyttat fritt från sidan även vid lång svensk etikett; geometriassertion. Interna arcus-textrutor breddade; separat MathML-mätning. Ny VT27-matris 10/10, 7 700 kontroller; huvudmatris 30/30. Alla 108 gamla uppgifter matematiskt kontrollerade. Ingen slutgodkänd/publicerad status; källluckorna kvarstår.
+
+### MA3C-VT27-RT-004 – lokal parallell teststart
+- Upptäckt 2026-12-25; prioritet P3, status: observationspunkt för oberoende slutgranskning. Två samtidiga Chromium-mobilstarter saknade Jafla-knapp, utan fastställd orsak. Filer/fingeravtryck kontrollerade; samma produktversion passerade separata omtester utan ändring. Slutmatris med separata mobilstarter 30/30 och efterföljande VT27-omtest 10/10. Ingen spärr avaktiverad, ingen automatisk omtestdöljning. Följ isolerade CI-jobb på slutlig PR-revision; hävda inte fastställd produktorsak eller felfrihet i alla parallella testmiljöer.
+
+### MA3C-VT27-CI-001 – Äldre kontroller efter pedagogisk ändring
+
+Upptäckt i PR #622, revision d3237132, 2026-12-25. Prioritet P2. Status åtgärdad i testkod, ny CI inväntas. Figurkollen sökte en ännu dold sidetikett, frågeguiden förväntade sex i stället för fjorton begrepp och väntade inte på renderad lista. Standardkontrollerna jämförde mellanrum i MathML som innehåll. Före/efter-testet krävde även att den historiska vyn saknade överrullning vid 320 px. Den nya vyn kontrolleras fortsatt strikt. Omtestresultat finns i lektionens testprotokoll.

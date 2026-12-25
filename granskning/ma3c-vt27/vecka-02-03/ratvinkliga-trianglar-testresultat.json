@@ -1,0 +1,395 @@
+{
+  "date": "2026-12-25",
+  "baseCommit": "4d0ef91a04073e161c15e5a78a32fb2fd472758d",
+  "checkpoint": "3b299f3b867c9cda093450e01531b087a7863d3b",
+  "matrix": [
+    {
+      "test": "vt27",
+      "engine": "chromium",
+      "width": 320,
+      "exit": 0,
+      "seconds": 27.5,
+      "log": "vt27-chromium-320.log"
+    },
+    {
+      "test": "vt27",
+      "engine": "chromium",
+      "width": 390,
+      "exit": 0,
+      "seconds": 27.4,
+      "log": "vt27-chromium-390.log"
+    },
+    {
+      "test": "vt27",
+      "engine": "chromium",
+      "width": 768,
+      "exit": 0,
+      "seconds": 28.0,
+      "log": "vt27-chromium-768.log"
+    },
+    {
+      "test": "vt27",
+      "engine": "chromium",
+      "width": 1280,
+      "exit": 0,
+      "seconds": 28.9,
+      "log": "vt27-chromium-1280.log"
+    },
+    {
+      "test": "vt27",
+      "engine": "chromium",
+      "width": 1920,
+      "exit": 0,
+      "seconds": 29.8,
+      "log": "vt27-chromium-1920.log"
+    },
+    {
+      "test": "jafla",
+      "engine": "chromium",
+      "width": 390,
+      "exit": 0,
+      "seconds": 15.8,
+      "log": "jafla-chromium-390.log"
+    },
+    {
+      "test": "jafla",
+      "engine": "chromium",
+      "width": 1280,
+      "exit": 0,
+      "seconds": 15.9,
+      "log": "jafla-chromium-1280.log"
+    },
+    {
+      "test": "standard",
+      "engine": "chromium",
+      "width": 390,
+      "exit": 0,
+      "seconds": 13.6,
+      "log": "standard-chromium-390.log"
+    },
+    {
+      "test": "before-after",
+      "engine": "chromium",
+      "width": 390,
+      "exit": 0,
+      "seconds": 52.1,
+      "log": "before-after-chromium-390.log"
+    },
+    {
+      "test": "standard",
+      "engine": "chromium",
+      "width": 768,
+      "exit": 0,
+      "seconds": 13.9,
+      "log": "standard-chromium-768.log"
+    },
+    {
+      "test": "before-after",
+      "engine": "chromium",
+      "width": 768,
+      "exit": 0,
+      "seconds": 52.9,
+      "log": "before-after-chromium-768.log"
+    },
+    {
+      "test": "standard",
+      "engine": "chromium",
+      "width": 1280,
+      "exit": 0,
+      "seconds": 13.9,
+      "log": "standard-chromium-1280.log"
+    },
+    {
+      "test": "before-after",
+      "engine": "chromium",
+      "width": 1280,
+      "exit": 0,
+      "seconds": 53.6,
+      "log": "before-after-chromium-1280.log"
+    },
+    {
+      "test": "standard",
+      "engine": "chromium",
+      "width": 1920,
+      "exit": 0,
+      "seconds": 14.1,
+      "log": "standard-chromium-1920.log"
+    },
+    {
+      "test": "before-after",
+      "engine": "chromium",
+      "width": 1920,
+      "exit": 0,
+      "seconds": 54.4,
+      "log": "before-after-chromium-1920.log"
+    },
+    {
+      "test": "vt27",
+      "engine": "webkit",
+      "width": 320,
+      "exit": 0,
+      "seconds": 24.8,
+      "log": "vt27-webkit-320.log"
+    },
+    {
+      "test": "vt27",
+      "engine": "webkit",
+      "width": 390,
+      "exit": 0,
+      "seconds": 24.5,
+      "log": "vt27-webkit-390.log"
+    },
+    {
+      "test": "vt27",
+      "engine": "webkit",
+      "width": 768,
+      "exit": 0,
+      "seconds": 25.0,
+      "log": "vt27-webkit-768.log"
+    },
+    {
+      "test": "vt27",
+      "engine": "webkit",
+      "width": 1280,
+      "exit": 0,
+      "seconds": 25.5,
+      "log": "vt27-webkit-1280.log"
+    },
+    {
+      "test": "vt27",
+      "engine": "webkit",
+      "width": 1920,
+      "exit": 0,
+      "seconds": 26.2,
+      "log": "vt27-webkit-1920.log"
+    },
+    {
+      "test": "jafla",
+      "engine": "webkit",
+      "width": 390,
+      "exit": 0,
+      "seconds": 13.2,
+      "log": "jafla-webkit-390.log"
+    },
+    {
+      "test": "jafla",
+      "engine": "webkit",
+      "width": 1280,
+      "exit": 0,
+      "seconds": 13.2,
+      "log": "jafla-webkit-1280.log"
+    },
+    {
+      "test": "standard",
+      "engine": "webkit",
+      "width": 390,
+      "exit": 0,
+      "seconds": 13.1,
+      "log": "standard-webkit-390.log"
+    },
+    {
+      "test": "before-after",
+      "engine": "webkit",
+      "width": 390,
+      "exit": 0,
+      "seconds": 48.0,
+      "log": "before-after-webkit-390.log"
+    },
+    {
+      "test": "standard",
+      "engine": "webkit",
+      "width": 768,
+      "exit": 0,
+      "seconds": 13.3,
+      "log": "standard-webkit-768.log"
+    },
+    {
+      "test": "before-after",
+      "engine": "webkit",
+      "width": 768,
+      "exit": 0,
+      "seconds": 48.2,
+      "log": "before-after-webkit-768.log"
+    },
+    {
+      "test": "standard",
+      "engine": "webkit",
+      "width": 1280,
+      "exit": 0,
+      "seconds": 13.3,
+      "log": "standard-webkit-1280.log"
+    },
+    {
+      "test": "before-after",
+      "engine": "webkit",
+      "width": 1280,
+      "exit": 0,
+      "seconds": 48.2,
+      "log": "before-after-webkit-1280.log"
+    },
+    {
+      "test": "standard",
+      "engine": "webkit",
+      "width": 1920,
+      "exit": 0,
+      "seconds": 13.5,
+      "log": "standard-webkit-1920.log"
+    },
+    {
+      "test": "before-after",
+      "engine": "webkit",
+      "width": 1920,
+      "exit": 0,
+      "seconds": 48.7,
+      "log": "before-after-webkit-1920.log"
+    }
+  ],
+  "finalLabelFollowup": [
+    {
+      "status": "PASS",
+      "engine": "chromium",
+      "width": 320,
+      "height": 844,
+      "assertions": 770,
+      "modes": [
+        "repetition",
+        "classroom"
+      ]
+    },
+    {
+      "status": "PASS",
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "assertions": 770,
+      "modes": [
+        "repetition",
+        "classroom"
+      ]
+    },
+    {
+      "status": "PASS",
+      "engine": "chromium",
+      "width": 768,
+      "height": 1024,
+      "assertions": 770,
+      "modes": [
+        "repetition",
+        "classroom"
+      ]
+    },
+    {
+      "status": "PASS",
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "assertions": 770,
+      "modes": [
+        "repetition",
+        "classroom"
+      ]
+    },
+    {
+      "status": "PASS",
+      "engine": "chromium",
+      "width": 1920,
+      "height": 1080,
+      "assertions": 770,
+      "modes": [
+        "repetition",
+        "classroom"
+      ]
+    },
+    {
+      "status": "PASS",
+      "engine": "webkit",
+      "width": 320,
+      "height": 844,
+      "assertions": 770,
+      "modes": [
+        "repetition",
+        "classroom"
+      ]
+    },
+    {
+      "status": "PASS",
+      "engine": "webkit",
+      "width": 390,
+      "height": 844,
+      "assertions": 770,
+      "modes": [
+        "repetition",
+        "classroom"
+      ]
+    },
+    {
+      "status": "PASS",
+      "engine": "webkit",
+      "width": 768,
+      "height": 1024,
+      "assertions": 770,
+      "modes": [
+        "repetition",
+        "classroom"
+      ]
+    },
+    {
+      "status": "PASS",
+      "engine": "webkit",
+      "width": 1280,
+      "height": 800,
+      "assertions": 770,
+      "modes": [
+        "repetition",
+        "classroom"
+      ]
+    },
+    {
+      "status": "PASS",
+      "engine": "webkit",
+      "width": 1920,
+      "height": 1080,
+      "assertions": 770,
+      "modes": [
+        "repetition",
+        "classroom"
+      ]
+    }
+  ],
+  "ownAnswer": {
+    "chromium": "PASS chromium 390 four own-answer paths: unsupported/wrong/diagnosis/pause/correct/cumulative/new; native keyboard and touch",
+    "webkit": "PASS webkit 390 four own-answer paths: unsupported/wrong/diagnosis/pause/correct/cumulative/new; native keyboard and touch"
+  },
+  "week2": {
+    "chromium": [
+      "PASS 390 fy1/kapitel-9/karnreaktioner 7 begrepp",
+      "PASS 390 fy1/kapitel-9/aktivitet-och-halveringstid 5 begrepp",
+      "PASS 390 mato1c/kapitel-4/ratvinkliga-trianglar 14 begrepp",
+      "PASS 390 mato1c/kapitel-4/exakta-trigonometriska-varden 5 begrepp",
+      "PASS 390 mato1c/kapitel-4/enhetscirkeln 6 begrepp"
+    ],
+    "webkit": [
+      "PASS 390 fy1/kapitel-9/karnreaktioner 7 begrepp",
+      "PASS 390 fy1/kapitel-9/aktivitet-och-halveringstid 5 begrepp",
+      "PASS 390 mato1c/kapitel-4/ratvinkliga-trianglar 14 begrepp",
+      "PASS 390 mato1c/kapitel-4/exakta-trigonometriska-varden 5 begrepp",
+      "PASS 390 mato1c/kapitel-4/enhetscirkeln 6 begrepp"
+    ]
+  },
+  "independentMath": {
+    "status": "PASS",
+    "reviewedExistingTasks": 108,
+    "independentMainExamples": {
+      "tan": 6.538882752048248,
+      "cos": 8.619260654559216,
+      "hyp": 13.947574364968785,
+      "angle": 53.13010235415599,
+      "BCD": [
+        24.77514056883192,
+        12.094757077012105,
+        143.13010235415598
+      ]
+    }
+  },
+  "publication": "Not published; independent review and complete original/book checks pending"
+}
