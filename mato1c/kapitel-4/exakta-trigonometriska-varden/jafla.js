@@ -145,7 +145,7 @@ if(!stage||!nav||slides.map(titleOf).join('\u0000')!==titles.join('\u0000'))retu
 // Exact draft source guard; fail closed if lesson content changes.
 try{const url=new URL(location.href);url.search='';url.hash='';const enc=new TextEncoder();async function blob(path,strip=[]){const response=await fetch(path,{cache:'no-store',credentials:'omit',redirect:'error'});if(!response.ok)throw Error('source unavailable');let source=await response.text();for(const tag of strip){if(source.split(tag).length!==2)throw Error('source differs');source=source.replace(tag,'');}const bytes=enc.encode(source),prefix=enc.encode('blob '+bytes.length+'\0'),joined=new Uint8Array(prefix.length+bytes.length);joined.set(prefix);joined.set(bytes,prefix.length);return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',joined)),b=>b.toString(16).padStart(2,'0')).join('');}
 if(await blob(url)!=="1237b8a19516ddfee765703997faf4194c7f8587")return;
-for(const [p,sha] of [["vidareutveckling.js","481035328629e89909635d75d720c2278f2e9e31"]])if(await blob(new URL(p,url))!==sha)return;
+for(const [p,sha] of [["vidareutveckling.js","caa025e1476a00e91455efd7a93780eac1eca11b"]])if(await blob(new URL(p,url))!==sha)return;
 }catch{return;}
 const launcher=document.createElement('button');launcher.type='button';launcher.id='jafla-launch';launcher.setAttribute('data-focus-exclude','');launcher.setAttribute('aria-controls','jafla-drawer');launcher.setAttribute('aria-expanded','false');
 const face=document.createElement('img');face.alt='';face.src=poses[0];const label=document.createElement('span');label.textContent='Jafla';launcher.append(face,label);

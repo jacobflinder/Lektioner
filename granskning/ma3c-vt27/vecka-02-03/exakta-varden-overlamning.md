@@ -32,7 +32,7 @@ Syntax, lektionsstandard, sju panelsynkar, katalog, sökning och publiceringens 
 
 ## Slutgranskning och avgränsningar
 
-Vinkelvalet 30°/60° markerar nu rätt vinkel och byter sidroller. Varje tabellvärde har en egen geometrisk förklaring med rätt vinkel, sidor och kvot. Ändlägena använder en roterande radie och projektioner. Nya etiketter och beräkningar använder MathML. Den ursprungliga räkneordningen och samtliga äldre uppgifter och facit bevaras.
+Eleven väljer först operationen som isolerar a i exempelberäkningen. Ett felaktigt val ger en ledtråd och lösningen öppnas efter rätt val. Vinkelvalet 30°/60° markerar nu rätt vinkel och byter sidroller. Varje tabellvärde har en egen geometrisk förklaring med rätt vinkel, sidor och kvot. Ändlägena använder en roterande radie och projektioner. Nya etiketter och beräkningar använder MathML. Den ursprungliga räkneordningen och samtliga äldre uppgifter och facit bevaras.
 
 Jafla behåller gemensamma begrepp och kompletterar med elva lokala frågor och figurer. Svarsåterkopplingen varierar mellan tre korta rörelser. Reducerad rörelse ger stillbild. Ingen ny AI-kortattest.
 

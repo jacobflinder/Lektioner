@@ -169,7 +169,7 @@
     },
     "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html": {
       "kind": "content",
-      "sourceDigest": "84b13e25fe72d249055e3a61bf20cb67d53472e75c8865dc6ac82c637672664b",
+      "sourceDigest": "6ced41e13565723a6ad9691aa3d96f4c8fd73b306e7044d95647589fa4bde844",
       "cardIds": [
         "ma3c-trig-exakta-trigonometriska-varden-30-60",
         "ma3c-trig-exakta-trigonometriska-varden-45",
@@ -2863,7 +2863,7 @@
     },
     "mato1c/kapitel-4/qa/chapter4-browser.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "61c83c655c4f3c947f43cbe006f7e194674e905d017dda14bc9314b08315d9ea",
+      "sourceDigest": "a4b555fec779777a18058a2efe0fab8a09d62de40f4b73e12612b9e239b20678",
       "note": "Regressionsprov för elevvyn. Kontrollerar synliga sidetiketter och MathML. Dolda steg i den stegvisa härledningen kontrolleras när de visas."
     },
     "jafla/vecka4/check-spring-live-source.mjs": {

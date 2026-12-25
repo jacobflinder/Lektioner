@@ -149,6 +149,7 @@ async function inspectLayout(page,id,width,i){
      if(diagram){
       assert.equal(await diagram.locator('.after-case').isVisible(),false,`${id}: geometrisvaret visas efter elevens försök`);checks++;
      }
+     if(id==='triangle-exact'&&await button.isDisabled())await page.locator('[data-exact-attempt=correct]').click();
      await button.click();
      if(diagram){
       assert(await diagram.locator('.after-case').isVisible(),`${id}: geometrisvaret visas med beräkningen`);checks++;

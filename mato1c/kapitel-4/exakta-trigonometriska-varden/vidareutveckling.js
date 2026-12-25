@@ -133,6 +133,17 @@ tableTools.append(selection,btn('Visa ett värde',()=>show([Number(selection.val
 table.after(tableTools,why);selection.onchange=()=>{why.hidden=true};
 document.querySelector('[data-table-reveal="exact-table"]').addEventListener('click',()=>{cells.forEach(c=>c.querySelector('.teacher-answer').style.visibility='');why.hidden=true});
 const tang=el('details');tang.id='exact-tangent-proof';tang.dataset.reasoning='derivation';tang.innerHTML='<summary>Härledning där hypotenusan försvinner</summary>'+math(frac(frac(mi('a'),mi('c')),frac(mi('b'),mi('c')))+mo('=')+frac(mi('a'),mi('c'))+mo('·')+frac(mi('c'),mi('b'))+mo('=')+frac(mi('a'),mi('b')))+'<p>Vi multiplicerar med det omvända bråket. c är samma positiva hypotenusa och förkortas bort. För 45° är kateterna lika, så tangens är 1.</p>';slides[5].append(tang);
-const exercise=el('div');exercise.className='question';exercise.textContent='Skriv själv nästa led efter 1/2 = a/12. Jämför sedan dina mellanled med lösningen.';document.getElementById('triangle-exact').before(exercise);
+const exercise=el('div');exercise.className='question';exercise.append(el('p','Vilken operation isolerar a i nästa led? Skriv gärna ledet själv först.'));
+const choices=tools(),feedback=el('div');feedback.setAttribute('role','status');
+const reveal=document.querySelector('[data-reveal="triangle-exact"]');reveal.disabled=true;
+for(const [text,correct] of [['Dividera båda leden med 12',false],['Multiplicera båda leden med 12',true],['Addera 12 till båda leden',false]]){
+ const choice=btn(text,()=>{
+  if(!correct){feedback.textContent='Pröva igen. a är dividerat med 12.';return}
+  feedback.innerHTML='<p>Multiplicera båda leden med 12.</p>'+math(mi('a')+mo('=')+mn('12')+mo('·')+frac(mn('1'),mn('2')));
+  reveal.disabled=false;choices.querySelectorAll('button').forEach(b=>b.disabled=true);refresh();
+ });
+ if(correct)choice.dataset.exactAttempt='correct';choices.append(choice);
+}
+exercise.append(choices,feedback);reveal.before(exercise);
 const enrich=el('details');enrich.id='exact-rebuild';enrich.dataset.reasoning='derivation';enrich.innerHTML='<summary>Utmaning – återskapa hela tabellen</summary><p>Rita de två trianglarna med sidorna 1, 1, √2 och 1, √3, 2. Läs sinus och cosinus för 30°, 45° och 60°. Dividera sedan sinus med cosinus för tangens. Lägg till ändlägena från radien med längden 1. Förklara varför tangens 45° är 1 och varför tangens 90° saknar värde. Visa med förlängning att 1/√3 och √3/3 är samma tal.</p>';slides[9].append(enrich);
 })();

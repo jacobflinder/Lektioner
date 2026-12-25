@@ -25,6 +25,7 @@ for(const engine of ['chromium','webkit'])for(const width of [320,1280]){
   }
   for(let i=0;i<11;i++){
    await page.locator('#jump').selectOption(String(i));const active=page.locator('.slide.active');
+   if(i===8){const reveal=active.locator('[data-reveal=triangle-exact]');assert(await reveal.isDisabled());await active.locator('[data-exact-attempt=correct]').click();assert(!(await reveal.isDisabled()));}
    for(const b of await active.locator('[data-reveal]').all())if(await b.isVisible()&&await b.getAttribute('aria-expanded')!=='true')await b.press('Enter');
    for(const d of await active.locator('details').all())if(await d.isVisible()&&!await d.evaluate(e=>e.open))await d.locator(':scope > summary').press('Enter');
    for(const b of await active.getByRole('button',{name:'Visa nästa beräkningsled',exact:true}).all())for(let n=0;n<12&&!await b.isDisabled();n++)await b.press('Enter');
