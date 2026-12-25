@@ -1,12 +1,12 @@
 # Enhetscirkeln – kontrollprotokoll
 
-Basrevision 4d7188dde2e465ffeaae7dcaeb10cbecbacf679b. Status KONSTRUERAD – GRANSKNING ÅTERSTÅR. Ingen publicering.
+Basrevision 4d7188dde2e465ffeaae7dcaeb10cbecbacf679b. Status SLUTGRANSKAD OCH PUBLICERAD i PR 623.
 
 ## Utförda kontroller
 
 Den riktade matrisen passerade Chromium och WebKit vid 320, 390, 768, 1280 och 1920 px, 91 kontroller per körning. Testet inkluderar båda visningslägena, konstruktionens tolv steg, ändrad radie med konstant vinkel, koordinater och kvadranter, odefinierad tangens, nollvisning, direkt pekarstyrning, kumulativa lösningsled, befintliga varvknappar, stoppunkt, 20 begrepp med figurer, bevarat bildläge vid begreppsval, tre avatarreaktioner och reducerad rörelse. Fokus får inte öppna facit.
 
-Efterföljande typografiska förbättringar omfattar fem lösningssteg med separerade ekvationer och läsbarare etiketter. Statisk källjämförelse verifierar samma symboler och tal i dessa steg. Ny CI kör riktade tester på PR-versionen.
+Efterföljande typografiska förbättringar omfattar fem lösningssteg med separerade ekvationer och läsbarare etiketter. Statisk källjämförelse verifierar samma symboler och tal i dessa steg. Riktade tester passerade på PR-versionen.
 
 Alla 15 bilder med öppnade lösningar, bevis och modellager passerade sidbreddskontroll i Chromium och WebKit på 320 och 1280 px. Detta ger 60 öppnade vyer. Skärmbilder sparades under /tmp/circle-open-*.png. Individuell granskning av mobil- och datorbilder gav rättelser av spaltplacering, överlappande koordinatetiketter och för långa decimaletiketter. Fysisk projektor och elevprövning har inte genomförts.
 
@@ -40,9 +40,9 @@ Samtliga 57 äldre uppgifters korrektmarkerade svar och fulla lösningsled har g
 | K20 | EJ KONTROLLERAD i full oberoende omfattning | Två motorer och fem bredder, båda lägen. Öppnade vyer i två bredder. Separat oberoende slutgranskning och fysisk utrustning återstår. |
 | K21 | PASS i provade vägar | Navigation, tangentbord, pekare, lager, reset och Jafla. |
 | K22 | PASS | Maskinell före/efter-jämförelse och dokumenterade formateringsändringar. |
-| K23 | LOKALT PASS | Källkort, digest, katalog och policytester uppdaterade. CI avläses separat. Inga AI-godkännanden. |
+| K23 | LOKALT PASS | Källkort, digest, katalog och policytester uppdaterade. CI passerade i PR 623. Inga AI-godkännanden. |
 | K24 | PASS lokalt | Fynd och rättelser dokumenterade nedan och i överlämningen. Gemensam fellogg uppdateras efter lärarens godkännande. |
-| K25 | PUBLICERING BEGÄRD | Läraren har begärt publicering. PR-CI och Pages verifieras på slutlig revision. |
+| K25 | PASS | PR 623 och publicerad sida verifierade. Se publiceringsbevis i överlämningen. |
 | K26 | PASS | Beständig bildkarta, tester, källmanifest, tidsförslag och nästa steg. |
 
 ## Fynd och rättelser

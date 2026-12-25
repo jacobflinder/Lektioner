@@ -1,6 +1,6 @@
 # Enhetscirkeln – VT27
 
-SLUTGRANSKAD PÅ TILLGÄNGLIG KÄLLA – PUBLICERING BEGÄRD.
+SLUTGRANSKAD PÅ TILLGÄNGLIG KÄLLA – PUBLICERAD I PR 623.
 
 Lektion den 15 januari 2027, `mato1c/kapitel-4/enhetscirkeln/`. Arbetsgren `draft/ma3c-enhetscirkeln-vt27`. Bas `4d7188dde2e465ffeaae7dcaeb10cbecbacf679b`. Tidigare överlämningar har lästs. Lektion två ingår i samma slutgranskning.
 
@@ -50,10 +50,14 @@ Statisk Jafla-regression passerade 1584 genererade svar, 804 avrundade felsvar, 
 
 ## Avslutad lokal kontroll
 
-Huvudmodellens matematik, styrning, klassrumsvy och Jaflas begrepp har kontrollerats på tillgänglig källa. Ingen ny bok-, original-, projektor- eller elevattest. Källkort och granskningsposter är versionsbundna utan ny AI-attest. Läs av PR-CI på slutlig revision och verifiera Pages efter merge enligt K25. Tidsfördelningen kräver lärarbeslut.
+Huvudmodellens matematik, styrning, klassrumsvy och Jaflas begrepp har kontrollerats på tillgänglig källa. Ingen ny bok-, original-, projektor- eller elevattest. Källkort och granskningsposter är versionsbundna utan ny AI-attest. PR-CI och Pages har verifierats på slutlig revision enligt K25. Tidsfördelningen kräver lärarbeslut.
 
 Fullt öppnade vyer passerade sidbreddskontroll på alla 15 bilder i Chromium/WebKit vid 320 och 1280 px, totalt 60 öppnade vyer. Skärmbilder finns i testmiljön under /tmp/circle-open-*.png. Individuell slutkontroll visar sinus och cosinus i separata MathML-block. Tal och metod är oförändrade.
 
 Jaflas avatar har tre korta rörelser efter bedömda försök, med varierad uppmuntran och utan loopar. Reducerad rörelse ger stillbild. Rendererfunktionen provad för tre skilda reaktioner och reducerad rörelse, separat från bedömningsmotorns statiska tester. Kapitelregressionen passerade samtliga nio lektioner i Chromium 390 px. Vecka-2-regressionen passerade fem moduler i båda motorerna vid 390 px, inklusive fria begreppssökningar och navigation. Testernas tidigare förväntningar på dubbla extramodeller och alltid synliga projektioner har ersatts av prov på huvudmodellen och aktiva lager.
 
 Se även enhetscirkeln-testprotokoll.md för K01–K26 och rättelsehistorik.
+
+## Publiceringsbevis
+
+[PR 623](https://github.com/jacobflinder/Lektioner/pull/623) sammanslagen som `c40a8f965a1f6dbad9e16dd10e53025a32d4761f`. Alla 12 PR-körningar passerade på `0c2717b14d4e0c8cba10c48f7a0a9145f63d7222`. [Publicerad Ma3c-kontroll](https://github.com/jacobflinder/Lektioner/actions/runs/51839796606) passerade. HTML, vidareutveckling, Jafla-data och Jafla-paneler matchade revisionen byte för byte över HTTPS. Navigation provades i Chromium och WebKit på båda publicerade adresserna utan JavaScript-fel. Den breda [webbkontrollen](https://github.com/jacobflinder/Lektioner/actions/runs/51839796496) kördes om efter HTTP 429.
