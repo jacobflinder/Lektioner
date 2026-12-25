@@ -77,7 +77,7 @@ for(const [key,name] of [['c','hypotenusa'],['a','motstående katet'],['b','när
 const roleCheck=button('Kontrollera sidnamnen'),roleReveal=button('Visa sidnamnen'),roleRetry=button('Försök igen');
 roleAttempt.append(roleCheck,roleReveal,roleRetry,roleStatus);roleFeedback.before(roleAttempt);
 let roleAngle='A',rolesShown=false;
-const hypText=[...roleSvg.querySelectorAll('text')].find(t=>t.textContent==='c · hypotenusa');hypText.textContent='c';
+const hypText=[...roleSvg.querySelectorAll('text')].find(t=>t.textContent==='c · hypotenusa');hypText.textContent='c';hypText.setAttribute('x','230');hypText.setAttribute('y','90');hypText.setAttribute('text-anchor','middle');hypText.setAttribute('data-role-hypotenuse','');
 function showRoles(){rolesShown=true;selectAngle(roleAngle,true)}
 roleReveal.addEventListener('click',showRoles);
 roleCheck.addEventListener('click',()=>{

@@ -1,0 +1,36 @@
+{
+  "baseCommit": "4d0ef91a04073e161c15e5a78a32fb2fd472758d",
+  "firstGitHubCheckpoint": "3b299f3b867c9cda093450e01531b087a7863d3b",
+  "files": [
+    {
+      "path": "jafla/pedagogik/sync-jafla15.mjs",
+      "gitBlob": "2ea96d94bed2bd212cb5f03691d2457c5d06524e",
+      "sha256": "e38348bdf3a7c346d060d5a99c9b2558f6351a44d78828c933d83f66318cb688"
+    },
+    {
+      "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
+      "gitBlob": "979085a7d470b62b7934dff620187a38450be455",
+      "sha256": "23aab396d17b78aab3223285a90fb9372e62e5efabd0732877d702c2e3a17211"
+    },
+    {
+      "path": "mato1c/kapitel-4/ratvinkliga-trianglar/jafla-panel.html",
+      "gitBlob": "d0bc21f521629174e2c7d30e4aad073408e6a753",
+      "sha256": "c075a69f1cd183eba5be7a6eec7371434f63f23002148773fc9c1f63bab53f3d"
+    },
+    {
+      "path": "mato1c/kapitel-4/ratvinkliga-trianglar/jafla.css",
+      "gitBlob": "e9b997b7c55601032d3548e757d071cf01cea3e0",
+      "sha256": "23e4a7762a3131cf22bd24ee012c76de344ac101d32beaa5ec1a705bd3052174"
+    },
+    {
+      "path": "mato1c/kapitel-4/ratvinkliga-trianglar/jafla.js",
+      "gitBlob": "bac81e15ce45ee797419bdc333537d86627e986a",
+      "sha256": "a7b88545b6ef75bb3ab4a029a17a0c6f9d4fffeef67a6547a3a9b12aad5ad814"
+    },
+    {
+      "path": "mato1c/kapitel-4/ratvinkliga-trianglar/visualisering.js",
+      "gitBlob": "232872f700db36e1488157586e05d3f049f4dcd7",
+      "sha256": "65c4718f179c5ef49c0b88145a3e5ec988520b9d210ce6fe38e0237033db8f6f"
+    }
+  ]
+}

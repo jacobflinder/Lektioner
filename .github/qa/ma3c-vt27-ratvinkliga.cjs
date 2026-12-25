@@ -55,7 +55,7 @@ async function allSteps(p,id,n,label){
   ok(!/motstående|närliggande/.test(await p.locator('[data-trig-role-layer]').textContent()),'names not revealed '+v);
   await p.locator('#role-c').selectOption('a');await p.getByRole('button',{name:'Kontrollera sidnamnen'}).click();ok((await p.locator('[data-role-attempt] [role=status]').textContent()).includes('90°'),'hypotenuse error explains location');
   for(const [sel,val] of [['c','c'],['a',v==='A'?'a':'b'],['b',v==='A'?'b':'a']])await p.locator('#role-'+sel).selectOption(val);
-  await p.getByRole('button',{name:'Kontrollera sidnamnen'}).click();ok((await p.locator('[data-role-attempt] [role=status]').textContent()).startsWith('Rätt'),'correct roles '+v);await shot(p,mode+'-roles-'+v);await layout(p,'roles '+v);
+  await p.getByRole('button',{name:'Kontrollera sidnamnen'}).click();ok((await p.locator('[data-role-attempt] [role=status]').textContent()).startsWith('Rätt'),'correct roles '+v);const free=await p.locator('[data-role-hypotenuse]').evaluate(e=>{const b=e.getBBox();return b.y+b.height+4<268-225/350*(b.x+b.width-88)});ok(free,'hypotenuse name clears the side');await shot(p,mode+'-roles-'+v);await layout(p,'roles '+v);
   await p.getByRole('button',{name:'Försök igen',exact:true}).click();eq(await p.locator('#role-c').inputValue(),'','retry clears attempt');
  }
  await jump(p,2);await p.locator('[data-reveal="rat-definitions"]').click();await allSteps(p,'rat-definitions',3,mode+'-definitions');

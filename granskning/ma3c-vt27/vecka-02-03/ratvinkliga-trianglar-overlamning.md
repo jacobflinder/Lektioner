@@ -1,10 +1,10 @@
 # Rätvinkliga trianglar – överlämning VT 2027
 
-Status: PÅGÅR. Ingen merge, publicering, automatisk publicering, bevakning eller AI-attest.
+Status: KONSTRUERAD – GRANSKNING ÅTERSTÅR. Ingen merge, publicering, automatisk publicering, bevakning eller AI-attest.
 
 Lektion: Trigonometri i rätvinkliga trianglar – repetition. Planerat datum: tisdag 12 januari 2027, verifierat i `mato1c/planering/planering-data.json`. Adress: `mato1c/kapitel-4/ratvinkliga-trianglar/`.
 
-Arbetsgren: `draft/ma3c-ratvinkliga-pedagogik-vt27`. Utgångscommit: `4d0ef91a04073e161c15e5a78a32fb2fd472758d`. PR: skapas efter QA. Konstruktion och granskning: 25 december 2026.
+Arbetsgren: `draft/ma3c-ratvinkliga-pedagogik-vt27`. Utgångscommit: `4d0ef91a04073e161c15e5a78a32fb2fd472758d`. PR: [#622](https://github.com/jacobflinder/Lektioner/pull/622), utkast. Konstruktion och granskning: 25 december 2026.
 
 ## Styrning och originalkontroll
 
@@ -68,8 +68,15 @@ Definitionerna påstås inte vara bevis. Reglagens numeriska utfall påstås int
 
 ## Kontroller och restlista
 
-Teststatus uppdateras efter slutlig matris. Inga uteblivna tester markeras PASS. Bilder och loggar från lokal QA ligger utanför elevmaterialet; verifierbara resultat sammanfattas i denna fil och separat testprotokoll.
+Den lokala matrisen passerade 30/30 körningar. Matematiktestet kontrollerade alla 108 äldre uppgifter; parser/diagnostik, källkort och synk passerade. Egeninmatning/diagnos/paus/ny uppgift samt native touch/tangentbord passerade i båda motorerna vid 390 px. Veckoregressionens fem moduler passerade i båda motorerna. Efter sista etikettflytten passerade hela nya VT27-matrisen 10/10 (7 700 kontroller). Se [fullt K01–K26/J15-protokoll och avgränsningar](ratvinkliga-trianglar-testprotokoll.md), [maskinella resultat](ratvinkliga-trianglar-testresultat.json) och [exakta källblobbar](ratvinkliga-trianglar-kallmanifest.json). Tre granskningsbilder sparas under bilder/. GitHub Actions redovisas separat; köat/pågående räknas inte som PASS.
 
 Kända källluckor: aktuella boksidor/uppgiftsinnehåll och lektionsoriginal saknas lokalt. Ingen ny film-/PDF-attest. Fysisk projektor, verkliga elevresultat och Spotlight/mus är inte provade i detta uppdrag. Ingen verifiering av ändring på publicerad elevsida eftersom publicering uttryckligen är förbjuden.
 
-Exakt nästa arbetssteg: avsluta tvåmotorig browsermatris och visuell inspektion, rätta kvarvarande fynd, versionsbind kort och sampubliceringspost, commit/pusha separat gren och skapa utkast-PR. Därefter oberoende slutgranskning och bokkontroll; ingen merge/publicering i detta uppdrag.
+Exakt nästa arbetssteg för övertagande motor: hämta arbetsgrenen i PR #622; läs denna fil och testprotokollet. Kontrollera faktiska boksidor 218–220/uppgifter 4101–4111 när underlaget finns. Granska särskilt tempo/kognitiv belastning på bild 3/7, BCD:s samtliga steg och Jaflas algebra på bild 6. Läs CI på senaste PR-revision och utför oberoende didaktisk/visuell slutgranskning. Källuckan kräver ingen gissad ny metod: Jacobs befintliga Pythagoras/arccos gäller. Inga ytterligare lärarbeslut om metod behövs utifrån nu tillgängligt underlag. Publicering sker endast i separat senare fas efter Jacobs beslut.
+
+
+## GitHub- och versionsöverlämning
+
+Git-transportens skrivinloggning saknades i denna miljö. Arbetet sparades därför genom den redan anslutna GitHub-funktionen. Alla uppladdade blobbar och hela källträdet jämfördes exakt med lokal Git. Första GitHub-commit `3b299f3b867c9cda093450e01531b087a7863d3b` är trädidentisk med lokala `73c952ce`; de lokala originalcommittarna finns kvar på lokal arkivgren. Den aktiva arbetsgrenen följer GitHub-grenen. Slutliga ändringar och protokoll ligger i efterföljande commit på samma utkast-PR. Ingen force-push, merge, huvudgrensändring, bevakning eller publicering.
+
+Bedömning av färdigstatus: kod och pedagogiska tillägg är konstruerade och tillgänglig lokal QA genomförd. K01/K10:s fulla original-/bokkontroll och oberoende slutgranskning återstår. Därför används inte en slutgodkänd/publicerad status. En annan motor kan nu börja den oberoende granskningsfasen direkt från PR:n.
