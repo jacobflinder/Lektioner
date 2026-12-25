@@ -2303,8 +2303,8 @@
     },
     "jafla/tests/local-guide-smoke.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "1f2309e8ae9c5ccc2c8adc2aaeafc2b9b77c024872c445767fdaa0d24782e84a",
-      "note": "Browser-QA väntar in avataren via Playwrights iframe-context. Testet testar bildladdningen inifrån den sandboxade v2/v1.5-ramen och ändrar inte tillåtelselistan eller sandboxskyddet.\nRegressionstest: lokalt sökprov väntar nu 10 sekunder i stället för 4,5 efter en enstaka tidsgräns vid surfplattebredd. Endast testets väntetid ändrad; ingen elevresurs eller lektionskod ändrad.\n2026-12-22: Smoke-testet känner nu igen det befintliga begreppssvaret och klickar på \"Visa i lektionen\" innan det kontrollerar navigeringen. Det ändrar bara testflödet, inte produktkod, lektionstext, Jaflas sandbox eller svarspolicy. WebKit- och Chromium-kontrollerna på uppdaterad PR måste fortfarande passera.\n2026-12-22: V2/V3 täckning kontrolleras nu per lektionsrutt så att listan Alla begrepp inte stannar vid ett enstaka exempelbegrepp."
+      "sourceDigest": "c312a197c2836892671b13d729b47bd021b61a422d50ad872007786008fab415",
+      "note": "Regressionsprov för frågeguiden. Väntar på synlig begreppslista och kontrollerar 14 begrepp för rätvinkliga trianglar. Ingen ändring av elevinnehåll eller Jaflas funktion."
     },
     "jafla/vecka4/launcher.js": {
       "kind": "content",
@@ -2860,9 +2860,9 @@
       "note": "Browser-QA-kontroll, ingen ändring av elevmaterial.\n2026-12-23: Sidladdning väntar på DOM i stället för nätverks-idle; interaktionerna granskas fortsatt av testets explicita kontroller."
     },
     "mato1c/kapitel-4/qa/chapter4-browser.cjs": {
-      "sourceDigest": "c947bd9aa0176323b7c0e12141c35e53066eca18cf795838754f2e0fa7ee21e2",
       "kind": "technical-only",
-      "note": "Testkod utanför elevlektionen. Mäter varje öppnat steg, undantar endast avsiktligt dolda lösningsled och skalkvot, öppnar och kontrollerar skalkvoten vid 1, 2 och 3. Inga ämnesändringar i övriga lektioner. 2026-12-22: Selector for the side-label check now selects the SVG containing the side label, because the updated lesson includes multiple explanatory SVGs. No lesson or pedagogical assertions weakened; full chapter test passes."
+      "sourceDigest": "8e736cf575f6ca90db8d0b4eb3d463e73700404fa89ac374c318fd78dcf3b648",
+      "note": "Regressionsprov för elevvyn. Kontrollerar sidetiketter efter visning och räknar även MathML i figurer. Inga lektionsfiler eller beräkningsmetoder ändras av testet."
     },
     "jafla/vecka4/check-spring-live-source.mjs": {
       "kind": "technical-only",
