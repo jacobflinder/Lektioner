@@ -6,7 +6,7 @@ try{
  for(const l of lessons){
   await p.goto(origin+'/'+l.path);await p.locator('#j15-open').click();
   const panel=p.frameLocator('#j15-dialog>iframe');await panel.locator('#context').filter({hasText:'Bild 1'}).waitFor();
-  const expectedConcepts={materia:12,dos:10,trig:8,area:8,induktion:17,intro:6,lada:5,val:6}[l.id];
+  const expectedConcepts={materia:12,dos:10,trig:18,area:8,induktion:17,intro:6,lada:5,val:6}[l.id];
   const menu=panel.getByRole('button',{name:'Alla begrepp',exact:true});
   await menu.click();
   const options=panel.getByRole('option');

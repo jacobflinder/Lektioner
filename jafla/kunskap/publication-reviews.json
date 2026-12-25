@@ -86,15 +86,16 @@
       "note": "Jafla vecka 3 tillagd som lokal deterministisk hjälp under lektionen. check-source.cjs verifierar bevarat lektionsinnehåll, figurer, motor och aktiviteter mot 9b5e92c. 87 bildkopplingar i support-map.json. Inga nya AI-godkännanden. Se jafla/vecka3/PROTOKOLL.md och PUBLICERINGSGRANSKNING.md."
     },
     "mato1c/kapitel-4/trigonometriska-ekvationer/index.html": {
-      "kind": "technical-only",
-      "sourceDigest": "d4500d69e252bf47cfca3509a7d18fe9b7ceaa0b1966fc16cdf545ffa5f27927",
+      "kind": "content",
+      "sourceDigest": "7789d7e8e5d90568041aca19b995ecd7478c437a2e0dc45b4c4e6b9c1d1cb82b",
       "cardIds": [
         "ma3c-trig-trigonometriska-ekvationer-method",
         "ma3c-trig-trigonometriska-ekvationer-quadrants",
         "ma3c-trig-trigonometriska-ekvationer-interval",
         "ma3c-trig-trigonometriska-ekvationer-book"
       ],
-      "note": "Jafla vecka 3 tillagd som lokal deterministisk hjälp under lektionen. check-source.cjs verifierar bevarat lektionsinnehåll, figurer, motor och aktiviteter mot 9b5e92c. 87 bildkopplingar i support-map.json. Inga nya AI-godkännanden. Se jafla/vecka3/PROTOKOLL.md och PUBLICERINGSGRANSKNING.md."
+      "note": "Metodtrogen vidareutveckling med synkroniserad cirkel, speglingar och tallinje. Ursprungliga MathML-led och samtliga exempel bevaras. Försök och frågor uppmuntras oavsett resultat. Ingen ny original-/bokattest eller AI-attest.",
+      "coverage": "granskning/ma3c-vt27/vecka-02-03/trigekvationer-overlamning.md, bilder 1–11, metod, symmetrier, exakta värden, intervall och bokarbete. Fyra befintliga källkort granskade."
     },
     "mato1c/kapitel-4/areasatsen/index.html": {
       "kind": "technical-only",
@@ -2305,8 +2306,8 @@
     },
     "jafla/tests/local-guide-smoke.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "6fa26208d984ad5bc3193421ec76ff356a6d7cc4ac6a46d294fca0eda08da07f",
-      "note": "Regressionsprov för frågeguiden. Kontrollerar 20 begrepp för enhetscirkeln och 15 unika begrepp för exakta värden. Ingen ändring av elevinnehåll eller bedömning."
+      "sourceDigest": "819e335f43594d3765d0c3017e7e0ae4fbf207edaf0bf5e4a04eb9ed7a68445f",
+      "note": "Befintligt tvärkursprov för begrepp, sökning, figurer och navigation. Den granskade trigonometrilektionens förväntade begreppsantal är 18, med övriga provfall bevarade. Endast testkod, ingen ändring av elevinnehåll."
     },
     "jafla/vecka4/launcher.js": {
       "kind": "content",
@@ -2863,8 +2864,8 @@
     },
     "mato1c/kapitel-4/qa/chapter4-browser.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "ce809830f446c1bd64a4b07bd736ecfbcee441abb13e6eef1c00e2738f47ad83",
-      "note": "Regressionsprov för elevvyn. Kontrollerar synliga sidetiketter och MathML. Dolda steg i den stegvisa härledningen kontrolleras när de visas."
+      "sourceDigest": "b7107a6bd155124129a182e534135a593b826fcc2c95088c9325e0f4f8e517eb",
+      "note": "Kapiteltestet kontrollerar nu den samordnade trigonometriska huvudmodellen efter koordinatval, spegling och kumulativa steg. Båda punkternas gemensamma koordinat kontrolleras numeriskt. Testkod utan ämnespåverkan på övriga lektioner."
     },
     "jafla/vecka4/check-spring-live-source.mjs": {
       "kind": "technical-only",
@@ -2945,6 +2946,22 @@
       "kind": "technical-only",
       "note": "Kontrollerar befintlig lektionsfunktion och väljer rätt lösningspanel vid test.",
       "sourceDigest": "e47ad4e95211e30047f0de8226bc3742fafe1b507731a33fcbf94e8a7cf78d08"
+    },
+    "jafla/vecka3/app.js": {
+      "kind": "content",
+      "sourceDigest": "26a8f718a934379d6e92c9acbc919c347a16341ac59ce363ff90a9c4c868ded0",
+      "affectedLessons": [
+        "mato1c/kapitel-4/trigonometriska-ekvationer/index.html"
+      ],
+      "note": "Avgränsad trig-gren för lektionsbegrepp och uppmuntran av ansträngning. Gemensam svarsmotor och övriga kursers uppgifter bevaras. Regresseras via befintliga vecka-3-prov."
+    },
+    "jafla/vecka3/panel.js": {
+      "kind": "content",
+      "sourceDigest": "14a077be4a2db2556c08eae8e30b0f02601f7f80c568300ce2213faef3f15ca9",
+      "affectedLessons": [
+        "mato1c/kapitel-4/trigonometriska-ekvationer/index.html"
+      ],
+      "note": "Avgränsad trig-gren för lektionsbegrepp och uppmuntran av ansträngning. Gemensam svarsmotor och övriga kursers uppgifter bevaras. Regresseras via befintliga vecka-3-prov."
     }
   },
   "exclusions": {

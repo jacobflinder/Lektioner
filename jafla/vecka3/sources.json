@@ -14,8 +14,8 @@
     },
     {
       "path": "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
-      "blob": "6428c6338a8f2c75ba9bbdfad602ede54a333253",
-      "status": "Webbversion läst. Original-PDF/film inte nygranskade."
+      "blob": "4213bd2e243950abe913b03de2fe1c5ebf06dc26",
+      "status": "VT27 metodtrogen vidareutveckling. Befintlig webblektion och uppdrag granskade. Ingen ny bok- eller originalattest."
     },
     {
       "path": "mato1c/kapitel-4/areasatsen/index.html",
@@ -41,6 +41,11 @@
       "path": "ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html",
       "blob": "424658b5beada4fcf0eab76ad27d5d4a66b73568",
       "status": "Webbversion läst. Original-PDF/film inte nygranskade."
+    },
+    {
+      "path": "mato1c/kapitel-4/trigonometriska-ekvationer/vidareutveckling.js",
+      "blob": "70f11e8087533b115cdb0dc6837ace0bb9418817",
+      "status": "Geometri, steg, tallinje och begrepp för lektion fyra. Se överlämningen."
     }
   ]
 }
