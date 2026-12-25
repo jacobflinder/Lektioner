@@ -13774,11 +13774,11 @@
         "ekvationer"
       ],
       "path": "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
-      "blob": "2876e4db62af110b440860dc629a5d0489042d3d",
+      "blob": "4213bd2e243950abe913b03de2fe1c5ebf06dc26",
       "location": "Bokuppgifter och mål",
       "url": "mato1c/kapitel-4/trigonometriska-ekvationer/",
       "body": "S.230. Nivå 1 4218–4223, nivå 2 4224–4227, nivå 3 4228. Alla uppgifter och deluppgifter på minst två hela nivåer.",
-      "review": "source-reviewed pilot; teacher approval pending",
+      "review": "VT27 source reviewed against existing lesson and task; no new textbook or original attestation; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
     {
@@ -13793,11 +13793,11 @@
         "vinkelintervall"
       ],
       "path": "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
-      "blob": "2876e4db62af110b440860dc629a5d0489042d3d",
+      "blob": "4213bd2e243950abe913b03de2fe1c5ebf06dc26",
       "location": "Hitta alla vinklar i intervallet",
       "url": "mato1c/kapitel-4/trigonometriska-ekvationer/",
       "body": "sin v=0,5, 400°≤v≤900°. v₁=30°, v₂=150°. Lösningsserier 30°+360°n och 150°+360°n. n=1 ger 390° (uteslutet),510°; n=2 ger 750°,870°. n≤0 för lågt, n≥3 för högt. Svar 510°,750°,870°.",
-      "review": "source-reviewed pilot; teacher approval pending",
+      "review": "VT27 source reviewed against existing lesson and task; no new textbook or original attestation; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
         "<math><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi><mo>=</mo><mn>0,5</mn></mrow></math>",
@@ -13825,11 +13825,11 @@
         "cosinusekvation"
       ],
       "path": "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
-      "blob": "2876e4db62af110b440860dc629a5d0489042d3d",
+      "blob": "4213bd2e243950abe913b03de2fe1c5ebf06dc26",
       "location": "Först en vinkel – sedan den andra",
       "url": "mato1c/kapitel-4/trigonometriska-ekvationer/",
       "body": "Sinus: arcsin ger första kandidat, spegla i y-axeln v₂=180°−v₁. Cosinus: arccos ger kandidat, spegla i x-axeln v₂=−v₁. Lägg till hela varv vid behov, kontrollera intervallet. Räkna i grader.",
-      "review": "source-reviewed pilot; teacher approval pending",
+      "review": "VT27 source reviewed against existing lesson and task; no new textbook or original attestation; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
         "<math display=\"inline\"><mi>arcsin</mi></math>",
@@ -13853,11 +13853,11 @@
         "kvadranter"
       ],
       "path": "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
-      "blob": "2876e4db62af110b440860dc629a5d0489042d3d",
+      "blob": "4213bd2e243950abe913b03de2fe1c5ebf06dc26",
       "location": "Alla fyra kvadranterna hör ihop",
       "url": "mato1c/kapitel-4/trigonometriska-ekvationer/",
       "body": "sin(180°−v)=sin v, sin(180°+v)=−sin v, sin(360°−v)=−sin v. cos(180°−v)=−cos v, cos(180°+v)=−cos v, cos(360°−v)=cos v. Tecknen följer enhetscirkelns koordinater.",
-      "review": "source-reviewed pilot; teacher approval pending",
+      "review": "VT27 source reviewed against existing lesson and task; no new textbook or original attestation; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
         "<math display=\"block\"><mrow><mi>sin</mi><mo>&#x2061;</mo><mo>(</mo><mn>180°</mn><mo>−</mo><mi>v</mi><mo>)</mo><mo>=</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow></math>",
@@ -24574,7 +24574,7 @@
       },
       {
         "path": "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
-        "blob": "2876e4db62af110b440860dc629a5d0489042d3d",
+        "blob": "4213bd2e243950abe913b03de2fe1c5ebf06dc26",
         "locations": [
           {
             "title": "Först en vinkel – sedan den andra",

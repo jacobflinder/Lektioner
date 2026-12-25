@@ -469,3 +469,14 @@ Upptäckt i PR #622, revision d3237132, 2026-12-25. Prioritet P2. Status åtgär
 ### MA3C-VT27-V2-CI-001 – 2026-12-25
 
 PR #623, första CI. Ett filglob i den nya arbetsgången startade öppengranskningen i stället för matristestet. Jaflas gemensamma regression väntade fem begrepp för exakta värden trots att elva lokala begrepp lagts till. Båda är rättade. Kapiteltestets synlighetskontroll använder även webbläsarens checkVisibility för MathML utan renderad ruta. Ny CI på slutlig revision ska verifiera ändringarna.
+
+### MA3C-VT27-TRIG-001 – samtidig information och otillräcklig koppling till geometri
+- Upptäckt 2026-12-25. Prioritet P2. Lektion Trigonometriska ekvationer, bilder 2, 4–9. Bas motsvarande main 8492e8588426484863ea65fe886d8a38429b87cf.
+- Belägg i befintlig webblektion och lektionsuppdrag 4. Sex samband visas samtidigt, cirkelsteg och uträkning styrs separat, och intervalluppgiften saknar tallinje.
+- Rättelse på arbetsgrenen. Koordinatval före spegling, kumulativ lösning och cirkel, en symmetri åt gången och dynamisk tallinje med båda serierna. Befintliga exempel, MathML-led och tabell bevaras.
+- Mobilinspektion visade för små tallinjeetiketter. ViewBox och labelstorlek rättade och ny bild inspekterad. Status Åtgärdad, oberoende slutgranskning och publicering återstår.
+
+### MA3C-VT27-TRIG-002 – uppmuntran knöts till korrekt svar
+- Upptäckt 2026-12-25. Prioritet P2. Jafla vecka 3, app.js, trig-grenen. Användarens förtydligande anger att försök, frågor och uthållighet ska uppmuntras.
+- Rättelse i trig-grenen. Samma glada miner och näven upp vid försök och hjälpval oavsett resultat. Matematisk återkoppling är saklig. Inga nya avatarbilder skapade. Sju befintliga miner återanvänds.
+- Status Åtgärdad. Riktat webbläsarprov och bredare vecka-3-regression dokumenteras i överlämningen. Inte publicerat.
