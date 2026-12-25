@@ -1,8 +1,8 @@
 # Exakta trigonometriska värden VT27
 
-SLUTGRANSKAD PÅ TILLGÄNGLIG KÄLLA – PUBLICERING BEGÄRD.
+SLUTGRANSKAD PÅ TILLGÄNGLIG KÄLLA – PUBLICERAD I PR 623.
 
-Lektion två den 14 januari 2027. Arbetsgren `draft/ma3c-exakta-varden-vt27`, bas `4d7188dde2e465ffeaae7dcaeb10cbecbacf679b`. Publicering begärd av Jacob. Kontrollera PR-CI och publicerad adress före slutlig liveattest.
+Lektion två den 14 januari 2027. Arbetsgren `draft/ma3c-exakta-varden-vt27`, bas `4d7188dde2e465ffeaae7dcaeb10cbecbacf679b`. Publicering begärd av Jacob och genomförd i PR 623. Se publiceringsbevis nedan.
 
 Grundinstruktionen och överlämningen från lektion ett har lästs. Den befintliga tidigare granskade lektionen används enligt reservregeln vid lokalt saknat original. Ingen ny original- eller bokattest. Boksida 221 och nivåerna 4113–4115, 4116–4118 och 4119 bevaras enligt uppdraget.
 
@@ -34,8 +34,12 @@ Syntax, lektionsstandard, sju panelsynkar, katalog, sökning och publiceringens 
 
 Eleven väljer först operationen som isolerar a i exempelberäkningen. Ett felaktigt val ger en ledtråd och lösningen öppnas efter rätt val. Vinkelvalet 30°/60° markerar nu rätt vinkel och byter sidroller. Varje tabellvärde har en egen geometrisk förklaring med rätt vinkel, sidor och kvot. Ändlägena använder en roterande radie och projektioner. Nya etiketter och beräkningar använder MathML. Den ursprungliga räkneordningen och samtliga äldre uppgifter och facit bevaras.
 
-Jafla behåller gemensamma begrepp och kompletterar med elva lokala frågor och figurer. Svarsåterkopplingen varierar mellan tre korta rörelser. Reducerad rörelse ger stillbild. Ingen ny AI-kortattest.
+Jafla behåller gemensamma begrepp och kompletterar med tio unika lokala begrepp med frågor och figurer, samt gemensam förklaring av Pythagoras sats. Svarsåterkopplingen varierar mellan tre korta rörelser. Reducerad rörelse ger stillbild. Ingen ny AI-kortattest.
 
-Chromium och WebKit har provats vid 320/390/768/1280/1920 px. Öppna vyer och alla 15 tabellförklaringar har provats vid 320 och 1280 px i båda motorerna. Jaflas elva frågor och ett faktiskt svarsförsök har provats. Se exakta-varden-testprotokoll.md för kontroller och kvarstående begränsningar. Projektor och elever har inte deltagit. Originalfilm och aktuell boksida saknas lokalt, så bokuppgifternas innehåll har inte kunnat attesteras.
+Chromium och WebKit har provats vid 320/390/768/1280/1920 px. Öppna vyer och alla 15 tabellförklaringar har provats vid 320 och 1280 px i båda motorerna. Jaflas 15 samlade begrepp och ett faktiskt svarsförsök har provats. Se exakta-varden-testprotokoll.md för kontroller och kvarstående begränsningar. Projektor och elever har inte deltagit. Originalfilm och aktuell boksida saknas lokalt, så bokuppgifternas innehåll har inte kunnat attesteras.
 
-Efter merge ska publicerad adress och Pages verifieras mot samma revision enligt K25. Se även enhetscirkelns överlämning för tidsförslaget och lärarens beslutspunkt.
+Publicerad adress och Pages har verifierats mot samma revision enligt K25. Se även enhetscirkelns överlämning för tidsförslaget och lärarens beslutspunkt.
+
+## Publiceringsbevis
+
+[PR 623](https://github.com/jacobflinder/Lektioner/pull/623) sammanslagen som `c40a8f965a1f6dbad9e16dd10e53025a32d4761f`. Alla 12 PR-körningar passerade på `0c2717b14d4e0c8cba10c48f7a0a9145f63d7222`. [Publicerad Ma3c-kontroll](https://github.com/jacobflinder/Lektioner/actions/runs/51839796606) passerade. HTML, vidareutveckling, Jafla-data och Jafla-paneler matchade revisionen byte för byte över HTTPS. Navigation provades i Chromium och WebKit på båda publicerade adresserna utan JavaScript-fel. Den breda [webbkontrollen](https://github.com/jacobflinder/Lektioner/actions/runs/51839796496) kördes om efter HTTP 429.
