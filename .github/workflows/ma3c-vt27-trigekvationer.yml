@@ -1,0 +1,31 @@
+name: Ma3c VT27 trigonometriska ekvationer
+on:
+  pull_request:
+    paths:
+      - 'mato1c/kapitel-4/trigonometriska-ekvationer/**'
+      - 'jafla/vecka3/panel.js'
+      - 'jafla/vecka3/app.js'
+      - '.github/qa/ma3c-vt27-trigekvationer.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps chromium webkit
+      - run: python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/trig-http.log 2>&1 &
+      - run: node .github/qa/ma3c-vt27-trigekvationer.cjs
+      - run: node jafla/vecka3/check.cjs && node jafla/vecka3/check-source.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trigekvationer-vt27
+          path: /tmp/trig4-*.png

@@ -100,9 +100,11 @@ window.addEventListener('message',event=>{
  if(frame&&event.source===frame.contentWindow&&event.data?.type==='j15-practice-height'&&Number.isFinite(event.data.height))frame.style.height=Math.max(450,Math.min(8000,event.data.height))+'px';
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();send('j15-close')}});
-function setFace(n){document.querySelector('header img').src='../avatar/pose-'+n+'.jpg'}
+function setFace(n){const image=document.querySelector('header img');image.src='../avatar/pose-'+n+'.jpg';image.alt=['Jafla lyssnar','Jafla förklarar','Jafla ger en ledtråd','Jafla uppmuntrar ditt arbete','Jafla ler','Jafla erbjuder hjälp','Jafla hejar med näven upp'][n]||'Jafla'}
 const localGuide=JaflaLocalGuide.mount({
+ concepts:lessonId==='trig'?window.parent.TrigSupport?.concepts:undefined,
  figureFor:c=>{
+  if(lessonId==='trig'&&window.parent.TrigSupport)return window.parent.jaflaFigure(c.slide,c.term);
   const example=conceptFigure(lessonId,c);
   if(example)return example;
   try{return window.parent.jaflaFigure?.(c.slide,c.term)}catch{return null}
@@ -113,3 +115,14 @@ send('j15-ready');
 let heightQueued=false,lastPanelHeight=0;
 function reportHeight(){if(heightQueued)return;heightQueued=true;requestAnimationFrame(()=>{heightQueued=false;if(!document.body.getBoundingClientRect().width)return;const height=Math.ceil(document.querySelector('main').getBoundingClientRect().bottom+scrollY+18);if(height!==lastPanelHeight){lastPanelHeight=height;send('j15-height',{height})}})}
 new ResizeObserver(reportHeight).observe(document.querySelector('main'));new ResizeObserver(reportHeight).observe(document.querySelector('header'));window.addEventListener('resize',reportHeight);reportHeight();
+
+// Uppmuntran avser elevens försök, frågor och uthållighet, oavsett resultat.
+if(lessonId==='trig'){
+ const phrases=['Bra att du provar!','Kämpa på, vi tar ett steg i taget!','Fortsätt undersöka, ditt försök hjälper dig vidare!','Bra att du frågar! Vi reder ut nästa steg tillsammans.','Du får prova igen. Jag hjälper dig vidare!'];
+ const poses=[6,5,3,4,6];let effort=0,lastInput=0;
+ const note=document.createElement('p');note.setAttribute('role','status');note.id='jafla-effort';document.querySelector('header').after(note);
+ function supportEffort(){const i=effort++%phrases.length;note.textContent=phrases[i];setFace(poses[i]);}
+ document.addEventListener('input',event=>{if(event.target.matches('input,textarea')&&event.target.value.trim()&&Date.now()-lastInput>5000){lastInput=Date.now();supportEffort()}});
+ document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',supportEffort));
+ window.addEventListener('message',event=>{if(event.origin===origin&&frame&&event.source===frame.contentWindow&&event.data?.type==='j15-effort')supportEffort()});
+}

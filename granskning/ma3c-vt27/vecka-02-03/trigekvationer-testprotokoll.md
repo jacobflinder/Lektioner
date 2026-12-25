@@ -1,0 +1,52 @@
+# Trigonometriska ekvationer – testprotokoll
+
+Bas motsvarar main 8492e8588426484863ea65fe886d8a38429b87cf. Ej publicerad. Befintlig webblektion och lärarens uppdrag utgör tillgänglig källa. Originalfilm och faktisk bok saknas.
+
+## Genomförda kontroller
+
+Den riktade matrisen passerade Chromium och WebKit vid 320, 390, 768, 1280 och 1920 px. Samtliga elva bilder navigerades och skärmbilder sparades. Testet öppnar kumulativa lösningar, fyller ett eget försök, väljer koordinat, visar symmetristarter, provar n från −1 till 4 och öppnar Jafla. Ingen JavaScript-avvikelse eller horisontell sidskroll i matrisen. Slutlig matris efter korrigering av fullösningsknapp och frivilligt reglage passerade 10/10.
+
+Vecka-3-regressionen check-browser.mjs passerade 144 kombinationer av övningar och bredder i Chromium. Den testar både felaktiga och korrekta svar, lösningssteg, diagnos, återgång till elevens svar och ny uppgift. check.cjs passerade 112 numeriska/vinkelkontroller. check-source.cjs passerade 87 explicita bildkopplingar med exakt bevarande av befintlig HTML efter avlägsnande av dokumenterade scriptreferenser. Syntaxkontroll, lektionsstandard, kunskapssökning och publiceringspolicytester kördes. Katalogens källkartor passerade för alla fyra Ma3c-kapitel.
+
+Oberoende kontroll gav arcsin(0,35)≈20,49°, spegling≈159,51°, arcsin(0,55)≈33,37°, spegling≈146,63°, arccos(−0,6)≈126,87° och negativ vinkel plus 360°≈233,13°. Symmetripunkterna konstrueras med cos/sin av aktuell vinkel. Tallinjens kandidater 30+360n och 150+360n jämförs med båda inklusiva gränserna. Endast 510°,750°,870° ingår. Alla n≤0 ligger under och alla n≥3 över intervallet. Exemplen för exakta värden behåller samma referensvinklar och tecken.
+
+Renderade bilder inspekterades på smal mobil, dator och 1920 px. Inspektionen gav större etiketter i tallinjen och en kompaktare symmetribild med figur och beräkning intill varandra. Den fullständiga sexsambandssammanställningen finns i utfällbart stöd. Alla automatiskt sparade bilder har inte genomgått en separat oberoende bildinspektion. Fysisk projektor och elevprövning har inte genomförts.
+
+## K01–K26
+
+| Kontroll | Status och belägg |
+|---|---|
+| K01 | PASS för tillgänglig källa. Original och bok saknas, reservregeln används. |
+| K02 | PASS på webbkällan. Arcus, spegling, hela varv och intervall i samma ordning. |
+| K03 | PASS för huvudexempel och provade modellfall enligt numeriska kontroller ovan. |
+| K04 | PASS för nya bevis med koordinater och fullständighetsargument. |
+| K05 | PASS. Samma tre mål i början och slutet, individuell kontroll kompletterad. |
+| K06 | PASS i provade vägar. Koordinatval, eget försök, teckenval och förutsägelse. |
+| K07 | PASS i riktad matris. Inget fullständigt facit före aktiv visning. |
+| K08 | PASS. Ursprungliga MathML-led och ordning bevaras, kumulativ visning. |
+| K09 | PASS i inspekterade vyer. Befintlig MathML och automatisk MathML-formatering. |
+| K10 | EJ KONTROLLERAD mot bok. Hänvisningar följer uppdraget, hela nivåer och läxa kvar. |
+| K11 | PASS på webbkällan. Ingen separat Socrative fanns i denna lektion. |
+| K12 | PASS. Bildvis behovsinventering i överlämningen. |
+| K13 | PASS för provade cirkel- och tallinjefall. |
+| K14 | PASS i nya huvudmodeller med samma värden och tecken. |
+| K15 | PASS. Kumulativa steg, en symmetri åt gången. |
+| K16 | PASS i provade diskreta val och n-reglagets ändlägen/mellanlägen. |
+| K17 | PASS. Manuell stegning och återställning, ingen automatisk rörelse. |
+| K18 | Riktad fokus- och facitkontroll, se komplettering nedan. |
+| K19 | PASS i inspekterade vyer. Tallinjeetiketter förstoras efter fynd. |
+| K20 | EJ KONTROLLERAD i full oberoende omfattning. Matris och urval av bilder inspekterade. |
+| K21 | PASS i riktad funktionell matris. Full hjälpvägs- och hjälpmedelsgranskning återstår. |
+| K22 | PASS för källbevarande. Samtliga ursprungliga HTML- och MathML-led kvar. |
+| K23 | Källkort, manifest och granskningsposter uppdaterade. Ingen ny AI-attest. |
+| K24 | PASS för dokumentation och rättelser, gemensam fellogg uppdaterad. |
+| K25 | Lokal regression och CI dokumenteras på PR. Publicerad kontroll är EJ TILLÄMPLIG i konstruktionsfasen enligt PUBLICERA INTE. |
+| K26 | PASS. Bildkarta, tester, källbegränsningar och nästa steg finns på arbetsgrenen. |
+
+## Reproduktion
+
+Starta lokal HTTP-server på 127.0.0.1 port 8123. Installera Playwright 1.56.1 och Chromium/WebKit. Kör `node .github/qa/ma3c-vt27-trigekvationer.cjs`, `node jafla/vecka3/check.cjs`, `node jafla/vecka3/check-source.cjs` och de befintliga vecka-3-webbläsartesterna med JAFLA_V3_ORIGIN angiven. Skärmbilder finns som /tmp/trig4-*.png i testmiljön och som artefakt i den riktade CI-körningen.
+
+Kompletterande riktad kontroll passerade i Chromium och WebKit vid 390 px. Fokus aktiverades med Visa alla utan att öppna intervallfacit. n = 1 uppdaterade båda kandidaterna. Jafla öppnades med elva begrepp och visade näven upp vid hjälpval. Felaktigt och korrekt eget svar fick samma ansträngningsinriktade uppmuntran, medan matematisk återkoppling och spärr efter korrekt svar fungerade. K18 PASS i denna provade väg.
+
+Slutlig kapitelregression passerade 8 425 kontroller, nio lektioner och fyra bredder i Chromium. Den nya huvudmodellen kontrolleras genom antal framväxande punkter och numerisk jämförelse av den gemensamma koordinaten. Sammanställningen öppnas före prov på ursprungliga sex samband. Jaflas elva begrepp provades via listan och helfrågealias i Chromium/WebKit. Tallinjen visar båda serierna även innan elevlektionens kandidater öppnats. Cosinusförklaringen visar samma −0,6 och spegling som uppgiften. Ingen oavsiktlig navigation vid begreppsval.
