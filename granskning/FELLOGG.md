@@ -458,3 +458,14 @@ Fem lektioner på vecka 2, bas ef79c56. Stegvisa undervisningsfigurer saknades i
 ### MA3C-VT27-CI-001 – Äldre kontroller efter pedagogisk ändring
 
 Upptäckt i PR #622, revision d3237132, 2026-12-25. Prioritet P2. Status åtgärdad i testkod, ny CI inväntas. Figurkollen sökte en ännu dold sidetikett, frågeguiden förväntade sex i stället för fjorton begrepp och väntade inte på renderad lista. Standardkontrollerna jämförde mellanrum i MathML som innehåll. Före/efter-testet krävde även att den historiska vyn saknade överrullning vid 320 px. Den nya vyn kontrolleras fortsatt strikt. Omtestresultat finns i lektionens testprotokoll.
+
+### Ma3c VT27 – vecka 2, slutgranskning 2026-12-25
+
+- Exakta värden: vinkelbyte uppdaterar sidroller och vinkelmarkering. Tabellens varför-funktion visar rätt figur och kvot för varje värde. Nya etiketter använder MathML.
+- Enhetscirkeln: huvudfigurens punkt på bild 2 placerad på radien. Etiketter och beräkningsspalt justerade. Geometrin visar signerade koordinater och positiva sidlängder.
+- Jafla behåller gemensamma begrepp och har lokala förklaringar samt varierade korta reaktioner. Reducerad rörelse respekteras. Äldre uppgifter och facit bevarade.
+- Riktade webbläsarprov och källkontroller redovisas i respektive testprotokoll. Slutlig PR-CI och Pages ska verifieras efter publicering.
+
+### MA3C-VT27-V2-CI-001 – 2026-12-25
+
+PR #623, första CI. Ett filglob i den nya arbetsgången startade öppengranskningen i stället för matristestet. Jaflas gemensamma regression väntade fem begrepp för exakta värden trots att elva lokala begrepp lagts till. Båda är rättade. Kapiteltestets synlighetskontroll använder även webbläsarens checkVisibility för MathML utan renderad ruta. Ny CI på slutlig revision ska verifiera ändringarna.

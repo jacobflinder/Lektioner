@@ -144,8 +144,8 @@ const titleOf=s=>s?(s.dataset.title):'';
 if(!stage||!nav||slides.map(titleOf).join('\u0000')!==titles.join('\u0000'))return;
 // Exact draft source guard; fail closed if lesson content changes.
 try{const url=new URL(location.href);url.search='';url.hash='';const enc=new TextEncoder();async function blob(path,strip=[]){const response=await fetch(path,{cache:'no-store',credentials:'omit',redirect:'error'});if(!response.ok)throw Error('source unavailable');let source=await response.text();for(const tag of strip){if(source.split(tag).length!==2)throw Error('source differs');source=source.replace(tag,'');}const bytes=enc.encode(source),prefix=enc.encode('blob '+bytes.length+'\0'),joined=new Uint8Array(prefix.length+bytes.length);joined.set(prefix);joined.set(bytes,prefix.length);return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',joined)),b=>b.toString(16).padStart(2,'0')).join('');}
-if(await blob(url,["<link rel=\"stylesheet\" href=\"jafla.css\">","<script src=\"jafla.js\" defer></script>\n"])!=="b964d353a3a0d4d82a1d21d32efa6f6d95d681e3")return;
-for(const [p,sha] of [])if(await blob(new URL(p,url))!==sha)return;
+if(await blob(url)!=="1237b8a19516ddfee765703997faf4194c7f8587")return;
+for(const [p,sha] of [["vidareutveckling.js","caa025e1476a00e91455efd7a93780eac1eca11b"]])if(await blob(new URL(p,url))!==sha)return;
 }catch{return;}
 const launcher=document.createElement('button');launcher.type='button';launcher.id='jafla-launch';launcher.setAttribute('data-focus-exclude','');launcher.setAttribute('aria-controls','jafla-drawer');launcher.setAttribute('aria-expanded','false');
 const face=document.createElement('img');face.alt='';face.src=poses[0];const label=document.createElement('span');label.textContent='Jafla';launcher.append(face,label);
@@ -169,6 +169,7 @@ function show(){sync();if(index<0)return;if(open){shut();return}open=true;drawer
 window.addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow||e.origin!=='null')return;
  if(e.data?.type==='jafla:ready'){ready=true;send(true)}
  if(e.data?.type==='jafla:close')shut();
+ if(e.data?.type==='jafla:reaction'&&open&&['success','retry'].includes(e.data.kind)&&Number.isInteger(e.data.motion)&&e.data.motion>=0&&e.data.motion<3){face.src=poses[e.data.kind==='retry'?1:[3,4,6][e.data.motion]];launcher.dataset.reaction=String(e.data.motion);clearTimeout(launcher.reactionTimer);launcher.reactionTimer=setTimeout(()=>{if(open)face.src=poses[1];delete launcher.dataset.reaction},1500)}
  if(e.data?.type==='jafla:height'&&Number.isInteger(e.data.height)&&e.data.height>=120&&e.data.height<=24000){frame.style.height=e.data.height+'px';}
 });
 launcher.addEventListener('click',show);close.addEventListener('click',()=>shut());

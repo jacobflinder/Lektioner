@@ -40,6 +40,23 @@ const lessons=[
           assert.notEqual(await page.locator('.slide.active svg > path').first().getAttribute('d'),initial);
           await page.locator('[data-arc-direction]').click();assert.match(await page.locator('[data-arc-readout]').textContent(),/arcsin.*80°/);
           await page.locator('[data-arc-reset]').click();assert.equal(await page.locator('#trig-arc-angle').inputValue(),'42');
+        }else if(kind==='exact'){
+          assert.equal(await page.locator('.week2-explanation').count(),0,'models integrated in primary figures');
+          await page.selectOption('#jump','4');
+          await page.getByRole('button',{name:'Vinkel 60°',exact:true}).click();
+          await page.getByRole('button',{name:'Markera sidor för sin',exact:true}).click();
+          assert.equal(await page.locator('.slide.active [data-exact-mark]').first().getAttribute('data-exact-mark'),'b');
+          await page.selectOption('#jump','8');
+          assert(await page.locator('[data-reveal=triangle-exact]').isDisabled());
+          await page.locator('[data-exact-attempt=correct]').click();
+          assert(await page.locator('[data-reveal=triangle-exact]').isEnabled());
+        }else if(kind==='circle'){
+          assert.equal(await page.locator('.week2-explanation').count(),0,'models integrated in primary circle');
+          await page.selectOption('#jump','3');
+          for(let n=0;n<11;n++)await page.getByRole('button',{name:'Nästa konstruktionssteg',exact:true}).click();
+          assert.equal(await page.locator('.slide.active svg').first().getAttribute('data-radius'),'1');
+          await page.getByRole('button',{name:'Återställ konstruktionen',exact:true}).click();
+          assert.equal(await page.locator('.slide.active svg').first().getAttribute('data-radius'),'1.35');
         }else{
           await page.locator('.week2-explanation').first().waitFor({state:'attached'});
           concepts=await page.evaluate(k=>Week2Figures.concepts(k),kind);
@@ -76,19 +93,20 @@ const lessons=[
         await page.locator('#jafla-launch').click();
         const panel=page.frameLocator('#jafla-drawer iframe');
         const input=panel.locator('#jafla-free-question');
-        await input.waitFor();if(kind==='triangle')concepts=await panel.locator('body').evaluate(()=>data.flatMap(t=>t.concepts||[]));
+        await input.waitFor();if(kind==='triangle')concepts=await panel.locator('body').evaluate(()=>data.flatMap(t=>t.concepts||[]));if(kind==='circle'||kind==='exact')concepts=await panel.locator('body').evaluate((el,k)=>[...Week2Figures.concepts(k),...data.flatMap(t=>t.concepts||[])].filter((c,i,a)=>a.findIndex(x=>x.term===c.term)===i),kind);
+        if(kind==='exact'||kind==='circle')assert.equal(concepts.length,kind==='exact'?15:20,'unika gemensamma och lokala begrepp');
         await input.fill(term.slice(0,1));
         await panel.locator('[role=option]').first().waitFor();
         await input.fill(term);await input.press('ArrowDown');await input.press('Enter');
-        await panel.locator('.jafla-query-results figure svg').waitFor();
+        await panel.locator('.jafla-query-results figure').waitFor();
         for(const c of concepts){
           await input.fill(c.term);await input.press('Enter');
-          await panel.locator('.jafla-query-results figure svg').waitFor();
+          await panel.locator('.jafla-query-results figure').waitFor();
           assert.equal(await panel.locator('.jafla-query-results strong').innerText(),c.term);
           assert.equal(await page.locator('main .slide.active h1').innerText(),await slides.nth(number-1).locator('h1').innerText());
         }
         await input.fill('Vad betyder '+term+'?');await input.press('Enter');
-        await panel.locator('.jafla-query-results figure svg').waitFor();
+        await panel.locator('.jafla-query-results figure').waitFor();
         if(process.env.SHOTS)await panel.locator('.jafla-query-results').screenshot({path:path.join(process.env.SHOTS,lesson.split('/').pop()+'-'+width+'.png')});
         await input.fill('xyz');assert.equal(await panel.locator('.jafla-query-results figure').count(),0);
         const destination=concepts.find(c=>c.slide!==number);
@@ -102,7 +120,7 @@ const lessons=[
         await slides.nth(destination.slide-1).waitFor({state:'visible'});
         assert.ok(await slides.nth(destination.slide-1).evaluate(s=>s.classList.contains('active')));
         if(kind==='triangle')assert.equal(await page.locator('#rat-definitions').evaluate(e=>e.classList.contains('on')),false);
-        else assert.equal(await slides.nth(number-1).locator('.week2-explanation').evaluate(s=>s.open),false);
+        else if(kind!=='circle'&&kind!=='exact')assert.equal(await slides.nth(number-1).locator('.week2-explanation').evaluate(s=>s.open),false);
         assert.deepEqual(errors,[]);
         await page.close();
         console.log('PASS',width,lesson,concepts.length+' begrepp');

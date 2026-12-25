@@ -51,7 +51,7 @@ async function inspectLayout(page,id,width,i){
    while(p){
     if(p.classList?.contains('answer')&&!p.classList.contains('on'))return false;
     // Explicitly hidden new controls/results are checked after reveal, not as zero-width formulae.
-    if(p.hidden&&(p.hasAttribute?.('data-trig-step')||p.hasAttribute?.('data-trig-final')||p.hasAttribute?.('data-trig-scale-result')))return false;
+    if(p.hidden&&(p.classList?.contains('exact-step')||p.classList?.contains('circle-step')||p.hasAttribute?.('data-trig-step')||p.hasAttribute?.('data-trig-final')||p.hasAttribute?.('data-trig-scale-result')))return false;
     if(p.tagName==='DETAILS'&&!p.open&&!p.querySelector(':scope > summary')?.contains(el))return false;
     p=p.parentElement;
    }
@@ -149,6 +149,7 @@ async function inspectLayout(page,id,width,i){
      if(diagram){
       assert.equal(await diagram.locator('.after-case').isVisible(),false,`${id}: geometrisvaret visas efter elevens försök`);checks++;
      }
+     if(id==='triangle-exact'&&await button.isDisabled())await page.locator('[data-exact-attempt=correct]').click();
      await button.click();
      if(diagram){
       assert(await diagram.locator('.after-case').isVisible(),`${id}: geometrisvaret visas med beräkningen`);checks++;
@@ -291,7 +292,14 @@ async function inspectLayout(page,id,width,i){
     }
     for(const slide of ['2','3','5','8']){
      await page.locator('#jump').selectOption(slide);
+     if(slide==='3'){
+      assert.equal(await page.locator('.slide.active [data-static-circle] svg circle').count(),1,'Konstruktionen börjar med en triangel');checks++;
+      for(let n=0;n<6;n++)await page.locator('.slide.active').getByRole('button',{name:'Nästa konstruktionssteg'}).click();
+      assert((await page.locator('.slide.active [data-static-circle] svg circle').count())>=2,'Cirkeln visas efter konstruktionen');checks++;
+      await page.locator('.slide.active').getByRole('button',{name:'Återställ konstruktionen'}).click();
+     }else{
      assert((await page.locator('.slide.active [data-static-circle] svg circle').count())>=2,`Enhetscirkeln bild ${Number(slide)+1}: visad enhetscirkel`);checks++;
+     }
     }
     for(const slide of ['9','10']){
      await page.locator('#jump').selectOption(slide);

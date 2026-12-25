@@ -357,3 +357,11 @@ Den historiska del-14-posten ovan står kvar. Ny pedagogisk revision i [PR #622]
 ### Ma3c VT27 – slutgranskning 2026-12-25
 
 Rätvinkliga trianglar, PR #622. Fokus och MathML har slutgranskats på tillgänglig källa. Publicering begärd av Jacob. Kontrollera publicerad adress efter merge enligt K25. Se [överlämningen](ma3c-vt27/vecka-02-03/ratvinkliga-trianglar-overlamning.md).
+
+### Ma3c VT27 – Enhetscirkeln, arbetsutkast
+
+Gren `draft/ma3c-enhetscirkeln-vt27`, bas 4d7188dd. Stegvis huvudfigur och lagerstyrning, bibehållen gemensam fokusmotor. Riktade Chromium/WebKit-prov och fem referensmoduler passerar. Ingen publicering. [Överlämning](ma3c-vt27/vecka-02-03/enhetscirkeln-overlamning.md).
+
+### Ma3c VT27 – slutgranskning vecka 2, 2026-12-25
+
+[Exakta trigonometriska värden](../mato1c/kapitel-4/exakta-trigonometriska-varden/index.html) och [Enhetscirkeln](../mato1c/kapitel-4/enhetscirkeln/index.html) har granskats mot befintlig källa. Fokusläge är frivilligt och behåller kumulativa beräkningsled. Vinkelval, geometriska förklaringar och Jaflas stöd har kontrollerats. Publicering begärd. Se respektive överlämning för källluckor och testprotokoll.
