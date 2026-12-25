@@ -5,6 +5,8 @@ on:
       - 'mato1c/kapitel-4/ratvinkliga-trianglar/**'
       - '.github/qa/jafla-ratvinkliga-trianglar.cjs'
       - '.github/qa/visualisering-ratvinkliga-trianglar.cjs'
+      - '.github/qa/ma3c-vt27-ratvinkliga.cjs'
+      - '.github/qa/ma3c-vt27-matematik.py'
       - '.github/workflows/jafla-ratvinkliga-trianglar.yml'
   workflow_dispatch:
 permissions:
@@ -15,9 +17,9 @@ jobs:
       fail-fast: false
       matrix:
         engine: [chromium, webkit]
-        width: [390, 768, 1280, 1920]
+        width: [320, 390, 768, 1280, 1920]
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,6 +32,7 @@ jobs:
           mkdir -p jafla-ratvinkliga-trianglar-qa
           python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/jafla-ratvinkliga-trianglar.log 2>&1 &
           curl --fail --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:8123/mato1c/kapitel-4/ratvinkliga-trianglar/ >/dev/null
+      - run: python3 .github/qa/ma3c-vt27-matematik.py
       - run: node .github/qa/jafla-ratvinkliga-trianglar.cjs
         env:
           ENGINE: ${{ matrix.engine }}
@@ -38,6 +41,11 @@ jobs:
         env:
           ENGINE: ${{ matrix.engine }}
           WIDTH: ${{ matrix.width }}
+      - run: node .github/qa/ma3c-vt27-ratvinkliga.cjs
+        env:
+          ENGINE: ${{ matrix.engine }}
+          WIDTH: ${{ matrix.width }}
+          QA_OUTPUT: jafla-ratvinkliga-trianglar-qa/vt27
       - uses: actions/upload-artifact@v4
         if: always()
         with:

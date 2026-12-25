@@ -8,7 +8,7 @@ const baseline='180a5b220d38070a59d6d3a4b17f6c3e2415a41b';
 const width=Number(process.env.QA_WIDTH||390),height={390:844,768:1024,1280:800,1920:1080}[width],engine=process.env.QA_BROWSER||'chromium';
 const dir='ma3c-standard-qa/'+engine+'-'+width;
 const pause=p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r)))));
-async function panel(p,id){if(await p.locator('#pf-panel').isHidden())await p.locator('#pf-handle').click();await p.locator('#'+id).click();await pause(p);if(await p.locator('#pf-panel').isVisible())await p.locator('#pf-close').click()}
+async function panel(p,id){await pause(p);if(await p.locator('#pf-panel').isHidden())await p.locator('#pf-handle').click();await pause(p);await p.locator('#'+id).click();await pause(p);if(await p.locator('#pf-panel').isVisible())await p.locator('#pf-close').click()}
 async function check(p,label){
  const result=await p.evaluate(()=>{
  const slide=document.querySelector('.slide.active');
@@ -43,10 +43,11 @@ async function check(p,label){
   await panel(p,'pf-toggle');
   const controls=await p.locator('.slide.active [data-reveal], .slide.active details > summary').elementHandles();
   for(let j=0;j<controls.length;j++){
-   const h=controls[j];if(!await h.isVisible())continue;
+   const h=controls[j];if(!await h.isVisible()||await h.evaluate(e=>!!e.parentElement.parentElement.closest('details:not([open])')))continue;
    const target=await h.getAttribute('data-reveal');
    if(target)assert.equal(await p.locator('#'+target).isVisible(),false);
    else assert.equal(await h.evaluate(e=>e.parentElement.open),false);
+   await h.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await pause(p);
    await h.click();await pause(p);
    if(target){
     const t=p.locator('#'+target);assert.equal(await t.isVisible(),true);
@@ -55,6 +56,7 @@ async function check(p,label){
    }else assert.equal(await h.evaluate(e=>e.parentElement.open),true);
    await check(p,'slide '+i+' opened '+j);
    await p.screenshot({path:dir+'/slide-'+(i+1)+'-open-'+j+'.png',fullPage:true,animations:'disabled'});
+   await h.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await pause(p);
    await h.click();await pause(p);
    if(target)assert.equal(await p.locator('#'+target).isVisible(),false);
    else assert.equal(await h.evaluate(e=>e.parentElement.open),false);

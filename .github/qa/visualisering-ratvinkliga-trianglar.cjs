@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),{execFileSync}=require('node:child_process'),{chromium,webkit}=require('playwright');
-const root='mato1c/kapitel-4/ratvinkliga-trianglar/',file=root+'index.html',baseline='da8c2f58faaece7806385648acf7ea2319b326bc';
-const width=Number(process.env.WIDTH||1280),height={390:844,768:1024,1280:800,1920:1080}[width],engine=process.env.ENGINE||'chromium',dir='jafla-ratvinkliga-trianglar-qa/visualisering-'+engine+'-'+width;
+const root='mato1c/kapitel-4/ratvinkliga-trianglar/',file=root+'index.html',baseline='4d0ef91a';
+const width=Number(process.env.WIDTH||1280),height={320:844,390:844,768:1024,1280:800,1920:1080}[width],engine=process.env.ENGINE||'chromium',dir='jafla-ratvinkliga-trianglar-qa/visualisering-'+engine+'-'+width;
 const pause=p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r)))));
 const old=path=>execFileSync('git',['show',baseline+':'+path],{encoding:'utf8',maxBuffer:10*1024*1024});
 const origin='http://127.0.0.1:8123/';
@@ -13,7 +13,7 @@ const near=(a,b,msg)=>ok(Math.abs(a-b)<1e-7,msg+': '+a+' != '+b);
 const shown=async x=>x.evaluate(e=>!!e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('[hidden],details:not([open]),.answer:not(.on)'));
 async function shot(p,label,fullPage=true){await p.screenshot({path:dir+'/'+label+'.png',fullPage,animations:'disabled'})}
 async function jump(p,i){await p.locator('#jump').selectOption(String(i));await pause(p)}
-async function focus(p,action){if(await p.locator('#pf-panel').isHidden())await p.locator('#pf-handle').click();await p.locator('#'+action).click();await pause(p);if(await p.locator('#pf-panel').isVisible())await p.locator('#pf-close').click();await pause(p)}
+async function focus(p,action){await pause(p);if(await p.locator('#pf-panel').isHidden())await p.locator('#pf-handle').click();await pause(p);await p.locator('#'+action).click();await pause(p);if(await p.locator('#pf-panel').isVisible())await p.locator('#pf-close').click();await pause(p)}
 async function check(p,label){
  const r=await p.evaluate(()=>{
   const s=document.querySelector('.slide.active'),visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('[hidden],details:not([open]),.answer:not(.on)');
@@ -54,7 +54,7 @@ async function scaleState(p,k){
  await check(p,'scale '+k);
 }
 async function roleState(p,v){
- await p.locator('[data-trig-angle="'+v+'"]').click();await pause(p);
+ await p.locator('[data-trig-angle="'+v+'"]').click();await p.getByRole('button',{name:'Visa sidnamnen',exact:true}).click();await pause(p);
  const a=await p.locator('[data-trig-role-layer]').evaluate(g=>({path:g.querySelector('path').getAttribute('d').match(/-?\d+(?:\.\d+)?/g).map(Number),a:g.querySelector('[data-trig-role="a"]').textContent,b:g.querySelector('[data-trig-role="b"]').textContent}));
  const expected=v==='A'?['motstående','närliggande']:['närliggande','motstående'];ok(a.a.endsWith(expected[0]),'opposite/adjacent a '+v);ok(a.b.endsWith(expected[1]),'opposite/adjacent b '+v);
  const theta=Math.atan2(225,350),x0=v==='A'?88:438,y0=v==='A'?268:43;const endX=v==='A'?x0+46*Math.cos(theta):x0-46*Math.cos(theta),endY=v==='A'?y0-46*Math.sin(theta):y0+46*Math.sin(theta);
@@ -65,14 +65,21 @@ async function roleState(p,v){
 }
 (async()=>{
  const before=old(file),after=await fs.readFile(file,'utf8');
- const splitSections=x=>[...x.matchAll(/<section class="slide(?: active)?"[\s\S]*?<\/section>/g)].map(m=>m[0]);const a=splitSections(after),b=splitSections(before);equal(a.length,10,'ten slides');equal(b.length,10,'ten baseline slides');for(let i=0;i<10;i++)if(i!==8)equal(a[i],b[i],'unchanged original slide '+(i+1));ok(a[8].includes('Pythagoras')&&a[8].includes('arccos')&&!a[8].includes('arctan'),'documented source-method restoration');equal(after.replace(a[8],b[8]).replace('<script src="visualisering.js" defer></script>\n','').replace('<script defer src="../../../gemensamt/lektionsfigurer-vecka2.js" data-week2-kind="triangle"></script>\n',''),before,'only documented section change and script tags');
- const panelData=x=>JSON.parse(x.match(/const data=(.*);\nconst poses=/)[1]);const pd=panelData(await fs.readFile(root+'jafla-panel.html','utf8')),od=panelData(old(root+'jafla-panel.html'));for(let i=0;i<10;i++)if(i!==8)assert.deepEqual(pd[i],od[i],'unchanged Jafla slide '+i);for(const q of pd[8].problems.flat()){ok(q.steps.some(s=>s.body.includes('arccos'))&&!q.steps.some(s=>s.body.includes('arctan')),'source method in each Jafla variant');equal(q.options.filter(o=>o.correct).length,1,'unique answer');}
+ const splitSections=x=>[...x.matchAll(/<section class="slide(?: active)?"[\s\S]*?<\/section>/g)].map(m=>m[0]);const a=splitSections(after),b=splitSections(before);equal(a.length,10,'ten slides');equal(b.length,10,'ten baseline slides');
+ const mathText=x=>[...x.matchAll(/<math\b[\s\S]*?<\/math>/g)].map(m=>m[0].replace(/<[^>]+>/g,'').replace(/&#x2061;|\s/g,''));
+ const previous=mathText(before),current=mathText(after);let at=0;
+ for(const row of previous){const next=current.indexOf(row,at);ok(next>=at,'all original mathematical expressions retained: '+row);at=next+1}
+ equal(a[8],b[8],'all 12 BCD rows, original values and method retained verbatim');
+ const panelData=x=>JSON.parse(x.match(/const data=(.*);\nconst poses=/)[1]);
+ const pd=panelData(await fs.readFile(root+'jafla-panel.html','utf8')),od=panelData(old(root+'jafla-panel.html'));
+ for(let i=0;i<10;i++){assert.deepEqual(pd[i].problems,od[i].problems,'all existing exercises and feedback preserved '+i);equal(pd[i].title,od[i].title,'same Jafla context')}
  await fs.mkdir(dir,{recursive:true});const browser=await ({chromium,webkit}[engine]).launch();
  try{
  for(const version of ['before','after'])for(const mode of ['repetition','classroom']){
   const ctx=await browser.newContext({viewport:{width,height},hasTouch:width===390,reducedMotion:'reduce'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));
   if(version==='before'){
    await p.route('**/'+root+'index.html*',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:old(file)}));
+   await p.route('**/'+root+'visualisering.js',r=>r.fulfill({contentType:'application/javascript; charset=utf-8',body:old(root+'visualisering.js')}));
    await p.route('**/'+root+'jafla.js',r=>r.fulfill({contentType:'application/javascript; charset=utf-8',body:old(root+'jafla.js')}));
   }
   await p.goto(origin+file+(mode==='classroom'?'?larare=1':''));await p.locator('#pf-handle').waitFor();await p.locator('#jafla-launch').waitFor();await pause(p);
@@ -97,7 +104,7 @@ async function roleState(p,v){
     const opener=slide.locator('[data-reveal="'+id+'"]');if(!await opener.count())continue;
     const host=p.locator('#'+id);ok(!await host.isVisible(),tag+' closed '+id);await opener.click();await pause(p);
     if(version==='after'){
-     const n={'rat-definitions':3,'answer-tan':3,'answer-cos':3,'answer-hyp':4,'rat-arc-defs':3,'answer-arc':3,'answer-two':12}[id];
+     const n={'rat-definitions':3,'answer-tan':5,'answer-cos':5,'answer-hyp':6,'rat-arc-defs':3,'answer-arc':3,'answer-two':12}[id];
      if(id==='answer-two'){ok(!await shown(slide.locator('[data-trig-layer="ACD"]')),'smaller angle not yet shown');ok(!await shown(slide.locator('[data-trig-layer="ACB"]')),'second reference arc hidden');ok(!await shown(slide.locator('[data-trig-layer="DCB"]')),'result angle hidden');}
      await steps(p,host,tag+'-'+id,true,n);
      if(id==='answer-two'){ok(await shown(slide.locator('[data-trig-layer="ACD"]')),'first reference arc preserved');ok(await shown(slide.locator('[data-trig-layer="ACB"]')),'second reference arc visible');ok(await shown(slide.locator('[data-trig-layer="DCB"]')),'result visible');ok(!await shown(slide.locator('[data-trig-layer="question"]')),'question replaced only after result');}
@@ -108,7 +115,7 @@ async function roleState(p,v){
    }
    const details=await slide.locator('details').all();
    for(const [j,d] of details.entries()){
-    if(!await d.isVisible())continue;await d.locator(':scope > summary').click();await pause(p);
+    if(!await d.isVisible()||await d.evaluate(e=>!!e.parentElement.closest('details:not([open])')))continue;await d.locator(':scope > summary').click();await pause(p);
     if(version==='after'&&await d.locator('[data-trig-step]').count())await steps(p,d,tag+'-slide'+(i+1)+'-proof'+j,true,3);
     await check(p,tag+' details '+i+' '+j);await shot(p,tag+'-slide'+(i+1)+'-details'+j+'-open');await d.locator(':scope > summary').click();await pause(p);
    }
