@@ -17,7 +17,7 @@ async function source(){
   assert.equal(section(now).length,counts[i]);
   for(const s of section(old)){
    const t=section(now).find(x=>title(x)===title(s));assert.ok(t,name+' original slide '+title(s));
-   if(name==='ratvinkliga-trianglar'&&title(s)==='Två trianglar tillsammans'){const corrected=t;assert.ok(corrected.includes('Pythagoras')&&corrected.includes('arccos')&&!corrected.includes('arctan')&&corrected.includes('143,1°'),'documented original-method correction');assert.equal(maths(corrected).length,14,'all restored math lines');for(const v of ['205','14,32','65,22°','24,78°','53,13°','12,09°','143,13°'])assert.ok(corrected.includes(v),'restored method value '+v);}else sameSet(maths(s),maths(t),name+' '+title(s)+' math');
+   if(name==='ratvinkliga-trianglar'&&title(s)==='Två trianglar tillsammans'){const corrected=t;assert.ok(corrected.includes('Pythagoras')&&corrected.includes('arccos')&&!corrected.includes('arctan')&&corrected.includes('143,1°'),'documented original-method correction');assert.equal(maths(corrected).length,14,'all restored math lines');for(const v of ['205','14,32','65,22°','24,78°','53,13°','12,09°','143,13°'])assert.ok(corrected.includes(v),'restored method value '+v);}else if(name==='enhetscirkeln'&&title(s).startsWith('Socrative 329')){const old=maths(s).flatMap(m=>m.includes('<mi>cos</mi>')&&m.includes('<mi>sin</mi>')&&m.includes('<mn>0,8</mn>')&&m.includes('<mo>,</mo>')?[m.split('<mo>,</mo>')[0]+'</mrow></math>','<math display="block"><mrow>'+m.split('<mo>,</mo>')[1]]:[m]);sameSet(old,maths(t),name+' separately displayed exit equalities');}else sameSet(maths(s),maths(t),name+' '+title(s)+' math');
    sameSet(matches(s,/data-reveal="[^"]+"/g),matches(t,/data-reveal="[^"]+"/g),name+' controls');
   }
   assert.deepEqual(matches(old,/class="book-number">[^<]+/g),matches(now,/class="book-number">[^<]+/g),name+' book levels');
@@ -49,7 +49,7 @@ async function shot(p,name){if(width===390||width===1920)await p.screenshot({pat
 async function testNew(p,name){
  if(name==='enhetscirkeln'||name==='trigonometriska-ekvationer'){
   await byTitle(p,name==='enhetscirkeln'?'Flytta punkten runt hela cirkeln':'Extra: se vinkeln röra sig');
-  const root=p.locator('.slide.active [data-circle-demo]');
+  const root=p.locator('.slide.active [data-circle-demo]');if(name==='enhetscirkeln'){await root.getByRole('checkbox',{name:'Cosinus på x-axeln',exact:true}).check();await root.getByRole('checkbox',{name:'Sinus på y-axeln',exact:true}).check();}
   for(const btn of await root.locator('[data-angle]').all()){
    const ang=Number(await btn.getAttribute('data-angle'));await btn.click();await pause(p);
    const cv=Number((await root.locator('[data-cos-readout]').textContent()).replace(',','.')),sv=Number((await root.locator('[data-sin-readout]').textContent()).replace(',','.'));
@@ -57,7 +57,7 @@ async function testNew(p,name){
    const x=root.locator('[data-role="cosine-segment"]'),y=root.locator('[data-role="sine-segment"]');
    assert.equal(await x.count(),1);assert.equal(await y.count(),1);
    const nx=Number(await x.getAttribute('x2'))-Number(await x.getAttribute('x1')),ny=Number(await y.getAttribute('y1'))-Number(await y.getAttribute('y2'));
-   assert.ok(Math.abs(nx/163-Math.cos(ang*Math.PI/180))<1e-8);assert.ok(Math.abs(ny/163-Math.sin(ang*Math.PI/180))<1e-8);
+   assert.ok(Math.abs(nx/(name==='enhetscirkeln'?140:163)-Math.cos(ang*Math.PI/180))<1e-8);assert.ok(Math.abs(ny/(name==='enhetscirkeln'?140:163)-Math.sin(ang*Math.PI/180))<1e-8);
    await check(p,name+' projection '+ang);
   }
   if(name==='enhetscirkeln'){

@@ -1,0 +1,30 @@
+{
+  "baseCommit": "4d7188dde2e465ffeaae7dcaeb10cbecbacf679b",
+  "files": [
+    {
+      "path": "mato1c/kapitel-4/enhetscirkeln/jafla-v2-veckostart-utkast.html",
+      "gitBlob": "236fb6850cba977b098d81ebf47584244ecc0ae6",
+      "sha256": "091f0dc7eb93eb5a0d9ed7bf7330f9d14dec0e01150ef19294d6e27e2931fed6"
+    },
+    {
+      "path": "mato1c/kapitel-4/enhetscirkeln/index.html",
+      "gitBlob": "dc25b954432ae41f8e526b7317ad487b0925f7a6",
+      "sha256": "3fe1beee7e06d2300de539dcbb37851c98bd6d16ffacbb8e2edb056e479cd95e"
+    },
+    {
+      "path": "mato1c/kapitel-4/enhetscirkeln/jafla.js",
+      "gitBlob": "6d796b78621c796d7f8a8f8296bda5e381bb843e",
+      "sha256": "1a95154c6738aa71680a51529e30f95f881d5cb1c6bacbdeed6edc8b979732bf"
+    },
+    {
+      "path": "mato1c/kapitel-4/enhetscirkeln/vidareutveckling.js",
+      "gitBlob": "67dbd10f5a97b3db6bfbf350a3d115337542b812",
+      "sha256": "fbecaaf3faa972e36d346897bc62098fdab9b0637aded3171b9616fcb960dc47"
+    },
+    {
+      "path": "mato1c/kapitel-4/enhetscirkeln/jafla.css",
+      "gitBlob": "e9b997b7c55601032d3548e757d071cf01cea3e0",
+      "sha256": "23e4a7762a3131cf22bd24ee012c76de344ac101d32beaa5ec1a705bd3052174"
+    }
+  ]
+}

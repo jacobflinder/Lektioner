@@ -8,7 +8,7 @@ const conceptCounts={
  'fy1/kapitel-9/aktivitet-och-halveringstid':5,
  'fy2/kapitel-3/induktion':17,
  'mato1c/kapitel-4/ratvinkliga-trianglar':14,
- 'mato1c/kapitel-4/enhetscirkeln':6,
+ 'mato1c/kapitel-4/enhetscirkeln':20,
  'mato1c/kapitel-4/exakta-trigonometriska-varden':5,
  'fy1/kapitel-4/newtons-andra-lag':7,
  'fy1/kapitel-9/stralning-moter-materia':12,
