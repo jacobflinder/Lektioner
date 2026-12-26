@@ -63,3 +63,7 @@ Fysik: Δm=0,00238758 u, E≈2,22 MeV; N=2 400→300; A=50 Bq; dämpning 46,7 %,
 ## Versionsöverlämning för QA
 
 Innehållscommit `2519e0cb51b7f06d60153fffac6651744d82aa5d`. Historiska fokus-/härledningstester jämför fortfarande oförändrade delar mot sina tidigare baser. Avsiktligt ändrade källor/bilder är separat låsta mot just denna innehållscommit för teknisk regression, utan ny lärarattest. Den riktade PR-matrisen kör Chromium/WebKit vid 390, 768, 1280 och 1920 px, inklusive modellkontroller och skärmbilder. Resultaten måste inspekteras innan färdigbesked.
+
+## Fortsatt teknisk granskning
+
+GitHub Actions 52004978594: samtliga åtta kombinationer av Chromium/WebKit och 390/768/1280/1920 px godkända. Fy1 vecka 2 och 3–4, Jafla vecka 3, kunskapsbibliotek och publiceringssynk godkända på `54821a9b12a0e6d9a07e8e4cbd94030b7b55cd52`. Sistnämnda commit underkändes av två äldre versionskontroller. Live-manifestet i vecka 4 har därför fått tre kontrollerade SHA-256-värden för kärnreaktionernas ändrade skript; samtliga tre tidigare värden återskapades exakt före uppdatering. Historisk visualiseringskontroll behåller innehållsjämförelserna, med uttrycklig uppdatering av lektionsfingeravtrycket och exakt ersättning av den gemensamma figuren mot innehållscommit `2519e0cb51b7f06d60153fffac6651744d82aa5d`. Inga nya elev- eller lärarbeslut görs i denna tekniska rättning. Ny CI och manuell bildgranskning återstår. Originalfilm och bokunderlag är fortfarande inte direkt tillgängliga.
