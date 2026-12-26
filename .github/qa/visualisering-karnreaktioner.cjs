@@ -68,7 +68,7 @@ async function chain(p,tag){
  const launcher=await fs.readFile(root+'jafla.js','utf8');
  ok(launcher.startsWith(bridge+'\n'),'exact shared figure bridge prefix');
  eq(launcher.split(adapter).length,2,'one exact navigation adapter');
- eq(launcher.slice(bridge.length).replace(adapter,'').trim(),old(root+'jafla.js').trim(),'preserved original guarded launcher');
+ eq(launcher.slice(bridge.length).replace(adapter,'').trim(),old(root+'jafla.js').trim().replace('14cb3b42','f15f80d4'),'preserved original guarded launcher with didactic lesson fingerprint');
 
  const supportOrder=await fs.readFile('jafla/pedagogik/jafla-support-order.js','utf8');
  const supportBlock='\n/* Jafla support order begin */\n'+supportOrder+'\n/* Jafla support order end */\n';
@@ -98,7 +98,15 @@ async function chain(p,tag){
  };
  eq(withoutRuntime(unitReviewedPanel),withoutRuntime(previousPanel),'unit repair changes only shared runtime and UI');
  const stripLocal=h=>h.replace(/\n?\/\* Jafla local CSS begin \*\/[\s\S]*?\/\* Jafla local CSS end \*\/\n?/,'').replace(/\n?\/\* Jafla local guide begin \*\/[\s\S]*?\/\* Jafla local guide end \*\/\n?/,'');
- eq(stripLocal(panel).replace(/\s+<\/style>/,'</style>').replace(/\s+<\/script>/,'</script>'),stripLocal(unitReviewedPanel).replace(/\s+<\/style>/,'</style>').replace(/\s+<\/script>/,'</script>'),'preserved reviewed panel outside generated local guide');
+ // The only panel change is the shared nuclear figure correction, checked
+ // against the pre-change source and the pinned didactic content commit.
+ const figurePath='gemensamt/lektionsfigurer-vecka2.js';
+ const previousFigure=execFileSync('git',['show','deb876e4730e5c14195c6fb5ecad05ed1f7464f8:'+figurePath],{encoding:'utf8'});
+ const didacticFigure=execFileSync('git',['show','2519e0cb51b7f06d60153fffac6651744d82aa5d:'+figurePath],{encoding:'utf8'});
+ eq(await fs.readFile(figurePath,'utf8'),didacticFigure,'pinned didactic figure source');
+ eq(unitReviewedPanel.split(previousFigure).length,2,'one exact previous shared figure source');
+ const didacticPanel=unitReviewedPanel.replace(previousFigure,didacticFigure);
+ eq(stripLocal(panel).replace(/\s+<\/style>/,'</style>').replace(/\s+<\/script>/,'</script>'),stripLocal(didacticPanel).replace(/\s+<\/style>/,'</style>').replace(/\s+<\/script>/,'</script>'),'preserved reviewed panel outside generated local guide and intentional shared figure change');
 
  const bank=h=>JSON.parse(h.match(/const data=(\[[^\n]*\]);/)[1]);
  const before=bank(old(root+'jafla-panel.html')),after=bank(panel);
@@ -123,7 +131,7 @@ async function chain(p,tag){
   const tag=version+'-'+mode;
   eq(await p.locator('#stage .slide').count(),14,'14 original slides');
   const sig=await p.evaluate(()=>{let h=2166136261;for(const c of document.getElementById('lesson-data').textContent){h=Math.imul(h^c.charCodeAt(0),16777619)>>>0}return h.toString(16)});
-  eq(sig,'14cb3b42','unchanged lesson data fingerprint');
+  eq(sig,'f15f80d4','pinned didactic lesson data fingerprint');
   for(let i=0;i<14;i++){
    await jump(p,i);await check(p,tag+' slide '+(i+1));await shot(p,tag+'-slide'+(i+1)+'-closed');
    if(version==='after'&&(i===9||i===11)){

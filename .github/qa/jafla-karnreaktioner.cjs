@@ -43,7 +43,7 @@ for(const [i,t] of data.entries()){
  const stageWidth=await page.locator('#stage').evaluate(el=>el.getBoundingClientRect().width);
  assert.equal(await page.locator('#jafla-inline').evaluate(el=>el.previousElementSibling.classList.contains('end-controls')),true);
  const sig=await page.evaluate(()=>{let h=2166136261;for(const c of document.getElementById('lesson-data').textContent){h=Math.imul(h^c.charCodeAt(0),16777619)>>>0}return h.toString(16)});
- assert.equal(sig,'14cb3b42','reviewed lesson data fingerprint'); console.log('SOURCE_FNV',sig);
+ assert.equal(sig,'f15f80d4','reviewed lesson data fingerprint'); console.log('SOURCE_FNV',sig);
  const f=page.frameLocator('#jafla-drawer iframe');
  await page.locator('#jafla-launch').click();
  for(let i=0;i<14;i++){

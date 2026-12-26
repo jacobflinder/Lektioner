@@ -99,3 +99,10 @@
 @media(max-width:560px){.background-bars>div{grid-template-columns:minmax(100px,1fr) 85px 2.5rem;gap:6px;font-size:.75rem}}
 @media(max-width:850px){.dose-map{grid-template-columns:1fr}.video-preview{grid-template-columns:1fr 100px}.video-preview .radiation-visual{width:100px}.dose-animation{min-height:1150px;height:1160px}}
 @media(max-width:560px){.video-preview{display:block}.video-preview .radiation-visual{display:none}.dose-compare{grid-template-columns:1fr}.number-card .big{font-size:2.25rem}.dose-animation{height:1310px}}
+
+/* Recurring dose representation; fits narrow screens and retains earlier definitions. */
+.dose-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:.5rem;margin:.5rem 0 1rem}
+.dose-flow section{min-width:0;padding:.5rem .65rem;background:#edf4f5;border:1px solid #bacbd0;border-radius:.5rem;text-align:center}
+.dose-flow section.current{border:2px solid #176a50;background:#e8f4ec}
+.dose-flow section math{font-size:1.04em;margin:.3rem 0}
+.dose-flow section span{font-size:.85em}

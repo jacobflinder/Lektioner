@@ -64,6 +64,8 @@ function conceptFigure(lesson,{slide,term}){
  }
  if(lesson==='materia'){
   if(slide===1)return draw(dot(55,74,rust,12)+list(5,i=>line(69,74,225,14+30*i))+line(226,49,226,99,green)+label(276,82,'Detektor')+label(55,111,'Källa'),'Bara en del av strålningen når detektorn. Pulsantal per sekund är därför inte direkt lika med sönderfall per sekund.');
+  if(slide===8&&term==='Exponentiell dämpning')return draw(label(55,30,'100 %')+label(276,30,'53,3 %',green)+
+    '<rect x="142" y="46" width="56" height="65" rx="3" fill="#c7d7de" stroke="'+ink+'"/>'+label(170,134,'10 mm')+line(20,77,142,77,blue)+line(198,77,320,77,green)+label(170,156,'μ = 0,063 mm⁻¹'),'Lektionens värden: intensiteten före skärmen är I₀. Efter 10 mm passerar cirka 53,3 % och 46,7 % dämpas.',174);
   if(slide===8)return draw(list(3,i=>line(85+86*i,34,85+86*i,122,ink,'4 4'))+
    list(4,i=>label(43+84*i,29,['100 %','50 %','25 %','12,5 %'][i])+list(8>>i,j=>dot(43+84*i,45+j*10,blue,3)))+label(170,146,'1 → 1/2 → 1/4 → 1/8'),'Här är varje skikt ett halveringsskikt. Minskningen gäller alltid andelen som återstår.');
   if(slide===7)return draw(list(4,i=>list(1<<i,j=>dot(52+78*i,78+(j-((1<<i)-1)/2)*14,blue,4)))+label(170,148,'Fler fria elektroner → en puls'),'Principskiss av en lavin. Elektroner accelererar i fältet och kan jonisera fler gasatomer. Antalen är exempel.');

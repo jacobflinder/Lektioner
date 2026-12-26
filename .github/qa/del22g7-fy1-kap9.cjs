@@ -40,7 +40,7 @@ async function exactSource(){for(const f of ledger){
  }
  assert.equal(actual,originalHTML,f.path);
  if(approvedHTML||f.htmlRepairs?.length)await fs.writeFile('/tmp/before/'+f.path,focusBaseline);
- for(const path of f.files){const approved=f.approvedSources?.[path];let original=git('show',(approved||baseline)+':'+path);const repairs=approved?[]:(f.dependencyRepairs?.[path]||[]);for(const edit of repairs){assert.equal(original.split(edit.before).length,2);original=original.replace(edit.before,()=>edit.after)}const appended=f.approvedAppends?.[path];if(appended)original+=appended;assert.equal(await fs.readFile(path,'utf8'),original,path);if(approved||repairs.length||appended)await fs.writeFile('/tmp/before/'+path,original);}
+ for(const path of f.files){const approved=f.didacticSources?.[path]||f.approvedSources?.[path];let original=git('show',(approved||baseline)+':'+path);const repairs=approved?[]:(f.dependencyRepairs?.[path]||[]);for(const edit of repairs){assert.equal(original.split(edit.before).length,2);original=original.replace(edit.before,()=>edit.after)}const appended=f.approvedAppends?.[path];if(appended)original+=appended;assert.equal(await fs.readFile(path,'utf8'),original,path);if(approved||repairs.length||appended)await fs.writeFile('/tmp/before/'+path,original);}
 }}
 async function snapshot(p){return p.evaluate(()=>{
  const s=document.querySelector('.slide.active');

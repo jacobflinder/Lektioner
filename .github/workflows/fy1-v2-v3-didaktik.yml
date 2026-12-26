@@ -1,0 +1,42 @@
+name: Fy1 v2–v3 didactic QA
+on:
+  pull_request:
+    paths:
+      - 'fy1/kapitel-9/karnreaktioner/**'
+      - 'fy1/kapitel-9/aktivitet-och-halveringstid/**'
+      - 'fy1/kapitel-9/stralning-moter-materia/**'
+      - 'fy1/kapitel-9/straldoser/**'
+      - 'gemensamt/lektionsfigurer-vecka2.js'
+      - 'jafla/vecka3/**'
+      - '.github/qa/fy1-v2-v3-didaktik.cjs'
+      - '.github/workflows/fy1-v2-v3-didaktik.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        width: [390, 768, 1280, 1920]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      BROWSER: ${{ matrix.browser }}
+      WIDTH: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node .github/qa/fy1-v2-v3-didaktik.cjs
+      - run: npm install --no-save playwright && npx playwright install --with-deps "$BROWSER"
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/fy1-qa.log 2>&1 &
+          curl --fail --retry 8 --retry-connrefused http://127.0.0.1:8765/ >/dev/null
+          node .github/qa/fy1-v2-v3-didaktik.cjs --browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fy1-v2-v3-${{ matrix.browser }}-${{ matrix.width }}
+          path: qa-artifacts
