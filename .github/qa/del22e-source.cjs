@@ -2,6 +2,27 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
 const p='fy2/planering/planering-data.json',before=JSON.parse(execFileSync('git',['show','4f1aabd0fcd79bb75eabffaf8e830554b9440623:'+p],{encoding:'utf8'})),after=JSON.parse(fs.readFileSync(p,'utf8'));
 const ledger=require('../../granskning/mathml-del-22e-fy2-ledger.json');
+// Subsequent induction revision: verify only the reviewed six bodies and exact
+// continuation link, then restore their prior values for the historical ledger.
+const {createHash}=require('node:crypto');
+const previous=JSON.parse(execFileSync('git',['show','0d967a0ba0f31843712e5630b958f9af0a163afe:'+p],{encoding:'utf8'}));
+const revisedInductionBodies={
+ 0:'d4c7789d9236254c16158f54bea2afa28d353ba55c0c5fa702f4cf34169c48b6',
+ 2:'921bd1c29b33cc886c8e982f42184deb24d75a822cb3903ea93f93d73c296bbb',
+ 3:'33b712d53997c8cd834e4df4b55435b96f94a56cdbb494acfc33adb525a95739',
+ 4:'84f03125a620af3015fc0a86afe48d1923a1d7cd206a87c327ee0a15ae7a2723',
+ 5:'276d6e8ac4aeb868a239d832dd2aa24fb4b1b8f55a26f378fb8ab3bbcddcdf6c',
+ 6:'a804b5cec88ad4a8c082055903478cfb4230c27efe0b9927a2c029b3f3d3c44d'
+};
+for(const [i,hash] of Object.entries(revisedInductionBodies)){
+ const t=after.review_groups['induktion-v3'].topics[i];
+ assert.equal(createHash('sha256').update(t.body).digest('hex'),hash,'Induction review body '+i);
+ t.body=previous.review_groups['induktion-v3'].topics[i].body;
+}
+const continuation=after.weeks.find(w=>w.year===2027&&w.week===3).items[0];
+assert.equal(continuation.links[0][1],'kapitel-3/induktion/#fortsattning');
+continuation.links[0][1]='kapitel-3/induktion/';
+
 const decode=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#x27;/g,"'").replace(/&amp;/g,'&');
 function normalize(s){return s.replace(/<math display="inline" data-del22e-inline="" aria-label="([^"]+)">[\s\S]*?<\/math>/g,(_,label)=>decode(label)).replace(/<mi mathvariant="normal">(sin|cos|tan|arcsin|arctan)<\/mi>/g,'<mi>$1</mi>');}
 for(const e of ledger){const t=after.review_groups[e.group].topics[e.i],o=before.review_groups[e.group].topics[e.i];if(e.kind==='body'){assert.equal(t.body,e.after);assert.equal(o.body,e.before);assert.equal(normalize(t.body),normalize(o.body),e.group+':'+e.i);t.body=o.body;}else{assert.equal(t.description_math,e.after);assert.equal(o.description,e.before);assert.equal(normalize(t.description_math),o.description);delete t.description_math;}}
