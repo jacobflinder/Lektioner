@@ -20,7 +20,7 @@ for(const [id,rows] of Object.entries(map)){
   assert.deepEqual(now.pages.slice(0,2),reviewed.pages,'Teacher-selected conventional-current method from PR571');
   assert.deepEqual(now.pages.slice(2),old.pages.slice(2),'Other 22 induction slides preserved');
   assert.equal(require('node:crypto').createHash('sha256').update(now.rest).digest('hex'),'fb989be7245071d2b2afd5a09a0a5ee03b07cb7a8ac75b195f38ac64006b39e5','Reviewed induction engine with classroom route');
- }else assert.equal(current.replace(tag,'').replace(id==='trig'?'<script defer src="vidareutveckling.js"></script>':'__not_a_source_tag__',''),before,'Existing lesson HTML unchanged except reviewed local support and launcher: '+file);
+ }else assert.equal(current.replace(tag,'').replace(['trig','area'].includes(id)?'<script defer src="vidareutveckling.js"></script>':'__not_a_source_tag__',''),before,'Existing lesson HTML unchanged except reviewed local support and launcher: '+file);
  count+=rows.length;
 }
 assert.equal(count,87);console.log('PASS 87 explicit mappings and source preservation checked, with two explicitly reviewed induction method corrections');
