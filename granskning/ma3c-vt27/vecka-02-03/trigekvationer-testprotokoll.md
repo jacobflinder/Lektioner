@@ -66,3 +66,7 @@ Layoutdiagnostik i Linux-WebKit isolerade det långa ledet på bild 5, v₂≈18
 ## Slutgranskning 2026-12-26
 
 Koordinatövningen använder nu cosinus −0,6 från elevfrågan. Jaflas figurer följer uppgiftens värde och referensvinkel. Riktade prov kontrollerar båda ekvationstyperna och exakta värden. Chromium och WebKit passerade vid 320, 390, 768, 1280 och 1920 px. Renderade bildöversikter granskades. Fysisk projektor och elevprövning saknas. Se MA3C-VT27-TRIG-003.
+
+## Publiceringsbevis 2026-12-26
+
+[PR 625](https://github.com/jacobflinder/Lektioner/pull/625) är sammanslagen. Slutlig huvudrevision för båda lektionerna är `0dc88c2b08266a36c195627fd00de28a1eee2965`. [Webblektionen](https://jacobflinder.github.io/Lektioner/mato1c/kapitel-4/trigonometriska-ekvationer/) svarade över HTTPS. HTML, vidareutvecklingsfil och Jaflas app/panel matchade granskad revision byte för byte. Navigation och Jaflas begreppslista provades i Chromium och WebKit. Koordinatvalet provades. PR-kontrollerna passerade 10 av 10. [Jafla publication sync](https://github.com/jacobflinder/Lektioner/actions/runs/51986037126) och [kontroll av publicerade Ma3c-sidor](https://github.com/jacobflinder/Lektioner/actions/runs/51986037194) passerade på huvudrevisionen. Ingen ny bok-, original-, elev-, projektor- eller AI-attest.

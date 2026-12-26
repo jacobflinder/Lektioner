@@ -1,6 +1,6 @@
 # Areasatsen VT27
 
-KONSTRUERAD – GRANSKNING ÅTERSTÅR. Ingen merge eller publicering.
+SLUTGRANSKAD – se verifierat publiceringsbevis nedan.
 
 Fredag 22 januari 2027. Arbetsgren `draft/ma3c-areasatsen-vt27`. Staplad på `draft/ma3c-trigekvationer-vt27`, PR 625, fjärrbas `42da4d166ec04b1f15e26daa84348c83ab0092d7`. Lokalt bascommit 1f5de9f7 har samma källträd. Beroendet är avsiktligt för att behålla det senaste Jaflastödet utan att publicera lektion fyra. Båda förblir utkast tills separat beslut finns.
 
@@ -54,3 +54,7 @@ Läraren har godkänt överföringen av de gemensamma registren inklusive befint
 ## Slutgranskning 2026-12-26
 
 Samtliga bildöversikter granskades i renderad mobil-, dator- och projektorbredd. Riktad matris passerade Chromium/WebKit vid 320, 390, 768, 1280 och 1920 px, inklusive öppnade lösningar. Höjd, yttre fotpunkt, tvåfallsgeometri, enheter och maxareabevis kontrollerades mot oberoende beräkningar. Fysisk projektor och elevprövning har inte genomförts.
+
+## Publiceringsbevis 2026-12-26
+
+[PR 626](https://github.com/jacobflinder/Lektioner/pull/626) är sammanslagen. Slutlig huvudrevision för båda lektionerna är `0dc88c2b08266a36c195627fd00de28a1eee2965`. [Webblektionen](https://jacobflinder.github.io/Lektioner/mato1c/kapitel-4/areasatsen/) svarade över HTTPS. HTML, vidareutvecklingsfil och Jaflas app/panel matchade granskad revision byte för byte. Navigation och Jaflas begreppslista provades i Chromium och WebKit. Reglaget provades vid 120° och gav rätt area. PR-kontrollerna passerade 12 av 12. [Jafla publication sync](https://github.com/jacobflinder/Lektioner/actions/runs/51986037126) och [kontroll av publicerade Ma3c-sidor](https://github.com/jacobflinder/Lektioner/actions/runs/51986037194) passerade på huvudrevisionen. Ingen ny bok-, original-, elev-, projektor- eller AI-attest.
