@@ -58,3 +58,5 @@ Vecka-3-integrationen passerade 87 bildkopplingar, åtta hjälplägen, återstä
 CI i Linux-WebKit rapporterade överskridande i det äldre jämförelsestödets långa areaformel vid 320 px, med högerkant cirka 364 px. Båda gamla fallens beräkning visas nu som en fullständig insättningsrad följd av en separat rad T≈18 cm². Värden, approximationstecken och metod bevaras. Den lokala macOS-matrisen ersätter inte detta Linux-omtest.
 
 Övningsbankens fulla check-browser.mjs passerade 144 kombinationer av ämnesmoment och bredder i vardera Chromium och WebKit. Rätta och felaktiga svar, fulla lösningssteg, diagnos, återgång till elevens svar och ny uppgift ingår. Lektionsmodulen laddas före Jaflas launcher så att begreppen är tillgängliga före panelens start.
+
+Figurernas standardmarginal har tagits bort i modellernas arbetslayout så att de använder hela den tillgängliga mobilbredden. Värdelegend och figurmarkeringar kontrolleras tillsammans. Detta ändrar varken geometri eller data.
