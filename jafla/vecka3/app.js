@@ -8,7 +8,9 @@ const seenPrompts=new Set();
 const addOption=(el,text,value)=>{const o=document.createElement('option');o.textContent=text;o.value=value;el.append(o)};
 V3.forEach(x=>addOption($('lesson'),x.course+' · '+x.title,x.id));
 const setFace=n=>{document.querySelector(".avatar").src="../avatar/pose-"+n+".jpg"};
-const encourage=()=>setFace(5);
+let effortIndex=0,effortInputAt=0;
+const effortWords=['Bra att du provar!','Kämpa på, vi tar nästa steg tillsammans!','Bra att du fortsätter undersöka!','Du får prova igen. Jag hjälper dig vidare!'];
+const encourage=()=>{if(lesson?.id!=='trig'){setFace(5);return}setFace([6,5,3,4][effortIndex%4]);let note=document.getElementById('effort-note');if(!note){note=document.createElement('p');note.id='effort-note';note.setAttribute('role','status');document.querySelector('.avatar').after(note)}note.textContent=effortWords[effortIndex++%4];if(embedded)parent.postMessage({type:'j15-effort'},location.origin)};
 const celebrate=()=>setFace(positiveFaces[positiveFaceIndex++%positiveFaces.length]);
 function begin(solo=false){
  setFace(2);
@@ -32,13 +34,14 @@ function begin(solo=false){
 }
 function changeLesson(initialTopic=0){lesson=V3.find(x=>x.id===$('lesson').value);$('title').textContent=lesson.title;$('summary').textContent=lesson.summary;$('source').href='../../'+lesson.path;$('topic').replaceChildren();lesson.topics.forEach((t,i)=>addOption($('topic'),t,i));topic=Number.isSafeInteger(initialTopic)&&initialTopic>=0&&initialTopic<lesson.topics.length?initialTopic:0;$('topic').value=String(topic);begin(embedded&&params.get('mode')==='test');history.replaceState(null,'','#'+lesson.id)}
 $('lesson').onchange=()=>changeLesson();$('topic').onchange=()=>{topic=Number($('topic').value);begin()};$('new').onclick=()=>begin();$('transfer').onclick=()=>begin(true);
-$('answer').oninput=()=>{if($('answer').value.trim())encourage();try{$('preview').innerHTML=engine.previewAnswer(q,$('answer').value)}catch{$('preview').textContent=$('answer').value?'Uttrycket är ännu inte fullständigt eller entydigt.':''}};
+$('answer').oninput=()=>{if($('answer').value.trim()&&Date.now()-effortInputAt>5000){effortInputAt=Date.now();encourage();}try{$('preview').innerHTML=engine.previewAnswer(q,$('answer').value)}catch{$('preview').textContent=$('answer').value?'Uttrycket är ännu inte fullständigt eller entydigt.':''}};
 $('cp-answer').oninput=()=>{if($('cp-answer').value.trim())encourage()};
 $('answer-form').onsubmit=e=>{e.preventDefault();let result;
  if(q.options){const selected=$('options').querySelector(':checked');if(!selected)return;result={status:Number(selected.value)===q.correct?'correct':'wrong',text:Number(selected.value)===q.correct?'Valet stämmer. Motivera varför.':'Valet stämmer inte. Jämför med definitionen eller undersök ett mellanled.'}}
  else result=engine.assess(q,$('answer').value);
- if(result.status==='correct')celebrate();else encourage();
- $('feedback').textContent=result.text+(result.status==='correct'?(independent&&!assisted&&repeated?' Rätt på en tidigare visad uppgift. Motivera metoden igen.':independent&&!assisted?' Du klarade just denna uppgift utan öppnad hjälp. Motivera nu metoden.':' Gör också en ny uppgift utan hjälp.'):'');
+ if(lesson.id==='trig')encourage();else if(result.status==='correct')celebrate();else encourage();
+ $('feedback').textContent=(lesson.id==='trig'?result.text.replace(/^Rätt!/, 'Svaret stämmer.'):result.text)+(result.status==='correct'?(independent&&!assisted&&repeated?' Rätt på en tidigare visad uppgift. Motivera metoden igen.':independent&&!assisted?' Du klarade just denna uppgift utan öppnad hjälp. Motivera nu metoden.':' Gör också en ny uppgift utan hjälp.'):'');
+ if(lesson.id==='trig')$('feedback').textContent=result.text.replace(/^Rätt!/, 'Svaret stämmer.');
  if(result.status==='unsupported')return;
  if(result.status==='correct')$('check').disabled=true;
  if(independent&&result.status!=='correct'){$('support').hidden=false;independent=false;assisted=true;$('mode').textContent='Eget försök genomfört. Du kan nu använda stöd. Den här uppgiften räknas därefter som övning med hjälp.'}

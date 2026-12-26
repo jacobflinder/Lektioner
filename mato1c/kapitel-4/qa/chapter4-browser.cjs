@@ -150,6 +150,8 @@ async function inspectLayout(page,id,width,i){
       assert.equal(await diagram.locator('.after-case').isVisible(),false,`${id}: geometrisvaret visas efter elevens försök`);checks++;
      }
      if(id==='triangle-exact'&&await button.isDisabled())await page.locator('[data-exact-attempt=correct]').click();
+     if(id==='trig-all-symmetries')await button.evaluate(e=>{for(let p=e.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true});
+     if(id==='sin-svar'&&await button.isDisabled())await page.getByRole('textbox',{name:'Mitt eget lösningsförsök'}).fill('Jag använder arcsin och spegling i y-axeln.');
      await button.click();
      if(diagram){
       assert(await diagram.locator('.after-case').isVisible(),`${id}: geometrisvaret visas med beräkningen`);checks++;
@@ -325,16 +327,18 @@ async function inspectLayout(page,id,width,i){
     for(const figure of await page.locator('.slide.active [data-symmetry]').all()){
      assert.equal(await figure.locator('svg circle').count(),3,'Statiska symmetrifigurer ska visa båda punkterna');checks++;
     }
-    for(const [slide,coordinate] of [['3','0,35'],['5','−0,6']]){
+    for(const slide of ['3','5']){
      await page.locator('#jump').selectOption(slide);
-     const figure=page.locator('.slide.active [data-equation-circle]');
-     assert.equal(await figure.count(),1);checks++;
-     assert.equal(await figure.locator('svg circle').count(),2,'Ekvationsfiguren ska börja med bara den första lösningspunkten');checks++;
-     await figure.locator('[data-circle-step="first"]').click();
-     assert.equal(await figure.locator('svg circle').count(),2);checks++;
-     await figure.locator('[data-circle-step="both"]').click();
-     assert.equal(await figure.locator('svg circle').count(),3);checks++;
-     assert((await figure.locator('svg').textContent()).includes(coordinate));checks++;
+     const model=page.locator('.slide.active .trig-support');
+     await model.getByRole('button',{name:'Börja om',exact:true}).click();
+     assert.equal(await model.locator('svg circle').count(),1,'Inga lösningspunkter före arcus');checks++;
+     const next=model.getByRole('button',{name:'Nästa lösningssteg'});
+     for(let step=1;step<=4;step++)await next.click();
+     assert.equal(await model.locator('svg circle').count(),3,'Båda lösningspunkterna visas efter speglingen');checks++;
+     const points=await model.locator('svg circle').evaluateAll(es=>es.slice(1).map(e=>[Number(e.getAttribute('cx')),Number(e.getAttribute('cy'))]));
+     assert.ok(Math.abs((slide==='3'?points[0][1]-points[1][1]:points[0][0]-points[1][0]))<1e-8,'Samma relevanta koordinat');checks++;
+     while(await next.isEnabled())await next.click();
+     assert(await model.locator('.answer').isVisible(),'Kumulativ lösning bevaras');checks++;
     }
     const optionalIndex=await page.locator('.slide[data-title="Extra: se vinkeln röra sig"]').evaluate(e=>[...document.querySelectorAll('.slide')].indexOf(e));
     await page.locator('#jump').selectOption(String(optionalIndex));

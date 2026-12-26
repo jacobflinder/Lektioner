@@ -13,7 +13,7 @@ const conceptCounts={
  'fy1/kapitel-4/newtons-andra-lag':7,
  'fy1/kapitel-9/stralning-moter-materia':12,
  'fy1/kapitel-9/straldoser':10,
- 'mato1c/kapitel-4/trigonometriska-ekvationer':8,
+ 'mato1c/kapitel-4/trigonometriska-ekvationer':18,
  'mato1c/kapitel-4/areasatsen':8,
  'ma5/kapitel-1/introduktion':6,
  'ma5/kapitel-1/ladprincipen':5,
