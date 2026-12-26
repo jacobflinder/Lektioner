@@ -87,14 +87,14 @@
     },
     "mato1c/kapitel-4/trigonometriska-ekvationer/index.html": {
       "kind": "content",
-      "sourceDigest": "7789d7e8e5d90568041aca19b995ecd7478c437a2e0dc45b4c4e6b9c1d1cb82b",
+      "sourceDigest": "50f51e70f03841b1fb648c110efb03b2d35a0c18e8a4757cfd5bb8e3f35abc3c",
       "cardIds": [
         "ma3c-trig-trigonometriska-ekvationer-method",
         "ma3c-trig-trigonometriska-ekvationer-quadrants",
         "ma3c-trig-trigonometriska-ekvationer-interval",
         "ma3c-trig-trigonometriska-ekvationer-book"
       ],
-      "note": "Metodtrogen vidareutveckling med synkroniserad cirkel, speglingar och tallinje. Ursprungliga MathML-led och samtliga exempel bevaras. Försök och frågor uppmuntras oavsett resultat. Ingen ny original-/bokattest eller AI-attest.",
+      "note": "Metodtrogen vidareutveckling med synkroniserad cirkel, speglingar och tallinje. Ursprungliga MathML-led och samtliga exempel bevaras. Försök och frågor uppmuntras oavsett resultat. Ingen ny original-/bokattest eller AI-attest. Slutgranskningen samordnar koordinatvalet med cosinus −0,6 och Jaflas figurer med vald uppgift och referensvinkel.",
       "coverage": "granskning/ma3c-vt27/vecka-02-03/trigekvationer-overlamning.md, bilder 1–11, metod, symmetrier, exakta värden, intervall och bokarbete. Fyra befintliga källkort granskade."
     },
     "mato1c/kapitel-4/areasatsen/index.html": {

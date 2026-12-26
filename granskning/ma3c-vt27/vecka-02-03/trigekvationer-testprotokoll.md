@@ -62,3 +62,7 @@ CI i Linux-WebKit upptäckte horisontell skroll på bild 5 vid 320 px trots pass
 Jaflas förenklade tallinje har fått samma koordinatskala för intervallmarkering, gränsetiketter och lösningspunkter. Regressionen undersöker figurens faktiska koordinater efter återställning och kräver att 390° är utanför färgfältet och 510° innanför.
 
 Layoutdiagnostik i Linux-WebKit isolerade det långa ledet på bild 5, v₂≈180°−33,37°=146,63°. Det nådde x=343 px i en 320 px-vy. Kedjan visas nu som två fullständiga MathML-rader, v₂≈180°−33,37° och v₂≈146,63°, med samma tal och metod. Tidigare rader och oavrundat arcusarbete bevaras. Detta är en dokumenterad formateringsändring i den renderade lösningen. Den ursprungliga HTML-källan finns kvar oförändrad.
+
+## Slutgranskning 2026-12-26
+
+Koordinatövningen använder nu cosinus −0,6 från elevfrågan. Jaflas figurer följer uppgiftens värde och referensvinkel. Riktade prov kontrollerar båda ekvationstyperna och exakta värden. Chromium och WebKit passerade vid 320, 390, 768, 1280 och 1920 px. Renderade bildöversikter granskades. Fysisk projektor och elevprövning saknas. Se MA3C-VT27-TRIG-003.

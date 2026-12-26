@@ -482,3 +482,10 @@ PR #623, första CI. Ett filglob i den nya arbetsgången startade öppengranskni
 - Upptäckt 2026-12-25. Prioritet P2. Jafla vecka 3, app.js, trig-grenen. Användarens förtydligande anger att försök, frågor och uthållighet ska uppmuntras.
 - Rättelse i trig-grenen. Samma glada miner och näven upp vid försök och hjälpval oavsett resultat. Matematisk återkoppling är saklig. Inga nya avatarbilder skapade. Sju befintliga miner återanvänds.
 - Status Åtgärdad. Riktat webbläsarprov och bredare vecka-3-regression dokumenteras i överlämningen. Inte publicerat.
+
+### MA3C-VT27-TRIG-003 – koordinatövning och Jaflas referensfigurer
+
+- Upptäckt vid slutgranskningen 2026-12-26. Prioritet P2. Bild 2 och Jaflas trigonometrifigurer.
+- Koordinatövningen visade sinus med 35° samtidigt som elevfrågan gällde cosinus −0,6. Jaflas referensfigur använde samma standardvärde även för andra uppgifter.
+- Rättelse. Bild 2 börjar med cosinus −0,6 och spegling i x-axeln efter elevens val. Byte till sinus visar sinus 0,35 och spegling i y-axeln. Jaflas figurer följer nu aktuellt värde, vald referensvinkel och speglingsaxel. Axellinjerna slutar före figurtexterna så att de inte korsar etiketterna.
+- Verifiering. Riktade prov kontrollerar koordinater, tecken och punkter för båda ekvationstyperna och exakta värden. Chromium och WebKit vid fem bredder passerade. Ursprunglig beräkningsordning och innehåll är bevarade.
