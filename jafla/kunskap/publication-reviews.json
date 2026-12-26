@@ -1931,6 +1931,11 @@
     }
   },
   "shared": {
+    "fy1/kapitel-9/qa/stralning-moter-materia-qa.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "ae9b8398dfbcdbdf46be0a4e8f1d608c25ec28ac0ee77ad23293fa49ab488f48",
+      "note": "Regressionstestet kontrollerar nu tjocklek, passerad och dämpad andel i tre MathML-block. Endast testet ändras. Elevmaterial och Jafla är oförändrade."
+    },
     "fy1/kapitel-2/qa/lesson-storheter-enheter.cjs": {
       "kind": "technical-only",
       "sourceDigest": "62932baa06644a07d2eb0094a0527cf8e4eb3b56c1dfb7b2aa692d6723ca55fb",
