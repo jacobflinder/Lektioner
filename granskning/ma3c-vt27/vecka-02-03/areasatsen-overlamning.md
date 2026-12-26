@@ -25,7 +25,7 @@ A avser svaga förkunskaper, B klassgenomgång, C fördjupning och D självstudi
 
 ## Modell och matematisk kontroll
 
-A=(0,0), B=(c,0), C=(b cos A,b sin A), b=6 och c=10. Höjden är b sin A. Footpunkten är (b cos A,0) och hamnar till vänster om A när vinkeln är trubbig. Hjälptriangeln är alltid rätvinklig vid fotpunkten. Range 15°–165° undviker degenererade trianglar.
+A=(0,0), B=(c,0), C=(b cos A,b sin A), b=6 och c=10. Höjden är b sin A. Fotpunkten är (b cos A,0) och hamnar till vänster om A när vinkeln är trubbig. Hjälptriangeln är alltid rätvinklig vid fotpunkten. Range 15°–165° undviker degenererade trianglar.
 
 30° ger 15 cm², 60° och 120° ger cirka 25,98 cm², 90° ger 30 cm², 150° ger 15 cm². Tvåfallsfiguren använder arcsin(0,6) och supplementet utan mellanavrundning. Då är h=3,6 cm och båda areorna 18 cm². Tredje sidan är cirka 6,32 cm respektive 15,23 cm. Samma skalenliga modell används i förklaringar och undersökningar.
 

@@ -52,3 +52,9 @@ Komplettering. Omtestet av kapitlet passerade 8 617 kontroller över nio lektion
 Riktat Jafla- och fokusprov passerade i Chromium och WebKit vid 390 px. Halveringens parallellogramfigur och isolering av sinus provades via begreppsval. Begreppsval bytte inte lektionsbild automatiskt. Felaktigt och korrekt eget svar fick samma ansträngningsinriktade uppmuntran och saklig matematisk återkoppling. Trigonometriska ekvationers 18 begrepp bevarades.
 
 Slutmatrisen för aktuell kod passerade 10/10 i Chromium/WebKit vid 320/390/768/1280/1920 px, inklusive alla öppnade lösningar och bevis. PhET-länken kontrollerades och omdirigerar till den aktuella [Trig Tour-sidan](https://phet.colorado.edu/en/simulations/trig-tour). Själva externa simuleringen har inte interaktionstestats i denna miljö.
+
+Vecka-3-integrationen passerade 87 bildkopplingar, åtta hjälplägen, återställning och skyddade slutbilder i Chromium och WebKit. Ändlägena 15° och 165° samt 90° inspekterades i 390 och 1920 px. Vinkelbeteckningen flyttades för att undvika kollision med b vid 15°. De två givna sidorna får nu egna markeringar och enheter använder explicita MathML-mellanrum.
+
+CI i Linux-WebKit rapporterade överskridande i det äldre jämförelsestödets långa areaformel vid 320 px, med högerkant cirka 364 px. Båda gamla fallens beräkning visas nu som en fullständig insättningsrad följd av en separat rad T≈18 cm². Värden, approximationstecken och metod bevaras. Den lokala macOS-matrisen ersätter inte detta Linux-omtest.
+
+Övningsbankens fulla check-browser.mjs passerade 144 kombinationer av ämnesmoment och bredder i vardera Chromium och WebKit. Rätta och felaktiga svar, fulla lösningssteg, diagnos, återgång till elevens svar och ny uppgift ingår. Lektionsmodulen laddas före Jaflas launcher så att begreppen är tillgängliga före panelens start.
