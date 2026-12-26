@@ -13,7 +13,7 @@ get('att-point').setAttribute('cx',gx(x));get('att-point').setAttribute('cy',gy(
 get('att-guides').setAttribute('d','M50 '+gy(x)+' H'+gx(x)+' V175');
 get('att-beam-result').style.display='';get('att-question').style.display='none';
 feedback.hidden=false;get('att-result').hidden=!reveal;button.setAttribute('aria-expanded',String(reveal));
-get('att-result').innerHTML=reveal?'Vid <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>'+x+'</mn><mspace width="0.2em"/><mi mathvariant="normal">mm</mi></math> passerar <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>'+(100*t).toFixed(1).replace('.',',')+'</mn><mo>%</mo></math> av primärstrålningen.':'';
+get('att-result').innerHTML=reveal?'Vid <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>'+x+'</mn><mspace width="0.2em"/><mi mathvariant="normal">mm</mi></math> passerar <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>'+(100*t).toFixed(1).replace('.',',')+'</mn><mo>%</mo></math> av primärstrålningen. Dämpad andel: <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>'+(100*(1-t)).toFixed(1).replace('.',',')+'</mn><mo>%</mo></math>.':'';
 button.textContent=reveal?'Dölj beräknat värde':'Visa beräknat värde';}
 input.addEventListener('input',()=>render(false));button.addEventListener('click',()=>render(get('att-result').hidden));
 slide.addEventListener('lesson:reset',()=>{input.value=10;render(false)});render(false);

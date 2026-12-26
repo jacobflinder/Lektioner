@@ -501,3 +501,15 @@ PR #623, första CI. Ett filglob i den nya arbetsgången startade öppengranskni
 - Koordinatövningen visade sinus med 35° samtidigt som elevfrågan gällde cosinus −0,6. Jaflas referensfigur använde samma standardvärde även för andra uppgifter.
 - Rättelse. Bild 2 börjar med cosinus −0,6 och spegling i x-axeln efter elevens val. Byte till sinus visar sinus 0,35 och spegling i y-axeln. Jaflas figurer följer nu aktuellt värde, vald referensvinkel och speglingsaxel. Axellinjerna slutar före figurtexterna så att de inte korsar etiketterna.
 - Verifiering. Riktade prov kontrollerar koordinater, tecken och punkter för båda ekvationstyperna och exakta värden. Chromium och WebKit vid fem bredder passerade. Ursprunglig beräkningsordning och innehåll är bevarade.
+
+## Fy1 vecka 2–3, didaktisk bearbetning 2026-12-26
+
+Bas: deb876e4730e5c14195c6fb5ecad05ed1f7464f8. Arbetsgren utan publicering. Alla nedanstående ändringar behöver bekräftas i renderad vy före stängning.
+
+- **FY1-V23-FIG-001**, P2, 9.4 bild 4 (`gemensamt/lektionsfigurer-vecka2.js`, inline Jafla). Verifierat: Na-22 i stödfiguren trots F-18 i genomgången. Åtgärdad: F-18 → O-18, positron och elektronneutrino, separata A/Z-kontroller. Numerisk och källkodskontroll PASS; browser återstår.
+- **FY1-V23-FIG-002**, P2, 9.4 bild 7. Verifierat: Am-241 i stödfiguren till Al-27-uppgiften. Åtgärdad: samma Al-27 + He-4 → P-30 + okänd partikel, ett steg för A och ett för Z. Test av steg PASS; browser återstår.
+- **FY1-V23-FIG-003**, P2, 9.4 bild 8. Fyra nukleoner illustrerade ett sammanhang som övergår till deuterium. Åtgärdad: en proton och en neutron både fria och bundna. Figuren byter inte partiklar. Källkod PASS; browser återstår.
+- **FY1-V23-GRAF-004**, P2, 9.5 bilder 4–5, 12. Verifierat: punktkoordinater avvek från exponentiell modell och korten hoppade över två halveringstider. Åtgärdad: exponentiellt beräknad kurva och kontrollpunkter, fjärdedelskort. Symbolbyten A/N och fysisk observation förtydligade. Kod och numerisk kontroll PASS; browser återstår.
+- **FY1-V23-KOPPLING-005**, P2, 9.6 bild 8. Modellåterkoppling visade andel passerad, inte dämpad. Åtgärdad: båda andelarna och tydlig separation av olika övningsvärden. Källkod/numerik PASS; browser återstår.
+- **FY1-V23-DOS-006**, P2, 9.7 bilder 5–8. Tre storheter med närliggande notation och två samma enheter; rubrik benämnde definitioner/vikter härledning. Åtgärdad: progressiv representation av D, H, ε och motivering, Eriklösning oförändrad. Källkod/numerik PASS; browser återstår.
+- **FY1-V23-QA-007**, P2. Lokalt Chromium saknar binär; WebKit saknas. Browser och visuell före/efter-inspektion ej genomförda. Appens lokala URL kunde inte nås i molnwebbläsaren. Utreds via PR-QA. Ingen färdig-/publiceringsattest.

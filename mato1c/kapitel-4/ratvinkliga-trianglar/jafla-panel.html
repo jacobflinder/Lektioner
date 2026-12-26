@@ -1612,21 +1612,28 @@ window.Ma3cTriangleSupport={figureFor:conceptFigure};
   function balance(n,mode){
     if(mode==='mass'){
       let b=text(85,30,'Fria nukleoner')+text(255,30,'Bunden kärna');
-      [[60,70],[110,70],[60,114],[110,114]].forEach(([x,y],i)=>{b+=dot(x,y,15,i<2?blue:orange)+text(x,y+5,i<2?'p':'n','#fff')});
-      [[243,80],[265,80],[243,102],[265,102]].forEach(([x,y],i)=>{b+=dot(x,y,12,i<2?blue:orange)+text(x,y+5,i<2?'p':'n','#fff')});
+      [[60,92],[110,92]].forEach(([x,y],i)=>{b+=dot(x,y,15,i===0?blue:orange)+text(x,y+5,i===0?'p':'n','#fff')});
+      [[243,92],[265,92]].forEach(([x,y],i)=>{b+=dot(x,y,15,i===0?blue:orange)+text(x,y+5,i===0?'p':'n','#fff')});
       if(n)b+=text(170,94,'→',green)+text(170,165,'m(fria) > m(kärna)');
       if(n>=2)b+=text(170,193,'Δm = m(fria) − m(kärna)')+text(170,220,'E = Δm · c²');
-      return svg('Samma fyra nukleoner fria och bundna',240,b);
+      return svg('Deuterium: samma proton och neutron fria och bundna',240,b);
     }
     let b=text(170,24,'A uppe · Z nere');
     const isBeta=mode==='beta',isPlus=mode==='plus',isGamma=mode==='gamma',isAtom=mode==='atom';
     if(isAtom){let a=text(170,30,'Helium-4');[[150,80],[190,80],[150,120],[190,120]].forEach(([x,y],i)=>{a+=dot(x,y,18,i<2?blue:orange)+text(x,y+5,i<2?'p':'n','#fff')});if(n)a+=text(170,169,'Z = 2 protoner');if(n>=2)a+=text(170,198,'A = 4 nukleoner');return svg('Heliumkärna med två protoner och två neutroner',220,a)}
     if(isGamma){let a=line(50,58,140,58,green,4)+line(50,170,140,170,green,4)+text(95,42,'Exciterat')+text(95,192,'Grundtillstånd');if(n)a+=line(94,58,94,165,orange,3)+text(109,117,'↓')+text(232,108,'γ');if(n>=2)a+=text(238,144,'A och Z bevaras');return svg('Kärnans övergång mellan två energinivåer',220,a)}
-    const a=isBeta?'14':isPlus?'22':'241',z=isBeta?'6':isPlus?'11':'95';
+    const a=isBeta?'14':isPlus?'18':'241',z=isBeta?'6':isPlus?'9':'95';
     const nuclide=(x,A,Z,symbol)=>text(x-15,70,A)+text(x-15,99,Z)+text(x+14,88,symbol);
-    b+=nuclide(63,a,z,isBeta?'C':isPlus?'Na':'Am')+text(140,89,'→');
-    if(n>=1)b+=nuclide(199,isBeta?'14':isPlus?'22':'237',isBeta?'7':isPlus?'10':'93',isBeta?'N':isPlus?'Ne':'Np')+text(249,89,'+')+nuclide(298,isBeta||isPlus?'0':'4',isBeta?'−1':isPlus?'+1':'2',isBeta?'e⁻':isPlus?'e⁺':'He');
-    if(n>=2)b+=text(170,154,isBeta?'14 = 14 + 0':isPlus?'22 = 22 + 0':'241 = 237 + 4')+text(170,181,isBeta?'6 = 7 − 1':isPlus?'11 = 10 + 1':'95 = 93 + 2')+(isBeta?text(170,209,'Även en antineutrino avges'):isPlus?text(170,209,'Även en neutrino avges'):'');
+    if(mode==='aluminium'){
+      b+=nuclide(42,'27','13','Al')+text(82,88,'+')+nuclide(120,'4','2','He')+text(166,88,'→')+nuclide(218,'30','15','P')+text(259,88,'+')+nuclide(301,n>=2?'1':'A',n>=2?'0':'Z',n>=2?'n':'?');
+      if(n>=1)b+=text(170,145,'27 + 4 = 30 + A  ⇒  A = 1');
+      if(n>=2)b+=text(170,179,'13 + 2 = 15 + Z  ⇒  Z = 0')+text(170,208,'En neutron');
+      return svg('Kontroll av masstal och laddning i aluminiumuppgiften',230,b);
+    }
+    b+=nuclide(63,a,z,isBeta?'C':isPlus?'F':'Am')+text(140,89,'→');
+    if(n>=1)b+=nuclide(199,isBeta?'14':isPlus?'18':'237',isBeta?'7':isPlus?'8':'93',isBeta?'N':isPlus?'O':'Np')+text(249,89,'+')+nuclide(298,isBeta||isPlus?'0':'4',isBeta?'−1':isPlus?'+1':'2',isBeta?'e⁻':isPlus?'e⁺':'He');
+    if(n>=1&&(isBeta||isPlus))b+=text(170,119,isBeta?'+ ν̄ₑ':'+ νₑ');
+    if(n>=2)b+=text(170,154,isBeta?'14 = 14 + 0 + 0':isPlus?'18 = 18 + 0 + 0':'241 = 237 + 4')+text(170,181,isBeta?'6 = 7 − 1 + 0':isPlus?'9 = 8 + 1 + 0':'95 = 93 + 2')+(isBeta?text(170,209,'+ elektronantineutrino (ν̄ₑ)'):isPlus?text(170,209,'+ elektronneutrino (νₑ)'):'');
     return svg('Bevarande av masstal och laddning vid sönderfall',230,b);
   }
   const specs={
@@ -1636,7 +1643,7 @@ window.Ma3cTriangleSupport={figureFor:conceptFigure};
       [4,'Betasönderfall','β⁻',['beta','betaminus'],'Vid beta minus omvandlas en neutron till en proton, en elektron och en antineutrino. A bevaras och Z ökar med ett.','Vad händer med Z vid beta plus?',balance,'beta'],
       [4,'Beta plus','β⁺',['betaplus','positron'],'En proton omvandlas till en neutron, en positron och en neutrino. A bevaras och Z minskar med ett.','Vad händer med Z vid beta minus?',balance,'plus'],
       [5,'Gammasönderfall','γ',['gammastrålning'],'Kärnan övergår till en lägre energinivå och avger en foton. A och Z är oförändrade.','Vad avgör energin hos fotonen?',balance,'gamma'],
-      [7,'Reaktionsformel','',['laddning','bevarande'],'Kontrollera summan av masstalen och summan av laddningstalen på vardera sida.','Hur förändras Z om en alfapartikel avges?',balance,'alpha'],
+      [7,'Reaktionsformel','',['laddning','bevarande'],'Kontrollera summan av masstalen och summan av laddningstalen på vardera sida.','Vilken partikel har A = 1 och Z = 0?',balance,'aluminium'],
       [8,'Massdefekt','Δm',['massa','bindningsenergi'],'De fria nukleonernas sammanlagda massa överstiger den bundna kärnans massa. Skillnaden motsvarar bindningsenergin enligt E = Δm c².','Vad händer med energin om massdefekten fördubblas?',balance,'mass']
     ],
     decay:[
@@ -1678,7 +1685,7 @@ window.Ma3cTriangleSupport={figureFor:conceptFigure};
     f.innerHTML=s[6](step,s[7]);return f;
   }
   const prompts={
-    nuclear:{1:'Vad anger A och Z i helium-4?',3:'Hur förändras A och Z?',4:'Vad händer med A och Z när en neutron blir en proton?',5:'Vad ändras när kärnan avger en gammafoton?',7:'Kontrollera båda sidor av reaktionen.',8:'Vilken massa är större, de fria nukleonernas eller kärnans?'},
+    nuclear:{1:'Vad anger A och Z i helium-4?',3:'Hur förändras A och Z?',4:'Vad händer med A och Z när en neutron blir en proton?',5:'Vad ändras när kärnan avger en gammafoton?',7:'Vilket A och Z måste den okända partikeln ha?',8:'Vilken massa är större, de fria nukleonernas eller kärnans?'},
     decay:{4:'Förutsäg andelen som återstår efter en, två och tre halveringstider.',5:'Hur ändras aktiviteten efter en halveringstid?',6:'Är minskningen lika stor i varje intervall?',7:'Hur hänger halveringstid och kurvans form ihop?',10:'Hur stor andel kol-14 finns kvar efter två halveringstider?'},
     triangle:{2:'Vilka sidor byter namn när du byter vinkel?',3:'Vilka två sidor ingår i varje kvot?',7:'Hur bestämmer du vinkeln när du känner kateterna?'},
     exact:{2:'Bestäm diagonalen med Pythagoras.',3:'Vilka sidor bildar sinus och cosinus?',4:'Bestäm höjden i den liksidiga triangeln.',5:'Läs de exakta kvoterna från samma triangel.',6:'Vilka kateter ska du dividera?'},
@@ -1710,6 +1717,7 @@ window.Ma3cTriangleSupport={figureFor:conceptFigure};
         let message=stage===0?'Förutsäg innan du går vidare.':'Följ markeringen. Förklara vad som har ändrats.';
         if(kind==='decay'&&stage>0)message=['','Hälften återstår.','Hälften av en halv är en fjärdedel.','Hälften av en fjärdedel är en åttondel.'][stage];
         if(kind==='triangle'&&stage===1)message='Orange markerar motstående katet och blått närliggande katet. Hypotenusan är grön.';
+        if(kind==='nuclear'&&number==='7'&&stage===1)message='Masstalet är nu känt. Bestäm laddningstalet innan nästa steg.';
         if(kind==='nuclear'&&number==='4'&&stage===1)message='Jämför laddningstalen på var sida om pilen. Hur stor är summan till höger?';
         if(stage===maxStep)message=kind==='decay'?message+' '+current[4]:current[4];
         caption.textContent=message;
