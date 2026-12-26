@@ -59,3 +59,7 @@ Lokalt `node .github/qa/fy1-v2-v3-didaktik.cjs` PASS. 48 slides, 280 minuter, gi
 Fysik: Δm=0,00238758 u, E≈2,22 MeV; N=2 400→300; A=50 Bq; dämpning 46,7 %, passerar 53,3 %; Erik E=0,273 J; organexempel 0,05 mSv. Allt i den riktade kontrollen.
 
 **Publicering spärrad tills** verklig browser-QA och före/efter-inspektion, original-/bokkontroll och sampubliceringskontroll är genomförda. Ingen ändring på huvudgrenen. Återställ vid behov enbart arbetsgrenen eller återställ berörd commit; skriv aldrig över huvudgrenen.
+
+## Versionsöverlämning för QA
+
+Innehållscommit `2519e0cb51b7f06d60153fffac6651744d82aa5d`. Historiska fokus-/härledningstester jämför fortfarande oförändrade delar mot sina tidigare baser. Avsiktligt ändrade källor/bilder är separat låsta mot just denna innehållscommit för teknisk regression, utan ny lärarattest. Den riktade PR-matrisen kör Chromium/WebKit vid 390, 768, 1280 och 1920 px, inklusive modellkontroller och skärmbilder. Resultaten måste inspekteras innan färdigbesked.

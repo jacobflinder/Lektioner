@@ -26,7 +26,10 @@
     "jaflaAdditions": [
       "<link rel=\"stylesheet\" href=\"jafla.css\">",
       "<script src=\"jafla.js\" defer></script>\n"
-    ]
+    ],
+    "didacticSources": {
+      "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js": "2519e0cb51b7f06d60153fffac6651744d82aa5d"
+    }
   },
   {
     "model": "elektromagnetisk-stralning",
@@ -116,7 +119,10 @@
       "<link rel=\"stylesheet\" href=\"jafla.css\">",
       "<script src=\"jafla.js\"></script>\n",
       "<script defer src=\"../../../gemensamt/lektionsfigurer-vecka2.js\" data-week2-kind=\"nuclear\"></script>\n"
-    ]
+    ],
+    "didacticSources": {
+      "fy1/kapitel-9/karnreaktioner/lektionsstandard.js": "2519e0cb51b7f06d60153fffac6651744d82aa5d"
+    }
   },
   {
     "model": "medicinska-metoder",
@@ -204,7 +210,11 @@
     },
     "jaflaAdditions": [
       "<script defer src=\"../../../jafla/vecka3/launcher.js\" data-jafla15-vecka3></script>"
-    ]
+    ],
+    "didacticSources": {
+      "fy1/kapitel-9/straldoser/straldoser.js": "2519e0cb51b7f06d60153fffac6651744d82aa5d",
+      "fy1/kapitel-9/straldoser/straldoser.css": "2519e0cb51b7f06d60153fffac6651744d82aa5d"
+    }
   },
   {
     "model": "stralning-moter-materia",
@@ -228,6 +238,10 @@
     },
     "jaflaAdditions": [
       "<script defer src=\"../../../jafla/vecka3/launcher.js\" data-jafla15-vecka3></script>"
-    ]
+    ],
+    "didacticSources": {
+      "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js": "2519e0cb51b7f06d60153fffac6651744d82aa5d",
+      "fy1/kapitel-9/stralning-moter-materia/attenuation-model.js": "2519e0cb51b7f06d60153fffac6651744d82aa5d"
+    }
   }
 ]
