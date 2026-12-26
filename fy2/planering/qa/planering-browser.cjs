@@ -187,8 +187,11 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
   const linkPage=await browser.newPage();
   const routes=new Set(data.weeks.flatMap(w=>w.items.flatMap(i=>(i.links||[]).map(l=>l[1]))));
   for(const href of routes){
+   // A continuation link must be tested as a fresh document, not a same-page hash change.
+   if(href.includes('#'))await linkPage.goto('about:blank');
    const response=await linkPage.goto(base+'/fy2/'+href);
-   assert.equal(response.status(),200,'Linked lesson missing: '+href);
+   assert.equal(response?.status(),200,'Linked lesson missing: '+href);
+   if(href==='kapitel-3/induktion/#fortsattning')assert.match(await linkPage.locator('.slide.active h1').innerText(),/Induktionsströmmen/);
   }
   await linkPage.close();
   console.log('Fy2 planering: four viewports, 40 weeks, 11 controls and '+routes.size+' real lesson routes passed');
