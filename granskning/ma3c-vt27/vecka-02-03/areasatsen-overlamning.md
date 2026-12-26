@@ -49,4 +49,8 @@ Se areasatsen-testprotokoll.md. Läs av CI på exakt PR-revision. Oberoende slut
 
 ## GitHub-överföring
 
-Automatisk godkännandegranskning stoppade uppladdningen av hela den befintliga gemensamma felloggen. Ett samlat godkännande för areasatsens avgränsade ändringar har efterfrågats. De sex lokalt färdiga registerfilerna granskning/FELLOGG.md, granskning/fokuslage-register.md, jafla/kunskap/catalog.json, knowledge.json, publication-reviews.json och jafla/vecka3/sources.json undantas från första GitHub-överföringen i väntan på besked. Utkastet är därför ofullständigt för Jaflas kunskapssynk. För inte vidare någon gammal attest. När godkännandet finns ska dessa filer överföras från det lokala ändringspaketet, därefter körs källsynk och CI på samma revision. Ingen merge eller publicering.
+Läraren har godkänt överföringen av de gemensamma registren inklusive befintlig historik från andra kurser. Endast ändringar för dessa två Ma3c-lektioner ingår. PR [625](https://github.com/jacobflinder/Lektioner/pull/625) innehåller trigonometrilektionen och PR [626](https://github.com/jacobflinder/Lektioner/pull/626) bygger vidare med areasatsen. Kontrollera CI på respektive slutrevision före sammanslagning och verifiera de publicerade adresserna efteråt.
+
+## Slutgranskning 2026-12-26
+
+Samtliga bildöversikter granskades i renderad mobil-, dator- och projektorbredd. Riktad matris passerade Chromium/WebKit vid 320, 390, 768, 1280 och 1920 px, inklusive öppnade lösningar. Höjd, yttre fotpunkt, tvåfallsgeometri, enheter och maxareabevis kontrollerades mot oberoende beräkningar. Fysisk projektor och elevprövning har inte genomförts.

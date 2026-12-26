@@ -482,3 +482,22 @@ PR #623, första CI. Ett filglob i den nya arbetsgången startade öppengranskni
 - Upptäckt 2026-12-25. Prioritet P2. Jafla vecka 3, app.js, trig-grenen. Användarens förtydligande anger att försök, frågor och uthållighet ska uppmuntras.
 - Rättelse i trig-grenen. Samma glada miner och näven upp vid försök och hjälpval oavsett resultat. Matematisk återkoppling är saklig. Inga nya avatarbilder skapade. Sju befintliga miner återanvänds.
 - Status Åtgärdad. Riktat webbläsarprov och bredare vecka-3-regression dokumenteras i överlämningen. Inte publicerat.
+
+### MA3C-VT27-AREA-001 – höjd, mellanled och jämförelse behövde utvecklas
+- Upptäckt 2026-12-25 på basen för PR 625, 42da4d16. Prioritet P2. Areasatsen, bilder 1–7 och 9.
+- Befintlig webblektion saknade styrbar fastsidig triangel och gemensam höjdjämförelse. Inverslösningen hoppade över likvärdiga operationer i båda leden. Vinklarna 37°/143° saknade tydlig avrundningsmarkering i de äldre skisserna.
+- Rättelse på arbetsgrenen. Konstruktion av höjd, fullständiga mellanled, lagerstyrd geometri, exakt arcsin(0,6) utan mellanavrundning, överlagring och enhetscirkelkoppling. Äldre skisser bevaras under tydligt märkt stöd för avrundade vinklar.
+- Linux-WebKit 320 px rapporterade senare överskridande i de äldre jämförelseskissernas areaformel. Båda fallen har delats i en insättningsrad och en separat svarsrad med oförändrade värden och metod. Linux-omtest krävs.
+- Visuell inspektion visade för små figurer och överlappande etiketter. Dynamisk viewBox, enklare figurmarkeringar och läsbar värdelegend införda. Lokal matris Chromium/WebKit passerar fem bredder, inklusive öppnade lösningar. Status Åtgärdad, CI och oberoende slutgranskning återstår. Ingen publicering.
+
+### MA3C-VT27-AREA-002 – antal värdesiffror i trubbigt exempel
+- Upptäckt 2026-12-25. Prioritet P2. Bild 5, sidorna 5,0 cm och 11,0 cm, vinkel 120°. Befintlig återkoppling angav 23,8 cm² trots två värdesiffror i kortaste sidans mätetal.
+- Rättelse. Det befintliga värdet bevaras som mellanvärde. Slutligt svar 24 cm² med två värdesiffror och en förklaring har lagts till. Exempel, givna värden och metod bevaras.
+- Status Åtgärdad och lokalt renderad. Ingen ny original-/bokattest. Källkort och granskning uppdateras i samma ändringspaket.
+
+### MA3C-VT27-TRIG-003 – koordinatövning och Jaflas referensfigurer
+
+- Upptäckt vid slutgranskningen 2026-12-26. Prioritet P2. Bild 2 och Jaflas trigonometrifigurer.
+- Koordinatövningen visade sinus med 35° samtidigt som elevfrågan gällde cosinus −0,6. Jaflas referensfigur använde samma standardvärde även för andra uppgifter.
+- Rättelse. Bild 2 börjar med cosinus −0,6 och spegling i x-axeln efter elevens val. Byte till sinus visar sinus 0,35 och spegling i y-axeln. Jaflas figurer följer nu aktuellt värde, vald referensvinkel och speglingsaxel. Axellinjerna slutar före figurtexterna så att de inte korsar etiketterna.
+- Verifiering. Riktade prov kontrollerar koordinater, tecken och punkter för båda ekvationstyperna och exakta värden. Chromium och WebKit vid fem bredder passerade. Ursprunglig beräkningsordning och innehåll är bevarade.

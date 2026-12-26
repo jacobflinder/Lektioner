@@ -19,8 +19,8 @@
     },
     {
       "path": "mato1c/kapitel-4/areasatsen/index.html",
-      "blob": "a6b215b2ac23237a866f3cc001bd74a30495ac5b",
-      "status": "Webbversion läst. Original-PDF/film inte nygranskade."
+      "blob": "60bc45501e9dc812fbbd2c78b5db061dcc5e6cbc",
+      "status": "Areasatsen VT27. Befintlig webblektion och lektionsuppdrag granskade enligt reservregeln. Ingen ny bok- eller originalattest."
     },
     {
       "path": "fy2/kapitel-3/induktion/index.html",
@@ -44,8 +44,13 @@
     },
     {
       "path": "mato1c/kapitel-4/trigonometriska-ekvationer/vidareutveckling.js",
-      "blob": "70f11e8087533b115cdb0dc6837ace0bb9418817",
+      "blob": "83075424dddaaf124ac63ebef546d72d80e71c87",
       "status": "Geometri, steg, tallinje och begrepp för lektion fyra. Se överlämningen."
+    },
+    {
+      "path": "mato1c/kapitel-4/areasatsen/vidareutveckling.js",
+      "blob": "eae2e024a9cb83f1588b7b46026d50a7bd29bf67",
+      "status": "Geometri, bevis, lager och begrepp för areasatsen VT27."
     }
   ]
 }

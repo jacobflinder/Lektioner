@@ -9,16 +9,16 @@ function button(label,action){const b=el('button');b.type='button';b.className='
 function svg(){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 420 410');s.setAttribute('role','img');s.setAttribute('aria-label','Enhetscirkel med koordinater, vinkel och spegling');s.classList.add('trig-figure');return s}
 function add(s,tag,a,text){const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);if(text)e.textContent=text;s.append(e);return e}
 function circle(s,angles=[],kind='',value=0,axis=false){s.replaceChildren();const X=210,Y=205,R=135;
-add(s,'circle',{cx:X,cy:Y,r:R,fill:'#f7fbfe',stroke:'#24516a','stroke-width':2});add(s,'path',{d:'M40 205H385M210 35V370',stroke:'#8499a5',fill:'none'});add(s,'text',{x:388,y:211},'x');add(s,'text',{x:220,y:40},'y');
-if(kind)add(s,'line',kind==='sin'?{x1:55,x2:365,y1:Y-R*value,y2:Y-R*value,stroke:'#b26716','stroke-width':3}:{x1:X+R*value,x2:X+R*value,y1:50,y2:360,stroke:'#175d8a','stroke-width':3});
-if(axis)add(s,'line',kind==='sin'?{x1:X,x2:X,y1:45,y2:365,stroke:'#9a3270','stroke-width':4,'stroke-dasharray':'7 5'}:{x1:45,x2:375,y1:Y,y2:Y,stroke:'#9a3270','stroke-width':4,'stroke-dasharray':'7 5'});
+add(s,'circle',{cx:X,cy:Y,r:R,fill:'#f7fbfe',stroke:'#24516a','stroke-width':2});add(s,'path',{d:'M40 205H385M210 35V345',stroke:'#8499a5',fill:'none'});add(s,'text',{x:388,y:211},'x');add(s,'text',{x:220,y:40},'y');
+if(kind)add(s,'line',kind==='sin'?{x1:55,x2:365,y1:Y-R*value,y2:Y-R*value,stroke:'#b26716','stroke-width':3}:{x1:X+R*value,x2:X+R*value,y1:50,y2:345,stroke:'#175d8a','stroke-width':3});
+if(axis)add(s,'line',kind==='sin'?{x1:X,x2:X,y1:45,y2:345,stroke:'#9a3270','stroke-width':4,'stroke-dasharray':'7 5'}:{x1:45,x2:375,y1:Y,y2:Y,stroke:'#9a3270','stroke-width':4,'stroke-dasharray':'7 5'});
 angles.forEach((a,i)=>{const x=X+R*Math.cos(a*Math.PI/180),y=Y-R*Math.sin(a*Math.PI/180),color=i?'#b26716':'#175d8a';add(s,'path',{d:`M${X} ${Y}L${x} ${y}`,stroke:color,'stroke-width':3});add(s,'path',{d:`M${x} ${Y}V${y}H${X}`,stroke:color,'stroke-dasharray':'5 5',fill:'none'});add(s,'circle',{cx:x,cy:y,r:6,fill:color});add(s,'text',{x:55,y:385-i*26},(i?'Speglad punkt':'Första punkt')+' '+fmt(a)+'°');});return s;}
 function support(slide,title){const box=el('section','<h2>'+title+'</h2>','trig-support');slide.append(box);return box}
 function proof(box,text){const d=el('details','<summary>Bevis</summary><p>'+text+'</p>');d.dataset.reasoning='proof';d.id='trig-proof-'+document.querySelectorAll('[data-reasoning="proof"]').length;box.append(d)}
 // Koordinatval före spegling. Den äldre jämförelsen finns kvar som valbart stöd.
 const oldGrid=slides[1].querySelector('.grid'),legacy=el('details','<summary>Jämför båda speglingarna</summary>');oldGrid.before(legacy);legacy.append(oldGrid);
-const compare=support(slides[1],'Välj koordinaten före speglingen'),select=el('select','<option value="sin">Sinusekvation</option><option value="cos">Cosinusekvation</option>');select.setAttribute('aria-label','Välj ekvationstyp');const cs=svg(),feedback=el('p','','trig-status');feedback.setAttribute('aria-live','polite');let chosen=false;
-const redraw=()=>circle(cs,chosen?[35,select.value==='sin'?145:-35]:[35],select.value,select.value==='sin'?Math.sin(35*Math.PI/180):Math.cos(35*Math.PI/180),chosen);
+const compare=support(slides[1],'Välj koordinaten före speglingen'),select=el('select','<option value="sin">Sinusekvation</option><option value="cos">Cosinusekvation</option>');select.setAttribute('aria-label','Välj ekvationstyp');select.value='cos';const cs=svg(),feedback=el('p','','trig-status');feedback.setAttribute('aria-live','polite');let chosen=false;
+const redraw=()=>{const sin=select.value==='sin',value=sin ? .35 : -.6,first=(sin?Math.asin(value):Math.acos(value))*180/Math.PI;circle(cs,chosen?[first,sin?180-first:-first]:[],select.value,value,chosen)};
 compare.append(select,el('p','Vilken koordinat ska vara oförändrad?'),button('x-koordinaten',()=>choose('cos')),button('y-koordinaten',()=>choose('sin')),feedback,cs);function choose(k){chosen=k===select.value;feedback.textContent=chosen?'Koordinaten är oförändrad. Den streckade lila linjen är speglingsaxeln.':'Pröva att läsa sinus som höjd och cosinus som läge längs x-axeln.';redraw()}select.onchange=()=>{chosen=false;feedback.textContent='Välj koordinat innan speglingen visas.';redraw()};redraw();proof(compare,'Spegling i y-axeln ändrar x till −x och behåller y. Därför har punkterna samma sinus. Spegling i x-axeln behåller x och ändrar y till −y. Därför har punkterna samma cosinus. Radien och avstånden till axeln bevaras vid spegling.');
 // Samma beräkningsled som tidigare, nu kumulativt synkroniserade med cirkeln.
 for(const [index,kind,value]of [[3,'sin',.35],[4,'sin',.55],[5,'cos',-.6]]){
@@ -69,5 +69,30 @@ const priorConcepts=[
  ];
 for(const c of priorConcepts){if(c.term==='Arcusoperation'){concepts[0].aliases.push(c.term,...c.aliases);concepts[0].symbol=c.symbol;}else concepts.push(c);}
 window.TrigSupport={circle,svg,concepts};
-window.jaflaFigure=(slide,term)=>{const box=document.createElement('figure'),fig=svg();if(slide===9){const source=line.cloneNode(true);box.append(source);if(!shown){source.replaceChildren();source.setAttribute('viewBox','0 0 420 150');add(source,'rect',{x:25+400*370/1300,y:25,width:500*370/1300,height:60,fill:'#e5f4e9'});add(source,'path',{d:'M30 65H390',stroke:'#18384a'});add(source,'text',{x:25+400*370/1300,y:115,'text-anchor':'middle'},'400°');add(source,'text',{x:25+900*370/1300,y:115,'text-anchor':'middle'},'900°');for(const [base,y,color]of [[30,40,'#175d8a'],[150,75,'#b26716']])for(let n=0;n<=3;n++){const val=base+360*n,x=25+val*370/1300,inside=val>=400&&val<=900;add(source,'circle',{cx:x,cy:y,r:5,fill:color,opacity:inside?1:.35});add(source,'text',{x,y:y-10,'text-anchor':'middle',opacity:inside?1:.5},val+'°');}}}else{const cos=slide===6;circle(fig,cos?[Math.acos(-.6)*180/Math.PI,-Math.acos(-.6)*180/Math.PI]:[Math.asin(.35)*180/Math.PI,180-Math.asin(.35)*180/Math.PI],cos?'cos':'sin',cos?-.6:.35,true);box.append(fig);}box.append(el('figcaption',slide===9?'Intervallet och båda lösningsserierna. Öppna tallinjen i lektionen för att undersöka varven.':'Sinus behåller höjden vid spegling i y-axeln. Cosinus behåller x vid spegling i x-axeln.'));return box;};
+window.jaflaFigure=(slide,term)=>{const box=document.createElement('figure'),fig=svg();if(slide===9){const source=line.cloneNode(true);box.append(source);if(!shown){source.replaceChildren();source.setAttribute('viewBox','0 0 420 150');add(source,'rect',{x:25+400*370/1300,y:25,width:500*370/1300,height:60,fill:'#e5f4e9'});add(source,'path',{d:'M30 65H390',stroke:'#18384a'});add(source,'text',{x:25+400*370/1300,y:115,'text-anchor':'middle'},'400°');add(source,'text',{x:25+900*370/1300,y:115,'text-anchor':'middle'},'900°');for(const [base,y,color]of [[30,40,'#175d8a'],[150,75,'#b26716']])for(let n=0;n<=3;n++){const val=base+360*n,x=25+val*370/1300,inside=val>=400&&val<=900;add(source,'circle',{cx:x,cy:y,r:5,fill:color,opacity:inside?1:.35});add(source,'text',{x,y:y-10,'text-anchor':'middle',opacity:inside?1:.5},val+'°');}}}else{
+ const sin35=Math.asin(.35)*180/Math.PI,sin55=Math.asin(.55)*180/Math.PI,cos60=Math.acos(-.6)*180/Math.PI;
+ let angles,kind,value,caption;
+ if(slide===8){
+  const selection=Number(ev.value),a=Math.abs(selection),reference=a===150?30:60;
+  angles=[reference,a];kind=selection===300?'cos':'sin';value=kind==='cos'?Math.cos(a*Math.PI/180):Math.sin(a*Math.PI/180);
+  caption='Referensvinkeln och vinkeln i den valda uppgiften. Läs x för cosinus och y för sinus.';
+ }else if(slide===7){
+  const a=Number(angle.value),k=Number(point.value),b=[a,180-a,180+a,360-a][k];
+  angles=[a,b];kind='';value=0;caption='Referensvinkeln och den valda punkten. Jämför deras x- och y-koordinater.';
+ }else if(slide===2&&select.value==='sin'){
+  const a=Math.asin(.35)*180/Math.PI;angles=[a,180-a];kind='sin';value=.35;caption='Sinus 0,35 ger två punkter med samma y-koordinat. Speglingen sker i y-axeln.';
+ }else if(slide===6||slide===2||(slide===3&&/cosinus/i.test(term))){
+  angles=[cos60,-cos60];kind='cos';value=-.6;caption='Cosinus −0,6 ger två punkter med samma x-koordinat. Speglingen sker i x-axeln.';
+ }else{
+  const a=slide===5?sin55:slide===4?sin35:slide===1?Math.asin(.4)*180/Math.PI:35;
+  angles=[a,180-a];kind='sin';value=Math.sin(a*Math.PI/180);caption='Sinus ger höjden y. Spegling i y-axeln bevarar höjden.';
+ }
+ if(slide===8){
+  circle(fig,angles);
+  const vertical=angles[1]===150;
+  add(fig,'line',vertical?{x1:210,x2:210,y1:45,y2:345,stroke:'#9a3270','stroke-width':4,'stroke-dasharray':'7 5'}:{x1:45,x2:375,y1:205,y2:205,stroke:'#9a3270','stroke-width':4,'stroke-dasharray':'7 5'});
+ }else circle(fig,angles,kind,value,true);
+ box.append(fig,el('figcaption',caption));return box;
+}
+box.append(el('figcaption','Intervallet och båda lösningsserierna. Öppna tallinjen i lektionen för att undersöka varven.'));return box;};
 })();

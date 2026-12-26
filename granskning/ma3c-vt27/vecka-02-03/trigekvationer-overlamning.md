@@ -43,3 +43,7 @@ Se trigekvationer-testprotokoll.md. Separat oberoende slutgranskning återstår.
 [Utkast-PR 625](https://github.com/jacobflinder/Lektioner/pull/625), arbetsgren draft/ma3c-trigekvationer-vt27. Automatisk godkännandegranskning stoppade först uppladdningen av hela den befintliga gemensamma felloggen. Jacob godkände därefter uttryckligen lektion fyras ändringar av granskning/FELLOGG.md och jafla/kunskap/{knowledge,publication-reviews}.json med övrigt innehåll bevarat. Dessa ingår nu i samma ändringspaket. Lokal källsynk passerade utan nya AI-godkännanden. Läs av CI på den senaste kompletta PR-revisionen. Ingen merge eller publicering.
 
 De åtta äldre begreppens namn och alias bevaras. Arcusoperation slås ihop med Arcus, med samtliga äldre alias kvar. Totalt 18 unika begrepp ger både befintligt stöd och de elva nya frågeområdena. Sammanslagen lista samt intervall- och cosinusfigurer provade i Chromium och WebKit.
+
+## Slutgranskning 2026-12-26
+
+Koordinatövningen samordnades med frågans cosinus −0,6. Vid byte till sinus visas 0,35. Jaflas figurer följer vald uppgift och referensvinkel, inklusive rätt speglingsaxel. Se MA3C-VT27-TRIG-003 och testprotokollet. Renderade översikter granskades för samtliga bilder på mobil, dator och projektorbredd. Riktad matris passerade Chromium/WebKit vid 320, 390, 768, 1280 och 1920 px. Fysisk projektor och elevprövning har inte genomförts.

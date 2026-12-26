@@ -365,3 +365,7 @@ Gren `draft/ma3c-enhetscirkeln-vt27`, bas 4d7188dd. Stegvis huvudfigur och lager
 ### Ma3c VT27 – slutgranskning vecka 2, 2026-12-25
 
 [Exakta trigonometriska värden](../mato1c/kapitel-4/exakta-trigonometriska-varden/index.html) och [Enhetscirkeln](../mato1c/kapitel-4/enhetscirkeln/index.html) har granskats mot befintlig källa. Fokusläge är frivilligt och behåller kumulativa beräkningsled. Vinkelval, geometriska förklaringar och Jaflas stöd har kontrollerats. Publicering begärd. Se respektive överlämning för källluckor och testprotokoll.
+
+### Ma3c VT27 – Areasatsen, konstruktionsgren
+
+Pedagogisk vidareutveckling för 22 januari 2027 på `draft/ma3c-areasatsen-vt27`, byggd ovanpå den opublicerade grenen för PR 625. Gemensam fokusmotor behålls. Höjd-, vinkel- och beräkningslager styrs av eleven och läraren. Alla svar visas efter avsiktlig handling. Lokal Chromium/WebKit-matris vid 320/390/768/1280/1920 px är redovisad i [överlämningen](ma3c-vt27/vecka-02-03/areasatsen-overlamning.md). KONSTRUERAD – GRANSKNING ÅTERSTÅR. Ingen historisk liveattest ändrad. Ingen publicering.

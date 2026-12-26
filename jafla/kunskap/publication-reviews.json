@@ -87,26 +87,28 @@
     },
     "mato1c/kapitel-4/trigonometriska-ekvationer/index.html": {
       "kind": "content",
-      "sourceDigest": "7789d7e8e5d90568041aca19b995ecd7478c437a2e0dc45b4c4e6b9c1d1cb82b",
+      "sourceDigest": "63526020c48dd148a9d3093943f37b8588421de32bccede6915eb526078c770a",
       "cardIds": [
         "ma3c-trig-trigonometriska-ekvationer-method",
         "ma3c-trig-trigonometriska-ekvationer-quadrants",
         "ma3c-trig-trigonometriska-ekvationer-interval",
         "ma3c-trig-trigonometriska-ekvationer-book"
       ],
-      "note": "Metodtrogen vidareutveckling med synkroniserad cirkel, speglingar och tallinje. Ursprungliga MathML-led och samtliga exempel bevaras. Försök och frågor uppmuntras oavsett resultat. Ingen ny original-/bokattest eller AI-attest.",
+      "note": "Metodtrogen vidareutveckling med synkroniserad cirkel, speglingar och tallinje. Ursprungliga MathML-led och samtliga exempel bevaras. Försök och frågor uppmuntras oavsett resultat. Ingen ny original-/bokattest eller AI-attest. Slutgranskningen samordnar koordinatvalet med cosinus −0,6 och Jaflas figurer med vald uppgift och referensvinkel.",
       "coverage": "granskning/ma3c-vt27/vecka-02-03/trigekvationer-overlamning.md, bilder 1–11, metod, symmetrier, exakta värden, intervall och bokarbete. Fyra befintliga källkort granskade."
     },
     "mato1c/kapitel-4/areasatsen/index.html": {
-      "kind": "technical-only",
-      "sourceDigest": "07c4755392c87f341f0565155a3aeeed752f048ca201683d1dbafbb8590cd008",
+      "kind": "content",
+      "sourceDigest": "6aa32549aed525bd8f1eda346666afd5ba89855493458104490aa950d48ef0b0",
       "cardIds": [
-        "ma3c-trig-areasatsen-proof",
         "ma3c-trig-areasatsen-area",
+        "ma3c-trig-areasatsen-book",
         "ma3c-trig-areasatsen-inverse",
-        "ma3c-trig-areasatsen-book"
+        "ma3c-trig-areasatsen-proof",
+        "ma3c-vt27-areasatsen-maximum"
       ],
-      "note": "Jafla vecka 3 tillagd som lokal deterministisk hjälp under lektionen. check-source.cjs verifierar bevarat lektionsinnehåll, figurer, motor och aktiviteter mot 9b5e92c. 87 bildkopplingar i support-map.json. Inga nya AI-godkännanden. Se jafla/vecka3/PROTOKOLL.md och PUBLICERINGSGRANSKNING.md."
+      "note": "Metodtrogen vidareutveckling från vanlig triangelarea via höjd med sinus. Ursprungliga exempel och värden bevaras, med full inversalgebra och exakt tvåfallsgeometri. Mellanvärdet 23,8 kompletteras med 24 cm² vid två värdesiffror. Ingen ny original-/bokattest eller AI-attest.",
+      "coverage": "granskning/ma3c-vt27/vecka-02-03/areasatsen-overlamning.md. Bilder 1–10, höjd, substitution, trubbig vinkel, två exakta former, inversberäkning, största area och bokarbete. Fyra äldre kort och ett nytt maxareakort granskade."
     },
     "fy2/kapitel-3/jordens-magnetfalt/index.html": {
       "kind": "technical-only",
@@ -2306,8 +2308,8 @@
     },
     "jafla/tests/local-guide-smoke.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "819e335f43594d3765d0c3017e7e0ae4fbf207edaf0bf5e4a04eb9ed7a68445f",
-      "note": "Befintligt tvärkursprov för begrepp, sökning, figurer och navigation. Den granskade trigonometrilektionens förväntade begreppsantal är 18, med övriga provfall bevarade. Endast testkod, ingen ändring av elevinnehåll."
+      "sourceDigest": "90828c06e03c99988dd3d17522b79b6f085e44932eb548d7a65302a4fa8fc74a",
+      "note": "Befintlig regression bevarad. Areasatsens vinkelval görs före lösning, och äldre tvåfallsskisser öppnas via sitt jämförelsestöd. Begreppslistan för areasatsen omfattar 20 bevarade och nytillagda begrepp. Endast testkod, ingen ämnespåverkan på andra lektioner."
     },
     "jafla/vecka4/launcher.js": {
       "kind": "content",
@@ -2864,8 +2866,8 @@
     },
     "mato1c/kapitel-4/qa/chapter4-browser.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "b7107a6bd155124129a182e534135a593b826fcc2c95088c9325e0f4f8e517eb",
-      "note": "Kapiteltestet kontrollerar nu den samordnade trigonometriska huvudmodellen efter koordinatval, spegling och kumulativa steg. Båda punkternas gemensamma koordinat kontrolleras numeriskt. Testkod utan ämnespåverkan på övriga lektioner."
+      "sourceDigest": "f5aca13f50ebd1cab7554d7088d52f71bcc68b41d7a645479f4ea995e6139497",
+      "note": "Befintlig regression bevarad. Areasatsens vinkelval görs före lösning, och äldre tvåfallsskisser öppnas via sitt jämförelsestöd. Begreppslistan för areasatsen omfattar 20 bevarade och nytillagda begrepp. Endast testkod, ingen ämnespåverkan på andra lektioner."
     },
     "jafla/vecka4/check-spring-live-source.mjs": {
       "kind": "technical-only",
@@ -2949,19 +2951,21 @@
     },
     "jafla/vecka3/app.js": {
       "kind": "content",
-      "sourceDigest": "26a8f718a934379d6e92c9acbc919c347a16341ac59ce363ff90a9c4c868ded0",
+      "sourceDigest": "6fc882b22dd578189a514550be451e89e1622cd63649c275358017138d7e027c",
       "affectedLessons": [
-        "mato1c/kapitel-4/trigonometriska-ekvationer/index.html"
+        "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
+        "mato1c/kapitel-4/areasatsen/index.html"
       ],
-      "note": "Avgränsad trig-gren för lektionsbegrepp och uppmuntran av ansträngning. Gemensam svarsmotor och övriga kursers uppgifter bevaras. Regresseras via befintliga vecka-3-prov."
+      "note": "Avgränsad area-gren återanvänder ansträngningsbaserad uppmuntran och lokala begrepp. Trig-grenens beteende och övriga kurser bevaras. Befintlig svarsmotor, övningsbank och facit är oförändrade. Båda berörda lektionerna versionsbinds."
     },
     "jafla/vecka3/panel.js": {
       "kind": "content",
-      "sourceDigest": "14a077be4a2db2556c08eae8e30b0f02601f7f80c568300ce2213faef3f15ca9",
+      "sourceDigest": "c9de7700bb85981cac4c7dc2de0d28b6c3fcef1523fad86078fb90458780aec5",
       "affectedLessons": [
-        "mato1c/kapitel-4/trigonometriska-ekvationer/index.html"
+        "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
+        "mato1c/kapitel-4/areasatsen/index.html"
       ],
-      "note": "Avgränsad trig-gren för lektionsbegrepp och uppmuntran av ansträngning. Gemensam svarsmotor och övriga kursers uppgifter bevaras. Regresseras via befintliga vecka-3-prov."
+      "note": "Avgränsad area-gren återanvänder ansträngningsbaserad uppmuntran och lokala begrepp. Trig-grenens beteende och övriga kurser bevaras. Befintlig svarsmotor, övningsbank och facit är oförändrade. Båda berörda lektionerna versionsbinds."
     }
   },
   "exclusions": {
