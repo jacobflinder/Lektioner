@@ -46,4 +46,4 @@ De åtta äldre begreppens namn och alias bevaras. Arcusoperation slås ihop med
 
 ## Slutgranskning 2026-12-26
 
-Koordinatövningen använder nu cosinus −0,6 från elevfrågan. Jaflas figurer följer uppgiftens värde och referensvinkel. Riktade prov kontrollerar båda ekvationstyperna och exakta värden. Chromium och WebKit passerade vid 320, 390, 768, 1280 och 1920 px. Renderade bildöversikter granskades. Fysisk projektor och elevprövning saknas. Se MA3C-VT27-TRIG-003.
+Koordinatövningen samordnades med frågans cosinus −0,6. Vid byte till sinus visas 0,35. Jaflas figurer följer vald uppgift och referensvinkel, inklusive rätt speglingsaxel. Se MA3C-VT27-TRIG-003 och testprotokollet. Renderade översikter granskades för samtliga bilder på mobil, dator och projektorbredd. Riktad matris passerade Chromium/WebKit vid 320, 390, 768, 1280 och 1920 px. Fysisk projektor och elevprövning har inte genomförts.

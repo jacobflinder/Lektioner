@@ -12814,11 +12814,11 @@
         "vinkel"
       ],
       "path": "mato1c/kapitel-4/areasatsen/index.html",
-      "blob": "6afda66f9d3bd022c1ab3b24c3ddefb08f3cf08a",
+      "blob": "60bc45501e9dc812fbbd2c78b5db061dcc5e6cbc",
       "location": "Vi känner två sidor och vinkeln",
       "url": "mato1c/kapitel-4/areasatsen/",
       "body": "T=ab sin C/2. Likbent triangel med sidor 12 m och C=110°: T=12·12·sin 110°/2≈68 m². Gradläge, areaenhet.",
-      "review": "source-reviewed pilot; teacher approval pending",
+      "review": "VT27 source reviewed against existing lesson and task; no new textbook or original attestation; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
         "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mfrac><mrow><mi>a</mi><mi>b</mi><mspace width=\"0.16em\"/><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>C</mi></mrow><mn>2</mn></mfrac></mrow></math>",
@@ -12836,11 +12836,11 @@
         "areasatsen"
       ],
       "path": "mato1c/kapitel-4/areasatsen/index.html",
-      "blob": "6afda66f9d3bd022c1ab3b24c3ddefb08f3cf08a",
+      "blob": "60bc45501e9dc812fbbd2c78b5db061dcc5e6cbc",
       "location": "Areasatsen – s. 233",
       "url": "mato1c/kapitel-4/areasatsen/",
       "body": "S.233. Nivå 1 4303–4307, nivå 2 4308–4311, nivå 3 4312–4313. Samtliga uppgifter och deluppgifter på minst två hela nivåer. Socrative enligt källan, utan frågor/svar.",
-      "review": "source-reviewed pilot; teacher approval pending",
+      "review": "VT27 source reviewed against existing lesson and task; no new textbook or original attestation; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
     {
@@ -12856,11 +12856,11 @@
         "area"
       ],
       "path": "mato1c/kapitel-4/areasatsen/index.html",
-      "blob": "6afda66f9d3bd022c1ab3b24c3ddefb08f3cf08a",
+      "blob": "60bc45501e9dc812fbbd2c78b5db061dcc5e6cbc",
       "location": "Arean är känd – bestäm vinkeln",
       "url": "mato1c/kapitel-4/areasatsen/",
       "body": "Areasatsen för de sidor b,c som möts vid A: T=bc sin A/2 ⇒ sin A=2T/(bc). Källans T=18 cm², sidor 6 och 10 cm ger sin A=0,6, A₁≈36,87°, A₂=180°−A₁≈143,13°. Båda ger samma area.",
-      "review": "source-reviewed pilot; teacher approval pending",
+      "review": "VT27 source reviewed against existing lesson and task; no new textbook or original attestation; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
         "<math display=\"block\"><mrow><mn>18</mn><mo>=</mo><mfrac><mrow><mn>6</mn><mo>·</mo><mn>10</mn><mo>·</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>A</mi></mrow><mn>2</mn></mfrac></mrow></math>",
@@ -12879,11 +12879,11 @@
         "areasatsen"
       ],
       "path": "mato1c/kapitel-4/areasatsen/index.html",
-      "blob": "6afda66f9d3bd022c1ab3b24c3ddefb08f3cf08a",
+      "blob": "60bc45501e9dc812fbbd2c78b5db061dcc5e6cbc",
       "location": "Areasatsen",
       "url": "mato1c/kapitel-4/areasatsen/",
       "body": "T=ch/2. h=b sin A=a sin B. Sätt in: T=cb sin A/2=ca sin B/2=ab sin C/2. Vinkeln ligger mellan sidorna. Vid trubbig A används supplementvinkeln: sin(180°−A)=sin A, samma höjd.",
-      "review": "source-reviewed pilot; teacher approval pending",
+      "review": "VT27 source reviewed against existing lesson and task; no new textbook or original attestation; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
         "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mfrac><mrow><mi>c</mi><mo>·</mo><mi>h</mi></mrow><mn>2</mn></mfrac></mrow></math>",
@@ -17533,6 +17533,26 @@
       "body": "För spetsig vinkel v: sin v=cos(90°−v), eftersom samma katet är motstående till v och närliggande till den andra spetsiga vinkeln; hypotenusan är gemensam. Detta är ett geometriskt bevis med vinkelsumman, inte numerisk kontroll. Likformighetsreglaget förkortar samma positiva skalfaktor i båda leden av kvoten. Arcusmodellen håller hypotenusan 10 och ändrar vinkeln 10–80 grader med synkron geometri, kvot och omvänd operation. BCD-vyerna flyttar inga punkter; stora ACB och mindre ACD isoleras före vinkelskillnaden vid C.",
       "review": "Omgranskat mot befintlig metod 2026-12-25; utkast, oberoende slutgranskning och lärarbeslut återstår. Original och aktuell bok saknas lokalt.",
       "scope": "Lektionsspecifikt metodstöd från arbetsutkast; inga bedömningsfacit eller bokuppgifter kopieras."
+    },
+    {
+      "id": "ma3c-vt27-areasatsen-maximum",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Största möjliga area med två fasta sidor",
+      "keywords": [
+        "areasatsen",
+        "maximal area",
+        "största area",
+        "sinus",
+        "90 grader"
+      ],
+      "path": "mato1c/kapitel-4/areasatsen/vidareutveckling.js",
+      "blob": "eae2e024a9cb83f1588b7b46026d50a7bd29bf67",
+      "location": "Frivilligt maxareabevis med samma metod.",
+      "url": "mato1c/kapitel-4/areasatsen/",
+      "body": "Separat undersökning med b=6 cm och c=10 cm. Höjden h=b sin A ger T=bc sin A/2=30 sin A. Enhetscirkelns y-koordinat sin A är högst 1. Därför är T högst 30 cm². Likhet gäller vid A=90°, då höjden är 6 cm. Detta är ett bevis för övre gränsen, inte enbart ett numeriskt reglageförsök.",
+      "review": "VT27 method-consistent extension reviewed; teacher approval pending",
+      "scope": "Lärarens undervisning och granskad metodtrogen vidareutveckling; inget provfacit eller bokbank"
     }
   ],
   "coverage": {
@@ -24611,7 +24631,7 @@
       },
       {
         "path": "mato1c/kapitel-4/areasatsen/index.html",
-        "blob": "6afda66f9d3bd022c1ab3b24c3ddefb08f3cf08a",
+        "blob": "60bc45501e9dc812fbbd2c78b5db061dcc5e6cbc",
         "locations": [
           {
             "title": "Areasatsen",

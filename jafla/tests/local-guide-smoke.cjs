@@ -14,7 +14,7 @@ const conceptCounts={
  'fy1/kapitel-9/stralning-moter-materia':12,
  'fy1/kapitel-9/straldoser':10,
  'mato1c/kapitel-4/trigonometriska-ekvationer':18,
- 'mato1c/kapitel-4/areasatsen':8,
+ 'mato1c/kapitel-4/areasatsen':20,
  'ma5/kapitel-1/introduktion':6,
  'ma5/kapitel-1/ladprincipen':5,
  'ma5/kapitel-1/multiplikations-och-additionsprincipen':6

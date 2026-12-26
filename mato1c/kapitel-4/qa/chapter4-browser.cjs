@@ -151,6 +151,7 @@ async function inspectLayout(page,id,width,i){
      }
      if(id==='triangle-exact'&&await button.isDisabled())await page.locator('[data-exact-attempt=correct]').click();
      if(id==='trig-all-symmetries')await button.evaluate(e=>{for(let p=e.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true});
+     if(['area-worked','area-trubbig'].includes(id)&&await button.isDisabled())await page.locator('.slide.active').getByRole('button',{name:id==='area-worked'?'C':'A',exact:true}).click();
      if(id==='sin-svar'&&await button.isDisabled())await page.getByRole('textbox',{name:'Mitt eget lösningsförsök'}).fill('Jag använder arcsin och spegling i y-axeln.');
      await button.click();
      if(diagram){
@@ -353,6 +354,7 @@ async function inspectLayout(page,id,width,i){
     await page.locator('#jump').selectOption('6');
     if(!(await page.locator('#area-two-triangles').isVisible()))await page.locator('[data-reveal="area-two-triangles"]').click();
     const cases=page.locator('.slide.active [data-case-choices]');
+    await cases.evaluate(e=>{for(let p=e.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true});
     await cases.locator('[data-case-select="obtuse"]').click();
     assert(await cases.locator('[data-case-panel="obtuse"]').isVisible());checks++;
     assert.equal(await cases.locator('[data-case-figure="obtuse"].is-selected').count(),1);checks++;
