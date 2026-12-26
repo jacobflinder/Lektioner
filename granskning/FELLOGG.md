@@ -513,3 +513,8 @@ Bas: deb876e4730e5c14195c6fb5ecad05ed1f7464f8. Arbetsgren utan publicering. Alla
 - **FY1-V23-KOPPLING-005**, P2, 9.6 bild 8. Modellåterkoppling visade andel passerad, inte dämpad. Åtgärdad: båda andelarna och tydlig separation av olika övningsvärden. Källkod/numerik PASS; browser återstår.
 - **FY1-V23-DOS-006**, P2, 9.7 bilder 5–8. Tre storheter med närliggande notation och två samma enheter; rubrik benämnde definitioner/vikter härledning. Åtgärdad: progressiv representation av D, H, ε och motivering, Eriklösning oförändrad. Källkod/numerik PASS; browser återstår.
 - **FY1-V23-QA-007**, P2. Lokalt Chromium saknar binär; WebKit saknas. Browser och visuell före/efter-inspektion ej genomförda. Appens lokala URL kunde inte nås i molnwebbläsaren. Utreds via PR-QA. Ingen färdig-/publiceringsattest.
+
+### FY2-IND-V23-20261226 · P2 · Åtgärdad, kontroll återstår
+- 2026-12-26, Fy2 induktion, bas 0d967a0. Vecka 2 och 3 hade samma ingång; veckokollens notation blandade U och tidigare ε. Tydligare elevstyrd förklaring av Lenz-riktningar, momentan spänning och de två stavmodellerna behövdes.
+- Åtgärd: fortsättningslänk, återkallning och mindmap, klickbara härledningar, riktningstest och grafkoppling i fordjupning-v23.js. Sammanfattningen och fem kunskapskort synkade. Se induktion/KALLKARTA.md.
+- Lokal browserstart blockerad av saknad Chromium-binär. CI och original-/bokslutkontroll återstår; ingen publicering.

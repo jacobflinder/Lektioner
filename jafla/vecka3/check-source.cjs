@@ -12,6 +12,9 @@ for(const [id,rows] of Object.entries(map)){
  if(id==='induktion'){
   const extract=s=>{const start=s.indexOf('const pages=')+12;let end=start,depth=0,quoted=false,escaped=false;for(;end<s.length;end++){const c=s[end];if(quoted){if(escaped)escaped=false;else if(c==='\\')escaped=true;else if(c==='"')quoted=false}else if(c==='"')quoted=true;else if(c==='[')depth++;else if(c===']'&&!--depth){end++;break}}return {pages:JSON.parse(s.slice(start,end)),rest:s.slice(0,start)+s.slice(end)}};
   let merged=current.replace(tag,'');
+  const extra='<script src="fordjupning-v23.js" defer></script>';
+  assert.equal(merged.split(extra).length,2,'Reviewed additive v2–v3 support');
+  merged=merged.replace(extra,'');
   for(const local of ["<link rel=\"stylesheet\" href=\"jafla.css\">","<script src=\"jafla.js\" defer></script>\n"]){
    assert.equal(merged.split(local).length,2,'Exact additional local practice asset');
    merged=merged.replace(local,'');

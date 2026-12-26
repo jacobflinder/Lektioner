@@ -23,3 +23,27 @@ Grund för ändringen är lärarens godkända förbättringsplan och den publice
 | 13 / 21 | Förutsäg tecken. Lutningarna 10, 0 och −15 mWb/s ger −2, 0 och +3 V vid 200 varv. | Flödesgraf. Jämför branthet och ändra varvtalet. |
 
 K01–02, K10–11. Tidigare dokumenterad webbaslinje och samma aktiviteter. Original och individuell bokkoppling fortsatt ej kontrollerade. K03–09. Se tabell, handregel och tidigare härledningar. Klassrum 1–2, 5, 8, 12 och 14 behåller uppgifter och mål. K12–16. Jämförelsefigurer, grafintervall och steg enligt tabellen. K17. Inga nya tidsstyrda förlopp. K18–22. Befintligt fokusläge bevarat. Riktade Chromium-prov i 390, 768, 1280 och 1440 px, 24 bevarade sidobjekt enligt check-source.cjs. Utvalda skärmbilder inspekterade. Full manuell omgranskning av alla visningslägen återstår. Längre moment kräver vertikal rullning. K23–26. Jaflas fem kort och täckning granskade mot webbversionen. Se FY2-003-IND-FIG, induktion-figurer.cjs och Lunas överlämning. Inget nytt lärargodkännande.
+
+## Vecka 2–3 · arbetsutkast 2026-12-26
+
+Källor: 270112 Induktion.pdf (24 sidor, Library, senaste uppladdningen 11 november), 251112 Induktion på två sätt Na23.pdf (1 sida, Library) samt publicerad webbaslinje 0d967a0. Båda PDF:ernas hela extraherade text är genomläst. Figurerna i original-PDF:erna och originalfilmerna är ännu inte visuellt verifierade. 251112 anger läxan 358–366 och s. 173–182 utom 180 för fortsättningen, samt svets, PhET, Lenzhopp, rör, mindmap, räknestuga och kommande superdemo. 270112 anger 171–182 för hela området, spänningssymbolen U, samma läxa och fallande magnet genom spole som förberedelse. Båda läsanvisningarna bevaras med sin omfattning; uppgiftsinnehållet i boken är inte tillgängligt för individuell målattest.
+
+| Originalbild | Webbmotsvarighet och kontroll |
+|---|---|
+| 1–2 | Elektron, lärarens handregel, kraft nedåt; befintlig successiv uppbyggnad kvar |
+| 3–4 | Mål, energifråga och svets; återkoppling till demonstrationen vid bild 18, verklig utrustning måste bekräftas |
+| 5–7 | Stav, polaritet, motriktade krafter, jämvikt och befintlig härledning kvar |
+| 8–9 | 20 cm, 3,0 m/s, 0,40 T, 0,24 V, övre änden positiv; oförändrat |
+| 10–11 | PhET, förutsägelse, observation, magnetens rörelse; bevarat |
+| 12 | Normalkomponent, flöde, vinkel och enheter; utökad klickbar härledning och 60° |
+| 13–15 | Stav, area, flöde och Faraday; jämför kraftjämvikt och flödesändring i två fullständiga kedjor; lägg till återkallning och mindmap |
+| 16 | Lenz, motverkande förändring, bromskraft och energi; fyra fältriktningsfall och konstant flöde, lärarstyrda steg |
+| 17–18 | Ringen och röret; befintliga demonstrationer och stegfigurer bevarade; energiåterkoppling |
+| 19–20 | 300 varv, 12 till 45 mWb, 1,7 s; −5,8 V; oförändrad lösning |
+| 21–22 | −2, 0, +3 V; befintliga sammanhörande figurer, ny hitta-felet-fråga |
+| 23 | Tangent, momentan spänning; synkroniserad spänningsgraf och härledning |
+| 24 | Exit, arbete, nästa demo; direktval för egen repetition |
+
+Fortsättningslänken öppnar bild 16 i samma sammanhängande lektion. Gränsen efter bild 15 är didaktiskt föreslagen utifrån rubriken vecka 2 och bevarar alla 24 kontexter. Inget skyddat bedömningsinnehåll infört. Veckokoll 3 innehåller sju självbärande repetitionsområden med samma U-notation, kompletterad handregel, alla demonstrationer och induktionsström vid ökande/minskande/konstant flöde. Jaflas förkunskapsstöd för stav, flöde, Lenz, induktionslag och lutning har konkretiserats; avatar, övningar, bildanknytning, lokala frågor och skyddad slutkontroll bevaras.
+
+Statisk kontroll: 87 källkopplingar, 112 numeriska/vinkelkontroller, katalog, kunskapssökning och publiceringspolicy passerade lokalt. Lokalt Chromium saknar binär; verklig Chromium/WebKit-matris måste köras på PR:n och visuellt granskas. Nytt riktat prov induktion-v23.cjs i befintligt CI. K01–K26 och J15: källkarta, fysikmodeller, metod och matematik granskade mot text och källkod, renderad kontroll och full Jafla-funktionsgranskning ej slutattesterade. Bokuppgifter per mål, demonstrationsutrustning, originalfigurer/film och lektionsgräns behöver slutgranskas före merge. Ingen publicering eller ny lärarattest.
