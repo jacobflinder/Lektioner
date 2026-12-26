@@ -1,6 +1,6 @@
 # Areasatsen – kontrollprotokoll VT27
 
-Bas PR 625, 42da4d16. Konstruktionsfas, inte publicerad.
+Konstruktionsbas PR 625, 42da4d16. Publiceringsbevis finns sist i protokollet.
 
 ## Utförda kontroller
 
@@ -60,3 +60,7 @@ CI i Linux-WebKit rapporterade överskridande i det äldre jämförelsestödets 
 Övningsbankens fulla check-browser.mjs passerade 144 kombinationer av ämnesmoment och bredder i vardera Chromium och WebKit. Rätta och felaktiga svar, fulla lösningssteg, diagnos, återgång till elevens svar och ny uppgift ingår. Lektionsmodulen laddas före Jaflas launcher så att begreppen är tillgängliga före panelens start.
 
 Figurernas standardmarginal har tagits bort i modellernas arbetslayout så att de använder hela den tillgängliga mobilbredden. Värdelegend och figurmarkeringar kontrolleras tillsammans. Detta ändrar varken geometri eller data.
+
+## Publiceringsbevis 2026-12-26
+
+[PR 626](https://github.com/jacobflinder/Lektioner/pull/626) är sammanslagen. Slutlig huvudrevision för båda lektionerna är `0dc88c2b08266a36c195627fd00de28a1eee2965`. [Webblektionen](https://jacobflinder.github.io/Lektioner/mato1c/kapitel-4/areasatsen/) svarade över HTTPS. HTML, vidareutvecklingsfil och Jaflas app/panel matchade granskad revision byte för byte. Navigation och Jaflas begreppslista provades i Chromium och WebKit. Reglaget provades vid 120° och gav rätt area. PR-kontrollerna passerade 12 av 12. [Jafla publication sync](https://github.com/jacobflinder/Lektioner/actions/runs/51986037126) och [kontroll av publicerade Ma3c-sidor](https://github.com/jacobflinder/Lektioner/actions/runs/51986037194) passerade på huvudrevisionen. Ingen ny bok-, original-, elev-, projektor- eller AI-attest.

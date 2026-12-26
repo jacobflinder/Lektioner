@@ -1,6 +1,6 @@
 # Trigonometriska ekvationer VT27
 
-KONSTRUERAD – GRANSKNING ÅTERSTÅR. Ingen merge eller publicering.
+SLUTGRANSKAD – se verifierat publiceringsbevis nedan.
 
 Tisdag 19 januari 2027. Arbetsgren `draft/ma3c-trigekvationer-vt27`. Bas motsvarar main `8492e8588426484863ea65fe886d8a38429b87cf`. Grundinstruktionen, lektionsuppdrag 4, AGENTS, K01–K26, figurkraven, Jaflakraven och tidigare överlämningar har lästs. Bok och originalfilm saknas lokalt. Befintlig tidigare granskad webblektion används enligt reservregeln. Inga nya bok-, original-, elev-, projektor- eller AI-attester. Planeringens datum behålls. Enhetscirkelns tidigare tidsförslag har inte genomförts.
 
@@ -47,3 +47,7 @@ De åtta äldre begreppens namn och alias bevaras. Arcusoperation slås ihop med
 ## Slutgranskning 2026-12-26
 
 Koordinatövningen samordnades med frågans cosinus −0,6. Vid byte till sinus visas 0,35. Jaflas figurer följer vald uppgift och referensvinkel, inklusive rätt speglingsaxel. Se MA3C-VT27-TRIG-003 och testprotokollet. Renderade översikter granskades för samtliga bilder på mobil, dator och projektorbredd. Riktad matris passerade Chromium/WebKit vid 320, 390, 768, 1280 och 1920 px. Fysisk projektor och elevprövning har inte genomförts.
+
+## Publiceringsbevis 2026-12-26
+
+[PR 625](https://github.com/jacobflinder/Lektioner/pull/625) är sammanslagen. Slutlig huvudrevision för båda lektionerna är `0dc88c2b08266a36c195627fd00de28a1eee2965`. [Webblektionen](https://jacobflinder.github.io/Lektioner/mato1c/kapitel-4/trigonometriska-ekvationer/) svarade över HTTPS. HTML, vidareutvecklingsfil och Jaflas app/panel matchade granskad revision byte för byte. Navigation och Jaflas begreppslista provades i Chromium och WebKit. Koordinatvalet provades. PR-kontrollerna passerade 10 av 10. [Jafla publication sync](https://github.com/jacobflinder/Lektioner/actions/runs/51986037126) och [kontroll av publicerade Ma3c-sidor](https://github.com/jacobflinder/Lektioner/actions/runs/51986037194) passerade på huvudrevisionen. Ingen ny bok-, original-, elev-, projektor- eller AI-attest.
