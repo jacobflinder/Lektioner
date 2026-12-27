@@ -182,9 +182,18 @@ const J15Slides={
       "protected": false,
       "support": {
         "stages": [
-          "Dra ett streck vid reaktionspilen. Skriv två deuteriumatomer till vänster. Vilka två massor hör till höger?",
-          "Lägg ihop helium-3-atomens och neutronens massor innan du subtraherar hela summan från massan före. De två elektronerna på varje sida tar ut varandra.",
-          "Kontrollera tecknet. När energi frigörs är massan före större. Använd sedan omräkningen på bilden och kontrollera att svaret får enheten MeV."
+          {
+            "text": "Dra ett streck vid reaktionspilen. Skriv två deuteriumatomer till vänster. Vilka två massor hör till höger?",
+            "math": "<math display=\"block\"><mrow><mtext>Deuteriumatom</mtext><mspace width=\"0.5em\"/><mn>2,014102</mn><mspace width=\"0.2em\"/><mi mathvariant=\"normal\">u</mi></mrow></math><math display=\"block\"><mrow><mtext>Helium-3-atom</mtext><mspace width=\"0.5em\"/><mn>3,016029</mn><mspace width=\"0.2em\"/><mi mathvariant=\"normal\">u</mi></mrow></math><math display=\"block\"><mrow><mtext>Neutron</mtext><mspace width=\"0.5em\"/><mn>1,008665</mn><mspace width=\"0.2em\"/><mi mathvariant=\"normal\">u</mi></mrow></math>"
+          },
+          {
+            "text": "Lägg ihop helium-3-atomens och neutronens massor innan du subtraherar hela summan från massan före. De två elektronerna på varje sida tar ut varandra.",
+            "math": "<math display=\"block\"><mrow><mtext>Före</mtext><mspace width=\"0.5em\"/><mn>2</mn><mo>·</mo><mn>2,014102</mn><mspace width=\"0.2em\"/><mi mathvariant=\"normal\">u</mi></mrow></math><math display=\"block\"><mrow><mtext>Efter</mtext><mspace width=\"0.5em\"/><mo>(</mo><mn>3,016029</mn><mo>+</mo><mn>1,008665</mn><mo>)</mo><mspace width=\"0.2em\"/><mi mathvariant=\"normal\">u</mi></mrow></math>"
+          },
+          {
+            "text": "Kontrollera tecknet. När energi frigörs är massan före större. Använd sedan omräkningen på bilden och kontrollera att svaret får enheten MeV.",
+            "math": "<math display=\"block\"><mrow><mi>Δ</mi><mi>m</mi><mo>=</mo><msub><mi>m</mi><mtext>före</mtext></msub><mo>−</mo><msub><mi>m</mi><mtext>efter</mtext></msub></mrow></math><math display=\"block\"><mrow><mi>E</mi><mo>=</mo><mi>Δ</mi><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow></math>"
+          }
         ],
         "challenge": "Masstalen ger fyra på båda sidor. Varför blir den frigjorda energin ändå inte noll?",
         "answer": "Masstalet räknar nukleoner. Det anger inte den exakta massan i u. Jämför de båda summorna med alla decimaler kvar. Bindningen förändras, så samma antal nukleoner kan ge olika sammanlagd vilomassa."
