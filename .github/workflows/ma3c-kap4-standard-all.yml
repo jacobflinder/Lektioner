@@ -36,6 +36,7 @@ jobs:
           node .github/qa/ma3c-kap4-standard-all.cjs
           node mato1c/kapitel-4/qa/v45-regression.cjs
           QA_BROWSER="$QA_BROWSER" QA_WIDTH="$QA_WIDTH" node mato1c/kapitel-4/qa/v45-browser.cjs
+          if [ "$QA_WIDTH" = "1280" ]; then node mato1c/kapitel-4/qa/v45-focus.cjs; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

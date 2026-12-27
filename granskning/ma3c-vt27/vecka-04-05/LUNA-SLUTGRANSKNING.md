@@ -62,6 +62,8 @@ Den svagare eleven får börja med en figur, ett valt sidpar och ett mellanled. 
 | K25 | CI på slutlig PR-revision måste avläsas. Merge och Pages-verifiering avvaktar uttryckligt publiceringsbeslut. |
 | K26 | Detta protokoll kompletterar de fyra konstruktionsprotokollen. Lärarens egen klassrumsprövning och faktisk publiceringskontroll återstår. |
 
+Lokalt provades även fokusläge med 20 och 40 procent, återställning, tangentbordsnavigering och stängning av Jafla med Escape i samtliga fyra lektioner. Testet `qa/v45-focus.cjs` körs i CI vid 1280 px.
+
 ## Testunderlag
 
 - `node mato1c/kapitel-4/qa/v45-regression.cjs`

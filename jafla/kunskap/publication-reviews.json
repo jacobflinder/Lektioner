@@ -3030,6 +3030,11 @@
       "kind": "technical-only",
       "sourceDigest": "194fb7a316804599014d8cb7b36af0aa8e83b518d9bf832b9bdfa73dbb96ae0d",
       "note": "Regressionstest för Ma3c vecka 4–5. Testkoden kör kontroller av elevvyer och påverkar inte övriga lektioners undervisningsinnehåll."
+    },
+    "mato1c/kapitel-4/qa/v45-focus.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "b3520fb1cae370a9dc815f7e241b5ca40b5f0101c9b1d3e185bd4d89d588f562",
+      "note": "Tekniskt regressionstest av fokusreglage, stegvis visning, tangentbordsnavigering och Jaflas stängning. Testfilen påverkar inte undervisningsinnehållet."
     }
   },
   "exclusions": {
