@@ -135,6 +135,7 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    assert.match(await page.locator('#pass-2027-2-2 .source-note').textContent(),/originalbild 1–15/);
    assert.match(await page.locator('#pass-2027-3-1 h3').textContent(),/Induktion 2/);
    assert.match(await page.locator('#pass-2027-3-1 .source-note').textContent(),/originalbild 16/);
+   assert.match(await page.locator('#pass-2027-3-2 h3').textContent(),/onsdag/);
    assert.equal(await page.locator('#pass-2027-3-2 .review-goals li').count(),3);
    assert.match(await page.locator('#pass-2027-3-2 .review-sequence').textContent(),/en punkt i taget/);
    const induction=page.locator('#pass-2027-3-2 .assessment-topic');

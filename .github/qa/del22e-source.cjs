@@ -30,7 +30,7 @@ const w3=after.weeks.find(w=>w.year===2027&&w.week===3);
 assert.equal(w3.items[0].title,'Induktion 2 – Lenz lag och flödesgrafer');
 assert.equal(w3.items[0].note,'Börja vid originalbild 16. Återkalla induktionslagen från lektion 1 före arbetet med Lenz lag.');
 assert.deepEqual(w3.items[0].links,[['Öppna lektion 2','kapitel-3/induktion/#fortsattning']]);
-assert.equal(w3.items[1].title,'Veckokoll 3 – sammanfattning av induktion');
+assert.equal(w3.items[1].title,'Veckokoll 3 – sammanfattning av induktion (onsdag)');
 delete w3.items[0].note; w3.items[0].title='Induktionslagen fortsätter'; w3.items[0].links[0][0]='Öppna lektionen';
 w3.items[1].title='Veckokoll 3 – induktion';
 const review=after.review_groups['induktion-v3'];
