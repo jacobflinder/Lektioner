@@ -229,8 +229,8 @@
     },
     "fy1/kapitel-9/medicinska-metoder/index.html": {
       "kind": "content",
-      "sourceDigest": "4adbaa14a076a754abb117e6db7fd7d4514f60177d40966730288492271a0c22",
-      "note": "2026-12-27. Befintliga kort genomgångna mot elevvyn. Begrepp, stegvis stöd och fördjupning i vecka 4 följer samma metod, figurer och bokuppgifter. Inget nytt AI-godkännande. Se granskning/fy1-v4-v5-20261227.md.",
+      "sourceDigest": "3f3be8a7d2b9e62b4eb0fa2aa93980e27543dd8ce1b2cf98fd59e0248797500a",
+      "note": "2026-12-27. Befintliga kort genomgångna mot elevvyn. Begrepp, stegvis stöd och fördjupning i vecka 4 följer samma metod, figurer och bokuppgifter. Inget nytt AI-godkännande. Se granskning/fy1-v4-v5-20261227.md.\n2026-12-27: Källdigest uppdaterad efter versionsmärkning av Jaflas startfil. Undervisningens innehåll är oförändrat.",
       "cardIds": [
         "fy1-nuclear-ct",
         "fy1-nuclear-gamma-camera",
@@ -244,8 +244,8 @@
     },
     "fy2/kapitel-3/avslutning-elektromagnetism/index.html": {
       "kind": "content",
-      "sourceDigest": "9c0e6e1c4c7da65a963c63a9a7920e4f5975aa8ab1e9d948ba0866773c6a44c6",
-      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest. I denna uppdatering tillkommer en Jafla-bild till effektivvärdet: topp ≈325 V, U_eff≈230 V samt likspänningens likvärdiga medeleffekt. Lektionssidan och klassrummets uppgiftsinnehåll ändras inte. Figuren har renderats och kontrollerats i Chromium.\n2026-12-23: Jaflas live-ruttmappning är kontrollerad för den här lektionen; den väljer befintlig panel och ändrar inte lektionens matematik, exempel eller facit.\n2026-12-24: Källdigest omräknad efter additiv registrering av andra lektioner i startaren. Denna lektionsmaterial och befintliga Jafla-stöd är oförändrade.",
+      "sourceDigest": "b185cd90a947571561c03feab45cf4dd88f803747f7f6666a71d072c427785f1",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest. I denna uppdatering tillkommer en Jafla-bild till effektivvärdet: topp ≈325 V, U_eff≈230 V samt likspänningens likvärdiga medeleffekt. Lektionssidan och klassrummets uppgiftsinnehåll ändras inte. Figuren har renderats och kontrollerats i Chromium.\n2026-12-23: Jaflas live-ruttmappning är kontrollerad för den här lektionen; den väljer befintlig panel och ändrar inte lektionens matematik, exempel eller facit.\n2026-12-24: Källdigest omräknad efter additiv registrering av andra lektioner i startaren. Denna lektionsmaterial och befintliga Jafla-stöd är oförändrade.\n2026-12-27: Källdigest uppdaterad efter versionsmärkning av Jaflas startfil. Undervisningens innehåll är oförändrat.",
       "cardIds": [
         "fy2-ac",
         "fy2-acbook",
@@ -2354,11 +2354,12 @@
     },
     "jafla/vecka4/launcher.js": {
       "kind": "content",
-      "sourceDigest": "f0d4f2b7c8ad7df9dac80af000063c3921a26b35f2a05b66179ebc620d78fc64",
+      "sourceDigest": "0b5d4f65000f565627f51dab1f890ca19528a7860133df0fa1ca7e6d88e0f349",
       "affectedLessons": [
-        "fy2/kapitel-3/avslutning-elektromagnetism/index.html"
+        "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+        "fy1/kapitel-9/medicinska-metoder/index.html"
       ],
-      "note": "På effektivvärdets bild visas nu toppvärdet ≈325 V, U_eff=Û/√2≈230 V samt likspänning 230 V med samma genomsnittliga effekt i samma resistor. Datafigur skickas när källbilden saknar synligt grafiskt objekt.\n2026-12-23: Aktuella live-ID-rutter är versionsbundna till respektive lektionsadress. Ändringen väljer befintliga Jafla-moduler och ändrar inte lektionernas begrepp, beräkningar, frågor eller facit.\n2026-12-24: Den gemensamma startaren har fått åtta additiva, fullständiga lektionsvägar. Befintliga kopplingar, källkontroll och elevinnehåll är oförändrade.\n2026-12-24: Två befintliga interaktiva verkstäder utan bilder i lektionsnavigeringen har fått en gemensam Jafla-koppling till deras synliga huvudvy och flik. Snabbkoll markeras som skyddad.\n2026-12-27: Versionskontrollen för sinussatsen, två fall och cosinussatsen omfattar respektive nya pedagogikfil. Övriga rutter är oförändrade. 2026-12-27. Fy1 9.8 och 9.9 kontrollerade tillsammans med huvudgrenens versionsbundna rutter."
+      "note": "På effektivvärdets bild visas nu toppvärdet ≈325 V, U_eff=Û/√2≈230 V samt likspänning 230 V med samma genomsnittliga effekt i samma resistor. Datafigur skickas när källbilden saknar synligt grafiskt objekt.\n2026-12-23: Aktuella live-ID-rutter är versionsbundna till respektive lektionsadress. Ändringen väljer befintliga Jafla-moduler och ändrar inte lektionernas begrepp, beräkningar, frågor eller facit.\n2026-12-24: Den gemensamma startaren har fått åtta additiva, fullständiga lektionsvägar. Befintliga kopplingar, källkontroll och elevinnehåll är oförändrade.\n2026-12-24: Två befintliga interaktiva verkstäder utan bilder i lektionsnavigeringen har fått en gemensam Jafla-koppling till deras synliga huvudvy och flik. Snabbkoll markeras som skyddad.\n2026-12-27: Versionskontrollen för sinussatsen, två fall och cosinussatsen omfattar respektive nya pedagogikfil. Övriga rutter är oförändrade. 2026-12-27. Fy1 9.8 och 9.9 kontrollerade tillsammans med huvudgrenens versionsbundna rutter.\n2026-12-27: Versionsmärkt startfil för medicinska metoder. Båda laddningstaggarna normaliseras vid oförändrad strikt källkontroll."
     },
     "jafla/vecka4/panel.css": {
       "kind": "technical-only",
