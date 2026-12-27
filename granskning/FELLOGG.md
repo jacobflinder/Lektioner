@@ -524,3 +524,7 @@ Ma5 kapitel 1, ladprincipen/index.html#generell, b5f5bae7. Frågan godtar bara 1
 
 MA5-V3-LADA · lokalt verifierad i Chromium och WebKit, 9 ger motexempel, 10 ger garanti, 12 bekräftas. Publik kontroll återstår.
 MA5-V3-JAFLA · 2026-12-27 · Ma5 kapitel 1, geometri och binar, v3 mot b5f5bae7. Sol fann olika rubriker i panelens källa och HTML. Synkade support.js och support-map.json, därefter PASS 87 bilder i check-integrated. Publik kontroll återstår.
+
+MA5-V3-JAFLA · 2026-12-27 · Ma5 kapitel 1, geometri och binar, v3 mot b5f5bae7. Sol fann olika rubriker i panelens källa och HTML. Synkade support.js och support-map.json, därefter PASS 87 bilder i check-integrated. Publik kontroll återstår.
+
+- Luna 2026-12-27: MA5-V3-LADA och MA5-V3-JAFLA omkontrollerade i isolerad kopia av PR #632. 9/10/12 och Jaflas geometri- och binärbilder verifierade med Chromium och WebKit respektive integrerat Chromium-test. Lokal rättelse verifierad, publik kontroll återstår.
