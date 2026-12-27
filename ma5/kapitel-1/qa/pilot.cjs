@@ -17,7 +17,7 @@ async function checkControls(page,lesson) {
     assert.equal(await page.locator('#tokens-a .ma5-token').count(),2); assert.equal(await page.locator('#tokens-b .ma5-token').count(),1);
     assert(await page.locator('[data-add="0"]').isDisabled()); await page.locator('#box-reset').click(); assert.equal(await page.locator('.ma5-token').count(),0);
   } else if(lesson==='multiplikations-och-additionsprincipen') {
-    await jump(page,'och-eller'); for(const [condition,expected] of [['shirt',16],['spray',12],['both',8],['either',20]]) {
+    await jump(page,'addition'); for(const [condition,expected] of [['shirt',16],['spray',12],['both',8],['either',20]]) {
       await page.locator('#condition').selectOption(condition); assert.equal(await page.locator('#clothes .match').count(),expected);
     }
   } else if(lesson==='permutationer') {
@@ -73,7 +73,7 @@ try { for(const [width,height] of sizes) {
     await page.screenshot({path:out+'/'+lesson+'-'+width+'-'+id+'.png',fullPage:true});
     const answers=page.locator('.slide:visible details');
     for(let j=0;j<await answers.count();j++) {
-      const current=answers.nth(j); await current.locator('summary').click(); assert(await current.getAttribute('open')!==null); 
+      const current=answers.nth(j); await current.locator('summary').first().click(); assert(await current.getAttribute('open')!==null);
     }
     if(await answers.count()) await page.screenshot({path:out+'/'+lesson+'-'+width+'-'+id+'-answers.png',fullPage:true});
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,lesson+'/'+id+' answer overflow at '+width);
@@ -97,7 +97,7 @@ try { for(const [width,height] of sizes) {
       const answers=page.locator('.slide:visible details');
       for(let j=0;j<await answers.count();j++) {
         const answer=answers.nth(j);
-        await answer.locator('summary').click();
+        await answer.locator('summary').first().click();
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,lesson+'/'+id+' classroom answer overflow at '+width);
       }
       if(await answers.count())await page.screenshot({path:out+'/'+lesson+'-'+width+'-'+id+'-classroom-answers.png',fullPage:true});
