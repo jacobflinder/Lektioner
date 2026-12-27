@@ -21,9 +21,12 @@ for(const [id,rows] of Object.entries(map)){
   }
   const now=extract(merged),old=extract(before),reviewed=JSON.parse(fs.readFileSync(path.join(__dirname,'reviewed-induction-start.json')));
   assert.deepEqual(now.pages.slice(0,2),reviewed.pages,'Teacher-selected conventional-current method from PR571');
-  assert.deepEqual(now.pages.slice(2),old.pages.slice(2),'Other 22 induction slides preserved');
-  assert.equal(require('node:crypto').createHash('sha256').update(now.rest).digest('hex'),'fb989be7245071d2b2afd5a09a0a5ee03b07cb7a8ac75b195f38ac64006b39e5','Reviewed induction engine with classroom route');
+  // Scalar q is the positive charge magnitude in Jacob's notation.
+  // Permit only this exact notation correction in the otherwise preserved slides.
+  const scalarQ=s=>s.replaceAll('<mo>|</mo><mi>q</mi><mo>|</mo>','<mi>q</mi>').replaceAll('|q|','q').replaceAll('Här är q elektronens <b>positiva laddningsbelopp</b> och v fartens belopp. Vi förkortar q.','Här betecknar q elektronens <b>positiva laddningsbelopp</b> och v fartens belopp. Vi förkortar q.');
+  assert.deepEqual(now.pages.slice(2),old.pages.slice(2).map(([title,html])=>[title,scalarQ(html)]),'Other 22 induction slides preserved with scalar q notation');
+  assert.equal(require('node:crypto').createHash('sha256').update(now.rest).digest('hex'),'defc6c294143f7b7b52d484233176a8dfa936a8bc2576560e241b4f996c27669','Reviewed induction engine with classroom route');
  }else assert.equal(current.replace(tag,'').replace(['trig','area'].includes(id)?'<script defer src="vidareutveckling.js"></script>':'__not_a_source_tag__',''),before,'Existing lesson HTML unchanged except reviewed local support and launcher: '+file);
  count+=rows.length;
 }
-assert.equal(count,87);console.log('PASS 87 explicit mappings and source preservation checked, with two explicitly reviewed induction method corrections');
+assert.equal(count,87);console.log('PASS 87 explicit mappings and source preservation checked, with reviewed induction method and scalar-charge notation corrections');

@@ -27,7 +27,7 @@
  details(15,'ind-tva-satt','Jämför de två sätten att bestämma stavens spänning',
  '<p>För den öppna staven ger laddningsseparationen kraftjämvikt. För samma stav på skenor ökar slingans area. I båda modellerna är fält, stav och rörelse parvis vinkelräta.</p><div class="grid"><div><h2>Kraftjämvikt</h2>'+
  m('<msub><mi>F</mi><mi>m</mi></msub>'+eq+'<msub><mi>F</mi><mi>e</mi></msub>')+
- m(mo('|')+mi('q')+mo('|')+mi('v')+mi('B')+eq+mo('|')+mi('q')+mo('|')+frac(mi('U'),mi('L')))+
+ m(mi('q')+mi('v')+mi('B')+eq+mi('q')+frac(mi('U'),mi('L')))+
  m(mi('v')+mi('B')+eq+frac(mi('U'),mi('L')))+m(mi('U')+eq+mi('B')+mi('L')+mi('v'))+
  '</div><div><h2>Flödesändring</h2>'+m(mo('Δ')+mi('A')+eq+mi('L')+mi('v')+dt)+
  m(dphi+eq+mi('B')+mo('Δ')+mi('A')+eq+mi('B')+mi('L')+mi('v')+dt)+
