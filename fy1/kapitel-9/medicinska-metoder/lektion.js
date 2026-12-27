@@ -197,12 +197,32 @@ for(const page of pages)for(const key of ['body','side'])if(page[key])for(const 
       <p><b>Pröva igen.</b> Förklara för en kamrat varför en tydligare projektion och ett snitt ger olika information.</p></details>
     </details>`;
   pages[4].body=pages[4].body.replace('<b>Radiovågspulser</b> och deras återvändande signaler ger information som används för att bygga upp en bild.', 'En <b>radiopuls</b> påverkar vätekärnorna. Efter pulsen registrerar en mottagare en radiosignal från dem. Signalen används för att bygga upp bilden.');
+  // Låt eleven förutsäga innan figuren visar vilka fotoner som registreras.
+  const gamma=pages[6];
+  const comparison=gamma.body.match(/<p>Till skillnad från PET[\s\S]*?<\/p>/)[0];
+  gamma.body=`<div class="lesson-action"><b>Vilken metod är det?</b><p>Ett spårämne finns i kroppen. Räcker det för att veta om bilden visar PET eller gammakamera? Skriv vad du mer behöver veta. Jämför i par.</p></div>`+gamma.body.replace(comparison,'')
+    .replace(/<svg class="diagram"[\s\S]*?<\/svg>/,`
+    <svg class="diagram" viewBox="0 0 540 226" role="img" aria-label="En gammafoton passerar genom kollimatorns kanal till detektorn. En annan foton på sned bana stoppas i väggen.">
+      <rect width="540" height="226" rx="14" fill="#143745"/>
+      <g fill="#f3fafc" font-size="21" font-weight="600" text-anchor="middle">
+        <text x="84" y="33">Spårämne</text><text x="279" y="33">Kollimator</text><text x="464" y="33">Detektor</text>
+      </g>
+      <circle cx="84" cy="122" r="44" fill="#477586"/><circle cx="84" cy="122" r="10" fill="#ffce71"/>
+      <path d="M225 52h108v32H225z M225 94h108v22H225z M225 128h108v22H225z M225 160h108v32H225z" fill="#a5c1cb"/>
+      <rect x="412" y="52" width="104" height="140" rx="8" fill="#85cbb9"/>
+      <path d="M84 122H412" fill="none" stroke="#ffce71" stroke-width="4"/>
+      <path d="M399 114l13 8-13 8z" fill="#ffce71"/>
+      <circle cx="418" cy="122" r="6" fill="#143745"/>
+      <path d="M84 122L225 65" fill="none" stroke="#ffce71" stroke-dasharray="9 6" stroke-width="4"/>
+      <path d="M218 58l14 14m0-14-14 14" stroke="#ffb5a3" stroke-width="5"/>
+      <text x="141" y="70" fill="#ffceba" font-size="20" text-anchor="middle">Stopp</text>
+      <text x="270" y="218" fill="#f3fafc" text-anchor="middle" font-size="20">En foton når detektorn</text>
+    </svg>`);
   pages[6].body+=`
-    <div class="lesson-action"><b>Vilken metod är det?</b><p>Ett spårämne finns i kroppen. Räcker det för att veta om bilden visar PET eller gammakamera? Skriv vad du mer behöver veta. Jämför i par.</p></div>
     <details class="goal-feedback" data-retry="signal"><summary>Ge mig en ledtråd</summary>
       <p>Följ fotonerna ut ur kroppen. Leta efter en ring i den ena figuren och en kollimator i den andra. Vad räknas som en registrering?</p></details>
     <details class="goal-feedback"><summary>Jämför ditt svar</summary>
-      <p>Båda använder spårämnen. Vid PET hör två nästan samtidiga träffar ihop. Gammakameran registrerar enskilda fotoner som passerat kollimatorn.</p>
+      <p>Båda använder spårämnen. Vid PET hör två nästan samtidiga träffar ihop.</p>${comparison}
       <p><b>Pröva igen.</b> Om du bara vet vilka två detektorer som träffats vid PET, kan du markera en punkt eller en linje?</p>
       <details><summary>Visa varför</summary><p>Dra ett streck mellan träffarna. Flera punkter längs linjen är möjliga. För att begränsa läget längs den behövs mer information, till exempel skillnaden i ankomsttid i uppgift 998.</p></details>
     </details>`;
