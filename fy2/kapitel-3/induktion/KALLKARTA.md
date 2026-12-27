@@ -50,8 +50,22 @@ Statisk kontroll: 87 källkopplingar, 112 numeriska/vinkelkontroller, katalog, k
 
 ## Slutgranskning 2026-12-27
 
-Visuellt granskades CI-bilderna för samtliga 24 bildlägen, klassrum och repetition samt Jaflas smala och breda paneler. Chromium och WebKit hade godkända automatiska kontroller på föregående version 514ac3d. Denna granskning fann att laddningsbeloppet skrevs |q| på några ställen. Samma q som i originalets kraftbalans används nu i webb, lärarstöd, Jafla och repetitionsmaterial. Käll- och numerikproven kontrollerar ändringen. Den första nya webbläsarkörningen upptäckte att Jaflas lokala källpinne behövde uppdateras. Källpinnen är rättad och ett statiskt regressionsprov kontrollerar den. Jaflas webbläsarmatris passerade därefter. Ett äldre fysikprov krävde beloppstecken och stred mot KVALITETSREVISION.md. Provet har ändrats så att det kontrollerar q utan beloppstecken i båda kraftuttrycken. Ny webbläsarkörning krävs för denna provrättning.
+Visuellt granskades CI-bilderna för samtliga 24 bildlägen, klassrum och repetition samt Jaflas smala och breda paneler. Chromium och WebKit hade godkända automatiska kontroller på föregående version 514ac3d. Denna granskning fann att laddningsbeloppet skrevs |q| på några ställen. Samma q som i originalets kraftbalans används nu i webb, lärarstöd, Jafla och repetitionsmaterial. Käll- och numerikproven kontrollerar ändringen. Den första nya webbläsarkörningen upptäckte att Jaflas lokala källpinne behövde uppdateras. Källpinnen är rättad och ett statiskt regressionsprov kontrollerar den. Jaflas webbläsarmatris passerade därefter. Ett äldre fysikprov krävde beloppstecken och stred mot KVALITETSREVISION.md. Provet har ändrats så att det kontrollerar q utan beloppstecken i båda kraftuttrycken. Den efterföljande körningen på 7d51218 passerade Fy2:s webbkvalitetsprov och Jaflas relevanta Chromium- och WebKit-prov. Ett separat äldre Fy2-kapitel-2-jobb avbröts, medan dess parallella kontroll passerade.
 
 Gränsen efter bild 15 följer originalets avslutande återkoppling om flöde och induktionslag. Bild 16 inleder Lenz och energi. Fortsättningslänken öppnar bild 16 och bevarar sammanhanget. Bild 24 samlar avslut och förberedelse.
 
 Bokunderlaget anger 358–366 för båda passen, s. 171–182 för området och s. 173–182 utom 180 för fortsättningen. Uppgifternas fullständiga lydelser och figurer saknas. Därför kan kopplingen mellan enskilda uppgifter och mål ännu inte attesteras. Videolänkarnas titlar och mål har kontrollerats, men uppspelningen gick inte att verifiera. Svetsdemonstrationen nämns i originalet utan specificerad utrustning. Ring och rör framgår av originalbilderna. Utrustningens faktiska utförande behöver bekräftas. Dessa punkter blockerar slutattest och merge enligt lektionsinstruktionen.
+
+### Bokarbete per mål
+
+| Mål | Underlag i lektionen | Bokkontroll |
+|---|---|---|
+| Förklara laddningsseparation och använda U = BLv | Bild 5–9, kraftjämvikt och räkneexempel | Uppgift inom 358–366 behöver identifieras i boken |
+| Beräkna spänning med flödesändring och graflutning | Bild 12–15 och 19–23 | Uppgift inom 358–366 behöver identifieras i boken |
+| Förklara strömriktning och bromsande kraft med Lenz lag | Bild 16–18 och slutavstämning | Uppgift inom 358–366 behöver identifieras i boken |
+
+Uppgiftsintervallet är gemensamt för båda passen enligt originalet. Inga enskilda uppgiftsnummer har tilldelats utan uppgiftstext och figurer. För slutkontroll behövs bokens sidor med uppgifterna 358–366 samt besked om upplaga.
+
+### Filmer och demonstrationer
+
+Originalets videolänkar har identifierats som Fysik 2 Induktion – Introduktion, Fysik 2 Induktion och inducerad ström, Physics Demo – Jumping Ring, Fysik 2 Lenz lag samt Fysik 2 Magnetiskt flöde och induktionslagen. Länkmålen öppnades, men uppspelningen kunde inte kontrolleras. Ring och rör beskrivs schematiskt i originalet. Svetsens utrustning och uppställning behöver bekräftas av läraren innan demonstrationen kan slutattesteras.
