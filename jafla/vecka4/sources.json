@@ -20,7 +20,7 @@
       },
       {
         "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
-        "sha256": "28bc995a2c020bf88ca7430e476735a74a8c024b608fe269acd738adc44e7764"
+        "sha256": "50772393b6a96d63c5f160e0fe12a08c532bebd79a37ada0545964ee36b30e9e"
       },
       {
         "path": "fy1/kapitel-9/fusion-och-fission/val-aterkoppling.js",
@@ -50,11 +50,11 @@
       },
       {
         "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-        "sha256": "8442fca766c72bb7f9a5dac058dc220bcf2b6a5491140fa0c162d374313ac72b"
+        "sha256": "c23b6ee44afe5a49ee78c9c66798ff88dcebcbdefb834dbc5bacb33f553b2ae3"
       },
       {
         "path": "fy1/kapitel-9/medicinska-metoder/medicinsk-modell.html",
-        "sha256": "092da482db44def5cc2f98780ba6c2d108f11c0646d9a9369e823c41f2aa126a"
+        "sha256": "138948e119e02d875370ad0ceecd5a624fb43b0ff39aeeab3162fa0c610c8738"
       },
       {
         "path": "fy1/kapitel-9/medicinska-metoder/val-aterkoppling.js",
@@ -323,6 +323,13 @@
       ],
       "base": "70e3912e25fe144279bd45c160119e61154c1311",
       "protocol": "granskning/ma3c-vt27/vecka-04-05/cosinussatsen.md"
+    },
+    "medical": {
+      "paths": [
+        "fy1/kapitel-9/medicinska-metoder/medicinsk-modell.html"
+      ],
+      "base": "da0bbe620f950b0795af7726712bad512a052da2",
+      "protocol": "granskning/fy1-v4-v5-20261227.md"
     }
   }
 }

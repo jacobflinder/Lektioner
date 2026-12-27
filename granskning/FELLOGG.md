@@ -534,3 +534,21 @@ MA5-V3-JAFLA · 2026-12-27 · Ma5 kapitel 1, geometri och binar, v3 mot b5f5bae7
 - Sinussatsens två fall bild 2–6: tidigare modell ritade endast giltiga träffar; kompletterad med markerade ogiltiga träffar och förklaring.
 - Cosinussatsen bild 5: statiskt räta fallet kompletterat med kontinuerligt vinkelreglage och jämförelse. Tillämpningar bild 1–6: Jafla-frågan om arcsin förtydligad och fallmarkering tillagd.
 - Status: Åtgärdad, käll- och numerisk kontroll passerad. Faktisk rendering och elevpanel återstår. Se granskning/ma3c-vt27/vecka-04-05/.
+
+## Fy1 v4–5 · 2026-12-27 · bas 70e3912e25fe144279bd45c160119e61154c1311
+
+- FY1-98-08-MASSOR · Hög. I fusion-och-fission/lektion.js bild 8 uppmanades eleven att själv beräkna massorna utan synliga ingångsvärden. Tre värden ligger nu före stegen och i Jaflas första ledtråd. Kontrollerat i lokal mobilvy. Åtgärdad, inväntar slutgranskning.
+- FY1-99-01-HAND · Medel. I medicinska-metoder/lektion.js bild 1 angav lärartext och källkarta en handbild som saknades i elevvyn. Egen schematisk hand och koppling till CT på bild 4. Åtgärdad, inväntar slutgranskning.
+- FY1-99-07-KANAL · Hög. På bild 7 slutade banorna vid kollimatorn och texten på detektorn hade låg kontrast. Ny schematisk geometri med en detekterad foton och en stoppad. Jämförelsen med PET låg före det egna försöket och visas nu på begäran. Kontrollerat i mobilvy och Jafla. Åtgärdad, inväntar slutgranskning.
+- FY1-98-99-BEGREPP · Medel. Standardlistan för respektive vecka 4-panel erbjöd bara ett begrepp. Sju respektive nio begrepp är nu knutna till lektionsbilderna. Två sökvägar provade i webbläsare. Resterande ingår i slutgranskningen.
+
+### Luna · Fy1 v4–5 · 2026-12-27
+
+- FY1-98-08-JAFLA · Medel. Massstödet slutade före omräkning och svar. Sex steg med fullständiga värden och resultat. Långa rader delades efter mobilkontroll i WebKit. Åtgärdad och omtestad.
+- FY1-99-09-GAMMA · Medel. Gammakamerans modell ritade strålar med skilda startpunkter. Nu utgår strålarna från samma källa och stoppas vid kollimatorn eller når detektorn. Åtgärdad och omtestad.
+- FY1-98-99-SOK · Medel. En hel fråga från ett begreppskort kunde ge osäker träff. Exakt kortfråga leder nu till kortets förklaring. Alla 16 begrepp, navigering och figurzoom omtestade i Chromium och WebKit.
+- FY1-V45-MAIN · Medel. Huvudgrenen hade ändrats efter PR-basen. Jaflas delade register och källkontroller förenades med huvudgrenens Ma3c-ändringar. Inga Ma3c-lektioner ändrades av Fy1-rättelsen.
+
+**FY1-99 / JAF-LOCAL-SYNC-001, PR #636:** GitHub-kontrollen upptäckte att den gemensamma begreppsguiden inte var synkad till de sju genererade Jafla-panelerna. Synkroniserade kopiorna och kontrollerade källdigesterna. Undervisningsinnehåll och uppgiftsbanker är oförändrade. Ny kontroll på nästa revision krävs.
+
+**FY1-99 / FY1-22G7-001, PR #636:** Den äldre fokusregressionen jämförde gammakamerans modell med en äldre version. Versionsbindningen för medicinsk modell har uppdaterats till den granskade rättelsen i 35a72519. Hela den äldre källjämförelsen passerar lokalt. Ingen lektionsändring i denna rättelse.

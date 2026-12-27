@@ -64,6 +64,9 @@
     "approvedSources": {
       "fy1/kapitel-9/fusion-och-fission/index.html": "27ec206b26c78b237515806dc21b5a0ca2cc4df2",
       "fy1/kapitel-9/fusion-och-fission/lektion.js": "27ec206b26c78b237515806dc21b5a0ca2cc4df2"
+    },
+    "didacticSources": {
+      "fy1/kapitel-9/fusion-och-fission/lektion.js": "9f8fa4de0e6b91122777d53146058941ebae1d3e"
     }
   },
   {
@@ -142,7 +145,11 @@
     "pilot": false,
     "approvedSources": {
       "fy1/kapitel-9/medicinska-metoder/index.html": "27ec206b26c78b237515806dc21b5a0ca2cc4df2",
-      "fy1/kapitel-9/medicinska-metoder/lektion.js": "27ec206b26c78b237515806dc21b5a0ca2cc4df2"
+      "fy1/kapitel-9/medicinska-metoder/lektion.js": "27ec206b26c78b237515806dc21b5a0ca2cc4df2",
+      "fy1/kapitel-9/medicinska-metoder/medicinsk-modell.html": "35a72519345647fb5bf4ce539030d5173aba8eb2"
+    },
+    "didacticSources": {
+      "fy1/kapitel-9/medicinska-metoder/lektion.js": "2e0c2bd74f1f62b0ebeb012dfc0821a9f8da2ccf"
     }
   },
   {

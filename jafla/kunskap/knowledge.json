@@ -4181,7 +4181,7 @@
         "projektioner"
       ],
       "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-      "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
+      "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
       "location": "CT – många röntgenbilder blir snitt",
       "url": "fy1/kapitel-9/medicinska-metoder/",
       "body": "CT använder röntgenprojektioner från flera vinklar. Datorn rekonstruerar snittbilder. Både CT och vanlig röntgen använder joniserande strålning.",
@@ -4338,7 +4338,7 @@
         "kedjereaktion"
       ],
       "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
-      "blob": "dbdf19b8ad433487f2ca092d1f417ee2750a0f9f",
+      "blob": "a2febe8bffee07738eed9d19a2151d7e5a4b0336",
       "location": "Fission – en kärna kan klyvas",
       "url": "fy1/kapitel-9/fusion-och-fission/",
       "body": "En tung kärna kan klyvas till lättare kärnor och frigöra neutroner och energi. Neutroner kan leda till ytterligare klyvningar. Energin har samband med skillnaden i bindningsenergi. Reaktionsprodukter kan vara radioaktiva.",
@@ -4392,7 +4392,7 @@
         "energi"
       ],
       "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
-      "blob": "dbdf19b8ad433487f2ca092d1f417ee2750a0f9f",
+      "blob": "a2febe8bffee07738eed9d19a2151d7e5a4b0336",
       "location": "Varifrån kommer solens energi?",
       "url": "fy1/kapitel-9/fusion-och-fission/",
       "body": "Lätta kärnor förenas. Positiva kärnor repellerar elektriskt; tillräckligt nära kan stark kärnkraft binda dem. Hög temperatur möjliggör fler nära möten. Solens energi frigörs fortlöpande; gravitation balanseras av tryck i plasman, inte en momentan explosion. Skilj solens proton-protonkedja från lektionens D+D-exempel.",
@@ -4410,7 +4410,7 @@
         "fission"
       ],
       "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
-      "blob": "dbdf19b8ad433487f2ca092d1f417ee2750a0f9f",
+      "blob": "a2febe8bffee07738eed9d19a2151d7e5a4b0336",
       "location": "Grupparbete – uppgifter 974–987",
       "url": "fy1/kapitel-9/fusion-och-fission/",
       "body": "Alla 974–987 på s. 375. Teoristöd s. 370–374, nuklidbalans vid behov. Individuella hänvisningar enligt publicerad lektion.",
@@ -4429,7 +4429,7 @@
         "fusionsreaktion"
       ],
       "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
-      "blob": "dbdf19b8ad433487f2ca092d1f417ee2750a0f9f",
+      "blob": "a2febe8bffee07738eed9d19a2151d7e5a4b0336",
       "location": "Beräkna energin vid fusion",
       "url": "fy1/kapitel-9/fusion-och-fission/",
       "body": "Balansera reaktionens A och Z. Metoden Δm=m_före−m_efter, därefter E=Δmc². När neutrala atommassor används ska elektronantalet balanseras; i lektionens reaktion är det lika på båda sidor. Här används 1 u·c²≈931,5 MeV efter att massorna summerats och differensen beräknats.",
@@ -4465,7 +4465,7 @@
         "spårämne"
       ],
       "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-      "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
+      "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
       "location": "Gammakamera – gamma från kroppen",
       "url": "fy1/kapitel-9/medicinska-metoder/",
       "body": "Spårämne i kroppen avger gammafotoner. Kollimator väljer riktningar och detektorn registrerar fotoner för bild av spårämnets fördelning. Skilj från PET:s samtidiga registrering av fotonpar.",
@@ -4764,7 +4764,7 @@
         "metoder"
       ],
       "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-      "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
+      "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
       "location": "Grupparbete – uppgifter 988–998",
       "url": "fy1/kapitel-9/medicinska-metoder/",
       "body": "Alla 988–998 på s. 381. Teoristöd s. 376–380. Jämför princip, vad som registreras, joniserande/icke-joniserande och syfte.",
@@ -4781,7 +4781,7 @@
         "radiovågor"
       ],
       "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-      "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
+      "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
       "location": "MR – magnetfält och radiovågor",
       "url": "fy1/kapitel-9/medicinska-metoder/",
       "body": "Starkt magnetfält påverkar vätekärnors magnetiska moment. Radiovågor exciterar systemet; uppmätta signaler används för bild. MR använder inte joniserande strålning, men starkt magnetfält kräver säkerhetskontroll.",
@@ -4851,7 +4851,7 @@
         "gammafotoner"
       ],
       "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-      "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
+      "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
       "location": "PET – positroner och två gammafotoner",
       "url": "fy1/kapitel-9/medicinska-metoder/",
       "body": "Radioaktivt spårämne avger positroner. Annihilation med elektron kan ge två gammafotoner åt nästan motsatta håll. Samtidig detektion används för att rekonstruera spårämnets fördelning och därmed funktion.",
@@ -4939,7 +4939,7 @@
         "kärnkraftverk"
       ],
       "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
-      "blob": "dbdf19b8ad433487f2ca092d1f417ee2750a0f9f",
+      "blob": "a2febe8bffee07738eed9d19a2151d7e5a4b0336",
       "location": "Kontrollerad kedjereaktion i ett kärnkraftverk",
       "url": "fy1/kapitel-9/fusion-och-fission/",
       "body": "Moderator bromsar neutroner i många termiska reaktorer. Styrstavar absorberar neutroner och reglerar kedjan. Reaktionsenergin blir värme, som kan driva ånga och turbin. Radioaktiva restprodukter avger eftervärme även efter att fission stoppats och måste hanteras säkert.",
@@ -5007,7 +5007,7 @@
         "dosfördelning"
       ],
       "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-      "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
+      "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
       "location": "Strålbehandling – vart tar energin vägen?",
       "url": "fy1/kapitel-9/medicinska-metoder/",
       "body": "Bilddiagnostik och behandling har olika syften. Vid behandling eftersträvas hög dos i tumör och låg dos i frisk vävnad. Gammafält kan mötas i målvolymen; elektroner har relativt kort räckvidd; protoner kan lämna mycket energi nära slutet av räckvidden (Braggtopp). D=E/m. Undervisningsmodell, inte behandlingsplanering.",
@@ -5081,7 +5081,7 @@
         "projektionsbild"
       ],
       "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-      "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
+      "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
       "location": "Röntgen – från elektroner till en 2D-bild",
       "url": "fy1/kapitel-9/medicinska-metoder/",
       "body": "Elektroner accelereras mot metall; bromsning och elektronövergångar kan ge röntgenfotoner. Olika vävnader dämpar olika mycket. Detektorn bygger tvådimensionell projektionsbild från genomsläppt strålning.",
@@ -22229,7 +22229,7 @@
       },
       {
         "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
-        "blob": "dbdf19b8ad433487f2ca092d1f417ee2750a0f9f",
+        "blob": "a2febe8bffee07738eed9d19a2151d7e5a4b0336",
         "locations": [
           {
             "title": "Klyvning eller sammanslagning?",
@@ -22317,7 +22317,7 @@
       },
       {
         "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-        "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
+        "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
         "locations": [
           {
             "title": "Hur kan vi se inuti kroppen?",

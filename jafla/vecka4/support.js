@@ -49,22 +49,44 @@ const J15Slides={
           "Följ neutronen fram till klyvningen. Identifiera nya neutroner och skilj dem från de lättare kärnorna.",
           "En neutron kan tas upp av en tung kärna. Kärnan kan då klyvas och frigöra neutroner som kan fortsätta processen."
         ]
-      }
+      },
+      "concepts": [
+        {
+          "term": "Fission",
+          "aliases": [
+            "kärnklyvning"
+          ],
+          "definition": "En tung kärna klyvs till lättare kärnor. Neutroner kan frigöras.",
+          "question": "Vad kan sätta i gång nästa klyvning?"
+        }
+      ]
     },
     {
       "index": 3,
       "title": "Digital demo – när växer en kedjereaktion?",
       "model": "chain",
       "practiceTopic": 1,
-      "focus": "Börja med en generation. Följ sedan vilka frigjorda neutroner som kan ge nya klyvningar. Att antalet växer i en modell betyder inte att varje neutron ger en ny klyvning i verkligheten.",
+      "focus": "Räkna bara de neutroner som faktiskt orsakar en ny klyvning. Jämför antalet klyvningar i två led bredvid varandra.",
       "protected": false,
       "support": {
         "stages": [
-          "Följ en händelse till dess möjliga fortsättningar.",
-          "Börja med en generation. Följ sedan vilka frigjorda neutroner som kan ge nya klyvningar. Att antalet växer i en modell betyder inte att varje neutron ger en ny klyvning i verkligheten.",
-          "En kedjereaktion fortsätter bara om frigjorda neutroner ger nya klyvningar. Neutroner kan också absorberas på andra sätt eller lämna systemet."
-        ]
-      }
+          "Peka på en klyvning. Följ var och en av neutronerna som lämnar den.",
+          "Räkna bara de neutroner som faktiskt orsakar en ny klyvning. Jämför antalet klyvningar i två led bredvid varandra.",
+          "Om varje klyvning ger en ny fortsätter kedjan i samma takt i modellen. Välj nu ett läge där den avtar och förklara vad som hänt med neutronerna."
+        ],
+        "challenge": "En kamrat säger att dubbelt så många klyvningar i nästa led betyder dubbelt så stor energi per klyvning. Hur kan du pröva påståendet?",
+        "answer": "Jämför ett led med en klyvning och ett med två. Varje klyvning ger fortfarande ungefär 200 MeV i modellen. Två ger tillsammans ungefär 400 MeV. Det är summan som fördubblas."
+      },
+      "concepts": [
+        {
+          "term": "Kedjereaktion",
+          "aliases": [
+            "kedja"
+          ],
+          "definition": "Neutroner från en klyvning kan orsaka nya klyvningar.",
+          "question": "Hur kan kedjan fortsätta utan att växa?"
+        }
+      ]
     },
     {
       "index": 4,
@@ -79,7 +101,25 @@ const J15Slides={
           "Håll isär moderatorns bromsning, styrstavarnas absorption och kylningens energitransport. Eftervärme kan finnas kvar när kedjereaktionen stoppats.",
           "Moderatorn bromsar neutroner, styrstavar absorberar dem och kylmediet transporterar energi. Dessa tre funktioner ska inte blandas ihop."
         ]
-      }
+      },
+      "concepts": [
+        {
+          "term": "Moderator",
+          "aliases": [
+            "bromsa neutroner"
+          ],
+          "definition": "Moderatorn bromsar snabba neutroner så att de lättare kan orsaka klyvning i en termisk reaktor.",
+          "question": "Vad ändras hos neutronen?"
+        },
+        {
+          "term": "Styrstavar",
+          "aliases": [
+            "styrstav"
+          ],
+          "definition": "Styrstavar absorberar neutroner. Färre kan då orsaka nya klyvningar.",
+          "question": "Hur skiljer sig detta från moderatorns uppgift?"
+        }
+      ]
     },
     {
       "index": 5,
@@ -94,37 +134,91 @@ const J15Slides={
           "Solens energi har samband med fusion mellan lätta kärnor. Det är kärnornas bindning och skillnaden i massa som är avgörande, inte kemisk förbränning.",
           "Lätta kärnor måste komma mycket nära för att bindas genom den starka växelverkan. I fusion till mer bundna kärnor kan en minskning av vilomassan motsvara frigjord energi."
         ]
-      }
+      },
+      "concepts": [
+        {
+          "term": "Fusion",
+          "aliases": [
+            "kärnsammanslagning"
+          ],
+          "definition": "Lätta kärnor bildar en tyngre kärna. Energi kan frigöras när den sammanlagda vilomassan minskar.",
+          "question": "Vad hindrar två positiva kärnor från att komma nära?"
+        }
+      ]
     },
     {
       "index": 6,
       "title": "Digital demo – kan deuteriumkärnorna mötas?",
       "model": "fusion",
       "practiceTopic": 3,
-      "focus": "I demonstrationen behöver kärnorna först närma sig trots repulsion. Undersök hur rörelseenergin påverkar närmandet; hög temperatur tar inte bort laddningen.",
+      "focus": "Jämför det minsta avståndet i de båda försöken. Med större rörelseenergi kan kärnorna komma närmare trots den elektriska repulsionen.",
       "protected": false,
       "support": {
         "stages": [
-          "Positiva laddningar repellerar och massa är inte samma sak som energi.",
-          "I demonstrationen behöver kärnorna först närma sig trots repulsion. Undersök hur rörelseenergin påverkar närmandet; hög temperatur tar inte bort laddningen.",
-          "Lätta kärnor måste komma mycket nära för att bindas genom den starka växelverkan. I fusion till mer bundna kärnor kan en minskning av vilomassan motsvara frigjord energi."
-        ]
-      }
+          "Peka på de två positiva kärnorna. Vilken kraft motverkar att de kommer nära varandra?",
+          "Jämför det minsta avståndet i de båda försöken. Med större rörelseenergi kan kärnorna komma närmare trots den elektriska repulsionen.",
+          "På mycket kort avstånd kan den starka växelverkan binda kärnorna. Kör om försöket och beskriv vad som händer före och efter det närmaste mötet."
+        ],
+        "challenge": "Visar det lyckade försöket att varje möte med hög energi ger fusion?",
+        "answer": "Nej. Modellen visar ett möjligt förlopp. Den visar varken hur ofta kärnorna kommer tillräckligt nära eller hur ofta ett sådant möte ger fusion."
+      },
+      "concepts": [
+        {
+          "term": "Repulsion",
+          "aliases": [
+            "elektrisk repulsion"
+          ],
+          "definition": "Två positivt laddade kärnor stöter bort varandra.",
+          "question": "Hur påverkar rörelseenergin hur nära de kan komma?"
+        }
+      ]
     },
     {
       "index": 7,
       "title": "Beräkna energin vid fusion",
       "model": "mass",
       "practiceTopic": 4,
-      "focus": "Skriv reaktionen och kontrollera att massorna räknas på samma sätt före och efter. När atomsmassor används ska antalet elektroner balansera innan de förkortas bort.",
+      "focus": "Lägg ihop helium-3-atomens och neutronens massor innan du subtraherar hela summan från massan före. De två elektronerna på varje sida tar ut varandra.",
       "protected": false,
       "support": {
         "stages": [
-          "Massor före och efter måste avse samma antal partiklar och samma massenheter.",
-          "Skriv reaktionen och kontrollera att massorna räknas på samma sätt före och efter. När atomsmassor används ska antalet elektroner balansera innan de förkortas bort.",
-          "Börja med den balanserade reaktionen. Subtrahera den sammanlagda massan efter från den före. En positiv massdefekt ger frigjord energi genom mass–energirelationen."
-        ]
-      }
+          {
+            "text": "Skriv massan före som två deuteriumatomers massa. Beräkna summan med alla decimaler kvar.",
+            "math": "<math display=\"block\"><mrow><msub><mi>m</mi><mtext>före</mtext></msub><mo>=</mo><mn>2</mn><mo>·</mo><mn>2,014102</mn><mi mathvariant=\"normal\">u</mi></mrow></math><math display=\"block\"><mrow><msub><mi>m</mi><mtext>före</mtext></msub><mo>=</mo><mn>4,028204</mn><mi mathvariant=\"normal\">u</mi></mrow></math>"
+          },
+          {
+            "text": "Skriv massan efter som summan av helium-3-atomens och neutronens massa.",
+            "math": "<math display=\"block\"><mrow><msub><mi>m</mi><mtext>efter</mtext></msub><mo>=</mo><mo>(</mo><mn>3,016029</mn><mo>+</mo><mn>1,008665</mn><mo>)</mo><mi mathvariant=\"normal\">u</mi></mrow></math><math display=\"block\"><mrow><msub><mi>m</mi><mtext>efter</mtext></msub><mo>=</mo><mn>4,024694</mn><mi mathvariant=\"normal\">u</mi></mrow></math>"
+          },
+          {
+            "text": "Kontrollera att två elektroner finns på båda sidor när atommassorna används. De tar ut varandra."
+          },
+          {
+            "text": "Subtrahera massan efter från massan före. Masskillnaden blir positiv.",
+            "math": "<math display=\"block\"><mrow><mi>Δ</mi><mi>m</mi><mo>=</mo><msub><mi>m</mi><mtext>före</mtext></msub><mo>−</mo><msub><mi>m</mi><mtext>efter</mtext></msub></mrow></math><math display=\"block\"><mrow><mi>Δ</mi><mi>m</mi><mo>=</mo><mn>0,003510</mn><mi mathvariant=\"normal\">u</mi></mrow></math>"
+          },
+          {
+            "text": "Använd sambandet mellan massa och energi. En massenhet gånger ljushastigheten i kvadrat motsvarar ungefär 931,5 MeV.",
+            "math": "<math display=\"block\"><mrow><mi>E</mi><mo>=</mo><mi>Δ</mi><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow></math><math display=\"block\"><mrow><mn>1</mn><mi mathvariant=\"normal\">u</mi><msup><mi>c</mi><mn>2</mn></msup><mo>≈</mo><mn>931,5</mn><mi mathvariant=\"normal\">MeV</mi></mrow></math>"
+          },
+          {
+            "text": "Multiplicera och avrunda sist. Energin som frigörs i denna reaktion är ungefär 3,27 MeV.",
+            "math": "<math display=\"block\"><mrow><mi>E</mi><mo>≈</mo><mn>0,003510</mn><mo>·</mo><mn>931,5</mn><mi mathvariant=\"normal\">MeV</mi></mrow></math><math display=\"block\"><mrow><mi>E</mi><mo>≈</mo><mn>3,27</mn><mi mathvariant=\"normal\">MeV</mi></mrow></math>"
+          }
+        ],
+        "challenge": "Masstalen ger fyra på båda sidor. Varför blir den frigjorda energin ändå inte noll?",
+        "answer": "Masstalet räknar nukleoner. Det anger inte den exakta massan i u. Jämför de båda summorna med alla decimaler kvar. Bindningen förändras, så samma antal nukleoner kan ge olika sammanlagd vilomassa."
+      },
+      "concepts": [
+        {
+          "term": "Massdefekt",
+          "aliases": [
+            "masskillnad"
+          ],
+          "definition": "I beräkningen tar vi hela massan före minus hela massan efter reaktionen.",
+          "question": "Vilka massor ska stå i den andra summan?"
+        }
+      ]
     },
     {
       "index": 8,
@@ -201,22 +295,45 @@ const J15Slides={
           "Elektroner bromsas i röntgenröret. Fotonerna passerar kroppen och dämpas olika mycket i olika vävnader innan detektorn ger en projektion.",
           "En röntgenbild är en projektion: detektorn mäter den strålning som passerar längs olika vägar genom kroppen. Tätare eller mer absorberande områden ger annan signal."
         ]
-      }
+      },
+      "concepts": [
+        {
+          "term": "Röntgen",
+          "aliases": [
+            "röntgenstrålning"
+          ],
+          "definition": "Fotonerna dämpas olika mycket i olika vävnader. Detektorn registrerar de fotoner som kommer igenom.",
+          "question": "Varför syns benen i handen?"
+        }
+      ]
     },
     {
       "index": 3,
       "title": "CT – många röntgenbilder blir snitt",
       "model": "ct",
       "practiceTopic": 0,
-      "focus": "CT använder många röntgenprojektioner från olika håll för att rekonstruera snitt. Det är inte en enda vanlig röntgenbild som direkt visar alla djup.",
+      "focus": "Följ röntgenstrålarna från två olika vinklar i CT-figuren. Det som överlappar i en riktning kan skiljas åt i en annan.",
       "protected": false,
       "support": {
         "stages": [
-          "En projektion skiljer inte automatiskt alla djup åt.",
-          "CT använder många röntgenprojektioner från olika håll för att rekonstruera snitt. Det är inte en enda vanlig röntgenbild som direkt visar alla djup.",
-          "CT kombinerar många röntgenprojektioner från olika riktningar. Rekonstruktionen använder skillnaderna mellan projektionerna för att beräkna snitt."
-        ]
-      }
+          "Tänk dig att två ben ligger bakom varandra sett från ett håll.",
+          "Följ röntgenstrålarna från två olika vinklar i CT-figuren. Det som överlappar i en riktning kan skiljas åt i en annan.",
+          "Datorn kombinerar många projektioner till snitt. Förklara nu för dig själv vad en enda projektion saknar."
+        ],
+        "challenge": "Vad är skillnaden mellan att upprepa samma projektion och att ta en ny vinkel?",
+        "answer": "Flera mätningar från samma håll kan minska slumpmässiga variationer, men strukturerna överlappar fortfarande. En ny vinkel ger annan information om deras lägen."
+      },
+      "concepts": [
+        {
+          "term": "Datortomografi",
+          "aliases": [
+            "CT",
+            "DT"
+          ],
+          "definition": "Många röntgenprojektioner från olika håll används för att beräkna snittbilder.",
+          "question": "Vad tillför en ny vinkel?"
+        }
+      ]
     },
     {
       "index": 4,
@@ -231,52 +348,125 @@ const J15Slides={
           "Börja med magnetfältet och därefter radiopulsen och signalen. MR behöver inte joniserande röntgenstrålning för denna signal.",
           "MR använder starkt magnetfält och radiofrekventa pulser. Signaler från atomkärnor i olika miljöer ger information som kan byggas till en bild."
         ]
-      }
+      },
+      "concepts": [
+        {
+          "term": "Magnetresonanstomografi",
+          "aliases": [
+            "MR",
+            "magnetkamera"
+          ],
+          "definition": "I ett magnetfält påverkas vätekärnor av radiopulser. En mottagare registrerar radiosignalen från dem.",
+          "question": "Behövs joniserande strålning?"
+        }
+      ]
     },
     {
       "index": 5,
       "title": "PET – positroner och två gammafotoner",
       "model": "pet",
       "practiceTopic": 2,
-      "focus": "Spårämnet kan ge positroner. Vid annihilation med en elektron uppstår i idealmodellen två gammafotoner som går nära motsatta riktningar.",
+      "focus": "Vid annihilation med en elektron bildas i modellen två gammafotoner. Följ dem åt nästan motsatta håll fram till detektorringen.",
       "protected": false,
       "support": {
         "stages": [
-          "Positron och elektron är olika partiklar; en foton är inte en elektron.",
-          "Spårämnet kan ge positroner. Vid annihilation med en elektron uppstår i idealmodellen två gammafotoner som går nära motsatta riktningar.",
-          "En positron kan annihilera med en elektron. I den idealiserade PET-modellen bildas två gammafotoner i nära motsatta riktningar. Sammanträffande registrering begränsar var händelsen kan ha skett."
-        ]
-      }
+          "Börja inne i kroppen. Spårämnet kan sända ut en positron. Vad möter den?",
+          "Vid annihilation med en elektron bildas i modellen två gammafotoner. Följ dem åt nästan motsatta håll fram till detektorringen.",
+          "Markera de två nästan samtidiga träffarna. Dra en linje mellan dem. Visa två möjliga platser längs linjen för samma par av träffar."
+        ],
+        "challenge": "Om fotonerna sänds ut samtidigt och den ena kommer fram tidigare, vilken detektor ligger närmast händelsen?",
+        "answer": "Den som registrerar först, om vi antar samma fart, raka banor och inga mätfel. Den kortare vägen tar kortare tid. Utan tidsuppgiften har vi bara linjen."
+      },
+      "concepts": [
+        {
+          "term": "PET",
+          "aliases": [
+            "positronemissionstomografi"
+          ],
+          "definition": "Vid annihilation bildas två gammafotoner som kan registreras parvis i en detektorring.",
+          "question": "Vad visar linjen mellan träffarna?"
+        },
+        {
+          "term": "Annihilation",
+          "aliases": [
+            "positron"
+          ],
+          "definition": "En positron möter en elektron. I vår modell bildas två gammafotoner.",
+          "question": "Vilka partiklar når PET-detektorerna?"
+        }
+      ]
     },
     {
       "index": 6,
       "title": "Gammakamera – gamma från kroppen",
       "model": "gamma",
       "practiceTopic": 3,
-      "focus": "Följ en gammafoton från kroppen genom kollimatorn till detektorn. Kollimatorn väljer riktningar och släpper därför också bort många fotoner.",
+      "focus": "Följ en gammafoton mot kollimatorn. Bara vissa riktningar släpps igenom. En enda sådan träff kan registreras.",
       "protected": false,
       "support": {
         "stages": [
-          "Strålningens riktning och signalens ursprung behöver skiljas åt.",
-          "Följ en gammafoton från kroppen genom kollimatorn till detektorn. Kollimatorn väljer riktningar och släpper därför också bort många fotoner.",
-          "Ett spårämne i kroppen avger gamma. Kollimatorn framför detektorn begränsar vilka riktningar som släpps igenom så att signalerna kan lokaliseras."
-        ]
-      }
+          "Både PET och gammakamera använder spårämnen. Börja med det som händer precis före detektorn.",
+          "Följ en gammafoton mot kollimatorn. Bara vissa riktningar släpps igenom. En enda sådan träff kan registreras.",
+          "Rita en pil mot kameran och två pilar mot PET-ringen. Förklara med egna ord varför PET behöver koppla ihop två träffar."
+        ],
+        "challenge": "Om kollimatorn tas bort kan fler fotoner nå kameran. Blir det då lättare att se varifrån de kom?",
+        "answer": "Nej. Fotoner från fler riktningar kan träffa samma del av detektorn. Fler träffar ersätter inte den information om riktning som kollimatorn gav."
+      },
+      "concepts": [
+        {
+          "term": "Gammakamera",
+          "aliases": [
+            "skintigrafi"
+          ],
+          "definition": "Enskilda gammafotoner från ett spårämne registreras efter att de passerat en kollimator.",
+          "question": "Vad är annorlunda vid PET?"
+        },
+        {
+          "term": "Kollimator",
+          "aliases": [
+            "kollimatorn"
+          ],
+          "definition": "Kollimatorn släpper igenom fotoner från utvalda riktningar.",
+          "question": "Vad förlorar man om alla riktningar släpps igenom?"
+        }
+      ]
     },
     {
       "index": 7,
       "title": "Strålbehandling – vart tar energin vägen?",
       "model": "treatment",
       "practiceTopic": 4,
-      "focus": "Förklara var energin lämnas. Bildens jämförelse av elektroner, fotoner och protoner är en fysikalisk principbeskrivning, inte en instruktion för behandling.",
+      "focus": "Jämför hur mycket energi som avges före, i och efter målområdet. Protonernas topp ligger nära slutet av deras räckvidd.",
       "protected": false,
       "support": {
         "stages": [
-          "Absorberad energi kan påverka materia.",
-          "Förklara var energin lämnas. Bildens jämförelse av elektroner, fotoner och protoner är en fysikalisk principbeskrivning, inte en instruktion för behandling.",
-          "Jämför var olika strålslag lämnar energi längs sin väg. Fysikmodellen visar principer för energideposition och avgränsar inte en individuell behandling."
-        ]
-      }
+          "Markera målets djup i figuren. Följ sedan en kurva i taget.",
+          "Jämför hur mycket energi som avges före, i och efter målområdet. Protonernas topp ligger nära slutet av deras räckvidd.",
+          "Byt måldjup och jämför igen. Vid en dosberäkning behöver du den absorberade energin och massan som tog emot den."
+        ],
+        "challenge": "Två områden får samma absorberade dos. Måste de ha tagit upp lika mycket energi?",
+        "answer": "Nej. Dosen anger energi per kilogram. Om ett område har dubbelt så stor massa krävs dubbelt så mycket absorberad energi för samma dos."
+      },
+      "concepts": [
+        {
+          "term": "Braggtopp",
+          "aliases": [
+            "protonbehandling"
+          ],
+          "definition": "Protoner avger mycket energi nära slutet av sin räckvidd.",
+          "question": "På vilket djup ligger toppen i modellen?"
+        },
+        {
+          "term": "Absorberad dos",
+          "aliases": [
+            "dos",
+            "gray",
+            "Gy"
+          ],
+          "definition": "Absorberad energi per kilogram mäts i gray.",
+          "question": "Vad händer med dosen om samma energi fördelas över dubbelt så stor massa?"
+        }
+      ]
     },
     {
       "index": 8,
