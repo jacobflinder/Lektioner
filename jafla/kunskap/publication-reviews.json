@@ -2995,6 +2995,11 @@
       "kind": "technical-only",
       "sourceDigest": "55ea6b9224add50b9f5b982996250461e1d1ee0d57a973da48f655f42527b17b",
       "note": "Riktat regressionstest för fortsättningslänk, Lenz-fall, grafer, matematiska mellanled och bredd. Inget undervisningsstoff ändras av testfilen."
+    },
+    "ma5/kapitel-1/qa/pilot.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "04c7c971c5925f8d8f0416a5d214e424d29bf85c50671e9a873003acb2e30650",
+      "note": "Pilotkontrollen väljer den aktuella sammanfattningen i nästlade svar och öppnar klädmodellen på additionsbilden. Endast testselektorer ändras, undervisningsinnehåll och Jafla är oförändrade."
     }
   },
   "exclusions": {
