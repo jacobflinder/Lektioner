@@ -13551,7 +13551,7 @@
       ],
       "path": "mato1c/kapitel-4/sinussatsen/index.html",
       "blob": "4f589b7381c6479fc52eafae43ac813e5c8cc163",
-      "location": "Vi känner en motstående sida och vinkel",
+      "location": "Vilken vinkel hör till 4,0 m?",
       "url": "mato1c/kapitel-4/sinussatsen/",
       "body": "Para sida med dess motstående vinkel. A=20°,B=30°,c=4,0 m: C=180°−20°−30°=130°. a/sin 20°=4,0/sin 130° ⇒a=4,0 sin 20°/sin 130°≈1,8 m.",
       "review": "source-reviewed pilot; teacher approval pending",
@@ -24937,7 +24937,7 @@
             "status": "method-support"
           },
           {
-            "title": "Vi känner en motstående sida och vinkel",
+            "title": "Vilken vinkel hör till 4,0 m?",
             "cardIds": [
               "ma3c-trig-sinussatsen-side"
             ],
