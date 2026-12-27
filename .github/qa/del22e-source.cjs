@@ -7,7 +7,7 @@ const ledger=require('../../granskning/mathml-del-22e-fy2-ledger.json');
 const {createHash}=require('node:crypto');
 const previous=JSON.parse(execFileSync('git',['show','0d967a0ba0f31843712e5630b958f9af0a163afe:'+p],{encoding:'utf8'}));
 const revisedInductionBodies={
- 0:'d4c7789d9236254c16158f54bea2afa28d353ba55c0c5fa702f4cf34169c48b6',
+ 0:'3a40ae81118f286f28c2a759166398e0ed5acfe64f7acfa185db0495e0298588',
  2:'921bd1c29b33cc886c8e982f42184deb24d75a822cb3903ea93f93d73c296bbb',
  3:'33b712d53997c8cd834e4df4b55435b96f94a56cdbb494acfc33adb525a95739',
  4:'84f03125a620af3015fc0a86afe48d1923a1d7cd206a87c327ee0a15ae7a2723',
@@ -19,7 +19,31 @@ for(const [i,hash] of Object.entries(revisedInductionBodies)){
  assert.equal(createHash('sha256').update(t.body).digest('hex'),hash,'Induction review body '+i);
  t.body=previous.review_groups['induktion-v3'].topics[i].body;
 }
-const continuation=after.weeks.find(w=>w.year===2027&&w.week===3).items[0];
+// The teacher's two-session structure and the review introduction are checked
+// separately before restoring the historical planning baseline.
+const w2=after.weeks.find(w=>w.year===2027&&w.week===2).items[1];
+assert.equal(w2.title,'Induktion 1 – rörelse och magnetiskt flöde');
+assert.equal(w2.note,'Följ originalbild 1–15. Avsluta med jämförelsen av de två sätten att bestämma spänningen och stäm av målen.');
+assert.deepEqual(w2.links,[['Öppna lektion 1','kapitel-3/induktion/']]);
+delete w2.note; w2.title='Induktion: induktionslagen på två sätt'; w2.links[0][0]='Öppna lektionen';
+const w3=after.weeks.find(w=>w.year===2027&&w.week===3);
+assert.equal(w3.items[0].title,'Induktion 2 – Lenz lag och flödesgrafer');
+assert.equal(w3.items[0].note,'Börja vid originalbild 16. Återkalla induktionslagen från lektion 1 före arbetet med Lenz lag.');
+assert.deepEqual(w3.items[0].links,[['Öppna lektion 2','kapitel-3/induktion/#fortsattning']]);
+assert.equal(w3.items[1].title,'Veckokoll 3 – sammanfattning av induktion');
+delete w3.items[0].note; w3.items[0].title='Induktionslagen fortsätter'; w3.items[0].links[0][0]='Öppna lektionen';
+w3.items[1].title='Veckokoll 3 – induktion';
+const review=after.review_groups['induktion-v3'];
+assert.equal(review.heading,'Sammanfattning inför Veckokoll 3');
+assert.deepEqual(review.goals,[
+ 'Förklara laddningsseparationen och sambandet U = BLv.',
+ 'Bestämma inducerad spänning från flödesändring eller grafens lutning.',
+ 'Förklara strömriktning och bromsverkan med Lenz lag.'
+]);
+assert.equal(review.sequence,'Återkalla först sambanden utan hjälp. Öppna sedan en punkt i taget och jämför med din egen förklaring. Avsluta med att förklara ett exempel för en kamrat.');
+review.heading=previous.review_groups['induktion-v3'].heading;
+delete review.goals; delete review.sequence;
+const continuation=w3.items[0];
 assert.equal(continuation.links[0][1],'kapitel-3/induktion/#fortsattning');
 continuation.links[0][1]='kapitel-3/induktion/';
 
