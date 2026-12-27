@@ -120,7 +120,7 @@
     "cosine": [
       {
         "path": "mato1c/kapitel-4/cosinussatsen/index.html",
-        "sha256": "9221410197f270c1619f817a457b56732d68ce96b8a085560fe1631b9f566909"
+        "sha256": "0b4b3d2e37cd85194f0ae2737079157f2c437ddcc6b515a1fb244b4050aaa2d4"
       },
       {
         "path": "mato1c/kapitel-4/assets/del14-math.js",
@@ -129,6 +129,10 @@
       {
         "path": "mato1c/kapitel-4/assets/lesson.js",
         "sha256": "ae412cf9d048c3f8883c370989575d990f20eebb0c2708ecb99bc7a1ac01082a"
+      },
+      {
+        "path": "mato1c/kapitel-4/cosinussatsen/pedagogik-v45.js",
+        "sha256": "5817897d31ba76952abe1b538815ed84592fcf60009e02248d0343f34e563d27"
       }
     ],
     "permutation": [
@@ -311,6 +315,14 @@
       ],
       "base": "70e3912e25fe144279bd45c160119e61154c1311",
       "protocol": "granskning/ma3c-vt27/vecka-04-05/sinussatsens-tva-fall.md"
+    },
+    "cosine": {
+      "paths": [
+        "mato1c/kapitel-4/cosinussatsen/index.html",
+        "mato1c/kapitel-4/cosinussatsen/pedagogik-v45.js"
+      ],
+      "base": "70e3912e25fe144279bd45c160119e61154c1311",
+      "protocol": "granskning/ma3c-vt27/vecka-04-05/cosinussatsen.md"
     }
   }
 }

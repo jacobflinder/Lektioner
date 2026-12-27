@@ -893,12 +893,12 @@ const J15Slides={
       "title": "Cosinussatsen",
       "model": "cosine",
       "practiceTopic": 0,
-      "focus": "Cosinussatsen knyter tre sidor till vinkeln mellan två av dem. Identifiera den mellanliggande vinkeln innan du sätter in tal.",
+      "focus": "Om inget komplett motstående par är känt kan vi behöva cosinussatsen. Förutsäg hur c ändras när C ökar.",
       "protected": false,
       "support": {
         "stages": [
           "Kvadrering, positiv rot och en vinkel mellan två sidor.",
-          "Cosinussatsen knyter tre sidor till vinkeln mellan två av dem. Identifiera den mellanliggande vinkeln innan du sätter in tal.",
+          "Om inget komplett motstående par är känt kan vi behöva cosinussatsen. Förutsäg hur c ändras när C ökar.",
           "Sidan mot den mellanliggande vinkeln får sin kvadrat från cosinussatsen. Beräkna hela högerledet före roten och välj positiv längd."
         ]
       }
@@ -908,12 +908,12 @@ const J15Slides={
       "title": "Cosinussatsen i en triangel",
       "model": "cosine",
       "practiceTopic": 0,
-      "focus": "Sidan c ligger mot C och vinkeln C ligger mellan a och b. Samma namngivning ska gälla i formeln och figuren.",
+      "focus": "Sidan ensam i kvadrat hör till vinkeln i cosinustermen. Vinkeln ligger mellan de två andra sidorna.",
       "protected": false,
       "support": {
         "stages": [
           "Kvadrering, positiv rot och en vinkel mellan två sidor.",
-          "Sidan c ligger mot C och vinkeln C ligger mellan a och b. Samma namngivning ska gälla i formeln och figuren.",
+          "Sidan ensam i kvadrat hör till vinkeln i cosinustermen. Vinkeln ligger mellan de två andra sidorna.",
           "Sidan mot den mellanliggande vinkeln får sin kvadrat från cosinussatsen. Beräkna hela högerledet före roten och välj positiv längd."
         ]
       }
@@ -923,12 +923,12 @@ const J15Slides={
       "title": "Bevis när C är spetsig",
       "model": "proof",
       "practiceTopic": 3,
-      "focus": "Uttryck samma höjd i kvadrat i de båda rätvinkliga deltrianglarna. Utveckla hela kvadraten och använd projektionen.",
+      "focus": "Utveckla (b − p)² till b² − 2bp + p². Minustecknet utanför parentesen påverkar alla tre termer.",
       "protected": false,
       "support": {
         "stages": [
           "Pythagoras i två deltrianglar och kvadreringsregeln för en parentes.",
-          "Uttryck samma höjd i kvadrat i de båda rätvinkliga deltrianglarna. Utveckla hela kvadraten och använd projektionen.",
+          "Utveckla (b − p)² till b² − 2bp + p². Minustecknet utanför parentesen påverkar alla tre termer.",
           "Uttryck samma höjds kvadrat från två håll. Likställ och utveckla parentesen med hela dubbla produkten. Ersätt projektionen med dess cosinussamband."
         ]
       }
@@ -938,12 +938,12 @@ const J15Slides={
       "title": "Bevis när C är trubbig",
       "model": "proof",
       "practiceTopic": 3,
-      "focus": "Vid trubbig C ligger höjdfoten utanför triangeln. Projektionen som positiv hjälplängd får därför ett annat samband med cosinus än i det spetsiga fallet.",
+      "focus": "p är en positiv längd. cos C är negativ, så p = −a cos C är positiv. Sätt in detta i +2bp.",
       "protected": false,
       "support": {
         "stages": [
           "Pythagoras i två deltrianglar och kvadreringsregeln för en parentes.",
-          "Vid trubbig C ligger höjdfoten utanför triangeln. Projektionen som positiv hjälplängd får därför ett annat samband med cosinus än i det spetsiga fallet.",
+          "p är en positiv längd. cos C är negativ, så p = −a cos C är positiv. Sätt in detta i +2bp.",
           "Uttryck samma höjds kvadrat från två håll. Likställ och utveckla parentesen med hela dubbla produkten. Ersätt projektionen med dess cosinussamband."
         ]
       }
@@ -953,12 +953,12 @@ const J15Slides={
       "title": "När C är rät",
       "model": "right",
       "practiceTopic": 2,
-      "focus": "För en rät mellanliggande vinkel är cosinus noll. Cosinussatsen övergår då i Pythagoras sats.",
+      "focus": "Jämför c² med summan av sidkvadraterna när vinkeln passerar 90°.",
       "protected": false,
       "support": {
         "stages": [
           "Pythagoras sats och cosinus för rät vinkel.",
-          "För en rät mellanliggande vinkel är cosinus noll. Cosinussatsen övergår då i Pythagoras sats.",
+          "Jämför c² med summan av sidkvadraterna när vinkeln passerar 90°.",
           "Cosinussatsens extra term innehåller cosinus för den mellanliggande vinkeln. Vid rät vinkel försvinner den och Pythagoras återstår."
         ]
       }
@@ -968,12 +968,12 @@ const J15Slides={
       "title": "Hur lång är sidan c?",
       "model": "cosine",
       "practiceTopic": 0,
-      "focus": "Beräkna först sidans kvadrat med hela cosinustermen. Ta därefter den positiva roten och avrunda sist.",
+      "focus": "Beräkna hela högerledet. Roten måste vara positiv eftersom c är en längd.",
       "protected": false,
       "support": {
         "stages": [
           "Kvadrering, positiv rot och en vinkel mellan två sidor.",
-          "Beräkna först sidans kvadrat med hela cosinustermen. Ta därefter den positiva roten och avrunda sist.",
+          "Beräkna hela högerledet. Roten måste vara positiv eftersom c är en längd.",
           "Sidan mot den mellanliggande vinkeln får sin kvadrat från cosinussatsen. Beräkna hela högerledet före roten och välj positiv längd."
         ]
       }
@@ -983,12 +983,12 @@ const J15Slides={
       "title": "Hur stor är vinkeln C?",
       "model": "inverse",
       "practiceTopic": 1,
-      "focus": "När tre sidor är kända kan cosinus för vinkeln lösas ut. Kontrollera triangelolikheten och att kvoten ligger mellan minus ett och ett innan arcus.",
+      "focus": "Flytta c², dividera med 2ab och använd arccos först när cos C är isolerat.",
       "protected": false,
       "support": {
         "stages": [
           "Triangelolikheten och arcus i gradläge.",
-          "När tre sidor är kända kan cosinus för vinkeln lösas ut. Kontrollera triangelolikheten och att kvoten ligger mellan minus ett och ett innan arcus.",
+          "Flytta c², dividera med 2ab och använd arccos först när cos C är isolerat.",
           "Lös ut cosinus för vinkeln från cosinussatsen. Sätt in sidorna i rätt ordning, beräkna kvoten och använd arccos. En giltig triangel ger ett cosinusvärde mellan minus ett och ett."
         ]
       }
