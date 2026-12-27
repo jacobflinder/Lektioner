@@ -690,7 +690,7 @@
     },
     {
       "index": 4,
-      "title": "Hur stor behöver rutan vara?",
+      "title": "Vilken sida fungerar?",
       "model": "square",
       "focus": "Placera personer som punkter i kvadratens hörn och jämför sidor och diagonaler med avståndskravet.",
       "protected": false,
@@ -739,7 +739,7 @@
       "index": 2,
       "title": "Additionsprincipen",
       "model": "union",
-      "focus": "Identifiera överlappet i eller-fallet. Dessa utfall ska finnas kvar en gång i svaret.",
+      "focus": "Byt mellan och och eller i rutnätet. Vilka val tillhör båda cirklarna och hur många gånger räknas de?",
       "protected": false,
       "sourceSlide": "addition",
       "sourcePath": "ma5/kapitel-1/multiplikations-och-additionsprincipen/"
@@ -748,7 +748,7 @@
       "index": 3,
       "title": "Samma klädval – olika villkor",
       "model": "and",
-      "focus": "Bestäm först om det är och eller eller. Byt därefter den gynnsamma mängden i samma klädmodell.",
+      "focus": "Förklara varför båda villkoren begränsar urvalet. Jämför med rutnätet på föregående bild.",
       "protected": false,
       "sourceSlide": "och-eller",
       "sourcePath": "ma5/kapitel-1/multiplikations-och-additionsprincipen/"
@@ -782,7 +782,7 @@
     },
     {
       "index": 7,
-      "title": "Extra stöd: binära tal (1132)",
+      "title": "Frivilligt · binära tal (1132)",
       "model": "binary",
       "focus": "Detta är extra stöd utanför dagens tilldelade intervall. Läs platsvärdena som potenser av två.",
       "protected": false,

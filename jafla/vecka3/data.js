@@ -7,7 +7,7 @@ const V3=[
 {id:'induktion',title:'Induktionslagen – fortsättning',course:'Fy2',path:'fy2/kapitel-3/induktion/',summary:'En förändring av magnetiskt flöde ger inducerad spänning. Lenz lag bestämmer riktningen. Flödets höjd och dess ändring per sekund ska hållas isär.',topics:['Flödets ändring','Faradays lag','Konstant flöde','Rörelseinduktion','Lenz lag']},
 {id:'intro',title:'Introduktion Ma5',course:'Ma5',path:'ma5/kapitel-1/introduktion/',summary:'I diskreta situationer räknar vi åtskilda möjligheter. Vid likformiga slumpförsök är sannolikheten antalet gynnsamma utfall delat med antalet möjliga.',topics:['Tärningsutfall','Diskret eller kontinuerlig','Platser och personer','Sannolikhet som bråk']},
 {id:'lada',title:'Lådprincipen',course:'Ma5',path:'ma5/kapitel-1/ladprincipen/',summary:'Om varje låda högst får innehålla k föremål ryms högst n gånger k föremål. Ett till tvingar fram minst k+1 i någon låda. Det är en garanti, inte en exakt fördelning.',topics:['Enkla lådprincipen','Generaliserade principen','Vad är garanterat?','Motivera med kapacitet']},
-{id:'val',title:'Multiplikations- och additionsprincipen',course:'Ma5',path:'ma5/kapitel-1/multiplikations-och-additionsprincipen/',summary:'Multiplicera val i flera steg när antalet fortsättningar är känt för varje tidigare val. Addera åtskilda alternativ. Dra bort överlapp en gång när samma utfall annars räknas två gånger.',topics:['Val i flera steg','Åtskilda alternativ','Överlapp','Gynnsamma utfall']}
+{id:'val',title:'Multiplikations- och additionsprincipen',course:'Ma5',path:'ma5/kapitel-1/multiplikations-och-additionsprincipen/',summary:'Multiplicera val i flera steg när varje första val har lika många fortsättningar. Addera åtskilda alternativ. Dra bort överlapp en gång när samma utfall annars räknas två gånger.',topics:['Val i flera steg','Åtskilda alternativ','Överlapp','Gynnsamma utfall']}
 ];
 const fm=x=>Number(x.toFixed(5)).toLocaleString('sv-SE',{maximumFractionDigits:5,useGrouping:false});
 const M=s=>'<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">'+s+'</math>';
@@ -88,5 +88,17 @@ function task(id,topic,serial=0){
  if(topic===3)set('Det finns '+(k*6)+' lika sannolika fullständiga klädval. '+(k*2)+' uppfyller villkoret. Bestäm sannolikheten.','1/3','','Räkna gynnsamma och totala utfall i samma modell.',[step('Sannolikhet','Likformighet behövs för kvoten.',eq(I('P'),F(N(k*2),N(k*6))+O('=')+F(N(1),N(3))))],'',cp('Hur många fullständiga val är möjliga?',k*6,'Det totala antalet står i uppgiften och används som nämnare.'));
  }
  if(id==='induktion'&&topic===2)q.figure=figure('flux',0);
+ if(id==='intro' && topic===0){
+  q.hint='Vilka sidor på tärningen är jämna?';
+  q.steps.unshift(step('Varför inte 1/6?', 'Tvåan ger ett jämnt tal. Pröva också fyran och sexan.'),step('Händelsen','Alla sex sidor är lika sannolika. Tre ger jämnt, alltså tre sjättedelar.'));
+ }
+ if(id==='lada' && topic===2){
+  q.hint='Hur många kan du lägga i var och en av de tre lådorna utan att nå fyra?';
+  q.steps.unshift(step('Varför räcker inte nio?', 'Rita tre prickar i varje låda. Då har du använt nio utan att nå fyra.'));
+ }
+ if(id==='val' && topic===2){
+  q.hint='Vilket klädval ligger i båda cirklarna?';
+  q.steps.unshift(step('Varför drar vi bort åtta i klädexemplet?', 'B1 T1 D1 finns bland både tröjorna och dofterna. Fyra byxor, två rätta tröjor och en rätt doft ger åtta sådana val.'),step('Räkna en gång','Varje gemensamt val räknas två gånger när grupperna adderas. Dra bort en kopia av varje. Hur många är gemensamma här?'));
+ }
  return q;
 }
