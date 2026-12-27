@@ -528,3 +528,10 @@ MA5-V3-JAFLA · 2026-12-27 · Ma5 kapitel 1, geometri och binar, v3 mot b5f5bae7
 MA5-V3-JAFLA · 2026-12-27 · Ma5 kapitel 1, geometri och binar, v3 mot b5f5bae7. Sol fann olika rubriker i panelens källa och HTML. Synkade support.js och support-map.json, därefter PASS 87 bilder i check-integrated. Publik kontroll återstår.
 
 - Luna 2026-12-27: MA5-V3-LADA och MA5-V3-JAFLA omkontrollerade i isolerad kopia av PR #632. 9/10/12 och Jaflas geometri- och binärbilder verifierade med Chromium och WebKit respektive integrerat Chromium-test. Lokal rättelse verifierad, publik kontroll återstår.
+
+## Fy1 v4–5 · 2026-12-27 · bas 70e3912e25fe144279bd45c160119e61154c1311
+
+- FY1-98-08-MASSOR · Hög. I fusion-och-fission/lektion.js bild 8 uppmanades eleven att själv beräkna massorna utan synliga ingångsvärden. Tre värden ligger nu före stegen och i Jaflas första ledtråd. Kontrollerat i lokal mobilvy. Åtgärdad, inväntar slutgranskning.
+- FY1-99-01-HAND · Medel. I medicinska-metoder/lektion.js bild 1 angav lärartext och källkarta en handbild som saknades i elevvyn. Egen schematisk hand och koppling till CT på bild 4. Åtgärdad, inväntar slutgranskning.
+- FY1-99-07-KANAL · Hög. På bild 7 slutade banorna vid kollimatorn och texten på detektorn hade låg kontrast. Ny schematisk geometri med en detekterad foton och en stoppad. Jämförelsen med PET låg före det egna försöket och visas nu på begäran. Kontrollerat i mobilvy och Jafla. Åtgärdad, inväntar slutgranskning.
+- FY1-98-99-BEGREPP · Medel. Standardlistan för respektive vecka 4-panel erbjöd bara ett begrepp. Sju respektive nio begrepp är nu knutna till lektionsbilderna. Två sökvägar provade i webbläsare. Resterande ingår i slutgranskningen.

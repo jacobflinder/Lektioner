@@ -369,3 +369,7 @@ Gren `draft/ma3c-enhetscirkeln-vt27`, bas 4d7188dd. Stegvis huvudfigur och lager
 ### Ma3c VT27 – Areasatsen, konstruktionsgren
 
 Pedagogisk vidareutveckling för 22 januari 2027 på `draft/ma3c-areasatsen-vt27`, byggd ovanpå den opublicerade grenen för PR 625. Gemensam fokusmotor behålls. Höjd-, vinkel- och beräkningslager styrs av eleven och läraren. Alla svar visas efter avsiktlig handling. Lokal Chromium/WebKit-matris vid 320/390/768/1280/1920 px är redovisad i [överlämningen](ma3c-vt27/vecka-02-03/areasatsen-overlamning.md). KONSTRUERAD – GRANSKNING ÅTERSTÅR. Ingen historisk liveattest ändrad. Ingen publicering.
+
+### Fy1 9.8 och 9.9 · arbetsgren 2026-12-27
+
+Tidigare livebevis gäller publicerad version. I utkastet för veckorna 4–5 har ledtrådarna på 9.8 bild 8 och 9.9 bild 7 öppnats i aktivt fokusläge vid 390 px. Första förklaringen var läsbar med opacitet 1. Ingen gemensam fokusändring. Fullständig regression i båda motorerna, projektor och livekontroll återstår. Se [protokollet](fy1-v4-v5-20261227.md).
