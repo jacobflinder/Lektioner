@@ -1953,7 +1953,7 @@
     },
     "mato1c/kapitel-4/tillampningar-och-problemlosning/index.html": {
       "kind": "content",
-      "sourceDigest": "739f78a74b6a567fa6b8cd5ee9c82d5df8dcd19a0bd0a16ae973e181a34525f0",
+      "sourceDigest": "620817ed35fe18098bf94bfccd29bf41c7a1f6b81f9213118877fdc137d5c2bf",
       "note": "2026-12-27: metodtrogen utveckling. Befintliga MathML-uttryck och återkopplingsmål bevarade; ny interaktion och bildspecifikt stöd. Oberoende renderingsgranskning återstår.",
       "cardIds": [
         "ma3c-trig-tillampningar-och-problemlosning-book",

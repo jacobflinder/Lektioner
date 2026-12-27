@@ -51,7 +51,7 @@ Detta är didaktiska hypoteser utifrån materialet. Använd elevernas faktiska s
 
 ## Uppdrag 1 • Sinussatsen
 
-**Sökväg** `mato1c/kapitel-4/sinussatsen/`  
+**Sökväg** `mato1c/kapitel-4/sinussatsen/`
 **Bok enligt planeringen** s. 234–235. Nivå 1 omfattar 4315–4318 och nivå 2 omfattar 4319–4320. Båda nivåerna görs i sin helhet.
 
 **Bedömning.** Höjden och härledningen finns redan. Det svåra skiftet är att eleven först använder b tillsammans med A i höjduttrycket, men sedan parar a med A i sinussatsen. Ett alltför tidigt färgpar kan till och med förstärka felet. Skilj tydligt på deltriangeln och hela triangeln.
@@ -73,7 +73,7 @@ Detta är didaktiska hypoteser utifrån materialet. Använd elevernas faktiska s
 
 ## Uppdrag 2 • När ger sinussatsen två fall?
 
-**Sökväg** `mato1c/kapitel-4/sinussatsens-tva-fall/`  
+**Sökväg** `mato1c/kapitel-4/sinussatsens-tva-fall/`
 **Bok enligt planeringen** s. 236–239. Nivå 1 omfattar 4322–4327, nivå 2 omfattar 4328–4336 och nivå 3 omfattar 4337–4338.
 
 **Bedömning.** Den viktigaste figuren finns redan under den utfällbara undersökningen på bild 2. Den kan bli själva genomgångens utgångspunkt. Sex villkor belastar minnet om eleven saknar en geometrisk förklaring. Låt varje rad vara resultatet av en undersökning.
@@ -102,7 +102,7 @@ Testa också värden precis på båda sidor om gränserna med modellens tillgän
 
 ## Uppdrag 3 • Cosinussatsen
 
-**Sökväg** `mato1c/kapitel-4/cosinussatsen/`  
+**Sökväg** `mato1c/kapitel-4/cosinussatsen/`
 **Bok enligt planeringen** s. 240–243. Nivå 1 omfattar 4341–4346, nivå 2 omfattar 4347–4351 och nivå 3 omfattar 4352–4353.
 
 **Bedömning.** Bevisen för spetsig och trubbig vinkel finns redan som separata bilder. Låt eleven se varför figuren ger olika mellanled och samma slutformel. Den största risken är att en positiv hjälplängd p blandas ihop med det negativa värdet på cos C.
@@ -126,7 +126,7 @@ Testa också värden precis på båda sidor om gränserna med modellens tillgän
 
 ## Uppdrag 4 • Tillämpningar och problemlösning
 
-**Sökväg** `mato1c/kapitel-4/tillampningar-och-problemlosning/`  
+**Sökväg** `mato1c/kapitel-4/tillampningar-och-problemlosning/`
 **Bok enligt planeringen** s. 244–247. Nivå 1 omfattar 4357–4362, nivå 2 omfattar 4363–4369 och nivå 3 omfattar 4370–4372.
 
 **Bindande lärarbeslut.** Behåll webbens 20 cm, 13 cm och 30° genom hela huvuduppgiften, även i Jafla. Äldre underlag innehåller andra tal. Behåll båda avsedda metoderna, först sinussatsen med vinkelsumman, därefter cosinussatsen med pq-formeln. Slutkontrollen har egna tal.
