@@ -528,3 +528,9 @@ MA5-V3-JAFLA · 2026-12-27 · Ma5 kapitel 1, geometri och binar, v3 mot b5f5bae7
 MA5-V3-JAFLA · 2026-12-27 · Ma5 kapitel 1, geometri och binar, v3 mot b5f5bae7. Sol fann olika rubriker i panelens källa och HTML. Synkade support.js och support-map.json, därefter PASS 87 bilder i check-integrated. Publik kontroll återstår.
 
 - Luna 2026-12-27: MA5-V3-LADA och MA5-V3-JAFLA omkontrollerade i isolerad kopia av PR #632. 9/10/12 och Jaflas geometri- och binärbilder verifierade med Chromium och WebKit respektive integrerat Chromium-test. Lokal rättelse verifierad, publik kontroll återstår.
+
+### MA3C-V45-20261227 – trigonometri, pedagogiska fynd
+- Upptäckt 2026-12-27. Bas 70e3912e25fe144279bd45c160119e61154c1311. P2. Sinussatsen bild 4: rubriken antydde ett komplett motstående par innan C beräknats. Rättad rubrik och bildspecifikt stöd.
+- Sinussatsens två fall bild 2–6: tidigare modell ritade endast giltiga träffar; kompletterad med markerade ogiltiga träffar och förklaring.
+- Cosinussatsen bild 5: statiskt räta fallet kompletterat med kontinuerligt vinkelreglage och jämförelse. Tillämpningar bild 1–6: Jafla-frågan om arcsin förtydligad och fallmarkering tillagd.
+- Status: Åtgärdad, käll- och numerisk kontroll passerad. Faktisk rendering och elevpanel återstår. Se granskning/ma3c-vt27/vecka-04-05/.

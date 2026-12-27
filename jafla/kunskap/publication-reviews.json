@@ -265,30 +265,32 @@
       ]
     },
     "mato1c/kapitel-4/sinussatsen/index.html": {
-      "kind": "technical-only",
-      "sourceDigest": "9357c05165aabeaab61be396651658155e98374684cb6434dfcfc7abd4e66684",
-      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "kind": "content",
+      "sourceDigest": "d676e3b4e8e3cce42b8f55b7bdb3e92acd2b9c48d470daab6fabfcf9f47c8c05",
+      "note": "2026-12-27: metodtrogen utveckling. Befintliga MathML-uttryck och återkopplingsmål bevarade; ny interaktion och bildspecifikt stöd. Oberoende renderingsgranskning återstår.",
       "cardIds": [
         "ma3c-trig-sinussatsen-book",
         "ma3c-trig-sinussatsen-proof",
         "ma3c-trig-sinussatsen-side"
-      ]
+      ],
+      "coverage": "granskning/ma3c-vt27/vecka-04-05/sinussatsen.md"
     },
     "mato1c/kapitel-4/sinussatsens-tva-fall/index.html": {
-      "kind": "technical-only",
-      "sourceDigest": "9e155d80af9758867a3ffaaff0f736d2322f257867a0267b0604f7928e0e781a",
-      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "kind": "content",
+      "sourceDigest": "12011f45ceffc3d535d4c122481868d0e5ac0174282e352b53bc6eec3f3ef284",
+      "note": "2026-12-27: metodtrogen utveckling. Befintliga MathML-uttryck och återkopplingsmål bevarade; ny interaktion och bildspecifikt stöd. Oberoende renderingsgranskning återstår.",
       "cardIds": [
         "ma3c-trig-sinussatsens-tva-fall-book",
         "ma3c-trig-sinussatsens-tva-fall-candidates",
         "ma3c-trig-sinussatsens-tva-fall-cases",
         "ma3c-trig-sinussatsens-tva-fall-height"
-      ]
+      ],
+      "coverage": "granskning/ma3c-vt27/vecka-04-05/sinussatsens-tva-fall.md"
     },
     "mato1c/kapitel-4/cosinussatsen/index.html": {
-      "kind": "technical-only",
-      "sourceDigest": "8e77dae4f3f4dc782940535d8ab412ec78e69668764861564eee4b50fd803c33",
-      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "kind": "content",
+      "sourceDigest": "cc5ae642e32980439cb7ac089a621ec7475d1b3d239363970b253d9ee1a5728e",
+      "note": "2026-12-27: metodtrogen utveckling. Befintliga MathML-uttryck och återkopplingsmål bevarade; ny interaktion och bildspecifikt stöd. Oberoende renderingsgranskning återstår.",
       "cardIds": [
         "ma3c-trig-cosinussatsen-acute-proof",
         "ma3c-trig-cosinussatsen-angle",
@@ -296,7 +298,8 @@
         "ma3c-trig-cosinussatsen-formula",
         "ma3c-trig-cosinussatsen-obtuse-proof",
         "ma3c-trig-cosinussatsen-side"
-      ]
+      ],
+      "coverage": "granskning/ma3c-vt27/vecka-04-05/cosinussatsen.md"
     },
     "ma5/kapitel-1/permutationer/index.html": {
       "kind": "technical-only",
@@ -1947,6 +1950,18 @@
       ],
       "note": "Riktad K05-ändring: lade till en klickbar återblick om brytningslagen i starten. Kontrollerade kopplingen till tidigare lektion, stängd startvy och MathML-formeln; uppgiftsinnehåll och befintlig granskning är oförändrade.",
       "coverage": "K05-tillägget återknyter till brytningslagen: vinklar mäts från normalen och Snells lag visas som MathML. Den befintliga verkstadsuppgiften om vågor, gitter, diffraktion och brytning finns kvar; detta är en riktad kontroll av tillägget, inte en ny fullständig K01–K26- eller originalgranskning."
+    },
+    "mato1c/kapitel-4/tillampningar-och-problemlosning/index.html": {
+      "kind": "content",
+      "sourceDigest": "739f78a74b6a567fa6b8cd5ee9c82d5df8dcd19a0bd0a16ae973e181a34525f0",
+      "note": "2026-12-27: metodtrogen utveckling. Befintliga MathML-uttryck och återkopplingsmål bevarade; ny interaktion och bildspecifikt stöd. Oberoende renderingsgranskning återstår.",
+      "cardIds": [
+        "ma3c-trig-tillampningar-och-problemlosning-book",
+        "ma3c-trig-tillampningar-och-problemlosning-choice",
+        "ma3c-trig-tillampningar-och-problemlosning-cosine-method",
+        "ma3c-trig-tillampningar-och-problemlosning-sine-method"
+      ],
+      "coverage": "granskning/ma3c-vt27/vecka-04-05/tillampningar-och-problemlosning.md"
     }
   },
   "shared": {
@@ -3000,6 +3015,11 @@
       "kind": "technical-only",
       "sourceDigest": "04c7c971c5925f8d8f0416a5d214e424d29bf85c50671e9a873003acb2e30650",
       "note": "Pilotkontrollen väljer den aktuella sammanfattningen i nästlade svar och öppnar klädmodellen på additionsbilden. Endast testselektorer ändras, undervisningsinnehåll och Jafla är oförändrade."
+    },
+    "mato1c/kapitel-4/assets/ssa-model.js": {
+      "kind": "technical-only",
+      "sourceDigest": "9b905f5fea4ed505bcd8d97b94805c39c18eb1f5cb1936950554c1f6a7972e05",
+      "note": "Visar redan bortfiltrerade träffar; samma lösningsvillkor och beräkningar. Endast tvåfallslektionen använder modellen."
     }
   },
   "exclusions": {

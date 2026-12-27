@@ -33,6 +33,8 @@ jobs:
           python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/lesson.log 2>&1 &
           curl --fail --retry 12 --retry-connrefused --retry-delay 1 http://127.0.0.1:8123/ >/dev/null
           node .github/qa/ma3c-kap4-standard-all.cjs
+          node mato1c/kapitel-4/qa/v45-regression.cjs
+          QA_BROWSER="$QA_BROWSER" QA_WIDTH="$QA_WIDTH" node mato1c/kapitel-4/qa/v45-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
