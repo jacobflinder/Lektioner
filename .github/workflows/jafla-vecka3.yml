@@ -47,6 +47,7 @@ jobs:
         env:
           ENGINE: ${{ matrix.engine }}
         run: |
+          node fy2/kapitel-3/qa/induktion-v23.cjs
           node jafla/vecka3/check-browser.mjs
           node jafla/vecka3/check-integrated.mjs
           node jafla/vecka3/check-layout.mjs

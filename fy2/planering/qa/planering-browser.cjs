@@ -96,7 +96,8 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    assert.match(await page.locator('#v2027-14').textContent(),/inte s\. 266[\s\S]*inte 468, 470, 471/);
    assert.match(await page.locator('#v2027-16').textContent(),/läser sitt område själva/);
    const staticLinks=await page.locator('.links a').evaluateAll(as=>as.map(a=>a.getAttribute('href')));
-   assert(staticLinks.every(href=>/^\.\.\/kapitel-[1-5]\/[a-z0-9-]+\/$/.test(href)));
+   assert(staticLinks.every(href=>/^\.\.\/kapitel-[1-5]\/[a-z0-9-]+\/$/.test(href)||href==='../kapitel-3/induktion/#fortsattning'));
+   assert.equal(staticLinks.filter(href=>href==='../kapitel-3/induktion/#fortsattning').length,1);
    await page.screenshot({path:path.join(shots,'oversikt-'+w+'.png')});
    await page.locator('#toggle-all').click();
    assert.equal(await page.locator('.week[open]').count(),40);
@@ -186,8 +187,11 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
   const linkPage=await browser.newPage();
   const routes=new Set(data.weeks.flatMap(w=>w.items.flatMap(i=>(i.links||[]).map(l=>l[1]))));
   for(const href of routes){
+   // A continuation link must be tested as a fresh document, not a same-page hash change.
+   if(href.includes('#'))await linkPage.goto('about:blank');
    const response=await linkPage.goto(base+'/fy2/'+href);
-   assert.equal(response.status(),200,'Linked lesson missing: '+href);
+   assert.equal(response?.status(),200,'Linked lesson missing: '+href);
+   if(href==='kapitel-3/induktion/#fortsattning')assert.match(await linkPage.locator('.slide.active h1').innerText(),/Induktionsströmmen/);
   }
   await linkPage.close();
   console.log('Fy2 planering: four viewports, 40 weeks, 11 controls and '+routes.size+' real lesson routes passed');

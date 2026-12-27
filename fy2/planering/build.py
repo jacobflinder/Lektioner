@@ -46,9 +46,9 @@ for week in data["weeks"]:
         kind = item.get("kind", "lesson")
         lesson_links = item.get("links", [])
         for name, href in lesson_links:
-            if not name or not re.fullmatch(r"kapitel-[1-5]/[a-z0-9-]+/", href):
+            if not name or not re.fullmatch(r"kapitel-[1-5]/[a-z0-9-]+/(?:#fortsattning)?", href):
                 raise ValueError(f"Bad lesson link: {href}")
-            if os.environ.get("VERIFY_LINKS", "1") != "0" and not (repo / href / "index.html").is_file():
+            if os.environ.get("VERIFY_LINKS", "1") != "0" and not (repo / href.split("#", 1)[0] / "index.html").is_file():
                 raise FileNotFoundError(f"Linked lesson does not exist: {href}")
             links_count += 1
         building = week["chapter"] in (1, 2) and kind == "lesson" and not lesson_links
