@@ -13491,7 +13491,7 @@
         "sinussatsen"
       ],
       "path": "mato1c/kapitel-4/sinussatsen/index.html",
-      "blob": "4f589b7381c6479fc52eafae43ac813e5c8cc163",
+      "blob": "3089033841dbf13a50ab652b2645f31626cb926f",
       "location": "Sinussatsen – uppgifter s. 235",
       "url": "mato1c/kapitel-4/sinussatsen/",
       "body": "S.235. Båda hela nivåerna: 4315–4318 och 4319–4320. 4314 är genomgånget bokexempel. Socrative enligt källan, utan frågor/svar.",
@@ -13511,7 +13511,7 @@
         "höjd"
       ],
       "path": "mato1c/kapitel-4/sinussatsen/index.html",
-      "blob": "4f589b7381c6479fc52eafae43ac813e5c8cc163",
+      "blob": "3089033841dbf13a50ab652b2645f31626cb926f",
       "location": "Sinussatsen",
       "url": "mato1c/kapitel-4/sinussatsen/",
       "body": "h=b sin A=a sin B. Dividera b sin A=a sin B med ab: sin A/a=sin B/b. Med annan höjd fås sin A/a=sin B/b=sin C/c. Ekvivalent a/sin A=b/sin B=c/sin C. Supplementvinkel har samma sinus vid trubbig triangel. I deltriangeln vid A är b hypotenusa, medan a är motstående sida till A i hela triangeln. Efter division med ab förkortas b till vänster och a till höger.",
@@ -13550,7 +13550,7 @@
         "vinkelsumma"
       ],
       "path": "mato1c/kapitel-4/sinussatsen/index.html",
-      "blob": "4f589b7381c6479fc52eafae43ac813e5c8cc163",
+      "blob": "3089033841dbf13a50ab652b2645f31626cb926f",
       "location": "Vilken vinkel hör till 4,0 m?",
       "url": "mato1c/kapitel-4/sinussatsen/",
       "body": "Para sida med dess motstående vinkel. A=20°,B=30°,c=4,0 m: C=180°−20°−30°=130°. a/sin 20°=4,0/sin 130° ⇒a=4,0 sin 20°/sin 130°≈1,8 m.",
@@ -24927,7 +24927,7 @@
       },
       {
         "path": "mato1c/kapitel-4/sinussatsen/index.html",
-        "blob": "4f589b7381c6479fc52eafae43ac813e5c8cc163",
+        "blob": "3089033841dbf13a50ab652b2645f31626cb926f",
         "locations": [
           {
             "title": "Sinussatsen",

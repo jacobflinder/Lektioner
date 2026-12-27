@@ -45,3 +45,7 @@ Källkontroll: varje befintligt MathML-block och återkopplings-ID finns kvar; b
 | K26 | EJ KONTROLLERAD | Oberoende kontroll återstår; källkodskontroll är inte godkännande. |
 
 Status: KONSTRUERAD – GRANSKNING ÅTERSTÅR. Chromium/WebKit saknas i lokal miljö. Testfil för browserregression tillagd; CI måste avläsas på PR-revision. Ingen merge eller publicering.
+
+## Lunas granskning
+
+Se [samlad slutgranskning](LUNA-SLUTGRANSKNING.md) för rättelser, kontrollpunkter och kvarstående verifiering.
