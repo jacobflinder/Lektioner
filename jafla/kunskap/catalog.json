@@ -5,7 +5,7 @@
   "sources": {
     "granskning/fokuslage-register.md": "2cfee0eff1b3482967e0a609af413b3f12d1c4f5",
     "fy1/planering/index.html": "f6f80a8575f8d52ddbee733d9d11bb817fa071f3",
-    "fy2/planering/index.html": "9914ca554fc717dc4f94ae9723f862220f6ee50b",
+    "fy2/planering/index.html": "663119cabda4239be3d8ed4fb547c81fca1ecd6b",
     "mato1c/planering/index.html": "7a7aea9abd208481c5e89463a73bf0599730589d",
     "ma4/planering/index.html": "0a762d4a8b389932a683daf6c463404555e532cb",
     "ma5/planering/index.html": "ef4b5269e0e5438a71629d3448e6b3382ef64ab2"
@@ -727,7 +727,7 @@
     {
       "kind": "lesson",
       "course": "Fy2",
-      "title": "Induktionslagen fortsätter",
+      "title": "Induktion 2 – Lenz lag och flödesgrafer",
       "titleStatus": "planering",
       "path": "fy2/kapitel-3/induktion/index.html",
       "url": "fy2/kapitel-3/induktion/",
@@ -3606,7 +3606,7 @@
     {
       "kind": "plan",
       "course": "Fy2",
-      "title": "Induktion: induktionslagen på två sätt",
+      "title": "Induktion 1 – rörelse och magnetiskt flöde",
       "date": null,
       "week": "2027-W02",
       "assessment": false,
@@ -3616,7 +3616,7 @@
     {
       "kind": "plan",
       "course": "Fy2",
-      "title": "Induktionslagen fortsätter",
+      "title": "Induktion 2 – Lenz lag och flödesgrafer",
       "date": null,
       "week": "2027-W03",
       "assessment": false,
@@ -3626,7 +3626,7 @@
     {
       "kind": "plan",
       "course": "Fy2",
-      "title": "Veckokoll 3 – induktion",
+      "title": "Veckokoll 3 – sammanfattning av induktion",
       "date": null,
       "week": "2027-W03",
       "assessment": true,
