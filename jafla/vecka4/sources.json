@@ -98,7 +98,7 @@
     "ambiguous": [
       {
         "path": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
-        "sha256": "c0caf3d33982437fdede8ac0d4887b13db76ff0bc263a68e13a324958a956970"
+        "sha256": "577120d3b47478316596f0aea6d5e9b68685e0217734723db83fa878a3e6fdaf"
       },
       {
         "path": "mato1c/kapitel-4/assets/del14-math.js",
@@ -110,7 +110,11 @@
       },
       {
         "path": "mato1c/kapitel-4/assets/ssa-model.js",
-        "sha256": "1fd1ca41f407482b0e36beafe923b691bb66a30bf4adc623fd02251e4b172da0"
+        "sha256": "9b905f5fea4ed505bcd8d97b94805c39c18eb1f5cb1936950554c1f6a7972e05"
+      },
+      {
+        "path": "mato1c/kapitel-4/sinussatsens-tva-fall/pedagogik-v45.js",
+        "sha256": "d438b692132344dbb49d40d7baa2d8727b524627cb183a0c11abd4a1640834db"
       }
     ],
     "cosine": [
@@ -298,6 +302,15 @@
       ],
       "base": "70e3912e25fe144279bd45c160119e61154c1311",
       "protocol": "granskning/ma3c-vt27/vecka-04-05/sinussatsen.md"
+    },
+    "ambiguous": {
+      "paths": [
+        "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
+        "mato1c/kapitel-4/sinussatsens-tva-fall/pedagogik-v45.js",
+        "mato1c/kapitel-4/assets/ssa-model.js"
+      ],
+      "base": "70e3912e25fe144279bd45c160119e61154c1311",
+      "protocol": "granskning/ma3c-vt27/vecka-04-05/sinussatsens-tva-fall.md"
     }
   }
 }

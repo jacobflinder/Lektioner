@@ -815,12 +815,12 @@
       "title": "Vrid den motstående sidan",
       "model": "ssa",
       "practiceTopic": 1,
-      "focus": "Låt ena änden av sidan röra sig på cirkeln. En möjlig triangel kräver att den andra änden ligger på rätt stråle, inte på linjens förlängning bakom A.",
+      "focus": "B ska ligga framför A på strålen. Vrid BC kring C utan att ändra a. En träff bakom A eller i A kan inte bilda triangeln.",
       "protected": false,
       "support": {
         "stages": [
           "Höjd, sinus och att tre positiva vinklar måste summera till en halv cirkel.",
-          "Låt ena änden av sidan röra sig på cirkeln. En möjlig triangel kräver att den andra änden ligger på rätt stråle, inte på linjens förlängning bakom A.",
+          "B ska ligga framför A på strålen. Vrid BC kring C utan att ändra a. En träff bakom A eller i A kan inte bilda triangeln.",
           "Vid spetsig A jämförs a med höjden och b. Två möjliga lägen kan finnas. Vid trubbig A måste a vara längre än b. En cirkelträff bakom A ger ingen triangel på rätt stråle."
         ]
       },
@@ -831,12 +831,12 @@
       "title": "Når sidan ned till höjden?",
       "model": "height",
       "practiceTopic": 0,
-      "focus": "Höjden är minsta avståndet ned till linjen. Jämför den givna motstående sidan med denna höjd innan du använder arcus.",
+      "focus": "Höjden är minsta avståndet till baslinjen. Vid tangering sammanfaller båda träffarna.",
       "protected": false,
       "support": {
         "stages": [
           "Sinus är motstående katet dividerad med hypotenusan i en rätvinklig triangel.",
-          "Höjden är minsta avståndet ned till linjen. Jämför den givna motstående sidan med denna höjd innan du använder arcus.",
+          "Höjden är minsta avståndet till baslinjen. Vid tangering sammanfaller båda träffarna.",
           "Rita en höjd så att en rätvinklig deltriangel uppstår. Identifiera hypotenusan och vinkeln. Lös därefter ut höjden ur sinusdefinitionen."
         ]
       },
@@ -847,12 +847,12 @@
       "title": "När finns två lägen för B?",
       "model": "ssa",
       "practiceTopic": 1,
-      "focus": "Två lägen uppstår i det spetsiga fallet när sidan når förbi höjden men ännu är kortare än den andra givna sidan.",
+      "focus": "För spetsig A och h < a < b ligger båda träffarna framför A. När a = b sammanfaller en med A.",
       "protected": false,
       "support": {
         "stages": [
           "Höjd, sinus och att tre positiva vinklar måste summera till en halv cirkel.",
-          "Två lägen uppstår i det spetsiga fallet när sidan når förbi höjden men ännu är kortare än den andra givna sidan.",
+          "För spetsig A och h < a < b ligger båda träffarna framför A. När a = b sammanfaller en med A.",
           "Vid spetsig A jämförs a med höjden och b. Två möjliga lägen kan finnas. Vid trubbig A måste a vara längre än b. En cirkelträff bakom A ger ingen triangel på rätt stråle."
         ]
       },
@@ -863,12 +863,12 @@
       "title": "När vinkeln A är trubbig",
       "model": "ssa",
       "practiceTopic": 1,
-      "focus": "När A är trubbig måste den motstående sidan a vara längst. Det spetsiga fallets tvåskärningsregel kan inte användas utan detta villkor.",
+      "focus": "Trubbig A innebär att höjdfoten ligger bakom A. Pröva bara träffar framför A.",
       "protected": false,
       "support": {
         "stages": [
           "Höjd, sinus och att tre positiva vinklar måste summera till en halv cirkel.",
-          "När A är trubbig måste den motstående sidan a vara längst. Det spetsiga fallets tvåskärningsregel kan inte användas utan detta villkor.",
+          "Trubbig A innebär att höjdfoten ligger bakom A. Pröva bara träffar framför A.",
           "Vid spetsig A jämförs a med höjden och b. Två möjliga lägen kan finnas. Vid trubbig A måste a vara längre än b. En cirkelträff bakom A ger ingen triangel på rätt stråle."
         ]
       },
@@ -879,12 +879,12 @@
       "title": "Hur många trianglar kan vi få?",
       "model": "ssa",
       "practiceTopic": 1,
-      "focus": "Pröva fallen systematiskt. Skilj mellan att cirkeln träffar linjen och att träffen verkligen ligger på rätt stråle och ger positiva vinklar.",
+      "focus": "Härled tabellraden med figuren innan du tittar på facit.",
       "protected": false,
       "support": {
         "stages": [
           "Höjd, sinus och att tre positiva vinklar måste summera till en halv cirkel.",
-          "Pröva fallen systematiskt. Skilj mellan att cirkeln träffar linjen och att träffen verkligen ligger på rätt stråle och ger positiva vinklar.",
+          "Härled tabellraden med figuren innan du tittar på facit.",
           "Vid spetsig A jämförs a med höjden och b. Två möjliga lägen kan finnas. Vid trubbig A måste a vara längre än b. En cirkelträff bakom A ger ingen triangel på rätt stråle."
         ]
       },
@@ -895,12 +895,12 @@
       "title": "Bestäm vinkeln C",
       "model": "angles",
       "practiceTopic": 2,
-      "focus": "Lös först ut sinus för den sökta vinkeln. Pröva både arcusvinkeln och dess supplement och kontrollera sedan den återstående vinkeln.",
+      "focus": "Nu är c den kända sidan mot C. Pröva båda kandidaterna och kontrollera att återstående vinkel B är positiv.",
       "protected": false,
       "support": {
         "stages": [
           "Arcus ger en huvudvinkel och supplementvinklar har samma sinus.",
-          "Lös först ut sinus för den sökta vinkeln. Pröva både arcusvinkeln och dess supplement och kontrollera sedan den återstående vinkeln.",
+          "Nu är c den kända sidan mot C. Pröva båda kandidaterna och kontrollera att återstående vinkel B är positiv.",
           "Lös ut sinusvärdet och beräkna den första vinkeln. Pröva därefter supplementvinkeln. För varje kandidat ska den tredje vinkeln bli positiv."
         ]
       },

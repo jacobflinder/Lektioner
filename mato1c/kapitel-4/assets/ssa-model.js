@@ -16,14 +16,14 @@ function mathLabel(svg,x,y,parts,color='#193649',width=90){
 function solve(A,a){
  const b=10,rad=A*Math.PI/180,u=b*Math.cos(rad),h=b*Math.sin(rad),d=a*a-h*h,tol=1e-8;
  const roots=d < -tol?[]:Math.abs(d)<=tol?[u]:[u-Math.sqrt(d),u+Math.sqrt(d)];
- return {u,h,roots:roots.filter(x=>x>tol)};
+ return {u,h,roots:roots.filter(x=>x>tol),excluded:roots.filter(x=>x<=tol)};
 }
 for(const root of document.querySelectorAll('[data-ssa-model]')){
  const svg=root.querySelector('svg'),Ain=root.querySelector('#ssa-angle'),ain=root.querySelector('#ssa-length');
  const result=root.querySelector('[data-ssa-result]'),reveal=root.querySelector('[data-ssa-reveal]');
  let shown=false;
  function update(){
-  const A=Number(Ain.value),a=Number(ain.value),{u,h,roots}=solve(A,a),rad=A*Math.PI/180;
+  const A=Number(Ain.value),a=Number(ain.value),{u,h,roots,excluded}=solve(A,a),rad=A*Math.PI/180;
   const ox=210,oy=263,k=20,px=ox+k*u,py=oy-k*h,red='#b74938',blue='#126c9a';
   const tangent=shown&&A<90&&Math.abs(a-h)<1e-8;
   // Fit the relevant circle, ray, and all labels; keep the exact scale unchanged when the answer opens.
@@ -36,6 +36,7 @@ for(const root of document.querySelectorAll('[data-ssa-model]')){
   add(svg,'line',{x1:px,y1:py,x2:px,y2:oy,stroke:'#768e9a','stroke-width':1.5,'stroke-dasharray':'5 5'});
   add(svg,'path',{d:'M '+px+' '+(oy-10)+' h 10 v 10',stroke:'#768e9a',fill:'none','stroke-width':1.5});
   if(shown){
+   excluded.forEach(t=>{const x=ox+t*k;add(svg,"circle",{cx:x,cy:oy,r:7,stroke:"#b74938",fill:"none","stroke-width":2,"data-ssa-excluded":""});});
    roots.forEach((t,i)=>{
     const x=ox+t*k, col=i===0?'#08766b':'#ad721d';
     add(svg,'path',{d:'M '+ox+' '+oy+' L '+px+' '+py+' L '+x+' '+oy+' Z',fill:col,'fill-opacity':'.08',stroke:col,'stroke-width':3,'stroke-linejoin':'round'});
@@ -67,7 +68,7 @@ for(const root of document.querySelectorAll('[data-ssa-model]')){
   result.hidden=!shown;reveal.setAttribute('aria-expanded',String(shown));reveal.textContent=shown?'Dölj trianglarna':'Visa trianglarna';
   result.replaceChildren();if(shown){
    const count=document.createElement('h3');count.dataset.ssaCount=String(roots.length);count.textContent=['0 trianglar','1 triangel','2 trianglar'][roots.length];result.append(count);
-   const p=document.createElement('p');p.textContent=A<90?(a<h-1e-8?'Sidan a når inte basen.':Math.abs(a-h)<1e-8?'Sidan a når precis höjdfoten. Triangeln är rätvinklig.':a<10?'Sidan a når strålen i två olika punkter.':'Bara en skärning framför A bildar en triangel.'):(a<=10?'Sidan a är inte längre än b. Ingen skärning framför A ger en triangel.':'Sidan a når strålen i exakt en punkt framför A.');result.append(p);
+   const p=document.createElement('p');p.textContent=A<90?(a<h-1e-8?'Sidan a når inte basen.':Math.abs(a-h)<1e-8?'Sidan a når precis höjdfoten. Triangeln är rätvinklig.':a<10?'Sidan a når strålen i två olika punkter.':'Bara en skärning framför A bildar en triangel.'):(a<=10?'Sidan a är inte längre än b. Ingen skärning framför A ger en triangel.':'Sidan a når strålen i exakt en punkt framför A.');result.append(p);if(excluded.length){const why=document.createElement("p");why.textContent=excluded.some(x=>Math.abs(x)<1e-8)?"En träff i A ger ingen triangel.":"Träffar bakom A ligger på förlängningen och räknas inte.";result.append(why);}
    const math=document.createElementNS(M,'math');math.setAttribute('display','block');const row=document.createElementNS(M,'mrow');for(const [tag,value] of [['mi','h'],['mo','='],['mn','10'],['mo','·'],['mi','sin'],['mo','⁡'],['mn',String(A)],['mo','°'],['mo','≈'],['mn',fmt(h,2)]]){const e=document.createElementNS(M,tag);e.textContent=value;row.append(e)}math.append(row);result.append(math);
   }
  }
