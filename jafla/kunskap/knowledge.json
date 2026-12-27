@@ -12918,7 +12918,7 @@
         "pythagoras"
       ],
       "path": "mato1c/kapitel-4/cosinussatsen/index.html",
-      "blob": "b91d668e177d3f481a02ca2723902dc275c985a4",
+      "blob": "a46f495a5bc8358baa754d11385958f7cb3b4029",
       "location": "Bevis när C är spetsig",
       "url": "mato1c/kapitel-4/cosinussatsen/",
       "body": "h²=a²−p² och h²=c²−(b−p)². Sätt lika: a²−p²=c²−b²+2bp−p² ⇒c²=a²+b²−2bp. p=a cos C ⇒c²=a²+b²−2ab cos C. Om p>b används samma kvadrat (p−b)²=(b−p)².",
@@ -12962,7 +12962,7 @@
         "sidor"
       ],
       "path": "mato1c/kapitel-4/cosinussatsen/index.html",
-      "blob": "b91d668e177d3f481a02ca2723902dc275c985a4",
+      "blob": "a46f495a5bc8358baa754d11385958f7cb3b4029",
       "location": "Hur stor är vinkeln C?",
       "url": "mato1c/kapitel-4/cosinussatsen/",
       "body": "c²=a²+b²−2ab cos C ⇒2ab cos C=a²+b²−c² ⇒cos C=(a²+b²−c²)/(2ab). För a=7,b=10,c=13: cos C=−20/140=−1/7 ⇒C=arccos(−1/7)≈98,2°.",
@@ -12993,7 +12993,7 @@
         "cosinussatsen"
       ],
       "path": "mato1c/kapitel-4/cosinussatsen/index.html",
-      "blob": "b91d668e177d3f481a02ca2723902dc275c985a4",
+      "blob": "a46f495a5bc8358baa754d11385958f7cb3b4029",
       "location": "Arbeta med boken",
       "url": "mato1c/kapitel-4/cosinussatsen/",
       "body": "S.242–243. Nivå 1 4341–4346, nivå 2 4347–4351, nivå 3 4352–4353. Alla uppgifter och deluppgifter på minst två hela nivåer. Socrative enligt källan, utan frågor/svar.",
@@ -13012,10 +13012,10 @@
         "specialfall"
       ],
       "path": "mato1c/kapitel-4/cosinussatsen/index.html",
-      "blob": "b91d668e177d3f481a02ca2723902dc275c985a4",
+      "blob": "a46f495a5bc8358baa754d11385958f7cb3b4029",
       "location": "Cosinussatsen i en triangel",
       "url": "mato1c/kapitel-4/cosinussatsen/",
-      "body": "c²=a²+b²−2ab cos C; b²=a²+c²−2ac cos B; a²=b²+c²−2bc cos A. Vinkeln motstående sidan i vänsterledet. C=90° ger cos C=0 och c²=a²+b².",
+      "body": "c²=a²+b²−2ab cos C; b²=a²+c²−2ac cos B; a²=b²+c²−2bc cos A. Vinkeln motstående sidan i vänsterledet. C=90° ger cos C=0 och c²=a²+b². För fasta positiva sidor avgör tecknet på cosinus om den tredje sidans kvadrat är mindre, lika stor eller större än summan av deras kvadrater.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -13043,7 +13043,7 @@
         "pythagoras"
       ],
       "path": "mato1c/kapitel-4/cosinussatsen/index.html",
-      "blob": "b91d668e177d3f481a02ca2723902dc275c985a4",
+      "blob": "a46f495a5bc8358baa754d11385958f7cb3b4029",
       "location": "Bevis när C är trubbig",
       "url": "mato1c/kapitel-4/cosinussatsen/",
       "body": "h²=a²−p² och h²=c²−(b+p)². Sätt lika och utveckla: c²=a²+b²+2bp. p=a cos(180°−C)=−a cos C ⇒c²=a²+b²−2ab cos C.",
@@ -13080,7 +13080,7 @@
         "sidan"
       ],
       "path": "mato1c/kapitel-4/cosinussatsen/index.html",
-      "blob": "b91d668e177d3f481a02ca2723902dc275c985a4",
+      "blob": "a46f495a5bc8358baa754d11385958f7cb3b4029",
       "location": "Hur lång är sidan c?",
       "url": "mato1c/kapitel-4/cosinussatsen/",
       "body": "a=5 cm,b=7 cm,C=120°. c²=25+49−70 cos 120°=25+49+35=109. c=√109≈10,44 cm. Positiv rot eftersom längd.",
@@ -13491,7 +13491,7 @@
         "sinussatsen"
       ],
       "path": "mato1c/kapitel-4/sinussatsen/index.html",
-      "blob": "e97c0bf6457eec612ab113b5543f8ed6922375a5",
+      "blob": "3089033841dbf13a50ab652b2645f31626cb926f",
       "location": "Sinussatsen – uppgifter s. 235",
       "url": "mato1c/kapitel-4/sinussatsen/",
       "body": "S.235. Båda hela nivåerna: 4315–4318 och 4319–4320. 4314 är genomgånget bokexempel. Socrative enligt källan, utan frågor/svar.",
@@ -13511,10 +13511,10 @@
         "höjd"
       ],
       "path": "mato1c/kapitel-4/sinussatsen/index.html",
-      "blob": "e97c0bf6457eec612ab113b5543f8ed6922375a5",
+      "blob": "3089033841dbf13a50ab652b2645f31626cb926f",
       "location": "Sinussatsen",
       "url": "mato1c/kapitel-4/sinussatsen/",
-      "body": "h=b sin A=a sin B. Dividera b sin A=a sin B med ab: sin A/a=sin B/b. Med annan höjd fås sin A/a=sin B/b=sin C/c. Ekvivalent a/sin A=b/sin B=c/sin C. Supplementvinkel har samma sinus vid trubbig triangel.",
+      "body": "h=b sin A=a sin B. Dividera b sin A=a sin B med ab: sin A/a=sin B/b. Med annan höjd fås sin A/a=sin B/b=sin C/c. Ekvivalent a/sin A=b/sin B=c/sin C. Supplementvinkel har samma sinus vid trubbig triangel. I deltriangeln vid A är b hypotenusa, medan a är motstående sida till A i hela triangeln. Efter division med ab förkortas b till vänster och a till höger.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -13550,8 +13550,8 @@
         "vinkelsumma"
       ],
       "path": "mato1c/kapitel-4/sinussatsen/index.html",
-      "blob": "e97c0bf6457eec612ab113b5543f8ed6922375a5",
-      "location": "Vi känner en motstående sida och vinkel",
+      "blob": "3089033841dbf13a50ab652b2645f31626cb926f",
+      "location": "Vilken vinkel hör till 4,0 m?",
       "url": "mato1c/kapitel-4/sinussatsen/",
       "body": "Para sida med dess motstående vinkel. A=20°,B=30°,c=4,0 m: C=180°−20°−30°=130°. a/sin 20°=4,0/sin 130° ⇒a=4,0 sin 20°/sin 130°≈1,8 m.",
       "review": "source-reviewed pilot; teacher approval pending",
@@ -13578,7 +13578,7 @@
         "fall"
       ],
       "path": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
-      "blob": "b5779abb61d5fc0b1a5bc00d206d500fa706d5ec",
+      "blob": "8654a8720ee5b6601c7f41a40b06f46e9b927d0a",
       "location": "Arbeta med boken",
       "url": "mato1c/kapitel-4/sinussatsens-tva-fall/",
       "body": "S.238–239. Nivå 1 4322–4327, nivå 2 4328–4336, nivå 3 4337–4338. Alla uppgifter och deluppgifter på minst två hela nivåer. Socrative enligt källan, utan frågor/svar.",
@@ -13598,7 +13598,7 @@
         "vinkelsumman"
       ],
       "path": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
-      "blob": "b5779abb61d5fc0b1a5bc00d206d500fa706d5ec",
+      "blob": "8654a8720ee5b6601c7f41a40b06f46e9b927d0a",
       "location": "Bestäm vinkeln C",
       "url": "mato1c/kapitel-4/sinussatsens-tva-fall/",
       "body": "A=37°, c=15 m, a=10 m. sin C/15=sin 37°/10 ⇒sin C≈0,9027. C₁=arcsin(15 sin37°/10)≈64,52°, C₂=180°−C₁≈115,48°. B₁≈78,48°,B₂≈27,52°, båda positiva. Båda trianglar möjliga.",
@@ -13634,10 +13634,10 @@
         "trianglar"
       ],
       "path": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
-      "blob": "b5779abb61d5fc0b1a5bc00d206d500fa706d5ec",
+      "blob": "8654a8720ee5b6601c7f41a40b06f46e9b927d0a",
       "location": "Hur många trianglar kan vi få?",
       "url": "mato1c/kapitel-4/sinussatsens-tva-fall/",
-      "body": "Spetsig A: a<h ger 0, a=h ger 1, h<a<b ger 2, a≥b ger 1. Trubbig A: a≤b ger 0, a>b ger 1. Tabellen återger källans sex fall.",
+      "body": "Spetsig A: a<h ger 0, a=h ger 1, h<a<b ger 2, a≥b ger 1. Trubbig A: a≤b ger 0, a>b ger 1. Tabellen återger källans sex fall. Träff i A ger en degenererad triangel och träff bakom A ligger på basens förlängning. Vid a = h sammanfaller träffarna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -13663,7 +13663,7 @@
         "höjd"
       ],
       "path": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
-      "blob": "b5779abb61d5fc0b1a5bc00d206d500fa706d5ec",
+      "blob": "8654a8720ee5b6601c7f41a40b06f46e9b927d0a",
       "location": "Vrid den motstående sidan",
       "url": "mato1c/kapitel-4/sinussatsens-tva-fall/",
       "body": "För spetsig A och känd b: h=b sin A. Punkten B måste ligga på strålen framför A. Vrid sidan a=BC runt C. Endast icke-degenererade trianglar räknas.",
@@ -13694,7 +13694,7 @@
         "problemlösning"
       ],
       "path": "mato1c/kapitel-4/tillampningar-och-problemlosning/index.html",
-      "blob": "648a6e5590a2eebfe5c06083c1c453fadc9e6d39",
+      "blob": "e546eccee33bd17696cac3598c0b255fc54f2e1d",
       "location": "Lös problem på minst två hela nivåer",
       "url": "mato1c/kapitel-4/tillampningar-och-problemlosning/",
       "body": "S.246–247. Nivå 1 4357–4362, nivå 2 4363–4369, nivå 3 4370–4372. Alla uppgifter och deluppgifter på minst två hela nivåer.",
@@ -13715,7 +13715,7 @@
         "mått"
       ],
       "path": "mato1c/kapitel-4/tillampningar-och-problemlosning/index.html",
-      "blob": "648a6e5590a2eebfe5c06083c1c453fadc9e6d39",
+      "blob": "e546eccee33bd17696cac3598c0b255fc54f2e1d",
       "location": "Börja med de givna måtten",
       "url": "mato1c/kapitel-4/tillampningar-och-problemlosning/",
       "body": "Två sidor och mellanliggande vinkel för area: areasatsen. Tre sidor och sökt vinkel: cosinussatsen. Känt motstående par och annat sid-/vinkelvärde: sinussatsen; kontrollera eventuella två kandidater.",
@@ -13736,7 +13736,7 @@
         "och"
       ],
       "path": "mato1c/kapitel-4/tillampningar-och-problemlosning/index.html",
-      "blob": "648a6e5590a2eebfe5c06083c1c453fadc9e6d39",
+      "blob": "e546eccee33bd17696cac3598c0b255fc54f2e1d",
       "location": "Båda längderna i en ekvation",
       "url": "mato1c/kapitel-4/tillampningar-och-problemlosning/",
       "body": "Med given mellanliggande vinkel och okänd sida x, ställ upp cosinussatsen för känd motstående sida. Samla termerna till x²+px+q=0. Använd pq-formeln, välj positiva längder och kontrollera att trianglarna är giltiga. Båda metoderna beskriver samma geometriska villkor. Bokuppgiftens tal/facit utelämnas.",
@@ -13756,10 +13756,10 @@
         "sinussatsen"
       ],
       "path": "mato1c/kapitel-4/tillampningar-och-problemlosning/index.html",
-      "blob": "648a6e5590a2eebfe5c06083c1c453fadc9e6d39",
+      "blob": "e546eccee33bd17696cac3598c0b255fc54f2e1d",
       "location": "Först bestämmer vi vinklarna",
       "url": "mato1c/kapitel-4/tillampningar-och-problemlosning/",
-      "body": "Utgå från känt motstående sida-vinkel-par. Beräkna annan vinkel med sinussatsen, ta supplementvinkeln, pröva båda genom vinkelsumman. Beräkna sökt sida med sinussatsen för varje giltig triangel. Behåll oavrundade vinklar. Bokuppgiftens tal/facit importeras inte.",
+      "body": "Utgå från känt motstående sida-vinkel-par. Beräkna annan vinkel med sinussatsen, ta supplementvinkeln, pröva båda genom vinkelsumman. Beräkna sökt sida med sinussatsen för varje giltig triangel. Behåll oavrundade vinklar. Bokuppgiftens tal/facit importeras inte. Arcsin ger ett huvudvärde; sinusekvationen kan också ge en supplementvinkel. Kontrollera båda med vinkelsumman.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -24927,7 +24927,7 @@
       },
       {
         "path": "mato1c/kapitel-4/sinussatsen/index.html",
-        "blob": "e97c0bf6457eec612ab113b5543f8ed6922375a5",
+        "blob": "3089033841dbf13a50ab652b2645f31626cb926f",
         "locations": [
           {
             "title": "Sinussatsen",
@@ -24937,7 +24937,7 @@
             "status": "method-support"
           },
           {
-            "title": "Vi känner en motstående sida och vinkel",
+            "title": "Vilken vinkel hör till 4,0 m?",
             "cardIds": [
               "ma3c-trig-sinussatsen-side"
             ],
@@ -24957,7 +24957,7 @@
       },
       {
         "path": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
-        "blob": "b5779abb61d5fc0b1a5bc00d206d500fa706d5ec",
+        "blob": "8654a8720ee5b6601c7f41a40b06f46e9b927d0a",
         "locations": [
           {
             "title": "Vrid den motstående sidan",
@@ -24994,7 +24994,7 @@
       },
       {
         "path": "mato1c/kapitel-4/cosinussatsen/index.html",
-        "blob": "b91d668e177d3f481a02ca2723902dc275c985a4",
+        "blob": "a46f495a5bc8358baa754d11385958f7cb3b4029",
         "locations": [
           {
             "title": "Cosinussatsen i en triangel",
@@ -25045,7 +25045,7 @@
       },
       {
         "path": "mato1c/kapitel-4/tillampningar-och-problemlosning/index.html",
-        "blob": "648a6e5590a2eebfe5c06083c1c453fadc9e6d39",
+        "blob": "e546eccee33bd17696cac3598c0b255fc54f2e1d",
         "locations": [
           {
             "title": "Först bestämmer vi vinklarna",
