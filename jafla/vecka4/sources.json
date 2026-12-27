@@ -80,7 +80,7 @@
     "sine": [
       {
         "path": "mato1c/kapitel-4/sinussatsen/index.html",
-        "sha256": "991509800216fec907b561dbe36fbde4b1c5be75f821768215993e71ca366c3a"
+        "sha256": "e56fb91ba5e73eff7a3487988516720d6088d83b2510b89c3264eb7f922fc9e1"
       },
       {
         "path": "mato1c/kapitel-4/assets/del14-math.js",
@@ -89,6 +89,10 @@
       {
         "path": "mato1c/kapitel-4/assets/lesson.js",
         "sha256": "ae412cf9d048c3f8883c370989575d990f20eebb0c2708ecb99bc7a1ac01082a"
+      },
+      {
+        "path": "mato1c/kapitel-4/sinussatsen/pedagogik-v45.js",
+        "sha256": "b04cf763e8a25746123026f93c85607162cc71b60122837c1895aba8e44c6cde"
       }
     ],
     "ambiguous": [
@@ -285,5 +289,15 @@
       "blob": "a2b808a130030ec9d9a12539d7d3636f1dbc6a42",
       "status": "Oförändrat gemensamt renderingsberoende; versionslåst, ingen ny originalattest."
     }
-  ]
+  ],
+  "reviewedExtensions": {
+    "sine": {
+      "paths": [
+        "mato1c/kapitel-4/sinussatsen/index.html",
+        "mato1c/kapitel-4/sinussatsen/pedagogik-v45.js"
+      ],
+      "base": "70e3912e25fe144279bd45c160119e61154c1311",
+      "protocol": "granskning/ma3c-vt27/vecka-04-05/sinussatsen.md"
+    }
+  }
 }

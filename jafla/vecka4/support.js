@@ -649,12 +649,12 @@ const J15Slides={
       "title": "En höjd – två sätt att räkna den",
       "model": "height",
       "practiceTopic": 0,
-      "focus": "Samma höjd kan uttryckas i två rätvinkliga deltrianglar. Likställ höjduttrycken innan du dividerar med sidornas produkt.",
+      "focus": "I deltriangeln vid A ligger h mittemot A och b är hypotenusan. Vid B är a hypotenusan. Skriv först respektive kvot.",
       "protected": false,
       "support": {
         "stages": [
           "Sinus är motstående katet dividerad med hypotenusan i en rätvinklig triangel.",
-          "Samma höjd kan uttryckas i två rätvinkliga deltrianglar. Likställ höjduttrycken innan du dividerar med sidornas produkt.",
+          "I deltriangeln vid A ligger h mittemot A och b är hypotenusan. Vid B är a hypotenusan. Skriv först respektive kvot.",
           "Rita en höjd så att en rätvinklig deltriangel uppstår. Identifiera hypotenusan och vinkeln. Lös därefter ut höjden ur sinusdefinitionen."
         ]
       }
@@ -664,27 +664,27 @@ const J15Slides={
       "title": "Sinussatsen",
       "model": "sine",
       "practiceTopic": 1,
-      "focus": "Varje kvot måste innehålla en sida och dess motstående vinkel. Det går att använda omvända kvoter om båda leden vänds konsekvent.",
+      "focus": "Dividera båda höjduttrycken med ab: b förkortas till vänster och a till höger. Först därefter paras a med A. Vänd alla tre kvoter samtidigt.",
       "protected": false,
       "support": {
         "stages": [
           "Sidans lilla bokstav hör till motstående vinkels stora bokstav.",
-          "Varje kvot måste innehålla en sida och dess motstående vinkel. Det går att använda omvända kvoter om båda leden vänds konsekvent.",
+          "Dividera båda höjduttrycken med ab: b förkortas till vänster och a till höger. Först därefter paras a med A. Vänd alla tre kvoter samtidigt.",
           "Sinussatsen jämför en sida med sinus för dess motstående vinkel. Skriv de två paren först, lös sedan ut den sökta storheten. Använd grader och kontrollera vinkelsumman."
         ]
       }
     },
     {
       "index": 3,
-      "title": "Vi känner en motstående sida och vinkel",
+      "title": "Vilken vinkel hör till 4,0 m?",
       "model": "sine",
       "practiceTopic": 4,
-      "focus": "Markera det helt kända motstående paret. Använd sedan den sökta sidans eller vinkelns motsvarande par i samma uppställning.",
+      "focus": "Börja med vinkelsumman för C. Först när C är känd har vi paret c och C.",
       "protected": false,
       "support": {
         "stages": [
           "Sidans lilla bokstav hör till motstående vinkels stora bokstav.",
-          "Markera det helt kända motstående paret. Använd sedan den sökta sidans eller vinkelns motsvarande par i samma uppställning.",
+          "Börja med vinkelsumman för C. Först när C är känd har vi paret c och C.",
           "Sinussatsen jämför en sida med sinus för dess motstående vinkel. Skriv de två paren först, lös sedan ut den sökta storheten. Använd grader och kontrollera vinkelsumman."
         ]
       }
@@ -694,12 +694,12 @@ const J15Slides={
       "title": "Vilket par ska stå i sinussatsen?",
       "model": "sine",
       "practiceTopic": 1,
-      "focus": "Peka ut de motstående paren i själva triangeln innan du räknar. Bokstävernas placering bestämmer vilka värden som ska jämföras.",
+      "focus": "Skriv först C från vinkelsumman. Peka på c mittemot C och a mittemot A.",
       "protected": false,
       "support": {
         "stages": [
           "Sidans lilla bokstav hör till motstående vinkels stora bokstav.",
-          "Peka ut de motstående paren i själva triangeln innan du räknar. Bokstävernas placering bestämmer vilka värden som ska jämföras.",
+          "Skriv först C från vinkelsumman. Peka på c mittemot C och a mittemot A.",
           "Sinussatsen jämför en sida med sinus för dess motstående vinkel. Skriv de två paren först, lös sedan ut den sökta storheten. Använd grader och kontrollera vinkelsumman."
         ]
       }
@@ -709,12 +709,12 @@ const J15Slides={
       "title": "Se sidan och vinkeln tillsammans",
       "model": "sine",
       "practiceTopic": 4,
-      "focus": "Följ en sida och dess motstående vinkel i demonstrationen. En större vinkel hör till en längre motstående sida i samma triangel.",
+      "focus": "A och a är redan kända. Välj paret b och B, utan att räkna C.",
       "protected": false,
       "support": {
         "stages": [
           "Sidans lilla bokstav hör till motstående vinkels stora bokstav.",
-          "Följ en sida och dess motstående vinkel i demonstrationen. En större vinkel hör till en längre motstående sida i samma triangel.",
+          "A och a är redan kända. Välj paret b och B, utan att räkna C.",
           "Sinussatsen jämför en sida med sinus för dess motstående vinkel. Skriv de två paren först, lös sedan ut den sökta storheten. Använd grader och kontrollera vinkelsumman."
         ]
       }
