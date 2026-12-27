@@ -22,7 +22,13 @@ def review_markup(item, key, index):
     chunks = []
     for topic in config["topics"]:
         chunks.append(f'<details class="assessment-topic" name="veckokoll-{key}-{index}"><summary><span class="assessment-topic-label"><strong>{esc(topic["title"])}</strong><span>{topic.get("description_math") or esc(topic["description"])}</span></span></summary><div class="assessment-topic-body"><div class="assessment-explanation">{topic["body"]}</div></div></details>')
-    return f'<p><strong>{esc(config["heading"])}</strong> – försök förklara själv innan du öppnar.</p><div class="assessment-topics">{"".join(chunks)}</div>'
+    intro = f'<p><strong>{esc(config["heading"])}</strong> – försök förklara själv innan du öppnar.</p>'
+    if config.get("goals"):
+        goals = "".join(f"<li>{esc(goal)}</li>" for goal in config["goals"])
+        intro += f'<div class="review-goals"><p><strong>Efter repetitionen ska du kunna</strong></p><ul>{goals}</ul></div>'
+    if config.get("sequence"):
+        intro += f'<p class="review-sequence">{esc(config["sequence"])}</p>'
+    return intro + f'<div class="assessment-topics">{"".join(chunks)}</div>'
 
 if len(data["weeks"]) != 40:
     raise ValueError("The source plan should contain 40 represented weeks")
