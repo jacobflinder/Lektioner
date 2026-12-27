@@ -67,3 +67,5 @@ Granskad PR #636 med utgångspunkt i da0bbe620f950b0795af7726712bad512a052da2. J
 Jafla har 7 respektive 9 begrepp. Sökning, hela begreppsfrågor och navigering kontrollerades i båda motorerna vid 390 och 1280 px. Sju stödsekvenser, figurzoom, avatar, egna uppgifter, skydd och återställning kontrollerades. Modell- och layouttesterna kördes i båda motorerna vid 390, 768, 1280 och 1920 px. Se arbetsflödet [Fy1 vecka 4–5](../.github/workflows/fy1-v4-v5-review.yml).
 
 De renderade vyerna har jämförts i webbläsare. Fysisk projektor och elevprövning återstår. Bildkontrollen avser digitala vyer. Fysisk utrustning och faktisk elevrespons är ännu oprövade. Ingen publik Pages-version av dessa rättelser har verifierats. Efter ett separat publiceringsbeslut kontrolleras båda lektionsadresserna, planeringen och Jafla mot den publicerade revisionen.
+
+Den första GitHub-körningen upptäckte en osynkad gemensam Jafla-guide i sju genererade paneler. Kopior och källdigester har därefter synkats. Kontrollera GitHub-körningen för den nya revisionen före publicering.
