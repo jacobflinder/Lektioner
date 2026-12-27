@@ -550,3 +550,5 @@ MA5-V3-JAFLA · 2026-12-27 · Ma5 kapitel 1, geometri och binar, v3 mot b5f5bae7
 - FY1-V45-MAIN · Medel. Huvudgrenen hade ändrats efter PR-basen. Jaflas delade register och källkontroller förenades med huvudgrenens Ma3c-ändringar. Inga Ma3c-lektioner ändrades av Fy1-rättelsen.
 
 **FY1-99 / JAF-LOCAL-SYNC-001, PR #636:** GitHub-kontrollen upptäckte att den gemensamma begreppsguiden inte var synkad till de sju genererade Jafla-panelerna. Synkroniserade kopiorna och kontrollerade källdigesterna. Undervisningsinnehåll och uppgiftsbanker är oförändrade. Ny kontroll på nästa revision krävs.
+
+**FY1-99 / FY1-22G7-001, PR #636:** Den äldre fokusregressionen jämförde gammakamerans modell med en äldre version. Versionsbindningen för medicinsk modell har uppdaterats till den granskade rättelsen i 35a72519. Hela den äldre källjämförelsen passerar lokalt. Ingen lektionsändring i denna rättelse.

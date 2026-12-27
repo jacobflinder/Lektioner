@@ -69,3 +69,5 @@ Jafla har 7 respektive 9 begrepp. Sökning, hela begreppsfrågor och navigering 
 De renderade vyerna har jämförts i webbläsare. Fysisk projektor och elevprövning återstår. Bildkontrollen avser digitala vyer. Fysisk utrustning och faktisk elevrespons är ännu oprövade. Ingen publik Pages-version av dessa rättelser har verifierats. Efter ett separat publiceringsbeslut kontrolleras båda lektionsadresserna, planeringen och Jafla mot den publicerade revisionen.
 
 Den första GitHub-körningen upptäckte en osynkad gemensam Jafla-guide i sju genererade paneler. Kopior och källdigester har därefter synkats. Kontrollera GitHub-körningen för den nya revisionen före publicering.
+
+Fy1-kontrollen och Jaflas publiceringssynk, lokala frågeguide och korpuskontroll passerade på 0681b984. Den äldre fokusregressionen behövde en uppdaterad källbindning för den granskade gammakameramodellen. Källjämförelsen passerar lokalt efter rättelsen. Kontrollera även den nya GitHub-revisionen.
