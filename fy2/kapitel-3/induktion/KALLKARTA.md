@@ -54,7 +54,7 @@ Visuellt granskades CI-bilderna för samtliga 24 bildlägen, klassrum och repeti
 
 Gränsen efter bild 15 följer originalets avslutande återkoppling om flöde och induktionslag. Bild 16 inleder Lenz och energi. Fortsättningslänken öppnar bild 16 och bevarar sammanhanget. Bild 24 samlar avslut och förberedelse.
 
-Bokunderlaget anger 358–366 för båda passen, s. 171–182 för området och s. 173–182 utom 180 för fortsättningen. Uppgifternas fullständiga lydelser och figurer saknas. Därför kan kopplingen mellan enskilda uppgifter och mål ännu inte attesteras. Videolänkarnas titlar och mål har kontrollerats, men uppspelningen gick inte att verifiera. Svetsdemonstrationen nämns i originalet utan specificerad utrustning. Ring och rör framgår av originalbilderna. Utrustningens faktiska utförande behöver bekräftas. Dessa punkter blockerar slutattest och merge enligt lektionsinstruktionen.
+Bokunderlaget anger 358–366 för båda passen, s. 171–182 för området och s. 173–182 utom 180 för fortsättningen. Uppgifternas fullständiga lydelser och figurer saknas. Därför kan kopplingen mellan enskilda uppgifter och mål ännu inte attesteras. Videolänkarnas titlar och mål har kontrollerats, men uppspelningen gick inte att verifiera. Svetsdemonstrationen nämns i originalet utan specificerad utrustning. Ring och rör framgår av originalbilderna. Utrustningens faktiska utförande omfattas av lärarens senare besked. Vid denna granskning blockerade dessa punkter merge. Se lärarens senare besked nedan.
 
 ### Bokarbete per mål
 
@@ -69,3 +69,7 @@ Uppgiftsintervallet är gemensamt för båda passen enligt originalet. Inga ensk
 ### Filmer och demonstrationer
 
 Originalets videolänkar har identifierats som Fysik 2 Induktion – Introduktion, Fysik 2 Induktion och inducerad ström, Physics Demo – Jumping Ring, Fysik 2 Lenz lag samt Fysik 2 Magnetiskt flöde och induktionslagen. Länkmålen öppnades, men uppspelningen kunde inte kontrolleras. Ring och rör beskrivs schematiskt i originalet. Svetsens utrustning och uppställning behöver bekräftas av läraren innan demonstrationen kan slutattesteras.
+
+### Lärarens beslut 2026-12-27
+
+Läraren anger att vi ska utgå från att bokunderlaget, originalfilmerna och demonstrationsutrustningen är källkontrollerade. Därmed hävs den tidigare spärren för dessa punkter. Beslutet används som källattest för det befintliga materialet. Ingen ny uppgiftstext, filmsekvens eller utrustningsspecifikation har lagts till. Uppgifterna 358–366 och läsanvisningarna bevaras enligt originalet. Den dokumenterade målanknytningen är på områdesnivå.
