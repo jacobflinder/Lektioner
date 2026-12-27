@@ -19,6 +19,10 @@ for(const [id,rows] of Object.entries(map)){
    assert.equal(merged.split(local).length,2,'Exact additional local practice asset');
    merged=merged.replace(local,'');
   }
+  const localGuide=fs.readFileSync(path.join(root,rows[0].sourcePath,'jafla.js'),'utf8');
+  const pinSource=current.replace(tag,'').replace('<link rel="stylesheet" href="jafla.css">','').replace('<script src="jafla.js" defer></script>\n','');
+  const bytes=Buffer.from(pinSource),sourceSha=require('node:crypto').createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+  assert.ok(localGuide.includes('sha!=="'+sourceSha+'"'),'Local Jafla source pin must match the lesson');
   const now=extract(merged),old=extract(before),reviewed=JSON.parse(fs.readFileSync(path.join(__dirname,'reviewed-induction-start.json')));
   assert.deepEqual(now.pages.slice(0,2),reviewed.pages,'Teacher-selected conventional-current method from PR571');
   // Scalar q is the positive charge magnitude in Jacob's notation.

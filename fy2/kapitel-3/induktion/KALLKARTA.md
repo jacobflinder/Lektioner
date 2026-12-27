@@ -50,7 +50,7 @@ Statisk kontroll: 87 källkopplingar, 112 numeriska/vinkelkontroller, katalog, k
 
 ## Slutgranskning 2026-12-27
 
-Visuellt granskades CI-bilderna för samtliga 24 bildlägen, klassrum och repetition samt Jaflas smala och breda paneler. Chromium och WebKit hade godkända automatiska kontroller på föregående version 514ac3d. Denna granskning fann att laddningsbeloppet skrevs |q| på några ställen. Samma q som i originalets kraftbalans används nu i webb, lärarstöd, Jafla och repetitionsmaterial. Käll- och numerikproven kontrollerar ändringen. Ny webbläsarkörning krävs för den ändrade versionen.
+Visuellt granskades CI-bilderna för samtliga 24 bildlägen, klassrum och repetition samt Jaflas smala och breda paneler. Chromium och WebKit hade godkända automatiska kontroller på föregående version 514ac3d. Denna granskning fann att laddningsbeloppet skrevs |q| på några ställen. Samma q som i originalets kraftbalans används nu i webb, lärarstöd, Jafla och repetitionsmaterial. Käll- och numerikproven kontrollerar ändringen. Den första nya webbläsarkörningen upptäckte att Jaflas lokala källpinne behövde uppdateras. Källpinnen är rättad och ett statiskt regressionsprov kontrollerar den. Ny webbläsarkörning krävs för den rättade versionen.
 
 Gränsen efter bild 15 följer originalets avslutande återkoppling om flöde och induktionslag. Bild 16 inleder Lenz och energi. Fortsättningslänken öppnar bild 16 och bevarar sammanhanget. Bild 24 samlar avslut och förberedelse.
 
