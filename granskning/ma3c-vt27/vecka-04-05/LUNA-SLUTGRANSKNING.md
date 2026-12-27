@@ -7,7 +7,7 @@ Utgångspunkt är PR #635, gren `sol/ma3c-v4-v5-pedagogik`, överlämnad revisio
 | Område | Fynd | Åtgärd och kontroll |
 |---|---|---|
 | Sinussatsen, bild 4 | MathML-omvandlingen tog bort mellanrummet i rubrikens 4,0 m. Jaflas jämförelse av rubriker stoppade hjälpen. | Satt explicit MathML med mellanrum i rubriken. Uppdaterade källfingeravtryck och granskning. Kontrollerat bildbyte i Chromium. |
-| Tillämpningar, bilder 3–6 | Den nya jämförelsefiguren saknade längden 13 cm vid de båda möjliga sträckorna. | Märkte båda sträckorna. Uppdaterade versionsmanifest och källdigest. |
+| Tillämpningar, bilder 3–6 | Den nya jämförelsefiguren saknade längden 13 cm vid de båda möjliga sträckorna. | Märkte båda sträckorna och flyttade måttetiketterna efter visuell kontroll. Uppdaterade versionsmanifest och källdigest. |
 | Kunskapskatalog | Katalogens källkontroll upptäckte den ändrade MathML-rubriken. | Omgranskade de fyra berörda kortens källfingeravtryck. Katalogkontrollen jämför även rubrikens sammanfogade text. Full katalogkontroll passerar. |
 | Webbläsartest | Testet försökte klicka på en lärarknapp i elevvyn och fick timeout. | Öppnar lärarvyn med `?larare=1` och kontrollerar växling åt båda håll. Testar även bildfrågor och lösningssteg. |
 | Jafla-synk | Granskning saknades för två testfiler. Startarens och berörda lektionskällors fingeravtryck var inaktuella. | Uppdaterade granskningsposter efter kontroll av ändringarna. Synkkontrollen kördes om utan AI-attester. |
@@ -43,7 +43,7 @@ Den svagare eleven får börja med en figur, ett valt sidpar och ett mellanled. 
 | K06 | Förutsägelse, eget försök och parförklaring finns vid val av sidpar, fall och metod. Stödet minskar i tillämpningen. |
 | K07 | Facit hålls stängt tills eleven öppnar det. Browserprovet öppnar och stänger återkoppling. Fullständig manuell prövning av varje felsvar återstår. |
 | K08 | Regressionen jämför ursprungliga MathML-block och återkopplings-ID. Stegvis visning behåller tidigare led. |
-| K09 | MathML bevaras och rubriken med 4,0 m rättades. Figurerna har objektnamn och längder. Fullständig typografisk inspektion i WebKit återstår. |
+| K09 | MathML bevaras och rubriken med 4,0 m rättades. Figurerna har objektnamn och längder. WebKit-bilder vid 390 och 1280 px har inspekterats i översikt. Måttetiketter i tillämpningens jämförelse har rättats och kontrollerats lokalt. |
 | K10 | Bokintervall och nivåer är oförändrade. Minst två hela nivåer och läxa före nästa lektion framgår. Ny kontroll mot aktuell bokupplaga saknas. |
 | K11 | Socrative 331, 332 och 333 samt bokarbete bevaras. Tillämpningen får ingen ny Socrative. |
 | K12 | Sidpar, höjd, skärningar och vinkeländring har interaktiva stöd. Bok- och Socrative-bilderna behåller sin korta instruktion. |
@@ -54,7 +54,7 @@ Den svagare eleven får börja med en figur, ett valt sidpar och ett mellanled. 
 | K17 | Modeller och lösningar är klickstyrda. Återställning och stegning provas i webbläsaren. Ingen automatisk tidsstyrning införs. |
 | K18 | Fokusverktyget är befintligt. Kontroll av alla fokusblock och nyöppnade led i båda webbläsarna återstår. |
 | K19 | Fullsidiga Chromium-bilder av de fyra lektionerna vid 1280 px har inspekterats i översikt. Jämförelse av bas och ändrad version gjordes på en central bild per lektion. |
-| K20 | Lokala Chromium-prov vid 320, 390, 768, 1280 och 1920 px. CI skapar elev-, återkopplings- och klassrumsbilder i Chromium och WebKit. Granska CI-bilderna på den slutliga revisionen. Fysisk projektor och klassrumsprövning återstår. |
+| K20 | Lokala Chromium-prov vid 320, 390, 768, 1280 och 1920 px. CI skapar elev-, återkopplings- och klassrumsbilder i Chromium och WebKit. WebKit-bilder vid 390 px i elevvy och 1280 px i klassrumsvy och återkopplingsvy har inspekterats i översikt. Övriga bredder kontrolleras automatiskt. Fysisk projektor och klassrumsprövning återstår. |
 | K21 | Browserprovet prövar navigation, återkoppling, klassrumsväxling, modeller, Jafla och bildfrågor. Tangentbords- och beröringsprövning av varje kontroll i WebKit återstår. |
 | K22 | Regressionen jämför alla 35 bilders MathML, återkopplings-ID, nivåer och Socrative med basrevisionen. Källkartan finns i de fyra lektionsprotokollen. |
 | K23 | `check-source.cjs` och `check-publication.mjs` kontrollerar källfingeravtryck och synk. Jaflas bildfrågor och aktuella källor prövas i browserprovet. Inga AI-attester utfärdas. |
@@ -75,4 +75,4 @@ Lokalt provades även fokusläge med 20 och 40 procent, återställning, tangent
 
 ## Status
 
-Konstruktion och rättelser sparade i utkast. Lokal Chromium-kontroll och synkkontroll har genomförts. Slutlig CI och inspektion av WebKit-bilder återstår. Ingen merge eller publicering har genomförts. Vänta med publicering tills Jacob har gett klartecken.
+Konstruktion och rättelser sparade i utkast. Lokal Chromium-kontroll och synkkontroll har genomförts. Slutlig CI för den senaste etikettjusteringen återstår. WebKit-bilder har inspekterats i översikt enligt K20. Ingen merge eller publicering har genomförts. Vänta med publicering tills Jacob har gett klartecken.
