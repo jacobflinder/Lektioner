@@ -183,16 +183,27 @@ const J15Slides={
       "support": {
         "stages": [
           {
-            "text": "Dra ett streck vid reaktionspilen. Skriv två deuteriumatomer till vänster. Vilka två massor hör till höger?",
-            "math": "<math display=\"block\"><mrow><mtext>Deuteriumatom</mtext><mspace width=\"0.5em\"/><mn>2,014102</mn><mspace width=\"0.2em\"/><mi mathvariant=\"normal\">u</mi></mrow></math><math display=\"block\"><mrow><mtext>Helium-3-atom</mtext><mspace width=\"0.5em\"/><mn>3,016029</mn><mspace width=\"0.2em\"/><mi mathvariant=\"normal\">u</mi></mrow></math><math display=\"block\"><mrow><mtext>Neutron</mtext><mspace width=\"0.5em\"/><mn>1,008665</mn><mspace width=\"0.2em\"/><mi mathvariant=\"normal\">u</mi></mrow></math>"
+            "text": "Skriv massan före som två deuteriumatomers massa. Beräkna summan med alla decimaler kvar.",
+            "math": "<math display=\"block\"><mrow><msub><mi>m</mi><mtext>före</mtext></msub><mo>=</mo><mn>2</mn><mo>·</mo><mn>2,014102</mn><mi mathvariant=\"normal\">u</mi></mrow></math><math display=\"block\"><mrow><msub><mi>m</mi><mtext>före</mtext></msub><mo>=</mo><mn>4,028204</mn><mi mathvariant=\"normal\">u</mi></mrow></math>"
           },
           {
-            "text": "Lägg ihop helium-3-atomens och neutronens massor innan du subtraherar hela summan från massan före. De två elektronerna på varje sida tar ut varandra.",
-            "math": "<math display=\"block\"><mrow><mtext>Före</mtext><mspace width=\"0.5em\"/><mn>2</mn><mo>·</mo><mn>2,014102</mn><mspace width=\"0.2em\"/><mi mathvariant=\"normal\">u</mi></mrow></math><math display=\"block\"><mrow><mtext>Efter</mtext><mspace width=\"0.5em\"/><mo>(</mo><mn>3,016029</mn><mo>+</mo><mn>1,008665</mn><mo>)</mo><mspace width=\"0.2em\"/><mi mathvariant=\"normal\">u</mi></mrow></math>"
+            "text": "Skriv massan efter som summan av helium-3-atomens och neutronens massa.",
+            "math": "<math display=\"block\"><mrow><msub><mi>m</mi><mtext>efter</mtext></msub><mo>=</mo><mo>(</mo><mn>3,016029</mn><mo>+</mo><mn>1,008665</mn><mo>)</mo><mi mathvariant=\"normal\">u</mi></mrow></math><math display=\"block\"><mrow><msub><mi>m</mi><mtext>efter</mtext></msub><mo>=</mo><mn>4,024694</mn><mi mathvariant=\"normal\">u</mi></mrow></math>"
           },
           {
-            "text": "Kontrollera tecknet. När energi frigörs är massan före större. Använd sedan omräkningen på bilden och kontrollera att svaret får enheten MeV.",
-            "math": "<math display=\"block\"><mrow><mi>Δ</mi><mi>m</mi><mo>=</mo><msub><mi>m</mi><mtext>före</mtext></msub><mo>−</mo><msub><mi>m</mi><mtext>efter</mtext></msub></mrow></math><math display=\"block\"><mrow><mi>E</mi><mo>=</mo><mi>Δ</mi><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow></math>"
+            "text": "Kontrollera att två elektroner finns på båda sidor när atommassorna används. De tar ut varandra."
+          },
+          {
+            "text": "Subtrahera massan efter från massan före. Masskillnaden blir positiv.",
+            "math": "<math display=\"block\"><mrow><mi>Δ</mi><mi>m</mi><mo>=</mo><msub><mi>m</mi><mtext>före</mtext></msub><mo>−</mo><msub><mi>m</mi><mtext>efter</mtext></msub></mrow></math><math display=\"block\"><mrow><mi>Δ</mi><mi>m</mi><mo>=</mo><mn>0,003510</mn><mi mathvariant=\"normal\">u</mi></mrow></math>"
+          },
+          {
+            "text": "Använd sambandet mellan massa och energi. En massenhet gånger ljushastigheten i kvadrat motsvarar ungefär 931,5 MeV.",
+            "math": "<math display=\"block\"><mrow><mi>E</mi><mo>=</mo><mi>Δ</mi><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow></math><math display=\"block\"><mrow><mn>1</mn><mi mathvariant=\"normal\">u</mi><msup><mi>c</mi><mn>2</mn></msup><mo>≈</mo><mn>931,5</mn><mi mathvariant=\"normal\">MeV</mi></mrow></math>"
+          },
+          {
+            "text": "Multiplicera och avrunda sist. Energin som frigörs i denna reaktion är ungefär 3,27 MeV.",
+            "math": "<math display=\"block\"><mrow><mi>E</mi><mo>≈</mo><mn>0,003510</mn><mo>·</mo><mn>931,5</mn><mi mathvariant=\"normal\">MeV</mi></mrow></math><math display=\"block\"><mrow><mi>E</mi><mo>≈</mo><mn>3,27</mn><mi mathvariant=\"normal\">MeV</mi></mrow></math>"
           }
         ],
         "challenge": "Masstalen ger fyra på båda sidor. Varför blir den frigjorda energin ändå inte noll?",
@@ -821,82 +832,164 @@ const J15Slides={
           "En allmän triangel behöver inte ha en rät vinkel. Börja med att markera vilken sida som ligger mot vilken vinkel.",
           "Sinussatsen jämför en sida med sinus för dess motstående vinkel. Skriv de två paren först, lös sedan ut den sökta storheten. Använd grader och kontrollera vinkelsumman."
         ]
-      }
+      },
+      "questions": [
+        {
+          "label": "Hur hittar jag motstående sida?",
+          "prompt": "Hur hittar jag motstående sida?",
+          "steps": [
+            "Peka på vinkeln A i figuren.",
+            "Följ blicken tvärs över triangeln till sidan som inte rör A.",
+            "Vilken sida ligger på samma sätt mittemot B?"
+          ],
+          "requiresAttempt": false
+        }
+      ]
     },
     {
       "index": 1,
       "title": "En höjd – två sätt att räkna den",
       "model": "height",
       "practiceTopic": 0,
-      "focus": "Samma höjd kan uttryckas i två rätvinkliga deltrianglar. Likställ höjduttrycken innan du dividerar med sidornas produkt.",
+      "focus": "I deltriangeln vid A ligger h mittemot A och b är hypotenusan. Vid B är a hypotenusan. Skriv först respektive kvot.",
       "protected": false,
       "support": {
         "stages": [
           "Sinus är motstående katet dividerad med hypotenusan i en rätvinklig triangel.",
-          "Samma höjd kan uttryckas i två rätvinkliga deltrianglar. Likställ höjduttrycken innan du dividerar med sidornas produkt.",
+          "I deltriangeln vid A ligger h mittemot A och b är hypotenusan. Vid B är a hypotenusan. Skriv först respektive kvot.",
           "Rita en höjd så att en rätvinklig deltriangel uppstår. Identifiera hypotenusan och vinkeln. Lös därefter ut höjden ur sinusdefinitionen."
         ]
-      }
+      },
+      "questions": [
+        {
+          "label": "Varför är b hypotenusa här?",
+          "prompt": "Varför är b hypotenusa här?",
+          "steps": [
+            "Titta bara på deltriangeln vid A.",
+            "Höjden är kateten mittemot A. Sidan b är mittemot den räta vinkeln, alltså hypotenusan.",
+            "Byt till deltriangeln vid B. Vilken sida blir hypotenusa där?"
+          ],
+          "requiresAttempt": false
+        }
+      ]
     },
     {
       "index": 2,
       "title": "Sinussatsen",
       "model": "sine",
       "practiceTopic": 1,
-      "focus": "Varje kvot måste innehålla en sida och dess motstående vinkel. Det går att använda omvända kvoter om båda leden vänds konsekvent.",
+      "focus": "Dividera båda höjduttrycken med ab: b förkortas till vänster och a till höger. Först därefter paras a med A. Vänd alla tre kvoter samtidigt.",
       "protected": false,
       "support": {
         "stages": [
           "Sidans lilla bokstav hör till motstående vinkels stora bokstav.",
-          "Varje kvot måste innehålla en sida och dess motstående vinkel. Det går att använda omvända kvoter om båda leden vänds konsekvent.",
+          "Dividera båda höjduttrycken med ab: b förkortas till vänster och a till höger. Först därefter paras a med A. Vänd alla tre kvoter samtidigt.",
           "Sinussatsen jämför en sida med sinus för dess motstående vinkel. Skriv de två paren först, lös sedan ut den sökta storheten. Använd grader och kontrollera vinkelsumman."
         ]
-      }
+      },
+      "questions": [
+        {
+          "label": "Varför står a under sin A när höjden var b sin A?",
+          "prompt": "Varför står a under sin A när höjden var b sin A?",
+          "steps": [
+            "Vi har två uttryck för samma höjd: b sin A och a sin B.",
+            "Dividera båda uttrycken med ab. Till vänster förkortas b och till höger förkortas a.",
+            "Kvar blir sin A/a = sin B/b. Försök själv skriva första raden utan hjälp."
+          ],
+          "requiresAttempt": false
+        },
+        {
+          "label": "Får jag vända bara ett bråk?",
+          "prompt": "Får jag vända bara ett bråk?",
+          "steps": [
+            "Två lika stora positiva tal har lika stora inverser.",
+            "Vänd båda kvoterna samtidigt.",
+            "Vad skulle hända med likheten om du bara vände den ena?"
+          ],
+          "requiresAttempt": false
+        }
+      ]
     },
     {
       "index": 3,
-      "title": "Vi känner en motstående sida och vinkel",
+      "title": "Vilken vinkel hör till 4,0 m?",
       "model": "sine",
       "practiceTopic": 4,
-      "focus": "Markera det helt kända motstående paret. Använd sedan den sökta sidans eller vinkelns motsvarande par i samma uppställning.",
+      "focus": "Börja med vinkelsumman för C. Först när C är känd har vi paret c och C.",
       "protected": false,
       "support": {
         "stages": [
           "Sidans lilla bokstav hör till motstående vinkels stora bokstav.",
-          "Markera det helt kända motstående paret. Använd sedan den sökta sidans eller vinkelns motsvarande par i samma uppställning.",
+          "Börja med vinkelsumman för C. Först när C är känd har vi paret c och C.",
           "Sinussatsen jämför en sida med sinus för dess motstående vinkel. Skriv de två paren först, lös sedan ut den sökta storheten. Använd grader och kontrollera vinkelsumman."
         ]
-      }
+      },
+      "questions": [
+        {
+          "label": "Hur får jag ut a?",
+          "prompt": "Hur får jag ut a?",
+          "steps": [
+            "Hitta C med vinkelsumman först.",
+            "Ställ upp a/sin A = c/sin C.",
+            "Multiplicera båda led med sin A. Skriv nästa rad själv och kontrollera sedan lektionens lösning."
+          ],
+          "requiresAttempt": false
+        }
+      ]
     },
     {
       "index": 4,
       "title": "Vilket par ska stå i sinussatsen?",
       "model": "sine",
       "practiceTopic": 1,
-      "focus": "Peka ut de motstående paren i själva triangeln innan du räknar. Bokstävernas placering bestämmer vilka värden som ska jämföras.",
+      "focus": "Skriv först C från vinkelsumman. Peka på c mittemot C och a mittemot A.",
       "protected": false,
       "support": {
         "stages": [
           "Sidans lilla bokstav hör till motstående vinkels stora bokstav.",
-          "Peka ut de motstående paren i själva triangeln innan du räknar. Bokstävernas placering bestämmer vilka värden som ska jämföras.",
+          "Skriv först C från vinkelsumman. Peka på c mittemot C och a mittemot A.",
           "Sinussatsen jämför en sida med sinus för dess motstående vinkel. Skriv de två paren först, lös sedan ut den sökta storheten. Använd grader och kontrollera vinkelsumman."
         ]
-      }
+      },
+      "questions": [
+        {
+          "label": "Vilken vinkel hör till 7,0 cm?",
+          "prompt": "Vilken vinkel hör till 7,0 cm?",
+          "steps": [
+            "Sidan c ligger mittemot C.",
+            "Använd vinkelsumman för C innan den sätts in.",
+            "Vilken sida står mittemot A?"
+          ],
+          "requiresAttempt": false
+        }
+      ]
     },
     {
       "index": 5,
       "title": "Se sidan och vinkeln tillsammans",
       "model": "sine",
       "practiceTopic": 4,
-      "focus": "Följ en sida och dess motstående vinkel i demonstrationen. En större vinkel hör till en längre motstående sida i samma triangel.",
+      "focus": "A och a är redan kända. Välj paret b och B, utan att räkna C.",
       "protected": false,
       "support": {
         "stages": [
           "Sidans lilla bokstav hör till motstående vinkels stora bokstav.",
-          "Följ en sida och dess motstående vinkel i demonstrationen. En större vinkel hör till en längre motstående sida i samma triangel.",
+          "A och a är redan kända. Välj paret b och B, utan att räkna C.",
           "Sinussatsen jämför en sida med sinus för dess motstående vinkel. Skriv de två paren först, lös sedan ut den sökta storheten. Använd grader och kontrollera vinkelsumman."
         ]
-      }
+      },
+      "questions": [
+        {
+          "label": "Varför behöver vi inte C?",
+          "prompt": "Varför behöver vi inte C?",
+          "steps": [
+            "A och a är kända. De bildar ett komplett motstående par.",
+            "Vinkeln B och den sökta sidan b bildar det andra paret.",
+            "Skriv två kvoter med just dessa par."
+          ],
+          "requiresAttempt": false
+        }
+      ]
     },
     {
       "index": 6,
@@ -943,97 +1036,191 @@ const J15Slides={
           "Sinus kan vara samma för en spetsig och en trubbig vinkel. Frågan är vilka av vinklarna som faktiskt ger en triangel med de givna måtten.",
           "Vid spetsig A jämförs a med höjden och b. Två möjliga lägen kan finnas. Vid trubbig A måste a vara längre än b. En cirkelträff bakom A ger ingen triangel på rätt stråle."
         ]
-      }
+      },
+      "questions": [
+        {
+          "label": "Varför kan en annan vinkel ha samma sinus?",
+          "prompt": "Varför kan en annan vinkel ha samma sinus?",
+          "steps": [
+            "Tänk på två punkter på enhetscirkeln med samma höjd.",
+            "Spegla i y-axeln. Vinklarna summerar till 180°.",
+            "Kontrollera sedan om båda vinklarna ryms i triangeln."
+          ],
+          "requiresAttempt": false
+        }
+      ]
     },
     {
       "index": 1,
       "title": "Vrid den motstående sidan",
       "model": "ssa",
       "practiceTopic": 1,
-      "focus": "Låt ena änden av sidan röra sig på cirkeln. En möjlig triangel kräver att den andra änden ligger på rätt stråle, inte på linjens förlängning bakom A.",
+      "focus": "B ska ligga framför A på strålen. Vrid BC kring C utan att ändra a. En träff bakom A eller i A kan inte bilda triangeln.",
       "protected": false,
       "support": {
         "stages": [
           "Höjd, sinus och att tre positiva vinklar måste summera till en halv cirkel.",
-          "Låt ena änden av sidan röra sig på cirkeln. En möjlig triangel kräver att den andra änden ligger på rätt stråle, inte på linjens förlängning bakom A.",
+          "B ska ligga framför A på strålen. Vrid BC kring C utan att ändra a. En träff bakom A eller i A kan inte bilda triangeln.",
           "Vid spetsig A jämförs a med höjden och b. Två möjliga lägen kan finnas. Vid trubbig A måste a vara längre än b. En cirkelträff bakom A ger ingen triangel på rätt stråle."
         ]
-      }
+      },
+      "questions": [
+        {
+          "label": "Varför får jag vrida sidan?",
+          "prompt": "Varför får jag vrida sidan?",
+          "steps": [
+            "C ligger fast. Avståndet BC är a i alla tillåtna lägen.",
+            "Punkten B kan därför ligga på en cirkel centrerad i C.",
+            "Vilka av cirkelns punkter ligger på strålen framför A?"
+          ],
+          "requiresAttempt": false
+        },
+        {
+          "label": "Varför måste B ligga framför A?",
+          "prompt": "Varför måste B ligga framför A?",
+          "steps": [
+            "Vinkeln A och strålens riktning har låsts.",
+            "B bakom A ändrar vinkeln. B i A ger ingen triangel.",
+            "Pröva de ogiltiga lägena i modellen."
+          ],
+          "requiresAttempt": false
+        }
+      ]
     },
     {
       "index": 2,
       "title": "Når sidan ned till höjden?",
       "model": "height",
       "practiceTopic": 0,
-      "focus": "Höjden är minsta avståndet ned till linjen. Jämför den givna motstående sidan med denna höjd innan du använder arcus.",
+      "focus": "Höjden är minsta avståndet till baslinjen. Vid tangering sammanfaller båda träffarna.",
       "protected": false,
       "support": {
         "stages": [
           "Sinus är motstående katet dividerad med hypotenusan i en rätvinklig triangel.",
-          "Höjden är minsta avståndet ned till linjen. Jämför den givna motstående sidan med denna höjd innan du använder arcus.",
+          "Höjden är minsta avståndet till baslinjen. Vid tangering sammanfaller båda träffarna.",
           "Rita en höjd så att en rätvinklig deltriangel uppstår. Identifiera hypotenusan och vinkeln. Lös därefter ut höjden ur sinusdefinitionen."
         ]
-      }
+      },
+      "questions": [
+        {
+          "label": "Varför är höjden gränsen?",
+          "prompt": "Varför är höjden gränsen?",
+          "steps": [
+            "Höjden är det kortaste avståndet till baslinjen.",
+            "Om a är kortare än höjden finns ingen träff. Vid lika längd sammanfaller träffarna.",
+            "Vad förutsäger du vid a strax större än h?"
+          ],
+          "requiresAttempt": false
+        }
+      ]
     },
     {
       "index": 3,
       "title": "När finns två lägen för B?",
       "model": "ssa",
       "practiceTopic": 1,
-      "focus": "Två lägen uppstår i det spetsiga fallet när sidan når förbi höjden men ännu är kortare än den andra givna sidan.",
+      "focus": "För spetsig A och h < a < b ligger båda träffarna framför A. När a = b sammanfaller en med A.",
       "protected": false,
       "support": {
         "stages": [
           "Höjd, sinus och att tre positiva vinklar måste summera till en halv cirkel.",
-          "Två lägen uppstår i det spetsiga fallet när sidan når förbi höjden men ännu är kortare än den andra givna sidan.",
+          "För spetsig A och h < a < b ligger båda träffarna framför A. När a = b sammanfaller en med A.",
           "Vid spetsig A jämförs a med höjden och b. Två möjliga lägen kan finnas. Vid trubbig A måste a vara längre än b. En cirkelträff bakom A ger ingen triangel på rätt stråle."
         ]
-      }
+      },
+      "questions": [
+        {
+          "label": "Varför räknas inte träffen i A?",
+          "prompt": "Varför räknas inte träffen i A?",
+          "steps": [
+            "Om B sammanfaller med A får basen längden noll.",
+            "Då finns ingen triangel med tre olika hörn.",
+            "Pröva a = b och sedan a något mindre i modellen."
+          ],
+          "requiresAttempt": false
+        }
+      ]
     },
     {
       "index": 4,
       "title": "När vinkeln A är trubbig",
       "model": "ssa",
       "practiceTopic": 1,
-      "focus": "När A är trubbig måste den motstående sidan a vara längst. Det spetsiga fallets tvåskärningsregel kan inte användas utan detta villkor.",
+      "focus": "Trubbig A innebär att höjdfoten ligger bakom A. Pröva bara träffar framför A.",
       "protected": false,
       "support": {
         "stages": [
           "Höjd, sinus och att tre positiva vinklar måste summera till en halv cirkel.",
-          "När A är trubbig måste den motstående sidan a vara längst. Det spetsiga fallets tvåskärningsregel kan inte användas utan detta villkor.",
+          "Trubbig A innebär att höjdfoten ligger bakom A. Pröva bara träffar framför A.",
           "Vid spetsig A jämförs a med höjden och b. Två möjliga lägen kan finnas. Vid trubbig A måste a vara längre än b. En cirkelträff bakom A ger ingen triangel på rätt stråle."
         ]
-      }
+      },
+      "questions": [
+        {
+          "label": "Varför kan en träff bakom A inte räknas?",
+          "prompt": "Varför kan en träff bakom A inte räknas?",
+          "steps": [
+            "Vinkeln A är trubbig och strålen har en bestämd riktning.",
+            "Den streckade förlängningen motsvarar ett annat vinkelläge.",
+            "Pröva a = b och a > b, och räkna bara träffar framför A."
+          ],
+          "requiresAttempt": false
+        }
+      ]
     },
     {
       "index": 5,
       "title": "Hur många trianglar kan vi få?",
       "model": "ssa",
       "practiceTopic": 1,
-      "focus": "Pröva fallen systematiskt. Skilj mellan att cirkeln träffar linjen och att träffen verkligen ligger på rätt stråle och ger positiva vinklar.",
+      "focus": "Härled tabellraden med figuren innan du tittar på facit.",
       "protected": false,
       "support": {
         "stages": [
           "Höjd, sinus och att tre positiva vinklar måste summera till en halv cirkel.",
-          "Pröva fallen systematiskt. Skilj mellan att cirkeln träffar linjen och att träffen verkligen ligger på rätt stråle och ger positiva vinklar.",
+          "Härled tabellraden med figuren innan du tittar på facit.",
           "Vid spetsig A jämförs a med höjden och b. Två möjliga lägen kan finnas. Vid trubbig A måste a vara längre än b. En cirkelträff bakom A ger ingen triangel på rätt stråle."
         ]
-      }
+      },
+      "questions": [
+        {
+          "label": "Hur minns jag fallen?",
+          "prompt": "Hur minns jag fallen?",
+          "steps": [
+            "Börja med spetsig eller trubbig A.",
+            "Tänk sedan på avståndet till höjdfoten och A.",
+            "Förklara den rad i tabellen du är mest osäker på med modellen."
+          ],
+          "requiresAttempt": false
+        }
+      ]
     },
     {
       "index": 6,
       "title": "Bestäm vinkeln C",
       "model": "angles",
       "practiceTopic": 2,
-      "focus": "Lös först ut sinus för den sökta vinkeln. Pröva både arcusvinkeln och dess supplement och kontrollera sedan den återstående vinkeln.",
+      "focus": "Nu är c den kända sidan mot C. Pröva båda kandidaterna och kontrollera att återstående vinkel B är positiv.",
       "protected": false,
       "support": {
         "stages": [
           "Arcus ger en huvudvinkel och supplementvinklar har samma sinus.",
-          "Lös först ut sinus för den sökta vinkeln. Pröva både arcusvinkeln och dess supplement och kontrollera sedan den återstående vinkeln.",
+          "Nu är c den kända sidan mot C. Pröva båda kandidaterna och kontrollera att återstående vinkel B är positiv.",
           "Lös ut sinusvärdet och beräkna den första vinkeln. Pröva därefter supplementvinkeln. För varje kandidat ska den tredje vinkeln bli positiv."
         ]
-      }
+      },
+      "questions": [
+        {
+          "label": "Hur kan två vinkelförslag ge bara en triangel?",
+          "prompt": "Hur kan två vinkelförslag ge bara en triangel?",
+          "steps": [
+            "Arcsin ger ett huvudvärde och den andra kandidaten är supplementvinkeln.",
+            "Subtrahera given A och respektive kandidat C från 180°.",
+            "Behåll bara fall där B är strikt positiv."
+          ],
+          "requiresAttempt": false
+        }
+      ]
     },
     {
       "index": 7,
@@ -1072,105 +1259,189 @@ const J15Slides={
       "title": "Cosinussatsen",
       "model": "cosine",
       "practiceTopic": 0,
-      "focus": "Cosinussatsen knyter tre sidor till vinkeln mellan två av dem. Identifiera den mellanliggande vinkeln innan du sätter in tal.",
+      "focus": "Om inget komplett motstående par är känt kan vi behöva cosinussatsen. Förutsäg hur c ändras när C ökar.",
       "protected": false,
       "support": {
         "stages": [
           "Kvadrering, positiv rot och en vinkel mellan två sidor.",
-          "Cosinussatsen knyter tre sidor till vinkeln mellan två av dem. Identifiera den mellanliggande vinkeln innan du sätter in tal.",
+          "Om inget komplett motstående par är känt kan vi behöva cosinussatsen. Förutsäg hur c ändras när C ökar.",
           "Sidan mot den mellanliggande vinkeln får sin kvadrat från cosinussatsen. Beräkna hela högerledet före roten och välj positiv längd."
         ]
-      }
+      },
+      "questions": [
+        {
+          "label": "Hur vet jag att cosinussatsen behövs?",
+          "prompt": "Hur vet jag att cosinussatsen behövs?",
+          "steps": [
+            "Två sidor och vinkeln mellan dem är kända.",
+            "Vi saknar ett helt känt motstående par till sinussatsen.",
+            "Vilken sida står mittemot den givna vinkeln?"
+          ],
+          "requiresAttempt": false
+        }
+      ]
     },
     {
       "index": 1,
       "title": "Cosinussatsen i en triangel",
       "model": "cosine",
       "practiceTopic": 0,
-      "focus": "Sidan c ligger mot C och vinkeln C ligger mellan a och b. Samma namngivning ska gälla i formeln och figuren.",
+      "focus": "Sidan ensam i kvadrat hör till vinkeln i cosinustermen. Vinkeln ligger mellan de två andra sidorna.",
       "protected": false,
       "support": {
         "stages": [
           "Kvadrering, positiv rot och en vinkel mellan två sidor.",
-          "Sidan c ligger mot C och vinkeln C ligger mellan a och b. Samma namngivning ska gälla i formeln och figuren.",
+          "Sidan ensam i kvadrat hör till vinkeln i cosinustermen. Vinkeln ligger mellan de två andra sidorna.",
           "Sidan mot den mellanliggande vinkeln får sin kvadrat från cosinussatsen. Beräkna hela högerledet före roten och välj positiv längd."
         ]
-      }
+      },
+      "questions": [
+        {
+          "label": "Vilken vinkel ska stå i formeln?",
+          "prompt": "Vilken vinkel ska stå i formeln?",
+          "steps": [
+            "Peka på sidan som står ensam i kvadrat.",
+            "Följ blicken till vinkeln mittemot sidan.",
+            "De två andra sidorna ligger intill den vinkeln."
+          ],
+          "requiresAttempt": false
+        }
+      ]
     },
     {
       "index": 2,
       "title": "Bevis när C är spetsig",
       "model": "proof",
       "practiceTopic": 3,
-      "focus": "Uttryck samma höjd i kvadrat i de båda rätvinkliga deltrianglarna. Utveckla hela kvadraten och använd projektionen.",
+      "focus": "Utveckla (b − p)² till b² − 2bp + p². Minustecknet utanför parentesen påverkar alla tre termer.",
       "protected": false,
       "support": {
         "stages": [
           "Pythagoras i två deltrianglar och kvadreringsregeln för en parentes.",
-          "Uttryck samma höjd i kvadrat i de båda rätvinkliga deltrianglarna. Utveckla hela kvadraten och använd projektionen.",
+          "Utveckla (b − p)² till b² − 2bp + p². Minustecknet utanför parentesen påverkar alla tre termer.",
           "Uttryck samma höjds kvadrat från två håll. Likställ och utveckla parentesen med hela dubbla produkten. Ersätt projektionen med dess cosinussamband."
         ]
-      }
+      },
+      "questions": [
+        {
+          "label": "Hur utvecklar jag parentesen?",
+          "prompt": "Hur utvecklar jag parentesen?",
+          "steps": [
+            "Skriv (b − p)(b − p).",
+            "Multiplicera varje term i första parentesen med varje term i andra.",
+            "Samla de två korstermerna till −2bp. Kontrollera sedan minustecknet framför hela parentesen."
+          ],
+          "requiresAttempt": false
+        }
+      ]
     },
     {
       "index": 3,
       "title": "Bevis när C är trubbig",
       "model": "proof",
       "practiceTopic": 3,
-      "focus": "Vid trubbig C ligger höjdfoten utanför triangeln. Projektionen som positiv hjälplängd får därför ett annat samband med cosinus än i det spetsiga fallet.",
+      "focus": "p är en positiv längd. cos C är negativ, så p = −a cos C är positiv. Sätt in detta i +2bp.",
       "protected": false,
       "support": {
         "stages": [
           "Pythagoras i två deltrianglar och kvadreringsregeln för en parentes.",
-          "Vid trubbig C ligger höjdfoten utanför triangeln. Projektionen som positiv hjälplängd får därför ett annat samband med cosinus än i det spetsiga fallet.",
+          "p är en positiv längd. cos C är negativ, så p = −a cos C är positiv. Sätt in detta i +2bp.",
           "Uttryck samma höjds kvadrat från två håll. Likställ och utveckla parentesen med hela dubbla produkten. Ersätt projektionen med dess cosinussamband."
         ]
-      }
+      },
+      "questions": [
+        {
+          "label": "Varför blir p positiv när cos C är negativ?",
+          "prompt": "Varför blir p positiv när cos C är negativ?",
+          "steps": [
+            "Höjdfoten ligger utanför triangeln. Hjälplängden p är positiv.",
+            "Använd cos(180° − C) = −cos C.",
+            "När C är trubbig är cos C negativ, så −a cos C är positiv. Följ insättningen i beviset."
+          ],
+          "requiresAttempt": false
+        }
+      ]
     },
     {
       "index": 4,
       "title": "När C är rät",
       "model": "right",
       "practiceTopic": 2,
-      "focus": "För en rät mellanliggande vinkel är cosinus noll. Cosinussatsen övergår då i Pythagoras sats.",
+      "focus": "Jämför c² med summan av sidkvadraterna när vinkeln passerar 90°.",
       "protected": false,
       "support": {
         "stages": [
           "Pythagoras sats och cosinus för rät vinkel.",
-          "För en rät mellanliggande vinkel är cosinus noll. Cosinussatsen övergår då i Pythagoras sats.",
+          "Jämför c² med summan av sidkvadraterna när vinkeln passerar 90°.",
           "Cosinussatsens extra term innehåller cosinus för den mellanliggande vinkeln. Vid rät vinkel försvinner den och Pythagoras återstår."
         ]
-      }
+      },
+      "questions": [
+        {
+          "label": "Varför återstår Pythagoras sats?",
+          "prompt": "Varför återstår Pythagoras sats?",
+          "steps": [
+            "Sätt vinkeln till 90° i cosinussatsen.",
+            "Cosinus för 90° är noll. Hela korrektionstermen försvinner.",
+            "Vilket tecken får korrektionstermen för 120°?"
+          ],
+          "requiresAttempt": false
+        }
+      ]
     },
     {
       "index": 5,
       "title": "Hur lång är sidan c?",
       "model": "cosine",
       "practiceTopic": 0,
-      "focus": "Beräkna först sidans kvadrat med hela cosinustermen. Ta därefter den positiva roten och avrunda sist.",
+      "focus": "Beräkna hela högerledet. Roten måste vara positiv eftersom c är en längd.",
       "protected": false,
       "support": {
         "stages": [
           "Kvadrering, positiv rot och en vinkel mellan två sidor.",
-          "Beräkna först sidans kvadrat med hela cosinustermen. Ta därefter den positiva roten och avrunda sist.",
+          "Beräkna hela högerledet. Roten måste vara positiv eftersom c är en längd.",
           "Sidan mot den mellanliggande vinkeln får sin kvadrat från cosinussatsen. Beräkna hela högerledet före roten och välj positiv längd."
         ]
-      }
+      },
+      "questions": [
+        {
+          "label": "Varför väljer jag den positiva roten?",
+          "prompt": "Varför väljer jag den positiva roten?",
+          "steps": [
+            "Räkna färdigt högerledet för c².",
+            "En längd i en icke-degenererad triangel är positiv.",
+            "Jämför också c med sidorna a och b för rimlighetskontroll."
+          ],
+          "requiresAttempt": false
+        }
+      ]
     },
     {
       "index": 6,
       "title": "Hur stor är vinkeln C?",
       "model": "inverse",
       "practiceTopic": 1,
-      "focus": "När tre sidor är kända kan cosinus för vinkeln lösas ut. Kontrollera triangelolikheten och att kvoten ligger mellan minus ett och ett innan arcus.",
+      "focus": "Flytta c², dividera med 2ab och använd arccos först när cos C är isolerat.",
       "protected": false,
       "support": {
         "stages": [
           "Triangelolikheten och arcus i gradläge.",
-          "När tre sidor är kända kan cosinus för vinkeln lösas ut. Kontrollera triangelolikheten och att kvoten ligger mellan minus ett och ett innan arcus.",
+          "Flytta c², dividera med 2ab och använd arccos först när cos C är isolerat.",
           "Lös ut cosinus för vinkeln från cosinussatsen. Sätt in sidorna i rätt ordning, beräkna kvoten och använd arccos. En giltig triangel ger ett cosinusvärde mellan minus ett och ett."
         ]
-      }
+      },
+      "questions": [
+        {
+          "label": "Hur löser jag ut cos C?",
+          "prompt": "Hur löser jag ut cos C?",
+          "steps": [
+            "Flytta först c² till andra sidan så att termen med cos C kan isoleras.",
+            "Dividera sedan båda led med 2ab.",
+            "Använd arccos i gradläge först när cos C står ensamt."
+          ],
+          "requiresAttempt": false
+        }
+      ]
     },
     {
       "index": 7,

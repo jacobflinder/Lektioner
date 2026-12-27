@@ -373,3 +373,5 @@ Pedagogisk vidareutveckling för 22 januari 2027 på `draft/ma3c-areasatsen-vt27
 ### Fy1 9.8 och 9.9 · arbetsgren 2026-12-27
 
 Tidigare livebevis gäller publicerad version. I utkastet för veckorna 4–5 har ledtrådarna på 9.8 bild 8 och 9.9 bild 7 öppnats i aktivt fokusläge vid 390 px. Första förklaringen var läsbar med opacitet 1. Ingen gemensam fokusändring. Fullständig regression i båda motorerna, projektor och livekontroll återstår. Se [protokollet](fy1-v4-v5-20261227.md).
+
+Lunas slutgranskning på PR #636 omfattar även WebKit, Chromium, repetition, fokus och Jafla. Se [slutrapporten](fy1-v4-v5-luna-slutgranskning-20261227.md). Ingen publicering eller ny lärarattest.

@@ -53,7 +53,9 @@ async function run(){
     for(const step of rows[index].support.stages){await next.click();assert((await msg.innerText()).includes(step.text||step))}
     assert(await next.isDisabled());
     if(id==='fusion'){
-     assert.equal(await msg.locator('.stages math').count(),7);
+     assert.equal(rows[index].support.stages.length,6);
+     assert.equal(await msg.locator('.stages math').count(),10);
+     assert((await msg.locator('.stages').innerText()).includes('3,27'));
      assert(await msg.locator('.stages math').evaluateAll(ms=>ms.every(m=>m.getBoundingClientRect().right<=innerWidth+1)));
      if(process.env.FY_SHOTS)await msg.screenshot({path:process.env.FY_SHOTS+'/steg'+width+'.png'});
     }else{

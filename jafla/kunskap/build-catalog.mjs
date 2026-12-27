@@ -140,7 +140,7 @@ for(const ch of [1,2,3,4]){
  const b=knowledge["ma3cChapter"+ch+"Backfill"];if(!b)continue;
  const existingIntegralPaths=new Set([...((knowledge.integralBackfill?.lessons)||[]).map(l=>l.path),...knowledge.cards.filter(c=>c.course==="Ma3c"&&!c.id.startsWith("ma3c-extrema-")&&c.path.startsWith("mato1c/kapitel-3/")).map(c=>c.path)]);
  assert.deepEqual(b.lessons.map(l=>l.path).sort(),current.lessons.filter(l=>l.path.startsWith("mato1c/kapitel-"+ch+"/")&&(ch!==3||!existingIntegralPaths.has(l.path))).map(l=>l.path).sort());
- for(const l of b.lessons){const raw=fs.readFileSync(l.path,"utf8");const plain=raw.replace(/<[^>]+>/g," ").replace(/\s+/g," ");for(const m of l.locations){assert.ok(raw.includes(m.title)||plain.includes(m.title),"Missing Ma3c source location "+m.title);for(const id of m.cardIds)assert.ok(knowledge.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob),"Unmapped Ma3c card "+id);}}
+ for(const l of b.lessons){const raw=fs.readFileSync(l.path,"utf8");const plain=raw.replace(/<[^>]+>/g," ").replace(/\s+/g," "),text=raw.replace(/<[^>]+>/g,"").replace(/\s+/g," ");for(const m of l.locations){assert.ok(raw.includes(m.title)||plain.includes(m.title)||text.includes(m.title),"Missing Ma3c source location "+m.title);for(const id of m.cardIds)assert.ok(knowledge.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob),"Unmapped Ma3c card "+id);}}
  console.log("PASS Ma3c chapter "+ch+" source locations and address coverage");
 }
 

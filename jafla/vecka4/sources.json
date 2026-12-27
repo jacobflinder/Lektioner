@@ -54,7 +54,7 @@
       },
       {
         "path": "fy1/kapitel-9/medicinska-metoder/medicinsk-modell.html",
-        "sha256": "092da482db44def5cc2f98780ba6c2d108f11c0646d9a9369e823c41f2aa126a"
+        "sha256": "138948e119e02d875370ad0ceecd5a624fb43b0ff39aeeab3162fa0c610c8738"
       },
       {
         "path": "fy1/kapitel-9/medicinska-metoder/val-aterkoppling.js",
@@ -80,7 +80,7 @@
     "sine": [
       {
         "path": "mato1c/kapitel-4/sinussatsen/index.html",
-        "sha256": "991509800216fec907b561dbe36fbde4b1c5be75f821768215993e71ca366c3a"
+        "sha256": "d77e9ff2ffc8df19b055aa300346a54c1f9081ef37e83695bd1b3c0a99cf0f37"
       },
       {
         "path": "mato1c/kapitel-4/assets/del14-math.js",
@@ -89,12 +89,16 @@
       {
         "path": "mato1c/kapitel-4/assets/lesson.js",
         "sha256": "ae412cf9d048c3f8883c370989575d990f20eebb0c2708ecb99bc7a1ac01082a"
+      },
+      {
+        "path": "mato1c/kapitel-4/sinussatsen/pedagogik-v45.js",
+        "sha256": "29983c774f23c95589e3aa84afafe0a914f8480a0c480037319a0a857758595f"
       }
     ],
     "ambiguous": [
       {
         "path": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
-        "sha256": "c0caf3d33982437fdede8ac0d4887b13db76ff0bc263a68e13a324958a956970"
+        "sha256": "577120d3b47478316596f0aea6d5e9b68685e0217734723db83fa878a3e6fdaf"
       },
       {
         "path": "mato1c/kapitel-4/assets/del14-math.js",
@@ -106,13 +110,17 @@
       },
       {
         "path": "mato1c/kapitel-4/assets/ssa-model.js",
-        "sha256": "1fd1ca41f407482b0e36beafe923b691bb66a30bf4adc623fd02251e4b172da0"
+        "sha256": "9b905f5fea4ed505bcd8d97b94805c39c18eb1f5cb1936950554c1f6a7972e05"
+      },
+      {
+        "path": "mato1c/kapitel-4/sinussatsens-tva-fall/pedagogik-v45.js",
+        "sha256": "d438b692132344dbb49d40d7baa2d8727b524627cb183a0c11abd4a1640834db"
       }
     ],
     "cosine": [
       {
         "path": "mato1c/kapitel-4/cosinussatsen/index.html",
-        "sha256": "9221410197f270c1619f817a457b56732d68ce96b8a085560fe1631b9f566909"
+        "sha256": "0b4b3d2e37cd85194f0ae2737079157f2c437ddcc6b515a1fb244b4050aaa2d4"
       },
       {
         "path": "mato1c/kapitel-4/assets/del14-math.js",
@@ -121,6 +129,10 @@
       {
         "path": "mato1c/kapitel-4/assets/lesson.js",
         "sha256": "ae412cf9d048c3f8883c370989575d990f20eebb0c2708ecb99bc7a1ac01082a"
+      },
+      {
+        "path": "mato1c/kapitel-4/cosinussatsen/pedagogik-v45.js",
+        "sha256": "1be8c1bee8c78f23890c56900eaa349e071bd34156c945d3a4cc0a56dd281cb8"
       }
     ],
     "permutation": [
@@ -285,5 +297,39 @@
       "blob": "a2b808a130030ec9d9a12539d7d3636f1dbc6a42",
       "status": "Oförändrat gemensamt renderingsberoende; versionslåst, ingen ny originalattest."
     }
-  ]
+  ],
+  "reviewedExtensions": {
+    "sine": {
+      "paths": [
+        "mato1c/kapitel-4/sinussatsen/index.html",
+        "mato1c/kapitel-4/sinussatsen/pedagogik-v45.js"
+      ],
+      "base": "70e3912e25fe144279bd45c160119e61154c1311",
+      "protocol": "granskning/ma3c-vt27/vecka-04-05/sinussatsen.md"
+    },
+    "ambiguous": {
+      "paths": [
+        "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
+        "mato1c/kapitel-4/sinussatsens-tva-fall/pedagogik-v45.js",
+        "mato1c/kapitel-4/assets/ssa-model.js"
+      ],
+      "base": "70e3912e25fe144279bd45c160119e61154c1311",
+      "protocol": "granskning/ma3c-vt27/vecka-04-05/sinussatsens-tva-fall.md"
+    },
+    "cosine": {
+      "paths": [
+        "mato1c/kapitel-4/cosinussatsen/index.html",
+        "mato1c/kapitel-4/cosinussatsen/pedagogik-v45.js"
+      ],
+      "base": "70e3912e25fe144279bd45c160119e61154c1311",
+      "protocol": "granskning/ma3c-vt27/vecka-04-05/cosinussatsen.md"
+    },
+    "medical": {
+      "paths": [
+        "fy1/kapitel-9/medicinska-metoder/medicinsk-modell.html"
+      ],
+      "base": "da0bbe620f950b0795af7726712bad512a052da2",
+      "protocol": "granskning/fy1-v4-v5-20261227.md"
+    }
+  }
 }
