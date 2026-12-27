@@ -17553,6 +17553,265 @@
       "body": "Separat undersökning med b=6 cm och c=10 cm. Höjden h=b sin A ger T=bc sin A/2=30 sin A. Enhetscirkelns y-koordinat sin A är högst 1. Därför är T högst 30 cm². Likhet gäller vid A=90°, då höjden är 6 cm. Detta är ett bevis för övre gränsen, inte enbart ett numeriskt reglageförsök.",
       "review": "VT27 method-consistent extension reviewed; teacher approval pending",
       "scope": "Lärarens undervisning och granskad metodtrogen vidareutveckling; inget provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v3-intro-start",
+      "course": "Ma5",
+      "title": "Utfall och händelse",
+      "keywords": [
+        "utfall",
+        "och",
+        "händelse",
+        "intro"
+      ],
+      "path": "ma5/kapitel-1/introduktion/index.html",
+      "blob": "4a5702c30137f4428c6018dea785871837c5f948",
+      "anchor": "start",
+      "location": "start",
+      "body": "En sida är ett utfall. Jämnt är händelsen med sidorna två, fyra och sex. Vid lika sannolikhet ger tre av sex en halv.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/introduktion/#start",
+      "review": "Ma5 v3 source review; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v3-intro-diskret",
+      "course": "Ma5",
+      "title": "Hela äpplen och vikt",
+      "keywords": [
+        "hela",
+        "äpplen",
+        "och",
+        "vikt",
+        "intro"
+      ],
+      "path": "ma5/kapitel-1/introduktion/index.html",
+      "blob": "4a5702c30137f4428c6018dea785871837c5f948",
+      "anchor": "diskret",
+      "location": "diskret",
+      "body": "Styckköp ger bara heltalspunkter. Vikt kan anta mellanvärden, så ett och ett halvt kilogram finns på linjen.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/introduktion/#diskret",
+      "review": "Ma5 v3 source review; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v3-intro-platser",
+      "course": "Ma5",
+      "title": "Urval och placering",
+      "keywords": [
+        "urval",
+        "och",
+        "placering",
+        "intro"
+      ],
+      "path": "ma5/kapitel-1/introduktion/index.html",
+      "blob": "4a5702c30137f4428c6018dea785871837c5f948",
+      "anchor": "platser",
+      "location": "platser",
+      "body": "Välj tjugo platser av femtiofyra och fördela därefter eleverna. Ett byte av två elever bevarar urvalet men ändrar placeringen.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/introduktion/#platser",
+      "review": "Ma5 v3 source review; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v3-lada-start",
+      "course": "Ma5",
+      "title": "Pokerhand och ordning",
+      "keywords": [
+        "pokerhand",
+        "och",
+        "ordning",
+        "lada"
+      ],
+      "path": "ma5/kapitel-1/ladprincipen/index.html",
+      "blob": "da9265b4eb8be9e892c3439b9fcf213d4aea9a17",
+      "anchor": "start",
+      "location": "start",
+      "body": "Räkna fem kort i följd från femtiotvå. Dividera produkten av fem fallande faktorer med antalet ordningar av fem kort eftersom varje hand annars räknas lika många gånger.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/ladprincipen/#start",
+      "review": "Ma5 v3 source review; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v3-lada-princip",
+      "course": "Ma5",
+      "title": "Minst eller exakt",
+      "keywords": [
+        "minst",
+        "eller",
+        "exakt",
+        "lada"
+      ],
+      "path": "ma5/kapitel-1/ladprincipen/index.html",
+      "blob": "da9265b4eb8be9e892c3439b9fcf213d4aea9a17",
+      "anchor": "princip",
+      "location": "princip",
+      "body": "Tre föremål i två lådor kan ligga tillsammans eller delas två och ett. Båda ger minst två i någon låda.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/ladprincipen/#princip",
+      "review": "Ma5 v3 source review; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v3-lada-generell",
+      "course": "Ma5",
+      "title": "Den generaliserade lådprincipen",
+      "keywords": [
+        "den",
+        "generaliserade",
+        "lådprincipen",
+        "lada"
+      ],
+      "path": "ma5/kapitel-1/ladprincipen/index.html",
+      "blob": "da9265b4eb8be9e892c3439b9fcf213d4aea9a17",
+      "anchor": "generell",
+      "location": "generell",
+      "body": "Anta högst k i var och en av n lådor. Då ryms högst n gånger k totalt. Ett ytterligare föremål tvingar någon låda över gränsen utan krav på jämn fördelning.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/ladprincipen/#generell",
+      "review": "Ma5 v3 source review; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v3-lada-geometri",
+      "course": "Ma5",
+      "title": "Parkrutor och hörn",
+      "keywords": [
+        "parkrutor",
+        "och",
+        "hörn",
+        "lada"
+      ],
+      "path": "ma5/kapitel-1/ladprincipen/index.html",
+      "blob": "da9265b4eb8be9e892c3439b9fcf213d4aea9a17",
+      "anchor": "geometri",
+      "location": "geometri",
+      "body": "Tio i tre rutor innebär minst fyra i någon ruta. Välj fyra, tre och tre. I en kvadrat med sidan två meter kan fyra punkter ligga i hörnen eftersom diagonalen är längre än sidan.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/ladprincipen/#geometri",
+      "review": "Ma5 v3 source review; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v3-val-start",
+      "course": "Ma5",
+      "title": "Fyra lådor",
+      "keywords": [
+        "fyra",
+        "lådor",
+        "val"
+      ],
+      "path": "ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html",
+      "blob": "699cbd999f0c2528b2e0d0ae2a107ca75beabba5",
+      "anchor": "start",
+      "location": "start",
+      "body": "Fyra lådor med tre i varje rymmer tolv. Det trettonde föremålet tvingar upp någon låda till minst fyra.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/multiplikations-och-additionsprincipen/#start",
+      "review": "Ma5 v3 source review; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v3-val-multiplikation",
+      "course": "Ma5",
+      "title": "Lika många fortsättningar",
+      "keywords": [
+        "lika",
+        "många",
+        "fortsättningar",
+        "val"
+      ],
+      "path": "ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html",
+      "blob": "699cbd999f0c2528b2e0d0ae2a107ca75beabba5",
+      "anchor": "multiplikation",
+      "location": "multiplikation",
+      "body": "Varje byxval ger tre tröjor och två sprayer per tröja. Fyra grupper med sex val ger tjugofyra.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/multiplikations-och-additionsprincipen/#multiplikation",
+      "review": "Ma5 v3 source review; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v3-val-addition",
+      "course": "Ma5",
+      "title": "Överlapp och dubbelräkning",
+      "keywords": [
+        "överlapp",
+        "och",
+        "dubbelräkning",
+        "val"
+      ],
+      "path": "ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html",
+      "blob": "699cbd999f0c2528b2e0d0ae2a107ca75beabba5",
+      "anchor": "addition",
+      "location": "addition",
+      "body": "Sexton val ger rätt tröja och tolv rätt spray. De åtta med båda finns i båda summorna. Ta bort dem en gång för att få tjugo.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/multiplikations-och-additionsprincipen/#addition",
+      "review": "Ma5 v3 source review; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v3-val-och-eller",
+      "course": "Ma5",
+      "title": "Och och inkluderande eller",
+      "keywords": [
+        "och",
+        "och",
+        "inkluderande",
+        "eller",
+        "val"
+      ],
+      "path": "ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html",
+      "blob": "699cbd999f0c2528b2e0d0ae2a107ca75beabba5",
+      "anchor": "och-eller",
+      "location": "och-eller",
+      "body": "Alla tjugofyra val är lika sannolika. Båda villkoren ger åtta av tjugofyra, en tredjedel. Minst ett ger tjugo av tjugofyra, fem sjättedelar.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/multiplikations-och-additionsprincipen/#och-eller",
+      "review": "Ma5 v3 source review; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v3-val-bocker",
+      "course": "Ma5",
+      "title": "Åtskilda genrepar",
+      "keywords": [
+        "åtskilda",
+        "genrepar",
+        "val"
+      ],
+      "path": "ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html",
+      "blob": "699cbd999f0c2528b2e0d0ae2a107ca75beabba5",
+      "anchor": "bocker",
+      "location": "bocker",
+      "body": "Välj två olika genrer först. För varje genrepar multipliceras antalen böcker. Addera sedan fallen eftersom varje sådant val hör till ett enda genrepar.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/multiplikations-och-additionsprincipen/#bocker",
+      "review": "Ma5 v3 source review; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v3-val-binar",
+      "course": "Ma5",
+      "title": "Binära platsvärden",
+      "keywords": [
+        "binära",
+        "platsvärden",
+        "val"
+      ],
+      "path": "ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html",
+      "blob": "699cbd999f0c2528b2e0d0ae2a107ca75beabba5",
+      "anchor": "binar",
+      "location": "binar",
+      "body": "Från höger är första platsvärdet ett. Varje steg åt vänster fördubblar värdet. En ensam etta följd av åtta nollor betyder därför tvåhundrafemtiosex.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/multiplikations-och-additionsprincipen/#binar",
+      "review": "Ma5 v3 source review; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     }
   ],
   "coverage": {

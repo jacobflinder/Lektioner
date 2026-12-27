@@ -1,0 +1,15 @@
+# Ma5 · 18, 19 och 22 januari 2027
+
+Bas b5f5bae7, isolerad kopia. Planering v3 saknar torsdagspass 21 januari på grund av svenska. Första pass v4 är permutationer 25 januari. Behåll 1101–1113 och 1114–1128 enligt planering och lektionssidor. Jämförelse med befintlig introduktion i Ma3c-kopian gav ingen diff. Inga ändringar i andra arbetskopior.
+
+## Källkarta före och efter
+
+- K01–K02 och K11. Lästa lektionsunderlag 260112, båda 260113 och 260114 samt transkript 240115, 240117 och 240118. PDF-texten är delvis svårtolkad. Bildkontroll 1127 b och 1128 b mot handskrift. Övriga källor delvis textgranskade, fullständig bok- och filmkontroll återstår.
+- Introduktion. Tidigare räkning av jämna sidor, äppelgrafer och platser. Nu markering före kvoten, jämförelse vid 1,5 och byte på samma två platser. Utgångsfrågan skyddad. Kursarbete kvar.
+- Lådprincipen. Pokerkvoten och motsägelsebevisen kvar. Två ordningar före kvoten, två fördelningar i modellen, k som övre gräns. Nio kan misslyckas, tio räcker och tolv är tillräckligt. I parken väljs 4,3,3. Hörn med sidan två meter visar en möjlig lösning.
+- Val. K03–K04 och K08. Bevarad produkt och åtskilda alternativ. Fyra grenar med sex val ger 24. Snittet ger 4 · 2 · 1 = 8. Unionen ger 16 + 12 − 8 = 20, även 24 − 4 = 20. Boken 1122 kvar. Stöd i tre separata steg med 2 · 5 − 1 = 9, 17 · 15 + 9 · 13 = 372 och 16 · 2 + 1 = 33. Binär fördjupning kan hoppas över.
+- K05–K07, K10 och K22. Samma bildföljd, målkontroller, eget arbete och länkar. Genväg från arbetet till avslut. Separata svar efter elevförsök. Ingen fullständig attest av varje målkoppling eller extern tjänst.
+- K09, K12–K17. Befintliga MathML-led bevarade. Eget rutnät, Vennmarkering, axelmarkörer och byte av två elever. Valen styr direkt utan tidsstyrd animation. En del tillagda tal i återkoppling är vanlig text. Kontrollera alla figurer manuellt före slutattest.
+- K18–K21. Chromium och WebKit vid 390, 768, 1366 och 1920 px, klassrumsväxling och fokus. Ingen horisontell sidöverbredd på de tre berörda huvudbilderna. Visuell stickprovskontroll av mobilbilder med öppnade svar och stödexempel. Tärning och återställning, grafmarkering, tangentbordsbyte, 3+0 och 2+1, 9/10/12, 16/12/8/20 och tomt filter samt öppnade stöd har körts i båda motorerna. Kör ma5/qa/vecka3.cjs med MA5_ORIGIN mot repo-roten och Playwright. Fullständig visuell kontroll av varje mellanled i alla lägen återstår.
+- K23. Lokalt stöd kopplat via intro, lada och val. Aktiv support.js och support-map.json synkade efter rubrikfel på geometribilden. check-integrated.mjs i Chromium passerade alla 87 bilder inklusive skydd och åtta hjälplägen. check-source.cjs kontrollerar nu de tre omarbetade filernas blobbar och bildföljd. check.cjs passerade 112 fall. Kort per ankare i knowledge.json följer support-map.json. Aktiviteter, arbetsinstruktioner, skyddade avslut och bokfacit ligger utanför korten. Inget nytt lärargodkännande.
+- K24–K26. Se FELLOGG och PR. Lokala test-publication och test-search körda. STOPP tills kvarvarande granskning, CI, publicering och elevkontroll har verifierats. Kontrollera även att varje bild öppnar rätt stöd på Pages.

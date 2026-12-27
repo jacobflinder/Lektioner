@@ -30,6 +30,15 @@ for(const [id,rows] of Object.entries(map)){
   const scalarQ=s=>s.replaceAll('<mo>|</mo><mi>q</mi><mo>|</mo>','<mi>q</mi>').replaceAll('|q|','q').replaceAll('Här är q elektronens <b>positiva laddningsbelopp</b> och v fartens belopp. Vi förkortar q.','Här betecknar q elektronens <b>positiva laddningsbelopp</b> och v fartens belopp. Vi förkortar q.');
   assert.deepEqual(now.pages.slice(2),old.pages.slice(2).map(([title,html])=>[title,scalarQ(html)]),'Other 22 induction slides preserved with scalar q notation');
   assert.equal(require('node:crypto').createHash('sha256').update(now.rest).digest('hex'),'defc6c294143f7b7b52d484233176a8dfa936a8bc2576560e241b4f996c27669','Reviewed induction engine with classroom route');
+ }else if(['intro','lada','val'].includes(id)){
+  // Ma5 v3 changes the activities. Pin the reviewed HTML and the slide sequence.
+  const source=sources.sources.find(entry=>entry.path===file);
+  const bytes=Buffer.from(current);
+  const blob=require('node:crypto').createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+  assert.equal(blob,source.blob,'Ma5 v3 source differs from the reviewed version: '+file);
+  const slides=html=>[...html.matchAll(/<section class="slide"[^>]* id="([^"]+)"/g)].map(match=>match[1]);
+  assert.deepEqual(slides(current),slides(before));
+  assert.deepEqual(slides(current),rows.map(row=>row.sourceSlide));
  }else assert.equal(current.replace(tag,'').replace(['trig','area'].includes(id)?'<script defer src="vidareutveckling.js"></script>':'__not_a_source_tag__',''),before,'Existing lesson HTML unchanged except reviewed local support and launcher: '+file);
  count+=rows.length;
 }

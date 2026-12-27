@@ -518,3 +518,9 @@ Bas: deb876e4730e5c14195c6fb5ecad05ed1f7464f8. Arbetsgren utan publicering. Alla
 - 2026-12-26, Fy2 induktion, bas 0d967a0. Vecka 2 och 3 hade samma ingång; veckokollens notation blandade U och tidigare ε. Tydligare elevstyrd förklaring av Lenz-riktningar, momentan spänning och de två stavmodellerna behövdes.
 - Åtgärd: fortsättningslänk, återkallning och mindmap, klickbara härledningar, riktningstest och grafkoppling i fordjupning-v23.js. Sammanfattningen och fem kunskapskort synkade. Se induktion/KALLKARTA.md.
 - Lokal browserstart blockerad av saknad Chromium-binär. CI och original-/bokslutkontroll återstår; ingen publicering.
+
+### MA5-V3-LADA · 2026-12-27 · öppen
+Ma5 kapitel 1, ladprincipen/index.html#generell, b5f5bae7. Frågan godtar bara 10 trots att 12 också ger garantin. Sol preciserar minimum och testar 9, 10 och 12 före stängning.
+
+MA5-V3-LADA · lokalt verifierad i Chromium och WebKit, 9 ger motexempel, 10 ger garanti, 12 bekräftas. Publik kontroll återstår.
+MA5-V3-JAFLA · 2026-12-27 · Ma5 kapitel 1, geometri och binar, v3 mot b5f5bae7. Sol fann olika rubriker i panelens källa och HTML. Synkade support.js och support-map.json, därefter PASS 87 bilder i check-integrated. Publik kontroll återstår.

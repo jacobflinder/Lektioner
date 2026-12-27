@@ -136,22 +136,41 @@
       "coverage": "Källkarta support-map.json induktion 24 bilder. Befintliga fem kort genomlästa mot deras oförändrade samband U=BLv, Faraday, Lenz, grafmetod och bokarbete. Handregeländringen gäller bild 1–2 och återges i reviewed-induction-start.json; inga kort innehöll den konkurrerande metoden. Inga skyddade prov- eller exitfrågor importerade. Webblektionen används som verifierad baslinje utan ny originalfilm-/bokattest.\nAlla 24 sidobjekt: start och handregel, laddningsseparation, rörelseinduktion, demonstrationer, flöde, Faraday, Lenz, grafens lutning och slutavstämning. Två sidobjekt rättade till lärarens strömriktning; samma rättelse i fristående content.js. Övriga 22 sidobjekt oförändrade; relativ flödesgraf i Jafla. Se KALLKARTA.md, figurgranskning i klassrum 3, 4, 6, 7, 9, 10, 11 och 13. Kort fy2-lenz kompletterat med virvelströmmarnas riktning. Övriga fyra kort behåller samband, grafmetod och gemensamt bokintervall.\n2026-12-26: samtliga 24 sidobjekt bevarade; kompletterande härledningar, förutsägelser, jämförelse av Lenz-riktningar, grafkoppling och slutavstämning. Veckokollens sju områden omgranskade separat.\n2026-12-27: Skalar laddning skrivs q som positivt laddningsbelopp enligt kursens notationsregel och originalbild 7. Samma korrigering i lektionsmotor, fördjupning, lärarstöd, Jafla och metodkort. Övrig fysik och metod bevarad. Ny bok- och filmattest saknas."
     },
     "ma5/kapitel-1/introduktion/index.html": {
-      "kind": "technical-only",
-      "sourceDigest": "59f5fe9f07a63c5330b78f21756563457939ea7de2812aac8c1825aad37bcef5",
-      "cardIds": [],
-      "note": "Jafla vecka 3 tillagd som lokal deterministisk hjälp under lektionen. check-source.cjs verifierar bevarat lektionsinnehåll, figurer, motor och aktiviteter mot 9b5e92c. 87 bildkopplingar i support-map.json. Inga nya AI-godkännanden. Se jafla/vecka3/PROTOKOLL.md och PUBLICERINGSGRANSKNING.md."
+      "kind": "content",
+      "sourceDigest": "8155e4d60f01e58c4f0815562e7c3c2805634296ff4d6e87a324b57c14ddd724",
+      "cardIds": [
+        "ma5-v3-intro-start",
+        "ma5-v3-intro-diskret",
+        "ma5-v3-intro-platser"
+      ],
+      "note": "Ma5 v3. Granskat lektionsinnehåll och befintligt lokalt stöd. Ingen ny AI-attest.",
+      "coverage": "granskning/ma5-v3.md och jafla/vecka3/support-map.json, intro. Källor och metod per bild. Skyddad avslutning och bokfacit undantagna."
     },
     "ma5/kapitel-1/ladprincipen/index.html": {
-      "kind": "technical-only",
-      "sourceDigest": "1817201e2a2d18b3ba350dcb0667f31786675f4562caf6989790575d77bc1028",
-      "cardIds": [],
-      "note": "Jafla vecka 3 tillagd som lokal deterministisk hjälp under lektionen. check-source.cjs verifierar bevarat lektionsinnehåll, figurer, motor och aktiviteter mot 9b5e92c. 87 bildkopplingar i support-map.json. Inga nya AI-godkännanden. Se jafla/vecka3/PROTOKOLL.md och PUBLICERINGSGRANSKNING.md."
+      "kind": "content",
+      "sourceDigest": "477b42c373b5090b843d17ef19ef17e42c87033346deb18915d0946495134afd",
+      "cardIds": [
+        "ma5-v3-lada-start",
+        "ma5-v3-lada-princip",
+        "ma5-v3-lada-generell",
+        "ma5-v3-lada-geometri"
+      ],
+      "note": "Ma5 v3. Granskat lektionsinnehåll och befintligt lokalt stöd. Ingen ny AI-attest.",
+      "coverage": "granskning/ma5-v3.md och jafla/vecka3/support-map.json, lada. Källor och metod per bild. Skyddad avslutning och bokfacit undantagna."
     },
     "ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html": {
-      "kind": "technical-only",
-      "sourceDigest": "ea6f82dd8ec9ba0563ffe869d817573c7931e09a747cffb145727176de5fda54",
-      "cardIds": [],
-      "note": "Jafla vecka 3 tillagd som lokal deterministisk hjälp under lektionen. check-source.cjs verifierar bevarat lektionsinnehåll, figurer, motor och aktiviteter mot 9b5e92c. 87 bildkopplingar i support-map.json. Inga nya AI-godkännanden. Se jafla/vecka3/PROTOKOLL.md och PUBLICERINGSGRANSKNING.md."
+      "kind": "content",
+      "sourceDigest": "fc675e8a6d00826db7a03b97f514037cd6cc9cf2d1f22e3b9be5cab672cccc2a",
+      "cardIds": [
+        "ma5-v3-val-start",
+        "ma5-v3-val-multiplikation",
+        "ma5-v3-val-addition",
+        "ma5-v3-val-och-eller",
+        "ma5-v3-val-bocker",
+        "ma5-v3-val-binar"
+      ],
+      "note": "Ma5 v3. Granskat lektionsinnehåll och befintligt lokalt stöd. Ingen ny AI-attest.",
+      "coverage": "granskning/ma5-v3.md och jafla/vecka3/support-map.json, val. Källor och metod per bild. Skyddad avslutning och bokfacit undantagna."
     },
     "fy1/kapitel-9/aktivitet-och-halveringstid/index.html": {
       "kind": "content",
