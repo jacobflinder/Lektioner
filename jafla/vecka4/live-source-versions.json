@@ -14,7 +14,11 @@
     },
     {
       "path": "mato1c/kapitel-4/tillampningar-och-problemlosning/index.html",
-      "sha256": "82b929c84e4b7e07884c8212b57f7ef0fa24465bfc49ef1fd4a3b692f941f297"
+      "sha256": "cad392bd49335a936a85f5ae0c4cef9014af9d8d0962afe7bb4bc38b4616bbc1"
+    },
+    {
+      "path": "mato1c/kapitel-4/tillampningar-och-problemlosning/pedagogik-v45.js",
+      "sha256": "2289e9d7cb7741533b03d5be4f3f3e0edb69c090438d22123c05fd1455e47458"
     }
   ],
   "live-ma5-binomialsatsen": [
