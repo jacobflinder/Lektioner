@@ -1953,7 +1953,7 @@
     },
     "mato1c/kapitel-4/tillampningar-och-problemlosning/index.html": {
       "kind": "content",
-      "sourceDigest": "620817ed35fe18098bf94bfccd29bf41c7a1f6b81f9213118877fdc137d5c2bf",
+      "sourceDigest": "71fa1f35d54aa2b4728230ab768dddf2dbfc02959f313a7070e6a3e8462f3b31",
       "note": "2026-12-27: metodtrogen utveckling. Befintliga MathML-uttryck och återkopplingsmål bevarade; ny interaktion och bildspecifikt stöd. Oberoende renderingsgranskning återstår.",
       "cardIds": [
         "ma3c-trig-tillampningar-och-problemlosning-book",
@@ -3023,7 +3023,7 @@
     },
     "mato1c/kapitel-4/qa/v45-browser.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "be8ab9aaa4c04d4757b002447f9477dc0faaea83fab316ab03a5d3d4171b6df7",
+      "sourceDigest": "5982c778473241904f0c96e7ec48e01efc653022585e1a55ab9e407d418f8cde",
       "note": "Regressionstest för Ma3c vecka 4–5. Testkoden kör kontroller av elevvyer och påverkar inte övriga lektioners undervisningsinnehåll."
     },
     "mato1c/kapitel-4/qa/v45-regression.cjs": {
