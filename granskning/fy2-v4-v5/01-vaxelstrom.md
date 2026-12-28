@@ -23,7 +23,7 @@ Arbetsinnehållets verifierbara revision: [371dd28](https://github.com/jacobflin
 | K02 | EJ KONTROLLERAD | Kända metoder och exempel bevarade; fullständig oberoende originaljämförelse återstår. |
 | K03 | EJ KONTROLLERAD | Utvalda kontrollvärden omräknade; samtliga modell- och elevfall återstår. 10 V/10 Ω: 10 W topp, 5 W medel; 7,07 V effektivvärde. 230√2≈325,27 V; 50 Hz→20 ms; 120/√2≈84,85 V; 25 Hz→40 ms; 170/√2≈120,21 V. |
 | K04 | EJ KONTROLLERAD | Härledningskedjan bevarad och didaktiska mellanled kompletterade; fullständig käll- och renderingskontroll återstår. |
-| K05 | EJ KONTROLLERAD | Tre mål och individuell utcheckning finns; ordalydelse och varje mål–övning–svarskriterium återstår att kontrollera. |
+| K05 | PASS (mål–slutkontroll) | Tre mål och motsvarande individuella avslutsfrågor har jämförts i aktuell HTML; se ny kontroll nedan. |
 | K06 | EJ KONTROLLERAD | Förutsägelse, eget papper, par och separat utmaning planerade; kontrollera alla återkopplingsvägar. |
 | K07 | EJ KONTROLLERAD | Avslöjandesteg reviderade; full före/efter- och tangentbordsprovning kvar. |
 | K08 | EJ KONTROLLERAD | Befintliga lösningsled bevarade; hela renderade kedjor ännu ej inspekterade. |
@@ -84,3 +84,9 @@ På 70ec272 passerade [fokusmatrisen](https://github.com/jacobflinder/Lektioner/
 Projektor bild 3, 5 och 6: sticky navigationsfält låg över delar av öppnade svar vid scroll. Flyttat till normalt flöde och komprimerat mellanrum på bred duk; bild 6 visar fyra steg i läsordning två kolumner. Nya skärmbilder krävs.
 
 [Jafla vecka 4](https://github.com/jacobflinder/Lektioner/actions/runs/52294897079) passerade båda motorerna på samma revision, inklusive lokal kontext, elevhjälp och återställning; Jafla öppet på AC/EM i mobil och dator har inspekterats. Ändrade källfingeravtryck kräver ny synk. J15/K23: detta är tekniskt belägg, inte oberoende pedagogisk slutattest. [Samlade testkörningar](https://github.com/jacobflinder/Lektioner/actions?query=branch%3Asol%2Ffy2-v4-v5-20261228). Ingen publicering.
+
+## Kompletterande Sol-omprov 2026-12-29
+
+K05: tre mål matchar slutbildens generatorpunkt, 170 V/50 Hz samt värmeförklaring. K03: tal och enheter omräknade enligt ovan. K18: [omprov 52406605031](https://github.com/jacobflinder/Lektioner/actions/runs/52406605031), samtliga åtta motor-/storlekskonfigurationer gröna på 782e18c. K19/K20: öppna fas-/effektlägen och samtliga fyra led på bild 6 inspekterade i [projektorartefakt](https://github.com/jacobflinder/Lektioner/actions/runs/52406605031/artifacts/18098425253) och [mobilartefakt](https://github.com/jacobflinder/Lektioner/actions/runs/52406605031/artifacts/18097750663). Navigeringen täcker inte längre lösningen; längre frivillig härledning får avsiktligt rullas. Fokusartefakterna har inte aktiv Jafla.
+
+K23/J15-21/J15-23: tidigare Jafla-matris och synk gröna enligt ovan, men sista gemensamma mobilrättningen i f8d7df0 och slutligt synk-/browseromprov väntar. Kontrollen av publicerad webb är Lunas uppgift. Full oberoende granskning av alla K/J15-punkter och varje visningskombination har inte attesterats. Ingen merge, ingen ny lärarattest. Fysiska filmer/demonstrationer och bokuppgifter bevaras med lärarens godkännande av tidigare originalkontroll.

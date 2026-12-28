@@ -21,7 +21,7 @@ Arbetsinnehållets verifierbara revision: [371dd28](https://github.com/jacobflin
 | K02 | EJ KONTROLLERAD | Kända metoder och exempel bevarade; fullständig oberoende originaljämförelse återstår. |
 | K03 | EJ KONTROLLERAD | Utvalda kontrollvärden omräknade; samtliga modell- och elevfall återstår. Dubbel radie→1/4, tredubbel→1/9; n=2→v/c=λ/λ₀=0,5, f/f₀=1. 0°,45°,90°→100 %, 50 %, 0 % relativt första filtret. 400/750 nm→750/400 THz; 1 km/1 µm/1 pm→0,3 MHz/300 THz/300 EHz; 600 nm→500 THz; 36/4→9 W/m². |
 | K04 | EJ KONTROLLERAD | Härledningskedjan bevarad och didaktiska mellanled kompletterade; fullständig käll- och renderingskontroll återstår. |
-| K05 | EJ KONTROLLERAD | Tre mål och individuell utcheckning finns; ordalydelse och varje mål–övning–svarskriterium återstår att kontrollera. |
+| K05 | PASS (mål–slutkontroll) | Tre mål och motsvarande individuella avslutsfrågor har jämförts i aktuell HTML; se ny kontroll nedan. |
 | K06 | EJ KONTROLLERAD | Förutsägelse, eget papper, par och separat utmaning planerade; kontrollera alla återkopplingsvägar. |
 | K07 | EJ KONTROLLERAD | Avslöjandesteg reviderade; full före/efter- och tangentbordsprovning kvar. |
 | K08 | EJ KONTROLLERAD | Befintliga lösningsled bevarade; hela renderade kedjor ännu ej inspekterade. |
@@ -82,3 +82,9 @@ På 70ec272 passerade [fokusmatrisen](https://github.com/jacobflinder/Lektioner/
 Bild 3, 4, 5, 6 och 10: modellvärden och geometri syns i testbilderna. Intensitet 25 % vid 2r, medium n=2,5: 0,40/0,40/1, polarisation 50 % vid 45° och 0 % vid 90°. Projektor/mobil granskade översiktligt; inga nya ändringar i EM efter 70ec272.
 
 [Jafla vecka 4](https://github.com/jacobflinder/Lektioner/actions/runs/52294897079) passerade båda motorerna på samma revision, inklusive lokal kontext, elevhjälp och återställning; Jafla öppet på AC/EM i mobil och dator har inspekterats. Ändrade källfingeravtryck kräver ny synk. J15/K23: detta är tekniskt belägg, inte oberoende pedagogisk slutattest. [Samlade testkörningar](https://github.com/jacobflinder/Lektioner/actions?query=branch%3Asol%2Ffy2-v4-v5-20261228). Ingen publicering.
+
+## Kompletterande Sol-omprov 2026-12-29
+
+K05: tre mål matchar bild 10:s fält, spektrum och filter, beräkning 600 nm samt areafaktor/intensitet. K03: kontrollvärden ovan. K18: [omprov 52406449375](https://github.com/jacobflinder/Lektioner/actions/runs/52406449375) grönt för åtta motor-/storlekskonfigurationer (EM:s innehåll oförändrat efter ba376f3). K19/K20: tidigare översikter och representativa öppna lägen inspekterade; kapitel 4-browser på b89fb37 är grön.
+
+K23/J15-21/J15-23: tidigare Jafla-matris och synk gröna enligt ovan, men sista gemensamma mobilrättningen i f8d7df0 och slutligt synk-/browseromprov väntar. Kontrollen av publicerad webb är Lunas uppgift. Full oberoende granskning av alla K/J15-punkter och varje visningskombination har inte attesterats. Ingen merge, ingen ny lärarattest. Fysiska filmer/demonstrationer och bokuppgifter bevaras med lärarens godkännande av tidigare originalkontroll.
