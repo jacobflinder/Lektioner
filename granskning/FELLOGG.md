@@ -593,3 +593,5 @@ MA5-45 · 2026-12-28 · Sol · lokalt verifierat. Villkor och avgränsning före
 ### FY2-V45-SOL-04 · Diffraktion
 
 - 2026-12-28 P2: valfritt digitalt mätstöd saknades; jämförelse mellan gitter och hårstrå behövde göras explicit. Tre tomma inmatningsfält med validering och omräkning, utan lagring. Tidigare test som krävde noll digitala mätfält har ersatts enligt nya arbetsordern av kontroll av tre tomma värden och negativt/tomt fall, inga fasta historiska elevdata. Syntax passerad; browser och originalgranskning kvar.
+
+- Omprov FY2-V45-SOL-02: projektorbild 3 i [CI](https://github.com/jacobflinder/Lektioner/actions/runs/52285909643) var strax över 1080 px. Faktisk skärmbild granskad, kortare elevfråga och kompakt projektorlayout. Omprov kvar. AC: nya numeriska etiketter i MathML.

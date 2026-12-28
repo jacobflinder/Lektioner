@@ -229,7 +229,7 @@
     },
     "fy1/kapitel-9/medicinska-metoder/index.html": {
       "kind": "content",
-      "sourceDigest": "d5388356e4e1fd3fdb304a5b39eb55dbc504fcebe4789e9d1afece1d3cad638f",
+      "sourceDigest": "ae2cd4680c55b0a7dfb0a4904a6e9d9d729d675edf19cb731da03e66aa5e02c2",
       "note": "2026-12-27. Befintliga kort genomgångna mot elevvyn. Begrepp, stegvis stöd och fördjupning i vecka 4 följer samma metod, figurer och bokuppgifter. Inget nytt AI-godkännande. Se granskning/fy1-v4-v5-20261227.md.\n2026-12-27: Källdigest uppdaterad efter versionsmärkning av Jaflas startfil. Undervisningens innehåll är oförändrat.\n2026-12-28: ny digest enbart pga ändrat Fy2-fingeravtryck i delad startare; medicinska lektionsfiler oförändrade.",
       "cardIds": [
         "fy1-nuclear-ct",
@@ -244,8 +244,8 @@
     },
     "fy2/kapitel-3/avslutning-elektromagnetism/index.html": {
       "kind": "content",
-      "sourceDigest": "6ec55cfeebb1f909b4d7b86d7e7c0cf19de79b99ad61c72e2eac01cf8d0d4439",
-      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest. I denna uppdatering tillkommer en Jafla-bild till effektivvärdet: topp ≈325 V, U_eff≈230 V samt likspänningens likvärdiga medeleffekt. Lektionssidan och klassrummets uppgiftsinnehåll ändras inte. Figuren har renderats och kontrollerats i Chromium.\n2026-12-23: Jaflas live-ruttmappning är kontrollerad för den här lektionen; den väljer befintlig panel och ändrar inte lektionens matematik, exempel eller facit.\n2026-12-24: Källdigest omräknad efter additiv registrering av andra lektioner i startaren. Denna lektionsmaterial och befintliga Jafla-stöd är oförändrade.\n2026-12-27: Källdigest uppdaterad efter versionsmärkning av Jaflas startfil. Undervisningens innehåll är oförändrat.\n2026-12-28 Sol: generatorns valda fas och tangent, värme före kvot, stegvis graf och individuell utcheckning. Originalets metoder, tal, bokintervall och Socrative bevaras. Originalfilm, boknummer per mål och renderade visningslägen ännu ej slutverifierade. Ingen lärarattest.",
+      "sourceDigest": "73fe24de938141c492e44de6f87ed6fa6be66c39597d9f5c3227d0103aa70e7f",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest. I denna uppdatering tillkommer en Jafla-bild till effektivvärdet: topp ≈325 V, U_eff≈230 V samt likspänningens likvärdiga medeleffekt. Lektionssidan och klassrummets uppgiftsinnehåll ändras inte. Figuren har renderats och kontrollerats i Chromium.\n2026-12-23: Jaflas live-ruttmappning är kontrollerad för den här lektionen; den väljer befintlig panel och ändrar inte lektionens matematik, exempel eller facit.\n2026-12-24: Källdigest omräknad efter additiv registrering av andra lektioner i startaren. Denna lektionsmaterial och befintliga Jafla-stöd är oförändrade.\n2026-12-27: Källdigest uppdaterad efter versionsmärkning av Jaflas startfil. Undervisningens innehåll är oförändrat.\n2026-12-28 Sol: generatorns valda fas och tangent, värme före kvot, stegvis graf och individuell utcheckning. Originalets metoder, tal, bokintervall och Socrative bevaras. Originalfilm, boknummer per mål och renderade visningslägen ännu ej slutverifierade. Ingen lärarattest.\nMatematiska nya etiketter omvandlade till MathML.",
       "cardIds": [
         "fy2-ac",
         "fy2-acbook",
@@ -256,8 +256,8 @@
     },
     "fy2/kapitel-4/elektromagnetiska-vagor/index.html": {
       "kind": "content",
-      "sourceDigest": "1bd9ef22b0d69511ac92da1451ab4e85a342ec57a168659fad6745401081ba30",
-      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.\n2026-12-28 Sol: successiv Huygenskonstruktion, fasta punkter i mediummodell och explicit kvadratberoende vid polarisation. Material och bokintervall bevarade. Ingen lärarattest. Originalfilm och visuell kontroll kvar.",
+      "sourceDigest": "f075a393951a5790f8c9491060c8867d93027d8a5e5dfe619dff38c5a30db579",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.\n2026-12-28 Sol: successiv Huygenskonstruktion, fasta punkter i mediummodell och explicit kvadratberoende vid polarisation. Material och bokintervall bevarade. Ingen lärarattest. Originalfilm och visuell kontroll kvar.\nProjektorbild 3 granskad mot CI-skärmbild och komprimerad för att minska höjdspill.",
       "cardIds": [
         "fy2-em-book",
         "fy2-em-intensity",
@@ -2411,7 +2411,7 @@
     },
     "jafla/vecka4/launcher.js": {
       "kind": "content",
-      "sourceDigest": "21f0ae0c4e0d561834ef07075c104286c606969c8344feb132dbde1e3b93cd46",
+      "sourceDigest": "4e5bf0107341d529d20a7eb13900a82f6dd1772682cac610c281dff0ba0be605",
       "affectedLessons": [
         "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
         "fy1/kapitel-9/medicinska-metoder/index.html"
