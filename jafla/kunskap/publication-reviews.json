@@ -3049,8 +3049,8 @@
     },
     "ma5/kapitel-1/qa/pilot.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "04c7c971c5925f8d8f0416a5d214e424d29bf85c50671e9a873003acb2e30650",
-      "note": "Pilotkontrollen väljer den aktuella sammanfattningen i nästlade svar och öppnar klädmodellen på additionsbilden. Endast testselektorer ändras, undervisningsinnehåll och Jafla är oförändrade."
+      "sourceDigest": "bd803b121f056eebc7e57a94cf6e54f25d93ff9f4f76e1f540fd3a35972b4af2",
+      "note": "Testet öppnar synliga förklaringar och kontrollerar båda dagarnas uppgiftsstöd samt aktuell strumpåterkoppling. Endast testet ändras. Lektioner och Jafla är oförändrade."
     },
     "mato1c/kapitel-4/assets/ssa-model.js": {
       "kind": "technical-only",

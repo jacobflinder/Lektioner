@@ -32,7 +32,11 @@ async function checkControls(page,lesson) {
     assert.deepEqual(await poker.locator('mfrac:not([linethickness="0"]) > mrow').allTextContents(),['52!','5!·47!']);
     for(const id of ['trad','strumpor','berakning','stolar','avslut']) {
       await jump(page,id);
-      for(const summary of await page.locator('.slide:visible details summary').all()) await summary.click();
+      for(let j=0;j<await page.locator('.slide:visible details').count();j++) {
+        const summary=page.locator('.slide:visible details:not([open]):visible > summary:visible').first();
+        if(!await summary.count())break;
+        await summary.click();
+      }
       const fractions=page.locator('.slide:visible details math mfrac:not([linethickness="0"])');
       if(id!=='strumpor') assert(await fractions.count()>0,id+' missing proper fractions');
       assert.equal(await page.locator('.slide:visible p.eq').count(),0);
