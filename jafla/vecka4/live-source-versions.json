@@ -32,7 +32,11 @@
     },
     {
       "path": "ma5/kapitel-1/binomialsatsen/index.html",
-      "sha256": "c099881fcce4428536520d10b711adcb74862171e7a6eb54aa854920cf4a9e9c"
+      "sha256": "beb604f4c781397888412cc04b85934c73be3911a723f8cde9f8d62b1c9f21a0"
+    },
+    {
+      "path": "ma5/kapitel-1/utfall.js",
+      "sha256": "e1ac11d00e9bb545a2bcaa8ccbded58d35048f34e3f0c78ca0829a8ef52c96f3"
     }
   ],
   "live-ma5-mangder": [

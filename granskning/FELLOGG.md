@@ -552,3 +552,15 @@ MA5-V3-JAFLA · 2026-12-27 · Ma5 kapitel 1, geometri och binar, v3 mot b5f5bae7
 **FY1-99 / JAF-LOCAL-SYNC-001, PR #636:** GitHub-kontrollen upptäckte att den gemensamma begreppsguiden inte var synkad till de sju genererade Jafla-panelerna. Synkroniserade kopiorna och kontrollerade källdigesterna. Undervisningsinnehåll och uppgiftsbanker är oförändrade. Ny kontroll på nästa revision krävs.
 
 **FY1-99 / FY1-22G7-001, PR #636:** Den äldre fokusregressionen jämförde gammakamerans modell med en äldre version. Versionsbindningen för medicinsk modell har uppdaterats till den granskade rättelsen i 35a72519. Hela den äldre källjämförelsen passerar lokalt. Ingen lektionsändring i denna rättelse.
+
+### MA5-45 · 2026-12-27 · öppen
+Sol, 27f2a5a. Ma5 kapitel 1. Planering 28 och 29 januari delar start, falltabell 1158 har oklart startvillkor och tvasatt har fristående likhet efter 10. Skilj ingångarna, hänvisa till villkor och återuppta hela termen. Kontrollera elevvy och källor före stängning.
+
+MA5-45 · 2026-12-28 · Sol · lokalt verifierat. Villkor och avgränsning före tabellen på falltabell, fem fall och oberoende summa 860 728. Inget krav på bok för beräkningen. Fyra termer vid kontroll av platsval ger ledfråga. Direktlänkar och omstart verifierade i båda motorerna. Separat högerled i tvasatt fick fullständigt vänsterled. Publicerad kontroll återstår.
+
+### MA5-45-LUNA-01 · 2026-12-28 · PR 638
+
+- Bas ae9ad6cb320c0bcebde22a4359af90bea37bc078. P2. Räknestugans frågor nästlades i föregående fråga. Stängde varje frågeblock och kontrollerade sex syskon med separata ledtrådar och lösningar i webbläsare.
+- Jafla publication sync och knowledge QA stoppade på binomialsatsens sex kort. Källan var bunden till råfilens Git-blob i stället för källkontrollens normaliserade blob. Granskade kortens innehåll mot respektive ankare och rättade bindningen. Inga AI-godkännanden tillkom.
+- De äldre planeringskontrollerna jämförde mot tidigare undervisningsrevisioner. De två dagslänkarna och räknestugan finns nu som exakta ändringar i granskningsjournalen. Kontrollerna använder direkta frågerubriker så att ledtråd och lösning kan ha egna rubriker.
+- Status: Rättad och lokalt kontrollerad. GitHub-kontroller och publicerad kontroll återstår.

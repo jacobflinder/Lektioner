@@ -4,6 +4,7 @@ on:
     paths:
       - 'ma5/kapitel-1/**'
       - 'ma5/planering/**'
+      - 'ma5/qa/v45.cjs'
       - '.github/qa/ma5-combinatorics.cjs'
 jobs:
   browser:
@@ -24,6 +25,14 @@ jobs:
           node-version: '22'
       - run: npm install --no-save playwright && npx playwright install --with-deps "$BROWSER"
       - run: python3 -m http.server 8765 & node .github/qa/ma5-combinatorics.cjs
+      - name: Ma5 week 4–5 interaction and source-support regression
+        if: matrix.width == 390
+        env:
+          MA5_ORIGIN: http://127.0.0.1:8765
+        run: |
+          python3 -m http.server 8765 >/tmp/ma5-v45-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node ma5/qa/v45.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
