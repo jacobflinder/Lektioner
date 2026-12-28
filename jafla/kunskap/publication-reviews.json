@@ -2013,14 +2013,14 @@
     },
     "fy2/kapitel-4/diffraktion/index.html": {
       "kind": "content",
-      "sourceDigest": "d3b3d2dae6647a313778e9c5a4808eee7cec7bc393abd1bd614872f69eb4464b",
+      "sourceDigest": "dd047ab13426e59c62ea4d9ce7561d0185f11db5bed0d165f5cfb60402ea3237",
       "cardIds": [
         "fy2-diffraction-book",
         "fy2-diffraction-minima",
         "fy2-hair"
       ],
       "coverage": "Tre källkort täcker Babinet och parvis utsläckning, den symboliska mätkedjan och bokarbete; valfritt mätstöd följer samma kedja.",
-      "note": "2026-12-28 Sol: valfria tomma mätfält med dagens L, 2y och λ, samma metod i tre steg, ingen lagring, ogiltigförklaring vid ny inmatning. Originalets symboliska tavellösning oförändrad. Ingen lärarattest. Original och visuell kontroll kvar.\n2026-12-28: specifik CI-rättning eller källfingeravtryck; inga ytterligare lärarattester.\n2026-12-29: AC-läsbarhetsrättning eller QA över HTTP; uppdaterad exakt källa. Inga nya innehålls- eller lärarattester."
+      "note": "2026-12-28 Sol: valfria tomma mätfält med dagens L, 2y och λ, samma metod i tre steg, ingen lagring, ogiltigförklaring vid ny inmatning. Originalets symboliska tavellösning oförändrad. Ingen lärarattest. Original och visuell kontroll kvar.\n2026-12-28: specifik CI-rättning eller källfingeravtryck; inga ytterligare lärarattester.\n2026-12-29: AC-läsbarhetsrättning eller QA över HTTP; uppdaterad exakt källa. Inga nya innehålls- eller lärarattester.\n2026-12-29: mätstödets skärm- och beräkningslayout förbättrad. Laserens våglängd visas omvandlad till m, tjocklek i m och µm; oförändrad standardmetod och full precision i beräkning. Regression kräver fem matematikled och projektorhöjd."
     }
   },
   "shared": {

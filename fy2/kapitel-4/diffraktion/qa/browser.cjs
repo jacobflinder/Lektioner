@@ -31,6 +31,9 @@ const fs=require('fs');
           for(let step=0;step<3;step++)await page.locator('#todayNext').click();
           const actual=Number((await page.locator('#todayResult math').last().locator('mn').last().textContent()).replace(',','.'));
           if(Math.abs(actual-expected)>.15)throw Error('Fel hårtjocklek '+actual);
+          if(w===1920&&await page.evaluate(()=>document.documentElement.scrollHeight>innerHeight+3))throw Error('Mätstödet ryms inte på projektorn');
+          if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Mätstödet har horisontellt spill');
+          if(await page.locator('#todayResult math').count()!==5)throw Error('Enhetsomvandlingens led saknas');
           await page.screenshot({path:`${output}/${w}x${h}-dagens-matning-${b.replace(',','-')}.png`,fullPage:true});
         }
         await page.locator('#todayWidth').fill('-1');await page.locator('#todayNext').click();
