@@ -6171,7 +6171,7 @@
         "graf"
       ],
       "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
-      "blob": "85563c9ff9fefe709a18daf6d1f8321550e60bc7",
+      "blob": "4ac3dc877a990b0a3dd871ed73c228df5a5ef507",
       "location": "Sinuskurvans storheter",
       "url": "fy2/kapitel-3/avslutning-elektromagnetism/",
       "body": "u(t)=Û sin(ωt), ω=2πf, T=1/f. Û toppvärde, u ögonblicksvärde, U_eff effektivvärde. För sinus U_eff=Û/√2 och I_eff=Î/√2. T i s, f i Hz.",
@@ -6188,7 +6188,7 @@
         "växelström"
       ],
       "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
-      "blob": "85563c9ff9fefe709a18daf6d1f8321550e60bc7",
+      "blob": "4ac3dc877a990b0a3dd871ed73c228df5a5ef507",
       "location": "Bokarbete",
       "url": "fy2/kapitel-3/avslutning-elektromagnetism/",
       "body": "Uppgifter 373–379, stöd s. 188–191. Frivillig transformator: ideal U₁/U₂=N₁/N₂; kräver växlande flöde. Uppgifter 380–385 separat fortsättning. Inför nästa lektion: gula rutor s. 217–222; 401–409 hör till nästa område. Socrative utan frågor/svar.",
@@ -7056,7 +7056,7 @@
         "spänning"
       ],
       "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
-      "blob": "85563c9ff9fefe709a18daf6d1f8321550e60bc7",
+      "blob": "4ac3dc877a990b0a3dd871ed73c228df5a5ef507",
       "location": "Spolens vinkel och flöde",
       "url": "fy2/kapitel-3/avslutning-elektromagnetism/",
       "body": "Φ=BA cos θ med θ mellan normal och B. Vid jämn rotation θ=ωt (vald startfas). u=−N dΦ/dt=NBAω sin θ. Maxflöde ger nollspänning, nollflöde vid 90° ger maximal positiv spänning enligt vald orientering. Stoppad spole ger ingen induktion.",
@@ -7901,7 +7901,7 @@
         "sinus"
       ],
       "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
-      "blob": "85563c9ff9fefe709a18daf6d1f8321550e60bc7",
+      "blob": "4ac3dc877a990b0a3dd871ed73c228df5a5ef507",
       "location": "Fysiken bakom effektivvärdet",
       "url": "fy2/kapitel-3/avslutning-elektromagnetism/",
       "body": "Konstant R: p(t)=u²(t)/R. sin²θ+cos²θ=1; kvadratmedelvärden över hel period lika, alltså medel(sin²)=1/2. Medeleffekt=Û²/(2R). Likställ U_eff²/R=Û²/(2R), så U_eff²=Û²/2 och U_eff=Û/√2. Medelvärdet av tecknad sinus är noll, inte dess kvadrat.",
@@ -23210,7 +23210,7 @@
       },
       {
         "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
-        "blob": "85563c9ff9fefe709a18daf6d1f8321550e60bc7",
+        "blob": "4ac3dc877a990b0a3dd871ed73c228df5a5ef507",
         "locations": [
           {
             "title": "Spolens vinkel och flöde",

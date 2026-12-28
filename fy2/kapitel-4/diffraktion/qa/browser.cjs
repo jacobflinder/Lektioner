@@ -10,6 +10,7 @@ const fs=require('fs');
   for(const [w,h] of sizes){
     const page=await browser.newPage({viewport:{width:w,height:h},deviceScaleFactor:1});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(url);
+    if(/^https?:/.test(url))await page.waitForFunction(()=>{const b=document.querySelector('button[data-jafla-source-help]');return b&&!b.disabled;});
     if(await page.locator('.slide').count()!==9)throw Error('Fel antal bilder');
     for(let i=0;i<9;i++){
       if(i>0)await page.locator('#next').click();
@@ -30,6 +31,7 @@ const fs=require('fs');
           for(let step=0;step<3;step++)await page.locator('#todayNext').click();
           const actual=Number((await page.locator('#todayResult math').last().locator('mn').last().textContent()).replace(',','.'));
           if(Math.abs(actual-expected)>.15)throw Error('Fel hårtjocklek '+actual);
+          await page.screenshot({path:`${output}/${w}x${h}-dagens-matning-${b.replace(',','-')}.png`,fullPage:true});
         }
         await page.locator('#todayWidth').fill('-1');await page.locator('#todayNext').click();
         if(!(await page.locator('#todayResult').textContent()).includes('positiva tal'))throw Error('Negativ mätning ska avvisas');
