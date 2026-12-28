@@ -1998,6 +1998,18 @@
         "ma5-v45-binomialsatsen-tvasatt"
       ],
       "coverage": "granskning/ma5-v45.md. Kontroll per lektionsankare för binomialsatsen: sats, pascal, formel, tolv, tvasatt, lotteri. Skyddad avslutning och bokfacit utanför korten."
+    },
+    "fy2/kapitel-4/interferens-spalt-gitter/index.html": {
+      "kind": "content",
+      "sourceDigest": "d64661e6013d934152ba8ce9eba43cb111b5937a737776341afb7e2c6cb379b7",
+      "cardIds": [
+        "fy2-grating-book",
+        "fy2-grating-proof",
+        "fy2-grating-screen",
+        "fy2-interference"
+      ],
+      "coverage": "Fyra befintliga källkort täcker interferens, gitterhärledning, skärmtriangel och bokarbete; uppdaterat stöd skiljer omöjlig ordning från träff utanför skärmen.",
+      "note": "2026-12-28 Sol: neutral färgfråga, oförändrade originaltal och metoder; den symmetriska halvbredden avslöjas först efter försök, förbättrad skärmstatus, centralordning noll, avslutande avståndsberäkning. Visuell och originalgranskning kvar; ingen lärarattest."
     }
   },
   "shared": {

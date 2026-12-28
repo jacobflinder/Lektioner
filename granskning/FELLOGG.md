@@ -583,3 +583,8 @@ MA5-45 · 2026-12-28 · Sol · lokalt verifierat. Villkor och avgränsning före
 ### FY2-V45-SOL-02 · EM-vågor
 
 - 2026-12-28, P2: samtidiga representationer och utebliven stegvis Huygensfront. Rättat i arbetsgren. Katalogtest i föregående revision upptäckte föråldrad backfill-bindning för AC; uppdaterad här. CI-omprov och visuell granskning kvar. Ej stängd.
+
+
+### FY2-V45-SOL-03 · Interferens
+
+- 2026-12-28, P2: FY2-004-001 – arbetsrättelse neutral rubrik och färgfråga; samma 66 cm, 136 cm, 2 µm och lösning. Skärmstatus skiljs i tre fall; halvbredden dold före eget försök. Slutkontroll utökad med befintliga värden och L=200 cm. Syntaxkontroll passerad; verifiering mot original och bildtest kvar, FY2-004-001 inte stängd.

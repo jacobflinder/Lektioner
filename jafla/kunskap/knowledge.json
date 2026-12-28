@@ -7076,7 +7076,7 @@
         "gitter"
       ],
       "path": "fy2/kapitel-4/interferens-spalt-gitter/index.html",
-      "blob": "78f54737f758be66180770662c4c24bc95040224",
+      "blob": "236823be3b0141fa851cd161923d3ae26217c73f",
       "location": "Mindmap, Socrative och bokarbete",
       "url": "fy2/kapitel-4/interferens-spalt-gitter/",
       "body": "Läs s. 223–229; samtliga 410–420. Inför nästa diffraktion s. 230,232–234; inte Doppler s. 231 eller 424–427. Socrative enligt källan, utan frågor/svar.",
@@ -7093,7 +7093,7 @@
         "gitterekvationen"
       ],
       "path": "fy2/kapitel-4/interferens-spalt-gitter/index.html",
-      "blob": "78f54737f758be66180770662c4c24bc95040224",
+      "blob": "236823be3b0141fa851cd161923d3ae26217c73f",
       "location": "Youngs dubbelspalt",
       "url": "fy2/kapitel-4/interferens-spalt-gitter/",
       "body": "Vinkelrätt infall, spalter med fast fasförhållande, avlägsen skärm. d är avstånd mellan spalters mittpunkter, α_k mäts från centralriktningen. Nästan parallella strålar ger sin α_k≈Δs/d, alltså Δs≈d sin α_k. Maxvillkor Δs=kλ ger d sin α_k=kλ. Samma maxvillkor för intilliggande spalter i gitter.",
@@ -7113,10 +7113,10 @@
         "skärm"
       ],
       "path": "fy2/kapitel-4/interferens-spalt-gitter/index.html",
-      "blob": "78f54737f758be66180770662c4c24bc95040224",
+      "blob": "236823be3b0141fa851cd161923d3ae26217c73f",
       "location": "Från gitter till skärm",
       "url": "fy2/kapitel-4/interferens-spalt-gitter/",
-      "body": "d=10⁻³ m/(antal spalter per mm). Först d, sedan sin α_k=kλ/d, α_k=arcsin(kλ/d), slutligen x_k=L tan α_k. x är från centralmaximum, inte mellan två symmetriska maxima (då halveras det uppmätta avståndet). Kräv möjlig ordning kλ≤d; för ändligt skärmavstånd måste vinkeln ligga under 90°. Större λ ger större vinkel vid samma d och k.",
+      "body": "d=10⁻³ m/(antal spalter per mm). Först d, sedan sin α_k=kλ/d, α_k=arcsin(kλ/d), slutligen x_k=L tan α_k. x är från centralmaximum, inte mellan två symmetriska maxima (då halveras det uppmätta avståndet). Kräv möjlig ordning kλ≤d; för ändligt skärmavstånd måste vinkeln ligga under 90°. Större λ ger större vinkel vid samma d och k. Skilj kλ>d (ingen real vinkel), kλ=d (parallel med skärmen) och inom vinkelvillkoret men utanför ritad skärmyta.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7208,7 +7208,7 @@
         "interferens"
       ],
       "path": "fy2/kapitel-4/interferens-spalt-gitter/index.html",
-      "blob": "78f54737f758be66180770662c4c24bc95040224",
+      "blob": "236823be3b0141fa851cd161923d3ae26217c73f",
       "location": "Diffraktion och interferens",
       "url": "fy2/kapitel-4/interferens-spalt-gitter/",
       "body": "Diffraktion: våg sprids efter öppning. Interferens: vågor adderas. Lika utslag i fas förstärker, i motfas tar ut varandra. Vägskillnad Δs=s₂−s₁, konstruktivt Δs=kλ för källor i fas. Centralmaximum k=0.",
@@ -23353,7 +23353,7 @@
       },
       {
         "path": "fy2/kapitel-4/interferens-spalt-gitter/index.html",
-        "blob": "78f54737f758be66180770662c4c24bc95040224",
+        "blob": "236823be3b0141fa851cd161923d3ae26217c73f",
         "locations": [
           {
             "title": "Diffraktion och interferens",
