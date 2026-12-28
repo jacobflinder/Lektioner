@@ -597,3 +597,13 @@ MA5-45 · 2026-12-28 · Sol · lokalt verifierat. Villkor och avgränsning före
 - Omprov FY2-V45-SOL-02: projektorbild 3 i [CI](https://github.com/jacobflinder/Lektioner/actions/runs/52285909643) var strax över 1080 px. Faktisk skärmbild granskad, kortare elevfråga och kompakt projektorlayout. Omprov kvar. AC: nya numeriska etiketter i MathML.
 
 - Omprov FY2-V45-SOL-03/04: äldre Del22F3/F4/F5 jämförde byte för byte med tidigare undervisningsrevisioner. Ursprungliga referenser och reparationer behålls; ny exakt arbetsreferens 853e42edbcb4a3836c324d4eebafbd58ba04a373 anges separat för jämförelsen av fokus och geometri. Interferensens nya JS kopieras till jämförelseinstansen, övriga beroenden fortsatt låsta. Jafla isoleras i fokusprovet, provas i egna kontroller. Detta är inte en lärarattest. Omprov kvar.
+
+### Fy2 v4–v5, Sol – återtest 2026-12-28
+
+- EM: höjdspill vid full återkoppling på bild 10 (projektor). Utmaningen flyttad till självständigt arbete, överflödig upprepning borttagen där samma fysik behandlas på bild 4. Återtest krävs.
+- Interferens: WebKit 390 visade lång MathML-rad utanför kortet. Samma beräkningskedja uppdelad i tre rader. Återtest krävs.
+- Växelström: tillgänglig grafetikett för effektivvärdet synkroniserad med Jafla. Återtest krävs.
+- Diffraktion: historiskt fokustest mötte tidigare, orelaterad fotoelektrisk avrundningsändring i delad modellfil. Jämförelse knuten till exakt förgreningskälla fba4006; sidornas och övriga beroendens jämförelser bevaras. Återtest krävs.
+- Jafla: neutraliserade färgledtråd, skiljde mellan ordning som saknas och som ligger utanför skärmen, separerade övningstal från slutkontroll samt förtydligade hårstråets mätgeometri. Återtest krävs.
+
+Ingen merge eller lärarattest. Kvar: full visuell genomgång och originalfilm/bokkontroll enligt uppdragsdokumentet.
