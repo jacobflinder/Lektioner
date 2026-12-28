@@ -68,7 +68,7 @@
     "ac": [
       {
         "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
-        "sha256": "c47f7189d068b34c74e9319bebba12c181b0bc8f1aa6533d5131bf9b427b04ea"
+        "sha256": "2c925f8fb4e4b98b009a0defe5c992d8d1e1cb95db2ffcc125b2f69072a5b0fa"
       }
     ],
     "em": [
@@ -381,6 +381,13 @@
       ],
       "base": "27f2a5a97f7d64ec405f5c81622e0d25ef535f9b",
       "protocol": "granskning/ma5-v45.md"
+    },
+    "ac": {
+      "paths": [
+        "fy2/kapitel-3/avslutning-elektromagnetism/index.html"
+      ],
+      "base": "fba4006f810f0d762603c929c3b4d96f8f5c4802",
+      "protocol": "granskning/fy2-v4-v5/01-vaxelstrom.md"
     }
   }
 }

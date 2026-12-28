@@ -572,3 +572,9 @@ MA5-45 · 2026-12-28 · Sol · lokalt verifierat. Villkor och avgränsning före
 - Belägg: [Ma5-pilottestet](https://github.com/jacobflinder/Lektioner/actions/runs/52271505218) försökte klicka på dolt stöd. Äldre kontrolltext för strumpor och dagstyrt uppgiftsstöd stämde också dåligt med aktuell visning.
 - Konsekvens och åtgärd: Ett fungerande elevstöd gav ett falskt testfel. Testet öppnar synliga sammanfattningar, kontrollerar båda dagarnas uppgiftsstöd och använder aktuell strumpåterkoppling. Versionsbindningen uppdaterades. Pilottestet körs även vid relevanta PR-ändringar. Lektioner och Jafla-innehåll är oförändrade.
 - Status: Verifierad och stängd. [PR #639](https://github.com/jacobflinder/Lektioner/pull/639), merge 7289b55bc56e622769f9bb9e1965b595199ba4a4. Fullständigt pilottest och publiceringskontroll gröna i PR och efter merge. [Pages](https://jacobflinder.github.io/Lektioner/ma5/) lyckades för samma commit. Den breda webbkontrollen fick först HTTP 429 och ett webbläsaravbrott på andra kurser. Senaste körningen passerade.
+
+
+### FY2-V45-SOL-01 · Växelström
+
+- 2026-12-28, bas fba4006f810f0d762603c929c3b4d96f8f5c4802. P2: flödesgraf saknade tangent/punkt, värmejämförelse behövde föregå kvoten, modellering saknade egen graf och slutkontroll saknade generatorfråga.
+- Rättat i arbetsgren. Kontroll av syntax passerad; browser och extern demo återstår. Ej stängd. Se granskning/fy2-v4-v5/01-vaxelstrom.md.
