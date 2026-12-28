@@ -578,3 +578,8 @@ MA5-45 · 2026-12-28 · Sol · lokalt verifierat. Villkor och avgränsning före
 
 - 2026-12-28, bas fba4006f810f0d762603c929c3b4d96f8f5c4802. P2: flödesgraf saknade tangent/punkt, värmejämförelse behövde föregå kvoten, modellering saknade egen graf och slutkontroll saknade generatorfråga.
 - Rättat i arbetsgren. Kontroll av syntax passerad; browser och extern demo återstår. Ej stängd. Se granskning/fy2-v4-v5/01-vaxelstrom.md.
+
+
+### FY2-V45-SOL-02 · EM-vågor
+
+- 2026-12-28, P2: samtidiga representationer och utebliven stegvis Huygensfront. Rättat i arbetsgren. Katalogtest i föregående revision upptäckte föråldrad backfill-bindning för AC; uppdaterad här. CI-omprov och visuell granskning kvar. Ej stängd.

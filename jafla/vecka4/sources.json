@@ -74,7 +74,7 @@
     "em": [
       {
         "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
-        "sha256": "6e90c5095fdecdc80810f8bb998c122f8fa07262642c0d137bc4428a6de0d43b"
+        "sha256": "6200a21cdea5177737020f794db536ad857a32a96b9a2fc2a1de97494012d668"
       }
     ],
     "sine": [
@@ -388,6 +388,13 @@
       ],
       "base": "fba4006f810f0d762603c929c3b4d96f8f5c4802",
       "protocol": "granskning/fy2-v4-v5/01-vaxelstrom.md"
+    },
+    "em": {
+      "paths": [
+        "fy2/kapitel-4/elektromagnetiska-vagor/index.html"
+      ],
+      "base": "fba4006f810f0d762603c929c3b4d96f8f5c4802",
+      "protocol": "granskning/fy2-v4-v5/02-em-vagor.md"
     }
   }
 }
