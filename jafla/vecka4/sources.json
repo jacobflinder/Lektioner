@@ -68,13 +68,13 @@
     "ac": [
       {
         "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
-        "sha256": "06ea39b1f5d5e8ab7edb7e76f3dad24f6df10199114f1e1e83bdc78cd74c7a95"
+        "sha256": "a57bcc6189fb5c38b0bce97d130af571aea435e549cdec6e5c1c116708d2b8f9"
       }
     ],
     "em": [
       {
         "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
-        "sha256": "21b0d5f5529876a1976663ddf66f3728a1132059c7a189ac4c2bd338dfb29338"
+        "sha256": "1605e62ff5498c3f0bcb72cab2d1564054451c4fa51ea317258f637dd58ba4fc"
       }
     ],
     "sine": [

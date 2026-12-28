@@ -229,8 +229,8 @@
     },
     "fy1/kapitel-9/medicinska-metoder/index.html": {
       "kind": "content",
-      "sourceDigest": "ae2cd4680c55b0a7dfb0a4904a6e9d9d729d675edf19cb731da03e66aa5e02c2",
-      "note": "2026-12-27. Befintliga kort genomgångna mot elevvyn. Begrepp, stegvis stöd och fördjupning i vecka 4 följer samma metod, figurer och bokuppgifter. Inget nytt AI-godkännande. Se granskning/fy1-v4-v5-20261227.md.\n2026-12-27: Källdigest uppdaterad efter versionsmärkning av Jaflas startfil. Undervisningens innehåll är oförändrat.\n2026-12-28: ny digest enbart pga ändrat Fy2-fingeravtryck i delad startare; medicinska lektionsfiler oförändrade.",
+      "sourceDigest": "35d79a87cb9f613ce5a10b44b9a9bda0723b7f861e61a217d80f0639535ad893",
+      "note": "2026-12-27. Befintliga kort genomgångna mot elevvyn. Begrepp, stegvis stöd och fördjupning i vecka 4 följer samma metod, figurer och bokuppgifter. Inget nytt AI-godkännande. Se granskning/fy1-v4-v5-20261227.md.\n2026-12-27: Källdigest uppdaterad efter versionsmärkning av Jaflas startfil. Undervisningens innehåll är oförändrat.\n2026-12-28: ny digest enbart pga ändrat Fy2-fingeravtryck i delad startare; medicinska lektionsfiler oförändrade.\n2026-12-28: specifik CI-rättning eller källfingeravtryck; inga ytterligare lärarattester.",
       "cardIds": [
         "fy1-nuclear-ct",
         "fy1-nuclear-gamma-camera",
@@ -244,8 +244,8 @@
     },
     "fy2/kapitel-3/avslutning-elektromagnetism/index.html": {
       "kind": "content",
-      "sourceDigest": "73fe24de938141c492e44de6f87ed6fa6be66c39597d9f5c3227d0103aa70e7f",
-      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest. I denna uppdatering tillkommer en Jafla-bild till effektivvärdet: topp ≈325 V, U_eff≈230 V samt likspänningens likvärdiga medeleffekt. Lektionssidan och klassrummets uppgiftsinnehåll ändras inte. Figuren har renderats och kontrollerats i Chromium.\n2026-12-23: Jaflas live-ruttmappning är kontrollerad för den här lektionen; den väljer befintlig panel och ändrar inte lektionens matematik, exempel eller facit.\n2026-12-24: Källdigest omräknad efter additiv registrering av andra lektioner i startaren. Denna lektionsmaterial och befintliga Jafla-stöd är oförändrade.\n2026-12-27: Källdigest uppdaterad efter versionsmärkning av Jaflas startfil. Undervisningens innehåll är oförändrat.\n2026-12-28 Sol: generatorns valda fas och tangent, värme före kvot, stegvis graf och individuell utcheckning. Originalets metoder, tal, bokintervall och Socrative bevaras. Originalfilm, boknummer per mål och renderade visningslägen ännu ej slutverifierade. Ingen lärarattest.\nMatematiska nya etiketter omvandlade till MathML.",
+      "sourceDigest": "2513863b845bd7ce6b7dad40b5c51613576d8146e2b1014999931808e68cdeb1",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest. I denna uppdatering tillkommer en Jafla-bild till effektivvärdet: topp ≈325 V, U_eff≈230 V samt likspänningens likvärdiga medeleffekt. Lektionssidan och klassrummets uppgiftsinnehåll ändras inte. Figuren har renderats och kontrollerats i Chromium.\n2026-12-23: Jaflas live-ruttmappning är kontrollerad för den här lektionen; den väljer befintlig panel och ändrar inte lektionens matematik, exempel eller facit.\n2026-12-24: Källdigest omräknad efter additiv registrering av andra lektioner i startaren. Denna lektionsmaterial och befintliga Jafla-stöd är oförändrade.\n2026-12-27: Källdigest uppdaterad efter versionsmärkning av Jaflas startfil. Undervisningens innehåll är oförändrat.\n2026-12-28 Sol: generatorns valda fas och tangent, värme före kvot, stegvis graf och individuell utcheckning. Originalets metoder, tal, bokintervall och Socrative bevaras. Originalfilm, boknummer per mål och renderade visningslägen ännu ej slutverifierade. Ingen lärarattest.\nMatematiska nya etiketter omvandlade till MathML.\n2026-12-28: specifik CI-rättning eller källfingeravtryck; inga ytterligare lärarattester.",
       "cardIds": [
         "fy2-ac",
         "fy2-acbook",
@@ -256,8 +256,8 @@
     },
     "fy2/kapitel-4/elektromagnetiska-vagor/index.html": {
       "kind": "content",
-      "sourceDigest": "f075a393951a5790f8c9491060c8867d93027d8a5e5dfe619dff38c5a30db579",
-      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.\n2026-12-28 Sol: successiv Huygenskonstruktion, fasta punkter i mediummodell och explicit kvadratberoende vid polarisation. Material och bokintervall bevarade. Ingen lärarattest. Originalfilm och visuell kontroll kvar.\nProjektorbild 3 granskad mot CI-skärmbild och komprimerad för att minska höjdspill.",
+      "sourceDigest": "caf4e0ea1b3e4dc445bf1d87ba5926d19b4e2137b5cf3105a00202ac22000f3b",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.\n2026-12-28 Sol: successiv Huygenskonstruktion, fasta punkter i mediummodell och explicit kvadratberoende vid polarisation. Material och bokintervall bevarade. Ingen lärarattest. Originalfilm och visuell kontroll kvar.\nProjektorbild 3 granskad mot CI-skärmbild och komprimerad för att minska höjdspill.\n2026-12-28: specifik CI-rättning eller källfingeravtryck; inga ytterligare lärarattester.",
       "cardIds": [
         "fy2-em-book",
         "fy2-em-intensity",
@@ -2001,7 +2001,7 @@
     },
     "fy2/kapitel-4/interferens-spalt-gitter/index.html": {
       "kind": "content",
-      "sourceDigest": "d64661e6013d934152ba8ce9eba43cb111b5937a737776341afb7e2c6cb379b7",
+      "sourceDigest": "a2dcad44efee96e5c15669e8342229af202b4f205574fb06adbe638ef83ffa51",
       "cardIds": [
         "fy2-grating-book",
         "fy2-grating-proof",
@@ -2009,18 +2009,18 @@
         "fy2-interference"
       ],
       "coverage": "Fyra befintliga källkort täcker interferens, gitterhärledning, skärmtriangel och bokarbete; uppdaterat stöd skiljer omöjlig ordning från träff utanför skärmen.",
-      "note": "2026-12-28 Sol: neutral färgfråga, oförändrade originaltal och metoder; den symmetriska halvbredden avslöjas först efter försök, förbättrad skärmstatus, centralordning noll, avslutande avståndsberäkning. Visuell och originalgranskning kvar; ingen lärarattest."
+      "note": "2026-12-28 Sol: neutral färgfråga, oförändrade originaltal och metoder; den symmetriska halvbredden avslöjas först efter försök, förbättrad skärmstatus, centralordning noll, avslutande avståndsberäkning. Visuell och originalgranskning kvar; ingen lärarattest.\n2026-12-28: specifik CI-rättning eller källfingeravtryck; inga ytterligare lärarattester."
     },
     "fy2/kapitel-4/diffraktion/index.html": {
       "kind": "content",
-      "sourceDigest": "5e39d90172ae193ae628eeaf1f6ace5829334d210fdd47d3f6615c825fe5c9c4",
+      "sourceDigest": "55d1b261d3a700ce49c6d322838708edb2e06cb0ec5a662435075da8602ce5ea",
       "cardIds": [
         "fy2-diffraction-book",
         "fy2-diffraction-minima",
         "fy2-hair"
       ],
       "coverage": "Tre källkort täcker Babinet och parvis utsläckning, den symboliska mätkedjan och bokarbete; valfritt mätstöd följer samma kedja.",
-      "note": "2026-12-28 Sol: valfria tomma mätfält med dagens L, 2y och λ, samma metod i tre steg, ingen lagring, ogiltigförklaring vid ny inmatning. Originalets symboliska tavellösning oförändrad. Ingen lärarattest. Original och visuell kontroll kvar."
+      "note": "2026-12-28 Sol: valfria tomma mätfält med dagens L, 2y och λ, samma metod i tre steg, ingen lagring, ogiltigförklaring vid ny inmatning. Originalets symboliska tavellösning oförändrad. Ingen lärarattest. Original och visuell kontroll kvar.\n2026-12-28: specifik CI-rättning eller källfingeravtryck; inga ytterligare lärarattester."
     }
   },
   "shared": {
@@ -2411,12 +2411,12 @@
     },
     "jafla/vecka4/launcher.js": {
       "kind": "content",
-      "sourceDigest": "4e5bf0107341d529d20a7eb13900a82f6dd1772682cac610c281dff0ba0be605",
+      "sourceDigest": "217bb08af5c3858231506cd5ffa9d5207a33cbb8e0c34d054b03a300542fcd37",
       "affectedLessons": [
         "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
         "fy1/kapitel-9/medicinska-metoder/index.html"
       ],
-      "note": "På effektivvärdets bild visas nu toppvärdet ≈325 V, U_eff=Û/√2≈230 V samt likspänning 230 V med samma genomsnittliga effekt i samma resistor. Datafigur skickas när källbilden saknar synligt grafiskt objekt.\n2026-12-23: Aktuella live-ID-rutter är versionsbundna till respektive lektionsadress. Ändringen väljer befintliga Jafla-moduler och ändrar inte lektionernas begrepp, beräkningar, frågor eller facit.\n2026-12-24: Den gemensamma startaren har fått åtta additiva, fullständiga lektionsvägar. Befintliga kopplingar, källkontroll och elevinnehåll är oförändrade.\n2026-12-24: Två befintliga interaktiva verkstäder utan bilder i lektionsnavigeringen har fått en gemensam Jafla-koppling till deras synliga huvudvy och flik. Snabbkoll markeras som skyddad.\n2026-12-27: Versionskontrollen för sinussatsen, två fall och cosinussatsen omfattar respektive nya pedagogikfil. Övriga rutter är oförändrade. 2026-12-27. Fy1 9.8 och 9.9 kontrollerade tillsammans med huvudgrenens versionsbundna rutter.\n2026-12-27: Versionsmärkt startfil för medicinska metoder. Båda laddningstaggarna normaliseras vid oförändrad strikt källkontroll.\nMa5 v45: enbart versionsbindningar för tre Ma5-filer och deras lokala resurser uppdaterade. Övriga poster och exekverbar logik jämförda med 27f2a5a. De två befintliga innehållsberoendena behålls och får aktuell kontrollsumma. Se granskning/ma5-v45.md.\n2026-12-28: endast källfingeravtryck för reviderad Fy2-växelström; inga ändringar i delad funktion eller i medicinska metoder.\n2026-12-28: dessutom källfingeravtryck för EM-vågor; inga övriga beteendeändringar."
+      "note": "På effektivvärdets bild visas nu toppvärdet ≈325 V, U_eff=Û/√2≈230 V samt likspänning 230 V med samma genomsnittliga effekt i samma resistor. Datafigur skickas när källbilden saknar synligt grafiskt objekt.\n2026-12-23: Aktuella live-ID-rutter är versionsbundna till respektive lektionsadress. Ändringen väljer befintliga Jafla-moduler och ändrar inte lektionernas begrepp, beräkningar, frågor eller facit.\n2026-12-24: Den gemensamma startaren har fått åtta additiva, fullständiga lektionsvägar. Befintliga kopplingar, källkontroll och elevinnehåll är oförändrade.\n2026-12-24: Två befintliga interaktiva verkstäder utan bilder i lektionsnavigeringen har fått en gemensam Jafla-koppling till deras synliga huvudvy och flik. Snabbkoll markeras som skyddad.\n2026-12-27: Versionskontrollen för sinussatsen, två fall och cosinussatsen omfattar respektive nya pedagogikfil. Övriga rutter är oförändrade. 2026-12-27. Fy1 9.8 och 9.9 kontrollerade tillsammans med huvudgrenens versionsbundna rutter.\n2026-12-27: Versionsmärkt startfil för medicinska metoder. Båda laddningstaggarna normaliseras vid oförändrad strikt källkontroll.\nMa5 v45: enbart versionsbindningar för tre Ma5-filer och deras lokala resurser uppdaterade. Övriga poster och exekverbar logik jämförda med 27f2a5a. De två befintliga innehållsberoendena behålls och får aktuell kontrollsumma. Se granskning/ma5-v45.md.\n2026-12-28: endast källfingeravtryck för reviderad Fy2-växelström; inga ändringar i delad funktion eller i medicinska metoder.\n2026-12-28: dessutom källfingeravtryck för EM-vågor; inga övriga beteendeändringar.\n2026-12-28: uppdaterade versionsfingeravtryck efter projektor-, mobil- och grafetikettsrättningar."
     },
     "jafla/vecka4/panel.css": {
       "kind": "technical-only",
@@ -3117,6 +3117,15 @@
         "ma5/kapitel-1/binomialsatsen/index.html"
       ],
       "note": "Ma5 v4–5. Val, förutsägelser, återställning och markering vid aktuell modell. Endast de fyra angivna lektionerna laddar resursen. Se granskning/ma5-v45.md."
+    },
+    "jafla/vecka4/live-lessons.js": {
+      "kind": "content",
+      "sourceDigest": "8b8ab655582f50fbb1ada8b4a15c6be8fc0a7f965a00269205b09249225d91ce",
+      "affectedLessons": [
+        "fy2/kapitel-4/interferens-spalt-gitter/index.html",
+        "fy2/kapitel-4/diffraktion/index.html"
+      ],
+      "note": "2026-12-28 Sol: endast två lektionsposter ändrade. Neutral färg och halvbredd, separata övningstal, skillnad på ordningsgränser samt hårstråets mätgeometri. Övriga rutter och kort oförändrade."
     }
   },
   "exclusions": {

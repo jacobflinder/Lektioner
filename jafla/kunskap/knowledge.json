@@ -6171,7 +6171,7 @@
         "graf"
       ],
       "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
-      "blob": "d5f0c6c7e1580fee6fe6d54f335045ba18cdfff8",
+      "blob": "85563c9ff9fefe709a18daf6d1f8321550e60bc7",
       "location": "Sinuskurvans storheter",
       "url": "fy2/kapitel-3/avslutning-elektromagnetism/",
       "body": "u(t)=Û sin(ωt), ω=2πf, T=1/f. Û toppvärde, u ögonblicksvärde, U_eff effektivvärde. För sinus U_eff=Û/√2 och I_eff=Î/√2. T i s, f i Hz.",
@@ -6188,7 +6188,7 @@
         "växelström"
       ],
       "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
-      "blob": "d5f0c6c7e1580fee6fe6d54f335045ba18cdfff8",
+      "blob": "85563c9ff9fefe709a18daf6d1f8321550e60bc7",
       "location": "Bokarbete",
       "url": "fy2/kapitel-3/avslutning-elektromagnetism/",
       "body": "Uppgifter 373–379, stöd s. 188–191. Frivillig transformator: ideal U₁/U₂=N₁/N₂; kräver växlande flöde. Uppgifter 380–385 separat fortsättning. Inför nästa lektion: gula rutor s. 217–222; 401–409 hör till nästa område. Socrative utan frågor/svar.",
@@ -6844,7 +6844,7 @@
         "vågor"
       ],
       "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
-      "blob": "ee55d08c10222e660a19a9d986cbfe4a38b73ab2",
+      "blob": "2cf715490382b5deb180adb46826977800ea0116",
       "location": "Socrative och bokarbete",
       "url": "fy2/kapitel-4/elektromagnetiska-vagor/",
       "body": "Läs s. 217–222; alla 401–409 på s. 222. Inför nästa gula rutorna 223–229. Socrative enligt källan; inga frågor/svar.",
@@ -6863,7 +6863,7 @@
         "källa"
       ],
       "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
-      "blob": "ee55d08c10222e660a19a9d986cbfe4a38b73ab2",
+      "blob": "2cf715490382b5deb180adb46826977800ea0116",
       "location": "Ljusintensitet",
       "url": "fy2/kapitel-4/elektromagnetiska-vagor/",
       "body": "I=P/A, W/m². Isotrop punktkälla: A=4πr², alltså I=P/(4πr²). Dubbelt avstånd ger fyra gånger area och en fjärdedel av intensiteten vid konstant P. Källans egna exempel P=80 W, r=2,0 m: A≈50,3 m², I≈1,6 W/m².",
@@ -6882,7 +6882,7 @@
         "e-fält"
       ],
       "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
-      "blob": "ee55d08c10222e660a19a9d986cbfe4a38b73ab2",
+      "blob": "2cf715490382b5deb180adb46826977800ea0116",
       "location": "Två ytterligare vågegenskaper",
       "url": "fy2/kapitel-4/elektromagnetiska-vagor/",
       "body": "Filter släpper igenom E-fältets komponent längs transmissionsaxeln. Två ideala filter: relativ intensitet efter andra jämfört med efter första är 100 % vid parallella axlar, 50 % vid 45° och 0 % vid vinkelräta axlar. Detta gäller inte djupseende. Intensiteten är proportionell mot kvadraten på fältamplituden.",
@@ -6901,7 +6901,7 @@
         "brytningsindex"
       ],
       "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
-      "blob": "ee55d08c10222e660a19a9d986cbfe4a38b73ab2",
+      "blob": "2cf715490382b5deb180adb46826977800ea0116",
       "location": "Våglängd, frekvens och hastighet",
       "url": "fy2/kapitel-4/elektromagnetiska-vagor/",
       "body": "c=λf i vakuum, c≈2,998·10⁸ m/s. I medium v=λf och n=c/v. Frekvensen är oförändrad vid stillastående gränsyta; större n ger mindre v och λ. Beräkna f=c/λ efter omvandling av nm till m. Källans synliga intervall cirka 400–750 nm. Numrerade bokexempel importeras inte.",
@@ -6921,7 +6921,7 @@
         "princip"
       ],
       "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
-      "blob": "ee55d08c10222e660a19a9d986cbfe4a38b73ab2",
+      "blob": "2cf715490382b5deb180adb46826977800ea0116",
       "location": "Vad visar att ljus har vågegenskaper?",
       "url": "fy2/kapitel-4/elektromagnetiska-vagor/",
       "body": "I plan våg i vakuum svänger E och B i fas, vinkelrätt mot varandra och utbredningsriktningen. Huygens princip: varje punkt på vågfronten fungerar som källa till elementarvågor vars omslutande yta bildar nästa vågfront. Ljusstrålar kan överlagras och fortsätta i sina riktningar vid vanliga intensiteter.",
@@ -7056,7 +7056,7 @@
         "spänning"
       ],
       "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
-      "blob": "d5f0c6c7e1580fee6fe6d54f335045ba18cdfff8",
+      "blob": "85563c9ff9fefe709a18daf6d1f8321550e60bc7",
       "location": "Spolens vinkel och flöde",
       "url": "fy2/kapitel-3/avslutning-elektromagnetism/",
       "body": "Φ=BA cos θ med θ mellan normal och B. Vid jämn rotation θ=ωt (vald startfas). u=−N dΦ/dt=NBAω sin θ. Maxflöde ger nollspänning, nollflöde vid 90° ger maximal positiv spänning enligt vald orientering. Stoppad spole ger ingen induktion.",
@@ -7076,7 +7076,7 @@
         "gitter"
       ],
       "path": "fy2/kapitel-4/interferens-spalt-gitter/index.html",
-      "blob": "236823be3b0141fa851cd161923d3ae26217c73f",
+      "blob": "5790c464e03d790cba098549fd3ceade93975cfe",
       "location": "Mindmap, Socrative och bokarbete",
       "url": "fy2/kapitel-4/interferens-spalt-gitter/",
       "body": "Läs s. 223–229; samtliga 410–420. Inför nästa diffraktion s. 230,232–234; inte Doppler s. 231 eller 424–427. Socrative enligt källan, utan frågor/svar.",
@@ -7093,7 +7093,7 @@
         "gitterekvationen"
       ],
       "path": "fy2/kapitel-4/interferens-spalt-gitter/index.html",
-      "blob": "236823be3b0141fa851cd161923d3ae26217c73f",
+      "blob": "5790c464e03d790cba098549fd3ceade93975cfe",
       "location": "Youngs dubbelspalt",
       "url": "fy2/kapitel-4/interferens-spalt-gitter/",
       "body": "Vinkelrätt infall, spalter med fast fasförhållande, avlägsen skärm. d är avstånd mellan spalters mittpunkter, α_k mäts från centralriktningen. Nästan parallella strålar ger sin α_k≈Δs/d, alltså Δs≈d sin α_k. Maxvillkor Δs=kλ ger d sin α_k=kλ. Samma maxvillkor för intilliggande spalter i gitter.",
@@ -7113,7 +7113,7 @@
         "skärm"
       ],
       "path": "fy2/kapitel-4/interferens-spalt-gitter/index.html",
-      "blob": "236823be3b0141fa851cd161923d3ae26217c73f",
+      "blob": "5790c464e03d790cba098549fd3ceade93975cfe",
       "location": "Från gitter till skärm",
       "url": "fy2/kapitel-4/interferens-spalt-gitter/",
       "body": "d=10⁻³ m/(antal spalter per mm). Först d, sedan sin α_k=kλ/d, α_k=arcsin(kλ/d), slutligen x_k=L tan α_k. x är från centralmaximum, inte mellan två symmetriska maxima (då halveras det uppmätta avståndet). Kräv möjlig ordning kλ≤d; för ändligt skärmavstånd måste vinkeln ligga under 90°. Större λ ger större vinkel vid samma d och k. Skilj kλ>d (ingen real vinkel), kλ=d (parallel med skärmen) och inom vinkelvillkoret men utanför ritad skärmyta.",
@@ -7208,7 +7208,7 @@
         "interferens"
       ],
       "path": "fy2/kapitel-4/interferens-spalt-gitter/index.html",
-      "blob": "236823be3b0141fa851cd161923d3ae26217c73f",
+      "blob": "5790c464e03d790cba098549fd3ceade93975cfe",
       "location": "Diffraktion och interferens",
       "url": "fy2/kapitel-4/interferens-spalt-gitter/",
       "body": "Diffraktion: våg sprids efter öppning. Interferens: vågor adderas. Lika utslag i fas förstärker, i motfas tar ut varandra. Vägskillnad Δs=s₂−s₁, konstruktivt Δs=kλ för källor i fas. Centralmaximum k=0.",
@@ -7901,7 +7901,7 @@
         "sinus"
       ],
       "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
-      "blob": "d5f0c6c7e1580fee6fe6d54f335045ba18cdfff8",
+      "blob": "85563c9ff9fefe709a18daf6d1f8321550e60bc7",
       "location": "Fysiken bakom effektivvärdet",
       "url": "fy2/kapitel-3/avslutning-elektromagnetism/",
       "body": "Konstant R: p(t)=u²(t)/R. sin²θ+cos²θ=1; kvadratmedelvärden över hel period lika, alltså medel(sin²)=1/2. Medeleffekt=Û²/(2R). Likställ U_eff²/R=Û²/(2R), så U_eff²=Û²/2 och U_eff=Û/√2. Medelvärdet av tecknad sinus är noll, inte dess kvadrat.",
@@ -23210,7 +23210,7 @@
       },
       {
         "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
-        "blob": "d5f0c6c7e1580fee6fe6d54f335045ba18cdfff8",
+        "blob": "85563c9ff9fefe709a18daf6d1f8321550e60bc7",
         "locations": [
           {
             "title": "Spolens vinkel och flöde",
@@ -23309,7 +23309,7 @@
       },
       {
         "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
-        "blob": "ee55d08c10222e660a19a9d986cbfe4a38b73ab2",
+        "blob": "2cf715490382b5deb180adb46826977800ea0116",
         "locations": [
           {
             "title": "Vad visar att ljus har vågegenskaper?",
@@ -23353,7 +23353,7 @@
       },
       {
         "path": "fy2/kapitel-4/interferens-spalt-gitter/index.html",
-        "blob": "236823be3b0141fa851cd161923d3ae26217c73f",
+        "blob": "5790c464e03d790cba098549fd3ceade93975cfe",
         "locations": [
           {
             "title": "Diffraktion och interferens",
