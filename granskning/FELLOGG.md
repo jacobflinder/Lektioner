@@ -588,3 +588,8 @@ MA5-45 · 2026-12-28 · Sol · lokalt verifierat. Villkor och avgränsning före
 ### FY2-V45-SOL-03 · Interferens
 
 - 2026-12-28, P2: FY2-004-001 – arbetsrättelse neutral rubrik och färgfråga; samma 66 cm, 136 cm, 2 µm och lösning. Skärmstatus skiljs i tre fall; halvbredden dold före eget försök. Slutkontroll utökad med befintliga värden och L=200 cm. Syntaxkontroll passerad; verifiering mot original och bildtest kvar, FY2-004-001 inte stängd.
+
+
+### FY2-V45-SOL-04 · Diffraktion
+
+- 2026-12-28 P2: valfritt digitalt mätstöd saknades; jämförelse mellan gitter och hårstrå behövde göras explicit. Tre tomma inmatningsfält med validering och omräkning, utan lagring. Tidigare test som krävde noll digitala mätfält har ersatts enligt nya arbetsordern av kontroll av tre tomma värden och negativt/tomt fall, inga fasta historiska elevdata. Syntax passerad; browser och originalgranskning kvar.

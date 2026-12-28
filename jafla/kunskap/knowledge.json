@@ -6634,7 +6634,7 @@
         "diffraktion"
       ],
       "path": "fy2/kapitel-4/diffraktion/index.html",
-      "blob": "c843f1e88f339696ee711076a3a51205a7072c3c",
+      "blob": "1bc0b44bd6c1e34407fe0477155c2c2efc197851",
       "location": "Boken och nästa lektion",
       "url": "fy2/kapitel-4/diffraktion/",
       "body": "Läs s. 230 och 232–234; inte Doppler s. 231. Uppgifter 421–423 på s. 234; 424–427 ingår inte. Nästa CD-laboration.",
@@ -6656,7 +6656,7 @@
         "hårstrå"
       ],
       "path": "fy2/kapitel-4/diffraktion/index.html",
-      "blob": "c843f1e88f339696ee711076a3a51205a7072c3c",
+      "blob": "1bc0b44bd6c1e34407fe0477155c2c2efc197851",
       "location": "Visa härledningen av de mörka minima",
       "url": "fy2/kapitel-4/diffraktion/",
       "body": "Dela jämnt belyst spalt i två halvor och para motsvarande punkter. Vägskillnad Δs≈(d/2)sin α₁. Motfas när Δs=λ/2; (d/2)sin α₁=λ/2 ⇒ d sin α₁=λ. För k: dela i 2k lika delar och para intilliggande delar, (d/(2k))sin α_k=λ/2 ⇒ d sin α_k=kλ. k börjar på 1 för mörka minima. Babinet: motsvarande hårstrå ger samma mönster utanför direkta framåtriktningen i idealmodellen.",
@@ -7132,10 +7132,10 @@
         "tjocklek"
       ],
       "path": "fy2/kapitel-4/diffraktion/index.html",
-      "blob": "c843f1e88f339696ee711076a3a51205a7072c3c",
+      "blob": "1bc0b44bd6c1e34407fe0477155c2c2efc197851",
       "location": "Vilka samband behöver vi?",
       "url": "fy2/kapitel-4/diffraktion/",
-      "body": "Mät L till skärm och bredd 2y mellan första mörka minima. Halvera bredden: y=bredd/2. tan α=y/L, α=arctan(y/L), d sin α=λ, d=λ/sin α. Samma enhet för y,L; omvandla λ till m, d till μm. Behåll oavrundad vinkel. Tunnare hårstrå eller längre λ ger bredare centralmaximum vid samma L. Läraren hanterar lasern.",
+      "body": "Mät L till skärm och bredd 2y mellan första mörka minima. Halvera bredden: y=bredd/2. tan α=y/L, α=arctan(y/L), d sin α=λ, d=λ/sin α. Samma enhet för y,L; omvandla λ till m, d till μm. Behåll oavrundad vinkel. Tunnare hårstrå eller längre λ ger bredare centralmaximum vid samma L. Läraren hanterar lasern. Valfri digital kontroll med dagens tomma mätfält visar halvbredd, vinkel och tjocklek stegvis; ingen mätning sparas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -23390,7 +23390,7 @@
       },
       {
         "path": "fy2/kapitel-4/diffraktion/index.html",
-        "blob": "c843f1e88f339696ee711076a3a51205a7072c3c",
+        "blob": "1bc0b44bd6c1e34407fe0477155c2c2efc197851",
         "locations": [
           {
             "title": "Visa härledningen av de mörka minima",

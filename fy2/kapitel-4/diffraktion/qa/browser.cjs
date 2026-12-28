@@ -20,6 +20,21 @@ const fs=require('fs');
       if(!bounds||bounds.width>w+1)throw Error(`Horisontellt spill i bild ${i+1}, ${w}`);
       if(w>=1280&&bounds.height>h+3)throw Error(`Projektorbild ${i+1} kräver scroll: ${bounds.height} > ${h}`);
       await page.screenshot({path:`${output}/${w}x${h}-bild-${i+1}.png`});
+      if(i===5){
+        await page.locator('#todayMeasure summary').click();await page.locator('#todayNext').click();
+        if(!(await page.locator('#todayResult').textContent()).includes('positiva tal'))throw Error('Tom mätning ska avvisas');
+        await page.locator('#todayL').fill('123');await page.locator('#todayLambda').fill('650');
+        for(const [b,expected] of [['2,6',61.5],['2,0',80.0]]){
+          await page.locator('#todayWidth').fill(b);
+          if(await page.locator('#todayResult').textContent())throw Error('Gammalt svar ligger kvar');
+          for(let step=0;step<3;step++)await page.locator('#todayNext').click();
+          const actual=Number((await page.locator('#todayResult math').last().locator('mn').last().textContent()).replace(',','.'));
+          if(Math.abs(actual-expected)>.15)throw Error('Fel hårtjocklek '+actual);
+        }
+        await page.locator('#todayWidth').fill('-1');await page.locator('#todayNext').click();
+        if(!(await page.locator('#todayResult').textContent()).includes('positiva tal'))throw Error('Negativ mätning ska avvisas');
+        await page.locator('#todayReset').click();await page.locator('#todayMeasure summary').click();
+      }
       if(i===7){
         const out=page.locator('#model-result');await page.locator('#mark-min').click();
         if(!(await out.locator('math').last().locator('mn').allTextContents()).includes('2,00'))throw Error('Första minima vid startvärden fel');
@@ -32,7 +47,8 @@ const fs=require('fs');
       const show=page.locator('.slide.active .show');if(await show.count()){await show.first().click();if(!await page.locator('.slide.active .reveal:visible').count())throw Error(`Facit saknas i bild ${i+1}`);if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error(`Horisontellt spill efter facit i bild ${i+1}`);await page.screenshot({path:`${output}/${w}x${h}-bild-${i+1}-facit.png`,fullPage:true});if(w===1920&&await page.evaluate(()=>document.documentElement.scrollHeight)>h+1)throw Error(`Projektor kräver scroll efter facit på bild ${i+1}`)}
     }
     if(/123 cm|2,6 cm|2,0 cm|61,1|79,2|0,61°|0,47°|hårstrå [AJ]\b/i.test(await page.locator('main').textContent()))throw Error('Gamla hårstråmätningar kvar');
-    if(await page.locator('input:not([type=range])').count())throw Error('Oönskad digital mätinmatning');
+    if(await page.locator('input:not([type=range])').count()!==3)throw Error('Exakt tre valfria mätfält krävs');
+    for(const id of ['todayL','todayWidth','todayLambda'])if(await page.locator('#'+id).inputValue()!=='')throw Error('Mätfält är inte tomt');
     if(await page.locator('.derivation-chain math[display=block]').count()!==6)throw Error('Symboliska beräkningsled saknas');
     if(/originaldemonstrationen|originalets tavellösning|mindmap|originalplaneringen/i.test(await page.locator('main').textContent()))throw Error('Interna källnotiser i elevtext');
     const raw=await page.locator('main').evaluate(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,fail=[];while(n=w.nextNode()){if(n.parentElement.closest('math,script,style'))continue;if(/λ|α|2y|\b[dkLy]\s*[=≈]|\d+\s*(?:nm|µm|cm)\b/.test(n.nodeValue))fail.push(n.nodeValue.trim())}return fail;});if(raw.length)throw Error('Matematik utanför MathML: '+JSON.stringify(raw));

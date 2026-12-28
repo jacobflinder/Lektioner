@@ -2010,6 +2010,17 @@
       ],
       "coverage": "Fyra befintliga källkort täcker interferens, gitterhärledning, skärmtriangel och bokarbete; uppdaterat stöd skiljer omöjlig ordning från träff utanför skärmen.",
       "note": "2026-12-28 Sol: neutral färgfråga, oförändrade originaltal och metoder; den symmetriska halvbredden avslöjas först efter försök, förbättrad skärmstatus, centralordning noll, avslutande avståndsberäkning. Visuell och originalgranskning kvar; ingen lärarattest."
+    },
+    "fy2/kapitel-4/diffraktion/index.html": {
+      "kind": "content",
+      "sourceDigest": "5e39d90172ae193ae628eeaf1f6ace5829334d210fdd47d3f6615c825fe5c9c4",
+      "cardIds": [
+        "fy2-diffraction-book",
+        "fy2-diffraction-minima",
+        "fy2-hair"
+      ],
+      "coverage": "Tre källkort täcker Babinet och parvis utsläckning, den symboliska mätkedjan och bokarbete; valfritt mätstöd följer samma kedja.",
+      "note": "2026-12-28 Sol: valfria tomma mätfält med dagens L, 2y och λ, samma metod i tre steg, ingen lagring, ogiltigförklaring vid ny inmatning. Originalets symboliska tavellösning oförändrad. Ingen lärarattest. Original och visuell kontroll kvar."
     }
   },
   "shared": {
