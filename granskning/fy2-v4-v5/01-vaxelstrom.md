@@ -74,3 +74,13 @@ Arbetsinnehållets verifierbara revision: [371dd28](https://github.com/jacobflin
 | J15-22 | EJ KONTROLLERAD | Berörd Jafla-funktion ännu inte fullständigt testad på varje bild och visningsläge; ingen passattest. |
 | J15-23 | EJ KONTROLLERAD | Aktuell Chromium/WebKit-matris ej färdig. |
 | J15-24 | EJ KONTROLLERAD | Ingen lärarattest eller merge; återtest och oberoende granskning kvar. |
+
+## Omgranskning 2026-12-29 – lärarbeslut och erhållet belägg
+
+Jacob har uttryckligen godkänt att den tidigare originalkontrollen vid skapande används när en originalfil inte återfinns. K01/K02: originalgrund enligt tidigare källkarta; kontroll av själva nyändringarna och metodbevarande kvarstår. K10: oförändrade, tidigare källkontrollerade bokintervall behålls; inget nytt individuellt uppgiftsnummer antas om belägg saknas. Fysisk utrustning och faktisk klassrumsprövning redovisas separat. Detta är inte en ny original- eller lärarattest.
+
+På 70ec272 passerade [fokusmatrisen](https://github.com/jacobflinder/Lektioner/actions/runs/52294896922) med Chromium/WebKit i 390/768/1280/1920. Projektor- och mobilöversikterna för samtliga bilder och representativa öppnade lägen har inspekterats. Skärmbildsartefakter: [18051157014](https://github.com/jacobflinder/Lektioner/actions/runs/52294896922/artifacts/18051157014), [18050597374](https://github.com/jacobflinder/Lektioner/actions/runs/52294896922/artifacts/18050597374). K18 tekniskt verifierat på den revisionen, K19/K20 nya fynd/omprov nedan. Inte full manuell inspektion av varje enskild kombination.
+
+Projektor bild 3, 5 och 6: sticky navigationsfält låg över delar av öppnade svar vid scroll. Flyttat till normalt flöde och komprimerat mellanrum på bred duk; bild 6 visar fyra steg i läsordning två kolumner. Nya skärmbilder krävs.
+
+[Jafla vecka 4](https://github.com/jacobflinder/Lektioner/actions/runs/52294897079) passerade båda motorerna på samma revision, inklusive lokal kontext, elevhjälp och återställning; Jafla öppet på AC/EM i mobil och dator har inspekterats. Ändrade källfingeravtryck kräver ny synk. J15/K23: detta är tekniskt belägg, inte oberoende pedagogisk slutattest. [Samlade testkörningar](https://github.com/jacobflinder/Lektioner/actions?query=branch%3Asol%2Ffy2-v4-v5-20261228). Ingen publicering.

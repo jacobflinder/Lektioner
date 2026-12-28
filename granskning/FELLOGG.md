@@ -615,3 +615,6 @@ Ingen merge eller lärarattest. Kvar: full visuell genomgång och originalfilm/b
 - 15 av 17 arbetsflöden passerade på 70ec272 (däribland alla tre fulla fokusmatriserna, diffraktionsbrowser, Jafla vecka 4, härledningar). Interferensens bild 10 med alla svar öppna blev 1126 px i 1920×1080 (artefakt 18050107530). Jafla aktiv, ingen felbanner. Minskat tomrum, ej textstorlek; samma led. CSS jämförs mot explicit arbetsrevision också i fokusregressionen.
 - Jafla publication sync krävde påverkanspost för QA-filen; teknisk post med exakt checksumma tillagd. Ingen ändring av skydd eller publiceringsgrind.
 - Jacob 2026-12-29: tidigare originalkontroll vid skapande får användas om original inte återfinns. Saknade originalfiler är därför inte själva en ny blockerare; nya innehållsändringar granskas fortfarande mot befintlig metod och källkarta. Ingen ny fysisk demoattest.
+
+- AC: vid stora öppna svar på bild 3, 5 och 6 låg sticky navigationsfält över innehåll i skärmbilder 18051157014 och 18050597374. Bytt till normalt dokumentflöde; bred projektor får mer arbetsyta, steg i bild 6 ordnas tvåkolumnigt i bibehållen läsordning. Inget fysikändrat. Omprov på ny arbetsrevision.
+- Diffraktion: tidigare browserartefakt 18050191971 visade förväntad Jafla-felbanner vid file://. QA över HTTP kräver nu aktiv Jafla och sparar båda mätfallen, utan att försvaga gamla kontroller.
