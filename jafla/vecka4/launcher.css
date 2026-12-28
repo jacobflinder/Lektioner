@@ -6,8 +6,8 @@
 #j15-open,button[data-jafla-source-help]{margin-block:-2px}
 button[data-jafla-source-help]{flex:0 0 auto}
 @media(max-width:600px){
-  button[data-jafla-source-help]{width:48px;min-width:48px;padding:2px;gap:0;justify-content:center;font-size:0;line-height:0}
-  button[data-jafla-source-help] img{width:36px;height:36px}
+  #j15-open[data-jafla-source-help],button[data-jafla-source-help]{width:48px;min-width:48px;padding:2px;gap:0;justify-content:center;font-size:0;line-height:0}
+  #j15-open[data-jafla-source-help] img,button[data-jafla-source-help] img{width:36px;height:36px}
   header:has(> button[data-jafla-source-help]),
   .lesson-header .wrap:has(> button[data-jafla-source-help]){flex-wrap:wrap}
   button[data-jafla-source-help]+[data-jafla-source-status]:not(.j15-checking){flex:0 0 100%;width:100%;max-width:100%;min-width:0;margin:.15rem 0;overflow-wrap:anywhere;line-height:1.3}

@@ -11,6 +11,11 @@ const fs=require('fs');
     const page=await browser.newPage({viewport:{width:w,height:h},deviceScaleFactor:1});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(url);
     if(/^https?:/.test(url))await page.waitForFunction(()=>{const b=document.querySelector('button[data-jafla-source-help]');return b&&!b.disabled;});
+    if(/^https?:/.test(url)&&w<=600){
+      const mobileJafla=page.getByRole('button',{name:'Jafla',exact:true});
+      const shape=await mobileJafla.evaluate(b=>({font:getComputedStyle(b).fontSize,width:b.getBoundingClientRect().width,height:b.getBoundingClientRect().height,overflow:b.scrollWidth>b.clientWidth,avatar:b.querySelector('img').getBoundingClientRect().width}));
+      if(shape.font!=='0px'||shape.width<44||shape.height<44||shape.overflow||shape.avatar!==36)throw Error('Jafla mobilknapp: '+JSON.stringify(shape));
+    }
     if(await page.locator('.slide').count()!==9)throw Error('Fel antal bilder');
     for(let i=0;i<9;i++){
       if(i>0)await page.locator('#next').click();
