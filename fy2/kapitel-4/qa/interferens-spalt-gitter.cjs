@@ -29,6 +29,7 @@ const parseSv=s=>Number(s.match(/[0-9]+(?:,[0-9]+)?/)?.[0].replace(',','.')||'Na
   const errors=[];
   page.on('pageerror',e=>errors.push(String(e)));
   await page.goto(url);
+  if(/^https?:/.test(url))await page.waitForFunction(()=>{const b=document.querySelector('button[data-jafla-source-help]');return b&&!b.disabled;});
   assert.equal(await page.locator('.slide').count(),10);
   for(let i=0;i<10;i++){
    await page.locator('#jump').selectOption(String(i));

@@ -607,3 +607,5 @@ MA5-45 · 2026-12-28 · Sol · lokalt verifierat. Villkor och avgränsning före
 - Jafla: neutraliserade färgledtråd, skiljde mellan ordning som saknas och som ligger utanför skärmen, separerade övningstal från slutkontroll samt förtydligade hårstråets mätgeometri. Återtest krävs.
 
 Ingen merge eller lärarattest. Kvar: full visuell genomgång och originalfilm/bokkontroll enligt uppdragsdokumentet.
+
+- Interferens, CI 371dd28: projektorn blev 1096 px på bild 4. Artefakt 18050590019 visar Jaflas felbanner vid `file://` eftersom källkontrollen kräver HTTP. Alla tre manifesthashar matchar GitHub exakt. Browser-QA körs nu mot den redan startade HTTP-servern och kräver aktiv Jafla-knapp innan skärmbilder; höjdgränsen 1080 kvar. Omprov krävs. EM-vågornas fyra Chromium-vyer och diffraktionsbrowser passerade på 371dd28.
