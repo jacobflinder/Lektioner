@@ -2001,7 +2001,7 @@
     },
     "fy2/kapitel-4/interferens-spalt-gitter/index.html": {
       "kind": "content",
-      "sourceDigest": "a2dcad44efee96e5c15669e8342229af202b4f205574fb06adbe638ef83ffa51",
+      "sourceDigest": "35a7eb24776a00be8435967a475c1880a53802cd8992c7ffbd6698f7b5eeb502",
       "cardIds": [
         "fy2-grating-book",
         "fy2-grating-proof",
@@ -2009,7 +2009,7 @@
         "fy2-interference"
       ],
       "coverage": "Fyra befintliga källkort täcker interferens, gitterhärledning, skärmtriangel och bokarbete; uppdaterat stöd skiljer omöjlig ordning från träff utanför skärmen.",
-      "note": "2026-12-28 Sol: neutral färgfråga, oförändrade originaltal och metoder; den symmetriska halvbredden avslöjas först efter försök, förbättrad skärmstatus, centralordning noll, avslutande avståndsberäkning. Visuell och originalgranskning kvar; ingen lärarattest.\n2026-12-28: specifik CI-rättning eller källfingeravtryck; inga ytterligare lärarattester."
+      "note": "2026-12-28 Sol: neutral färgfråga, oförändrade originaltal och metoder; den symmetriska halvbredden avslöjas först efter försök, förbättrad skärmstatus, centralordning noll, avslutande avståndsberäkning. Visuell och originalgranskning kvar; ingen lärarattest.\n2026-12-28: specifik CI-rättning eller källfingeravtryck; inga ytterligare lärarattester.\n2026-12-29: minskat vertikalt tomrum på projektorns slutbild, alla beräkningsled och oförändrad textstorlek; källa 70ec272, artefakt 18050107530."
     },
     "fy2/kapitel-4/diffraktion/index.html": {
       "kind": "content",
@@ -3126,6 +3126,11 @@
         "fy2/kapitel-4/diffraktion/index.html"
       ],
       "note": "2026-12-28 Sol: endast två lektionsposter ändrade. Neutral färg och halvbredd, separata övningstal, skillnad på ordningsgränser samt hårstråets mätgeometri. Övriga rutter och kort oförändrade."
+    },
+    "fy2/kapitel-4/qa/interferens-spalt-gitter.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "9fcfaae924e1508bf16b5c27d122170f3f465e5e56c1b98cd4038d6ad4804352",
+      "note": "2026-12-29: regressionen kräver en aktiv Jafla-knapp vid HTTP-test. Ingen elevlogik eller innehåll förändras; alla tidigare visuella gränser behålls."
     }
   },
   "exclusions": {
