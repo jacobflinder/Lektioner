@@ -18110,7 +18110,7 @@
         "binomialsatsen"
       ],
       "path": "ma5/kapitel-1/binomialsatsen/index.html",
-      "blob": "854e4a1f72f7d82c6ad962c544d99276e66cad74",
+      "blob": "247b3a83affbc33ecc1f257640fc3327d299c300",
       "anchor": "sats",
       "location": "sats",
       "body": "För en produkt av n lika parenteser väljer man den andra termen ur k parenteser. Återstående faktorer bidrar med den första termen. Antalet val av positioner är binomialkoefficienten.",
@@ -18129,7 +18129,7 @@
         "binomialsatsen"
       ],
       "path": "ma5/kapitel-1/binomialsatsen/index.html",
-      "blob": "854e4a1f72f7d82c6ad962c544d99276e66cad74",
+      "blob": "247b3a83affbc33ecc1f257640fc3327d299c300",
       "anchor": "pascal",
       "location": "pascal",
       "body": "Rad noll har en etta. Inre tal är summan av de två närmaste på föregående rad. Kanttalen är ett eftersom alla eller inga platser väljs.",
@@ -18148,7 +18148,7 @@
         "binomialsatsen"
       ],
       "path": "ma5/kapitel-1/binomialsatsen/index.html",
-      "blob": "854e4a1f72f7d82c6ad962c544d99276e66cad74",
+      "blob": "247b3a83affbc33ecc1f257640fc3327d299c300",
       "anchor": "formel",
       "location": "formel",
       "body": "Dela valen efter om sista parentesen bidrar med andra termen. Om den gör det återstår ett färre val bland övriga parenteser. Om den inte gör det kvarstår samma antal val. Fallen ger tillsammans hela antalet.",
@@ -18170,7 +18170,7 @@
         "binomialsatsen"
       ],
       "path": "ma5/kapitel-1/binomialsatsen/index.html",
-      "blob": "854e4a1f72f7d82c6ad962c544d99276e66cad74",
+      "blob": "247b3a83affbc33ecc1f257640fc3327d299c300",
       "anchor": "tolv",
       "location": "tolv",
       "body": "Bevara hela den negativa faktorn i varje potens. Jämn exponent ger positivt tecken och udda negativt. Även talfaktorn upphöjs.",
@@ -18191,7 +18191,7 @@
         "binomialsatsen"
       ],
       "path": "ma5/kapitel-1/binomialsatsen/index.html",
-      "blob": "854e4a1f72f7d82c6ad962c544d99276e66cad74",
+      "blob": "247b3a83affbc33ecc1f257640fc3327d299c300",
       "anchor": "tvasatt",
       "location": "tvasatt",
       "body": "I första termen väljs den andra faktorn noll gånger. Tredje termen har därför två sådana val. För fem faktorer ger detta tio lika produkter. Multiplicera en enda produkt med antalet placeringar.",
@@ -18211,7 +18211,7 @@
         "binomialsatsen"
       ],
       "path": "ma5/kapitel-1/binomialsatsen/index.html",
-      "blob": "854e4a1f72f7d82c6ad962c544d99276e66cad74",
+      "blob": "247b3a83affbc33ecc1f257640fc3327d299c300",
       "anchor": "lotteri",
       "location": "lotteri",
       "body": "Dela efter vinstklass och nitlotter. Räkna delurval med kombinationer och multiplicera de förenliga valen. Dividera med antalet lika sannolika urval av tio lotter utan återläggning.",

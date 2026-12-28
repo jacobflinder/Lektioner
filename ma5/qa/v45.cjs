@@ -40,7 +40,24 @@ async function test(engine) {
       await page.click('#start [data-om]');
       await assertCount(page,'#start [data-valj][aria-pressed=true]',0);
       await open('kombinationer','falltabell');
+      await page.locator('#pf-handle').click();
+      if(await page.locator('#pf-toggle').getAttribute('aria-pressed')!=='true')await page.locator('#pf-toggle').click();
+      await page.locator('#pf-close').click();
+      const reason=page.locator('#falltabell details').first();
+      await reason.locator(':scope > summary').focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await reason.evaluate(el=>el.open),true);
+      await page.keyboard.press('Enter');
+      assert.equal(await reason.evaluate(el=>el.open),false);
+      await page.locator('#pf-handle').click();
+      await page.locator('#pf-toggle').click();
+      await page.locator('#pf-close').click();
       assert.match(await page.innerText('#falltabell'),/minst fyra rätt/);
+      const condition=await page.locator('#falltabell > p').first().innerText();
+      for(const phrase of ['åtta frågor','sexton','exakt tio rätt totalt','minst fyra rätt på del A']) assert.ok(condition.includes(phrase),phrase);
+      const chooseN=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-i+1)/i;return r};
+      assert.equal([4,5,6,7,8].reduce((sum,a)=>sum+chooseN(8,a)*chooseN(16,10-a),0),860728);
+
       await assertCount(page,'#falltabell tbody tr:visible',0);
       await page.locator('#falltabell summary').nth(1).click();
       await assertCount(page,'#falltabell tbody tr:visible',5);
@@ -76,9 +93,15 @@ async function test(engine) {
       await open('binomialsatsen','tvasatt');
       assert.match(await choose('tvasatt',[0,4]),/k = 2/);
       await page.goto(origin+'/ma5/planering/#pass-2027-5-3');
+      for(const [id,hash] of [['pass-2027-4-3','#begrepp'],['pass-2027-4-4','#strumpor']]){
+        const href=await page.locator('#'+id+' .links a').first().getAttribute('href');
+        assert.equal(href,'../kapitel-1/'+probability+'/'+hash);
+      }
       const review=page.locator('#pass-2027-5-3');
       await review.evaluate(el=>el.closest('details').open=true);
       await assertCount(page,'#pass-2027-5-3 .revision-topic',6);
+      await assertCount(page,'#pass-2027-5-3 .revision-topic .revision-topic',0);
+
       for(const row of await review.locator('.revision-topic').all()){
         await row.locator('summary').first().click();
         await row.locator('details summary').first().click();
@@ -94,4 +117,4 @@ async function test(engine) {
     console.log('PASS',engine.name());
   } finally {await b.close();}
 }
-(async()=>{for(const engine of [chromium,webkit]) await test(engine);})().catch(err=>{console.error(err);process.exitCode=1;});
+(async()=>{for(const engine of (process.env.BROWSER==='chromium'?[chromium]:process.env.BROWSER==='webkit'?[webkit]:[chromium,webkit])) await test(engine);})().catch(err=>{console.error(err);process.exitCode=1;});
