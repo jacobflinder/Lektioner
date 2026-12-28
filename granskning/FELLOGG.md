@@ -609,3 +609,9 @@ MA5-45 · 2026-12-28 · Sol · lokalt verifierat. Villkor och avgränsning före
 Ingen merge eller lärarattest. Kvar: full visuell genomgång och originalfilm/bokkontroll enligt uppdragsdokumentet.
 
 - Interferens, CI 371dd28: projektorn blev 1096 px på bild 4. Artefakt 18050590019 visar Jaflas felbanner vid `file://` eftersom källkontrollen kräver HTTP. Alla tre manifesthashar matchar GitHub exakt. Browser-QA körs nu mot den redan startade HTTP-servern och kräver aktiv Jafla-knapp innan skärmbilder; höjdgränsen 1080 kvar. Omprov krävs. EM-vågornas fyra Chromium-vyer och diffraktionsbrowser passerade på 371dd28.
+
+### Fy2 v4–v5, omtest 2026-12-29
+
+- 15 av 17 arbetsflöden passerade på 70ec272 (däribland alla tre fulla fokusmatriserna, diffraktionsbrowser, Jafla vecka 4, härledningar). Interferensens bild 10 med alla svar öppna blev 1126 px i 1920×1080 (artefakt 18050107530). Jafla aktiv, ingen felbanner. Minskat tomrum, ej textstorlek; samma led. CSS jämförs mot explicit arbetsrevision också i fokusregressionen.
+- Jafla publication sync krävde påverkanspost för QA-filen; teknisk post med exakt checksumma tillagd. Ingen ändring av skydd eller publiceringsgrind.
+- Jacob 2026-12-29: tidigare originalkontroll vid skapande får användas om original inte återfinns. Saknade originalfiler är därför inte själva en ny blockerare; nya innehållsändringar granskas fortfarande mot befintlig metod och källkarta. Ingen ny fysisk demoattest.
