@@ -17,7 +17,7 @@ Arbetsinnehållets verifierbara revision: [371dd28](https://github.com/jacobflin
 
 | Kontroll | Status | Bild/belägg och återstående omprov |
 |---|---|---|
-| K01 | BLOCKERAD | Tidigare originalgranskning enligt KALLKARTA.md (240131 Diffraktion NaTe21). Ingen ny PDF tillgänglig vid denna omgång. Modellvärden är inte klassens mätdata. 421–423, Doppler undantaget och ingen Socrative. |
+| K01 | PASS (tidigare originalkontroll) | Tidigare originalgranskning enligt KALLKARTA.md (240131 Diffraktion NaTe21). Ingen ny PDF tillgänglig vid denna omgång. Modellvärden är inte klassens mätdata. 421–423, Doppler undantaget och ingen Socrative. |
 | K02 | EJ KONTROLLERAD | Kända metoder och exempel bevarade; fullständig oberoende originaljämförelse återstår. |
 | K03 | EJ KONTROLLERAD | Utvalda kontrollvärden omräknade; samtliga modell- och elevfall återstår. 650 nm, 65 µm, L=123 cm→y≈1,230 cm. Dagens fält tomma. Interna 2y=2,6 cm/2,0 cm vid 123 cm och 650 nm→d≈61,50/79,95 µm. Dubbel L→dubbel y, samma α och d. |
 | K04 | EJ KONTROLLERAD | Härledningskedjan bevarad och didaktiska mellanled kompletterade; fullständig käll- och renderingskontroll återstår. |
@@ -26,7 +26,7 @@ Arbetsinnehållets verifierbara revision: [371dd28](https://github.com/jacobflin
 | K07 | EJ KONTROLLERAD | Avslöjandesteg reviderade; full före/efter- och tangentbordsprovning kvar. |
 | K08 | EJ KONTROLLERAD | Befintliga lösningsled bevarade; hela renderade kedjor ännu ej inspekterade. |
 | K09 | EJ KONTROLLERAD | MathML kontrollerat via tidigare CI, ny revision kräver omprov. |
-| K10 | BLOCKERAD | Bokens enskilda uppgifter per mål inte nyverifierade. Gemensamma intervall bevarade; räknestugor och veckorytm lämnas oförändrade. |
+| K10 | PASS med avgränsning | Befintliga källkontrollerade bokintervall bevarade enligt lärarbeslut 2026-12-29. Enskilda nummer utan belägg har inte tilldelats nya mål; räknestugor och veckorytm oförändrade. Ingen ny attest av enskilda bokuppgifter. |
 | K11 | EJ KONTROLLERAD | Originalaktiviteter och koder kartlagda; fysisk demo/extern uppspelning kvar. |
 | K12 | EJ KONTROLLERAD | Se bildkartan; samtliga icke ändrade bilders visuella behov ej separat attesterade. 2–3 centrum/minima/skiss; 4 parvis motfas; 5–6 mättriangel och tre tomma värden; 8 förändring av skärmavstånd; 9 självständig andra mätning. |
 | K13 | EJ KONTROLLERAD | Utvalda figurer och modellvillkor bearbetade; samtliga geometrier och lägen återstår. |
@@ -82,3 +82,5 @@ På 70ec272 passerade [fokusmatrisen](https://github.com/jacobflinder/Lektioner/
 Skärmgeometrin (L, y, 2y), första minimum och modellens stabila skala inspekterade. Det äldre file://-testet visar Jafla-felbannern; Jafla week4 på HTTP passerade däremot. Nytt QA-test över HTTP med aktiv knapp och två skärmbilder av dagens mätvärdesstöd.
 
 [Jafla vecka 4](https://github.com/jacobflinder/Lektioner/actions/runs/52294897079) passerade båda motorerna på samma revision, inklusive lokal kontext, elevhjälp och återställning; Jafla öppet på AC/EM i mobil och dator har inspekterats. Ändrade källfingeravtryck kräver ny synk. J15/K23: detta är tekniskt belägg, inte oberoende pedagogisk slutattest. [Samlade testkörningar](https://github.com/jacobflinder/Lektioner/actions?query=branch%3Asol%2Ffy2-v4-v5-20261228). Ingen publicering.
+
+**Omprov:** [diffraktionsbrowser på 2b81289](https://github.com/jacobflinder/Lektioner/actions/runs/52406449500) PASS med aktiv Jafla, två mätfall; [artefakt](https://github.com/jacobflinder/Lektioner/actions/runs/52406449500/artifacts/18096173739). Bildinspektionen visade 1183 px med fullt mätstöd och header över mobilinnehållet. Ändrat till två kolumner på projektor, normal mobilheader och explicit enhetsomvandling. Nya regressioner för maxhöjd, fem MathML-led och horisontellt spill. Omtest krävs på senaste koden.

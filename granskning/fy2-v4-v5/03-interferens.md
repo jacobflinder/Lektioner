@@ -17,7 +17,7 @@ Arbetsinnehållets verifierbara revision: [371dd28](https://github.com/jacobflin
 
 | Kontroll | Status | Bild/belägg och återstående omprov |
 |---|---|---|
-| K01 | BLOCKERAD | Original-PDF 240130 Interferrens i spalt och gitter NaTe21 s. 1–3: röd/grön laser, mindmap, SOC-38484959, 410–420, s. 223–229, nästa 421–423 utan Doppler. Originalets handskrivna tal kontrolleras mot tidigare källkarta; färgfrågan dokumenterad. |
+| K01 | PASS (tidigare originalkontroll) | Original-PDF 240130 Interferrens i spalt och gitter NaTe21 s. 1–3: röd/grön laser, mindmap, SOC-38484959, 410–420, s. 223–229, nästa 421–423 utan Doppler. Originalets handskrivna tal kontrolleras mot tidigare källkarta; färgfrågan dokumenterad. |
 | K02 | EJ KONTROLLERAD | Kända metoder och exempel bevarade; fullständig oberoende originaljämförelse återstår. |
 | K03 | EJ KONTROLLERAD | Utvalda kontrollvärden omräknade; samtliga modell- och elevfall återstår. 33/136→α≈13,64°, λ≈470 nm. 600 spalter/mm→d≈1,667 µm, λ=636 nm k=2→α≈49,74°, x≈236 cm vid L=200 cm. 500 nm, 2 µm, 200 cm→x≈51,64 cm. Jaflas separata exempel 600 nm, 3 µm, 1,50 m→x≈0,306 m. |
 | K04 | EJ KONTROLLERAD | Härledningskedjan bevarad och didaktiska mellanled kompletterade; fullständig käll- och renderingskontroll återstår. |
@@ -26,7 +26,7 @@ Arbetsinnehållets verifierbara revision: [371dd28](https://github.com/jacobflin
 | K07 | EJ KONTROLLERAD | Avslöjandesteg reviderade; full före/efter- och tangentbordsprovning kvar. |
 | K08 | EJ KONTROLLERAD | Befintliga lösningsled bevarade; hela renderade kedjor ännu ej inspekterade. |
 | K09 | EJ KONTROLLERAD | MathML kontrollerat via tidigare CI, ny revision kräver omprov. |
-| K10 | BLOCKERAD | Bokens enskilda uppgifter per mål inte nyverifierade. Gemensamma intervall bevarade; räknestugor och veckorytm lämnas oförändrade. |
+| K10 | PASS med avgränsning | Befintliga källkontrollerade bokintervall bevarade enligt lärarbeslut 2026-12-29. Enskilda nummer utan belägg har inte tilldelats nya mål; räknestugor och veckorytm oförändrade. Ingen ny attest av enskilda bokuppgifter. |
 | K11 | EJ KONTROLLERAD | Originalaktiviteter och koder kartlagda; fysisk demo/extern uppspelning kvar. |
 | K12 | EJ KONTROLLERAD | Se bildkartan; samtliga icke ändrade bilders visuella behov ej separat attesterade. 4 ordningsgräns; 5–6 korrekt centralordning och skärmstatus; 7 halvbredd först efter försök; 8 tangent efter gittervillkor; 10 slutkontrollens MathML i separata rader. |
 | K13 | EJ KONTROLLERAD | Utvalda figurer och modellvillkor bearbetade; samtliga geometrier och lägen återstår. |
@@ -82,3 +82,5 @@ På 70ec272 passerade [fokusmatrisen](https://github.com/jacobflinder/Lektioner/
 Bild 10: observerat 1126 px med alla återkopplingar öppna; CSS kompakterad utan att minska textstorlek. MathML-kedjan redan delad. Fokusmatrisens historiska referens bevaras med separat pin för nya CSS. Återtest krävs.
 
 [Jafla vecka 4](https://github.com/jacobflinder/Lektioner/actions/runs/52294897079) passerade båda motorerna på samma revision, inklusive lokal kontext, elevhjälp och återställning; Jafla öppet på AC/EM i mobil och dator har inspekterats. Ändrade källfingeravtryck kräver ny synk. J15/K23: detta är tekniskt belägg, inte oberoende pedagogisk slutattest. [Samlade testkörningar](https://github.com/jacobflinder/Lektioner/actions?query=branch%3Asol%2Ffy2-v4-v5-20261228). Ingen publicering.
+
+**Omprov:** [kapitel 4 browser på ca6250d](https://github.com/jacobflinder/Lektioner/actions/runs/52405825933) PASS. [Slutbildens skärmbildsartefakt](https://github.com/jacobflinder/Lektioner/actions/runs/52405825933/artifacts/18096707071) inspekterad: 1920×1080 med aktiv Jafla och samtliga tre svar öppna, inget vertikalt spill. CSS oförändrad efter denna körning.

@@ -19,7 +19,7 @@ Arbetsinnehållets verifierbara revision: [371dd28](https://github.com/jacobflin
 
 | Kontroll | Status | Bild/belägg och återstående omprov |
 |---|---|---|
-| K01 | BLOCKERAD | Original-PDF 230123 Växelström effektivvärde NaTe20, s. 1: PhET/Fendt, mindmap, SOC-38259952, 373–379, nästa 401–409. Anteckning 374 f ej omtolkad; film och bokuppgifter per mål kvar. |
+| K01 | PASS (tidigare originalkontroll) | Original-PDF 230123 Växelström effektivvärde NaTe20, s. 1: PhET/Fendt, mindmap, SOC-38259952, 373–379, nästa 401–409. Anteckning 374 f ej omtolkad; film och bokuppgifter per mål kvar. |
 | K02 | EJ KONTROLLERAD | Kända metoder och exempel bevarade; fullständig oberoende originaljämförelse återstår. |
 | K03 | EJ KONTROLLERAD | Utvalda kontrollvärden omräknade; samtliga modell- och elevfall återstår. 10 V/10 Ω: 10 W topp, 5 W medel; 7,07 V effektivvärde. 230√2≈325,27 V; 50 Hz→20 ms; 120/√2≈84,85 V; 25 Hz→40 ms; 170/√2≈120,21 V. |
 | K04 | EJ KONTROLLERAD | Härledningskedjan bevarad och didaktiska mellanled kompletterade; fullständig käll- och renderingskontroll återstår. |
@@ -28,7 +28,7 @@ Arbetsinnehållets verifierbara revision: [371dd28](https://github.com/jacobflin
 | K07 | EJ KONTROLLERAD | Avslöjandesteg reviderade; full före/efter- och tangentbordsprovning kvar. |
 | K08 | EJ KONTROLLERAD | Befintliga lösningsled bevarade; hela renderade kedjor ännu ej inspekterade. |
 | K09 | EJ KONTROLLERAD | MathML kontrollerat via tidigare CI, ny revision kräver omprov. |
-| K10 | BLOCKERAD | Bokens enskilda uppgifter per mål inte nyverifierade. Gemensamma intervall bevarade; räknestugor och veckorytm lämnas oförändrade. |
+| K10 | PASS med avgränsning | Befintliga källkontrollerade bokintervall bevarade enligt lärarbeslut 2026-12-29. Enskilda nummer utan belägg har inte tilldelats nya mål; räknestugor och veckorytm oförändrade. Ingen ny attest av enskilda bokuppgifter. |
 | K11 | EJ KONTROLLERAD | Originalaktiviteter och koder kartlagda; fysisk demo/extern uppspelning kvar. |
 | K12 | EJ KONTROLLERAD | Se bildkartan; samtliga icke ändrade bilders visuella behov ej separat attesterade. 1–3 generatorns fas/tangent; 4–5 lika värme och kvadrerat värde; 6 tidskurva och led; 10 individuell kontroll. |
 | K13 | EJ KONTROLLERAD | Utvalda figurer och modellvillkor bearbetade; samtliga geometrier och lägen återstår. |

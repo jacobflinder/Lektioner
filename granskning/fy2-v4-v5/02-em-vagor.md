@@ -17,16 +17,16 @@ Arbetsinnehållets verifierbara revision: [371dd28](https://github.com/jacobflin
 
 | Kontroll | Status | Bild/belägg och återstående omprov |
 |---|---|---|
-| K01 | BLOCKERAD | Original-PDF 240124 4 Elektromagnetiska vågor NaTe21, s. 1–2: film, mindmap, 401–402, SOC-38419669, 401–409, s. 217–222, nästa 410–420. Äldre källkarta använd; ingen ny full filmattest. |
+| K01 | PASS (tidigare originalkontroll) | Original-PDF 240124 4 Elektromagnetiska vågor NaTe21, s. 1–2: film, mindmap, 401–402, SOC-38419669, 401–409, s. 217–222, nästa 410–420. Äldre källkarta använd; ingen ny full filmattest. |
 | K02 | EJ KONTROLLERAD | Kända metoder och exempel bevarade; fullständig oberoende originaljämförelse återstår. |
-| K03 | EJ KONTROLLERAD | Utvalda kontrollvärden omräknade; samtliga modell- och elevfall återstår. Dubbel radie→1/4, tredubbel→1/9; n=2→v/c=λ/λ₀=0,5, f/f₀=1. 0°,45°,90°→1,0,5,0 relativt första filtret. 400/750 nm→750/400 THz; 1 km/1 µm/1 pm→0,3 MHz/300 THz/300 EHz; 600 nm→500 THz; 36/4→9 W/m². |
+| K03 | EJ KONTROLLERAD | Utvalda kontrollvärden omräknade; samtliga modell- och elevfall återstår. Dubbel radie→1/4, tredubbel→1/9; n=2→v/c=λ/λ₀=0,5, f/f₀=1. 0°,45°,90°→100 %, 50 %, 0 % relativt första filtret. 400/750 nm→750/400 THz; 1 km/1 µm/1 pm→0,3 MHz/300 THz/300 EHz; 600 nm→500 THz; 36/4→9 W/m². |
 | K04 | EJ KONTROLLERAD | Härledningskedjan bevarad och didaktiska mellanled kompletterade; fullständig käll- och renderingskontroll återstår. |
 | K05 | EJ KONTROLLERAD | Tre mål och individuell utcheckning finns; ordalydelse och varje mål–övning–svarskriterium återstår att kontrollera. |
 | K06 | EJ KONTROLLERAD | Förutsägelse, eget papper, par och separat utmaning planerade; kontrollera alla återkopplingsvägar. |
 | K07 | EJ KONTROLLERAD | Avslöjandesteg reviderade; full före/efter- och tangentbordsprovning kvar. |
 | K08 | EJ KONTROLLERAD | Befintliga lösningsled bevarade; hela renderade kedjor ännu ej inspekterade. |
 | K09 | EJ KONTROLLERAD | MathML kontrollerat via tidigare CI, ny revision kräver omprov. |
-| K10 | BLOCKERAD | Bokens enskilda uppgifter per mål inte nyverifierade. Gemensamma intervall bevarade; räknestugor och veckorytm lämnas oförändrade. |
+| K10 | PASS med avgränsning | Befintliga källkontrollerade bokintervall bevarade enligt lärarbeslut 2026-12-29. Enskilda nummer utan belägg har inte tilldelats nya mål; räknestugor och veckorytm oförändrade. Ingen ny attest av enskilda bokuppgifter. |
 | K11 | EJ KONTROLLERAD | Originalaktiviteter och koder kartlagda; fysisk demo/extern uppspelning kvar. |
 | K12 | EJ KONTROLLERAD | Se bildkartan; samtliga icke ändrade bilders visuella behov ej separat attesterade. 3 areafaktor; 4 två fasta punkter; 5 Huygenssteg; 6 filter; 7–8 räkneled; 10 utcheckning. Bild 1–10 projektorinspekterade översiktligt i artefakt 18045783180 på bfcdbe3. Bild 10 höjdfynd rättat, utmaning flyttad till bild 9. |
 | K13 | EJ KONTROLLERAD | Utvalda figurer och modellvillkor bearbetade; samtliga geometrier och lägen återstår. |

@@ -618,3 +618,6 @@ Ingen merge eller lärarattest. Kvar: full visuell genomgång och originalfilm/b
 
 - AC: vid stora öppna svar på bild 3, 5 och 6 låg sticky navigationsfält över innehåll i skärmbilder 18051157014 och 18050597374. Bytt till normalt dokumentflöde; bred projektor får mer arbetsyta, steg i bild 6 ordnas tvåkolumnigt i bibehållen läsordning. Inget fysikändrat. Omprov på ny arbetsrevision.
 - Diffraktion: tidigare browserartefakt 18050191971 visade förväntad Jafla-felbanner vid file://. QA över HTTP kräver nu aktiv Jafla och sparar båda mätfallen, utan att försvaga gamla kontroller.
+
+- Interferens: omprov ca6250d PASS, artefakt 18096707071, 1920×1080 med alla svar och Jafla aktiv. Lässtöd oförändrat.
+- Diffraktion: omprov 2b81289 PASS med aktiv Jafla, men artefakt 18096173739 visade för högt utvikt mätstöd. Layout omgjord till modell och beräkning bredvid varandra på projektor, mobilheader får brytas utan att täcka innehåll. Explicit omvandling från nm till m, samt m till µm; fem matematikled, samma beräkningsmetod, ingen avrundning i mellanberäkning. Regression kräver korrekt höjd och MathML. Omprov på ny arbetsrevision.
