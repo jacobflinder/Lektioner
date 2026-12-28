@@ -563,4 +563,12 @@ MA5-45 · 2026-12-28 · Sol · lokalt verifierat. Villkor och avgränsning före
 - Bas ae9ad6cb320c0bcebde22a4359af90bea37bc078. P2. Räknestugans frågor nästlades i föregående fråga. Stängde varje frågeblock och kontrollerade sex syskon med separata ledtrådar och lösningar i webbläsare.
 - Jafla publication sync och knowledge QA stoppade på binomialsatsens sex kort. Källan var bunden till råfilens Git-blob i stället för källkontrollens normaliserade blob. Granskade kortens innehåll mot respektive ankare och rättade bindningen. Inga AI-godkännanden tillkom.
 - De äldre planeringskontrollerna jämförde mot tidigare undervisningsrevisioner. De två dagslänkarna och räknestugan finns nu som exakta ändringar i granskningsjournalen. Kontrollerna använder direkta frågerubriker så att ledtråd och lösning kan ha egna rubriker.
-- Status: Rättad och lokalt kontrollerad. GitHub-kontroller och publicerad kontroll återstår.
+- Status: Verifierad och stängd. PR #638, merge c1c159e32753de22966fbecb1f5968d16931509c. PR-kontrollerna passerade. Pages och Ma5-resurser kontrollerades efter merge. Chromium och WebKit vid 390 och 1440 pixlar: dagslänkar, modeller, sex frågor och fyra Jafla-vägar. Veckokoll 5 februari är identisk med basen.
+
+
+### MA5-45-LUNA-02 · Pilottestet öppnade dold återkoppling
+
+- Upptäckt 2026-12-28 efter PR #638, Ma5 kapitel 1, `ma5/kapitel-1/qa/pilot.cjs` i merge c1c159e32753de22966fbecb1f5968d16931509c. P2, teknisk kontroll.
+- Belägg: [Ma5-pilottestet](https://github.com/jacobflinder/Lektioner/actions/runs/52271505218) försökte klicka på dolt stöd. Äldre kontrolltext för strumpor och dagstyrt uppgiftsstöd stämde också dåligt med aktuell visning.
+- Konsekvens och åtgärd: Ett fungerande elevstöd gav ett falskt testfel. Testet öppnar synliga sammanfattningar, kontrollerar båda dagarnas uppgiftsstöd och använder aktuell strumpåterkoppling. Versionsbindningen uppdaterades. Pilottestet körs även vid relevanta PR-ändringar. Lektioner och Jafla-innehåll är oförändrade.
+- Status: Verifierad och stängd. [PR #639](https://github.com/jacobflinder/Lektioner/pull/639), merge 7289b55bc56e622769f9bb9e1965b595199ba4a4. Fullständigt pilottest och publiceringskontroll gröna i PR och efter merge. [Pages](https://jacobflinder.github.io/Lektioner/ma5/) lyckades för samma commit. Den breda webbkontrollen fick först HTTP 429 och ett webbläsaravbrott på andra kurser. Senaste körningen passerade.
