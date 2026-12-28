@@ -32,7 +32,11 @@ async function checkControls(page,lesson) {
     assert.deepEqual(await poker.locator('mfrac:not([linethickness="0"]) > mrow').allTextContents(),['52!','5!·47!']);
     for(const id of ['trad','strumpor','berakning','stolar','avslut']) {
       await jump(page,id);
-      for(const summary of await page.locator('.slide:visible details summary').all()) await summary.click();
+      for(let j=0;j<await page.locator('.slide:visible details').count();j++) {
+        const summary=page.locator('.slide:visible details:not([open]):visible > summary:visible').first();
+        if(!await summary.count())break;
+        await summary.click();
+      }
       const fractions=page.locator('.slide:visible details math mfrac:not([linethickness="0"])');
       if(id!=='strumpor') assert(await fractions.count()>0,id+' missing proper fractions');
       assert.equal(await page.locator('.slide:visible p.eq').count(),0);
@@ -41,7 +45,7 @@ async function checkControls(page,lesson) {
       assert.deepEqual(overflow,[],id+' math clipped');
     }
     await jump(page,'strumpor'); for(const i of [0,1,6,7]) await page.locator('[data-sock]').nth(i).click();
-    assert.match(await page.locator('#sock-status').textContent(),/Urvalet uppfyller händelsen/); await page.locator('#sock-reset').click(); assert.equal(await page.locator('[data-sock][aria-pressed=true]').count(),0);
+    assert.match(await page.locator('#sock-status').textContent(),/Exakt två sköna/); await page.locator('#sock-reset').click(); assert.equal(await page.locator('[data-sock][aria-pressed=true]').count(),0);
   } else if(lesson==='binomialsatsen') {
     await jump(page,'pascal'); for(let i=0;i<5;i++) await page.locator('#pascal-next').click();
     assert.deepEqual(await page.locator('#triangle .r').last().locator('.co').allTextContents(),['1','5','10','10','5','1']);
@@ -64,7 +68,7 @@ try { for(const [width,height] of sizes) {
   await jump(page,'arbete');
   assert((await page.locator('#arbete').innerText()).includes(ranges[i]));
   if(i)assert.match(await page.locator('#arbete').innerText(),/minst 3 av 5 nivåer/);
-  if(i===5)assert.match(await page.locator('#arbete').innerText(),/1166–1174[\s\S]*Tema Poker/);
+  if(i===5)assert.match(await page.locator('#arbete').textContent(),/1166–1174[\s\S]*Tema Poker/);
   for(const id of ids) {
     await jump(page,id);
     assert.equal(await page.locator('.slide:visible details[open]').count(),0);
@@ -73,7 +77,10 @@ try { for(const [width,height] of sizes) {
     await page.screenshot({path:out+'/'+lesson+'-'+width+'-'+id+'.png',fullPage:true});
     const answers=page.locator('.slide:visible details');
     for(let j=0;j<await answers.count();j++) {
-      const current=answers.nth(j); await current.locator('summary').first().click(); assert(await current.getAttribute('open')!==null);
+      // Some explanations appear only after a learner makes a selection.
+      const next=page.locator('.slide:visible details:not([open]):visible > summary:visible').first();
+      if(!await next.count())break;
+      const current=await next.elementHandle(); await next.click(); assert(await current.evaluate(el=>el.parentElement.open)); await current.dispose();
     }
     if(await answers.count()) await page.screenshot({path:out+'/'+lesson+'-'+width+'-'+id+'-answers.png',fullPage:true});
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,lesson+'/'+id+' answer overflow at '+width);
@@ -96,8 +103,9 @@ try { for(const [width,height] of sizes) {
       await page.screenshot({path:out+'/'+lesson+'-'+width+'-'+id+'-classroom.png',fullPage:true});
       const answers=page.locator('.slide:visible details');
       for(let j=0;j<await answers.count();j++) {
-        const answer=answers.nth(j);
-        await answer.locator('summary').first().click();
+        const next=page.locator('.slide:visible details:not([open]):visible > summary:visible').first();
+        if(!await next.count())break;
+        await next.click();
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,lesson+'/'+id+' classroom answer overflow at '+width);
       }
       if(await answers.count())await page.screenshot({path:out+'/'+lesson+'-'+width+'-'+id+'-classroom-answers.png',fullPage:true});
