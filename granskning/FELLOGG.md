@@ -552,3 +552,8 @@ MA5-V3-JAFLA · 2026-12-27 · Ma5 kapitel 1, geometri och binar, v3 mot b5f5bae7
 **FY1-99 / JAF-LOCAL-SYNC-001, PR #636:** GitHub-kontrollen upptäckte att den gemensamma begreppsguiden inte var synkad till de sju genererade Jafla-panelerna. Synkroniserade kopiorna och kontrollerade källdigesterna. Undervisningsinnehåll och uppgiftsbanker är oförändrade. Ny kontroll på nästa revision krävs.
 
 **FY1-99 / FY1-22G7-001, PR #636:** Den äldre fokusregressionen jämförde gammakamerans modell med en äldre version. Versionsbindningen för medicinsk modell har uppdaterats till den granskade rättelsen i 35a72519. Hela den äldre källjämförelsen passerar lokalt. Ingen lektionsändring i denna rättelse.
+
+### MA5-45 · 2026-12-27 · öppen
+Sol, 27f2a5a. Ma5 kapitel 1. Planering 28 och 29 januari delar start, falltabell 1158 har oklart startvillkor och tvasatt har fristående likhet efter 10. Skilj ingångarna, hänvisa till villkor och återuppta hela termen. Kontrollera elevvy och källor före stängning.
+
+MA5-45 · 2026-12-28 · Sol · lokalt verifierat. Villkor och avgränsning före tabellen på falltabell, fem fall och oberoende summa 860 728. Inget krav på bok för beräkningen. Fyra termer vid kontroll av platsval ger ledfråga. Direktlänkar och omstart verifierade i båda motorerna. Separat högerled i tvasatt fick fullständigt vänsterled. Publicerad kontroll återstår.

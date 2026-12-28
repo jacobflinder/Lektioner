@@ -15,7 +15,7 @@
         "repetition"
       ],
       "path": "ma5/kapitel-1/kombinationer/index.html",
-      "blob": "640fcb452a07b2e2ddc73a298389b3562048d99e",
+      "blob": "8ca8153fa748431b0adb54710b043a3476bf101e",
       "anchor": "formel",
       "location": "formel",
       "body": "n är antalet olika objekt att välja bland och k antalet valda. När ordningen saknar betydelse och repetition inte tillåts räknas varje urval exakt en gång. Använd binomialkoefficienten (n över k), n!/(k!(n−k)!) för heltal 0 ≤ k ≤ n. Fastställ ordning och repetition före metodval.",
@@ -17811,6 +17811,413 @@
       "kind": "knowledge",
       "url": "ma5/kapitel-1/multiplikations-och-additionsprincipen/#binar",
       "review": "Ma5 v3 source review; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v45-permutationer-start",
+      "course": "Ma5",
+      "title": "Skilda uppdrag och grupper",
+      "keywords": [
+        "skilda",
+        "uppdrag",
+        "och",
+        "grupper",
+        "permutationer"
+      ],
+      "path": "ma5/kapitel-1/permutationer/index.html",
+      "blob": "ea0f0e3343ae77e3e2160c2571ba6f6f69500115",
+      "anchor": "start",
+      "location": "start",
+      "body": "Skriv först vem som leder och sedan vem som antecknar. AB och BA ger olika uppdrag men samma grupp. Fyra numrerade stolar ger successivt fyra, tre, två och ett val.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/permutationer/#start",
+      "review": "Ma5 v4–5; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v45-permutationer-val",
+      "course": "Ma5",
+      "title": "Namngivna personer på fler platser",
+      "keywords": [
+        "namngivna",
+        "personer",
+        "på",
+        "fler",
+        "platser",
+        "permutationer"
+      ],
+      "path": "ma5/kapitel-1/permutationer/index.html",
+      "blob": "ea0f0e3343ae77e3e2160c2571ba6f6f69500115",
+      "anchor": "val",
+      "location": "val",
+      "body": "Varje elev väljer en ledig stol. Vid tjugofem val av trettiotvå återstår sju stolar. Märkning av dem skulle räkna varje placering sju fakultet gånger. Dividera därför med sju fakultet.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/permutationer/#val",
+      "review": "Ma5 v4–5; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v45-permutationer-mellanled",
+      "course": "Ma5",
+      "title": "Ordna tre av nio",
+      "keywords": [
+        "ordna",
+        "tre",
+        "av",
+        "nio",
+        "permutationer"
+      ],
+      "path": "ma5/kapitel-1/permutationer/index.html",
+      "blob": "ea0f0e3343ae77e3e2160c2571ba6f6f69500115",
+      "anchor": "mellanled",
+      "location": "mellanled",
+      "body": "Nio möjligheter följs av åtta och sju. Skriv nio fakultet som produkten av de tre faktorerna och sex fakultet. Den gemensamma faktorn förkortas bort.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/permutationer/#mellanled",
+      "review": "Ma5 v4–5; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v45-permutationer-noll",
+      "course": "Ma5",
+      "title": "Noll fakultet",
+      "keywords": [
+        "noll",
+        "fakultet",
+        "permutationer"
+      ],
+      "path": "ma5/kapitel-1/permutationer/index.html",
+      "blob": "ea0f0e3343ae77e3e2160c2571ba6f6f69500115",
+      "anchor": "noll",
+      "location": "noll",
+      "body": "När alla platser har fyllts kan det tomma urvalet göras på precis ett sätt. Därför är noll fakultet ett.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/permutationer/#noll",
+      "review": "Ma5 v4–5; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v45-permutationer-abc",
+      "course": "Ma5",
+      "title": "Identiska bokstäver",
+      "keywords": [
+        "identiska",
+        "bokstäver",
+        "permutationer"
+      ],
+      "path": "ma5/kapitel-1/permutationer/index.html",
+      "blob": "ea0f0e3343ae77e3e2160c2571ba6f6f69500115",
+      "anchor": "abc",
+      "location": "abc",
+      "body": "Märk två B och byt dem parvis. Varje synligt ord räknas två gånger. Med två A och tre B kan varje synligt ord märkas på två fakultet gånger tre fakultet sätt.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/permutationer/#abc",
+      "review": "Ma5 v4–5; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v45-kombinationer-poker",
+      "course": "Ma5",
+      "title": "Ordningarna i en hand",
+      "keywords": [
+        "ordningarna",
+        "i",
+        "en",
+        "hand",
+        "kombinationer"
+      ],
+      "path": "ma5/kapitel-1/kombinationer/index.html",
+      "blob": "8ca8153fa748431b0adb54710b043a3476bf101e",
+      "anchor": "poker",
+      "location": "poker",
+      "body": "De fem korten i en bestämd hand kan läggas på fem gånger fyra gånger tre gånger två gånger ett sätt. Rotationer ger bara fem av dessa. Dividera antalet ordnade listor med antalet ordningar inom varje hand.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/kombinationer/#poker",
+      "review": "Ma5 v4–5; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v45-kombinationer-taco",
+      "course": "Ma5",
+      "title": "Komplement vid gruppval",
+      "keywords": [
+        "komplement",
+        "vid",
+        "gruppval",
+        "kombinationer"
+      ],
+      "path": "ma5/kapitel-1/kombinationer/index.html",
+      "blob": "8ca8153fa748431b0adb54710b043a3476bf101e",
+      "anchor": "taco",
+      "location": "taco",
+      "body": "Tre av sju tillbehör bestämmer entydigt de fyra kvarvarande. Varje grupp av fyra återstående anger omvänt exakt vilka tre som valdes. Därför har de båda valen samma antal möjligheter.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/kombinationer/#taco",
+      "review": "Ma5 v4–5; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v45-kombinationer-fest",
+      "course": "Ma5",
+      "title": "Fall och komplement",
+      "keywords": [
+        "fall",
+        "och",
+        "komplement",
+        "kombinationer"
+      ],
+      "path": "ma5/kapitel-1/kombinationer/index.html",
+      "blob": "8ca8153fa748431b0adb54710b043a3476bf101e",
+      "anchor": "fest",
+      "location": "fest",
+      "body": "När två personer inte samtidigt kan delta delas gästlistor upp efter om ingen eller en av dem är med. Varje tillåten lista tillhör exakt ett fall. Alternativt stryks samtliga listor där båda deltar.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/kombinationer/#fest",
+      "review": "Ma5 v4–5; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v45-kombinationer-falltabell",
+      "course": "Ma5",
+      "title": "Villkor i två delar",
+      "keywords": [
+        "villkor",
+        "i",
+        "två",
+        "delar",
+        "kombinationer"
+      ],
+      "path": "ma5/kapitel-1/kombinationer/index.html",
+      "blob": "8ca8153fa748431b0adb54710b043a3476bf101e",
+      "anchor": "falltabell",
+      "location": "falltabell",
+      "body": "Kontrollera både kravet på den första delen och totalsumman. För varje tillåtet värde på den första delen följer ett bestämt antal på den andra. Multiplicera inom varje fall och addera de åtskilda fallen.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/kombinationer/#falltabell",
+      "review": "Ma5 v4–5; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v45-kombinatorik-och-sannolikhetslara-trad",
+      "course": "Ma5",
+      "title": "Vägar och händelser",
+      "keywords": [
+        "vägar",
+        "och",
+        "händelser",
+        "kombinatorik-och-sannolikhetslara"
+      ],
+      "path": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
+      "blob": "1037d75afaf11fa653904a1560c9c968d3d4b659",
+      "anchor": "trad",
+      "location": "trad",
+      "body": "Multiplicera de villkorade sannolikheterna längs en väg. För exakt en krona vid två rättvisa oberoende kast passar krona först eller krona sist. Vägarna är åtskilda och sannolikheterna adderas.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/#trad",
+      "review": "Ma5 v4–5; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v45-kombinatorik-och-sannolikhetslara-strumpor",
+      "course": "Ma5",
+      "title": "Samtidiga urval",
+      "keywords": [
+        "samtidiga",
+        "urval",
+        "kombinatorik-och-sannolikhetslara"
+      ],
+      "path": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
+      "blob": "1037d75afaf11fa653904a1560c9c968d3d4b659",
+      "anchor": "strumpor",
+      "location": "strumpor",
+      "body": "När två strumpor behövs av varje sort kan varje första par kombineras med alla andra par. Dividera produkten av antalen par med antalet lika sannolika grupper av fyra.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/#strumpor",
+      "review": "Ma5 v4–5; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v45-kombinatorik-och-sannolikhetslara-fyrfalt",
+      "course": "Ma5",
+      "title": "Ordning och upprepning",
+      "keywords": [
+        "ordning",
+        "och",
+        "upprepning",
+        "kombinatorik-och-sannolikhetslara"
+      ],
+      "path": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
+      "blob": "1037d75afaf11fa653904a1560c9c968d3d4b659",
+      "anchor": "fyrfalt",
+      "location": "fyrfalt",
+      "body": "Pröva om omkastning ändrar resultatet. Pröva sedan om ett element får förekomma flera gånger. Svaren avgör kolumn respektive rad i tabellen.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/#fyrfalt",
+      "review": "Ma5 v4–5; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v45-kombinatorik-och-sannolikhetslara-glass",
+      "course": "Ma5",
+      "title": "Kulor och skiljetecken",
+      "keywords": [
+        "kulor",
+        "och",
+        "skiljetecken",
+        "kombinatorik-och-sannolikhetslara"
+      ],
+      "path": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
+      "blob": "1037d75afaf11fa653904a1560c9c968d3d4b659",
+      "anchor": "glass",
+      "location": "glass",
+      "body": "Sju smaker behöver sex skiljetecken. Tomma fack är tillåtna. Fyra identiska kulor placeras på fyra av tio platser. Övriga sex platser måste innehålla skiljetecken.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/#glass",
+      "review": "Ma5 v4–5; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v45-kombinatorik-och-sannolikhetslara-poker",
+      "course": "Ma5",
+      "title": "Kåk i en femkortshand",
+      "keywords": [
+        "kåk",
+        "i",
+        "en",
+        "femkortshand",
+        "kombinatorik-och-sannolikhetslara"
+      ],
+      "path": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
+      "blob": "1037d75afaf11fa653904a1560c9c968d3d4b659",
+      "anchor": "poker",
+      "location": "poker",
+      "body": "Välj trissens valör, dess tre färger, en annan valör till paret och två färger till paret. Roller med olika antal kort skiljer grupperna. Alla femkortshänder räknas utan ordning.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/#poker",
+      "review": "Ma5 v4–5; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v45-binomialsatsen-sats",
+      "course": "Ma5",
+      "title": "Val av faktorer i binomialsatsen",
+      "keywords": [
+        "val",
+        "av",
+        "faktorer",
+        "i",
+        "binomialsatsen",
+        "binomialsatsen"
+      ],
+      "path": "ma5/kapitel-1/binomialsatsen/index.html",
+      "blob": "854e4a1f72f7d82c6ad962c544d99276e66cad74",
+      "anchor": "sats",
+      "location": "sats",
+      "body": "För en produkt av n lika parenteser väljer man den andra termen ur k parenteser. Återstående faktorer bidrar med den första termen. Antalet val av positioner är binomialkoefficienten.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/binomialsatsen/#sats",
+      "review": "Ma5 v4–5; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v45-binomialsatsen-pascal",
+      "course": "Ma5",
+      "title": "Pascals triangel",
+      "keywords": [
+        "pascals",
+        "triangel",
+        "binomialsatsen"
+      ],
+      "path": "ma5/kapitel-1/binomialsatsen/index.html",
+      "blob": "854e4a1f72f7d82c6ad962c544d99276e66cad74",
+      "anchor": "pascal",
+      "location": "pascal",
+      "body": "Rad noll har en etta. Inre tal är summan av de två närmaste på föregående rad. Kanttalen är ett eftersom alla eller inga platser väljs.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/binomialsatsen/#pascal",
+      "review": "Ma5 v4–5; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v45-binomialsatsen-formel",
+      "course": "Ma5",
+      "title": "Pascals formel",
+      "keywords": [
+        "pascals",
+        "formel",
+        "binomialsatsen"
+      ],
+      "path": "ma5/kapitel-1/binomialsatsen/index.html",
+      "blob": "854e4a1f72f7d82c6ad962c544d99276e66cad74",
+      "anchor": "formel",
+      "location": "formel",
+      "body": "Dela valen efter om sista parentesen bidrar med andra termen. Om den gör det återstår ett färre val bland övriga parenteser. Om den inte gör det kvarstår samma antal val. Fallen ger tillsammans hela antalet.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/binomialsatsen/#formel",
+      "review": "Ma5 v4–5; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v45-binomialsatsen-tolv",
+      "course": "Ma5",
+      "title": "Negativ faktor i en potens",
+      "keywords": [
+        "negativ",
+        "faktor",
+        "i",
+        "en",
+        "potens",
+        "binomialsatsen"
+      ],
+      "path": "ma5/kapitel-1/binomialsatsen/index.html",
+      "blob": "854e4a1f72f7d82c6ad962c544d99276e66cad74",
+      "anchor": "tolv",
+      "location": "tolv",
+      "body": "Bevara hela den negativa faktorn i varje potens. Jämn exponent ger positivt tecken och udda negativt. Även talfaktorn upphöjs.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/binomialsatsen/#tolv",
+      "review": "Ma5 v4–5; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v45-binomialsatsen-tvasatt",
+      "course": "Ma5",
+      "title": "Tredje termen och k",
+      "keywords": [
+        "tredje",
+        "termen",
+        "och",
+        "k",
+        "binomialsatsen"
+      ],
+      "path": "ma5/kapitel-1/binomialsatsen/index.html",
+      "blob": "854e4a1f72f7d82c6ad962c544d99276e66cad74",
+      "anchor": "tvasatt",
+      "location": "tvasatt",
+      "body": "I första termen väljs den andra faktorn noll gånger. Tredje termen har därför två sådana val. För fem faktorer ger detta tio lika produkter. Multiplicera en enda produkt med antalet placeringar.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/binomialsatsen/#tvasatt",
+      "review": "Ma5 v4–5; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v45-binomialsatsen-lotteri",
+      "course": "Ma5",
+      "title": "Urval av lotter",
+      "keywords": [
+        "urval",
+        "av",
+        "lotter",
+        "binomialsatsen"
+      ],
+      "path": "ma5/kapitel-1/binomialsatsen/index.html",
+      "blob": "854e4a1f72f7d82c6ad962c544d99276e66cad74",
+      "anchor": "lotteri",
+      "location": "lotteri",
+      "body": "Dela efter vinstklass och nitlotter. Räkna delurval med kombinationer och multiplicera de förenliga valen. Dividera med antalet lika sannolika urval av tio lotter utan återläggning.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/binomialsatsen/#lotteri",
+      "review": "Ma5 v4–5; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     }
   ],

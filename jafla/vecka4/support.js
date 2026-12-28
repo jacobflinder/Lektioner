@@ -1480,13 +1480,13 @@ const J15Slides={
       "title": "När ordningen spelar roll",
       "model": "perm",
       "practiceTopic": 0,
-      "focus": "Fråga om en omkastning ger ett nytt utfall. Vid olika placeringar eller roller spelar ordningen roll.",
+      "focus": "Vad betyder första platsen i AB?",
       "protected": false,
       "support": {
         "stages": [
-          "Multiplikationsprincipen och olika platser.",
-          "Fråga om en omkastning ger ett nytt utfall. Vid olika placeringar eller roller spelar ordningen roll.",
-          "Välj ett föremål i taget utan återläggning. Antalet val minskar med ett för varje plats. När alla föremål ordnas fås fakultet."
+          "Vad betyder första platsen i AB?",
+          "Tänk att A leder och B antecknar. Byt roller.",
+          "Olika uppdrag ger olika utfall efter byte. En grupp med samma två deltagare ändras inte vid byte."
         ]
       }
     },
@@ -1525,13 +1525,13 @@ const J15Slides={
       "title": "Beräkna P(9,3)",
       "model": "partial",
       "practiceTopic": 1,
-      "focus": "Skriv ut de relevanta faktorerna innan du använder räknaren. Kontrollera att antalet faktorer motsvarar antalet roller eller platser.",
+      "focus": "Hur många val gör du?",
       "protected": false,
       "support": {
         "stages": [
-          "Fakultet och att ordningen skiljer utfallen åt.",
-          "Skriv ut de relevanta faktorerna innan du använder räknaren. Kontrollera att antalet faktorer motsvarar antalet roller eller platser.",
-          "För k olika roller bland n personer räknas bara de k första valen. Fakultetskvoten förkortar bort de oanvända faktorerna. Här är n antalet olika tillgängliga personer eller föremål och k antalet roller eller platser som används. Båda är heltal; k är minst noll och högst n."
+          "Hur många val gör du?",
+          "Knyt varje faktor till en plats. Vilken faktor hör till den tredje?",
+          "Sex återstår efter de tre valen. De sex kvarvarande kan ordnas på samma antal sätt i varje fall. Därför stryks 6! mot samma faktor i täljaren."
         ]
       }
     },
@@ -1555,13 +1555,13 @@ const J15Slides={
       "title": "Ord med olika och identiska bokstäver",
       "model": "identical",
       "practiceTopic": 3,
-      "focus": "Märk tillfälligt lika bokstäver. Se sedan hur många märkta ord som ger samma synliga ord och dividera bort denna dubbelräkning.",
+      "focus": "Varför delar jag med 3!? Vilka brickor kan byta plats utan att ordet ändras?",
       "protected": false,
       "support": {
         "stages": [
-          "Tillfällig märkning kan skilja lika föremål åt.",
-          "Märk tillfälligt lika bokstäver. Se sedan hur många märkta ord som ger samma synliga ord och dividera bort denna dubbelräkning.",
-          "Räkna först alla märkta ordningar. Dividera sedan med fakulteten för varje grupp identiska föremål, eftersom byten inom gruppen inte syns."
+          "Varför delar jag med 3!? Vilka brickor kan byta plats utan att ordet ändras?",
+          "Märk tre likadana B med olika siffror. Behåll A på samma plats och byt de två sista B.",
+          "Tre märkta B kan ordnas på tre gånger två gånger ett sätt. Varje synligt ord har därför sex märkta varianter. I ABB finns bara två B och där delar du med två fakultet."
         ]
       }
     },
@@ -1647,13 +1647,13 @@ const J15Slides={
       "title": "Från permutation till kombination",
       "model": "comb",
       "practiceTopic": 0,
-      "focus": "Utgå från ordnade val och gruppera dem efter vilka personer eller föremål som ingår. Alla inbördes ordningar inom en grupp ska förkortas bort.",
+      "focus": "Vilka kort är kvar efter att de bytt plats?",
       "protected": false,
       "support": {
         "stages": [
-          "Permutationer räknar ordnade val.",
-          "Utgå från ordnade val och gruppera dem efter vilka personer eller föremål som ingår. Alla inbördes ordningar inom en grupp ska förkortas bort.",
-          "Välj en grupp utan upprepning och utan ordning. Dividera antalet ordnade val med antalet inbördes ordningar i varje vald grupp. Här är n antalet tillgängliga olika föremål och k antalet som väljs. Båda är heltal; k är minst noll och högst n."
+          "Vilka kort är kvar efter att de bytt plats?",
+          "Håll första kortet stilla och byt två andra. Kan en rotation ensam åstadkomma bytet?",
+          "Alla val av första kort, sedan nästa och så vidare ger samma hand. Därför räknas varje hand fem fakultet gånger i en ordnad utdelning."
         ]
       }
     },
@@ -1677,13 +1677,13 @@ const J15Slides={
       "title": "Fredagstaco",
       "model": "comb",
       "practiceTopic": 0,
-      "focus": "En uppsättning tillbehör är ett gruppval när ordningen inte ändrar valet. Kontrollera att ett tillbehör inte kan väljas flera gånger i modellen.",
+      "focus": "Vad finns kvar när du pekat ut dina tre tillbehör?",
       "protected": false,
       "support": {
         "stages": [
-          "Permutationer räknar ordnade val.",
-          "En uppsättning tillbehör är ett gruppval när ordningen inte ändrar valet. Kontrollera att ett tillbehör inte kan väljas flera gånger i modellen.",
-          "Välj en grupp utan upprepning och utan ordning. Dividera antalet ordnade val med antalet inbördes ordningar i varje vald grupp. Här är n antalet tillgängliga olika föremål och k antalet som väljs. Båda är heltal; k är minst noll och högst n."
+          "Vad finns kvar när du pekat ut dina tre tillbehör?",
+          "Välj sallad, tomat och gurka. Finns det två olika sätt att beskriva precis det som ligger kvar?",
+          "Varje urval bestämmer ett enda komplement. Att välja fyra att avstå från ger därför lika många möjligheter som att välja tre att äta."
         ]
       }
     },
@@ -1707,28 +1707,28 @@ const J15Slides={
       "title": "Fest: dela upp i fall",
       "model": "cases",
       "practiceTopic": 2,
-      "focus": "Dela upp i åtskilda fall med tydliga villkor. Ingen tillåten grupp får saknas eller räknas i mer än ett fall.",
+      "focus": "Kan festen hållas utan båda två?",
       "protected": false,
       "support": {
         "stages": [
-          "Additionsprincipen kräver åtskilda fall.",
-          "Dela upp i åtskilda fall med tydliga villkor. Ingen tillåten grupp får saknas eller räknas i mer än ett fall.",
-          "Beskriv tillåtna fall så att varje grupp hör till exakt ett fall. Räkna inom fallen och addera därefter deras antal."
+          "Kan festen hållas utan båda två?",
+          "Prova att bjuda enbart personer bland de tio andra. Hur många måste du välja om en av de två redan är bjuden?",
+          "Dela efter vilka av de två som är med. Varje lista hör till ett enda fall. Addera bara de tillåtna fallen."
         ]
       }
     },
     {
       "index": 6,
-      "title": "Gemensamt stöd: uppgift 1158",
+      "title": "Stöd inför torsdag · 1158",
       "model": "groupchoice",
       "practiceTopic": 3,
-      "focus": "När en grupp ska uppfylla flera urvalskrav räknas delvalen först. Kombinera bara delval som kan ske tillsammans enligt uppgiftens villkor.",
+      "focus": "Vilket krav gäller särskilt för A?",
       "protected": false,
       "support": {
         "stages": [
-          "Kombinationer inom ett gruppval och multiplikationsprincipen mellan val.",
-          "När en grupp ska uppfylla flera urvalskrav räknas delvalen först. Kombinera bara delval som kan ske tillsammans enligt uppgiftens villkor.",
-          "Räkna hur många delval som finns i varje ursprungsgrupp. Multiplicera när varje tillåtet första val kan kombineras med alla aktuella andra val."
+          "Vilket krav gäller särskilt för A?",
+          "Pröva tre rätt på A och sju på B. Vilket av de två kraven missar du?",
+          "Du behöver minst fyra rätt på A och exakt tio totalt. Åtta frågor på A sätter den övre gränsen. För varje antal på A bestäms antalet på B. Multiplicera inom fallen och addera mellan dem."
         ]
       }
     },
@@ -1814,13 +1814,13 @@ const J15Slides={
       "title": "Två slantsinglingar",
       "model": "coins",
       "practiceTopic": 1,
-      "focus": "Följ hela vägar i trädet. Multiplicera längs en väg och addera bara vägar som inte kan inträffa samtidigt.",
+      "focus": "Vad berättar första bokstaven i vägen?",
       "protected": false,
       "support": {
         "stages": [
-          "Oberoende försök och multiplikationsprincipen.",
-          "Följ hela vägar i trädet. Multiplicera längs en väg och addera bara vägar som inte kan inträffa samtidigt.",
-          "Multiplicera längs varje fullständig väg i trädet. Addera sannolikheter för olika fullständiga vägar som uppfyller villkoret."
+          "Vad berättar första bokstaven i vägen?",
+          "Rita KV och VK. När kom kronan i respektive försök?",
+          "Försöken har olika tidpunkter. KV och VK är skilda utfall som båda ger exakt en krona. De kan inte inträffa samtidigt och deras sannolikheter adderas."
         ]
       }
     },
@@ -1829,13 +1829,13 @@ const J15Slides={
       "title": "Två sköna strumpor",
       "model": "sampling",
       "practiceTopic": 2,
-      "focus": "Vid dragning utan återläggning ändras innehållet efter varje drag. Om urval räknas som grupper måste både gynnsamma och möjliga räknas som grupper.",
+      "focus": "Varför gånger i täljaren? Håll ett par sköna stilla. Vad får du välja till det?",
       "protected": false,
       "support": {
         "stages": [
-          "Utan återläggning kan ett föremål inte väljas igen.",
-          "Vid dragning utan återläggning ändras innehållet efter varje drag. Om urval räknas som grupper måste både gynnsamma och möjliga räknas som grupper.",
-          "Bestäm först om du räknar ordnade dragningar eller grupper. Använd samma modell för alla möjliga och alla gynnsamma utfall."
+          "Varför gånger i täljaren? Håll ett par sköna stilla. Vad får du välja till det?",
+          "Med två första par och tre fortsättningar per par kan du rita två rader med tre i varje.",
+          "Varje val av sköna kan kombineras med alla val av obekväma. Varje färdigt urval visar entydigt de två delparen. Ingen extra ordningsfaktor behövs."
         ]
       }
     },
@@ -1859,13 +1859,13 @@ const J15Slides={
       "title": "Jacobs fyrfältstabell",
       "model": "method",
       "practiceTopic": 3,
-      "focus": "Fyrfältstabellen har två oberoende frågor: spelar ordningen roll, och får repetition ske? Bestäm båda innan du väljer formel.",
+      "focus": "Ger ett byte ett nytt utfall?",
       "protected": false,
       "support": {
         "stages": [
-          "Ordning och repetition är två olika egenskaper.",
-          "Fyrfältstabellen har två oberoende frågor: spelar ordningen roll, och får repetition ske? Bestäm båda innan du väljer formel.",
-          "Besvara de två frågorna var för sig. Ordning och repetition ger potens, ordning utan repetition ger permutation, ingetdera ger kombination och repetition utan ordning ger kombination med repetition."
+          "Ger ett byte ett nytt utfall?",
+          "Jämför AB och BA. Pröva sedan AA.",
+          "Det första testet avgör kolumnen och det andra avgör raden. Samma två frågor fungerar för uppdrag, grupper, koder och glass."
         ]
       }
     },

@@ -1,0 +1,58 @@
+.forsok {
+  border-inline-start: .25rem solid #167368;
+  padding: .45rem .8rem;
+  margin-block: .6rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.forsok p {margin: .35em 0}
+.forsok button, .forsok select {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: .45rem;
+  margin: .15rem;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .3em .6em;
+  white-space: normal;
+}
+.forsok button[aria-pressed=true], .slide .valt {
+  background: #12594d;
+  color: white;
+  outline: 2px solid currentColor;
+  font-weight: bold;
+}
+.forsok :focus-visible {outline: 3px dashed #bb5910;outline-offset: 2px}
+.forsok summary {cursor:pointer;font-weight:600}
+.forsok output {display:block;margin:.35rem 0}
+.forsok [hidden] {display:none!important}
+.forsok .svar {border-top:1px solid currentColor;margin-top:.4em}
+.forsok math {max-width:100%; overflow-x:auto}
+#trad .vag {stroke:#ad4214;stroke-width:6;stroke-dasharray:10 4;fill:none}
+#triangle .foralder {outline:3px dashed #ad4214}
+#triangle .mal {outline:3px solid #167368}
+.forsok button[aria-pressed=true]::before {content:"✓ "}
+.slide .valt, .slide .valt math {background:#12594d!important;color:white!important}
+.slide .valt {outline:3px double currentColor;outline-offset:-4px}
+.forsok [data-valj]:hover {text-decoration:underline}
+.forsok .fack {display:flex;flex-wrap:wrap;gap:.45rem}
+.forsok .fack span {border:1px solid currentColor;padding:.35em;border-radius:.35em}
+.forsok [data-valj][aria-pressed=true], .slide [data-taco].valt {
+  background:#12594d!important;
+  color:#fff!important;
+}
+.forsok button:focus-visible {outline:3px dashed #b84216;outline-offset:3px}
+.forsok .fack .valt {border:3px double currentColor}
+#strumpor #sock-faktorer:empty {display:none}
+#fyrfalt td.valt {outline:3px solid #166450;outline-offset:-4px}
+#fyrfalt .forsok [data-valj]:nth-of-type(3) {margin-inline-start:.6em}
+#trad .vag {pointer-events:none}
+#faktor-rad button[aria-pressed=true] {border-block-end:5px solid currentColor}
+#sum-fraga + .forsok input {font-size:1em;color:inherit;background:transparent;border:1px solid currentColor;padding:.25em}
+.forsok [data-valj] {min-height:44px;min-width:44px}
+.forsok .fack span.valt {font-weight:700;text-decoration:underline}
+#falltabell .answer-body {min-width:0}
+#falltabell table {max-width:100%}
+#falltabell td, #falltabell th {text-align:center}

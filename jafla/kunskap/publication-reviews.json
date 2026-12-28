@@ -229,7 +229,7 @@
     },
     "fy1/kapitel-9/medicinska-metoder/index.html": {
       "kind": "content",
-      "sourceDigest": "3f3be8a7d2b9e62b4eb0fa2aa93980e27543dd8ce1b2cf98fd59e0248797500a",
+      "sourceDigest": "d89130b95566498a58dfdc29aeb7351ae36b55044d05aed8377cf56671e33094",
       "note": "2026-12-27. Befintliga kort genomgångna mot elevvyn. Begrepp, stegvis stöd och fördjupning i vecka 4 följer samma metod, figurer och bokuppgifter. Inget nytt AI-godkännande. Se granskning/fy1-v4-v5-20261227.md.\n2026-12-27: Källdigest uppdaterad efter versionsmärkning av Jaflas startfil. Undervisningens innehåll är oförändrat.",
       "cardIds": [
         "fy1-nuclear-ct",
@@ -244,7 +244,7 @@
     },
     "fy2/kapitel-3/avslutning-elektromagnetism/index.html": {
       "kind": "content",
-      "sourceDigest": "b185cd90a947571561c03feab45cf4dd88f803747f7f6666a71d072c427785f1",
+      "sourceDigest": "8808822f7a12fabffdf58663799cc9bdb89d32d0b9e1345e1c52c6b4d964213a",
       "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest. I denna uppdatering tillkommer en Jafla-bild till effektivvärdet: topp ≈325 V, U_eff≈230 V samt likspänningens likvärdiga medeleffekt. Lektionssidan och klassrummets uppgiftsinnehåll ändras inte. Figuren har renderats och kontrollerats i Chromium.\n2026-12-23: Jaflas live-ruttmappning är kontrollerad för den här lektionen; den väljer befintlig panel och ändrar inte lektionens matematik, exempel eller facit.\n2026-12-24: Källdigest omräknad efter additiv registrering av andra lektioner i startaren. Denna lektionsmaterial och befintliga Jafla-stöd är oförändrade.\n2026-12-27: Källdigest uppdaterad efter versionsmärkning av Jaflas startfil. Undervisningens innehåll är oförändrat.",
       "cardIds": [
         "fy2-ac",
@@ -304,24 +304,43 @@
       "coverage": "granskning/ma3c-vt27/vecka-04-05/cosinussatsen.md"
     },
     "ma5/kapitel-1/permutationer/index.html": {
-      "kind": "technical-only",
-      "sourceDigest": "7e8d4cac6b6ac39e7eb4ff9f86f8714a76f59b51befb4b2d0343b592dbc44c90",
-      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
-      "cardIds": []
+      "kind": "content",
+      "sourceDigest": "a483db026d8210db2cb3effd3c8eaae2775d7a572caef79105a8c00add986d08",
+      "note": "Befintlig metod och övningar granskade tillsammans med de nya elevvalen. Se granskning/ma5-v45.md. Inga nya AI-beslut.",
+      "cardIds": [
+        "ma5-v45-permutationer-abc",
+        "ma5-v45-permutationer-mellanled",
+        "ma5-v45-permutationer-noll",
+        "ma5-v45-permutationer-start",
+        "ma5-v45-permutationer-val"
+      ],
+      "coverage": "granskning/ma5-v45.md. Kontroll per lektionsankare för permutationer: start, val, mellanled, noll, abc. Skyddad avslutning och bokfacit utanför korten."
     },
     "ma5/kapitel-1/kombinationer/index.html": {
-      "kind": "technical-only",
-      "sourceDigest": "e2274df01c20f7f8a7157c4e3233e39c0a53c087e460562dac6170d7bff9004c",
-      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "kind": "content",
+      "sourceDigest": "c326b0d5e82c8841efa6f25115086c1058334b07ae96e89a08a2418dc0336b91",
+      "note": "Befintlig metod och övningar granskade tillsammans med de nya elevvalen. Se granskning/ma5-v45.md. Inga nya AI-beslut.",
       "cardIds": [
-        "choose"
-      ]
+        "choose",
+        "ma5-v45-kombinationer-falltabell",
+        "ma5-v45-kombinationer-fest",
+        "ma5-v45-kombinationer-poker",
+        "ma5-v45-kombinationer-taco"
+      ],
+      "coverage": "granskning/ma5-v45.md. Kontroll per lektionsankare för kombinationer: poker, taco, fest, falltabell. Skyddad avslutning och bokfacit utanför korten."
     },
     "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html": {
-      "kind": "technical-only",
-      "sourceDigest": "1fa94410b0e394d08de10a51af39cdcd66262f83a7b4b06396013cf5fa4f25d6",
-      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
-      "cardIds": []
+      "kind": "content",
+      "sourceDigest": "0e3b145f80c9742f6cc80426d0c7ae1e96441855a35a57d33ace1c4d6da07eb7",
+      "note": "Befintlig metod och övningar granskade tillsammans med de nya elevvalen. Se granskning/ma5-v45.md. Inga nya AI-beslut.",
+      "cardIds": [
+        "ma5-v45-kombinatorik-och-sannolikhetslara-fyrfalt",
+        "ma5-v45-kombinatorik-och-sannolikhetslara-glass",
+        "ma5-v45-kombinatorik-och-sannolikhetslara-poker",
+        "ma5-v45-kombinatorik-och-sannolikhetslara-strumpor",
+        "ma5-v45-kombinatorik-och-sannolikhetslara-trad"
+      ],
+      "coverage": "granskning/ma5-v45.md. Kontroll per lektionsankare för kombinatorik-och-sannolikhetslara: trad, strumpor, fyrfalt, glass, poker. Skyddad avslutning och bokfacit utanför korten."
     },
     "fy2/kapitel-2/hookes-lag/index.html": {
       "kind": "content",
@@ -1964,6 +1983,20 @@
         "ma3c-trig-tillampningar-och-problemlosning-sine-method"
       ],
       "coverage": "granskning/ma3c-vt27/vecka-04-05/tillampningar-och-problemlosning.md"
+    },
+    "ma5/kapitel-1/binomialsatsen/index.html": {
+      "kind": "content",
+      "sourceDigest": "f80ef3098255d55f5d4f9da63ae5017846d40e3b6c17bbfd1d7d28d0b752e425",
+      "note": "Befintlig metod och övningar granskade tillsammans med de nya elevvalen. Se granskning/ma5-v45.md. Inga nya AI-beslut.",
+      "cardIds": [
+        "ma5-v45-binomialsatsen-formel",
+        "ma5-v45-binomialsatsen-lotteri",
+        "ma5-v45-binomialsatsen-pascal",
+        "ma5-v45-binomialsatsen-sats",
+        "ma5-v45-binomialsatsen-tolv",
+        "ma5-v45-binomialsatsen-tvasatt"
+      ],
+      "coverage": "granskning/ma5-v45.md. Kontroll per lektionsankare för binomialsatsen: sats, pascal, formel, tolv, tvasatt, lotteri. Skyddad avslutning och bokfacit utanför korten."
     }
   },
   "shared": {
@@ -2354,12 +2387,12 @@
     },
     "jafla/vecka4/launcher.js": {
       "kind": "content",
-      "sourceDigest": "0b5d4f65000f565627f51dab1f890ca19528a7860133df0fa1ca7e6d88e0f349",
+      "sourceDigest": "b000f560df74b950cc0301c15d9a4fc8d935b8f1d5ce2fddd7e09f8f42f67f6d",
       "affectedLessons": [
         "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
         "fy1/kapitel-9/medicinska-metoder/index.html"
       ],
-      "note": "På effektivvärdets bild visas nu toppvärdet ≈325 V, U_eff=Û/√2≈230 V samt likspänning 230 V med samma genomsnittliga effekt i samma resistor. Datafigur skickas när källbilden saknar synligt grafiskt objekt.\n2026-12-23: Aktuella live-ID-rutter är versionsbundna till respektive lektionsadress. Ändringen väljer befintliga Jafla-moduler och ändrar inte lektionernas begrepp, beräkningar, frågor eller facit.\n2026-12-24: Den gemensamma startaren har fått åtta additiva, fullständiga lektionsvägar. Befintliga kopplingar, källkontroll och elevinnehåll är oförändrade.\n2026-12-24: Två befintliga interaktiva verkstäder utan bilder i lektionsnavigeringen har fått en gemensam Jafla-koppling till deras synliga huvudvy och flik. Snabbkoll markeras som skyddad.\n2026-12-27: Versionskontrollen för sinussatsen, två fall och cosinussatsen omfattar respektive nya pedagogikfil. Övriga rutter är oförändrade. 2026-12-27. Fy1 9.8 och 9.9 kontrollerade tillsammans med huvudgrenens versionsbundna rutter.\n2026-12-27: Versionsmärkt startfil för medicinska metoder. Båda laddningstaggarna normaliseras vid oförändrad strikt källkontroll."
+      "note": "På effektivvärdets bild visas nu toppvärdet ≈325 V, U_eff=Û/√2≈230 V samt likspänning 230 V med samma genomsnittliga effekt i samma resistor. Datafigur skickas när källbilden saknar synligt grafiskt objekt.\n2026-12-23: Aktuella live-ID-rutter är versionsbundna till respektive lektionsadress. Ändringen väljer befintliga Jafla-moduler och ändrar inte lektionernas begrepp, beräkningar, frågor eller facit.\n2026-12-24: Den gemensamma startaren har fått åtta additiva, fullständiga lektionsvägar. Befintliga kopplingar, källkontroll och elevinnehåll är oförändrade.\n2026-12-24: Två befintliga interaktiva verkstäder utan bilder i lektionsnavigeringen har fått en gemensam Jafla-koppling till deras synliga huvudvy och flik. Snabbkoll markeras som skyddad.\n2026-12-27: Versionskontrollen för sinussatsen, två fall och cosinussatsen omfattar respektive nya pedagogikfil. Övriga rutter är oförändrade. 2026-12-27. Fy1 9.8 och 9.9 kontrollerade tillsammans med huvudgrenens versionsbundna rutter.\n2026-12-27: Versionsmärkt startfil för medicinska metoder. Båda laddningstaggarna normaliseras vid oförändrad strikt källkontroll.\nMa5 v45: enbart versionsbindningar för tre Ma5-filer och deras lokala resurser uppdaterade. Övriga poster och exekverbar logik jämförda med 27f2a5a. De två befintliga innehållsberoendena behålls och får aktuell kontrollsumma. Se granskning/ma5-v45.md."
     },
     "jafla/vecka4/panel.css": {
       "kind": "technical-only",
@@ -3038,6 +3071,28 @@
       "kind": "technical-only",
       "sourceDigest": "b3520fb1cae370a9dc815f7e241b5ca40b5f0101c9b1d3e185bd4d89d588f562",
       "note": "Tekniskt regressionstest av fokusreglage, stegvis visning, tangentbordsnavigering och Jaflas stängning. Testfilen påverkar inte undervisningsinnehållet."
+    },
+    "ma5/kapitel-1/utfall.css": {
+      "kind": "content",
+      "sourceDigest": "7159c6357ae3fdb68f03977865e89166fe6ab7c1da82ede02380ed583b28b513",
+      "affectedLessons": [
+        "ma5/kapitel-1/permutationer/index.html",
+        "ma5/kapitel-1/kombinationer/index.html",
+        "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
+        "ma5/kapitel-1/binomialsatsen/index.html"
+      ],
+      "note": "Ma5 v4–5. Val, förutsägelser, återställning och markering vid aktuell modell. Endast de fyra angivna lektionerna laddar resursen. Se granskning/ma5-v45.md."
+    },
+    "ma5/kapitel-1/utfall.js": {
+      "kind": "content",
+      "sourceDigest": "e1ac11d00e9bb545a2bcaa8ccbded58d35048f34e3f0c78ca0829a8ef52c96f3",
+      "affectedLessons": [
+        "ma5/kapitel-1/permutationer/index.html",
+        "ma5/kapitel-1/kombinationer/index.html",
+        "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
+        "ma5/kapitel-1/binomialsatsen/index.html"
+      ],
+      "note": "Ma5 v4–5. Val, förutsägelser, återställning och markering vid aktuell modell. Endast de fyra angivna lektionerna laddar resursen. Se granskning/ma5-v45.md."
     }
   },
   "exclusions": {
