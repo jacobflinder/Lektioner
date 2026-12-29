@@ -572,3 +572,52 @@ MA5-45 · 2026-12-28 · Sol · lokalt verifierat. Villkor och avgränsning före
 - Belägg: [Ma5-pilottestet](https://github.com/jacobflinder/Lektioner/actions/runs/52271505218) försökte klicka på dolt stöd. Äldre kontrolltext för strumpor och dagstyrt uppgiftsstöd stämde också dåligt med aktuell visning.
 - Konsekvens och åtgärd: Ett fungerande elevstöd gav ett falskt testfel. Testet öppnar synliga sammanfattningar, kontrollerar båda dagarnas uppgiftsstöd och använder aktuell strumpåterkoppling. Versionsbindningen uppdaterades. Pilottestet körs även vid relevanta PR-ändringar. Lektioner och Jafla-innehåll är oförändrade.
 - Status: Verifierad och stängd. [PR #639](https://github.com/jacobflinder/Lektioner/pull/639), merge 7289b55bc56e622769f9bb9e1965b595199ba4a4. Fullständigt pilottest och publiceringskontroll gröna i PR och efter merge. [Pages](https://jacobflinder.github.io/Lektioner/ma5/) lyckades för samma commit. Den breda webbkontrollen fick först HTTP 429 och ett webbläsaravbrott på andra kurser. Senaste körningen passerade.
+
+
+### FY2-V45-SOL-01 · Växelström
+
+- 2026-12-28, bas fba4006f810f0d762603c929c3b4d96f8f5c4802. P2: flödesgraf saknade tangent/punkt, värmejämförelse behövde föregå kvoten, modellering saknade egen graf och slutkontroll saknade generatorfråga.
+- Rättat i arbetsgren. Kontroll av syntax passerad; browser och extern demo återstår. Ej stängd. Se granskning/fy2-v4-v5/01-vaxelstrom.md.
+
+
+### FY2-V45-SOL-02 · EM-vågor
+
+- 2026-12-28, P2: samtidiga representationer och utebliven stegvis Huygensfront. Rättat i arbetsgren. Katalogtest i föregående revision upptäckte föråldrad backfill-bindning för AC; uppdaterad här. CI-omprov och visuell granskning kvar. Ej stängd.
+
+
+### FY2-V45-SOL-03 · Interferens
+
+- 2026-12-28, P2: FY2-004-001 – arbetsrättelse neutral rubrik och färgfråga; samma 66 cm, 136 cm, 2 µm och lösning. Skärmstatus skiljs i tre fall; halvbredden dold före eget försök. Slutkontroll utökad med befintliga värden och L=200 cm. Syntaxkontroll passerad; verifiering mot original och bildtest kvar, FY2-004-001 inte stängd.
+
+
+### FY2-V45-SOL-04 · Diffraktion
+
+- 2026-12-28 P2: valfritt digitalt mätstöd saknades; jämförelse mellan gitter och hårstrå behövde göras explicit. Tre tomma inmatningsfält med validering och omräkning, utan lagring. Tidigare test som krävde noll digitala mätfält har ersatts enligt nya arbetsordern av kontroll av tre tomma värden och negativt/tomt fall, inga fasta historiska elevdata. Syntax passerad; browser och originalgranskning kvar.
+
+- Omprov FY2-V45-SOL-02: projektorbild 3 i [CI](https://github.com/jacobflinder/Lektioner/actions/runs/52285909643) var strax över 1080 px. Faktisk skärmbild granskad, kortare elevfråga och kompakt projektorlayout. Omprov kvar. AC: nya numeriska etiketter i MathML.
+
+- Omprov FY2-V45-SOL-03/04: äldre Del22F3/F4/F5 jämförde byte för byte med tidigare undervisningsrevisioner. Ursprungliga referenser och reparationer behålls; ny exakt arbetsreferens 853e42edbcb4a3836c324d4eebafbd58ba04a373 anges separat för jämförelsen av fokus och geometri. Interferensens nya JS kopieras till jämförelseinstansen, övriga beroenden fortsatt låsta. Jafla isoleras i fokusprovet, provas i egna kontroller. Detta är inte en lärarattest. Omprov kvar.
+
+### Fy2 v4–v5, Sol – återtest 2026-12-28
+
+- EM: höjdspill vid full återkoppling på bild 10 (projektor). Utmaningen flyttad till självständigt arbete, överflödig upprepning borttagen där samma fysik behandlas på bild 4. Återtest krävs.
+- Interferens: WebKit 390 visade lång MathML-rad utanför kortet. Samma beräkningskedja uppdelad i tre rader. Återtest krävs.
+- Växelström: tillgänglig grafetikett för effektivvärdet synkroniserad med Jafla. Återtest krävs.
+- Diffraktion: historiskt fokustest mötte tidigare, orelaterad fotoelektrisk avrundningsändring i delad modellfil. Jämförelse knuten till exakt förgreningskälla fba4006; sidornas och övriga beroendens jämförelser bevaras. Återtest krävs.
+- Jafla: neutraliserade färgledtråd, skiljde mellan ordning som saknas och som ligger utanför skärmen, separerade övningstal från slutkontroll samt förtydligade hårstråets mätgeometri. Återtest krävs.
+
+Ingen merge eller lärarattest. Kvar: full visuell genomgång och originalfilm/bokkontroll enligt uppdragsdokumentet.
+
+- Interferens, CI 371dd28: projektorn blev 1096 px på bild 4. Artefakt 18050590019 visar Jaflas felbanner vid `file://` eftersom källkontrollen kräver HTTP. Alla tre manifesthashar matchar GitHub exakt. Browser-QA körs nu mot den redan startade HTTP-servern och kräver aktiv Jafla-knapp innan skärmbilder; höjdgränsen 1080 kvar. Omprov krävs. EM-vågornas fyra Chromium-vyer och diffraktionsbrowser passerade på 371dd28.
+
+### Fy2 v4–v5, omtest 2026-12-29
+
+- 15 av 17 arbetsflöden passerade på 70ec272 (däribland alla tre fulla fokusmatriserna, diffraktionsbrowser, Jafla vecka 4, härledningar). Interferensens bild 10 med alla svar öppna blev 1126 px i 1920×1080 (artefakt 18050107530). Jafla aktiv, ingen felbanner. Minskat tomrum, ej textstorlek; samma led. CSS jämförs mot explicit arbetsrevision också i fokusregressionen.
+- Jafla publication sync krävde påverkanspost för QA-filen; teknisk post med exakt checksumma tillagd. Ingen ändring av skydd eller publiceringsgrind.
+- Jacob 2026-12-29: tidigare originalkontroll vid skapande får användas om original inte återfinns. Saknade originalfiler är därför inte själva en ny blockerare; nya innehållsändringar granskas fortfarande mot befintlig metod och källkarta. Ingen ny fysisk demoattest.
+
+- AC: vid stora öppna svar på bild 3, 5 och 6 låg sticky navigationsfält över innehåll i skärmbilder 18051157014 och 18050597374. Bytt till normalt dokumentflöde; bred projektor får mer arbetsyta, steg i bild 6 ordnas tvåkolumnigt i bibehållen läsordning. Inget fysikändrat. Omprov på ny arbetsrevision.
+- Diffraktion: tidigare browserartefakt 18050191971 visade förväntad Jafla-felbanner vid file://. QA över HTTP kräver nu aktiv Jafla och sparar båda mätfallen, utan att försvaga gamla kontroller.
+
+- Interferens: omprov ca6250d PASS, artefakt 18096707071, 1920×1080 med alla svar och Jafla aktiv. Lässtöd oförändrat.
+- Diffraktion: omprov 2b81289 PASS med aktiv Jafla, men artefakt 18096173739 visade för högt utvikt mätstöd. Layout omgjord till modell och beräkning bredvid varandra på projektor, mobilheader får brytas utan att täcka innehåll. Explicit omvandling från nm till m, samt m till µm; fem matematikled, samma beräkningsmetod, ingen avrundning i mellanberäkning. Regression kräver korrekt höjd och MathML. Omprov på ny arbetsrevision.

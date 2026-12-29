@@ -3,6 +3,8 @@
     "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
     "model": "avslutning-elektromagnetism",
     "mode": "fy2-kap3-ac",
-    "slides": 10
+    "slides": 10,
+    "reviewedWorkingSource": "2b812890bb28a579e96e3887a4ee0d773aa0d77f",
+    "reviewProtocol": "granskning/fy2-v4-v5/"
   }
 ]

@@ -200,11 +200,11 @@
   "live-fy2-interferens": [
     {
       "path": "fy2/kapitel-4/interferens-spalt-gitter/index.html",
-      "sha256": "fe4958d6563745700adf51972f36d5657c04bfc09b0914690e6bbc694252e89e"
+      "sha256": "e2c9c8c505445a9b98df767946c53a99a1639c4674e4e96d2b0d28a7d2e7396e"
     },
     {
       "path": "fy2/kapitel-4/interferens-spalt-gitter/lesson.js",
-      "sha256": "d562cfb7838687195fbff3313f9359b970a7c20878d31c529eee491713dcf125"
+      "sha256": "cdbaac070fc7a245df45e3720d064ceeb0d7471bbb04f2939c41cbaf4a747637"
     },
     {
       "path": "gemensamt/fokuslage.js",
@@ -214,7 +214,7 @@
   "live-fy2-diffraktion": [
     {
       "path": "fy2/kapitel-4/diffraktion/index.html",
-      "sha256": "02d5937e46fa6f35ca5a0548b555fd65d7c7c3cc144c9816fa1885a81aafb30b"
+      "sha256": "da90ae1fa41d87886509c8a81ebec8239a46da4ff63ca2276b0a225ae20aabab"
     },
     {
       "path": "gemensamt/fokuslage.js",

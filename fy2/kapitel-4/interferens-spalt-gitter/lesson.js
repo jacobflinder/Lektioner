@@ -51,13 +51,17 @@
  }
 
  function initReveals() {
+  const hint=document.getElementById('halfAnswer');
+  const updateHalf=()=>{const show=hint.open||!hint.closest('section').querySelector('.answer').hidden;for(const id of ['halfMark','halfValue'])document.getElementById(id).setAttribute('visibility',show?'visible':'hidden')};
+  hint.addEventListener('toggle',updateHalf);
+
   document.querySelectorAll('button.reveal').forEach(button => {
    const answer = button.nextElementSibling;
    if (!answer || !answer.classList.contains('answer')) throw new Error('Facit saknar rätt placering');
    button.addEventListener('click', () => {
     answer.hidden = !answer.hidden;
     button.setAttribute('aria-expanded', String(!answer.hidden));
-    button.textContent = answer.hidden ? button.dataset.closedText : 'Dölj återkoppling';
+    button.textContent = answer.hidden ? button.dataset.closedText : 'Dölj återkoppling';updateHalf();
    });
    button.dataset.closedText = button.textContent;
   });
@@ -83,26 +87,27 @@
   g.replaceChildren();
   let rayPath = '';
   const shown = [];
-  const missing = [];
+  const impossible = [], parallel = [], outside = [];
   for (let k = 0; k <= 2; k++) {
    const ratio = k * wavelength / dNm;
-   if (ratio >= 1) { missing.push(k); continue; }
+   if (ratio > 1+1e-12) { impossible.push(k); continue; }
+   if (Math.abs(ratio-1)<=1e-12) { parallel.push(k); continue; }
    const angle = Math.asin(ratio);
    const xCm = 200 * Math.tan(angle);
-   if (xCm > 300) { missing.push(k); continue; }
+   if (xCm > 300) { outside.push(k); continue; }
    shown.push(k);
    for (const sign of k === 0 ? [1] : [-1, 1]) {
     const y = 167 - sign * xCm * .45;
     rayPath += 'M 62 167 L 515 ' + y.toFixed(2) + ' ';
     g.appendChild(svgNode('circle', {cx:515,cy:y.toFixed(2),r:k===0?8:7,fill:k===0?'#e1ba45':color}));
-    const label=svgNode('foreignObject',{x:449,y:y-24,width:65,height:26});label.innerHTML=`<div xmlns="http://www.w3.org/1999/xhtml" style="color:${color};font:16px system-ui"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi><mo>=</mo>${sign<0?'<mo>−</mo>':'<mo>+</mo>'}<mn>${k}</mn></mrow></math></div>`;g.appendChild(label);
+    const label=svgNode('foreignObject',{x:449,y:y-24,width:65,height:26});label.innerHTML=`<div xmlns="http://www.w3.org/1999/xhtml" style="color:${color};font:16px system-ui"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi><mo>=</mo>${k===0?'':sign<0?'<mo>−</mo>':'<mo>+</mo>'}<mn>${k}</mn></mrow></math></div>`;g.appendChild(label);
    }
   }
   rays.setAttribute('d', rayPath);
   const max1 = Math.asin(wavelength / dNm);
   const x1 = 200 * Math.tan(max1);
   document.getElementById('simStatus').innerHTML =
-   `Första ordningen: <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>α</mi><mn>1</mn></msub><mo>=</mo><mn>${fmt(max1 * 180/Math.PI)}</mn><mo>°</mo></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>${fmt(x1)}</mn><mspace width="0.22em"/><mi mathvariant="normal">cm</mi></mrow></math>. ` + (missing.length ? 'En del högre maxima finns inte eller ligger utanför den ritade skärmen.' : 'Maxima av ordning 0–2 ligger inom skissen.');
+   `Första ordningen: <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>α</mi><mn>1</mn></msub><mo>=</mo><mn>${fmt(max1 * 180/Math.PI)}</mn><mo>°</mo></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>${fmt(x1)}</mn><mspace width="0.22em"/><mi mathvariant="normal">cm</mi></mrow></math>. ` + ([impossible.length?'Ingen real vinkel för ordning '+impossible.join(', ')+'.':'',parallel.length?'Riktningen är parallell med skärmen för ordning '+parallel.join(', ')+'.':'',outside.length?'Utanför ritad skärmyta: ordning '+outside.join(', ')+'.':''].filter(Boolean).join(' ') || 'Maxima av ordning 0–2 ligger inom skissen.');
  }
 
  function setColor(n) {
@@ -129,6 +134,7 @@
    b.setAttribute('aria-expanded','false');
    b.textContent=b.dataset.closedText;
   });
+  document.getElementById('halfHint').open=false;document.getElementById('halfAnswer').open=false;for(const id of ['halfMark','halfValue'])document.getElementById(id).setAttribute('visibility','hidden');
   document.getElementById('density').value='600';
   setColor(650);
   document.getElementById('simFigure').hidden = true;

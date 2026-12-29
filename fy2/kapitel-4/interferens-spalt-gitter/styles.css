@@ -93,6 +93,13 @@ footer{justify-content:space-between}
  .tasks .panel{padding:12px}
  .chain{gap:0}
 }
+/* Slutkontrollen ska även med alla svar öppna rymmas på en 16:9-projektor. Behåll lässtorleken och samtliga led. */
+@media(min-width:1050px){
+ section.slide[data-title="Vad kan du nu?"]{padding-block:16px}
+ section.slide[data-title="Vad kan du nu?"] .tasks{margin-block:8px;padding-left:1.55em}
+ section.slide[data-title="Vad kan du nu?"] .tasks .panel{padding-block:9px}
+ section.slide[data-title="Vad kan du nu?"] .tasks .formula{line-height:1.3}
+}
 @media(max-width:850px){
  .two,.tasks{grid-template-columns:1fr}
  .wide{grid-column:auto}
