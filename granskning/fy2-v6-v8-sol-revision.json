@@ -2,25 +2,50 @@
   "base": "81b943a7038be7f71128ff38e38127c77f9a902e",
   "files": {
     "fy2/kapitel-4/cd-laboration/index.html": {
-      "sha256": "e32825c330432f35b53022f6217421eb097efdd239c63619f0a5e5e51e8a083e",
+      "sha256": "89526a4d1ae513426407fe82ee059298d7a270169d3b9ed7426af9ccfd24e7e6",
       "math": 54,
       "reveals": 1
     },
     "fy2/kapitel-4/brytningslagen/index.html": {
-      "sha256": "50508fa5e224b8e94756c1c7d8faa7324dae6d1bad34b5656527e571068f1d60",
+      "sha256": "6faf2b7dcb297f61bc44fb14331ccfd5cb78e817d552ef480520f71b256988a1",
       "math": 50,
       "reveals": 7
     },
     "fy2/kapitel-4/raknestuga-v7-v8/index.html": {
-      "sha256": "f5337c1a116d26fa1e5cbeb595ba698d65a0fb023fae9a266f9aaad42db46ef2",
+      "sha256": "02e29483fcfebddf87f045cc6f3a4b4c9f44cd1188fd4dcc5c8c1be78e9ea585",
       "math": 1,
       "reveals": 0
     },
     "fy2/kapitel-4/andra-chansen-em-vagor/index.html": {
-      "sha256": "4c0e0d4f953b22bcfc52b11af7c5d32942f239424050e891f579fef9f7603894",
+      "sha256": "5205a192cea6605ef12659a9966f821fe6319c339f662728e4b1f5314185df30",
       "math": 0,
       "reveals": 0
     }
   },
-  "plan_sha256": "91c83291a0fa5aeea879c239350549ec3e4c59f7bdb80ad43a1b868951ce44c7"
+  "plan_sha256": "91c83291a0fa5aeea879c239350549ec3e4c59f7bdb80ad43a1b868951ce44c7",
+  "luna": {
+    "note": "Tidigare Sol-hashar bevarade här. Aktiva hashvärden omfattar Lunas rättningar.",
+    "solFiles": {
+      "fy2/kapitel-4/cd-laboration/index.html": {
+        "sha256": "e32825c330432f35b53022f6217421eb097efdd239c63619f0a5e5e51e8a083e",
+        "math": 54,
+        "reveals": 1
+      },
+      "fy2/kapitel-4/brytningslagen/index.html": {
+        "sha256": "50508fa5e224b8e94756c1c7d8faa7324dae6d1bad34b5656527e571068f1d60",
+        "math": 50,
+        "reveals": 7
+      },
+      "fy2/kapitel-4/raknestuga-v7-v8/index.html": {
+        "sha256": "f5337c1a116d26fa1e5cbeb595ba698d65a0fb023fae9a266f9aaad42db46ef2",
+        "math": 1,
+        "reveals": 0
+      },
+      "fy2/kapitel-4/andra-chansen-em-vagor/index.html": {
+        "sha256": "4c0e0d4f953b22bcfc52b11af7c5d32942f239424050e891f579fef9f7603894",
+        "math": 0,
+        "reveals": 0
+      }
+    }
+  }
 }

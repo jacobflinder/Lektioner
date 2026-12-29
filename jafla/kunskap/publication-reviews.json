@@ -1966,11 +1966,11 @@
     },
     "fy2/kapitel-4/raknestuga-v7-v8/index.html": {
       "kind": "content",
-      "sourceDigest": "25060a0df3fb1fc3b2f5574a52f0de92da35fae28721fedeae0aa12bde99a2fa",
+      "sourceDigest": "ed4a20985f339cee211b80515f748e7f5c5c7856b35c6219994b3c3e043678a9",
       "cardIds": [
         "fy2-optics-review"
       ],
-      "note": "Riktad K05-ändring: lade till en klickbar återblick om brytningslagen i starten. Kontrollerade kopplingen till tidigare lektion, stängd startvy och MathML-formeln; uppgiftsinnehåll och befintlig granskning är oförändrade. 2026-12-29: Sol har granskat ändrade webbtexter och befintliga källkort mot tidigare källkarta, uppdaterat sakvillkor och källversion. Ingen ny original-, bok- eller AI-attest. Lunas oberoende granskning och publicering kvarstår.",
+      "note": "Riktad K05-ändring: lade till en klickbar återblick om brytningslagen i starten. Kontrollerade kopplingen till tidigare lektion, stängd startvy och MathML-formeln; uppgiftsinnehåll och befintlig granskning är oförändrade. 2026-12-29: Sol har granskat ändrade webbtexter och befintliga källkort mot tidigare källkarta, uppdaterat sakvillkor och källversion. Ingen ny original-, bok- eller AI-attest. Lunas oberoende granskning och publicering kvarstår. Luna har granskat och förtydligat de ändrade webbtexterna och källbindningen.",
       "coverage": "K05-tillägget återknyter till brytningslagen: vinklar mäts från normalen och Snells lag visas som MathML. Den befintliga verkstadsuppgiften om vågor, gitter, diffraktion och brytning finns kvar; detta är en riktad kontroll av tillägget, inte en ny fullständig K01–K26- eller originalgranskning. Återblick, fyra läxområden, identifiera samband och träna på egna lösningar, utan bedömningsfacit."
     },
     "mato1c/kapitel-4/tillampningar-och-problemlosning/index.html": {
@@ -2024,26 +2024,26 @@
     },
     "fy2/kapitel-4/cd-laboration/index.html": {
       "kind": "content",
-      "sourceDigest": "5bfbaa23427f98231d4bae75b63e51aceb5e5511fea1a3f8fd71d1a3ecc9172d",
+      "sourceDigest": "5f3d34eaeac7fdd7ddf18965a5d24cee9fc88f21661d8e311abe94e8e966c6b3",
       "cardIds": [
         "fy2-cd-depth",
         "fy2-cd-length",
         "fy2-cd-measure",
         "fy2-cd-report"
       ],
-      "note": " 2026-12-29: Sol har granskat ändrade webbtexter och befintliga källkort mot tidigare källkarta, uppdaterat sakvillkor och källversion. Ingen ny original-, bok- eller AI-attest. Lunas oberoende granskning och publicering kvarstår.",
+      "note": " 2026-12-29: Sol har granskat ändrade webbtexter och befintliga källkort mot tidigare källkarta, uppdaterat sakvillkor och källversion. Ingen ny original-, bok- eller AI-attest. Lunas oberoende granskning och publicering kvarstår. Luna har granskat och förtydligat de ändrade webbtexterna och källbindningen.",
       "coverage": " Bild 1–4 gemensam geometri och gitter, bild 5 spårdjup, bild 6 spirallängd och jämförelse, bild 7 rapport."
     },
     "fy2/kapitel-4/brytningslagen/index.html": {
       "kind": "content",
-      "sourceDigest": "d3559bdbdce64dd57430c703fea22a225225812d30689170553a4fc0361799be",
+      "sourceDigest": "3ae72f3713a9b1592f80d87e7c0ef852755659ce684cefe384f94526ba6947c5",
       "cardIds": [
         "fy2-refraction",
         "fy2-refraction-book",
         "fy2-snell-proof",
         "fy2-total-reflection"
       ],
-      "note": " 2026-12-29: Sol har granskat ändrade webbtexter och befintliga källkort mot tidigare källkarta, uppdaterat sakvillkor och källversion. Ingen ny original-, bok- eller AI-attest. Lunas oberoende granskning och publicering kvarstår.",
+      "note": " 2026-12-29: Sol har granskat ändrade webbtexter och befintliga källkort mot tidigare källkarta, uppdaterat sakvillkor och källversion. Ingen ny original-, bok- eller AI-attest. Lunas oberoende granskning och publicering kvarstår. Luna har granskat och förtydligat de ändrade webbtexterna och källbindningen.",
       "coverage": " Bild 1–7 normal och vågsamband, bild 8 Snells lag och härledning, bild 9–10 strålgång och gränsvinkel, bild 11–12 bokarbete och slutkontroll."
     }
   },

@@ -6,6 +6,7 @@ on:
       - 'fy2/planering/**'
       - 'jafla/vecka4/**'
       - '.github/qa/fy2-v6-v8-sol*'
+      - '.github/qa/fy2-v6-v8-luna*'
       - '.github/workflows/fy2-v6-v8-sol.yml'
   workflow_dispatch:
 permissions:
@@ -29,8 +30,15 @@ jobs:
           python3 -m http.server 8123 --bind 127.0.0.1 &
           curl --retry 12 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8123/ >/dev/null
           node .github/qa/fy2-v6-v8-sol-browser.cjs
+          node .github/qa/fy2-v6-v8-luna-browser.cjs
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: fy2-v6-v8-sol-qa
           path: fy2-v6-v8-sol-qa/
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fy2-v6-v8-luna-qa
+          path: fy2-v6-v8-luna-qa/
+          if-no-files-found: ignore
