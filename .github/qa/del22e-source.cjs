@@ -47,6 +47,14 @@ const continuation=w3.items[0];
 assert.equal(continuation.links[0][1],'kapitel-3/induktion/#fortsattning');
 continuation.links[0][1]='kapitel-3/induktion/';
 
+// Sol V6–V8: validate the new revision, then reverse only its recorded changes
+const sol=require('./fy2-v6-v8-source.cjs');
+assert.equal(sol.hash(fs.readFileSync(p)),sol.journal.plan_sha256);
+const solBase=JSON.parse(execFileSync('git',['show',sol.journal.base+':'+p],{encoding:'utf8'}));
+const solWeek=after.weeks.find(w=>w.year===2027&&w.week===8);
+assert.equal(solWeek.items[1].links[0][1],'kapitel-4/andra-chansen-em-vagor/#fortsattning');
+solWeek.items[1].links[0][1]=solBase.weeks.find(w=>w.year===2027&&w.week===8).items[1].links[0][1];
+for(const idx of [7,8])after.review_groups['em-vagor-v7'].topics[idx].body=solBase.review_groups['em-vagor-v7'].topics[idx].body;
 const decode=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#x27;/g,"'").replace(/&amp;/g,'&');
 function normalize(s){return s.replace(/<math display="inline" data-del22e-inline="" aria-label="([^"]+)">[\s\S]*?<\/math>/g,(_,label)=>decode(label)).replace(/<mi mathvariant="normal">(sin|cos|tan|arcsin|arctan)<\/mi>/g,'<mi>$1</mi>');}
 for(const e of ledger){const t=after.review_groups[e.group].topics[e.i],o=before.review_groups[e.group].topics[e.i];if(e.kind==='body'){assert.equal(t.body,e.after);assert.equal(o.body,e.before);assert.equal(normalize(t.body),normalize(o.body),e.group+':'+e.i);t.body=o.body;}else{assert.equal(t.description_math,e.after);assert.equal(o.description,e.before);assert.equal(normalize(t.description_math),o.description);delete t.description_math;}}
