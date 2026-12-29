@@ -327,3 +327,17 @@
   background: #fff;
   font-weight: bold;
 }
+
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .classroom #exempel-2 .set-split {
+    gap: .45rem;
+  }
+  .classroom #exempel-2 .tal-figure {
+    padding: .3rem;
+    gap: .2rem;
+    font-size: .88em;
+  }
+  .classroom #exempel-2 .answer-body {
+    font-size: .9em;
+  }
+}

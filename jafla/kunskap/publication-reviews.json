@@ -3,7 +3,7 @@
   "lessons": {
     "fy1/kapitel-4/newtons-andra-lag/index.html": {
       "kind": "content",
-      "sourceDigest": "0154d655fd7c9597bb3cbe69e8fd4cebd80e79653b8e2cd127b19215325d9aef",
+      "sourceDigest": "69e8c943ba262467b28a9eb3e6d3461c2c92f813bdecd3afafe2a96d9f42fba8",
       "cardIds": [
         "fy1-force-newton2-book",
         "fy1-force-newton2-model",
@@ -17,7 +17,7 @@
     },
     "mato1c/kapitel-4/ratvinkliga-trianglar/index.html": {
       "kind": "content",
-      "sourceDigest": "3bac04312c083ab6b219b5187fb752d0feeb489ad529c3e687c3544b88a0920b",
+      "sourceDigest": "4b1725cdaceaf6280863d8c064cfabdcb2913215f33270af0213d0cd95f89723",
       "cardIds": [
         "ma3c-trig-ratvinkliga-trianglar-arcus",
         "ma3c-trig-ratvinkliga-trianglar-book",
@@ -32,7 +32,7 @@
     },
     "fy1/kapitel-9/karnreaktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "9f04cf2f22b6dfe33ae93db24076a4f03c1dcf730fe961246a90efb2caa3b589",
+      "sourceDigest": "3232fd3b8e5f62f677967f14ab789a66d6c0b4b7ec84cde07206a1db0a3dced1",
       "cardIds": [
         "fy1-nuclear-alpha",
         "fy1-nuclear-atomic-mass",
@@ -124,7 +124,7 @@
     },
     "fy2/kapitel-3/induktion/index.html": {
       "kind": "content",
-      "sourceDigest": "50084f5bd62a3bb42753d7a233053da7e03a31340721899b1202d428399570b2",
+      "sourceDigest": "5ab302a07d1a884b30519df86badb615819f4b129484773d7816ffe4a1e34cbd",
       "cardIds": [
         "fy2-faraday",
         "fy2-indbook",
@@ -174,7 +174,7 @@
     },
     "fy1/kapitel-9/aktivitet-och-halveringstid/index.html": {
       "kind": "content",
-      "sourceDigest": "2776c602ad51665f893e4c53194ab39e6a43086a4d0e9bb098b3f71a5d8f581c",
+      "sourceDigest": "ebb1a6e2f97749c3a8137c28f0bcb187adde78f95383913a04cf124ceeca0baf",
       "cardIds": [
         "fy1-nuclear-activity",
         "fy1-nuclear-activity-book",
@@ -191,7 +191,7 @@
     },
     "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html": {
       "kind": "content",
-      "sourceDigest": "934f8f3452863140b561d2c9ecb470b63398cde032ae4153200adf1ebdc91e95",
+      "sourceDigest": "f4c17a5f86fe0adc04cf85f91dc7f3932accf73a79c45c5878b111f8a9e768fc",
       "cardIds": [
         "ma3c-trig-exakta-trigonometriska-varden-30-60",
         "ma3c-trig-exakta-trigonometriska-varden-45",
@@ -203,7 +203,7 @@
     },
     "mato1c/kapitel-4/enhetscirkeln/index.html": {
       "kind": "content",
-      "sourceDigest": "c34ad1d1c8578bca3523e00bf0fab0b09e7f3ee906c7357589e4b676665c3cf0",
+      "sourceDigest": "ee5c3fffdb407678838853d158b253251ea6d65ff4bd99713a1c1f5341080d61",
       "cardIds": [
         "ma3c-trig-enhetscirkeln-book",
         "ma3c-trig-enhetscirkeln-circle",
@@ -3281,7 +3281,7 @@
       "note": "2026-12-29: regressionen kräver en aktiv Jafla-knapp vid HTTP-test. Ingen elevlogik eller innehåll förändras; alla tidigare visuella gränser behålls."
     },
     "ma5/kapitel-1/mangdlara.css": {
-      "sourceDigest": "301fc6e96e4e531e11fd02fc0246fad8a3cda1954a49315da9c2c5e32b6de3af",
+      "sourceDigest": "676b2840759b8d2ed841144476562470e94e311860925f86377ce4db0a197f04",
       "kind": "technical-only",
       "note": "Stegvis visning och markering för befintligt stoff i de granskade lektionerna. Ämnesförklaringar och exempel ligger i respektive HTML. Se Sols protokoll för kapitel kapitel-1."
     },
@@ -3291,7 +3291,7 @@
       "note": "Stegvis visning och markering för befintligt stoff i de granskade lektionerna. Ämnesförklaringar och exempel ligger i respektive HTML. Se Sols protokoll för kapitel kapitel-1."
     },
     "ma5/kapitel-2/talteori.css": {
-      "sourceDigest": "7ea57244a719049059f5dcd62f1ebc7d6054d427784f813188e6275fb13d06dd",
+      "sourceDigest": "c60d02b0a17d61eae734a5ded4ddcc169c1bf5c8bc6f099008831d2f32c15498",
       "kind": "technical-only",
       "note": "Stegvis visning och markering för befintligt stoff i de granskade lektionerna. Ämnesförklaringar och exempel ligger i respektive HTML. Se Sols protokoll för kapitel kapitel-2."
     },

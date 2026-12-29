@@ -364,3 +364,8 @@ math[display="block"] {
   padding-inline: .12em;
   border-radius: .2em;
 }
+
+/* Keep long labels inside the diagram at tablet widths. */
+.venn.three .circle-name {
+  left: clamp(4.5rem, var(--x), calc(100% - 4.5rem));
+}

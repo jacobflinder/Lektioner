@@ -143,3 +143,9 @@ K23 | Katalog, källkort och versionsmanifest kontrollerade. Inga lärarbeslut o
 K24 | Felloggen MA5-68-J-01–09 beskriver rättelser. WebKit-varningen för sökningens inline-stil rättades och sökningen omprovades utan varning.
 K25 | Publiceringskontroll mot bas 98af6bb, källbindningskontroll och webbläsarprov. Actions och Pages måste verifieras på publicerad revision.
 K26 | Detta protokoll tillsammans med kapitelprotokollen. Elevresultat och lärarobservationer återstår.
+
+## Rättelser efter publiceringsprov
+
+GitHub-proven upptäckte att en lång etikett gick utanför Venndiagrammet vid 768 pixlar och att en talfigur blev för hög i klassrumsläget vid 1280 pixlar. Etikettens placering och figurens mellanrum justerades. Det äldre vårprovet jämför nu den historiska källan med basrevisionen och kontrollerar därefter de granskade filernas SHA-256 enligt ma5-v68-source-revision.json.
+
+Jaflas lokala guide ändrade två stilinställningar. De sju inbäddade panelkopiorna synkroniserades med den gemensamma källan. Endast dessa stilrader ändrades i panelerna. Källbindningarna uppdaterades och publiceringskontrollen passerade. Kapitelproven passerade lokalt vid samtliga fyra bredder.

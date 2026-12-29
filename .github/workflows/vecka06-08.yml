@@ -7,12 +7,14 @@ on:
       - 'fy2/kapitel-4/cd-laboration/**'
       - 'fy2/kapitel-4/brytningslagen/**'
       - 'granskning/vecka06-08-edits.json'
+      - 'granskning/ma5-v68-source-revision.json'
       - '.github/qa/vecka06-08.cjs'
       - '.github/workflows/vecka06-08.yml'
   push:
     branches: [main]
     paths:
       - 'granskning/vecka06-08-edits.json'
+      - 'granskning/ma5-v68-source-revision.json'
       - '.github/qa/vecka06-08.cjs'
       - '.github/workflows/vecka06-08.yml'
   workflow_dispatch:

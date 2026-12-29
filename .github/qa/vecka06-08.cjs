@@ -2,6 +2,8 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),{execFileSync}=require('node:child_process'),{chromium,webkit}=require('playwright');
 const sol=require('./fy2-v6-v8-source.cjs');
 const journal=require('../../granskning/vecka06-08-edits.json');
+const revision=require('../../granskning/ma5-v68-source-revision.json');
+const {createHash}=require('node:crypto');
 const jaflaTag='<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-source-help></script>';
 const stripJafla=s=>{assert.ok(s.split(jaflaTag).length<=2,'duplicate Jafla source-help tag');return s.replace(jaflaTag,'')};
 const files=Object.keys(journal.edits),lessons=files.filter(p=>!p.includes('/planering/'));
@@ -13,7 +15,12 @@ const shot=async(p,name)=>p.screenshot({path:out+'/'+name+'.png',fullPage:true,a
 const active=p=>p.locator('.slide:visible').first();
 async function panel(p,id){if(await p.locator('#pf-panel').isHidden())await p.locator('#pf-handle').click();await p.locator('#'+id).click();await pause(p);if(await p.locator('#pf-panel').isVisible())await p.locator('#pf-close').click()}
 async function select(p,i){const j=p.locator('#jump');if(await j.count())await j.selectOption({index:i});else if(i>0)await p.locator('#next').click();await pause(p)}
-async function source(){for(const path of files){let before=git('show',journal.baseline+':'+path);for(const edit of journal.edits[path]){assert.equal(before.split(edit.before).length,2,path+' exact edit anchor');before=before.replace(edit.before,()=>edit.after)}if(path==='ma5/planering/index.html'){for(const edit of require('../../granskning/ma5-v45-planering-edits.json').edits){assert.equal(before.split(edit.before).length,2,'unique Ma5 v45 planning edit');before=before.replace(edit.before,()=>edit.after)}}sol.check(path,before,await fs.readFile(path,'utf8'),stripJafla)}}
+async function source(){for(const path of files){let before=git('show',journal.baseline+':'+path);for(const edit of journal.edits[path]){assert.equal(before.split(edit.before).length,2,path+' exact edit anchor');before=before.replace(edit.before,()=>edit.after)}if(path==='ma5/planering/index.html'){for(const edit of require('../../granskning/ma5-v45-planering-edits.json').edits){assert.equal(before.split(edit.before).length,2,'unique Ma5 v45 planning edit');before=before.replace(edit.before,()=>edit.after)}}const actual=await fs.readFile(path,'utf8');
+if(Object.hasOwn(revision.files,path)){
+ const prior=git('show',revision.base+':'+path);
+ sol.check(path,before,prior,stripJafla);
+ assert.equal(createHash('sha256').update(actual).digest('hex'),revision.files[path],path+' reviewed Ma5 V6–V8 source');
+}else sol.check(path,before,actual,stripJafla)}}
 function subset(before,after,label){const counts=new Map();for(const x of after)counts.set(x,(counts.get(x)||0)+1);for(const x of before){assert.ok(counts.get(x)>0,label+' missing original '+x.slice(0,200));counts.set(x,counts.get(x)-1)}}
 async function expressions(p){return p.locator('.slide math').evaluateAll(ms=>ms.map(m=>{const c=m.cloneNode(true);for(const e of [c,...c.querySelectorAll('*')]){for(const a of [...e.attributes])if(a.name.startsWith('data-pf-')||a.name==='style')e.removeAttribute(a.name)}return c.outerHTML}))}
 async function figures(p){return p.locator('.slide svg').evaluateAll(es=>es.map(m=>{const c=m.cloneNode(true);for(const e of [c,...c.querySelectorAll('*')]){for(const a of [...e.attributes])if(a.name.startsWith('data-pf-')||a.name==='style')e.removeAttribute(a.name)}return c.outerHTML}))}
