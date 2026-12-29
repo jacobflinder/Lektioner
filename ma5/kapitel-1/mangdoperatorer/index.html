@@ -48,7 +48,14 @@
   <div class="circle c1" aria-hidden="true">
   </div><span class="circle-name" style="--x:15%;--y:18%">A</span><span class="circle-name" style="--x:85%;--y:18%">B</span><span class="region" style="--x:35%;--y:52%">Bara A</span><span class="region" style="--x:50%;--y:52%">Båda</span><span class="region" style="--x:65%;--y:52%">Bara B</span>
   </div>
-  <figcaption>Båda cirklarna ligger i grundmängden.</figcaption>
+  <figcaption>Båda cirklarna ligger i grundmängden. Förutsäg området och välj sedan operation.</figcaption>
+  <div class="step-controls" role="group" aria-label="Markera i diagrammet. Välj igen för att ta bort markeringen.">
+    <button type="button" aria-pressed="false" data-area="both">Snitt</button>
+    <button type="button" aria-pressed="false" data-area="either">Union</button>
+    <button type="button" aria-pressed="false" data-area="first">Differens</button>
+    <button type="button" aria-pressed="false" data-area="outside">Komplement till B</button>
+  </div>
+  <div role="status" data-area-description></div>
   </figure>
   </div>
   <div class="work">
@@ -95,7 +102,7 @@
   </figure>
   </div>
   <div class="work">
-  <p>Jonas (Jo) gillar Djurgården (DIF) och kaffe. Jakob (Ja) gillar chips och kaffe.</p>
+  <p>Jonas (Jo) gillar Djurgården (DIF) och <span data-jo>kaffe</span>. Jakob (Ja) gillar chips och <span data-ja>kaffe</span>.</p>
   <p class="task">Rita diagrammet. Hur många olika saker gillar de tillsammans? Förklara vad som händer om du bara adderar två och två.</p>
   <details class="answer">
   <summary>Visa lösningen</summary>
@@ -121,11 +128,11 @@
   <dl class="set-lists">
   <div>
   <dt>Pelle · P</dt>
-  <dd>{Russian Doll, Dogs, Vänner, Breaking Bad}</dd>
+  <dd>{<span data-russian>Russian Doll</span>, Dogs, <span data-friends>Vänner</span>, Breaking Bad}</dd>
   </div>
   <div>
   <dt>Lisa · L</dt>
-  <dd>{The Crown, Russian Doll, Vänner, La Casa de Papel}</dd>
+  <dd>{The Crown, <span data-russian>Russian Doll</span>, <span data-friends>Vänner</span>, La Casa de Papel}</dd>
   </div>
   </dl>
   <p class="task">Hur många titlar finns i respektive lista? Vilka titlar finns i båda? Skriv snittet som en mängd.</p>
@@ -143,11 +150,11 @@
   <dl class="set-lists">
   <div>
   <dt>Pelle · P</dt>
-  <dd>{Russian Doll, Dogs, Vänner, Breaking Bad}</dd>
+  <dd>{<span data-russian>Russian Doll</span>, Dogs, <span data-friends>Vänner</span>, Breaking Bad}</dd>
   </div>
   <div>
   <dt>Lisa · L</dt>
-  <dd>{The Crown, Russian Doll, Vänner, La Casa de Papel}</dd>
+  <dd>{The Crown, <span data-russian>Russian Doll</span>, <span data-friends>Vänner</span>, La Casa de Papel}</dd>
   </div>
   </dl>
   <div class="split set-split">
@@ -180,11 +187,11 @@
   <dl class="set-lists">
   <div>
   <dt>Pelle · P</dt>
-  <dd>{Russian Doll, Dogs, Vänner, Breaking Bad}</dd>
+  <dd>{<span data-russian>Russian Doll</span>, Dogs, <span data-friends>Vänner</span>, Breaking Bad}</dd>
   </div>
   <div>
   <dt>Lisa · L</dt>
-  <dd>{The Crown, Russian Doll, Vänner, La Casa de Papel}</dd>
+  <dd>{The Crown, <span data-russian>Russian Doll</span>, <span data-friends>Vänner</span>, La Casa de Papel}</dd>
   </div>
   </dl>
   <div class="split set-split">
@@ -220,7 +227,7 @@
   <div class="circle c0" aria-hidden="true">
   </div>
   <div class="circle c1" aria-hidden="true">
-  </div><span class="circle-name" style="--x:15%;--y:18%">P</span><span class="circle-name" style="--x:85%;--y:18%">L</span><span class="region" style="--x:35%;--y:52%">Endast P</span><span class="region" style="--x:50%;--y:52%">Båda</span><span class="region" style="--x:65%;--y:52%">Endast L</span>
+  </div><span class="circle-name" style="--x:15%;--y:18%">P</span><span class="circle-name" style="--x:85%;--y:18%">L</span><span class="region" style="--x:35%;--y:52%">Endast P</span><span class="region" style="--x:50%;--y:52%">Båda</span><span class="region" style="--x:65%;--y:52%">Endast L</span><span class="region" data-outside style="--x:7%;--y:85%">G</span>
   </div>
   <figcaption>Grundmängden G omfattar även serier utanför båda cirklarna.</figcaption>
   </figure>
@@ -279,5 +286,141 @@
   </details>
 </section>
   </main>
-<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-source-help></script></body>
+<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-source-help></script>
+<script type="application/json" data-jafla-guide>
+{
+  "start": [
+    [
+      ".task math:first-of-type",
+      "Vad frågar strecken runt bokstaven efter?",
+      "Läs ”antalet element”. Du ska ge ett tal som svar."
+    ],
+    [
+      ".task math:nth-of-type(2)",
+      "Räkna de olika elementen. Om du vänder på listan, ändras svaret?",
+      "Varje element räknas en gång oavsett ordning."
+    ]
+  ],
+  "begrepp": [
+    [
+      ".venn .region:nth-of-type(4)",
+      "Hur många cirklar täcker det här området?",
+      "Det ligger i båda. Vi kallar den gemensamma delen snittet."
+    ],
+    [
+      ".terms div:first-child mo",
+      "Var i figuren hittar du det som tecknet betyder?",
+      "Leta efter samma överlappning. Ett element måste klara båda villkoren."
+    ],
+    [
+      ".terms div:nth-child(2) mo",
+      "Var får du lägga till element om du byter till union?",
+      "Ta med båda ytterdelarna också. Låt mitten ligga kvar en gång."
+    ]
+  ],
+  "exempel-1": [
+    [
+      "[data-jo]",
+      "Finns något som Jonas gillar också hos Jakob?",
+      "Läs Jakobs lista och leta efter samma sak."
+    ],
+    [
+      "[data-ja]",
+      "Hur många gånger har du nu läst ordet?",
+      "Två gånger, men det är en enda sak. Skriv ordet i överlappningen."
+    ],
+    [
+      ".math-steps math:last-child mn:nth-of-type(3)",
+      "Vilken dubbelräkning korrigerar ettan?",
+      "Vi tar bort en av de två gångerna vi räknade kaffe. Kaffet finns kvar en gång."
+    ]
+  ],
+  "exempel-2a": [
+    [
+      ".set-lists div:first-child [data-russian]",
+      "Var i Lisas lista hittar du den här titeln?",
+      "Du får byta plats när du jämför. Samma titel kan stå på olika rader eller platser."
+    ],
+    [
+      ".set-lists div:nth-child(2) [data-russian]",
+      "Vilken annan titel möter du också i båda listorna?",
+      "Fortsätt genom Pelles lista och pröva varje titel mot Lisas. Skriv de gemensamma titlarna en gång var."
+    ],
+    [
+      ".answer-body p > math mn",
+      "Vad är skillnaden mellan svaret med klamrar och det här talet?",
+      "Klamrarna visar vilka titlar som hör till snittet. Talet anger hur många de är."
+    ]
+  ],
+  "exempel-2b": [
+    [
+      ".set-lists div:first-child [data-friends]",
+      "Var finns samma titel i den andra listan?",
+      "Leta upp titeln hos Lisa innan du räknar vidare."
+    ],
+    [
+      ".set-lists div:nth-child(2) [data-friends]",
+      "Har du hittat en ny titel eller en ny förekomst?",
+      "Det är en ny förekomst av samma titel. Leta efter ännu en sådan upprepning."
+    ],
+    [
+      ".venn .region:nth-of-type(4)",
+      "Hur ofta ska varje titel i mitten stå i unionen?",
+      "Varje titel i mitten står en gång i vardera listan men bara en gång i unionen."
+    ],
+    [
+      ".math-steps math:last-child mn:nth-of-type(3)",
+      "Vad står tvåan för?",
+      "Vänner och Russian Doll har räknats en gång för mycket var. Hur stort blir avdraget om listorna saknar gemensamma titlar?"
+    ]
+  ],
+  "exempel-2c": [
+    [
+      ".task math mi:first-child",
+      "Från vilken lista ska du börja?",
+      "Börja i mängden till vänster om differenstecknet. Undersök vilka av dess titlar som ska bort."
+    ],
+    [
+      ".venn .region:nth-of-type(4)",
+      "Får en titel i mitten vara kvar?",
+      "Nej, den finns hos Lisa. Stryk bara de titlar i Pelles lista som också finns hos Lisa."
+    ],
+    [
+      ".venn .region:nth-of-type(3)",
+      "Vad skulle ändras om du bytte ordning på listorna?",
+      "Då blir det i stället Lisas egna titlar till höger som blir kvar. Jämför titlarna även om antalen är lika."
+    ]
+  ],
+  "exempel-2d": [
+    [
+      ".task msup",
+      "Vilken mängd ska du utgå från för att hitta komplementet?",
+      "Börja med hela katalogen. Ta sedan bort alla titlar hos Lisa."
+    ],
+    [
+      ".venn .region:nth-of-type(3)",
+      "Hör Pelles egna titlar till komplementet?",
+      "Ja. De finns i katalogen och saknas hos Lisa."
+    ],
+    [
+      "[data-outside]",
+      "En ny serie i katalogen ligger här, utanför båda listorna. Räknas den också?",
+      "Ja, den saknas hos Lisa. Den skulle däremot aldrig ingå i differensen som utgår från Pelle."
+    ]
+  ],
+  "eget-arbete": [
+    [
+      ".book-range",
+      "Hur kan du avgöra vilket räknesätt uppgiften ber om?",
+      "Säg villkoret med egna ord. Rita två cirklar och prova var ett enda element får ligga."
+    ],
+    [
+      "[data-slide=\"exempel-2a\"]",
+      "Kan du hitta ett element som tillhör komplementet men saknas i båda listorna?",
+      "Utöka den tänkta katalogen med en titel som ingen valt. Förklara vad som ändras."
+    ]
+  ]
+}</script>
+<script defer src="../../../jafla/visa.js"></script>
+</body>
 </html>

@@ -80,7 +80,7 @@ try{
   const input=panel.locator('#jafla-free-question');
   await input.waitFor({state:'visible'});
   const face=async expected=>{const avatar=panel.locator('header img');assert.match(await avatar.getAttribute('src'),new RegExp('pose-'+expected+'\\.jpg$'),'avatar pose '+path+' '+expected);assert.ok(await avatar.evaluate(async img=>{if(!img.complete)await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('avatar image load timeout')),10000);img.addEventListener('load',()=>{clearTimeout(timer);resolve()}, {once:true});img.addEventListener('error',()=>{clearTimeout(timer);reject(new Error('avatar image failed to load'))}, {once:true})});if(typeof img.decode==='function')await img.decode();return img.complete&&img.naturalWidth>0}),'avatar image loaded '+path+' '+expected)};
-  await face(0);
+  await face(await page.locator('script[data-jafla-guide]').count() ? 4 : 0);
   const slideQuestions=panel.locator('#slide-questions button');
   assert.ok(await slideQuestions.count()>0,'No defined questions for '+path);
   const context=await panel.locator('#context').textContent();

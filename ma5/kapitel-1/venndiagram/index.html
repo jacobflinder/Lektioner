@@ -147,7 +147,7 @@
   </figure>
   </div>
   <div class="work">
-  <p class="task">Placera ”Upp med händerna” i regionen för alla tre. Var skriver du ”Alla ner på golvet” om frasen delas av bankrånare och DJ:ar?</p>
+  <p class="task">Placera ”Upp med händerna” i regionen för alla tre. Var skriver du ”Alla ner på golvet” om bara bankrånare och DJ:ar delar frasen?</p>
   <details class="answer">
   <summary>Visa lösningen</summary>
   <div class="answer-body">
@@ -177,15 +177,15 @@
   <dl class="set-lists">
   <div>
   <dt>Pelle · P</dt>
-  <dd>{Russian Doll, Dogs, Vänner, Breaking Bad}</dd>
+  <dd>{<span data-russian>Russian Doll</span>, Dogs, <span data-friends>Vänner</span>, Breaking Bad}</dd>
   </div>
   <div>
   <dt>Lisa · L</dt>
-  <dd>{The Crown, Russian Doll, Vänner, La Casa de Papel}</dd>
+  <dd>{The Crown, <span data-russian>Russian Doll</span>, <span data-friends>Vänner</span>, La Casa de Papel}</dd>
   </div>
   <div>
   <dt>Vera · V</dt>
-  <dd>{Vänner, Smurfarna, Dogs, The Crown}</dd>
+  <dd>{<span data-friends>Vänner</span>, Smurfarna, Dogs, The Crown}</dd>
   </div>
   </dl>
   <div data-stepper>
@@ -240,7 +240,7 @@
   <div class="circle c1" aria-hidden="true">
   </div>
   <div class="circle c2" aria-hidden="true">
-  </div><span class="circle-name" style="--x:11%;--y:15%">V · Vera</span><span class="circle-name" style="--x:89%;--y:15%">L · Lisa</span><span class="circle-name" style="--x:50%;--y:93%">P · Pelle</span><span class="region" style="--x:50%;--y:44%">Vänner</span><span class="region" style="--x:50%;--y:25%">The Crown</span><span class="region" style="--x:65%;--y:53%">Russian Doll</span><span class="region" style="--x:35%;--y:53%">Dogs</span><span class="region" style="--x:27%;--y:34%">Smurfarna</span><span class="region" style="--x:73%;--y:34%">La Casa de Papel</span><span class="region" style="--x:50%;--y:76%">Breaking Bad</span>
+  </div><span class="circle-name" style="--x:11%;--y:15%">V · Vera</span><span class="circle-name" style="--x:89%;--y:15%">L · Lisa</span><span class="circle-name" style="--x:50%;--y:93%">P · Pelle</span><span class="region" data-middle style="--x:50%;--y:44%">Vänner</span><span class="region" style="--x:50%;--y:25%">The Crown</span><span class="region" style="--x:65%;--y:53%">Russian Doll</span><span class="region" data-dogs style="--x:35%;--y:53%">Dogs</span><span class="region" style="--x:27%;--y:34%">Smurfarna</span><span class="region" style="--x:73%;--y:34%">La Casa de Papel</span><span class="region" style="--x:50%;--y:76%">Breaking Bad</span>
   </div>
   </figure>
   </div>
@@ -270,9 +270,21 @@
   <div class="circle c1" aria-hidden="true">
   </div>
   <div class="circle c2" aria-hidden="true">
-  </div><span class="circle-name" style="--x:11%;--y:15%">V · Vera</span><span class="circle-name" style="--x:89%;--y:15%">L · Lisa</span><span class="circle-name" style="--x:50%;--y:93%">P · Pelle</span><span class="region" style="--x:50%;--y:44%">Vänner</span><span class="region" style="--x:50%;--y:25%">The Crown</span><span class="region" style="--x:65%;--y:53%">Russian Doll</span><span class="region" style="--x:35%;--y:53%">Dogs</span><span class="region" style="--x:27%;--y:34%">Smurfarna</span><span class="region" style="--x:73%;--y:34%">La Casa de Papel</span><span class="region" style="--x:50%;--y:76%">Breaking Bad</span>
+  </div><span class="circle-name" style="--x:11%;--y:15%">V · Vera</span><span class="circle-name" style="--x:89%;--y:15%">L · Lisa</span><span class="circle-name" style="--x:50%;--y:93%">P · Pelle</span><span class="region" data-middle style="--x:50%;--y:44%">Vänner</span><span class="region" style="--x:50%;--y:25%">The Crown</span><span class="region" style="--x:65%;--y:53%">Russian Doll</span><span class="region" data-dogs style="--x:35%;--y:53%">Dogs</span><span class="region" style="--x:27%;--y:34%">Smurfarna</span><span class="region" style="--x:73%;--y:34%">La Casa de Papel</span><span class="region" style="--x:50%;--y:76%">Breaking Bad</span>
   </div>
   </figure>
+  <div data-pie>
+    <p>Följ en titel. Hur många gånger är den räknad efter varje led?</p>
+    <div class="step-controls" role="group" aria-label="Välj en titel att följa">
+      <button type="button" data-track="middle" aria-pressed="false">Vänner</button>
+      <button type="button" data-track="dogs" aria-pressed="false">Dogs</button>
+    </div>
+    <div class="step-controls">
+      <button type="button" data-count-next disabled>Addera listorna</button>
+      <button type="button" data-count-reset disabled>Börja om</button>
+    </div>
+    <div role="status" data-count-result></div>
+  </div>
   </div>
   <div class="work">
   <p>Varje lista har fyra titlar och varje parsnitt har två. Vänner räknas tre gånger när listorna adderas och tas bort tre gånger när parsnitten subtraheras. Lägg tillbaka trippelsnittet en gång.</p>
@@ -328,5 +340,141 @@
   </details>
 </section>
   </main>
-<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-source-help></script></body>
+<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-source-help></script>
+<script type="application/json" data-jafla-guide>
+{
+  "start": [
+    [
+      ".venn .region",
+      "Hur många cirklar täcker ordet Fysik i den här bilden?",
+      "Följ båda cirkelkanterna. Ordet ligger innanför båda."
+    ],
+    [
+      "[data-lesson-goals] li:nth-child(2)",
+      "Om du lägger till en tredje cirkel, är hela överlappningen då gemensam för alla tre?",
+      "Bara delen som också ligger innanför den nya cirkeln hör till alla tre."
+    ]
+  ],
+  "exempel-1": [
+    [
+      ".venn .region",
+      "Vad krävs för att en figur över huvud taget ska få ligga i ramen?",
+      "Den måste vara en månghörning. Rita en femhörning och placera den i ramen."
+    ],
+    [
+      ".venn .circle-name:nth-of-type(2)",
+      "Vad måste du kontrollera för att placera en kvadrat här?",
+      "En kvadrat har fyra räta vinklar och uppfyller därför kraven för en rektangel."
+    ],
+    [
+      ".nest div div",
+      "Gäller det också åt andra hållet?",
+      "Rita en rektangel med olika långa grannsidor. Den hör hemma i den större rutan men utanför den minsta."
+    ]
+  ],
+  "tolka-tva": [
+    [
+      ".separate .circle-name:first-of-type",
+      "Kan någon i denna grupp samtidigt tillhöra den andra med samma kriterium?",
+      "Vid samma tillfälle och med samma ja-eller-nej-fråga utesluter svaren varandra."
+    ],
+    [
+      ".three .region:nth-of-type(4)",
+      "Vilket villkor saknas i område ett?",
+      "Här möts förmåga och vilja. Området ligger utanför cirkeln för betalning."
+    ],
+    [
+      ".three .region:last-of-type",
+      "Vad tillkommer när du går till fyran?",
+      "Nu kan du också få betalt. Alla tre villkor gäller samtidigt."
+    ]
+  ],
+  "tolka-tre": [
+    [
+      ".circle-name:first-of-type",
+      "Följ cirkelkanten. Vilka delar delar bankrånarna med DJ:arna?",
+      "Det finns en del som också ligger i den tredje cirkeln och en del som ligger utanför den."
+    ],
+    [
+      "details .region:last-of-type",
+      "Vilken fras kan också predikanterna säga?",
+      "”Upp med händerna” hör till alla tre. Den får en enda plats i mitten."
+    ],
+    [
+      "details .region:nth-of-type(4)",
+      "Varför ligger tvåan ovanför mitten?",
+      "Frasen gäller här bara de två övre grupperna. Den måste stå utanför predikanternas cirkel."
+    ]
+  ],
+  "exempel-2a": [
+    [
+      ".set-lists div:first-child [data-friends]",
+      "Följ just den här titeln. Vem mer vill se serien?",
+      "Leta igenom Lisas lista innan du väljer plats."
+    ],
+    [
+      ".set-lists div:nth-child(2) [data-friends]",
+      "Räcker två träffar för att välja region?",
+      "Kolla även Veras lista. Den avgör om du ska gå ända in i mitten."
+    ],
+    [
+      ".set-lists div:nth-child(3) [data-friends]",
+      "I hur många regioner ska titeln skrivas?",
+      "Skriv den en gång i mitten. Pröva The Crown. Kontrollera särskilt om Pelle har valt den."
+    ]
+  ],
+  "rakna-regioner": [
+    [
+      ".task",
+      "Kan samma titel behöva stå på två olika ställen?",
+      "Varje titel har ett bestämt svar för var och en av de tre listorna. Det ger en enda plats."
+    ],
+    [
+      "[data-middle]",
+      "Hur många titlar bidrar mitten med?",
+      "En. Alla tre vill se den, men frågan gäller antalet olika titlar."
+    ],
+    [
+      "[data-dogs]",
+      "Om Dogs flyttar in i mitten, vad händer med antalet olika serier?",
+      "Antalet är oförändrat. Mitten får två titlar och den gamla platsen blir tom. Räkna titlar, inte bara fyllda områden."
+    ]
+  ],
+  "exempel-2b": [
+    [
+      ".math-steps math mo:nth-last-child(6)",
+      "Varför drog vi av snittet när vi hade två listor?",
+      "En gemensam titel räknades två gånger. Följ nu en titel som finns i alla tre."
+    ],
+    [
+      "[data-middle]",
+      "Hur ofta räknas Vänner när vi adderar listornas längder?",
+      "En gång per lista, alltså tre gånger."
+    ],
+    [
+      "details .math-steps math:nth-child(2)",
+      "I vilka parsnitt finns Vänner?",
+      "I alla tre paren. När vi drar bort varje parsnitt har vi tagit bort alla tre förekomsterna."
+    ],
+    [
+      "details .math-steps math:nth-child(3)",
+      "Hur ofta ska Vänner till slut räknas?",
+      "En gång. Därför lägger vi tillbaka trippelsnittet. Pröva nu om Dogs också behöver läggas tillbaka."
+    ]
+  ],
+  "eget-arbete": [
+    [
+      ".book-range",
+      "Var börjar du när flera listor överlappar?",
+      "Välj en titel och kontrollera alla listor innan du placerar den. Börja med det som alla delar."
+    ],
+    [
+      "[data-slide=\"exempel-2b\"]",
+      "Hur kan du kontrollera att din formel räknar rätt?",
+      "Följ en titel i en, två och tre listor. Var och en ska till slut bidra en gång."
+    ]
+  ]
+}</script>
+<script defer src="../../../jafla/visa.js"></script>
+</body>
 </html>

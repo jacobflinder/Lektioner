@@ -1,0 +1,47 @@
+name: Ma5 vecka 6–8
+on:
+  pull_request:
+    paths:
+      - 'ma5/**'
+      - 'jafla/**'
+      - '.github/workflows/ma5-v68.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'ma5/**'
+      - 'jafla/**'
+      - '.github/workflows/ma5-v68.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        engine: [chromium, webkit]
+        width: [390, 768, 1280, 1920]
+    env:
+      ENGINE: ${{ matrix.engine }}
+      WIDTH: ${{ matrix.width }}
+      BASE: http://127.0.0.1:8874
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps "$ENGINE"
+      - name: Verify source bindings
+        run: |
+          node jafla/vecka4/build-live-source-versions.mjs --check
+          node jafla/kunskap/build-catalog.mjs
+          node jafla/kunskap/test-search.mjs
+          node jafla/kunskap/test-publication.mjs
+      - name: Verify lesson guidance
+        run: |
+          python3 -m http.server 8874 --bind 127.0.0.1 >/tmp/ma5-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS "$BASE/" >/dev/null && break; sleep 1; done
+          node ma5/qa/v68.cjs
