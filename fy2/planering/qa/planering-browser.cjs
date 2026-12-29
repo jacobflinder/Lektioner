@@ -96,8 +96,9 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    assert.match(await page.locator('#v2027-14').textContent(),/inte s\. 266[\s\S]*inte 468, 470, 471/);
    assert.match(await page.locator('#v2027-16').textContent(),/läser sitt område själva/);
    const staticLinks=await page.locator('.links a').evaluateAll(as=>as.map(a=>a.getAttribute('href')));
-   assert(staticLinks.every(href=>/^\.\.\/kapitel-[1-5]\/[a-z0-9-]+\/$/.test(href)||href==='../kapitel-3/induktion/#fortsattning'));
+   assert(staticLinks.every(href=>/^\.\.\/kapitel-[1-5]\/[a-z0-9-]+\/$/.test(href)||href==='../kapitel-3/induktion/#fortsattning'||href==='../kapitel-4/andra-chansen-em-vagor/#fortsattning'));
    assert.equal(staticLinks.filter(href=>href==='../kapitel-3/induktion/#fortsattning').length,1);
+   assert.equal(staticLinks.filter(href=>href==='../kapitel-4/andra-chansen-em-vagor/#fortsattning').length,1);
    await page.screenshot({path:path.join(shots,'oversikt-'+w+'.png')});
    await page.locator('#toggle-all').click();
    assert.equal(await page.locator('.week[open]').count(),40);
@@ -199,9 +200,11 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    const response=await linkPage.goto(base+'/fy2/'+href);
    assert.equal(response?.status(),200,'Linked lesson missing: '+href);
    if(href==='kapitel-3/induktion/#fortsattning')assert.match(await linkPage.locator('.slide.active h1').innerText(),/Induktionsströmmen/);
+   if(href==='kapitel-4/andra-chansen-em-vagor/#fortsattning')assert.equal(await linkPage.locator('[data-pass-heading]').innerText(),'Visa själv');
   }
   await linkPage.close();
   console.log('Fy2 planering: four viewports, 40 weeks, 11 controls and '+routes.size+' real lesson routes passed');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exit(1)});
+
 
