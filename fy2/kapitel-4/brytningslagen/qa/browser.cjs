@@ -29,12 +29,12 @@ const fs=require('fs');
       if(await model.count()){
         const label=await model.locator('output math mn').textContent();
         if(label!=='35'||await model.locator('output math mo').textContent()!=='°')throw Error('Modellens startvinkel fel');
-        await model.locator('input').fill('50');
+        await model.locator('input[type=range]').fill('50');
         if(await model.locator('output math mn').textContent()!=='50')throw Error('Reglaget fungerar inte');
-        await model.locator('button').click();
+        await model.locator('.model-answer').click();
         const result=await model.locator('.model-result').innerText();
         if(!(await model.locator('.model-result math mn').allTextContents()).includes('30,71'))throw Error(`Brytningsvinkel fel: ${result}`);
-        await model.locator('input').fill('0');if(!(await model.locator('.model-result').innerText()).includes('ändras inte riktningen'))throw Error('Vinkelrätt infall fel');
+        await model.locator('input[type=range]').fill('0');if(!(await model.locator('.model-result').innerText()).includes('ändras inte riktningen'))throw Error('Vinkelrätt infall fel');
         await page.screenshot({fullPage:true,path:`${output}/${w}x${h}-modell-svar.png`});
       }
     }

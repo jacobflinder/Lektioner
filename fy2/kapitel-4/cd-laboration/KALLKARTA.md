@@ -19,3 +19,6 @@ Status: utkast; klassens uppställning är beskriven utifrån originalet och lä
 
 ## Publiceringsförberedelse 2026-12-01
 Tidigare granskade skriftliga underlag och lärarens beslut styr fortfarande den gemensamma laborationen. De interna originalhänvisningarna har tagits bort från elevvyn. Figur och instruktioner förtydligar L, y, α och vinkelrätt infall; inga mätvärden har hittats på. Samma gitterekvation och del B/C har bevarats, med semantiska bråk i den första beräkningskedjan och avstämning mot tre mål. Vid del B anges den idealiserade beräkningsmodellens antaganden; ingen ändrad metod. Original-PDF:erna kunde inte återöppnas i denna omgång, varför tidigare källkarta är underlag för riktad slutgranskning. Browser-QA och publiceringskontroll återstår.
+
+## Sol V6–V8
+Samma sju bilder och del A–C. Bild 1: mätfråga. Bild 3–4: gemensam geometri med valbar märkning, samma härledning utan dubbel visning, felanalys. Bild 5: genomskärning och skiljd våglängd. Bild 6: ring, valbart känt/sökt och villkor för jämförelse. Bild 7: individuell skiss och mätosäkerhet. Klassens data och utrustningsvillkor kvar.

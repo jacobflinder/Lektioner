@@ -1,0 +1,44 @@
+name: Fy2 V6–V8 didaktik och funktion
+on:
+  pull_request:
+    paths:
+      - 'fy2/kapitel-4/**'
+      - 'fy2/planering/**'
+      - 'jafla/vecka4/**'
+      - '.github/qa/fy2-v6-v8-sol*'
+      - '.github/qa/fy2-v6-v8-luna*'
+      - '.github/workflows/fy2-v6-v8-sol.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node .github/qa/fy2-v6-v8-sol.cjs
+          python fy2/planering/build.py
+          git diff --exit-code -- fy2/planering/index.html
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 &
+          curl --retry 12 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8123/ >/dev/null
+          node .github/qa/fy2-v6-v8-sol-browser.cjs
+          node .github/qa/fy2-v6-v8-luna-browser.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fy2-v6-v8-sol-qa
+          path: fy2-v6-v8-sol-qa/
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fy2-v6-v8-luna-qa
+          path: fy2-v6-v8-luna-qa/
+          if-no-files-found: ignore

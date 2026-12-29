@@ -6356,7 +6356,7 @@
         "interferens"
       ],
       "path": "fy2/kapitel-4/cd-laboration/index.html",
-      "blob": "14a12303612adc1a20e771b876fdfc8211c3abf3",
+      "blob": "613314c3133972fbda2808512bb9ec5351f68488",
       "location": "Hur djupt är fördjupningen?",
       "url": "fy2/kapitel-4/cd-laboration/",
       "body": "Källans förenklade modell med samma reflektionsfas vid båda lägena och angiven våglängd: vägskillnad Δs=2h. För första destruktiva läget Δs=λ/2, alltså 2h=λ/2 och h=λ/4. Giltigheten beror på våglängden i materialet; importeras som idealiserad modell, inte verkligt konstruktionsmått.",
@@ -6373,7 +6373,7 @@
         "spårlängd"
       ],
       "path": "fy2/kapitel-4/cd-laboration/index.html",
-      "blob": "14a12303612adc1a20e771b876fdfc8211c3abf3",
+      "blob": "613314c3133972fbda2808512bb9ec5351f68488",
       "location": "Hur långt är spåret?",
       "url": "fy2/kapitel-4/cd-laboration/",
       "body": "Konstant spåravstånd d. Inre och yttre inspelad radie r_i respektive r_y. N≈(r_y−r_i)/d, r_medel=(r_i+r_y)/2, s≈N·2πr_medel. Medelvarv per minut N/t; inte konstant varvtal. Sätt in klassens d i samma enhet som radierna.",
@@ -6391,10 +6391,10 @@
         "klassmätning"
       ],
       "path": "fy2/kapitel-4/cd-laboration/index.html",
-      "blob": "14a12303612adc1a20e771b876fdfc8211c3abf3",
+      "blob": "613314c3133972fbda2808512bb9ec5351f68488",
       "location": "Rikta och märk",
       "url": "fy2/kapitel-4/cd-laboration/",
-      "body": "Läraren och hela klassen mäter samma uppställning med nära vinkelrätt infall. Markera centralriktning och första ljusmaximum, mät L till vägg och y från mitten. tan α=y/L ⇒ α=arctan(y/L); d sin α=nλ ⇒ d=nλ/sin α. Vid känt d: λ=d sin α/n, n≠0. Använd egna gemensamma mätvärden och kontrollera laser/reflexer.",
+      "body": "Läraren och hela klassen mäter samma uppställning med nära vinkelrätt infall. Markera centralriktning och första ljusmaximum, mät L till vägg och y från mitten. tan α=y/L ⇒ α=arctan(y/L); d sin α=nλ ⇒ d=nλ/sin α. Vid känt d: λ=d sin α/n, n≠0. Använd egna gemensamma mätvärden och kontrollera laser/reflexer. Hela avståndet mellan symmetriska första maxima är 2y.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6409,7 +6409,7 @@
         "cd-laboration"
       ],
       "path": "fy2/kapitel-4/cd-laboration/index.html",
-      "blob": "14a12303612adc1a20e771b876fdfc8211c3abf3",
+      "blob": "613314c3133972fbda2808512bb9ec5351f68488",
       "location": "Redovisa laborationen",
       "url": "fy2/kapitel-4/cd-laboration/",
       "body": "Rita uppställning med strålar och mått, ange gemensamma mätvärden och egna beräkningsled, enheter och rimlighetskontroll. Jämför med rimligt spåravstånd och diskutera största mätosäkerheten. Inga elevrapporter importeras.",
@@ -7602,10 +7602,10 @@
         "vågoptiken"
       ],
       "path": "fy2/kapitel-4/raknestuga-v7-v8/index.html",
-      "blob": "c6b7f4527daf12ddbf9e9859741013c931a07a8a",
+      "blob": "87f472c36e40f8e456f427d1865fb118cd1d0c00",
       "location": "Fyra läxor",
       "url": "fy2/kapitel-4/raknestuga-v7-v8/",
-      "body": "Elektromagnetiska vågor 401–409, s. 217–222; gitter 410–420, s. 223–229; diffraktion 421–423, s. 230,232–234; brytningslagen 438–442, s. 241–245. Doppler s. 231 och 424–427 ingår inte. Rita figur och välj samband beroende på ljust maximum, mörkt minimum eller bruten stråle. Träna i Kunskapsmatrisen enligt lärarens anvisning, utan bedömningsfacit.",
+      "body": "Elektromagnetiska vågor 401–409, s. 217–222; gitter 410–420, s. 223–229; diffraktion 421–423, s. 230,232–234; brytningslagen 438–442, s. 241–245. Doppler s. 231 och 424–427 ingår inte. Rita figur och välj samband beroende på vågutbredning, ljust maximum, mörkt minimum eller bruten stråle. Träna i Kunskapsmatrisen enligt lärarens anvisning, utan bedömningsfacit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7807,10 +7807,10 @@
         "vinklar"
       ],
       "path": "fy2/kapitel-4/brytningslagen/index.html",
-      "blob": "05f3113c5da9f38f9983170993a1100ce350d0d4",
+      "blob": "a4fd8696eecac833f817455029fd56902e51dd9c",
       "location": "Normal och vinklar",
       "url": "fy2/kapitel-4/brytningslagen/",
-      "body": "Vinklar i (infall) och b (brytning) mäts från normalen. n=c/v. v=λf; frekvensen är konstant vid gränsen, λ=c/(nf). Större n ger mindre v och λ, brytning mot normalen när ljuset går in i optiskt tätare medium. Reflektionsvinkeln är lika med infallsvinkeln.",
+      "body": "Vinklar i (infall) och b (brytning) mäts från normalen. n=c/v. v=λf; frekvensen är konstant vid gränsen, λ=c/(nf). Större n ger mindre v och λ, vid snett infall brytning mot normalen när ljuset går in i optiskt tätare medium. Reflektionsvinkeln är lika med infallsvinkeln. Vid vinkelrätt infall ändras inte riktningen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7824,7 +7824,7 @@
         "brytningslagen"
       ],
       "path": "fy2/kapitel-4/brytningslagen/index.html",
-      "blob": "05f3113c5da9f38f9983170993a1100ce350d0d4",
+      "blob": "a4fd8696eecac833f817455029fd56902e51dd9c",
       "location": "Bokarbete och läxa",
       "url": "fy2/kapitel-4/brytningslagen/",
       "body": "Läs s. 241–245, uppgifter 438–442 på s. 245. Rita figuren, visa avgörande led. Socrative enligt källan, utan frågor/svar.",
@@ -7942,10 +7942,10 @@
         "princip"
       ],
       "path": "fy2/kapitel-4/brytningslagen/index.html",
-      "blob": "05f3113c5da9f38f9983170993a1100ce350d0d4",
+      "blob": "a4fd8696eecac833f817455029fd56902e51dd9c",
       "location": "Visa härledningen – varför gäller brytningslagen?",
       "url": "fy2/kapitel-4/brytningslagen/",
-      "body": "Plan våg vid stillastående plan gränsyta. Samma Δt, gemensam hypotenusa s. sin i=v₁Δt/s, sin b=v₂Δt/s. Dividera: sin i/sin b=v₁/v₂. Med v₁=c/n₁, v₂=c/n₂ fås sin i/sin b=n₂/n₁ ⇒ n₁ sin i=n₂ sin b. Lös b=arcsin(n₁ sin i/n₂) när bryten stråle finns; kontrollera figuren.",
+      "body": "Plan våg vid stillastående plan gränsyta. Samma Δt, gemensam hypotenusa s. sin i=v₁Δt/s, sin b=v₂Δt/s. Vid snett infall med utgående bruten stråle, dividera: sin i/sin b=v₁/v₂. Med v₁=c/n₁, v₂=c/n₂ fås sin i/sin b=n₂/n₁ ⇒ n₁ sin i=n₂ sin b. Lös b=arcsin(n₁ sin i/n₂) när bryten stråle finns; kontrollera figuren. Vid i=0° gäller likheten direkt.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -8030,7 +8030,7 @@
         "prisma"
       ],
       "path": "fy2/kapitel-4/brytningslagen/index.html",
-      "blob": "05f3113c5da9f38f9983170993a1100ce350d0d4",
+      "blob": "a4fd8696eecac833f817455029fd56902e51dd9c",
       "location": "När ljuset inte lämnar glaset",
       "url": "fy2/kapitel-4/brytningslagen/",
       "body": "Vid övergång från optiskt tätare till tunnare medium växer brytningsvinkeln snabbare än infallsvinkeln. Gränsvinkel då b=90°, över den uppstår totalreflektion. Optisk fiber utnyttjar detta. Prisma: olika våglängder bryts olika mycket; violett bryts mer än rött i källans demonstration.",
@@ -23420,7 +23420,7 @@
       },
       {
         "path": "fy2/kapitel-4/cd-laboration/index.html",
-        "blob": "14a12303612adc1a20e771b876fdfc8211c3abf3",
+        "blob": "613314c3133972fbda2808512bb9ec5351f68488",
         "locations": [
           {
             "title": "Rikta och märk",
@@ -23457,7 +23457,7 @@
       },
       {
         "path": "fy2/kapitel-4/brytningslagen/index.html",
-        "blob": "05f3113c5da9f38f9983170993a1100ce350d0d4",
+        "blob": "a4fd8696eecac833f817455029fd56902e51dd9c",
         "locations": [
           {
             "title": "Normal och vinklar",
@@ -23494,7 +23494,7 @@
       },
       {
         "path": "fy2/kapitel-4/raknestuga-v7-v8/index.html",
-        "blob": "c6b7f4527daf12ddbf9e9859741013c931a07a8a",
+        "blob": "87f472c36e40f8e456f427d1865fb118cd1d0c00",
         "locations": [
           {
             "title": "Fyra läxor",
