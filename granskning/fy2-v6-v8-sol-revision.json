@@ -2,22 +2,22 @@
   "base": "81b943a7038be7f71128ff38e38127c77f9a902e",
   "files": {
     "fy2/kapitel-4/cd-laboration/index.html": {
-      "sha256": "89526a4d1ae513426407fe82ee059298d7a270169d3b9ed7426af9ccfd24e7e6",
+      "sha256": "e51ac1833ce3cd33b046e03601169c3ed22acfe11a253817dd9ea6121d88decc",
       "math": 54,
       "reveals": 1
     },
     "fy2/kapitel-4/brytningslagen/index.html": {
-      "sha256": "77a1797cb3a374e767c5e2a7242be077274445eead193d0314bb752fa93defa1",
+      "sha256": "64966a9a7d441a07d0fa83a078af781c76ce88286727241bd8b0f64a5fb81f65",
       "math": 50,
       "reveals": 7
     },
     "fy2/kapitel-4/raknestuga-v7-v8/index.html": {
-      "sha256": "bfdf7d3500c0126ba13c7113ba4cff4eee3edc164415b989684d73702ffb45fd",
+      "sha256": "10e8827fcecb4d636ebb3aefed4a2d4deff5978aab4590ceab8e312e70121954",
       "math": 1,
       "reveals": 0
     },
     "fy2/kapitel-4/andra-chansen-em-vagor/index.html": {
-      "sha256": "920b30c986d050af6527d83b23aba3bcff55a16092b9148eb939e6923ad1b8be",
+      "sha256": "674f938029af70d505d100a764170af9c090c77d73beb4a0d25b4a65de311306",
       "math": 0,
       "reveals": 0
     }

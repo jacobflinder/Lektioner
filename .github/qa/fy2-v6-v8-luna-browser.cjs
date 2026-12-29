@@ -8,7 +8,7 @@ async function bounds(p,tag){assert.ok(await p.evaluate(()=>document.documentEle
 (async()=>{
 const browser=await chromium.launch();
 try{
-for(const [width,height,touch] of [[390,844,true],[1366,768,false]]){
+for(const [width,height,touch] of [[320,720,true],[390,844,true],[1366,768,false]]){
 const context=await browser.newContext({viewport:{width,height},hasTouch:touch});
 for(const [slug,count] of lessons){
  const p=await context.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
@@ -50,8 +50,32 @@ for(const [slug,count] of lessons){
    await p.keyboard.press('ArrowRight');assert.equal(Number(await range.inputValue()),before+1);
    assert.equal(await p.locator('#count').innerText(),'9 / '+count);
   }
+  const buttonBox=await open.boundingBox(),imageBox=await open.locator('img').boundingBox();
+  assert.ok(buttonBox&&imageBox&&imageBox.x>=buttonBox.x-1&&imageBox.x+imageBox.width<=buttonBox.x+buttonBox.width+1,slug+' avatar inside button');
   await open.click();await dialog.waitFor({state:'visible'});
   await frame.locator('#context').filter({hasText:new RegExp('Bild '+(i+1)+' ·')}).waitFor({timeout:15000});
+  if(i===0){
+   for(const [mode,label] of [['summary','Det viktigaste här'],['prior','Det här behöver du kunna'],['example','Ett enklare exempel'],['practice','Din egen uppgift'],['test','Pröva utan hjälp'],['challenge','Gå ett steg längre']]){
+    const b=frame.locator('[data-mode='+mode+']');
+    if(!await b.isEnabled()){assert.ok(await frame.locator('#guard').isVisible());continue}
+    await b.click();await frame.locator('#message h2').filter({hasText:label}).waitFor();
+    assert.equal(await b.getAttribute('aria-pressed'),'true');
+   }
+   const question=frame.locator('#slide-questions button').first();
+   if(await question.count()&&await question.isEnabled()){
+    await question.click();await frame.locator('#message .jafla-source-explanation').waitFor();
+   }
+   const test=frame.locator('[data-mode=test]');
+   if(await test.isEnabled()){
+    await test.click();
+    const attempt=frame.locator('#practice-host .practice-view:visible textarea');
+    if(await attempt.count()){
+     const next=frame.locator('#practice-host .practice-view:visible button').first();
+     assert.equal(await next.isEnabled(),false);await attempt.fill('Jag ritar och väljer samband.');
+     assert.equal(await next.isEnabled(),true);await next.click();
+    }
+   }
+  }
   const explain=frame.locator('[data-mode=explain]');
   if(await explain.isEnabled()){
    await explain.click();await frame.locator('#message h2').filter({hasText:'Förklaring till bilden'}).waitFor();

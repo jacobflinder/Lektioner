@@ -1966,7 +1966,7 @@
     },
     "fy2/kapitel-4/raknestuga-v7-v8/index.html": {
       "kind": "content",
-      "sourceDigest": "4b3e31306178db985ccd05ff793429f46252916fdab6720733270b396ae9af5d",
+      "sourceDigest": "564bd68ba4fde1d1377a7fa320b09f384b693b558ad971656c31e6e4fb17a060",
       "cardIds": [
         "fy2-optics-review"
       ],
@@ -2024,7 +2024,7 @@
     },
     "fy2/kapitel-4/cd-laboration/index.html": {
       "kind": "content",
-      "sourceDigest": "85018b13ccc3721d5c4d7df8cb5d763bce6806927a24cbbc9f98bb7d91a6a04a",
+      "sourceDigest": "9155128b275c330146f5b82f0ec0fbb154437e0a2bcf35aeb3b7818e2404ad93",
       "cardIds": [
         "fy2-cd-depth",
         "fy2-cd-length",
@@ -2036,7 +2036,7 @@
     },
     "fy2/kapitel-4/brytningslagen/index.html": {
       "kind": "content",
-      "sourceDigest": "0c1300554802df79bc82fbf3a7900b013351b13a8fafe1fbd9db9232efba8ebb",
+      "sourceDigest": "4e5fb7b341b5ee3bbb43a16aea6a112088707361b60d270ce7b3167323315ee8",
       "cardIds": [
         "fy2-refraction",
         "fy2-refraction-book",

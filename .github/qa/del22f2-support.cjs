@@ -42,7 +42,28 @@ if(i===0){await level(p,5);await compare(p,a,name+' 5%',false);await level(p,100
 const blocks=s.locator('[data-pf-block]:visible');const ids=await blocks.evaluateAll(es=>es.map((e,i)=>({i,ok:e.matches('p,li,.math,.question')&&!e.querySelector('button,input,select,summary,a,svg,canvas')&&e.getBoundingClientRect().height>0})).filter(x=>x.ok).map(x=>x.i));
 if(ids.length>=1){for(const k of ids.slice(0,2)){const h=blocks.nth(k);await h.scrollIntoViewIfNeeded();if(width===390)await h.tap();else await h.click();await pause(p);assert.equal(await h.getAttribute('data-pf-active'),'true',name+' independent focus click');}}
 await panel(p,'pf-all');await compare(p,a,name+' all');assert.equal(await s.locator('.reveal:visible').count(),0,'show all never reveals hidden answers');await shot(p,name+'-all');await panel(p,'pf-none');
-for(const [di,d] of (await s.locator('details:visible').all()).entries()){const od=os.locator('details:visible').nth(di);assert.equal(await d.evaluate(e=>e.open),false);await d.locator(':scope > summary').click();await od.locator(':scope > summary').click();await pause(p);await pause(a);assert.equal(await d.evaluate(e=>e.open),true);await compare(p,a,name+' details '+di+' dim',false);await panel(p,'pf-all');await compare(p,a,name+' details '+di+' all');await shot(p,name+'-details-'+di);await panel(p,'pf-none');await d.locator(':scope > summary').click();await od.locator(':scope > summary').click();await pause(p);await pause(a);assert.equal(await d.evaluate(e=>e.open),false);steps+=2;}const btn=s.locator('button.show:visible'),oldbtn=os.locator('button.show:visible');assert.equal(await btn.count(),await oldbtn.count());
+// WebKit can report a nested summary as visible while its parent is closed.
+ // Open top-level disclosures first, then test their nested disclosures in place.
+ const details=s.locator('details'),oldDetails=os.locator('details');
+ for(let di=0;di<await details.count();di++){
+  const d=details.nth(di),od=oldDetails.nth(di);
+  if(await d.evaluate(e=>!!e.parentElement.closest('details')))continue;
+  assert.equal(await d.evaluate(e=>e.open),false);
+  await d.locator(':scope > summary').click();await od.locator(':scope > summary').click();
+  await pause(p);await pause(a);assert.equal(await d.evaluate(e=>e.open),true);
+  await compare(p,a,name+' details '+di+' dim',false);await panel(p,'pf-all');await compare(p,a,name+' details '+di+' all');await shot(p,name+'-details-'+di);await panel(p,'pf-none');
+  const nested=d.locator('details'),oldNested=od.locator('details');
+  for(let ni=0;ni<await nested.count();ni++){
+   const child=nested.nth(ni),oldChild=oldNested.nth(ni);
+   await child.locator(':scope > summary').click();await oldChild.locator(':scope > summary').click();
+   await pause(p);await pause(a);assert.equal(await child.evaluate(e=>e.open),true);
+   await compare(p,a,name+' nested '+di+'/'+ni,false);await panel(p,'pf-all');await compare(p,a,name+' nested all '+di+'/'+ni);await shot(p,name+'-nested-'+di+'-'+ni);await panel(p,'pf-none');
+   await child.locator(':scope > summary').click();await oldChild.locator(':scope > summary').click();steps+=2;
+  }
+  await d.locator(':scope > summary').click();await od.locator(':scope > summary').click();
+  await pause(p);await pause(a);assert.equal(await d.evaluate(e=>e.open),false);steps+=2;
+ }
+ const btn=s.locator('button.show:visible'),oldbtn=os.locator('button.show:visible');assert.equal(await btn.count(),await oldbtn.count());
 for(let j=0;j<await btn.count();j++){for(const b of [btn.nth(j),oldbtn.nth(j)])await b.click();await pause(p);const revealed=btn.nth(j).locator('xpath=following-sibling::*[1]');assert.equal(await revealed.isVisible(),true);const focusStates=await revealed.evaluate(e=>[e,...e.querySelectorAll('[data-pf-block]')].filter(x=>x.hasAttribute('data-pf-block')&&x.getClientRects().length).map(x=>x.getAttribute('data-pf-active')));assert.ok(focusStates.length&&focusStates.every(v=>v==='true'),name+' newly opened solution fully legible '+focusStates);await compare(p,a,name+' reveal dim',false);await panel(p,'pf-all');await compare(p,a,name+' reveal all');await shot(p,name+'-reveal-'+j);await panel(p,'pf-none');for(const b of [btn.nth(j),oldbtn.nth(j)])await b.click();await compare(p,a,name+' close',false);assert.equal(await revealed.isVisible(),false);steps+=2;}
 assert.equal(await s.locator('.model').count(),0,'No new models on lab or assessment support pages');
 for(const link of await s.locator('a[href]:visible').elementHandles()){const href=await link.getAttribute('href');await link.evaluate(e=>e.addEventListener('click',ev=>{ev.preventDefault();e.dataset.pfQaLink='clicked'},{once:true}));await link.click();assert.equal(await link.getAttribute('data-pf-qa-link'),'clicked');assert.equal(await link.getAttribute('href'),href);await link.evaluate(e=>delete e.dataset.pfQaLink);steps++;}
