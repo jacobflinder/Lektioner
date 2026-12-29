@@ -366,6 +366,7 @@ math[display="block"] {
 }
 
 /* Keep long labels inside the diagram at tablet widths. */
-.venn.three .circle-name {
+.venn.three .circle-name,
+.venn.three .circle-name:first-of-type {
   left: clamp(4.5rem, var(--x), calc(100% - 4.5rem));
 }
