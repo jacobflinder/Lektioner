@@ -34,13 +34,21 @@ jobs:
           git diff --exit-code -- mato1c/planering/index.html
           npm install --no-save playwright@1.56.1
           npx playwright install --with-deps ${{ matrix.browser }}
-      - name: Check unchanged planning source and all 73 entries
+      - name: Check planning source and all 73 entries
         run: |
-          git diff --exit-code c71f3ce6b3017bd9e0a9557e8accf100b7202638 -- mato1c/planering/planering-data.json
           node - <<'NODE'
           const assert=require('node:assert/strict'),fs=require('fs'),{execFileSync}=require('child_process');
           const file='mato1c/planering/index.html';
           const rows=s=>[...s.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(m=>m[0].replace(/<math aria-label="([ea]ˣ)" display="inline"><msup><mi>[ea]<\/mi><mi>x<\/mi><\/msup><\/math>/g,'$1'));
+          const dates=['2027-02-09','2027-02-11','2027-02-16','2027-02-18','2027-02-23','2027-02-25'];
+          const title='Repetition inför Andra chansen – arbeta med uppgifter';
+          const baseline=JSON.parse(execFileSync('git',['show','c71f3ce6b3017bd9e0a9557e8accf100b7202638:mato1c/planering/planering-data.json'],{encoding:'utf8'}));
+          const source=JSON.parse(fs.readFileSync('mato1c/planering/planering-data.json','utf8'));
+          let count=0;
+          for(const week of source.weeks) for(const row of week.items) if(dates.includes(row.date)){
+            assert.equal(row.kind,'note'); assert.equal(row.title,title); row.title='Innehåll meddelas'; count++;
+          }
+          assert.equal(count,6); assert.deepEqual(source,baseline);
           const before=rows(execFileSync('git',['show','c71f3ce6b3017bd9e0a9557e8accf100b7202638:'+file],{encoding:'utf8'}));
           const current=fs.readFileSync(file,'utf8');
           const revision=fs.readFileSync('mato1c/planering/integral-revision.html','utf8').trim();
@@ -48,7 +56,14 @@ jobs:
           const review=rows(current).filter(row=>row.includes('id="pass-2026-51-1"'));
           assert.equal(review.length,1);assert.ok(review[0].includes(revision));
           assert.equal(current.split(revision).length,2,'Repetition only at intended pass');
-          assert.equal(before.length,73);assert.deepEqual(rows(current.replace(revision,'')),before);
+          const normalized=rows(current.replace(revision,'')).map(row=>{
+            if(dates.some(date=>row.includes('data-date="'+date+'"'))){
+              assert.ok(row.includes('<h3>'+title+'</h3>'));
+              return row.replace('<h3>'+title+'</h3>','<h3>Innehåll meddelas</h3>');
+            }
+            return row;
+          });
+          assert.equal(before.length,73);assert.deepEqual(normalized,before);
           NODE
       - run: |
           python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/planering-http.log 2>&1 &
