@@ -7602,7 +7602,7 @@
         "vågoptiken"
       ],
       "path": "fy2/kapitel-4/raknestuga-v7-v8/index.html",
-      "blob": "12d90c7ca8f0469122f991fcefafdb6262abdb84",
+      "blob": "b188318bec4cc307b1ba049747e18c8e986d9d58",
       "location": "Fyra läxor",
       "url": "fy2/kapitel-4/raknestuga-v7-v8/",
       "body": "Elektromagnetiska vågor 401–409, s. 217–222; gitter 410–420, s. 223–229; diffraktion 421–423, s. 230,232–234; brytningslagen 438–442, s. 241–245. Doppler s. 231 och 424–427 ingår inte. Rita figur och välj samband beroende på vågutbredning, ljust maximum, mörkt minimum eller bruten stråle. Träna i Kunskapsmatrisen enligt lärarens anvisning, utan bedömningsfacit.",
@@ -7807,7 +7807,7 @@
         "vinklar"
       ],
       "path": "fy2/kapitel-4/brytningslagen/index.html",
-      "blob": "827ec73f0144f0c6117c23dc7f6ea7a323db4483",
+      "blob": "af6e3445edc875f107cea973747446f9e89561e6",
       "location": "Normal och vinklar",
       "url": "fy2/kapitel-4/brytningslagen/",
       "body": "Vinklar i (infall) och b (brytning) mäts från normalen. n=c/v. v=λf; frekvensen är konstant vid gränsen, λ=c/(nf). Större n ger mindre v och λ, vid snett infall brytning mot normalen när ljuset går in i optiskt tätare medium. Reflektionsvinkeln är lika med infallsvinkeln. Vid vinkelrätt infall ändras inte riktningen.",
@@ -7824,7 +7824,7 @@
         "brytningslagen"
       ],
       "path": "fy2/kapitel-4/brytningslagen/index.html",
-      "blob": "827ec73f0144f0c6117c23dc7f6ea7a323db4483",
+      "blob": "af6e3445edc875f107cea973747446f9e89561e6",
       "location": "Bokarbete och läxa",
       "url": "fy2/kapitel-4/brytningslagen/",
       "body": "Läs s. 241–245, uppgifter 438–442 på s. 245. Rita figuren, visa avgörande led. Socrative enligt källan, utan frågor/svar.",
@@ -7942,7 +7942,7 @@
         "princip"
       ],
       "path": "fy2/kapitel-4/brytningslagen/index.html",
-      "blob": "827ec73f0144f0c6117c23dc7f6ea7a323db4483",
+      "blob": "af6e3445edc875f107cea973747446f9e89561e6",
       "location": "Visa härledningen – varför gäller brytningslagen?",
       "url": "fy2/kapitel-4/brytningslagen/",
       "body": "Plan våg vid stillastående plan gränsyta. Samma Δt, gemensam hypotenusa s. sin i=v₁Δt/s, sin b=v₂Δt/s. Vid snett infall med utgående bruten stråle, dividera: sin i/sin b=v₁/v₂. Med v₁=c/n₁, v₂=c/n₂ fås sin i/sin b=n₂/n₁ ⇒ n₁ sin i=n₂ sin b. Lös b=arcsin(n₁ sin i/n₂) när bryten stråle finns; kontrollera figuren. Vid i=0° gäller likheten direkt.",
@@ -8030,7 +8030,7 @@
         "prisma"
       ],
       "path": "fy2/kapitel-4/brytningslagen/index.html",
-      "blob": "827ec73f0144f0c6117c23dc7f6ea7a323db4483",
+      "blob": "af6e3445edc875f107cea973747446f9e89561e6",
       "location": "När ljuset inte lämnar glaset",
       "url": "fy2/kapitel-4/brytningslagen/",
       "body": "Vid övergång från optiskt tätare till tunnare medium växer brytningsvinkeln snabbare än infallsvinkeln. Gränsvinkel då b=90°, över den uppstår totalreflektion. Optisk fiber utnyttjar detta. Prisma: olika våglängder bryts olika mycket; violett bryts mer än rött i källans demonstration.",
@@ -23457,7 +23457,7 @@
       },
       {
         "path": "fy2/kapitel-4/brytningslagen/index.html",
-        "blob": "827ec73f0144f0c6117c23dc7f6ea7a323db4483",
+        "blob": "af6e3445edc875f107cea973747446f9e89561e6",
         "locations": [
           {
             "title": "Normal och vinklar",
@@ -23494,7 +23494,7 @@
       },
       {
         "path": "fy2/kapitel-4/raknestuga-v7-v8/index.html",
-        "blob": "12d90c7ca8f0469122f991fcefafdb6262abdb84",
+        "blob": "b188318bec4cc307b1ba049747e18c8e986d9d58",
         "locations": [
           {
             "title": "Fyra läxor",

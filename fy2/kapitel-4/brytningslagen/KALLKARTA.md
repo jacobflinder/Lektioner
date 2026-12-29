@@ -21,3 +21,6 @@ Originalets film är metodunderlag. Den separata generiska mindmapbilden och fil
 
 ## Sol V6–V8
 Samma 12 bilder, fysisk demoordning, metod, GeoGebra, läxa och Socrative. Bild 1–8: stöd vid normal, vinkelrätt infall, korrigering, vågsamband och Huygens geometri. Bild 9: lokal modell med omvänd övergång och exakt gränsläge, utan förändring av övriga kapitlets modeller. Bild 10: egen uppgift till GeoGebra. Individuell slutkontroll kvar.
+
+## Lunas kontroll av GeoGebra
+Originalets länk till e4qxkkfr behålls. Den hämtade GeoGebra-konstruktionen heter Superpos och innehåller summerade vågpulser, inte en brytningsmodell med brytningsindex. Bild 10 skiljer därför vågövningen från brytningen i den lokala modellen på bild 9. Ingen ny extern modell ersätter originalet.

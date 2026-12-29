@@ -21,4 +21,18 @@ assert.match(angle(0),/ändras inte riktningen/);assert.match(angle(30),/19,47/)
 rev.checked=true;rev.callbacks.change();assert.match(angle(30),/48,59/);assert.match(angle(41),/från normalen/);assert.match(angle(42),/Totalreflektion/);assert.match(angle(45),/Totalreflektion/);assert.doesNotMatch(res.innerHTML,/NaN/);
 crit.checked=true;crit.callbacks.change();assert.equal(model.dataset.state,'granslage');assert.match(res.innerHTML,/90/);
 get('.model-reset').callbacks.click();assert.equal(model.dataset.state,'brytning');assert.equal(Number(input.value),35);
+// Live hashes exclude the launcher tag, exactly as launcher.js does.
+const versions=JSON.parse(read('jafla/vecka4/live-source-versions.json'));
+const sha=s=>require('node:crypto').createHash('sha256').update(s).digest('hex');
+const tag='<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-source-help></script>';
+const sandbox={};vm.runInNewContext(read('jafla/vecka4/live-lessons.js'),sandbox);
+for(const [i,id] of ['cd','brytning','raknestuga','andra-chansen'].entries()){
+ const key='live-fy2-'+id;
+ for(const f of versions[key])assert.equal(sha(read(f.path).replace(tag,'')),f.sha256,'Jafla source '+f.path);
+ const html=read(root+parts[i]+'/index.html');
+ const titles=[...html.matchAll(/<section class="slide"[\s\S]*?<\/section>/g)].map(m=>m[0].match(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/)[1].replace(/<[^>]+>/g,'').trim());
+ assert.deepEqual(titles,Array.from(sandbox.J15LiveSlides[key],s=>s.title),'Jafla slide titles '+key);
+}
+assert.ok(read(root+'brytningslagen/index.html').includes('Superpos'));
+assert.ok(read(root+'andra-chansen-em-vagor/index.html').includes('52N2An4XCns'));
 console.log('PASS: fyra sidor, tio repetitionskort, två V8-ingångar, bokintervall, CD-härledningar, Socrative samt modellens numeriska gränsfall.');

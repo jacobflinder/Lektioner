@@ -15,6 +15,18 @@ for(const [slug,count] of lessons){
  const url=base+slug+'/';await p.goto(url);
  const open=p.locator('#j15-open'),dialog=p.locator('[data-jafla-source-dialog]'),frame=p.frameLocator('[data-jafla-source-frame]');
  await p.waitForFunction(()=>{const b=document.querySelector('#j15-open');return b&&!b.disabled},null,{timeout:30000});
+ await p.locator('#next').focus();await p.keyboard.press('ArrowRight');
+ assert.equal(await p.locator('#count').innerText(),'2 / '+count);
+ await p.keyboard.press('ArrowLeft');assert.equal(await p.locator('#count').innerText(),'1 / '+count);
+ if(slug==='cd-laboration'){
+  const cdp=await context.newCDPSession(p);await cdp.send('Emulation.setPageScaleFactor',{pageScaleFactor:1.25});
+  await bounds(p,'zoom');await cdp.send('Emulation.setPageScaleFactor',{pageScaleFactor:1});await cdp.detach();
+  if(await p.evaluate(()=>document.fullscreenEnabled)){
+   await p.evaluate(()=>{const b=document.createElement('button');b.id='qa-fullscreen';b.textContent='Fullscreen';b.onclick=()=>document.documentElement.requestFullscreen();document.body.append(b)});
+   await p.locator('#qa-fullscreen').click();await p.waitForFunction(()=>!!document.fullscreenElement);
+   await p.evaluate(()=>document.exitFullscreen());await p.locator('#qa-fullscreen').evaluate(e=>e.remove());
+  }
+ }
  const focus=async action=>{await p.locator('#pf-handle').click();await p.locator('#'+action).click();await p.locator('#pf-close').click();await stable(p)};
  await focus('pf-toggle');assert.equal(await p.locator('html').getAttribute('data-pf-enabled'),'true');
  await focus('pf-all');await focus('pf-none');await focus('pf-toggle');
@@ -33,6 +45,11 @@ for(const [slug,count] of lessons){
    await summary.click();
   }
   for(const b of await slide.locator('button.show:visible').all()){await b.click();await bounds(p,slug+' reveal');await b.click()}
+  if(slug==='brytningslagen'&&i===8){
+   const range=slide.locator('input[type=range]');await range.focus();const before=Number(await range.inputValue());
+   await p.keyboard.press('ArrowRight');assert.equal(Number(await range.inputValue()),before+1);
+   assert.equal(await p.locator('#count').innerText(),'9 / '+count);
+  }
   await open.click();await dialog.waitFor({state:'visible'});
   await frame.locator('#context').filter({hasText:new RegExp('Bild '+(i+1)+' ·')}).waitFor({timeout:15000});
   const explain=frame.locator('[data-mode=explain]');

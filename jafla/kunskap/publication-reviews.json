@@ -1966,7 +1966,7 @@
     },
     "fy2/kapitel-4/raknestuga-v7-v8/index.html": {
       "kind": "content",
-      "sourceDigest": "ed4a20985f339cee211b80515f748e7f5c5c7856b35c6219994b3c3e043678a9",
+      "sourceDigest": "4b3e31306178db985ccd05ff793429f46252916fdab6720733270b396ae9af5d",
       "cardIds": [
         "fy2-optics-review"
       ],
@@ -2001,7 +2001,7 @@
     },
     "fy2/kapitel-4/interferens-spalt-gitter/index.html": {
       "kind": "content",
-      "sourceDigest": "2e49c0765bbdb6ea9792abf85f9cc5155b5fbf52d089eed3c94ecd9d0ca7783e",
+      "sourceDigest": "91e815cc9f981dfbd56721a8038b523468f393eabe12d5d1d7e5b760311c2f82",
       "cardIds": [
         "fy2-grating-book",
         "fy2-grating-proof",
@@ -2013,7 +2013,7 @@
     },
     "fy2/kapitel-4/diffraktion/index.html": {
       "kind": "content",
-      "sourceDigest": "3341b4f1c892a0ed0f6a8b5bf069652aab2af7dc77d7576942695fbbb27a5e81",
+      "sourceDigest": "d5d6732f67c5da5f2cb6983bf8002d9c991d3faa258b48153d999720b6c36b94",
       "cardIds": [
         "fy2-diffraction-book",
         "fy2-diffraction-minima",
@@ -2024,7 +2024,7 @@
     },
     "fy2/kapitel-4/cd-laboration/index.html": {
       "kind": "content",
-      "sourceDigest": "5f3d34eaeac7fdd7ddf18965a5d24cee9fc88f21661d8e311abe94e8e966c6b3",
+      "sourceDigest": "85018b13ccc3721d5c4d7df8cb5d763bce6806927a24cbbc9f98bb7d91a6a04a",
       "cardIds": [
         "fy2-cd-depth",
         "fy2-cd-length",
@@ -2036,7 +2036,7 @@
     },
     "fy2/kapitel-4/brytningslagen/index.html": {
       "kind": "content",
-      "sourceDigest": "3ae72f3713a9b1592f80d87e7c0ef852755659ce684cefe384f94526ba6947c5",
+      "sourceDigest": "0c1300554802df79bc82fbf3a7900b013351b13a8fafe1fbd9db9232efba8ebb",
       "cardIds": [
         "fy2-refraction",
         "fy2-refraction-book",
@@ -3144,14 +3144,14 @@
     },
     "jafla/vecka4/live-lessons.js": {
       "kind": "content",
-      "sourceDigest": "546db7a13bf8ebb55a1cf67e137a20bdeb34963c6fac2c1c0db32365829f3b2f",
+      "sourceDigest": "cbd88d111733aaa059b62f4b9779bc5dfef3b309f3ddec5c828bdbe017a811bb",
       "affectedLessons": [
         "fy2/kapitel-4/interferens-spalt-gitter/index.html",
         "fy2/kapitel-4/diffraktion/index.html",
         "fy2/kapitel-4/cd-laboration/index.html",
         "fy2/kapitel-4/brytningslagen/index.html"
       ],
-      "note": "2026-12-28 Sol: endast två lektionsposter ändrade. Neutral färg och halvbredd, separata övningstal, skillnad på ordningsgränser samt hårstråets mätgeometri. Övriga rutter och kort oförändrade. 2026-12-29 Sol: ändrade enbart CD, brytning och det avgränsade förberedelsestödet inför Andra chansen. De tidigare två lektionsposterna har jämförts byte-/objektvis och är oförändrade. Andra chansen är fortsatt skyddad från kunskapskatalog och bedömningsfacit."
+      "note": "2026-12-28 Sol: endast två lektionsposter ändrade. Neutral färg och halvbredd, separata övningstal, skillnad på ordningsgränser samt hårstråets mätgeometri. Övriga rutter och kort oförändrade. 2026-12-29 Sol: ändrade enbart CD, brytning och det avgränsade förberedelsestödet inför Andra chansen. De tidigare två lektionsposterna har jämförts byte-/objektvis och är oförändrade. Andra chansen är fortsatt skyddad från kunskapskatalog och bedömningsfacit. Luna ändrade endast brytningsbildens titel och stöd så att GeoGebra Superpos skiljs från den lokala brytningsmodellen."
     },
     "fy2/kapitel-4/qa/interferens-spalt-gitter.cjs": {
       "kind": "technical-only",
