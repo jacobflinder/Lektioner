@@ -228,7 +228,7 @@
     },
     {
       "path": "fy2/kapitel-4/cd-laboration/index.html",
-      "sha256": "81ce1c1d086bf633a9f5a96730e561602d414d3f238bc84738933a69b801cb30"
+      "sha256": "57a3f728cd81aafd7b2a315488d786cb7b63a360daa4271aa856cd5b0211f575"
     },
     {
       "path": "gemensamt/fokuslage.js",
@@ -241,12 +241,12 @@
       "sha256": "9c14fb8e37181f8a27dad340940bd64a5b3325589264e10eb7cca73921aa4bfc"
     },
     {
-      "path": "fy2/kapitel-4/_shared/models.js",
-      "sha256": "b9f2d992cbb5094b89576feafdfea9111667675ee757253350aaaf47ea29bbc6"
+      "path": "fy2/kapitel-4/brytningslagen/index.html",
+      "sha256": "3371d5109288768a4417fd21d5a0f64c32e2a8304ad01e361d35b38372eba1e4"
     },
     {
-      "path": "fy2/kapitel-4/brytningslagen/index.html",
-      "sha256": "d535ca81e6c7a93ffb1724a781822fa93653c55b96ec517860c77ac0276c9f05"
+      "path": "fy2/kapitel-4/brytningslagen/refraction.js",
+      "sha256": "1fd79785232a430275b45403f1631afd51ae03fd1a49b4c9c8fb48e1eaad6ccd"
     },
     {
       "path": "gemensamt/fokuslage.js",
@@ -260,7 +260,7 @@
     },
     {
       "path": "fy2/kapitel-4/raknestuga-v7-v8/index.html",
-      "sha256": "c3d909c62637f63c6b3ccddb5e36950b34ced7da7ef33cb79dcb13f275df8c5d"
+      "sha256": "9b2284c3ac934e969c53779691977174fab05f92f55707c639bfc157bbb152a3"
     },
     {
       "path": "gemensamt/fokuslage.js",
@@ -274,7 +274,11 @@
     },
     {
       "path": "fy2/kapitel-4/andra-chansen-em-vagor/index.html",
-      "sha256": "24d3298ec6503e2b6d13bf27878effa3a008be7235e1526177c70f5c47fb022b"
+      "sha256": "4f69b33586e8e99e9594c3a25231ee0b7b3c37ec01cd02beb5f691de89696b37"
+    },
+    {
+      "path": "fy2/kapitel-4/andra-chansen-em-vagor/pass.js",
+      "sha256": "42cbdccec47e6cd436f46b358c2aa083f46e9ade4584a9c2696ddeba199d4b25"
     },
     {
       "path": "gemensamt/fokuslage.js",
