@@ -6,7 +6,14 @@ const revised=p=>Object.hasOwn(journal.files,p);
 function check(p,prior,actual,strip){
  if(!revised(p)){assert.equal(strip(actual),strip(prior),p+' exact historical source');return strip(prior)}
  const base=execFileSync('git',['show',journal.base+':'+p],{encoding:'utf8',maxBuffer:32*1024*1024});
- assert.equal(strip(base),strip(prior),p+' historical source before Sol');
+ // The K05 start bridge predates Sol, but postdates the original Del 22F2 ledger.
+ if(p==='fy2/kapitel-4/raknestuga-v7-v8/index.html'){
+  const start='<p class="question">Vilken av dina tidigare uppgifter behöver du förstå bättre innan veckokoll eller Andra chansen?</p>';
+  const before=strip(prior),preSol=strip(base);
+  const bridge=preSol.match(/<div data-start-question>[\s\S]*?<\/details><\/div>/);
+  assert.ok(bridge&&bridge[0].includes(start)&&bridge[0].includes('Visa återblicken från Brytningslagen'));
+  assert.equal(preSol.replace(bridge[0],start),before,p+' pre-Sol K05 addition only');
+ }else assert.equal(strip(base),strip(prior),p+' historical source before Sol');
  assert.equal(hash(actual),journal.files[p].sha256,p+' exact Sol revision');
  return strip(actual);
 }
