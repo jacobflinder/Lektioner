@@ -3281,7 +3281,7 @@
       "note": "2026-12-29: regressionen kräver en aktiv Jafla-knapp vid HTTP-test. Ingen elevlogik eller innehåll förändras; alla tidigare visuella gränser behålls."
     },
     "ma5/kapitel-1/mangdlara.css": {
-      "sourceDigest": "e600179082004d5aaff8e5d4a93f90830246226099a6f364882ef81e8e02ed9f",
+      "sourceDigest": "69b12607d9cb434ddc0620d845e2f2f5d3077c42e41b6266725b197bf8d96b44",
       "kind": "technical-only",
       "note": "Stegvis visning och markering för befintligt stoff i de granskade lektionerna. Ämnesförklaringar och exempel ligger i respektive HTML. Se Sols protokoll för kapitel kapitel-1."
     },

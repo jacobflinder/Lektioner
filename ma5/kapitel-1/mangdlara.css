@@ -370,3 +370,10 @@ math[display="block"] {
 .venn.three .circle-name:first-of-type {
   left: clamp(4.5rem, var(--x), calc(100% - 4.5rem));
 }
+
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .classroom .venn,
+  .classroom #exempel-2b .answer-body .venn.three {
+    max-width: 22rem;
+  }
+}
