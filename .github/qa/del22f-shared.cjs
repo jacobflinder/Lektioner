@@ -33,7 +33,25 @@ async function shot(p,n){await p.screenshot({path:out+'/'+n+'.png',fullPage:true
 async function level(p,v){if(await p.locator('#pf-panel').isHidden())await p.locator('#pf-handle').click();await p.locator('#pf-range').evaluate((e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}))},v);await pause(p);assert.equal(await p.locator('#pf-value').innerText(),v+' %');assert.equal(await p.locator('html').evaluate(e=>e.style.getPropertyValue('--pf-factor')),String(v/100));await p.locator('#pf-close').click()}
 (async()=>{await exactSource();await fs.mkdir(out,{recursive:true});const browser=await ({chromium,webkit}[engine]).launch();const ctx=await browser.newContext({viewport:{width,height},hasTouch:width===390,reducedMotion:'reduce'}),old=await browser.newContext({viewport:{width,height},hasTouch:width===390,reducedMotion:'reduce'});const results=[];try{
 for(const f of ledger){const slug=f.model,url=f.path.replace(/index.html$/,''),p=await ctx.newPage(),a=await old.newPage(),errors=[];p.setDefaultTimeout(6000);a.setDefaultTimeout(6000);p.on('pageerror',e=>errors.push(e.message));let slides=0,steps=0,raw=[];
-try{const [res,before]=await Promise.all([p.goto('http://127.0.0.1:8123/'+url),a.goto('http://127.0.0.1:8124/'+url)]);assert.equal(res.status(),200);assert.equal(before.status(),200);await p.locator('#pf-handle').waitFor();await pause(p);if(await p.locator('html').getAttribute('data-pf-enabled')==='true')await panel(p,'pf-toggle');
+try{const [res,before]=await Promise.all([p.goto('http://127.0.0.1:8123/'+url),a.goto('http://127.0.0.1:8124/'+url)]);assert.equal(res.status(),200);assert.equal(before.status(),200);await p.locator('#pf-handle').waitFor();await pause(p);
+// The shared loader can add a start recall at runtime. Check that addition
+// independently before comparing the original slide with the historical one.
+if(await p.locator('script[data-start-bridge-ht],script[data-start-bridge-vt]').count()){
+ await p.waitForFunction(()=>!!document.querySelector('.lesson-start-bridge, .slide.active [data-start-question]'));
+ const bridge=p.locator('.lesson-start-bridge');
+ if(await bridge.count()){
+  assert.ok((await bridge.locator('p').first().textContent()).trim(),'start recall prompt');
+  const recall=bridge.locator('details');
+  assert.equal(await recall.evaluate(e=>e.open),false);
+  await recall.locator('summary').click();
+  assert.equal(await recall.evaluate(e=>e.open),true);
+  assert.ok((await recall.locator('[data-start-recall]').textContent()).trim(),'start recall content');
+  await recall.locator('summary').click();
+  assert.equal(await recall.evaluate(e=>e.open),false);
+  await bridge.evaluate(e=>e.remove());
+ }
+}
+if(await p.locator('html').getAttribute('data-pf-enabled')==='true')await panel(p,'pf-toggle');
 assert.equal(await p.locator('.slide').count(),f.slides);assert.equal(await a.locator('.slide').count(),f.slides);
 for(let i=0;i<f.slides;i++){const name=slug+'-'+(i+1),s=p.locator('.slide.active'),os=a.locator('.slide.active');assert.equal(await p.locator('#count').textContent(),(i+1)+' / '+f.slides);
 let x=await compare(p,a,name+' off');raw.push({slide:i+1,text:x.raw});await shot(a,name+'-before');await shot(p,name+'-off');
