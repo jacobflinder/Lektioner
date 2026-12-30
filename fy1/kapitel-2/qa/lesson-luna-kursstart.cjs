@@ -6,7 +6,7 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
  try{
   for(const name of ['si-systemet','densitet']){
    const page=await browser.newPage({viewport:{width:1280,height:800}});
-   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   const errors=[],external=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(new URL(r.url()).origin!==new URL(base).origin&& !r.url().startsWith('data:'))external.push(r.url())});
    await page.goto(base+'/fy1/kapitel-2/'+name+'/');
    const host=page.locator('#fy1-kursstart-jafla');
    const open=()=>host.getByRole('button',{name:'Öppna Jafla'}).click();
@@ -40,7 +40,32 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
    }
    await host.getByRole('button',{name:'Visa varför',exact:true}).click();
-   assert.deepEqual(errors,[]);
+   // The shared Jafla entry must close and remain unavailable during individual checks.
+   const shared=page.locator('button[data-jafla-source-help]');
+   await shared.waitFor({state:'visible',timeout:15000});
+   await page.locator('#jump').selectOption('0');
+   await shared.waitFor({state:'visible'});
+   await page.waitForFunction(()=>!document.querySelector('button[data-jafla-source-help]')?.disabled,{},{timeout:20000});
+   await shared.click();
+   const sharedDialog=page.locator('[data-jafla-source-dialog]');
+   await sharedDialog.waitFor({state:'visible'});
+   for(const index of name==='si-systemet'?['8','10']:['10']){
+    await page.locator('#jump').selectOption(index);
+    await shared.waitFor({state:'hidden'});
+    await sharedDialog.waitFor({state:'hidden'});
+    assert(await host.isHidden());
+    assert.equal(await page.locator('html').getAttribute('data-fy1-protected'),'');
+   }
+   await page.locator('#jump').selectOption('0');
+   await shared.waitFor({state:'visible'});
+   assert(await host.isVisible());
+   await page.locator('#jump').focus();
+   await page.keyboard.press('End');
+   await page.keyboard.press('Home');
+   await page.getByRole('button',{name:'Återställ bilden'}).click();
+   assert.deepEqual(errors,[]);assert.deepEqual(external,[],'Lokalt stöd ska fungera utan externa anrop');
+   const sizes=await page.evaluate(()=>performance.getEntriesByType('resource').reduce((a,r)=>a+ r.transferSize,0));
+   console.log(name+' browser resource transfer bytes (inklusive lokalt stöd och cache): '+sizes);
    await page.close();
   }
  }finally{await browser.close()}
