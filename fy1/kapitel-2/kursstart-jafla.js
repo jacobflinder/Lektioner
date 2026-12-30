@@ -103,9 +103,18 @@ const face=n=>{avatar.src='../../../jafla/avatar/pose-'+n+'.jpg'};face(4);
 const nav=document.createElement('nav');nav.setAttribute('aria-label','Välj hjälp');nav.style.cssText='display:flex;flex-wrap:wrap;gap:6px';panel.append(nav);
 const output=document.createElement('div');output.setAttribute('aria-live','polite');panel.append(output);let mark=null;
 const pointer=document.createElement('span');pointer.innerHTML='<img alt="" style="width:44px;height:44px;border-radius:50%;vertical-align:middle" src="../../../jafla/avatar/pose-5.jpg"><svg width="20" height="22" viewBox="0 0 20 22" style="vertical-align:middle"><path d="M0 11H17M10 4L17 11L10 18" stroke="#006758" stroke-width="3" fill="none"/></svg>';pointer.setAttribute('aria-hidden','true');pointer.style.cssText='position:fixed;pointer-events:none;z-index:20;color:#086c7b;font-size:30px;line-height:1;display:none';document.body.append(pointer);
-function positionPointer(){if(!mark||!mark.isConnected||panel.hidden||host.hidden){pointer.style.display='none';return}const r=mark.getBoundingClientRect();const room=innerWidth>=760&&r.left>=68&&![...document.elementsFromPoint(r.left-33,r.top+20)].some(e=>e.closest('math,button,td,p,text'))&&r.top>=0&&r.top<innerHeight-58;pointer.style.display=room?'block':'none';if(room){pointer.style.left=(r.left-67)+'px';pointer.style.top=Math.max(0,r.top-11)+'px';if(mark.hasAttribute('data-jf-point')){const box=pointer.getBoundingClientRect();const hit=[...mark.ownerSVGElement.querySelectorAll('text')].some(e=>{const t=e.getBoundingClientRect();return t.left<box.right&&t.right>box.left&&t.top<box.bottom&&t.bottom>box.top});if(hit)pointer.style.display='none'}}}
+function positionPointer(){
+ if(mark?.isConnected&&mark.hasAttribute('data-jf-point')){
+  const svg=mark.ownerSVGElement,box=svg.getBoundingClientRect(),r=mark.getBoundingClientRect();
+  const y=r.top+r.height/2;
+  const room=!panel.hidden&&!host.hidden&&innerWidth>=850&&box.left>76&&y>26&&y<innerHeight-26;
+  pointer.style.display=room?'block':'none';
+  if(room){pointer.querySelector('img').src=avatar.src;pointer.style.left=(box.left-72)+'px';pointer.style.top=(y-22)+'px'}
+  return
+ }
+ if(!mark||!mark.isConnected||panel.hidden||host.hidden){pointer.style.display='none';return}const r=mark.getBoundingClientRect();const room=innerWidth>=760&&r.left>=68&&![...document.elementsFromPoint(r.left-33,r.top+20)].some(e=>e.closest('math,button,td,p,text'))&&r.top>=0&&r.top<innerHeight-58;pointer.style.display=room?'block':'none';if(room){pointer.style.left=(r.left-67)+'px';pointer.style.top=Math.max(0,r.top-11)+'px';if(mark.hasAttribute('data-jf-point')){const box=pointer.getBoundingClientRect();const hit=[...mark.ownerSVGElement.querySelectorAll('text')].some(e=>{const t=e.getBoundingClientRect();return t.left<box.right&&t.right>box.left&&t.top<box.bottom&&t.bottom>box.top});if(hit)pointer.style.display='none'}}}
 addEventListener('resize',positionPointer);addEventListener('scroll',positionPointer,true);
-const clear=()=>{if(mark){mark.style.outline=mark.dataset.jaflaOutline||'';mark.style.stroke=mark.dataset.jaflaStroke||'';delete mark.dataset.jaflaOutline;delete mark.dataset.jaflaStroke;mark=null}output.replaceChildren();pointer.style.display='none'};
+const clear=()=>{avatar.style.removeProperty('display');output.classList.remove('jf-story');if(mark){mark.style.outline=mark.dataset.jaflaOutline||'';mark.style.stroke=mark.dataset.jaflaStroke||'';delete mark.dataset.jaflaOutline;delete mark.dataset.jaflaStroke;mark=null}output.replaceChildren();pointer.style.display='none'};
 const active=()=>document.querySelector('.slide.active');
 const target=()=>{const i=getIndex();const sel=si?(i===3?'.light-route':i===7?'#dimension-model':i===1||i===2?'.side':'.body-copy'):(i===7?'#density-model':i===0||i===3||i===8?'.side':'.body-copy');return active()?.querySelector(sel)};
 function point(selector){if(!guides[getIndex()])return;const t=selector?active()?.querySelector(selector):target();if(!t||!t.getClientRects().length)return;if(mark!==t){clear();mark=t;t.dataset.jaflaOutline=t.style.outline;t.style.outline='3px solid #08788b';if(t.hasAttribute('data-delta-v')||t.hasAttribute('data-delta-m')){t.dataset.jaflaStroke=t.style.stroke;t.style.stroke='#08788b';}}positionPointer();if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&pointer.style.display==='block')pointer.animate([{transform:'translateX(-5px)'},{transform:'translateX(0)'}],{duration:220});face(5);output.textContent='👉 '+guides[getIndex()][0];const view=document.createElement('button');view.type='button';view.textContent='Till markerad detalj';view.onclick=()=>{t.scrollIntoView({block:'center',behavior:'instant'});positionPointer()};output.append(view);}
@@ -178,6 +187,7 @@ function diagram(i,phase=2,c){
   caption='Bollen · följ kolumnen för storlek och raden för fart.';
  }else{
   if(si&&i===1&&c&&c.aliases.length>=2&&c.term!=='Hastighet')labels=[c.term,c.aliases[0],c.symbol];
+  if(si&&i===1&&c?.term==='Celsius')labels=['Temperatur','kelvin','K'];
   if(si&&i===2&&c&&prefixes.some(p=>p[0]===c.term)){const p=prefixes.find(p=>p[0]===c.term);labels=[p[0],p[1]||'–','10'+[...String(p[2])].map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]||'⁻').join('')]}
   const w=308/labels.length;
   labels.forEach((a,j)=>{let x=w*(j+.5);if(j)line(x-w,52,x,52,teal);line(x,44,x,60,teal,3);txt(x,30,a,j===1?orange:ink,Math.min(15,1.56*w/a.length));
@@ -253,17 +263,31 @@ const css=document.createElement('style');css.textContent=`
 .jf-link img{width:26px;height:26px;border-radius:50%;vertical-align:middle;margin-right:6px}
 @media print{.jf-link,#fy1-kursstart-jafla{display:none!important}}`;
 css.textContent+='#fy1-kursstart-jafla .jafla-query-controls input{flex:1 1 11rem} #fy1-kursstart-jafla .jafla-query-controls{gap:4px} #fy1-kursstart-jafla .jf-art{position:relative}';
-document.head.append(css);
+css.textContent+=`
+#fy1-kursstart-jafla:has(.jf-story){width:min(100%,61rem)!important}
+#fy1-kursstart-jafla .jf-story>strong{display:block;font-size:1.13em;margin-block:8px}
+#fy1-kursstart-jafla:has(.jf-story)>div>img{float:right;width:44px;height:44px}
+#fy1-kursstart-jafla:has(.jf-story)>button{font-size:.84rem;padding:6px 9px}
+@media(min-width:850px){
+ #fy1-kursstart-jafla .jf-story{display:flow-root;padding-left:72px}
+ #fy1-kursstart-jafla .jf-story>.jf-art{float:left;width:44%;margin:5px 22px 10px 0}
+ #fy1-kursstart-jafla .jf-story>math,#fy1-kursstart-jafla .jf-story>div{overflow:auto}
+ #fy1-kursstart-jafla .jf-story>button:first-of-type{clear:left}
+ #fy1-kursstart-jafla:has(.jf-story)>div>img{display:none!important}
+}
+`;document.head.append(css);
 function control(parent,label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;parent.append(b);return b}
 const home=$('.end-controls');
 function indicate(fig,i,phase){
- const svg=fig.querySelector('svg');if(!svg)return;
+ const svg=fig.querySelector('svg');if(!svg){avatar.style.setProperty('display','block','important');return}
+ avatar.style.removeProperty('display');
  const targets=si?[[157,53],[156,52],[52,52],[153,54],[244,45],[157,65],[154,53],[54,89],[0,0],[150,52]]:[[58,61],[155,52],[155,52],[190,64],[52,89],null,[178,77],[132,87],[94,51],[155,52]];
  let [x,y]=targets[i];
  if(!si&&i===7){[x,y]=[[132,87],[177,87],[222,64]][phase]}
  if(si&&i===7||!si&&i===4){[x,y]=[[54,89],[151,60],[249,40]][phase]}
  if(si&&i===2)x=[52,154,257][phase];
- if(si&&i===5)y=[28,67,106][phase];
+ if(si&&i===3){[x,y]=[[153,52],[52,79],[154,79]][phase]}
+ if(si&&i===5){y=[20,60,99][phase];x=[184,244,214][phase]}
  if(!si&&i===6&&phase===2)x=25,y=112;
  const dot=document.createElementNS(svg.namespaceURI,'circle');dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r',11);dot.setAttribute('stroke','#9c4409');dot.setAttribute('fill','none');dot.setAttribute('stroke-width',2);dot.dataset.jfPoint='';svg.append(dot);
  mark=dot;positionPointer()
@@ -273,7 +297,11 @@ output.addEventListener('click',e=>{if(e.target.textContent==='Pröva själv')or
 query.addEventListener('input',()=>{originalClear();more.open=false});
 query.addEventListener('click',()=>{originalClear();clear()},true);
 let origin=null;
-function dock(node){if(node&&node.isConnected)node.after(host);else home.after(host)}
+function dock(node){
+ if(!node?.isConnected){home.after(host);return}
+ const layout=node.closest('.layout');
+ if(layout&&innerWidth>=850)layout.after(host);else node.after(host)
+}
 function tidy(){
  clear();results.replaceChildren();more.open=false;nav.hidden=false;first.textContent='Jag fattar inte';simple.textContent='Visa ett enklare exempel';simple.hidden=true;
 }
@@ -282,12 +310,12 @@ function lessonHelp(i,mode='why',initial=0){
  if(!stories[i]||i!==getIndex())return;
  tidy();const [question,a,b]=stories[i];let phase=initial;
  function draw(){
-  clear();nav.hidden=true;face([1,5,4][phase]);first.textContent=phase===0?'Jag fattar inte':phase===1?'Jag fattar fortfarande inte':'Börja från grunden';simple.hidden=phase===0;
+  clear();output.classList.add('jf-story');nav.hidden=true;face([1,5,4][phase]);first.textContent=phase===0?'Jag fattar inte':phase===1?'Jag fattar fortfarande inte':'Börja från grunden';simple.hidden=phase===0;
   const title=document.createElement('strong');title.textContent=question;const fig=diagram(i,phase);output.append(title,fig);indicate(fig,i,phase);
   if(!si&&i===7&&$('#density-material').value==='water')para('Du har valt vatten. Här jämför vi i stället två punkter för aluminium.');
   if(phase)para(a);
   if(si&&i===3&&phase)para('0,10 ms = 0,10 · 10⁻³ s. Stora M i Mm/s betyder mega, så hastigheten är 300 · 10⁶ m/s.');
-  if(si&&i===3&&phase===2){para('Multiplicera hastigheten med tiden. Sekunderna förkortas bort. Exponenterna ger 6 − 3 = 3.');const math=active().querySelectorAll('.step .si-math');for(const eq of [...math].slice(2)){const strip=document.createElement('div');strip.style.overflowX='auto';strip.append(eq.cloneNode(true));output.append(strip)}}
+  if(si&&i===3&&phase===2){para('Multiplicera hastigheten med tiden. Sekunderna förkortas bort. Exponenterna ger 6 − 3 = 3.');const math=[...active().querySelectorAll('.step .si-math')].filter(el=>!host.contains(el));for(const eq of [...math].slice(2)){const strip=document.createElement('div');strip.style.overflowX='auto';strip.append(eq.cloneNode(true));output.append(strip)}}
   if(!si&&i===6&&phase===2)para('Samma idé gäller för massa och volym. Noll volym av materialet ger noll massa. Dubbel volym ger dubbel massa.');
   if(phase===1)para(si&&i===3?'Vad blir 6 − 3 när vi samlar tiopotenserna?':si&&i===7?'Hur många lager behövs?':!si&&i===7?'Hur många gram tillkommer för varje ny kubikcentimeter?':guides[i][2]);
   if(phase===2){
@@ -299,7 +327,7 @@ function lessonHelp(i,mode='why',initial=0){
   if(phase)control(output,'Visa igen',()=>{phase=0;draw()});
   if(phase)control(output,phase===1?'Jag fattar fortfarande inte':'Börja från grunden',()=>{if(phase===1){phase=2;draw()}else simpler({currentTarget:first})});
   if(phase===2)control(output,'Nu förstår jag',()=>{tidy();face(6);para('Vill du prova utan hjälp?');control(output,'Testa om jag förstått',()=>exercise(i));control(output,'Till lektionen',closeHelp)});
-  focusOutput()
+  focusOutput();positionPointer()
  }
  draw()
 }
@@ -366,7 +394,7 @@ function flatUnits(root){
 }
 flatUnits($('#stage'));const densityOut=$('#density-result');if(densityOut)new MutationObserver(()=>flatUnits(densityOut)).observe(densityOut,{childList:true});
 const input=panel.querySelector('#jafla-free-question');
-const ask=panel.querySelector('.jafla-query-controls button');
+const ask=panel.querySelector('.jafla-query-controls button');input.placeholder='Skriv din fråga';
 const responsive=document.createElement('style');responsive.textContent='html[data-fy1-protected] [data-jafla-source-help],html[data-fy1-protected] [data-jafla-source-status],html[data-fy1-protected] [data-jafla-source-dialog]{display:none!important} #fy1-kursstart-jafla *{min-width:0;box-sizing:border-box} #fy1-kursstart-jafla button{max-width:100%;white-space:normal;overflow-wrap:anywhere} #fy1-kursstart-jafla input,#fy1-kursstart-jafla select{max-width:100%} #fy1-kursstart-jafla .jafla-query-controls{flex-wrap:wrap;max-width:100%} #fy1-kursstart-jafla .jafla-query-controls input{width:min(100%,20rem)}';host.append(responsive);
 function disambiguate(e){if(!si||!['m','M','ms','m/s','Mm/s'].includes(input.value.trim()))return;
  e.preventDefault();e.stopImmediatePropagation();const value=input.value.trim();
