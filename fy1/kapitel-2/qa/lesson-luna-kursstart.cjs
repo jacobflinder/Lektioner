@@ -36,6 +36,36 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     await host.getByRole('button',{name:'Hitta förklaring'}).click();
     assert((await host.innerText()).length>40,term);
    }
+   if(name==='si-systemet'){
+    await page.locator('#jump').selectOption('7');await host.waitFor({state:'hidden'});await open();
+    await page.getByRole('button',{name:'Hjälp mig med frågan på bilden'}).click();
+    assert(await host.locator('.jf-si-question-art svg').isVisible());
+    assert(await host.locator('math[aria-label="1 dm = 10 cm"]').count());
+    await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
+    await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
+    assert(await host.locator('math[aria-label="1 dm³ = (10 cm)³ = 10³ cm³ = 1 000 cm³"] mfrac').count()===0);
+    assert(await host.locator('math[aria-label="1 dm³ = (10 cm)³ = 10³ cm³ = 1 000 cm³"] msup').count()>=3);
+    assert(await host.locator('math[aria-label="1 dm³ = (10 cm)³ = 10³ cm³ = 1 000 cm³"] mi[mathvariant=normal]').count()>=4);
+    await host.getByRole('button',{name:'Pröva själv'}).click();
+    await host.getByRole('textbox',{name:'Beräkning'}).fill('100');
+    await host.getByLabel('Svarets enhet').selectOption('cm³');
+    await host.getByRole('button',{name:'Kontrollera mitt svar'}).click();
+    assert.match(await host.locator('.jf-math-feedback').innerText(),/tre faktorer/);
+    await host.getByRole('textbox',{name:'Beräkning'}).fill('10^3');
+    assert(await host.locator('.jf-math-preview math msup').count());
+    await host.getByRole('button',{name:'Kontrollera mitt svar'}).click();
+    assert.match(await host.locator('.jf-math-feedback').innerText(),/värde och din enhet stämmer/);
+    await host.getByRole('button',{name:'Stäng Jafla – visuell handledning'}).click();
+    await page.locator('#jump').selectOption('7');
+    await page.locator('[data-shape="volume"]').click();
+    await open();
+    await page.locator('.slide.active .side .jf-link').click();
+    assert.match(await host.innerText(),/Varje kant är en decimeter/);
+    await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
+    assert.match(await host.innerText(),/tio lager/i);
+    assert(await host.locator('math[aria-label="1 dm³ = (10 cm)³ = 10³ cm³ = 1 000 cm³"]').count());
+    await host.getByRole('button',{name:'Stäng Jafla – visuell handledning'}).click();
+   }
    if(name==='densitet'){
     await page.locator('#jump').selectOption('3');
     await host.waitFor({state:'hidden'});await open();
@@ -91,22 +121,29 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     assert.match(await instruction.innerText(),/Gemensamt.*Vi prövar modellen på projektorn/s);
    }
 
+   if(name==='si-systemet')await page.locator('[data-shape="volume"]').click();
    await page.locator('#repeatmode').click();
    await page.locator('.slide.active .side .jf-link').waitFor({state:'visible'});
    await page.locator('#classmode').click();
    await open();
    await page.locator('.slide.active .side .jf-link').click();
    assert(await host.locator('.jf-art svg').isVisible());
-   assert.match(await host.locator('.jf-cue').innerText(),/Titta först/);
    const gesture=page.locator('.jf-gesture');assert(await gesture.isVisible());
    assert.equal(await gesture.evaluate(e=>getComputedStyle(e).animationIterationCount),'1');
    assert.equal(await gesture.evaluate(e=>getComputedStyle(e).animationName),'jf-point-once');
    assert.equal(await page.locator('.jf-gesture:visible').count(),1);
-   await host.getByRole('button',{name:'Visa varför',exact:true}).click();
-   assert(await host.locator('.jf-new-explanation .jf-gesture').isVisible());
-   await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
-   assert(await host.locator('[data-jf-new=answer] .jf-gesture').isVisible());
-   assert.match(await host.innerText(),name==='si-systemet'?/tio lager/:/27 extra grammen/);
+   if(name==='si-systemet'){
+    assert.match(await host.innerText(),/Förklara figuren eller tabellen/);
+    await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
+    assert.match(await host.innerText(),/tio lager/i);
+   }else{
+    assert.match(await host.locator('.jf-cue').innerText(),/Titta först/);
+    await host.getByRole('button',{name:'Visa varför',exact:true}).click();
+    assert(await host.locator('.jf-new-explanation .jf-gesture').isVisible());
+    await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
+    assert(await host.locator('[data-jf-new=answer] .jf-gesture').isVisible());
+    assert.match(await host.innerText(),/27 extra grammen/);
+   }
    await host.getByRole('button',{name:'Tillbaka',exact:true}).click();
    await host.getByRole('button',{name:'Visa igen',exact:true}).click();
    await host.locator('#jafla-free-question').fill(name==='si-systemet'?'area':'densitet');
