@@ -195,9 +195,12 @@ function diagram(i,phase=2,c){
   for(let j=0;j<2;j++){let x=25+j*153;line(x,29,x,112);line(x,112,x+119,112);txt(x+4,21,'kr');txt(x+105,129,j?'sträcka':'kg',ink,12);txt(x-9,125,'0');line(x,j?77:112,x+108,35,teal,3);art+='<circle cx="'+x+'" cy="'+(j?77:112)+'" r="4" fill="'+orange+'"/>';txt(x+65,146,labels[j]);if(j&&phase)txt(x+62,96,'startavgift',orange)}
   caption='Jämför de orange punkterna vid noll.';
  }else if(!si&&i===3&&phase===2){
-   for(let j=0;j<3;j++){cube(31+j*99,28,44,'#b1d9e3');txt(53+j*99,93,'1 cm³',ink,13);txt(53+j*99,111,'2,7 g',teal,13)}
-   line(31,119,283,119,teal);txt(155,137,'Totalt: 3 cm³ och 8,1 g',ink,13);
-   caption='Samma aluminium, tre gånger så stor volym. Densiteten i varje del är 2,7 g/cm³.';
+   cube(44,17,34,'#ffdbab');cube(199,17,34,'#b1d9e3');txt(61,67,'Vatten ≈ 1 g',ink,13);txt(216,67,'Aluminium 2,7 g',ink,13);txt(155,86,'Båda: V = 1 cm³',teal,13);
+   line(12,98,298,98,'#bdd8d6',1);
+   txt(155,117,'Tre lika stora aluminiumkuber',ink,13);
+   for(let j=0;j<3;j++){cube(31+j*99,130,44,'#b1d9e3');txt(53+j*99,193,'1 cm³',ink,13);txt(53+j*99,211,'2,7 g',teal,13)}
+   line(31,219,283,219,teal);txt(155,237,'Totalt: 3 cm³ och 8,1 g',ink,13);
+   caption='Tre gånger volymen ger tre gånger massan. Densiteten är fortfarande 2,7 g/cm³.';
   }else if(!si&&(i===0||i===3)){
   cube(31,28,57,'#ffdbab');cube(186,28,57,'#b1d9e3');labels.forEach((v,j)=>{txt(69+155*j,107,v);if(phase&&i===3)txt(69+155*j,128,j?'2,7 g':'≈ 1 g',teal)});
   caption=i===3?'Varje kub har volymen 1 cm³. '+(phase?'Densitet: vatten ≈ 1 g/cm³, aluminium 2,7 g/cm³.':'Jämför massorna när volymen är lika.'):'Samma volym. Vilken massa visar vågen?';
@@ -227,7 +230,7 @@ function diagram(i,phase=2,c){
     if(extra[i]?.[j]&&!(si&&c&&(i===1||i===2)))txt(x,83,extra[i][j],teal,12)}
   });caption=si&&i===3?'Schematisk ljuspuls från vänster till höger.':!si&&i===8?'Mät mellan två streck. Längden anges i cm.':'';
  }
- const h=!si&&i===7?(phase>1?226:158):!si&&i===6?156:art.includes('<rect')||art.includes('scale(')||si&&i===5?142:96;
+ const h=!si&&i===3&&phase===2?246:!si&&i===7?(phase>1?226:158):!si&&i===6?156:art.includes('<rect')||art.includes('scale(')||si&&i===5?142:96;
  f.innerHTML='<svg viewBox="0 0 310 '+h+'" role="img" aria-label="'+stories[i][0]+'" style="width:100%;display:block;font:14px system-ui">'+art+'</svg>';
  if(caption){const cap=document.createElement('figcaption');cap.textContent=caption;f.append(cap)}
  return f;
@@ -449,7 +452,7 @@ function indicate(fig,i,phase){
  const targets=si?[[157,53],[156,52],[52,52],[153,54],[244,45],[157,65],[154,53],[54,89],[0,0],[150,52]]:[[58,61],[155,52],[155,52],[190,64],[52,89],null,[178,77],[132,87],[94,51],[155,52]];
  let [x,y]=targets[i];
  if(!si&&i===7){[x,y]=[[132,87],[177,87],[222,64]][phase]}
-  if(!si&&i===3&&phase===2){[x,y]=[155,111]}
+  if(!si&&i===3&&phase===2){[x,y]=[155,211]}
  if(si&&i===7){[x,y]=[[54,89],[151,60],[249,40]][phase]}
   if(!si&&i===4){[x,y]=[[53,65],[155,60],[257,50]][phase]}
  if(si&&i===2)x=[52,154,257][phase];
