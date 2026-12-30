@@ -662,3 +662,9 @@ MA5-68-J-01–09. Sol har rättat och omprovat kort, versioner, pekningar och st
 
 ### FY1-KURSSTART-03–04 · 2026-12-30 · P2
 CI fann horisontell klippning av lutningsformeln Densitet bild 8 vid 390 px och sidöverbredd på SI bild 2 vid 320 px med Jafla. Sol delade likheterna i fullständiga rader, anpassade SI-tabellen samt panelens flexkontroller och förbättrade testets feldiagnostik. Omprov återstår.
+
+### FY1-KURSSTART-LUNA-01–04 · 2026-12-30
+- P2, begreppssvar: saknade stegvis motivering och kontroll av vanlig feltolkning. Kompletterat lokalt med frivilliga steg och jämförelse. Hela frågor om ms, nollor, rå och lutning har riktade kopplingar.
+- P2, pekning: ljusguiden behövde precisare mål och separata avslöjanden. Prefix och avstånd har egna ankare, omvandlingarna visas i följd. Omprov i PR #645.
+- P2, graf: skillnaderna behövde separata pekmål och aluminiumlinjen saknades vid direkt vattenval. Två riktade ankare och namngiven jämförelselinje införda.
+- P2, QA: testet väntade på ett fjärde steg i SI-kuben som har tre steg. Testet rättat. Nya tekniska testfiler registrerade i publiceringskontrollen. Omprov på aktuell revision krävs.
