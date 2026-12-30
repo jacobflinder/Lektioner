@@ -60,10 +60,10 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     await page.locator('[data-shape="volume"]').click();
     await open();
     await page.locator('.slide.active .side .jf-link').click();
-    assert(await host.locator('math[aria-label="1 dm³ = (10 cm)³ = 10³ cm³ = 1 000 cm³"]').count());
     assert.match(await host.innerText(),/Varje kant är en decimeter/);
     await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
     assert.match(await host.innerText(),/tio lager/i);
+    assert(await host.locator('math[aria-label="1 dm³ = (10 cm)³ = 10³ cm³ = 1 000 cm³"]').count());
     await host.getByRole('button',{name:'Stäng Jafla – visuell handledning'}).click();
    }
    if(name==='densitet'){
