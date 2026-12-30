@@ -961,7 +961,14 @@ const ask=panel.querySelector('.jafla-query-controls button');input.placeholder=
 const responsive=document.createElement('style');responsive.textContent='html[data-fy1-protected] #jf-start-guide,html[data-fy1-protected] [data-jafla-source-help],html[data-fy1-protected] [data-jafla-source-status],html[data-fy1-protected] [data-jafla-source-dialog]{display:none!important} #fy1-kursstart-jafla *{min-width:0;box-sizing:border-box} #fy1-kursstart-jafla button{max-width:100%;white-space:normal;overflow-wrap:anywhere} #fy1-kursstart-jafla input,#fy1-kursstart-jafla select{max-width:100%} #fy1-kursstart-jafla .jafla-query-controls{flex-wrap:wrap;max-width:100%} #fy1-kursstart-jafla .jafla-query-controls input{width:min(100%,20rem)}';host.append(responsive);
 function disambiguate(e){if(!si||!['m','M','ms','m/s','Mm/s'].includes(input.value.trim()))return;
  e.preventDefault();e.stopImmediatePropagation();const value=input.value.trim();
- clear();face(4);output.textContent=value==='m'?'m kan vara meter eller prefixet milli. Se vilken enhet det står intill.':value==='M'?'Stora M är mega, faktorn 10⁶.':value==='ms'?'ms är millisekund, 10⁻³ s.':value==='m/s'?'m/s är meter per sekund.':'Mm/s betyder megameter per sekund, 10⁶ m/s.';
+ clear();face(4);
+ if(value==='m'){
+  para('Lilla m kan betyda meter eller vara prefixet milli. Vilket uttryck vill du undersöka?');
+  for(const [label,key] of [['ms · millisekund','milli-meter'],['m/s · meter per sekund','compare-ms']]){
+   control(output,label,()=>openTargeted(key))
+  }
+ }else if(value==='M')openTargeted('mega');
+ else if(value==='ms'||value==='m/s'||value==='Mm/s')openTargeted('compare-ms');
 }
 // Vanliga hela frågor får en uttrycklig begreppskoppling.
 
@@ -970,6 +977,8 @@ function questionIntent(raw,i,isSI){
  const q=raw.trim().normalize('NFC'),l=q.toLocaleLowerCase('sv-SE');
  if(/\b(prov|facit|veckokoll|examination)\b/i.test(q))return null;
  if(isSI){
+  if(/ms/.test(q)&&/m\/s/.test(q))return 'compare-ms';
+  if(/(?:sista|avslutande|slut).*noll|noll.*(?:sista|avslutande)/.test(l))return 'trailing-zero';
   if(/^(?:[Vv]ad (?:betyder|står) )?M(?: för)?[? ]*$/.test(q))return 'mega';
   if(/^(?:[Vv]ad (?:betyder|står) )?m(?: för)?[? ]*$/.test(q))return 'milli-meter';
   if(/(?:negativ|minus|invers|tusendel).*(?:exponent|10)|(?:10\s*\^?\s*[−⁻-][³²\d]+|negativ exponent).*(?:negativ|betyder|varför)/i.test(q))return 'negative-power';
@@ -979,6 +988,7 @@ function questionIntent(raw,i,isSI){
   if(/5[,.]2\s*mg|(?:gram|\bg\b).*(?:milligram|\bmg\b)|(?:milligram|\bmg\b).*(?:gram|\bg\b)/.test(l))return 'milligram';
   if(/(?:1000|1\s000|tusen).*(?:100|hundra)|(?:100|hundra).*(?:1000|1\s000|tusen)|(?:kubik|dm³|dm3|cm³|cm3).*(?:varför|hur många)/.test(l)&&i===7)return 'dimensions';
  }else{
+  if(/(?:tyngst|tyngre|störst massa|större massa)/.test(l)&&/densitet/.test(l))return 'mass-density';
   if(/liter|\bl\b/.test(l)&&/cm[³3]|kubikcentimeter/.test(l))return 'litre';
   if(/(?:delar|halverar|skär|kapar).*(?:kloss|bit|material|volym)|(?:densitet).*(?:delar|halverar|skär|kapar)/.test(l))return 'split';
   if(/g\s*\/\s*cm[³3].*kg\s*\/\s*m[³3]|kg\s*\/\s*m[³3].*g\s*\/\s*cm[³3]/.test(l))return 'density-unit';
@@ -990,6 +1000,9 @@ function questionIntent(raw,i,isSI){
  return null
 }
 const targeted={
+ 'compare-ms':[2,'Varför betyder m olika i ms och m/s?',[['Läs ms','I ms står m direkt framför s. Det är prefixet milli, en tusendel.','1 ms = 10⁻³ s'],['Läs m/s','I m/s står m för meter. Snedstrecket läses per och s betyder sekund.','m/s'],['Tolka Mm/s','Stora M är mega och lilla m är meter. Läs hela enheten som megameter per sekund.','1 Mm/s = 10⁶ m/s']]],
+ 'trailing-zero':[5,'Räknas den sista nollan?',[['Jämför mätetalen','0,0052 g och 0,00520 g har samma talvärde. Börja räkna värdesiffrorna vid 5.',''],['Räkna värdesiffrorna','Det första värdet har två värdesiffror. Det andra har tre. Den sista nollan visar att mätvärdet anges till en finare decimal.','0,00520 g = 5,20 · 10⁻³ g'],['Kontrollera nollan i mitten','I 0,00502 g ligger en nolla mellan 5 och 2. Den räknas också.','0,00502 g = 5,02 · 10⁻³ g']]],
+ 'mass-density':[3,'Har den tyngsta alltid högst densitet?',[['Jämför volymerna','En stor bit kan ha större massa även om materialet har lägre densitet. Jämför först lika stora volymer.',''],['Jämför lika stora kuber','En kubikcentimeter aluminium har massan ungefär 2,7 g. En kubikcentimeter vatten har massan ungefär 1 g. Aluminium har högre densitet.','ρ = m/V'],['Pröva olika stora bitar','Fem kubikcentimeter vatten har massan ungefär 5 g. En kubikcentimeter aluminium har massan ungefär 2,7 g. Vattnet har större massa här, trots lägre densitet.','']]],
  'mega':[2,'Vad betyder stora M?',[['Läs prefixet','Stora M i Mm/s betyder mega, en miljon. Lilla m står för meter.','1 Mm = 10⁶ m'],['Läs hela enheten','Snedstrecket läses per. En megameter per sekund är en miljon meter per sekund.','1 Mm/s = 10⁶ m/s']]],
  'milli-meter':[2,'Vad betyder lilla m?',[['Jämför positionen','I m/s står m för meter, men i ms står m direkt före sekund och betyder milli.','1 ms = 10⁻³ s'],['Läs snedstrecket','I m/s står m för meter och s för sekund. Snedstrecket betyder per.','m/s']]],
  'negative-power':[0,'Är en negativ exponent ett negativt tal?',[['Räkna tre faktorer tio','Tre faktorer tio ger tusen.','10³ = 10 · 10 · 10 = 1 000'],['Vänd på sambandet','Den negativa exponenten betyder att vi tar inversen. Talet är positivt och mindre än ett.','10⁻³ = 1/10³ = 0,001']]],
@@ -1003,6 +1016,11 @@ const targeted={
  'origin':[7,'Varför går linjen genom origo?',[['Noll volym','Vid noll volym finns inget material. Materialets massa blir noll.','m = ρV'],['Skilj material från behållare','Om vi väger en tom behållare också kan den ha massa. Då måste behållarens massa räknas bort innan vi använder modellen.','']]],
  'steep':[7,'Varför är grafen brantare?',[['Samma volymändring','Jämför två material med samma axelskalor och samma volymökning.',''],['Olika massaändring','Materialet som får störst massaökning per kubikcentimeter har störst densitet. Dess linje är brantare.','ρ = Δm/ΔV']]]
 };
+function openTargeted(key){
+ const item=targeted[key];if(!item)return;
+ if(getIndex()!==item[0]){Fy1Lesson.show(item[0]);last=item[0];guide.context(last);showHelp();const b=active()?.querySelector('.jf-link');if(b){origin=b;dock(b)}}
+ targetedHelp(key)
+}
 function targetedHelp(key){
  const item=targeted[key];if(!item)return;
  const [i,title,steps]=item;tidy();let phase=0;
@@ -1010,6 +1028,19 @@ function targetedHelp(key){
   clear();output.classList.add('jf-story');nav.hidden=true;face(phase===steps.length-1?4:2);
   const h=document.createElement('strong');h.textContent=title;output.append(h);
   const art=diagram(i,Math.min(phase,2));
+  if(key==='compare-ms'){
+   art.innerHTML='<svg viewBox="0 0 310 105" role="img" aria-label="Jämförelse av millisekund, meter per sekund och megameter per sekund" style="width:100%;display:block;font:16px system-ui">'+
+    ['ms','m/s','Mm/s'].map((t,j)=>'<rect x="'+(j*102+3)+'" y="12" width="98" height="55" rx="7" fill="'+(j===phase?'#cceee4':'#e9f2f1')+'" stroke="#146b65"/><text x="'+(j*102+52)+'" y="43" text-anchor="middle" fill="#173b48">'+t+'</text>').join('')+
+    '<text x="155" y="89" text-anchor="middle" font-size="12" fill="#173b48">Läs prefix och snedstreck var för sig.</text></svg>';
+  }
+  if(key==='mass-density'&&phase===2){
+   art.innerHTML='<svg viewBox="0 0 310 120" role="img" aria-label="Fem vattenkuber har tillsammans större massa än en aluminiumkub" style="width:100%;display:block;font:12px system-ui">'+
+    Array.from({length:5},(_,j)=>'<rect x="'+(8+j*32)+'" y="24" width="27" height="27" fill="#b1d9e3" stroke="#146b65"/>').join('')+
+    '<rect x="231" y="24" width="27" height="27" fill="#ffdbab" stroke="#146b65"/><g text-anchor="middle" fill="#173b48"><text x="84" y="73">Vatten · 5 cm³</text><text x="84" y="92">≈ 5 g</text><text x="245" y="73">Aluminium</text><text x="245" y="92">1 cm³ · 2,7 g</text></g></svg><figcaption>Varje ruta motsvarar en kubikcentimeter.</figcaption>';
+  }
+  if(key==='steep'){
+   art.innerHTML='<svg viewBox="0 0 310 160" role="img" aria-label="Aluminium och vatten vid samma volym på gemensamma axlar" style="width:100%;display:block;font:12px system-ui"><g fill="none" stroke="#173b48" stroke-width="1.5"><path d="M37 18V133H292"/><path d="M37 133L237 24" stroke="#006757" stroke-width="3"/><path d="M37 133L237 93" stroke="#a04010" stroke-width="3" stroke-dasharray="6 3"/><path d="M137 133V78 M37 78H137 M37 113H137" stroke="#789593" stroke-dasharray="3 3"/></g><g fill="#173b48"><text x="13" y="15">m (g)</text><text x="267" y="151">V (cm³)</text><text x="132" y="148">10</text><text x="20" y="81">27</text><text x="20" y="116">10</text><text x="247" y="25" fill="#006757">Al</text><text x="244" y="96" fill="#a04010">Vatten</text></g></svg><figcaption>Samma axelskalor och 10 cm³ av vardera materialet. Aluminium ger 27 g, vatten cirka 10 g.</figcaption>';
+  }
   if(key==='split'){
    art.replaceChildren();
    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');

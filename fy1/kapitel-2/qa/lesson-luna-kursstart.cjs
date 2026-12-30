@@ -142,7 +142,7 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     assert(await host.locator('.jf-new-explanation .jf-gesture').isVisible());
     await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
     assert(await host.locator('[data-jf-new=answer] .jf-gesture').isVisible());
-    assert.match(await host.innerText(),/27 extra grammen/);
+    assert.match(await host.innerText(),/27\s+extra grammen/);
    }
    await host.getByRole('button',{name:'Tillbaka',exact:true}).click();
    await host.getByRole('button',{name:'Visa igen',exact:true}).click();
@@ -158,12 +158,14 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     ['2','Vad betyder M?','Läs prefixet'],['2','Vad betyder m?','Jämför positionen'],
     ['7','Varför blir det 1000 och inte 100?','Börja med en kant'],
     ['5','Varför räknas inte första nollan?','Visa platsvärdet'],['0','Är 10^-3 negativt?','Räkna tre faktorer tio'],
-    ['6','Hur får man 5,2 mg?','Byt enhet']
+    ['6','Hur får man 5,2 mg?','Byt enhet'],
+    ['2','Varför är m olika i ms och m/s?','Läs ms'],['5','Räknas sista nollan?','Jämför mätetalen']
    ]:[
     ['3','Hur många cm3 är en liter?','En liter är'],['7','Varför är lutningen densiteten?','Jämför två punkter'],
     ['7','Varför går linjen genom origo?','Noll volym'],['5','Hur får jag ut V?','Börja med definitionen'],
     ['3','Blir densiteten större om jag delar klossen?','Utgå från ett homogent material'],
-    ['4','Hur gör man om g/cm3 till kg/m3?','Byt massa och volym'],['7','Varför är grafen brantare?','Samma volymändring']
+    ['4','Hur gör man om g/cm3 till kg/m3?','Byt massa och volym'],['7','Varför är grafen brantare?','Samma volymändring'],
+    ['3','Är det alltid den tyngsta som har högst densitet?','Jämför volymerna']
    ];
    for(let c=0;c<cases.length;c++){
     const [index,question,expected]=cases[c];await page.locator('#jump').selectOption(index);await open();

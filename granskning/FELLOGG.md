@@ -682,3 +682,9 @@ I 217c4c5 var hjälpvalen samtidiga, förklaringarna korta och pekfiguren olik a
 - P2, steg och härledningar: ljusets sträcka med 300 · 0,10 och 10⁶ · 10⁻³, materialets densitet via två punkter, volymen ensam och literomvandling. Pekgest flyttas till nytt led i fråge- och figurhjälp. Tidigare steg behålls och separat fördjupning kan väljas.
 - P2, notation: native MathML i hjälpen även för Densitet, upprätta symboler med snedstreck i sammansatta enheter, verkliga bråk för storhetskvoter. Opartisk slutgranskning av synlig notation och layout återstår.
 - Status: rättelser föreslagna i Sols gren. Luna ska kontrollera de nya webbläsarproven, den faktiska pekpositionen och samtliga krav i Astras arbetsorder före godkännande. Publicering sker först efter Luna.
+
+### FY1-KURSSTART-JAFLA-13–16 · Luna · 2026-12-30
+- PR #650, 965b714. Densitetens pektest förväntade sammanhängande text trots MathML-radbrytning. Ändrat till radbrytningstålig kontroll av samma förklaring.
+- SI: hel fråga om ms och m/s gav en allmän begreppsträff. Ny stegvis jämförelse med särskild figur. Tvetydigt m ger två val.
+- SI: sista nollan får jämförelse med ledande och mellanliggande nollor. Densitet: frågan om tyngst material får exempel med olika volymer. Branthet visas med två linjer i samma skala.
+- Syntaxkontroll godkänd. Webbläsarprov för de nya fallen och publiceringskontroll följer på aktuell revision. Se fy1-luna-jafla-650.md.
