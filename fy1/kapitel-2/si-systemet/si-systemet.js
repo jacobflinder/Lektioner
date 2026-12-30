@@ -208,10 +208,10 @@
         title: 'Från längd till area och volym',
         label: 'Inför bokarbetet',
         body: `<p>En decimeter är tio centimeter. Tänk dig först en sträcka, sedan en kvadrat med samma sida och till sist en kub med samma kant.</p>
-          <p class="question">Hur förändras omvandlingen när du behöver räkna i två eller tre riktningar? Skriv först vad du tror och kontrollera sedan.</p>
-          <p>En liter är samma volym som en kub med kanten en decimeter.</p>`,
+          <p class="question">Hur förändras omvandlingen när du behöver räkna i två eller tre riktningar? Skriv först din förutsägelse på papper. Vi kontrollerar tillsammans med modellen på projektorn.</p>
+          <p>En liter är samma volym som en kub med kanten en decimeter. Vid eget arbete efter genomgången kan du undersöka modellen själv.</p>`,
         side: modelView,
-        teacher: 'Låt eleverna jämföra faktorn 10 med 100 och 1 000. Be dem peka ut hur många riktningar de räknar i.'
+        teacher: 'Låt eleverna förutsäga på papper. Styr längd-, area- och volymmodellen samt lagerreglaget på projektorn. Låt eleverna jämföra faktorerna 10, 100 och 1 000 och motivera hur många riktningar som ingår. De kan pröva själva under efterföljande eget arbete.'
       },
       {
         title: 'Stora och små tal i Socrative',
