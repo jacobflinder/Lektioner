@@ -35,7 +35,16 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
    await go(8);await open();
    await host.getByRole('button',{name:'Visa och förklara'}).click();
    assert(await host.getByRole('button',{name:'Visa varför',exact:true}).isVisible());
-   await host.getByRole('button',{name:'Visa varför',exact:true}).click();await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
+   await host.getByRole('button',{name:'Visa varför',exact:true}).click();
+   const gesture=page.locator('.jf-gesture:visible');assert.equal(await gesture.count(),1);
+   assert.equal(await gesture.evaluate(e=>getComputedStyle(e).animationName),'none','reduced motion is respected');
+   assert(await host.locator('.jf-new-explanation .jf-gesture').isVisible());
+   if([390,1280].includes(width)&&process.env.BROWSER!=='webkit'){
+    await fs.mkdir('fy1-qa-screenshots/luna-chromium',{recursive:true});
+    await host.screenshot({path:'fy1-qa-screenshots/luna-chromium/'+name+'-'+width+(width===390?'-repeatmode-':'-classmode-')+'pilot-jafla-pektext.png'});
+   }
+   await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
+   assert(await host.locator('[data-jf-new=answer] .jf-gesture').isVisible());
    if([390,1280].includes(width)&&process.env.BROWSER!=='webkit'){
     await fs.mkdir('fy1-qa-screenshots/luna-chromium',{recursive:true});
     if(width===390)await page.locator('#repeatmode').click();
@@ -57,6 +66,10 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
    }
    await fs.mkdir('fy1-qa-screenshots/kursstart-jafla',{recursive:true});await page.screenshot({path:'fy1-qa-screenshots/kursstart-jafla/'+name+'-'+width+'.png',fullPage:true});
    await page.locator('#reset').click();assert(await launch.isVisible());assert(await host.isHidden());
+   if([390,1280].includes(width)&&process.env.BROWSER!=='webkit'){
+    await fs.mkdir('fy1-qa-screenshots/luna-chromium',{recursive:true});
+    await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:'fy1-qa-screenshots/luna-chromium/'+name+'-'+width+(width===390?'-repeatmode-':'-classmode-')+'pilot-jafla-enda-ingang.png',fullPage:true});
+   }
    assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);await page.close();
   }
  }finally{await browser.close()}
