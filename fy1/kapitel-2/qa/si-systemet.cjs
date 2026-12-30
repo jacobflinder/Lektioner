@@ -91,7 +91,7 @@ async function checkLesson(browser, viewport) {
       if (viewport.width < 800) await button.tap();
       else await button.click();
       assert.equal(await button.getAttribute('aria-pressed'), 'true');
-      const geometry = await example.locator('svg path').evaluate(shape => ({
+      const geometry = await example.locator('figure svg path').evaluate(shape => ({
         length: shape.getTotalLength(), height: shape.getBBox().height,
         stroke: getComputedStyle(shape).stroke
       }));
