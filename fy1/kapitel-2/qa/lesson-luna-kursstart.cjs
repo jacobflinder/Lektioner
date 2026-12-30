@@ -87,12 +87,12 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     await page.getByRole('button',{name:'Hjälp mig med frågan om liter och kubikcentimeter'}).click();
     assert.match(await host.locator('.jf-story').innerText(),/En liter är/);
     await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
-    assert.match(await host.locator('.jf-story').innerText(),/rader med.*kuber/);
+    assert.match(await host.locator('.jf-story').innerText(),/rader med[\s\S]*kuber/);
     await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
     assert.match(await host.locator('.jf-story').innerText(),/tusendel av en liter/);
     assert.match(await host.locator('.jf-volume-equations').innerText(),/1000/);
     await host.getByRole('button',{name:'Tillbaka',exact:true}).click();
-    assert.match(await host.locator('.jf-story').innerText(),/100 kuber/);
+    assert.match(await host.locator('.jf-story').innerText(),/100\s+kuber/);
     await host.getByRole('button',{name:'Stäng Jafla – visuell handledning'}).click();
     await host.waitFor({state:'hidden'});await open();
     await host.getByRole('button',{name:'Visa och förklara'}).click();
@@ -177,7 +177,7 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
    if(name==='si-systemet'){
     await page.locator('#jump').selectOption('6');await open();await host.getByRole('button',{name:'Öva själv'}).click();
     for(let n=0;n<3;n++){
-     const question=await host.locator('.jf-math-preview').evaluate(el=>el.parentElement.querySelector('p math')?.getAttribute('aria-label'));
+     const question=await host.locator('.jf-math-preview').evaluate(el=>[...el.parentElement.querySelectorAll('p math')].map(x=>x.getAttribute('aria-label')).find(x=>x&&x.endsWith(' g')));
      const values={'0,0052 g':'5,2','0,0034 g':'3,4','0,0071 g':'7,1'};
      assert(values[question],question);await host.getByRole('textbox',{name:'Beräkning'}).fill(values[question]);
      await host.getByLabel('Svarets enhet').selectOption('mg');await host.getByRole('button',{name:'Kontrollera mitt svar'}).click();
