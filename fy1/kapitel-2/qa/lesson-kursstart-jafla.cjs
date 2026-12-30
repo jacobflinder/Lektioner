@@ -35,6 +35,12 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
    await host.getByRole('button',{name:'Visa och förklara'}).click();
    assert(await host.getByRole('button',{name:'Visa varför',exact:true}).isVisible());
    await host.getByRole('button',{name:'Visa varför',exact:true}).click();await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
+   if([390,1280].includes(width)&&process.env.BROWSER!=='webkit'){
+    await fs.mkdir('fy1-qa-screenshots/luna-chromium',{recursive:true});
+    if(width===390)await page.locator('#repeatmode').click();
+    await host.screenshot({path:'fy1-qa-screenshots/luna-chromium/'+name+'-'+width+(width===390?'-repeatmode-':'-classmode-')+'pilot-jafla.png'});
+    if(width===390)await page.locator('#classmode').click();
+   }
    await host.getByRole('button',{name:'Stäng Jafla – visuell handledning'}).click();
    await page.locator('#reset').click();
    if(name==='si-systemet'){
