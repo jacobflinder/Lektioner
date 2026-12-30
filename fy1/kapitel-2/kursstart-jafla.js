@@ -105,7 +105,7 @@ const output=document.createElement('div');output.setAttribute('aria-live','poli
 // A single six-frame pointing gesture, rendered locally as a one-shot sprite.
 // It is the same avatar, moving its arm toward the selected detail.
 const gesture=document.createElement('span');gesture.className='jf-gesture';gesture.hidden=true;gesture.setAttribute('role','img');gesture.setAttribute('aria-label','Jafla pekar mot den markerade detaljen');panel.insertBefore(gesture,nav);
-let gestureActive=false,gestureTarget=null;
+let gestureActive=false,gestureTarget=null,gestureFallback=null;
 const pointer=document.createElement('span');pointer.innerHTML='<svg width="20" height="22" viewBox="0 0 20 22" style="vertical-align:middle"><path d="M0 11H17M10 4L17 11L10 18" stroke="#006758" stroke-width="3" fill="none"/></svg>';pointer.className='jf-gesture-pointer';pointer.setAttribute('aria-hidden','true');pointer.style.cssText='position:fixed;pointer-events:none;z-index:20;color:#086c7b;font-size:30px;line-height:1;display:none';document.body.append(pointer);
 function positionPointer(){
  let room=false,x=0,y=0;
@@ -125,23 +125,23 @@ function positionPointer(){
  if(!gestureActive){gesture.hidden=true;avatar.hidden=false;return}
  avatar.hidden=true;gesture.hidden=false;
  if(room){if(gesture.parentNode!==pointer)pointer.prepend(gesture);pointer.style.left=x+'px';pointer.style.top=y+'px'}
- else if(gesture.parentNode!==panel)panel.insertBefore(gesture,nav);
+ else if(gestureFallback?.isConnected){if(gesture.parentNode!==gestureFallback)gestureFallback.prepend(gesture)}else if(gesture.parentNode!==panel)panel.insertBefore(gesture,nav);
 }
 function newExplanation(node,kind='text'){
  const row=document.createElement('div');row.className='jf-new-explanation';row.dataset.jfNew=kind;node.before(row);
  const content=document.createElement('div');content.className='jf-new-content';row.append(content);content.append(node);
  return row
 }
-function beginGesture(target=null){
- gestureTarget=target;gestureActive=true;gesture.classList.remove('jf-motion');positionPointer();
+function beginGesture(target=null,fallback=null){
+ gestureTarget=target;gestureFallback=fallback;gestureActive=true;gesture.classList.remove('jf-motion');positionPointer();
  // Force only one intentional motion for each new teaching step; no loop.
  void gesture.offsetWidth;gesture.classList.add('jf-motion')
 }
 addEventListener('resize',positionPointer);addEventListener('scroll',positionPointer,true);
-const clear=()=>{gestureActive=false;gestureTarget=null;gesture.hidden=true;gesture.classList.remove('jf-motion');if(gesture.parentNode!==panel)panel.insertBefore(gesture,nav);avatar.hidden=false;avatar.style.removeProperty('display');output.classList.remove('jf-story');if(mark){mark.style.outline=mark.dataset.jaflaOutline||'';mark.style.stroke=mark.dataset.jaflaStroke||'';delete mark.dataset.jaflaOutline;delete mark.dataset.jaflaStroke;mark=null}output.replaceChildren();pointer.style.display='none'};
+const clear=()=>{gestureActive=false;gestureTarget=null;gestureFallback=null;gesture.hidden=true;gesture.classList.remove('jf-motion');if(gesture.parentNode!==panel)panel.insertBefore(gesture,nav);avatar.hidden=false;avatar.style.removeProperty('display');output.classList.remove('jf-story');if(mark){mark.style.outline=mark.dataset.jaflaOutline||'';mark.style.stroke=mark.dataset.jaflaStroke||'';delete mark.dataset.jaflaOutline;delete mark.dataset.jaflaStroke;mark=null}output.replaceChildren();pointer.style.display='none'};
 const active=()=>document.querySelector('.slide.active');
 const target=()=>{const i=getIndex();const sel=si?(i===3?'.light-route':i===7?'#dimension-model':i===1||i===2?'.side':'.body-copy'):(i===7?'#density-model':i===0||i===3||i===8?'.side':'.body-copy');return active()?.querySelector(sel)};
-function point(selector){if(!guides[getIndex()])return;const t=selector?active()?.querySelector(selector):target();if(!t||!t.getClientRects().length)return;if(mark!==t){clear();mark=t;t.dataset.jaflaOutline=t.style.outline;t.style.outline='3px solid #08788b';if(t.hasAttribute('data-delta-v')||t.hasAttribute('data-delta-m')){t.dataset.jaflaStroke=t.style.stroke;t.style.stroke='#08788b';}}face(2);beginGesture();output.textContent='Titta här: '+guides[getIndex()][0];const view=document.createElement('button');view.type='button';view.textContent='Till markerad detalj';view.onclick=()=>{t.scrollIntoView({block:'center',behavior:'instant'});positionPointer()};output.append(view);}
+function point(selector){if(!guides[getIndex()])return;const t=selector?active()?.querySelector(selector):target();if(!t||!t.getClientRects().length)return;if(mark!==t){clear();mark=t;t.dataset.jaflaOutline=t.style.outline;t.style.outline='3px solid #08788b';if(t.hasAttribute('data-delta-v')||t.hasAttribute('data-delta-m')){t.dataset.jaflaStroke=t.style.stroke;t.style.stroke='#08788b';}}face(2);output.replaceChildren();const cue=document.createElement('p');cue.textContent='Titta här: '+guides[getIndex()][0];output.append(cue);const fallback=newExplanation(cue);beginGesture(null,fallback);const view=document.createElement('button');view.type='button';view.textContent='Till markerad detalj';view.onclick=()=>{t.scrollIntoView({block:'center',behavior:'instant'});positionPointer()};output.append(view);}
 function exercise(i,challenge=false){
  clear();face(6);
  const a=activities[i];if(!a)return;
@@ -442,7 +442,7 @@ function lessonHelp(i,mode='why',initial=0){
   if(phase)control(output,phase===1?'Jag fattar fortfarande inte':'Börja från grunden',()=>{simpler({currentTarget:{textContent:phase===1?'Visa ett enklare exempel':'Börja från grunden'}})});
   if(phase===2)control(output,'Nu förstår jag',()=>{tidy();face(6);para('Vill du prova utan hjälp?');control(output,'Testa om jag förstått',()=>exercise(i));control(output,'Till lektionen',closeHelp)});
   const focus=phase===2?responsePart:phase===1?newPart:null;
-  if(focus){const row=newExplanation(focus,focus.matches('math')?'answer':'text');focusOutput();beginGesture(row)}else{focusOutput();if(fig.querySelector('svg'))beginGesture();else positionPointer()}
+  if(focus){const row=newExplanation(focus,focus.matches('math')?'answer':'text');focusOutput();beginGesture(row)}else{const fallback=newExplanation(cue);focusOutput();if(fig.querySelector('svg'))beginGesture(null,fallback);else beginGesture(fallback)}
  }
  draw()
 }
