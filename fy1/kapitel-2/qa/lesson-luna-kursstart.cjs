@@ -55,6 +55,16 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     await host.getByRole('button',{name:'Stäng Jafla – visuell handledning'}).click();
    }
    await page.locator('#jump').selectOption('7');
+   const instruction=page.locator('.slide.active .body-copy');
+   assert.match(await instruction.innerText(),/på projektorn/);
+   assert.match(await instruction.innerText(),/Vid eget arbete efter genomgången/);
+   assert(await page.locator('#jf-start-guide').isVisible(),'Jafla ska kännas igen även i klassrumsläget');
+   if(name==='densitet'){
+    assert.match(await instruction.innerText(),/Enskilt på papper/);
+    assert.match(await instruction.innerText(),/Par.*Jämför era förutsägelser och motiveringar/s);
+    assert.match(await instruction.innerText(),/Gemensamt.*Vi prövar modellen på projektorn/s);
+   }
+
    await page.locator('#repeatmode').click();
    await page.locator('.slide.active .side .jf-link').waitFor({state:'visible'});
    await page.locator('#classmode').click();
