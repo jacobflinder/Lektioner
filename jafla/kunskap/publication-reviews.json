@@ -1538,7 +1538,7 @@
     },
     "fy1/kapitel-2/si-systemet/index.html": {
       "kind": "content",
-      "sourceDigest": "504a7aeed11bf60b61a546c894b4f2a78a60c0c0ca64d57b31d9d96e0d9c068e",
+      "sourceDigest": "670ddd3a6bef2971363195ce192026b83314a6de4f6c1f00898001bf6cdfa1eb",
       "cardIds": [
         "fy1-si-base",
         "fy1-si-book",
@@ -1567,7 +1567,7 @@
     },
     "fy1/kapitel-2/densitet/index.html": {
       "kind": "content",
-      "sourceDigest": "72f948e9c435b3e0d1f19918d20b0ab616877ce9d63bab45c6b40a5f91123841",
+      "sourceDigest": "1c65ae9379769ea72348d0cfb5a206a94ec06024843ed8e297ba9506d1887358",
       "cardIds": [
         "fy1-density-book",
         "fy1-density-convert",
@@ -3109,8 +3109,8 @@
     },
     "jafla/vecka4/check-spring-live-source.mjs": {
       "kind": "technical-only",
-      "sourceDigest": "11808cfe860b7604cf7941280fa3cefc9b91f1d672a3c67e441ed99bdab5a070",
-      "note": "Teknisk Browser-QA. Mäter att startfrågan och Jafla-knappen ryms i viewporten på fyra bredder och kontrollerar Jafla-beteenden, även för Ma4-bilder som växlas med hidden. Ingen ändring av elevinnehåll."
+      "sourceDigest": "1034d0c49137cfa70b9a8b6fbe7293296dcda19c764b1f3530b8090358e1c930",
+      "note": "Verifierar den enda Jafla-ingången på de två pilotlektionerna; bildfrågornas tidigare tester har kvar samtliga innehållsassertioner."
     },
     "jafla/vecka4/check-ht-source.mjs": {
       "kind": "technical-only",
@@ -3312,12 +3312,12 @@
     },
     "fy1/kapitel-2/kursstart-jafla.js": {
       "kind": "content",
-      "sourceDigest": "a54c5d8cbdb002aded947dbcb1f191da7c7c9f837cc05d8c89c88dfd366d2ad0",
+      "sourceDigest": "dcacfd25ba477f4eb148b61da3d83ffe3c9c7111398e231f51ec04b449eb2212",
       "affectedLessons": [
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html"
       ],
-      "note": "Andra pilotgranskningen: 69 ämnesspecifika begreppssvar, exempel med egna värden, skilda stödvägar och pekpose. Endast två avgränsade lektioner. Tidigare originalkontroll enligt lärarbeslut; ingen ändring av huvudlektionernas innehåll eller AI-godkännanden."
+      "note": "Andra pilotgranskningen: 69 ämnesspecifika begreppssvar, exempel med egna värden, skilda stödvägar och pekpose. Endast två avgränsade lektioner. Tidigare originalkontroll enligt lärarbeslut; ingen ändring av huvudlektionernas innehåll eller AI-godkännanden. En enda ingång med avatar; tidigare bildfrågor nås under Fler val. Den stängda handledningen tar ingen plats."
     },
     "fy1/kapitel-2/qa/si-systemet.cjs": {
       "kind": "technical-only",
@@ -3326,8 +3326,8 @@
     },
     "fy1/kapitel-2/qa/lesson-kursstart-jafla.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "19ac1080b97c123a4b62aad6035a03fb3ab2c7b8aa4bbd5e458e6a7a98164b92",
-      "note": "Utökad browser-QA. Testfilen laddas inte av elevsidorna."
+      "sourceDigest": "88e4568e665e211532cea3dbe9da3e033e7d7dcf70c3f69550f235284ca847b6",
+      "note": "Verifierar den enda Jafla-ingången på de två pilotlektionerna; bildfrågornas tidigare tester har kvar samtliga innehållsassertioner."
     },
     "fy1/kapitel-2/qa/lesson-visa-fysik.cjs": {
       "kind": "technical-only",
@@ -3341,8 +3341,8 @@
     },
     "fy1/kapitel-2/qa/lesson-luna-kursstart.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "f6784126bbfbc0a4318641c8e43ff739627dd1b25e601502e7720d5e15e87bf0",
-      "note": "Utökad browser-QA. Testfilen laddas inte av elevsidorna."
+      "sourceDigest": "78a32185ebbe1d4e2e653e0733f65e54a0b44c1d8cd0449f18bfa1b86690519a",
+      "note": "Verifierar den enda Jafla-ingången på de två pilotlektionerna; bildfrågornas tidigare tester har kvar samtliga innehållsassertioner."
     },
     "fy1/kapitel-2/qa/lesson-densitet.cjs": {
       "kind": "technical-only",
