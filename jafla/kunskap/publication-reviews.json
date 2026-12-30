@@ -1538,7 +1538,7 @@
     },
     "fy1/kapitel-2/si-systemet/index.html": {
       "kind": "content",
-      "sourceDigest": "2d1cc26480e1cfa6397b968b666b0d6e911a7f5cf3407ae70ca6493e836773c7",
+      "sourceDigest": "582596cc9bbe1928cbe829585011ec5a87c087e2d589fc229545bfd2a84360c9",
       "cardIds": [
         "fy1-si-base",
         "fy1-si-book",
@@ -1567,7 +1567,7 @@
     },
     "fy1/kapitel-2/densitet/index.html": {
       "kind": "content",
-      "sourceDigest": "f54be32b80c78984df78aeabf292cc11f8cb25da8a612699da3e330b3e8d5a28",
+      "sourceDigest": "fdb37ee0568f14fdb4bf5d7f40324c55777478b90bd65b6bbecc1a021ebc5176",
       "cardIds": [
         "fy1-density-book",
         "fy1-density-convert",
@@ -3312,7 +3312,7 @@
     },
     "fy1/kapitel-2/kursstart-jafla.js": {
       "kind": "content",
-      "sourceDigest": "f5307b2dd3884bd0bc6062d52db64153966b00a3edb7420114edd4f9fae3a2be",
+      "sourceDigest": "4127e677300655ff4d057d0c44049f187b4b8ee0921a108e3c011d9f250d229c",
       "affectedLessons": [
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html"
@@ -3333,11 +3333,6 @@
       "kind": "technical-only",
       "sourceDigest": "b1ce4e4a046fe7c5708296022acd7d5ac9de0b406e5b17ad951c3ea5e5d9dc43",
       "note": "Browser-QA för befintligt innehåll och valbart stöd. Testfilen laddas inte av elevsidorna och ändrar inga elevsvar."
-    },
-    "fy1/kapitel-2/qa/lesson-luna-kursstart.cjs": {
-      "kind": "technical-only",
-      "sourceDigest": "5215fa63bca85adda06ba197d596d6e89cd8a6b8d1e54fbbe6dbaa9f9e02fd92",
-      "note": "Test och bildinsamling för oberoende granskning av SI-systemet och Densitet. Laddas inte av elevsidorna."
     },
     "fy1/kapitel-2/qa/visual-luna-kursstart.cjs": {
       "kind": "technical-only",
