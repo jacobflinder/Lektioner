@@ -138,7 +138,7 @@
       label: 'Proportionalitet',
       body: `<p>För samma material gäller <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>=</mo><mi>ρ</mi><mo>·</mo><mi>V</mi></mrow></math>. Med volym på x-axeln och massa på y-axeln motsvarar det <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>=</mo><mi>k</mi><mo>·</mo><mi>x</mi></mrow></math>, där lutningen <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> är densiteten.</p>
         ${question('Potatis kostar <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>12,90</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">kr</mi></mrow><mrow><mi mathvariant="normal">kg</mi></mrow></mfrac></mrow></math> och en taxi tar en startavgift. Vilken av prisgraferna har samma form som massans graf mot volym?')}`,
-      steps: ['<p>Potatisen. Noll kilogram kostar noll kronor. För ett material motsvarar noll volym också noll massa. Taxins startavgift ger ett pris redan vid noll körd sträcka.</p>']
+      steps: ['<p>Potatisen. Noll kilogram kostar noll kronor. För ett material motsvarar noll volym också noll massa. Taxins startavgift ger ett pris redan vid noll körd sträcka.</p><figure class="panel chapter-figure"><svg viewBox="0 0 360 150" style="width:100%;height:auto" role="img" aria-label="Schematisk jämförelse. Potatisens prisgraf börjar i origo; taxins prisgraf börjar ovanför origo."><g stroke="#173b48" fill="none" stroke-width="1.5"><path d="M25 25V118H160M205 25V118H340"/></g><g stroke="#146b7b" stroke-width="3" fill="none"><path d="M25 118L152 36"/><path d="M205 90L332 36"/></g><g fill="#173b48" font-size="12"><text x="25" y="12">Potatis</text><text x="205" y="12">Taxi</text><text x="25" y="23">kr</text><text x="205" y="23">kr</text><text x="12" y="132">0</text><text x="192" y="132">0</text><text x="145" y="134">kg</text><text x="302" y="134">sträcka</text><text x="210" y="84">startavgift</text></g></svg><figcaption>Schematiska grafer. Jämför deras skärning med prisaxeln.</figcaption></figure>']
     },
     {
       title: 'Lutningen visar densiteten',
@@ -150,13 +150,13 @@
         <p>Modellen visar idealvärden. Verkliga mätpunkter kan ligga på båda sidor om den anpassade linjen.</p>`,
       side: graph,
       steps: [`<p>För aluminium ger ytterligare <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>10</mn><mspace width=".24em"/><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></math> ytterligare <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>27</mn><mspace width=".24em"/><mi mathvariant="normal">g</mi></mrow></math>. Kvoten av ändringarna är lutningen.</p>
-        ${eq(rho, f(o('Δ') + mass, o('Δ') + volume), f(q(27, u('g')), q(10, cm3)), q('2,7', gcm3))}
+        ${eq(rho, f(o('Δ') + mass, o('Δ') + volume), f(q(54,u('g')) + o('−') + q(27,u('g')), q(20,cm3)+o('−')+q(10,cm3)), f(q(27, u('g')), q(10, cm3)), q('2,7', gcm3))}
         <p>Aluminiumlinjen är brantare än vattenlinjen. När vi dubblar volymen av samma material dubblas massan och densiteten är densamma.</p>`]
     },
     {
       title: 'Mät densiteten på riktigt',
       label: 'Gruppaktivitet',
-      body: `<p>Hämta metallvikter, linjal och våg. Mät och väg tillsammans. Använd flera vikter av samma material om ni har det.</p>
+      body: `<p>Hämta metallvikter, linjal och våg. Mät och väg tillsammans. Använd flera vikter av samma material om ni har det. Anteckna material, mått, massa, beräknad volym och kvoten. Jämför bara punkter från samma material på en gemensam linje.</p>
         <ol><li>Nollställ vågen och skriv massan i gram.</li>
         <li>Mät viktens mått i centimeter och beräkna volymen för dess form. Upprepa mätningen och jämför era avläsningar.</li>
         <li>Rita en punkt per vikt med volymen på x-axeln och massan på y-axeln. Jämför <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mi>m</mi></mrow><mrow><mi>V</mi></mrow></mfrac></mrow></math> från olika vikter eller uppskatta lutningen på en linje genom origo.</li></ol>
