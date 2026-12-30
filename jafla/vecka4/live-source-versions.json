@@ -4139,12 +4139,16 @@
       "sha256": "972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"
     },
     {
+      "path": "fy1/kapitel-2/kursstart-jafla.js",
+      "sha256": "384cab0dfdfcefbb71eea7c04dc9bdadc5951b175965855ce6469652b0579c42"
+    },
+    {
       "path": "fy1/kapitel-2/si-systemet/index.html",
-      "gitSha1": "220b3f52bf2b7217e23aca5019caffb1ac6837f2"
+      "gitSha1": "4c5d97c9b4de38cb00c306441d8379dfae457eb4"
     },
     {
       "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
-      "sha256": "0967558f09b8ff9a8725975b142eeb2e7ccd2ed4e0d14922f21e1cf959de0ac8"
+      "sha256": "b9b2bba163d04aaa8aa4c8d9c97075769e1e8db6f41e9f9e15e351b43c3a9d37"
     },
     {
       "path": "gemensamt/fokuslage.js",
@@ -4157,6 +4161,10 @@
     {
       "path": "gemensamt/start-brygga-vt.js",
       "sha256": "f2827ed48c3b58efa8c5eaa473bf1e5acb2157592105b759b11989c0a73bfcbf"
+    },
+    {
+      "path": "jafla/pedagogik/jafla-local-guide.js",
+      "sha256": "d5a5934cadbf6513071c237a58c5bfbfd7b6694243bc909e9a59047f151de096"
     }
   ],
   "live-vt27-fy1-kapitel-2-densitet": [
@@ -4166,11 +4174,15 @@
     },
     {
       "path": "fy1/kapitel-2/densitet/densitet.js",
-      "sha256": "413a4221c435b412eccbacb054638d50fc6d6b62ae194f08e9dc8aba55089c9c"
+      "sha256": "3d3ff8cee1faf5ae9e21d401ccaca2657f04f39e83b94a00bc6c086990020408"
     },
     {
       "path": "fy1/kapitel-2/densitet/index.html",
-      "gitSha1": "6af83577081c2e1db2b3eb6d2797558039eb400f"
+      "gitSha1": "76c2b216210662a2be96a2692f44ce80fe094d16"
+    },
+    {
+      "path": "fy1/kapitel-2/kursstart-jafla.js",
+      "sha256": "384cab0dfdfcefbb71eea7c04dc9bdadc5951b175965855ce6469652b0579c42"
     },
     {
       "path": "fy1/kapitel-2/lektion.js",
@@ -4187,6 +4199,10 @@
     {
       "path": "gemensamt/start-brygga-vt.js",
       "sha256": "f2827ed48c3b58efa8c5eaa473bf1e5acb2157592105b759b11989c0a73bfcbf"
+    },
+    {
+      "path": "jafla/pedagogik/jafla-local-guide.js",
+      "sha256": "d5a5934cadbf6513071c237a58c5bfbfd7b6694243bc909e9a59047f151de096"
     }
   ],
   "live-vt27-fy1-kapitel-2-matnoggrannhet": [
