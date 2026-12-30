@@ -53,6 +53,7 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     await host.getByRole('button',{name:'Stäng Jafla – visuell handledning'}).click();
     await page.locator('#jump').selectOption('3');
     await host.waitFor({state:'hidden'});
+    await open();
     await page.getByRole('button',{name:'Hjälp mig med frågan om liter och kubikcentimeter'}).click();
     assert.match(await host.locator('.jf-story').innerText(),/En liter är 1 dm³/);
     await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
