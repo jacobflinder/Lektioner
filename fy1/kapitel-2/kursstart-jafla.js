@@ -21,7 +21,7 @@ C(3,'Megameter per sekund','Mm/s','En miljon meter per sekund. M är mega, m är
 ...prefixes.map(([a,b,e])=>C(3,a,b,'Prefixfaktorn är 10 upphöjt till '+e+'.','Är faktorn större eller mindre än ett? '+a,[b].filter(Boolean))),
 C(4,'Sträcka','s','Vid konstant hastighet fås sträckan som hastighet gånger tid.','Vilken enhet återstår när tid i sekunder multipliceras med m/s?',['ljus','ljusets hastighet']),
 ...['Klassisk fysik|Större föremål vid låga farter.','Relativitetsteori|Behövs när farter närmar sig ljusets.','Kvantfysik|Beskriver mycket små system.','Relativistisk kvantfysik|Mycket små system där relativistiska effekter är viktiga.'].map(t=>{let [a,b]=t.split('|');return C(5,a,'',b,'Vilka egenskaper hos situationen avgör modellvalet? '+a)}),
-C(6,'Storhet','ℓ','Något som kan mätas, exempelvis längd.','Vilken del av ℓ = 3 m är storhetsbeteckningen?',['storhetsbeteckning']),
+C(6,'Storhet','','Något som kan mätas, exempelvis längd.','Vilken del av ℓ = 3 m är storhetsbeteckningen?',['storhetsbeteckning']),
 C(6,'Ledande nollor','','Nollor före första siffra som inte är noll. De räknas inte som värdesiffror.','Vilka nollor räknas i 0,0052?'),
 C(6,'Mellanliggande nolla','','Nollan mellan två siffror som inte är noll räknas som värdesiffra.','Räknas nollan mellan 5 och 2 i 0,00502?'),
 C(6,'Avslutande nolla','','En avslutande nolla efter decimaltecknet kan ange precision.','Varför har 0,00520 fler värdesiffror än 0,0052?'),
@@ -33,7 +33,8 @@ C(8,'Liter','l','En liter är en kubikdecimeter.','Hur många kubikcentimeter g�
 C(8,'Kubikenhet','','En längdenhet i tre riktningar.','Varför blir det tre faktorer tio?',['omvandlingsfaktor','kubikenhet'])
 ]:[
 C(1,'Massa','m','Mängden massa i ett föremål, mäts i kg eller g.','Vad säger massan om densiteten om volymen är lika?',['vikt']),
-C(2,'Enhetsomvandling','3,6','Från m/s till km/h multipliceras med 3,6, tillbaka delas med 3,6.','Hur många meter går man på en timme vid 1 m/s?',['km/h','3,6','medelhastighet']),
+C(2,'Enhetsomvandling','3,6','Från m/s till km/h multipliceras med 3,6, tillbaka delas med 3,6.','Hur många meter går man på en timme vid 1 m/s?',['km/h','3,6']),
+C(2,'Medelhastighet','v','Sträckan delad med tiden för rörelsen. Vid konstant hastighet är den lika med hastigheten under hela rörelsen.','Hur långt hinner du på en timme vid 1 m/s?'),
 C(3,'Nano','n','En miljarddel, 10 upphöjt till −9.','Vad betyder ns?',['ns']),
 C(4,'Densitet','ρ','Massa per volymenhet. ρ = m/V.','Vad betyder 2,7 g/cm³?',['rho','rå','ρ','per','kvot']),
 C(5,'Densitetens enheter','','1 g/cm³ = 1 kg/dm³ = 1 000 kg/m³.','Varför ändras inte densiteten när enheten byts?',['g/cm³','g/cm3','kg/dm3','kg/m3','kg/m³','omvandling']),
@@ -45,6 +46,7 @@ C(8,'Mätpunkt','','Ett par värden inritat i grafen, här volym och massa.','Vi
 C(8,'Ändring','Δ','Skillnaden mellan två värden.','Hur bestämmer du ΔV från två volymer?',['delta']),
 C(8,'Idealmodell','','En modell av ett förenklat samband. Verkliga mätpunkter kan avvika.','Vad kan göra att mätpunkter hamnar utanför linjen?'),
 C(9,'Mätning','','Bestäm en storhet med ett mätinstrument.','Varför nollställer vi vågen?',['nollställning']),
+C(9,'Nollställning','','Ställ vågen på noll innan föremålet vägs.','Vilket fel kan uppstå om vågen visar något utan föremål?'),
 C(9,'Regression','','Anpassa en linje till mätpunkterna.','Varför behöver flera mätpunkter vara från samma material?',['linjeanpassning'])
 ]);
 const guides=si?[
@@ -121,10 +123,10 @@ const pointer=document.createElement('span');pointer.innerHTML=`<svg style="widt
     </svg>`;pointer.setAttribute('aria-hidden','true');pointer.style.cssText='position:fixed;pointer-events:none;z-index:20;color:#086c7b;font-size:30px;line-height:1;display:none';document.body.append(pointer);
 function positionPointer(){if(!mark||!mark.isConnected||panel.hidden||host.hidden){pointer.style.display='none';return}const r=mark.getBoundingClientRect();const room=r.left>=68&&r.top>=0&&r.top<innerHeight-58;pointer.style.display=room?'block':'none';if(room){pointer.style.left=(r.left-67)+'px';pointer.style.top=Math.max(0,r.top)+'px'}}
 addEventListener('resize',positionPointer);addEventListener('scroll',positionPointer,true);
-const clear=()=>{if(mark){mark.style.outline=mark.dataset.jaflaOutline||'';delete mark.dataset.jaflaOutline;mark=null}output.replaceChildren();pointer.style.display='none'};
+const clear=()=>{if(mark){mark.style.outline=mark.dataset.jaflaOutline||'';mark.style.stroke=mark.dataset.jaflaStroke||'';delete mark.dataset.jaflaOutline;delete mark.dataset.jaflaStroke;mark=null}output.replaceChildren();pointer.style.display='none'};
 const active=()=>document.querySelector('.slide.active');
 const target=()=>{const i=getIndex();const sel=si?(i===3?'.light-route':i===7?'#dimension-model':i===1||i===2?'.side':'.body-copy'):(i===7?'#density-model':i===0||i===3||i===8?'.side':'.body-copy');return active()?.querySelector(sel)};
-function point(selector){if(!guides[getIndex()])return;const t=selector?active()?.querySelector(selector):target();if(!t||!t.getClientRects().length)return;if(mark!==t){clear();mark=t;t.dataset.jaflaOutline=t.style.outline;t.style.outline='3px solid #08788b';}positionPointer();if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&pointer.style.display==='block')pointer.animate([{transform:'translateX(-5px)'},{transform:'translateX(0)'}],{duration:220});face(5);output.textContent='👉 '+guides[getIndex()][0];const view=document.createElement('button');view.type='button';view.textContent='Till markerad detalj';view.onclick=()=>{t.scrollIntoView({block:'center',behavior:'instant'});positionPointer()};output.append(view);}
+function point(selector){if(!guides[getIndex()])return;const t=selector?active()?.querySelector(selector):target();if(!t||!t.getClientRects().length)return;if(mark!==t){clear();mark=t;t.dataset.jaflaOutline=t.style.outline;t.style.outline='3px solid #08788b';if(t.hasAttribute('data-delta-v')||t.hasAttribute('data-delta-m')){t.dataset.jaflaStroke=t.style.stroke;t.style.stroke='#08788b';}}positionPointer();if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&pointer.style.display==='block')pointer.animate([{transform:'translateX(-5px)'},{transform:'translateX(0)'}],{duration:220});face(5);output.textContent='👉 '+guides[getIndex()][0];const view=document.createElement('button');view.type='button';view.textContent='Till markerad detalj';view.onclick=()=>{t.scrollIntoView({block:'center',behavior:'instant'});positionPointer()};output.append(view);}
 function exercise(i,challenge=false){
  clear();face(6);
  const a=activities[i];if(!a)return;
@@ -147,8 +149,43 @@ function figureFor(c){
  else return undefined;
  fig.append(svg);return fig;
 }
+// Förklaringssteg hör till samma bild som begreppet.
+const reasoning=si?[
+ ['10³ är 1 000. En negativ exponent betyder att vi tar inversen.','10⁻³ är −1 000.','10⁻³ är 1/1 000, alltså 0,001.'],
+ ['Läs grundstorheten och enheten i samma rad. Bilda sedan hastighet av sträcka delat med tid.','s betyder alltid sekund.','s kan beteckna sträckan i en formel. Efter ett mätetal betyder s sekund.'],
+ ['Dela upp beteckningen i prefix och enhet. Läs sedan bråkstrecket.','ms och m/s betyder samma sak.','ms är millisekund. m/s är meter per sekund.'],
+ ['Skriv först tiden i sekunder och hastigheten i meter per sekund. Multiplicera sedan och kontrollera enheten.','M och m ger samma faktor.','Stora M är mega, lilla m framför enhet är milli.'],
+ ['Läs först storlek, sedan fart i tabellen. Välj rutan där de möts.','Bara föremålets fart avgör modellen.','I tabellens modellval spelar både storlek och fart roll.'],
+ ['Identifiera storhetsbeteckningen, mätetalet och enheten. Börja räkna värdesiffror vid första siffran som inte är noll.','Alla nollor räknas likadant.','Ledande nollor räknas inte. En nolla mellan värdesiffror räknas.'],
+ ['Flytta decimaltecknet så att faktorn ligger mellan 1 och 10. Kompensera med tiopotensen.','Du kan ändra faktorn utan att ändra exponenten.','När faktorn blir tio gånger större minskar exponenten med ett.'],
+ ['En kant har tio centimeter. En kvadrat har tio gånger tio rutor. En kub har tio lager av hundra småkuber.','En kub har lika många småkuber som rutor på en sida.','Varje lager har hundra småkuber och kuben har tio lager.']
+]:[
+ ['Jämför först volymerna. Vid lika volym ger större massa högre densitet.','Störst massa betyder alltid högst densitet.','Jämför massan per volymenhet när volymerna skiljer sig.'],
+ ['Följ samma rörelse under en sekund och en timme. Byt sedan meter till kilometer.','Du multiplicerar med 3,6 åt båda hållen.','Från m/s till km/h multiplicerar du med 3,6. Tillbaka delar du med 3,6.'],
+ ['Räkna värdesiffrorna från första siffran som inte är noll. Vid prefixbyte följer enheten med.','Nano betyder en tusendel.','Nano betyder 10⁻⁹. Milli betyder 10⁻³.'],
+ ['Jämför lika stora kuber. Dela massan med volymen för att få massa per volymenhet.','Densitet är samma sak som massa.','Densiteten anger massa per volymenhet.'],
+ ['Byt enhet för både massa och volym. Kontrollera kvoten med samma material.','Det räcker att byta volymens enhet.','Både täljare och nämnare måste uttryckas i de nya enheterna.'],
+ ['Börja med ρ = m/V. Multiplicera båda leden med V. Dela sedan båda leden med ρ om V söks.','Du kan multiplicera massa och densitet för att få volym.','För volym delar du massan med densiteten. Enheten blir cm³ om massan anges i g och densiteten i g/cm³.'],
+ ['Läs av värdet vid noll på den vågräta axeln. Kontrollera sedan om linjen går genom origo.','Alla räta linjer beskriver proportionalitet.','En proportionell graf är en rät linje genom origo.'],
+ ['Läs av volymändringen vågrätt och massaändringen lodrätt. Dela massaändringen med volymändringen.','Lutningen är bara massan i den övre punkten.','Lutningen är Δm/ΔV och har enheten g/cm³ när axlarna har g och cm³.'],
+ ['Nollställ vågen, mät föremålets mått och beräkna volymen. Jämför kvoter för samma material.','Alla mätpunkter måste ligga exakt på linjen.','Mätosäkerhet kan ge spridning kring en anpassad linje.']
+];
 let last=-1;
 const guide=JaflaLocalGuide.mount({host:panel,kind:si?'si':'density',rows,concepts,figureFor,getIndex,request:i=>{Fy1Lesson.show(i);last=i;clear();guide.context(i);host.hidden=false;panel.hidden=false;launch.textContent='Stäng Jafla – visuell handledning';launch.setAttribute('aria-expanded','true')},display,openLesson:()=>active()?.scrollIntoView(),face,ready:()=>!!guides[getIndex()]});
+// Komplettera gemensamma begreppssvar med lokalt granskade motiveringssteg.
+const results=panel.querySelector('.jafla-query-results');
+new MutationObserver(()=>{
+ const title=results.querySelector(':scope > strong');
+ if(!title||results.querySelector('[data-reasoning]'))return;
+ const concept=concepts.find(c=>c.term===title.textContent),r=reasoning[(concept?.slide||0)-1];
+ if(!r)return;
+ const box=document.createElement('details');box.dataset.reasoning='';
+ const summary=document.createElement('summary');summary.textContent='Förklara steg för steg';box.append(summary);
+ const list=document.createElement('ol');for(const line of [concept.definition,r[0]]){const li=document.createElement('li');li.textContent=line;list.append(li)}box.append(list);
+ const check=document.createElement('details'),label=document.createElement('summary');label.textContent='Pröva en vanlig tolkning';check.append(label);
+ const prompt=document.createElement('p');prompt.textContent=r[1]+' Stämmer det? Förklara varför.';check.append(prompt);
+ const answer=document.createElement('details'),a=document.createElement('summary');a.textContent='Jämför med förklaringen';answer.append(a);const correction=document.createElement('p');correction.textContent=r[2];answer.append(correction);check.append(answer);box.append(check);results.append(box);
+}).observe(results,{childList:true});
 function btn(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;nav.append(b);return b}
 for(const [label,k,n] of [['Jag fattar inte',0,3],['Jag fattar fortfarande inte',2,5],['Kan du sammanfatta?',0,4],['Visa ett enklare exempel',1,3],['Visa ett ännu enklare exempel',2,3],['Vad behöver jag kunna?',3,4]])btn(label,()=>{clear();face(n);output.textContent=activities[getIndex()]?.[k]||''});
 btn('Förklara varför',()=>display(getIndex(),'why'));
@@ -159,21 +196,30 @@ btn('Visa var jag ska titta',()=>point());
 btn('Visa mig steg för steg med en figur',()=>{
  const i=getIndex(),g=guides[i];if(!g)return;
  const sequence=si&&i===3?[
- ['.light-route','Vad är det sökta avståndet?','Sträckan mellan sändare och mottagare.'],
- ['.question math:first-of-type','Vad betyder milli i ms?','Tidsvärdet multipliceras med 10⁻³.'],
- ['.question math:nth-of-type(2)','Vad betyder stora M i Mm/s?','Hastighetsvärdet multipliceras med 10⁶.'],
- ['.body-copy > math','Vilka enheter tar ut varandra?','Vid s = vt multipliceras m/s med s. Meter återstår. Använd Visa nästa steg för originalets hela lösning.']
+ ['.light-route .route','Vad är det sökta avståndet?','Sträckan mellan sändare och mottagare.'],
+ ['[data-light-anchor="time"]','Vad betyder milli i ms?','Tidsvärdet multipliceras med 10⁻³.'],
+ ['[data-light-anchor="speed"]','Vad betyder stora M i Mm/s?','Hastighetsvärdet multipliceras med 10⁶.'],
+ ['[data-light-anchor="units"]','Vilka enheter tar ut varandra?','Vid s = vt multipliceras m/s med s. Meter återstår.']
  ]:si&&i===7?[
  ['#dimension-model [data-shape="length"]','Hur många centimeter ryms längs en kant?','Tio. Välj längd i modellen.'],
  ['#dimension-model [data-shape="area"]','Hur många rader innehåller en kvadrat?','Tio rader med tio rutor. Välj area.'],
  ['#dimension-model [data-shape="volume"]','Hur många lager behövs i kuben?','Tio lager. Välj volym och dra lagerväljaren.']
  ]:!si&&i===7?[
- ['#density-volume','Förutsäg massan vid tio kubikcentimeter.','Pröva i modellen och byt sedan till tjugo.'],
- ['#density-model svg','Vilka två ändringar behöver vi?','Jämför de två punkterna och följ den streckade triangeln.'],
+ ['#density-volume','Förutsäg massan vid tio kubikcentimeter.','Pröva i modellen och välj sedan tjugo.'],
+ ['[data-delta-v]','Vilken ändring ser du vågrätt?','Volymen ökar från 10 till 20 cm³.'],
+ ['[data-delta-m]','Vilken ändring ser du lodrätt?','Massan ökar från 27 till 54 g.'],
  ['#density-result','Vad är kvoten mellan ändringarna?','Dela massaändringen med volymändringen. Enheten blir g/cm³.']
  ]:[[null,g[0],g[1]]];
+ if(si&&i===3){
+  const slide=active(),q=slide?.querySelectorAll('.question math');
+  if(q?.[0])q[0].setAttribute('data-light-anchor','time');
+  if(q?.[1])q[1].setAttribute('data-light-anchor','speed');
+  const units=Array.from(slide?.querySelectorAll('.step p math')||[]).at(-1);
+  if(units)units.setAttribute('data-light-anchor','units');
+ }
  let k=0,answer=false;
  function demonstrate(){
+  if(si&&i===3){const slides=active()?.querySelectorAll('.step');if(slides&&k>=1){slides[0]?.classList.add('open');if(k===3)slides[1]?.classList.add('open');document.querySelector('#step')?.dispatchEvent(new Event('input'))}}
   if(si&&i===7){const b=active()?.querySelector(sequence[k][0]);b?.click();if(k===2){const slider=active()?.querySelector('#dimension-layers input');if(slider){slider.closest('details').open=true;slider.value='10';slider.dispatchEvent(new Event('input',{bubbles:true}))}}}
   if(!si&&i===7){
    const model=active()?.querySelector('#density-model');if(!model)return;
@@ -182,7 +228,10 @@ btn('Visa mig steg för steg med en figur',()=>{
   }
  }
 
- function render(){point(sequence[k][0]);output.replaceChildren();let t=document.createElement('p');t.textContent=sequence[k][answer?2:1];output.append(t);face(answer?4:5);
+ function render(){
+ if(si&&i===3&&k===3)active()?.querySelectorAll('.step').forEach(e=>e.classList.add('open'));
+ if(!si&&i===7&&k>0){const m=active()?.querySelector('#density-model');if(m&&m.querySelector('#density-point').hasAttribute('hidden')){m.querySelector('#density-material').value='aluminum';m.querySelector('#density-material').dispatchEvent(new Event('change'));m.querySelector('#density-volume').value='20';m.querySelector('#density-volume').dispatchEvent(new Event('input'));m.querySelector('#density-reveal').click()}}
+ point(sequence[k][0]);output.replaceChildren();let t=document.createElement('p');t.textContent=sequence[k][answer?2:1];output.append(t);face(answer?4:5);
  const next=document.createElement('button');next.textContent=answer?(k===sequence.length-1?'Pröva själv':'Nästa steg'):'Visa varför';
  next.onclick=()=>{if(!answer){answer=true;demonstrate();render()}else if(++k<sequence.length){answer=false;render()}else{clear();face(6);output.textContent=g[2]}};output.append(next);
  const back=document.createElement('button');back.textContent='Tillbaka';back.disabled=k===0;back.onclick=()=>{k--;answer=false;render()};output.append(back);
@@ -199,6 +248,35 @@ function disambiguate(e){if(!si||!['m','M','ms','m/s','Mm/s'].includes(input.val
  e.preventDefault();e.stopImmediatePropagation();const value=input.value.trim();
  clear();face(4);output.textContent=value==='m'?'m kan vara meter eller prefixet milli. Se vilken enhet det står intill.':value==='M'?'Stora M är mega, faktorn 10⁶.':value==='ms'?'ms är millisekund, 10⁻³ s.':value==='m/s'?'m/s är meter per sekund.':'Mm/s betyder megameter per sekund, 10⁶ m/s.';
 }
+// Vanliga hela frågor får en uttrycklig begreppskoppling.
+
+function routeQuestion(e){
+
+ const q=input.value.trim().toLocaleLowerCase('sv-SE');
+ let term;
+ if(si&&/ms.*m\/s|m\/s.*ms/.test(q))term='Millisekund';
+ else if(si&&/sista nollan|mellanliggande nolla/.test(q))term='Avslutande nolla';
+ else if(!si&&/betyder (rå|rho|ρ)/.test(q))term='Densitet';
+ else if(!si&&/tyngst.*densitet|densitet.*tyngst/.test(q))term='Densitet';
+ else if(!si&&/delar.*27.*10/.test(q))term='Lutning';
+ else if(/varför blir.*tusen/.test(q)){
+  if(getIndex()===7)term=si?'Kubikenhet':'Lutning';
+  else if(!si&&getIndex()===4)term='Densitetens enheter';
+  else {e.preventDefault();e.stopImmediatePropagation();clear();face(4);output.textContent='Menar du prefixet kilo, kubens lager eller ett byte av densitetsenhet? Välj ett begrepp i listan.';return}
+ }
+ if(!term)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ const c=concepts.find(x=>x.term===term);if(!c)return;
+ clear();face(4);results.replaceChildren();
+ const title=document.createElement('strong');title.textContent=c.term;results.append(title);
+ const definition=document.createElement('p');definition.textContent=c.definition;results.append(definition);
+ const figure=figureFor(c);if(figure)results.append(figure);
+ const question=document.createElement('p');question.textContent=c.question;results.append(question);
+ const link=document.createElement('button');link.type='button';link.textContent='Visa i lektionen';link.onclick=()=>{Fy1Lesson.show(c.slide-1);active()?.scrollIntoView()};results.append(link);
+
+}
+ask.addEventListener('click',routeQuestion,true);
+input.addEventListener('keydown',e=>{if(e.key==='Enter')routeQuestion(e)},true);
 input.addEventListener('input',()=>face(1));ask.addEventListener('click',disambiguate,true);input.addEventListener('keydown',e=>{if(e.key==='Enter')disambiguate(e)},true);
 function sync(){let i=getIndex();if(i===last)return;last=i;clear();guide.context(i);host.hidden=!guides[i];panel.hidden=true;launch.textContent='Öppna Jafla – visuell handledning';launch.setAttribute('aria-expanded','false');}
 new MutationObserver(sync).observe($('#stage'),{subtree:true,attributes:true,attributeFilter:['aria-hidden']});
