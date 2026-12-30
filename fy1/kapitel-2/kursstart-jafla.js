@@ -182,7 +182,7 @@ function numericPractice(i,challenge=false){
  output.append(pad);
  const unitLabel=document.createElement('label');unitLabel.textContent='Enhet ';const unit=document.createElement('select');unit.setAttribute('aria-label','Svarets enhet');
  for(const u of ['Välj enhet','g','kg','cm³','dm³','m³','g/cm³','kg/dm³','kg/m³','m','s']){const o=document.createElement('option');o.value=u;o.textContent=u;unit.append(o)}unitLabel.append(unit);output.append(unitLabel);
- const feedback=document.createElement('div');feedback.setAttribute('role','status');output.append(feedback);let attempts=0;
+ const feedback=document.createElement('div');feedback.className='jf-math-feedback';feedback.setAttribute('role','status');output.append(feedback);let attempts=0;
  function check(){
   const v=readCalculation(input.value);feedback.replaceChildren();
   const msg=t=>{const p=document.createElement('p');p.textContent=t;feedback.append(p)};
