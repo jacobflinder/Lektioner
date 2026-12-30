@@ -27,6 +27,7 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     await result.getByText('Förklara steg för steg').click();
     await result.getByText('Pröva en vanlig tolkning').click();
     await result.getByText('Jämför med förklaringen').click();
+    const check=result.locator('details[data-reasoning] details details p');assert(await check.isVisible());assert((await check.innerText()).trim().length>0,'Kontrollfrågan måste ha ett faktiskt svar');
     assert(await result.locator('button').getByText('Visa i lektionen').count()||await result.getByRole('button',{name:'Visa i lektionen'}).count());
    }
    const input=host.locator('#jafla-free-question');
@@ -34,6 +35,24 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     await input.fill(term);
     await host.getByRole('button',{name:'Hitta förklaring'}).click();
     assert((await host.innerText()).length>40,term);
+   }
+   if(name==='densitet'){
+    await page.locator('#jump').selectOption('3');
+    await host.waitFor({state:'hidden'});await open();
+    await host.getByRole('button',{name:'Visa och förklara'}).click();
+    await host.getByRole('button',{name:'Visa varför',exact:true}).click();
+    assert.match(await host.locator('.jf-story').innerText(),/Aluminium har alltså mer massa i samma volym/);
+    await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
+    const story=host.locator('.jf-story');
+    assert.match(await story.innerText(),/massan multiplicerar vi densiteten med volymen/);
+    assert.match(await story.innerText(),/beräkna densiteten delar vi massan med volymen/);
+    assert.match(await story.locator('figure').innerText(),/3 cm³ och 8,1 g/);
+    const eq=await story.locator('math').allTextContents();
+    assert.equal(eq.length,2);
+    assert.match(eq[0],/m=ρV=2,7g\/cm³·3cm³=8,1g/);
+    assert.match(eq[1],/ρ=mV=8,1g3cm³=2,7g\/cm³/);
+    assert.doesNotMatch(await story.innerText(),/Division med volymen ger just massan/);
+    await host.getByRole('button',{name:'Stäng Jafla – visuell handledning'}).click();
    }
    await page.locator('#jump').selectOption('7');
    await page.locator('#repeatmode').click();
@@ -57,7 +76,7 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
    await host.locator('#jafla-free-question').fill(name==='si-systemet'?'area':'densitet');
    await host.getByRole('button',{name:'Hitta förklaring'}).click();
    await host.locator('.jf-concept-why').waitFor({state:'visible'});
-   assert.match(await host.locator('.jf-concept-why').innerText(),name==='si-systemet'?/hundra kvadrater/:/fyra kuber/);
+   assert.match(await host.locator('.jf-concept-why').innerText(),name==='si-systemet'?/hundra kvadrater/:/fyra lika stora kuber/i);
    assert(await host.locator(name==='si-systemet'?'.jf-area-grid':'.jf-concept-art svg').isVisible());
    await host.getByRole('button',{name:'Stäng Jafla – visuell handledning'}).click();
    // The shared Jafla entry must close and remain unavailable during individual checks.
