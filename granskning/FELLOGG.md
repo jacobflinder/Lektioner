@@ -659,3 +659,6 @@ Vid omprov med ny Jafla-varning på arbetsgrenen gick figurens underkant till 80
 MA5-68-VENN och MA5-68-VENN-2 verifierade och stängda lokalt 2026-12-29. I båda V6-sviterna passerar nu alla bredder och lägen. Se sol-ma5-v6.md för visuell kontroll.
 - MA5-68-J-09, P1, arbetsgren, 12.2, 12.4 samt arbetsbilder. Första pekning i stängd lösning öppnade svaret. Välj synligt första mål och vänta med att öppna stängda avsnitt tills eleven begär förklaringen.
 MA5-68-J-01–09. Sol har rättat och omprovat kort, versioner, pekningar och stängda lösningar i arbetsgrenen. Se Sol-till-Luna-Ma5-v68.md. Oberoende slutkontroll återstår.
+
+### FY1-KURSSTART-03–04 · 2026-12-30 · P2
+CI fann horisontell klippning av lutningsformeln Densitet bild 8 vid 390 px och sidöverbredd på SI bild 2 vid 320 px med Jafla. Sol delade likheterna i fullständiga rader, anpassade SI-tabellen samt panelens flexkontroller och förbättrade testets feldiagnostik. Omprov återstår.
