@@ -9,12 +9,13 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
    const page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});
    const errors=[];const remote=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('data:'))remote.push(r.url())});
    await page.goto(base+'/fy1/kapitel-2/'+name+'/');
-   const host=page.locator('#fy1-kursstart-jafla'), launch=host.getByRole('button',{name:'Öppna Jafla'});
+   const host=page.locator('#fy1-kursstart-jafla'), launch=page.locator('#jf-start-guide');
    const go=async n=>{await page.locator('#jump').selectOption(String(n-1));await page.waitForTimeout(20)};
    const open=async()=>{if(!await prompt.isVisible()){await launch.waitFor({state:'visible'});await launch.click();await prompt.waitFor({state:'visible',timeout:5000})}};
    const prompt=host.locator('#jafla-free-question');
-   for(let n=1;n<=11;n++){await go(n);const blocked=n===11||(name==='si-systemet'&&n===9);assert.equal(await host.isHidden(),blocked);
+   for(let n=1;n<=11;n++){await go(n);const blocked=n===11||(name==='si-systemet'&&n===9);assert.equal(await launch.isHidden(),blocked);assert(await host.isHidden());
     if(blocked)continue;
+    assert.equal(await page.locator('header button[data-jafla-source-help]:visible').count(),0);
     await open();assert(await prompt.isVisible(),name+' '+width+' slide '+n);
     assert.equal(await host.getByRole('button',{name:'Jag fattar fortfarande inte',exact:true}).count(),0);
     await host.getByRole('button',{name:'Jag fattar inte',exact:true}).click();
@@ -55,7 +56,7 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     await page.locator('#density-reveal').click();assert.match(await page.locator('#density-comparison').textContent(),/Aluminium/);
    }
    await fs.mkdir('fy1-qa-screenshots/kursstart-jafla',{recursive:true});await page.screenshot({path:'fy1-qa-screenshots/kursstart-jafla/'+name+'-'+width+'.png',fullPage:true});
-   await page.locator('#reset').click();assert(await host.getByRole('button',{name:'Öppna Jafla'}).isVisible());
+   await page.locator('#reset').click();assert(await launch.isVisible());assert(await host.isHidden());
    assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);await page.close();
   }
  }finally{await browser.close()}
