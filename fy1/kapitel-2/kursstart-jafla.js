@@ -480,6 +480,35 @@ function firstLook(i){
  const observations=si?['Börja på 1. Varje steg åt höger i figuren delar talet med tio.','Den hela sträckan är 6 m, och tiden är 2 s.','Jämför var bokstäverna och snedstrecket sitter.','Börja med sträckan mellan sändaren och mottagaren.','Hitta kolumnen för större föremål.','Alla tre talen börjar med nollor. Leta efter den första siffran som inte är noll.','De tre uttrycken ska beskriva exakt samma massa.','Längs kanten ryms tio lika stora småkuber.','','Jämför en meter med tio decimeter och hundra centimeter.']:['Klossarna har samma volym. Vi vill jämföra hur mycket massa som ryms i den volymen.','Tänk på samma rörelse under olika lång tid.','Vi vill skriva 48 ns på grundpotensform i sekunder.','Kuberna har samma volym: 1 cm³ vardera.','Varje liten aluminiumkub har volymen 1 cm³ och massan 2,7 g.','Vi börjar med definitionen. Vilken storhet behöver stå ensam?','Titta där vardera grafen möter den lodräta axeln.','Volymen ligger på den vågräta axeln, massan på den lodräta.','Hitta nollstrecket på linjalen.','Vi behöver veta vilka värden vi har och vilken storhet vi söker.'];
  return observations[i]
 }
+// Hjälp till den specifika frågan om liter, skild från materialfiguren.
+function litreQuestionHelp(initial=0){
+ if(si||getIndex()!==3)return;
+ tidy();let phase=initial;
+ function draw(){
+  clear();output.classList.add('jf-story');nav.hidden=true;face(phase===2?4:2);
+  const title=document.createElement('strong');title.textContent='Hur stor del av en liter är 1 cm³?';output.append(title);
+  const fig=document.createElement('figure');fig.className='jf-art';
+  let art='<path d="M25 35H113V123H25Z M25 35L45 19H133L113 35 M113 35L133 19V107L113 123" fill="#d2eee8" stroke="#146b65" stroke-width="2"/>';
+  if(phase>=1){
+   for(let k=1;k<10;k++){let d=8.8*k;art+='<path d="M'+(25+d)+' 35v88 M25 '+(35+d)+'h88" stroke="#368b82" stroke-width=".8" fill="none"/>'}
+  }
+  art+='<text x="69" y="146" text-anchor="middle" font-size="13" fill="#173b48">1 dm = 10 cm</text>';
+  if(phase>=1)art+='<text x="215" y="55" text-anchor="middle" font-size="14" fill="#173b48">10 · 10</text><text x="215" y="76" text-anchor="middle" font-size="14" fill="#006757">= 100 per lager</text>';
+  if(phase>=2)art+='<text x="215" y="105" text-anchor="middle" font-size="14" fill="#173b48">10 lager</text><text x="215" y="126" text-anchor="middle" font-size="14" fill="#006757">= 1 000 kuber</text>';
+  fig.innerHTML='<svg viewBox="0 0 310 160" role="img" aria-label="Kub med kanten 10 centimeter'+(phase?' och hundra rutor i ett lager':'')+'" style="width:100%;display:block">'+art+'</svg>';
+  const cap=document.createElement('figcaption');cap.textContent='Varje liten kub har kanten 1 cm och volymen 1 cm³. Bilden visar ett av kubens lager.';fig.append(cap);output.append(fig);
+  const p=para(['En liter är 1 dm³. En kub med kanten 1 dm har kanten 10 cm. Hur många centimeter ryms längs en kant?','Längs en kant ryms 10 småkuber. Ett lager har 10 rader med 10 kuber i varje rad. Det blir 10 · 10 = 100 kuber.','Kuben är också 10 cm hög. Det behövs därför 10 lager med 100 kuber i varje. Totalt ryms 10 · 10 · 10 = 1 000 kuber. En kubikcentimeter är en tusendel av en liter.'][phase]);
+  if(phase===2){
+   const eq=document.createElement('div');eq.className='jf-volume-equations';eq.innerHTML='<math display="block"><mn>1</mn><mspace width=".2em"/><msup><mi mathvariant="normal">dm</mi><mn>3</mn></msup><mo>=</mo><msup><mrow><mo>(</mo><mn>10</mn><mspace width=".2em"/><mi mathvariant="normal">cm</mi><mo>)</mo></mrow><mn>3</mn></msup><mo>=</mo><msup><mn>10</mn><mn>3</mn></msup><mspace width=".2em"/><msup><mi mathvariant="normal">cm</mi><mn>3</mn></msup><mo>=</mo><mn>1000</mn><mspace width=".2em"/><msup><mi mathvariant="normal">cm</mi><mn>3</mn></msup></math><math display="block"><mn>1</mn><mspace width=".2em"/><msup><mi mathvariant="normal">cm</mi><mn>3</mn></msup><mo>=</mo><mn>0,001</mn><mspace width=".2em"/><mi mathvariant="normal">l</mi></math>';output.append(eq);
+   control(output,'Pröva själv',()=>{tidy();para('Hur många cm³ är 2 liter?');control(output,'Visa svaret',()=>para('2 · 1 000 = 2 000 cm³.'))});
+  }else control(output,'Nästa steg',()=>{phase++;draw()}).className='jf-primary';
+  if(phase)control(output,'Tillbaka',()=>{phase--;draw()});
+  control(output,'Visa igen',()=>{phase=0;draw()});
+  if(phase)control(output,'Börja från grunden',()=>{phase=0;draw()});
+  const focus=newExplanation(p,phase===2?'answer':'text');focusOutput();beginGesture(focus);
+ }
+ draw()
+}
 function lessonHelp(i,mode='why',initial=0){
  if(!stories[i]||i!==getIndex())return;
  tidy();const [question,a,b]=stories[i];let phase=initial;
@@ -597,10 +626,11 @@ document.querySelectorAll('.slide').forEach((slide,i)=>{
  blocks.forEach((block,j)=>{
  const b=document.createElement('button');b.type='button';b.className='jf-link';b.hidden=true;b.dataset.focusExclude='';
  const step=block.matches('.step'),side=block.matches('.side');
+ const localQuestion=!si&&i===3&&!step&&!side?block.querySelector('.question'):null;
  const label=step?'Hur kom vi hit?':side?(block.querySelector('table')?'Förklara tabellen':'Förklara figuren'):'Hjälp mig här';
  b.innerHTML='<img alt="" src="'+avatar.src+'">'+label;
- block.append(b);
- b.onclick=()=>{origin=b;showHelp();dock(b);lessonHelp(i,'why',step?1:0);
+ if(localQuestion){localQuestion.after(b);b.setAttribute('aria-label','Hjälp mig med frågan om liter och kubikcentimeter')}else block.append(b);
+ b.onclick=()=>{origin=b;showHelp();dock(b);if(localQuestion){litreQuestionHelp();return}lessonHelp(i,'why',step?1:0);
  if(step){
  const local=Number(block.dataset.step);
  const reason=si?{3:['Tiden måste uttryckas i sekunder för att sekunderna i hastighetens nämnare ska kunna förkortas bort.','Samla 300 och 0,10 för sig. De ger 30. Tiopotenserna ger tusen. Då får du 30 000 meter.'],6:['Faktorn blev tusen gånger större. Därför behövs 10⁻³.','Från 1 500 till 1,5 delar vi med tusen. Faktorn 10³ återställer värdet.']}:{1:['Varje minut går du 60 meter. På en timme hinner du sextio sådana sträckor.','För att gå tillbaka till m/s delar du 90 med 3,6. Kontrollera genom att multiplicera 25 med 3,6.'],2:['Behåll de tre första värdesiffrorna i 2,3456. Siffran direkt efter fyran är 5, så höj fyran till fem: 2,35.','Skriv 48 som 4,8 gånger tio. Tio gånger 10⁻⁹ är 10⁻⁸.'],3:['En liter är 1 dm³. En liten cm³ är en av tusen lika stora delar av litern.'],4:['En dm³ innehåller tusen cm³. Massan i gram blir därför tusen gånger större än för en cm³.','En m³ innehåller tusen dm³. Multiplicera därför 2,7 kg med tusen.']};
