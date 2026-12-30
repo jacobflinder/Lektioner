@@ -290,3 +290,71 @@
     width: 10.5rem;
   }
 }
+
+.tal-walk-body:not([hidden]) {
+  margin-block: .5rem;
+  display: grid;
+  gap: .55rem;
+  padding: .65rem;
+  border-left: .2rem solid var(--accent);
+  background: #f4f9f6;
+}
+.tal-walk-body [data-tal-line]:not([hidden]) {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .3em .8em;
+  padding-block: .16em;
+}
+.tal-walk-body [data-tal-prompt] {
+  font-weight: 650;
+}
+.tal-walk-body .numbers {
+  width: auto;
+  justify-self: start;
+}
+.tal-walk-body .numbers :is(td,th) {
+  padding: .24em .44em;
+  text-align: center;
+}
+.tal-walk-body .tal-used {
+  background: #cee9df;
+  box-shadow: inset 0 -3px var(--accent);
+  font-weight: 720;
+}
+.week-cycle li.tal-here {
+  outline: 2px solid var(--accent);
+  background: #fff;
+  font-weight: bold;
+}
+
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .classroom #exempel-2 .set-split {
+    gap: .45rem;
+  }
+  .classroom #exempel-2 .tal-figure {
+    padding: .3rem;
+    gap: .2rem;
+    font-size: .88em;
+  }
+  .classroom #exempel-2 .answer-body {
+    font-size: .9em;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .classroom #exempel-7 .clock-model {
+    padding: .3rem;
+    gap: .2rem;
+  }
+  .classroom #exempel-7 .clock-face {
+    width: min(100%, 9rem);
+    font-size: .75em;
+  }
+  .classroom #exempel-7 .clock-model figcaption {
+    font-size: .88em;
+  }
+  .classroom #exempel-7 .answer-body {
+    font-size: .9em;
+  }
+}

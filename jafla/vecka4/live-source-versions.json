@@ -45,16 +45,20 @@
       "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
+      "path": "jafla/visa.js",
+      "sha256": "908f6c0d3ed7e4c30ccdf89efb16b4162f06118686d726cb130eda5ae90e9e86"
+    },
+    {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
       "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
     },
     {
       "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
-      "sha256": "fe999ac56173726a3eacbab46b781a0252ab48f22c7fac28cd796d4d7ee41d9c"
+      "sha256": "ee9dd41d0f0a4faa7f01f23242ea529f848e416c92610bdc483a1ba510230189"
     },
     {
       "path": "ma5/kapitel-1/mangdlara.js",
-      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+      "sha256": "2b659f8b1bd647bb161805418002d39af020248465e07554c23bc332d65b829f"
     }
   ],
   "live-ma5-mangdoperatorer": [
@@ -63,16 +67,20 @@
       "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
+      "path": "jafla/visa.js",
+      "sha256": "908f6c0d3ed7e4c30ccdf89efb16b4162f06118686d726cb130eda5ae90e9e86"
+    },
+    {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
       "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
     },
     {
       "path": "ma5/kapitel-1/mangdlara.js",
-      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+      "sha256": "2b659f8b1bd647bb161805418002d39af020248465e07554c23bc332d65b829f"
     },
     {
       "path": "ma5/kapitel-1/mangdoperatorer/index.html",
-      "sha256": "530949e88176850b594a8f79065a4d959ed57ad38be434dda896f5033d763012"
+      "sha256": "192b69800bb811508dd95671ad0ac12cb9117580dabd10928d4983c2190ced21"
     }
   ],
   "live-ma5-venndiagram": [
@@ -81,16 +89,20 @@
       "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
+      "path": "jafla/visa.js",
+      "sha256": "908f6c0d3ed7e4c30ccdf89efb16b4162f06118686d726cb130eda5ae90e9e86"
+    },
+    {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
       "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
     },
     {
       "path": "ma5/kapitel-1/mangdlara.js",
-      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+      "sha256": "2b659f8b1bd647bb161805418002d39af020248465e07554c23bc332d65b829f"
     },
     {
       "path": "ma5/kapitel-1/venndiagram/index.html",
-      "sha256": "c98bf104d62a682ce57173aa3a654ad0fddb43b188e443c22b824ab6f991918d"
+      "sha256": "4c5eab2137c41162f3eb2ba6126153a2169a6401dff7c33c348f60a8942d82bb"
     }
   ],
   "live-ma5-delbarhet": [
@@ -99,6 +111,10 @@
       "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
+      "path": "jafla/visa.js",
+      "sha256": "908f6c0d3ed7e4c30ccdf89efb16b4162f06118686d726cb130eda5ae90e9e86"
+    },
+    {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
       "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
     },
@@ -108,15 +124,15 @@
     },
     {
       "path": "ma5/kapitel-1/mangdlara.js",
-      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+      "sha256": "2b659f8b1bd647bb161805418002d39af020248465e07554c23bc332d65b829f"
     },
     {
       "path": "ma5/kapitel-2/delbarhet-och-primtal/index.html",
-      "sha256": "ceb6364c407f3a77a5a84059924d1e13af7d7d76a78eba97cae08c7397306d9b"
+      "sha256": "eb60df4e66fa67a2b81bde31238e479309af51d2c29cb18fa4d9bb8bb4ae8af1"
     },
     {
       "path": "ma5/kapitel-2/talteori.js",
-      "sha256": "1596e2274c69a741c56d8e8e77088324f6df50c58b5d215f496bc18f02ffb9bf"
+      "sha256": "848874d3c42f77200820aa2fb730fe6cf454cb16853a82e8b1d7860f4a272958"
     }
   ],
   "live-ma5-faktorer": [
@@ -125,6 +141,10 @@
       "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
+      "path": "jafla/visa.js",
+      "sha256": "908f6c0d3ed7e4c30ccdf89efb16b4162f06118686d726cb130eda5ae90e9e86"
+    },
+    {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
       "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
     },
@@ -134,15 +154,15 @@
     },
     {
       "path": "ma5/kapitel-1/mangdlara.js",
-      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+      "sha256": "2b659f8b1bd647bb161805418002d39af020248465e07554c23bc332d65b829f"
     },
     {
       "path": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html",
-      "sha256": "da44881fb18b58229badabef9ddddc3a3b0772938fa494ac5c32b58effe3f170"
+      "sha256": "cc82c29c7d6d88895483ee869c1f330679027dcd79b15137d3fe4065272f150e"
     },
     {
       "path": "ma5/kapitel-2/talteori.js",
-      "sha256": "1596e2274c69a741c56d8e8e77088324f6df50c58b5d215f496bc18f02ffb9bf"
+      "sha256": "848874d3c42f77200820aa2fb730fe6cf454cb16853a82e8b1d7860f4a272958"
     }
   ],
   "live-ma5-kongruens": [
@@ -151,6 +171,10 @@
       "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
+      "path": "jafla/visa.js",
+      "sha256": "908f6c0d3ed7e4c30ccdf89efb16b4162f06118686d726cb130eda5ae90e9e86"
+    },
+    {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
       "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
     },
@@ -160,15 +184,15 @@
     },
     {
       "path": "ma5/kapitel-1/mangdlara.js",
-      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+      "sha256": "2b659f8b1bd647bb161805418002d39af020248465e07554c23bc332d65b829f"
     },
     {
       "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
-      "sha256": "404e9edf06e3dba3a7fb1ea69a8149070f22fb6b75ca765d39afc6cb540a1982"
+      "sha256": "3b3b0057a76dc9655121bc831160c69c7f981518cb963759c92ea0b6cfdbcbb2"
     },
     {
       "path": "ma5/kapitel-2/talteori.js",
-      "sha256": "1596e2274c69a741c56d8e8e77088324f6df50c58b5d215f496bc18f02ffb9bf"
+      "sha256": "848874d3c42f77200820aa2fb730fe6cf454cb16853a82e8b1d7860f4a272958"
     }
   ],
   "live-ma5-talsystem": [
@@ -177,6 +201,10 @@
       "sha256": "617825eda7ce269c7824f46de32ee48f6d19c76a04f21dada1f213b6cfa6f978"
     },
     {
+      "path": "jafla/visa.js",
+      "sha256": "908f6c0d3ed7e4c30ccdf89efb16b4162f06118686d726cb130eda5ae90e9e86"
+    },
+    {
       "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
       "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
     },
@@ -186,15 +214,15 @@
     },
     {
       "path": "ma5/kapitel-1/mangdlara.js",
-      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+      "sha256": "2b659f8b1bd647bb161805418002d39af020248465e07554c23bc332d65b829f"
     },
     {
       "path": "ma5/kapitel-2/talsystem-med-olika-baser/index.html",
-      "sha256": "2b9ca35d4475850a8a293cd97392ab6a635f90b54baaf7951faf7eb794b5ec02"
+      "sha256": "fa62bcd7b5b8a557944aad6997fa643cdaa3f6ad778d98f7a3a399a695dac8b2"
     },
     {
       "path": "ma5/kapitel-2/talteori.js",
-      "sha256": "1596e2274c69a741c56d8e8e77088324f6df50c58b5d215f496bc18f02ffb9bf"
+      "sha256": "848874d3c42f77200820aa2fb730fe6cf454cb16853a82e8b1d7860f4a272958"
     }
   ],
   "live-fy2-interferens": [
@@ -496,7 +524,7 @@
     },
     {
       "path": "ma5/kapitel-1/mangdlara.js",
-      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+      "sha256": "2b659f8b1bd647bb161805418002d39af020248465e07554c23bc332d65b829f"
     },
     {
       "path": "ma5/kapitel-2/talfoljder/inledning/index.html",
@@ -522,7 +550,7 @@
     },
     {
       "path": "ma5/kapitel-1/mangdlara.js",
-      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+      "sha256": "2b659f8b1bd647bb161805418002d39af020248465e07554c23bc332d65b829f"
     },
     {
       "path": "ma5/kapitel-2/talfoljder/rekursionsformler/index.html",
@@ -548,7 +576,7 @@
     },
     {
       "path": "ma5/kapitel-1/mangdlara.js",
-      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+      "sha256": "2b659f8b1bd647bb161805418002d39af020248465e07554c23bc332d65b829f"
     },
     {
       "path": "ma5/kapitel-2/talfoljder/aritmetiska/index.html",
@@ -574,7 +602,7 @@
     },
     {
       "path": "ma5/kapitel-1/mangdlara.js",
-      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+      "sha256": "2b659f8b1bd647bb161805418002d39af020248465e07554c23bc332d65b829f"
     },
     {
       "path": "ma5/kapitel-2/talfoljder/geometriska/index.html",
@@ -600,7 +628,7 @@
     },
     {
       "path": "ma5/kapitel-1/mangdlara.js",
-      "sha256": "f62210b862c40ab65c7afa32916b73d496ec70e7d9935a44464add46360929de"
+      "sha256": "2b659f8b1bd647bb161805418002d39af020248465e07554c23bc332d65b829f"
     },
     {
       "path": "ma5/kapitel-2/talfoljder/talföljder.js",

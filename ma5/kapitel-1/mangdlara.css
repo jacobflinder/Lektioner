@@ -303,10 +303,77 @@ math[display="block"] {
 
 @media (min-width: 1200px) and (max-width: 1599px) {
   .classroom #exempel-2b .answer-body .venn.three {
-    max-width: 26rem;
+    max-width: 24rem;
   }
 
   .classroom #exempel-2b .answer-body {
     font-size: .96em;
+  }
+}
+
+.pascal-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .25rem;
+  text-align: center;
+  font-size: .86em;
+}
+.pascal-row span {
+  border-radius: .4rem;
+  padding: .3rem .1rem;
+  border: 1px solid var(--line);
+}
+.pascal-row strong { display: block; font-size: 1.2em; }
+.pascal-row [aria-current], .venn .current-title, .step-controls [data-pupil][aria-pressed=true] {
+  background: #d3f6e8;
+  color: #0e4237;
+  box-shadow: inset 0 0 0 2px #11705a;
+}
+.subset-model, [data-pie], [data-count-result] {
+  display: grid;
+  gap: .55rem;
+}
+[data-area-description] { font-size: .92em; }
+[data-area-description]:empty, [data-count-result]:empty { display: none; }
+
+/* Använd samma cirkelmått som ovan. Den andra cirkeln maskerar den första. */
+.venn[data-area] { --fill: #73cfad; }
+.venn[data-area="either"] .circle { background: var(--fill); }
+.venn[data-area="outside"] { background: var(--fill); }
+.venn[data-area="outside"] .c1 { background: #f7faf9; }
+.venn:is([data-area="both"],[data-area="first"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 21.5cqw at 35% 54%, var(--fill) 99%, transparent 100%);
+}
+.venn[data-area] { container-type: inline-size; }
+.venn[data-area="both"]::before { clip-path: circle(21.5cqw at 65% 54%); }
+.venn[data-area="first"]::before {
+  mask-image: radial-gradient(circle 21.5cqw at 65% 54%, transparent 99%, black 100%);
+}
+
+.current-term {
+  outline: 2px solid #11705a;
+  outline-offset: 2px;
+  background: #d3f6e8;
+}
+
+.venn.three .circle-name {
+  background: #f7faf9;
+  padding-inline: .12em;
+  border-radius: .2em;
+}
+
+/* Keep long labels inside the diagram at tablet widths. */
+.venn.three .circle-name,
+.venn.three .circle-name:first-of-type {
+  left: clamp(4.5rem, var(--x), calc(100% - 4.5rem));
+}
+
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .classroom .venn,
+  .classroom #exempel-2b .answer-body .venn.three {
+    max-width: 22rem;
   }
 }

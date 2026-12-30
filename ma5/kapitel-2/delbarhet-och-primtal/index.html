@@ -25,11 +25,11 @@
     </nav>
 <section class="slide" id="start" aria-labelledby="start-title">
   <h1 id="start-title" tabindex="-1">Delbarhet och primtal</h1>
-  <div data-start-question><p class="task">Tänk på mängden av positiva delare. Skriv 14 som en produkt av två heltal större än 1. Vilka tal är faktorer?</p>
+  <div data-start-question><p class="task">Tänk på mängden av positiva delare. Skriv 14 som en produkt av två heltal <span data-spot="villkor">större än 1</span>. Vilka tal är faktorer?</p>
   <details class="answer" data-start-recall>
   <summary>Visa återkoppling</summary>
   <div class="answer-body">
-  <p><math><mrow><mn>14</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>7</mn></mrow></math>. Talet 14 är en multipel av både 2 och 7.</p>
+  <p><math data-led="0"><mrow><mn>14</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>7</mn></mrow></math>. Talet 14 är en multipel av både 2 och 7.</p>
   </div>
   </details></div>
   <h2>Efter lektionen ska du kunna</h2>
@@ -42,7 +42,7 @@
 <section class="slide" id="delbarhet" aria-labelledby="delbarhet-title">
   <h1 id="delbarhet-title" tabindex="-1">Delare, faktorer och multipler</h1>
   <p>Talteori handlar om egenskaper hos heltal. Ett heltal är delbart med ett annat heltal skilt från noll om divisionen ger en heltalskvot.</p>
-  <div class="tal-math"><math display="block"><mrow><mn>14</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>7</mn></mrow></math><math display="block"><mrow><mn>7</mn><mo>∣</mo><mn>14</mn></mrow></math><math display="block"><mrow><mn>7</mn><mo>∤</mo><mn>13</mn></mrow></math>
+  <div class="tal-math"><math display="block"><mrow><mn>14</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>7</mn></mrow></math><math data-led="1" display="block"><mrow><mn>7</mn><mo>∣</mo><mn>14</mn></mrow></math><math data-led="2" display="block"><mrow><mn>7</mn><mo>∤</mo><mn>13</mn></mrow></math>
   </div>
   <p>2 och 7 är <strong>delare</strong>, <strong>divisorer</strong> eller <strong>faktorer</strong> till 14. Vi läser <math><mrow><mn>7</mn><mo>∣</mo><mn>14</mn></mrow></math> som ”7 delar 14”, och <math><mrow><mn>7</mn><mo>∤</mo><mn>13</mn></mrow></math> som ”7 delar inte 13”.</p><dl class="term-lines">
   <div><dt><math><mrow><mi>ℤ</mi></mrow></math></dt><dd>Heltalen <math data-del20-notation="" aria-label="{…, −2, −1, 0, 1, 2, …}" display="inline"><mrow><mo>{</mo><mo>…</mo><mo>,</mo><mo>−</mo><mn>2</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mo>…</mo><mo>}</mo></mrow></math></dd>
@@ -54,9 +54,9 @@
 </section>
 <section class="slide" id="primtal" aria-labelledby="primtal-title">
   <h1 id="primtal-title" tabindex="-1">Primtal och primtalsfaktorisering</h1>
-  <p>Ett <strong>primtal</strong> är ett heltal större än 1 med precis två positiva delare, 1 och talet självt. Det första primtalet är 2.</p>
+  <p>Ett <strong>primtal</strong> är ett heltal större än 1 med <span data-spot="delare">precis två positiva delare</span>, 1 och talet självt. Det första primtalet är 2.</p>
   <p><strong>Aritmetikens fundamentalsats.</strong> Varje heltal större än 1 har exakt en uppdelning i primfaktorer, bortsett från faktorernas ordning.</p>
-  <div class="tal-math"><math display="block"><mrow><mn>12</mn><mo>=</mo><mn>6</mn><mo>·</mo><mn>2</mn></mrow></math><math display="block"><mrow><mn>12</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn></mrow></math><math display="block"><mrow><mn>6</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn></mrow></math>
+  <div class="tal-math"><math data-led="0" display="block"><mrow><mn>12</mn><mo>=</mo><mn>6</mn><mo>·</mo><mn>2</mn></mrow></math><math data-led="1" display="block"><mrow><mn>12</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn></mrow></math><math display="block"><mrow><mn>6</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn></mrow></math>
   </div>
   <p class="task">Vad skulle hända med primtalsfaktoriseringen av 6 om vi räknade 1 som primtal?</p>
   <details class="answer" id="motivering-primfaktorisering" data-reasoning="motivation"><summary>Visa motiveringen – varför är 1 inte ett primtal?</summary>
@@ -89,7 +89,7 @@
   </table>
   </div>
   <div class="work">
-  <p class="task">De två sista siffrorna i 124 är 24. Vilken regel kan du använda för att avgöra om <math><mrow><mn>4</mn><mo>∣</mo><mn>124</mn></mrow></math>?</p>
+  <p class="task">De två sista siffrorna i 124 är <span data-spot="sista">24</span>. Vilken regel kan du använda för att avgöra om <math data-led="0"><mrow><mn>4</mn><mo>∣</mo><mn>124</mn></mrow></math>?</p>
   <details class="answer">
   <summary>Visa lösningen</summary>
   <div class="answer-body">
@@ -104,12 +104,28 @@
   <h1 id="kvadratrot-title" tabindex="-1">Hur långt måste vi testa?</h1>
   <p>Om ett heltal <math><mrow><mi>N</mi></mrow></math> är sammansatt kan det skrivas <math><mrow><mi>N</mi><mo>=</mo><mi>a</mi><mo>·</mo><mi>b</mi></mrow></math> med <math><mrow><mn>1</mn><mo>&lt;</mo><mi>a</mi><mo>≤</mo><mi>b</mi></mrow></math>. Då måste <math><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>≤</mo><mi>N</mi></mrow></math>, så <math><mrow><mi>a</mi></mrow></math> är högst kvadratroten ur <math><mrow><mi>N</mi></mrow></math>. Någon primfaktor till <math><mrow><mi>a</mi></mrow></math> ligger också inom gränsen.</p>
   <figure class="tal-figure">
-  <div class="factor-pair"><span><strong><math data-del20-notation="" aria-label="3" display="inline"><mrow><mn>3</mn></mrow></math></strong><small>mindre faktorn</small></span><b><math data-del20-notation="" aria-label="×" display="inline"><mrow><mo>×</mo></mrow></math></b><span><strong><math data-del20-notation="" aria-label="5" display="inline"><mrow><mn>5</mn></mrow></math></strong><small>större faktorn</small></span><b><math data-del20-notation="" aria-label="=" display="inline"><mrow><mo>=</mo></mrow></math></b><span><strong><math data-del20-notation="" aria-label="15" display="inline"><mrow><mn>15</mn></mrow></math></strong><small>produkten</small></span>
+  <div class="factor-pair"><span><strong><math data-led="7" data-del20-notation="" aria-label="3" display="inline"><mrow><mn>3</mn></mrow></math></strong><small>mindre faktorn</small></span><b><math data-del20-notation="" aria-label="×" display="inline"><mrow><mo>×</mo></mrow></math></b><span><strong><math data-led="9" data-del20-notation="" aria-label="5" display="inline"><mrow><mn>5</mn></mrow></math></strong><small>större faktorn</small></span><b><math data-del20-notation="" aria-label="=" display="inline"><mrow><mo>=</mo></mrow></math></b><span><strong><math data-del20-notation="" aria-label="15" display="inline"><mrow><mn>15</mn></mrow></math></strong><small>produkten</small></span>
   </div>
   <figcaption>Hittar vi 3 som delare får vi 5 från kvoten. Det räcker att leta efter den mindre faktorn.</figcaption>
   </figure>
-  <p>Vid primtalstest behöver vi därför bara pröva primtal upp till och med <math><msqrt><mi>N</mi></msqrt></math>.</p>
-<details class="answer" id="bevis-kvadratrot" data-reasoning="proof"><summary>Visa beviset – varför räcker primtal till kvadratroten?</summary><div class="answer-body"><p>Om ett heltal N större än 1 är sammansatt finns heltalsfaktorer a och b sådana att</p><math display="block"><mrow><mn>1</mn><mo>&lt;</mo><mi>a</mi><mo>≤</mo><mi>b</mi></mrow></math><math display="block"><mrow><mi>N</mi><mo>=</mo><mi>a</mi><mo>·</mo><mi>b</mi><mo>≥</mo><mi>a</mi><mo>·</mo><mi>a</mi><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup></mrow></math><math display="block"><mrow><mi>a</mi><mo>≤</mo><msqrt><mi>N</mi></msqrt></mrow></math><p>Talet a har minst en primfaktor p. Den är högst a och delar även N.</p><math display="block"><mrow><mi>p</mi><mo>≤</mo><mi>a</mi><mo>≤</mo><msqrt><mi>N</mi></msqrt></mrow></math><p>Varje sammansatt N har alltså en primfaktor högst kvadratroten ur N. Hittar vi ingen sådan är N ett primtal.</p></div></details>
+  <p>Vid primtalstest behöver vi därför bara pröva primtal upp till och med <math data-led="12"><msqrt><mi>N</mi></msqrt></math>.</p>
+<div data-tal-walk data-finish="Pröva själv med 121. Vilken är den sista delaren du behöver testa?">
+    <button type="button" aria-controls="walk-kvadratrot" aria-expanded="false" hidden>Pröva gränsen med 15 och 49</button>
+    <div id="walk-kvadratrot" class="tal-walk-body" data-focus-reveal hidden>
+
+      <div aria-live="polite" aria-relevant="additions text">
+        <div hidden data-focus-reveal data-tal-line="Mellan vilka heltal ligger kvadratroten ur 15?"><math><mrow><mn>9</mn><mo>&lt;</mo><mn>15</mn><mo>&lt;</mo><mn>16</mn></mrow></math><span>Jämför kvadraterna av tre och fyra.</span></div>
+        <div hidden data-focus-reveal data-tal-line="Ligger de två faktorerna på samma sida om gränsen?"><math><mrow><mn>3</mn><mo>&lt;</mo><msqrt><mn>15</mn></msqrt><mo>&lt;</mo><mn>5</mn></mrow></math><span>Om båda låg över gränsen skulle produkten överstiga 15.</span></div>
+        <div hidden data-focus-reveal data-tal-line="Räcker det att pröva primtal strikt under kvadratroten ur 49?"><math><mrow><mn>7</mn><mo>·</mo><mn>7</mn><mo>=</mo><mn>49</mn></mrow></math><span>Sjuan ligger precis på gränsen. Utan den skulle vi missa faktorparet.</span></div>
+        <p data-tal-prompt></p>
+      </div>
+      <div class="step-controls">
+        <button type="button" data-tal-next>Visa steg 1</button>
+        <button type="button" data-tal-reset>Starta om</button>
+      </div>
+    </div>
+  </div>
+  <details class="answer" id="bevis-kvadratrot" data-reasoning="proof"><summary>Visa beviset – varför räcker primtal till kvadratroten?</summary><div class="answer-body"><p>Om ett heltal N större än 1 är sammansatt finns heltalsfaktorer a och b sådana att</p><math display="block"><mrow><mn>1</mn><mo>&lt;</mo><mi>a</mi><mo>≤</mo><mi>b</mi></mrow></math><math display="block"><mrow><mi>N</mi><mo>=</mo><mi>a</mi><mo>·</mo><mi>b</mi><mo>≥</mo><mi>a</mi><mo>·</mo><mi>a</mi><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup></mrow></math><math display="block"><mrow><mi>a</mi><mo>≤</mo><msqrt><mi>N</mi></msqrt></mrow></math><p>Talet a har minst en primfaktor p. Den är högst a och delar även N.</p><math display="block"><mrow><mi>p</mi><mo>≤</mo><mi>a</mi><mo>≤</mo><msqrt><mi>N</mi></msqrt></mrow></math><p>Varje sammansatt N har alltså en primfaktor högst kvadratroten ur N. Hittar vi ingen sådan är N ett primtal.</p></div></details>
 </section>
 <section class="slide" id="exempel-1" aria-labelledby="exempel-1-title">
   <h1 id="exempel-1-title" tabindex="-1">Exempel 1 · Primtalsfaktorisera 15 732</h1>
@@ -120,12 +136,12 @@
   <div class="split set-split">
   <div class="work">
   <p>De två sista siffrorna bildar 32 och <math><mrow><mn>4</mn><mo>∣</mo><mn>32</mn></mrow></math>. Siffersumman <math><mrow><mn>1</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>7</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>18</mn></mrow></math> är delbar med 9.</p>
-  <div class="tal-math"><math display="block"><mrow><mn>15 732</mn><mo>=</mo><mn>4</mn><mo>·</mo><mn>3 933</mn></mrow></math><math display="block"><mrow><mn>15 732</mn><mo>=</mo><mn>4</mn><mo>·</mo><mn>9</mn><mo>·</mo><mn>437</mn></mrow></math>
+  <div class="tal-math"><math display="block"><mrow><mn>15 732</mn><mo>=</mo><mn>4</mn><mo>·</mo><mn>3 933</mn></mrow></math><math data-led="3" display="block"><mrow><mn>15 732</mn><mo>=</mo><mn>4</mn><mo>·</mo><mn>9</mn><mo>·</mo><mn>437</mn></mrow></math>
   </div>
   <p>Kvadratroten ur 437 ligger mellan 20 och 21. Pröva primtalen 2, 3, 5, 7, 11, 13, 17 och 19 i ordning. Vid 19 blir kvoten 23.</p>
   </div>
   <div class="work">
-  <div class="tal-math"><math display="block"><mrow><mn>437</mn><mo>=</mo><mn>19</mn><mo>·</mo><mn>23</mn></mrow></math><math display="block"><mrow><mn>15 732</mn><mo>=</mo><mn>4</mn><mo>·</mo><mn>9</mn><mo>·</mo><mn>19</mn><mo>·</mo><mn>23</mn></mrow></math><math display="block"><mrow><mn>15 732</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>19</mn><mo>·</mo><mn>23</mn></mrow></math>
+  <div class="tal-math"><math display="block"><mrow><mn>437</mn><mo>=</mo><mn>19</mn><mo>·</mo><mn>23</mn></mrow></math><math display="block"><mrow><mn>15 732</mn><mo>=</mo><mn>4</mn><mo>·</mo><mn>9</mn><mo>·</mo><mn>19</mn><mo>·</mo><mn>23</mn></mrow></math><math data-led="6" display="block"><mrow><mn>15 732</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>19</mn><mo>·</mo><mn>23</mn></mrow></math>
   </div>
   <p>Provdivisionerna räcker för att hitta faktorparet 19 och 23, och båda är primtal.</p>
   </div>
@@ -139,7 +155,7 @@
   <details class="answer">
   <summary>Visa lösningen</summary>
   <div class="answer-body">
-  <p><math><mrow><msup><mn>10</mn><mn>2</mn></msup><mo>=</mo><mn>100</mn></mrow></math> och <math><mrow><msup><mn>11</mn><mn>2</mn></msup><mo>=</mo><mn>121</mn></mrow></math>. Kvadratroten ur 107 ligger mellan 10 och 11. Det räcker att pröva primtalen 2, 3, 5 och 7.</p>
+  <p><math><mrow><msup><mn>10</mn><mn>2</mn></msup><mo>=</mo><mn>100</mn></mrow></math> och <math data-led="1"><mrow><msup><mn>11</mn><mn>2</mn></msup><mo>=</mo><mn>121</mn></mrow></math>. Kvadratroten ur 107 ligger mellan 10 och 11. Det räcker att pröva primtalen 2, 3, 5 och 7.</p>
   <div class="tal-model" data-choice>
   <p>Välj ett primtal för att se hur du kan pröva det.</p>
   <div class="step-controls"><button type="button" data-option="2" aria-pressed="false">2</button><button type="button" data-option="3" aria-pressed="false">3</button><button type="button" data-option="5" aria-pressed="false">5</button><button type="button" data-option="7" aria-pressed="false">7</button><button type="button" data-clear>Återställ</button>
@@ -183,18 +199,150 @@
 <section class="slide" id="avslutning" aria-labelledby="avslutning-title">
   <h1 id="avslutning-title" tabindex="-1">Kontrollera vad du kan</h1>
   <p class="task">Svara enskilt utan att titta tillbaka. Kontrollera sedan dina svar.</p>
-  <div aria-labelledby="goals-and-exercises"><h2 id="goals-and-exercises">Stäm av målen</h2><ol><li>Använda delbarhetssymbolerna och välja rätt delbarhetsregel.<div data-goal-exercise><p><strong>Kontroll:</strong> Varför gäller <math><mrow><mn>4</mn><mo>∣</mo><mn>124</mn></mrow></math>?</p><p><strong>Repetera:</strong> Delbarhetsregler och Exempel 1.</p></div></li><li>Primtalsfaktorisera ett heltal och förklara varför faktoriseringen är entydig.<div data-goal-exercise><p><strong>Kontroll:</strong> Skriv 12 som en produkt av enbart primtal.</p><p><strong>Repetera:</strong> Exempel 1.</p></div></li><li>Avgöra om ett tal är primtal och motivera var testningen kan sluta.<div data-goal-exercise><p><strong>Kontroll:</strong> Varför behöver vi inte pröva 11 när vi undersöker 107?</p><p><strong>Repetera:</strong> Exempel 2.</p></div></li></ol></div><p><strong>NOKflex:</strong> 2101–2114. Gör alla angivna uppgifter på minst 3 av 5 nivåer.</p>
+  <div aria-labelledby="goals-and-exercises"><h2 id="goals-and-exercises">Stäm av målen</h2><ol><li>Använda delbarhetssymbolerna och välja rätt delbarhetsregel.<div data-goal-exercise><p><strong>Kontroll:</strong> Varför gäller <math><mrow><mn>4</mn><mo>∣</mo><mn>124</mn></mrow></math>?</p><p><strong>Repetera:</strong> Delbarhetsregler och Exempel 1.</p></div></li><li>Primtalsfaktorisera ett heltal och förklara varför faktoriseringen är entydig.<div data-goal-exercise><p><strong>Kontroll:</strong> Skriv 12 som en produkt av enbart primtal. Får du en ny primtalsfaktorisering om du byter ordning?</p><p><strong>Repetera:</strong> Exempel 1.</p></div></li><li>Avgöra om ett tal är primtal och motivera var testningen kan sluta.<div data-goal-exercise><p><strong>Kontroll:</strong> Varför behöver vi inte pröva 11 när vi undersöker 107?</p><p><strong>Repetera:</strong> Exempel 2.</p></div></li></ol></div><p><strong>NOKflex:</strong> 2101–2114. Gör alla angivna uppgifter på minst 3 av 5 nivåer.</p>
   <details class="answer">
   <summary>Visa återkoppling</summary>
   <div class="answer-body">
   <ol>
   <li>24 är delbart med 4.</li>
-  <li><math><mrow><mn>12</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn></mrow></math>.</li>
+  <li><math><mrow><mn>12</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn></mrow></math>. Ordningen ändrar inte vilka primfaktorer som ingår eller hur många gånger de förekommer.</li>
   <li><math><mrow><msup><mn>11</mn><mn>2</mn></msup><mo>=</mo><mn>121</mn><mo>&gt;</mo><mn>107</mn></mrow></math>. Om 107 hade varit sammansatt skulle minst en primfaktor ha varit mindre än 11.</li>
   </ol>
   </div>
   </details>
 </section>
   </main>
-<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-source-help></script></body>
+<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-source-help></script>
+<script type="application/json" data-jafla-guide>
+{
+  "start": [
+    [
+      "[data-spot=\"villkor\"]",
+      "Vilka faktorer får du använda?",
+      "Båda ska vara större än ett. Pröva först det minsta möjliga heltalet."
+    ],
+    [
+      "[data-led=\"0\"]",
+      "Vilka roller har talen i produkten?",
+      "Två och sju är faktorer. Fjorton är en multipel av var och en."
+    ]
+  ],
+  "delbarhet": [
+    [
+      "[data-led=\"1\"]",
+      "Vilket tal är delaren?",
+      "Läs från vänster. Sju delar fjorton eftersom kvoten är ett heltal. Strecket uttrycker delbarhet och ber dig inte räkna ut en kvot."
+    ],
+    [
+      "[data-led=\"2\"]",
+      "Vad säger snedstrecket?",
+      "För tretton blir det en rest. Jämför med produkten på raden ovan."
+    ]
+  ],
+  "primtal": [
+    [
+      "[data-spot=\"delare\"]",
+      "Vad händer med antalet delare om du prövar ett?",
+      "Ett har bara en positiv delare. Pröva även att lägga till ettor i produkten för sex. Då skulle samma tal få olika antal faktorer."
+    ],
+    [
+      "[data-led=\"0\"]",
+      "Vilken faktor är ännu sammansatt?",
+      "Sex har fler positiva delare än ett och sig självt. Dela upp just den faktorn."
+    ],
+    [
+      "[data-led=\"1\"]",
+      "Vad hände med den sista tvåan?",
+      "Den står kvar. Bara sexan ersattes med sina primfaktorer."
+    ]
+  ],
+  "delbarhetsregler": [
+    [
+      "[data-spot=\"sista\"]",
+      "Varför är det just de två sista siffrorna vi läser här?",
+      "Prova att dela ett hundratal med fyra. Vilken del av talet behöver du sedan testa?"
+    ],
+    [
+      "tbody tr:nth-child(3) td:last-child",
+      "Vad säger regeln?",
+      "Varje helt hundratal är delbart med fyra. Undersök därför bara det som återstår."
+    ]
+  ],
+  "kvadratrot": [
+    [
+      "[data-led=\"7\"]",
+      "Vilken faktor hittar vi först om vi söker från två och uppåt?",
+      "Tre delar femton. Kvoten ger den andra faktorn utan fler provdivisioner."
+    ],
+    [
+      "[data-led=\"9\"]",
+      "Var ligger fem i förhållande till kvadratroten ur femton?",
+      "Fem ligger ovanför gränsen. Tre ligger nedanför. Om båda låg ovanför skulle produkten överstiga femton."
+    ],
+    [
+      "#bevis-kvadratrot math:nth-of-type(2)",
+      "Varför kan du ersätta den större faktorn med den mindre här?",
+      "Produkten kan då bara minska eller förbli lika stor. Kvadraten på den mindre faktorn är alltså högst det ursprungliga talet."
+    ],
+    [
+      "[data-led=\"12\"]",
+      "Varför ingår själva gränsen?",
+      "I ett kvadrattal kan faktorerna vara lika. Pröva med fyrtionio."
+    ]
+  ],
+  "exempel-1": [
+    [
+      ".task",
+      "Vilka två tester kan du börja med?",
+      "Läs de två sista siffrorna och räkna siffersumman var för sig."
+    ],
+    [
+      "[data-led=\"3\"]",
+      "Vilket tal återstår efter divisionerna?",
+      "Pröva nu primtal upp till kvadratroten ur det återstående talet."
+    ],
+    [
+      "[data-led=\"6\"]",
+      "Är alla faktorer primtal nu?",
+      "Kontrollera särskilt att både fyran och nian har delats i två primfaktorer var."
+    ]
+  ],
+  "exempel-2": [
+    [
+      ".task",
+      "Mellan vilka kvadrattal ligger talet?",
+      "Börja med tio i kvadrat. Beräkna sedan nästa kvadrattal."
+    ],
+    [
+      "[data-led=\"1\"]",
+      "Behöver du testa elva?",
+      "Elva i kvadrat är redan för stort. Skriv upp alla mindre primtal."
+    ],
+    [
+      "[data-option=\"7\"]",
+      "Hur kan du testa sju utan decimaler?",
+      "Leta upp två på varandra följande multiplar av sju kring talet. Pröva sedan knappen."
+    ]
+  ],
+  "eget-arbete": [
+    [
+      ".book-range",
+      "Vilket är ditt första steg när du får ett nytt tal?",
+      "Skilj mellan att hitta faktorer och att visa att ett tal är ett primtal. Välj sedan ett lämpligt test."
+    ],
+    [
+      ".answer-body li:first-child",
+      "Vilken riktning gäller?",
+      "Säg vilket tal som delar det andra innan du väljer symbol."
+    ],
+    [
+      ".answer-body li:last-child",
+      "När får du sluta testa?",
+      "Bestäm en övre gräns innan du listar primtalen. Förklara gränsen med ett faktorpar."
+    ]
+  ]
+}
+</script>
+<script defer src="../../../jafla/visa.js"></script>
+</body>
 </html>

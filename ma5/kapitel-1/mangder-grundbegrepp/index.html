@@ -23,7 +23,7 @@
     </nav>
 <section class="slide" id="start" aria-labelledby="start-title">
   <h1 id="start-title" tabindex="-1">Mängder – grundbegrepp</h1>
-  <div data-start-question><p class="task">Tänk tillbaka på kombinatoriken. I en klass med fyra elever ska två utses till en grupp. Blir gruppen en annan om namnen skrivs i omvänd ordning?</p>
+  <div data-start-question><p class="task">Tänk tillbaka på kombinatoriken. I en klass med fyra elever ska två utses till en <span data-team>grupp</span>. Blir gruppen en annan om namnen skrivs i omvänd ordning?</p>
   <details class="answer" data-start-recall>
   <summary>Visa sambandet</summary>
   <div class="answer-body">
@@ -75,7 +75,7 @@
   <div class="split set-split">
   <div class="work">
   <figure class="single-set">
-  <div class="set-ring"><strong>B</strong><span>1 2 3 4 5 6</span>
+  <div class="set-ring"><strong>B</strong><span><b data-first>1</b> 2 3 4 5 <b data-last>6</b></span>
   </div>
   <figcaption>Mängddiagram för B</figcaption>
   </figure>
@@ -154,7 +154,19 @@
   </div>
   <div class="work">
   <div class="subset-model">
-  <p>Tre elever kallas A, B och C. Börja med att själv lista delmängderna av en storlek.</p>
+  <p>Välj vilka av A, B och C som är med. Vilket tal på raden räknar alla grupper av samma storlek?</p>
+  <div class="step-controls" role="group" aria-label="Välj elever till gruppen">
+    <button type="button" aria-pressed="false" data-pupil>A</button>
+    <button type="button" aria-pressed="false" data-pupil>B</button>
+    <button type="button" aria-pressed="false" data-pupil>C</button>
+  </div>
+  <div data-group-result role="status"></div>
+  <div class="pascal-row" aria-label="Delmängder efter storlek">
+    <span>0 elever<strong>1</strong></span><span>1 elev<strong>3</strong></span><span>2 elever<strong>3</strong></span><span>3 elever<strong>1</strong></span>
+  </div>
+  <math display="block"><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo>=</mo><msup><mn>2</mn><mn>3</mn></msup><mo>=</mo><mn>8</mn></mrow></math>
+  <p>Utmaning. Varje grupp kan få en fjärde elev eller vara oförändrad. Hur påverkar det antalet grupper? Kontrollera med nästa rad.</p>
+  <p>Lista själv alla delmängder av en viss storlek. Välj sedan storleken för att jämföra.</p>
   <div class="step-controls"><button type="button" data-subset="0" aria-pressed="false">0 elever</button><button type="button" data-subset="1" aria-pressed="false">1 elev</button><button type="button" data-subset="2" aria-pressed="false">2 elever</button><button type="button" data-subset="3" aria-pressed="false">3 elever</button><button type="button" data-reset-subsets>Återställ</button>
   </div>
   <div aria-live="polite">
@@ -258,5 +270,158 @@
   </details>
 </section>
   </main>
-<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-source-help></script></body>
+<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-source-help></script>
+<script type="application/json" data-jafla-guide>
+{
+  "start": [
+    [
+      "[data-team]",
+      "Skriv två namn och byt plats på dem. Vem gick ur gruppen?",
+      "Jämför deltagarna en i taget. Är båda kvar har du samma grupp."
+    ],
+    [
+      "[data-lesson-goals] li:nth-child(2)",
+      "Hur skulle du beskriva gruppen utan namn?",
+      "Pröva en regel som avgör vem som får vara med. Vi ska växla mellan regel och lista."
+    ]
+  ],
+  "exempel-1": [
+    [
+      "ol li:first-child",
+      "Kan två personer kontrollera januari på samma sätt?",
+      "Antalet dagar kan du slå upp. Båda får samma besked om januari."
+    ],
+    [
+      "ol li:nth-child(2)",
+      "Vilken uppgift skulle ni behöva enas om här?",
+      "Bestäm ett mått och en gräns. Prova sedan om två personer gör samma bedömning."
+    ],
+    [
+      "ol li:nth-child(4)",
+      "Måste alla godkända rektanglar se likadana ut?",
+      "Det räcker att det går att avgöra för varje rektangel om den hör dit. Prova två olika sidlängdspar."
+    ]
+  ],
+  "mangdbyggaren": [
+    [
+      "p math:first-of-type mo:nth-child(3)",
+      "Hur läser du strecket mellan elementet och regeln?",
+      "Läs ”sådant att”. Kraven på elementet kommer efter strecket."
+    ],
+    [
+      "p math:nth-of-type(4) mn:first-of-type",
+      "Var börjar de naturliga talen här?",
+      "Noll finns med. Nu behöver du ett andra villkor för att begränsa vilka tal du får ta."
+    ],
+    [
+      "details .math-steps mo:nth-last-child(3)",
+      "Klarar tolv testet? Och tretton?",
+      "Strikt större utesluter själva gränsen. Tretton är det första naturliga talet som fungerar."
+    ]
+  ],
+  "exempel-2a": [
+    [
+      "[data-first]",
+      "Vilket är det första talet som ska vara med?",
+      "Börja på ett. Följ nu raden tills du når det sista talet."
+    ],
+    [
+      "[data-last]",
+      "Ska det sista talet vara med i mängden?",
+      "Ja, även sex ligger i ringen. Båda gränserna ska ingå när du skriver regeln."
+    ],
+    [
+      "details math:nth-child(2) mo:nth-child(11)",
+      "Vad betyder strecket under olikhetstecknet?",
+      "Likhet är tillåten. Prova att själv skriva samma villkor med strikta gränser runt de naturliga talen."
+    ],
+    [
+      "details math:first-child mn",
+      "Om du byter sexan mot nio, ändras antalet då?",
+      "Du byter ett element mot ett nytt. Antalet olika element är fortfarande sex."
+    ]
+  ],
+  "exempel-2b": [
+    [
+      ".math-steps mn:first-of-type",
+      "Vilken multipel av fem saknas före den första?",
+      "Noll skulle vara en multipel, men vi ska börja på fem."
+    ],
+    [
+      "details .math-steps math:nth-child(2)",
+      "Vad händer när du börjar med noll?",
+      "Ettan i parentesen gör att den första faktorn efter femman blir ett."
+    ],
+    [
+      "details .math-steps math:nth-child(3)",
+      "Förutsäg nästa tal efter tio. Kan det finnas ett sista?",
+      "Du kan alltid öka det naturliga talet med ett och få en ny multipel fem steg längre fram."
+    ]
+  ],
+  "exempel-3": [
+    [
+      ".work:nth-child(2) p math msup",
+      "Pröva noll i ursprungsekvationen. Vad ser du?",
+      "Båda leden blir noll. Om du delar med den okända riskerar du att tappa den lösningen."
+    ],
+    [
+      ".work:nth-child(2) .math-steps math:nth-child(2) mi:first-child",
+      "Vilken faktor tar vara på den lösningen?",
+      "Bryt ut den gemensamma faktorn. Den kan själv vara noll."
+    ],
+    [
+      ".work:nth-child(2) .math-steps math:nth-child(3)",
+      "Vad krävs för att en produkt ska bli noll?",
+      "Sätt en faktor i taget lika med noll. Kontrollera rötterna i ursprungsekvationen och sortera dem sedan."
+    ]
+  ],
+  "exempel-4": [
+    [
+      ".math-steps mfrac:first-of-type",
+      "Hur många sätt finns det att välja ingen alls?",
+      "Precis ett. Den tomma mängden hör till den första termen i raden."
+    ],
+    [
+      ".math-steps msup",
+      "Vilka beslut kan du fatta om varje elev?",
+      "Med eller utan. Varje ny elev ger två möjligheter för varje tidigare grupp."
+    ],
+    [
+      "[data-subset=\"2\"]",
+      "Hur många grupper med två av tre elever kan du bygga?",
+      "Bestäm vem som lämnas utanför. Varje sådan person ger en egen grupp. Pröva nu med fyra elever."
+    ]
+  ],
+  "exempel-5": [
+    [
+      ".hair.crown",
+      "Tänk dig att du tar bort allt hår på hjässan från hela hårytan. Vad återstår?",
+      "Utgå från hela hårytan och behåll det som ligger utanför den markerade delen."
+    ],
+    [
+      ".hair.sides",
+      "Har sidorna något område gemensamt med hjässan i modellen?",
+      "De två delarna möts utan att överlappa. Skilj på den tomma mängden och antalet element i den."
+    ],
+    [
+      ".hair.full",
+      "Hur kan du kontrollera att delarna är komplement?",
+      "Sätt ihop delarna. De täcker hela grundmängden och saknar gemensamma element."
+    ]
+  ],
+  "eget-arbete": [
+    [
+      ".book-range",
+      "Hur börjar du om en uppgift känns svår?",
+      "Välj ett enda tänkbart element. Förklara varför det ska vara med eller stå utanför."
+    ],
+    [
+      "[data-slide=\"exempel-4\"]",
+      "Kan du hitta alla delmängder av två element på egen hand?",
+      "Räkna först efter storlek. Kontrollera sedan med två val för varje element."
+    ]
+  ]
+}</script>
+<script defer src="../../../jafla/visa.js"></script>
+</body>
 </html>

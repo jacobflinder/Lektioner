@@ -18219,6 +18219,1632 @@
       "url": "ma5/kapitel-1/binomialsatsen/#lotteri",
       "review": "Ma5 v4–5; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-v68-mangder-start",
+      "course": "Ma5",
+      "title": "Mängder – grundbegrepp",
+      "keywords": [
+        "mangder",
+        "mängder",
+        "grundbegrepp"
+      ],
+      "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+      "blob": "015098680be2c1707c2365e96b693a284deef9fc",
+      "anchor": "start",
+      "location": "start",
+      "body": "En mängd avgörs av sina element, inte ordningen de skrivs i. Jämför deltagarna en i taget. Är båda kvar har du samma grupp. Pröva en regel som avgör vem som får vara med. Vi ska växla mellan regel och lista. Jämför vilka element som ingår. Båda innehåller Ada och Bo. Ordningen spelar ingen roll; mängderna är lika.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/mangder-grundbegrepp/#start",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar."
+    },
+    {
+      "id": "ma5-v68-mangder-exempel-1",
+      "course": "Ma5",
+      "title": "Exempel 1 · Vilka mängder är väldefinierade?",
+      "keywords": [
+        "mangder",
+        "exempel",
+        "vilka",
+        "mängder",
+        "väldefinierade"
+      ],
+      "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+      "blob": "015098680be2c1707c2365e96b693a284deef9fc",
+      "anchor": "exempel-1",
+      "location": "exempel-1",
+      "body": "Väldefinierat betyder att medlemskap kan avgöras entydigt. Antalet dagar kan du slå upp. Båda får samma besked om januari. Bestäm ett mått och en gräns. Prova sedan om två personer gör samma bedömning. Det räcker att det går att avgöra för varje rektangel om den hör dit. Prova två olika sidlängdspar. A, C och D har kontrollerbara medlemsvillkor. För B saknas en bestämd definition av ordet rik. Alltså A, C och D; B är inte väldefinierad.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/mangder-grundbegrepp/#exempel-1",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar."
+    },
+    {
+      "id": "ma5-v68-mangder-mangdbyggaren",
+      "course": "Ma5",
+      "title": "Exempel 1 · Skriv en regel för heltalen",
+      "keywords": [
+        "mangder",
+        "exempel",
+        "skriv",
+        "regel",
+        "heltalen"
+      ],
+      "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+      "blob": "015098680be2c1707c2365e96b693a284deef9fc",
+      "anchor": "mangdbyggaren",
+      "location": "mangdbyggaren",
+      "body": "Mängdbyggaren anger talområde och medlemsvillkor. Läs ”sådant att”. Kraven på elementet kommer efter strecket. Noll finns med. Nu behöver du ett andra villkor för att begränsa vilka tal du får ta. Strikt större utesluter själva gränsen. Tretton är det första naturliga talet som fungerar. Heltalen större än 12 är naturliga tal. Ange x∈ℕ och villkoret x>12. A={x | x∈ℕ, x>12}.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/mangder-grundbegrepp/#mangdbyggaren",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math><mrow><mo>{</mo><mi>x</mi><mo>|</mo><mo>…</mo><mo>}</mo></mrow></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mrow><mo>∈</mo></mrow></math>",
+        "<math><mrow><mi>ℕ</mi><mo>=</mo><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mo>…</mo><mo>}</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><mo>{</mo><mi>x</mi><mo>|</mo><mi>x</mi><mo>∈</mo><mi>ℕ</mi><mo>,</mo><mi>x</mi><mo>&gt;</mo><mn>12</mn><mo>}</mo></mrow></math>",
+        "<math><mrow><mi>ℕ</mi></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>&gt;</mo><mn>12</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-mangder-exempel-2a",
+      "course": "Ma5",
+      "title": "Exempel 2 a · Från diagram till mängdbyggare",
+      "keywords": [
+        "mangder",
+        "exempel",
+        "från",
+        "diagram",
+        "till",
+        "mängdbyggare"
+      ],
+      "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+      "blob": "015098680be2c1707c2365e96b693a284deef9fc",
+      "anchor": "exempel-2a",
+      "location": "exempel-2a",
+      "body": "Listan 1 till 6 motsvarar ett slutet intervall av naturliga tal. Börja på ett. Följ nu raden tills du når det sista talet. Ja, även sex ligger i ringen. Båda gränserna ska ingå när du skriver regeln. Likhet är tillåten. Prova att själv skriva samma villkor med strikta gränser runt de naturliga talen. Du byter ett element mot ett nytt. Antalet olika element är fortfarande sex. Varje element är naturligt. Villkoret är 1≤x≤6. B={x | x∈ℕ, 1≤x≤6} och |B|=6.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/mangder-grundbegrepp/#exempel-2a",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math><mrow><mo>|</mo><mi>B</mi><mo>|</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>|</mo><mi>B</mi><mo>|</mo><mo>=</mo><mn>6</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>B</mi><mo>=</mo><mo>{</mo><mi>x</mi><mo>|</mo><mi>x</mi><mo>∈</mo><mi>ℕ</mi><mo>,</mo><mn>1</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>6</mn><mo>}</mo></mrow></math>",
+        "<math><mrow><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>7</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-mangder-exempel-2b",
+      "course": "Ma5",
+      "title": "Exempel 2 b · En mängd som fortsätter",
+      "keywords": [
+        "mangder",
+        "exempel",
+        "mängd",
+        "fortsätter"
+      ],
+      "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+      "blob": "015098680be2c1707c2365e96b693a284deef9fc",
+      "anchor": "exempel-2b",
+      "location": "exempel-2b",
+      "body": "Varje n ger en ny positiv femmultipel. Noll skulle vara en multipel, men vi ska börja på fem. Ettan i parentesen gör att den första faktorn efter femman blir ett. Du kan alltid öka det naturliga talet med ett och få en ny multipel fem steg längre fram. Låt n börja på 0 i ℕ. Använd x=5(n+1), så första värdet blir 5. Varje n ger ett nytt element; A är oändlig.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/mangder-grundbegrepp/#exempel-2b",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><mo>{</mo><mn>5</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>15</mn><mo>,</mo><mn>20</mn><mo>,</mo><mn>25</mn><mo>,</mo><mo>…</mo><mo>}</mo></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><mo>{</mo><mi>x</mi><mo>|</mo><mi>x</mi><mo>=</mo><mn>5</mn><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>,</mo><mi>n</mi><mo>∈</mo><mi>ℕ</mi><mo>}</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mn>5</mn><mo>(</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>5</mn><mo>(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>10</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-mangder-exempel-3",
+      "course": "Ma5",
+      "title": "Exempel 3 · Skriv elementen i storleksordning",
+      "keywords": [
+        "mangder",
+        "exempel",
+        "skriv",
+        "elementen",
+        "storleksordning"
+      ],
+      "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+      "blob": "015098680be2c1707c2365e96b693a284deef9fc",
+      "anchor": "exempel-3",
+      "location": "exempel-3",
+      "body": "En ekvation kan ge en mängd genom att lista alla lösningar. Båda leden blir noll. Om du delar med den okända riskerar du att tappa den lösningen. Bryt ut den gemensamma faktorn. Den kan själv vara noll. Sätt en faktor i taget lika med noll. Kontrollera rötterna i ursprungsekvationen och sortera dem sedan. Flytta allt till ena sidan: x³−4x=0. Faktorisera x(x²−4)=x(x+2)(x−2)=0. Rötterna är −2, 0, 2, så B={−2,0,2}.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/mangder-grundbegrepp/#exempel-3",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mo>{</mo><mn>102</mn><mo>,</mo><mn>104</mn><mo>,</mo><mn>106</mn><mo>,</mo><mn>108</mn><mo>}</mo></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>=</mo><mn>4</mn><mi>x</mi></mrow></math>",
+        "<math><mrow><mn>4</mn><mi>x</mi></mrow></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>B</mi><mo>=</mo><mo>{</mo><mo>−</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>}</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-mangder-exempel-4",
+      "course": "Ma5",
+      "title": "Exempel 4 · Pascals triangel och delmängder",
+      "keywords": [
+        "mangder",
+        "exempel",
+        "pascals",
+        "triangel",
+        "delmängder"
+      ],
+      "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+      "blob": "015098680be2c1707c2365e96b693a284deef9fc",
+      "anchor": "exempel-4",
+      "location": "exempel-4",
+      "body": "Pascals rad sorterar delmängder efter antal valda element. Precis ett. Den tomma mängden hör till den första termen i raden. Med eller utan. Varje ny elev ger två möjligheter för varje tidigare grupp. Bestäm vem som lämnas utanför. Varje sådan person ger en egen grupp. Pröva nu med fyra elever. (n k) räknar delmängder med exakt k element. Summera för k=0 till n så räknas alla delmängder. Varje element har två val, med eller utan; alltså 2ⁿ delmängder.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/mangder-grundbegrepp/#exempel-4",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math><mrow><mo>∅</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mn>0</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mn>1</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mo>…</mo><mo>+</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mi>n</mi></mfrac><mo>)</mo></mrow><mo>=</mo><msup><mn>2</mn><mi>n</mi></msup></mrow></math>",
+        "<math><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mi>k</mi></mfrac><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mi>k</mi></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo>=</mo><msup><mn>2</mn><mn>3</mn></msup><mo>=</mo><mn>8</mn></mrow></math>",
+        "<math><mrow><mo>∅</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-mangder-exempel-5",
+      "course": "Ma5",
+      "title": "Exempel 5 · Två frisyrer",
+      "keywords": [
+        "mangder",
+        "exempel",
+        "frisyrer"
+      ],
+      "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+      "blob": "015098680be2c1707c2365e96b693a284deef9fc",
+      "anchor": "exempel-5",
+      "location": "exempel-5",
+      "body": "Komplement beror på grundmängden; snitt är båda och union minst en. Utgå från hela hårytan och behåll det som ligger utanför den markerade delen. De två delarna möts utan att överlappa. Skilj på den tomma mängden och antalet element i den. Sätt ihop delarna. De täcker hela grundmängden och saknar gemensamma element. A och B delar upp hela grundmängden U utan överlappning. Därför är Aᶜ=B och A∩B=∅. Tillsammans täcker de U, alltså A∪B=U.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/mangder-grundbegrepp/#exempel-5",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msup><mi>A</mi><mi>c</mi></msup><mo>=</mo><mi>B</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>∩</mo><mi>B</mi><mo>=</mo><mo>∅</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>|</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>|</mo><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>∪</mo><mi>B</mi><mo>=</mo><mi>U</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-mangder-eget-arbete",
+      "course": "Ma5",
+      "title": "Eget arbete i NOKflex",
+      "keywords": [
+        "mangder",
+        "eget",
+        "arbete",
+        "nokflex"
+      ],
+      "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+      "blob": "015098680be2c1707c2365e96b693a284deef9fc",
+      "anchor": "eget-arbete",
+      "location": "eget-arbete",
+      "body": "NOKflex 1201–1213: använd mängdbyggare, lista och delmängder. Välj ett enda tänkbart element. Förklara varför det ska vara med eller stå utanför. Räkna först efter storlek. Kontrollera sedan med två val för varje element.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/mangder-grundbegrepp/#eget-arbete",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar."
+    },
+    {
+      "id": "ma5-v68-mangdoperatorer-start",
+      "course": "Ma5",
+      "title": "Mängdoperatorer",
+      "keywords": [
+        "mangdoperatorer",
+        "mängdoperatorer"
+      ],
+      "path": "ma5/kapitel-1/mangdoperatorer/index.html",
+      "blob": "300d0021e36947e8036f031d2e3898a71480a2e5",
+      "anchor": "start",
+      "location": "start",
+      "body": "|B| räknar olika element, medan B listar dem. Läs ”antalet element”. Du ska ge ett tal som svar. Varje element räknas en gång oavsett ordning. Räkna varje olika element en gång. Listan har sex element. |B|=6.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/mangdoperatorer/#start",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math data-del19-notation=\"\" aria-label=\"|B|\" display=\"inline\"><mrow><mo>|</mo><mi>B</mi><mo>|</mo></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"B = {1, 2, 3, 4, 5, 6}\" display=\"inline\"><mrow><mi>B</mi><mo>=</mo><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>}</mo></mrow></mrow></math>",
+        "<math><mrow><mo>|</mo><mi>B</mi><mo>|</mo><mo>=</mo><mn>6</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-mangdoperatorer-begrepp",
+      "course": "Ma5",
+      "title": "Så läser du två cirklar",
+      "keywords": [
+        "mangdoperatorer",
+        "läser",
+        "cirklar"
+      ],
+      "path": "ma5/kapitel-1/mangdoperatorer/index.html",
+      "blob": "300d0021e36947e8036f031d2e3898a71480a2e5",
+      "anchor": "begrepp",
+      "location": "begrepp",
+      "body": "Snitt är båda, union minst en, differens A utan B, komplement grundmängden utan B. Det ligger i båda. Vi kallar den gemensamma delen snittet. Leta efter samma överlappning. Ett element måste klara båda villkoren. Ta med båda ytterdelarna också. Låt mitten ligga kvar en gång. A∖B utgår bara från elementen i A. Bᶜ utgår från hela grundmängden och tar bort B. Bᶜ kan även innehålla element som inte finns i A.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/mangdoperatorer/#begrepp",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math><mrow><mi>A</mi><mo>∩</mo><mi>B</mi></mrow></math>",
+        "<math><mrow><mi>A</mi><mo>∪</mo><mi>B</mi></mrow></math>",
+        "<math><mrow><mi>A</mi><mo>∖</mo><mi>B</mi></mrow></math>",
+        "<math><mrow><msup><mi>B</mi><mi>c</mi></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>|</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo>|</mo><mo>=</mo><mo>|</mo><mi>A</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>B</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>|</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-mangdoperatorer-exempel-1",
+      "course": "Ma5",
+      "title": "Exempel 1 · Vad gillar Jakob och Jonas?",
+      "keywords": [
+        "mangdoperatorer",
+        "exempel",
+        "gillar",
+        "jakob",
+        "jonas"
+      ],
+      "path": "ma5/kapitel-1/mangdoperatorer/index.html",
+      "blob": "300d0021e36947e8036f031d2e3898a71480a2e5",
+      "anchor": "exempel-1",
+      "location": "exempel-1",
+      "body": "Kaffet ligger i snittet och får inte dubbelräknas. Läs Jakobs lista och leta efter samma sak. Två gånger, men det är en enda sak. Skriv ordet i överlappningen. Vi tar bort en av de två gångerna vi räknade kaffe. Kaffet finns kvar en gång. Jakob har 2 och Jonas har 2 saker. Kaffe finns i båda, så |Ja∩Jo|=1. |Ja∪Jo|=2+2−1=3.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/mangdoperatorer/#exempel-1",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mo>|</mo><mi>Ja</mi><mo>∪</mo><mi>Jo</mi><mo>|</mo><mo>=</mo><mo>|</mo><mi>Ja</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>Jo</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>Ja</mi><mo>∩</mo><mi>Jo</mi><mo>|</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>|</mo><mi>Ja</mi><mo>∪</mo><mi>Jo</mi><mo>|</mo><mo>=</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>3</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-mangdoperatorer-exempel-2a",
+      "course": "Ma5",
+      "title": "Exempel 2 a · Kardinalitet och snitt",
+      "keywords": [
+        "mangdoperatorer",
+        "exempel",
+        "kardinalitet",
+        "snitt"
+      ],
+      "path": "ma5/kapitel-1/mangdoperatorer/index.html",
+      "blob": "300d0021e36947e8036f031d2e3898a71480a2e5",
+      "anchor": "exempel-2a",
+      "location": "exempel-2a",
+      "body": "Snittet består av titlar som står på båda listorna. Du får byta plats när du jämför. Samma titel kan stå på olika rader eller platser. Fortsätt genom Pelles lista och pröva varje titel mot Lisas. Skriv de gemensamma titlarna en gång var. Klamrarna visar vilka titlar som hör till snittet. Talet anger hur många de är. Jämför titlarna på Pelles och Lisas lista. Russian Doll och Vänner finns på båda. P∩L={Russian Doll, Vänner} och |P∩L|=2.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/mangdoperatorer/#exempel-2a",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mo>|</mo><mi>P</mi><mo>|</mo><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>|</mo><mi>L</mi><mo>|</mo><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math display=\"inline\"><mrow><mi>P</mi><mo>∩</mo><mi>L</mi><mo>=</mo><mo>{</mo><mtext>Russian Doll</mtext><mo>,</mo></mrow></math>",
+        "<math display=\"inline\"><mrow><mtext>Vänner</mtext><mo>}</mo></mrow></math>",
+        "<math><mrow><mo>|</mo><mi>P</mi><mo>∩</mo><mi>L</mi><mo>|</mo><mo>=</mo><mn>2</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-mangdoperatorer-exempel-2b",
+      "course": "Ma5",
+      "title": "Exempel 2 b · Union",
+      "keywords": [
+        "mangdoperatorer",
+        "exempel",
+        "union"
+      ],
+      "path": "ma5/kapitel-1/mangdoperatorer/index.html",
+      "blob": "300d0021e36947e8036f031d2e3898a71480a2e5",
+      "anchor": "exempel-2b",
+      "location": "exempel-2b",
+      "body": "Unionen tar med varje titel en gång. Leta upp titeln hos Lisa innan du räknar vidare. Det är en ny förekomst av samma titel. Leta efter ännu en sådan upprepning. Varje titel i mitten står en gång i vardera listan men bara en gång i unionen. Vänner och Russian Doll har räknats en gång för mycket var. Hur stort blir avdraget om listorna saknar gemensamma titlar? |P|=4, |L|=4 och |P∩L|=2. Snittet räknades dubbelt i 4+4. |P∪L|=4+4−2=6.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/mangdoperatorer/#exempel-2b",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math display=\"inline\"><mrow><mi>P</mi><mo>∪</mo><mi>L</mi><mo>=</mo><mo>{</mo><mtext>Russian Doll</mtext><mo>,</mo></mrow></math>",
+        "<math display=\"inline\"><mrow><mtext>Vänner</mtext><mo>,</mo></mrow></math>",
+        "<math display=\"inline\"><mrow><mtext>Dogs</mtext><mo>,</mo></mrow></math>",
+        "<math display=\"inline\"><mrow><mtext>Breaking Bad</mtext><mo>,</mo></mrow></math>",
+        "<math display=\"inline\"><mrow><mtext>The Crown</mtext><mo>,</mo></mrow></math>",
+        "<math display=\"inline\"><mrow><mtext>La Casa de Papel</mtext><mo>}</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>|</mo><mi>P</mi><mo>∪</mo><mi>L</mi><mo>|</mo><mo>=</mo><mo>|</mo><mi>P</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>L</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>P</mi><mo>∩</mo><mi>L</mi><mo>|</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>|</mo><mi>P</mi><mo>∪</mo><mi>L</mi><mo>|</mo><mo>=</mo><mn>4</mn><mo>+</mo><mn>4</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>8</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>6</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-mangdoperatorer-exempel-2c",
+      "course": "Ma5",
+      "title": "Exempel 2 c · Mängddifferens",
+      "keywords": [
+        "mangdoperatorer",
+        "exempel",
+        "mängddifferens"
+      ],
+      "path": "ma5/kapitel-1/mangdoperatorer/index.html",
+      "blob": "300d0021e36947e8036f031d2e3898a71480a2e5",
+      "anchor": "exempel-2c",
+      "location": "exempel-2c",
+      "body": "P∖L behåller Pelles titlar som saknas hos Lisa. Börja i mängden till vänster om differenstecknet. Undersök vilka av dess titlar som ska bort. Nej, den finns hos Lisa. Stryk bara de titlar i Pelles lista som också finns hos Lisa. Då blir det i stället Lisas egna titlar till höger som blir kvar. Jämför titlarna även om antalen är lika. Börja med Pelles fyra titlar. Stryk Russian Doll och Vänner eftersom de också finns i L. P∖L={Dogs, Breaking Bad}.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/mangdoperatorer/#exempel-2c",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math><mrow><mi>P</mi><mo>∖</mo><mi>L</mi></mrow></math>",
+        "<math display=\"inline\"><mrow><mi>P</mi><mo>∖</mo><mi>L</mi><mo>=</mo><mo>{</mo><mtext>Dogs</mtext><mo>,</mo></mrow></math>",
+        "<math display=\"inline\"><mrow><mtext>Breaking Bad</mtext><mo>}</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-mangdoperatorer-exempel-2d",
+      "course": "Ma5",
+      "title": "Exempel 2 d · Komplement",
+      "keywords": [
+        "mangdoperatorer",
+        "exempel",
+        "komplement"
+      ],
+      "path": "ma5/kapitel-1/mangdoperatorer/index.html",
+      "blob": "300d0021e36947e8036f031d2e3898a71480a2e5",
+      "anchor": "exempel-2d",
+      "location": "exempel-2d",
+      "body": "Komplement gäller hela katalogen, inte bara den andra personens lista. Börja med hela katalogen. Ta sedan bort alla titlar hos Lisa. Ja. De finns i katalogen och saknas hos Lisa. Ja, den saknas hos Lisa. Den skulle däremot aldrig ingå i differensen som utgår från Pelle. Ta alla titlar i G. Ta bort Lisas fyra titlar. Lᶜ=G∖L; även titlar utanför både P och L ingår.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/mangdoperatorer/#exempel-2d",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math><mrow><msup><mi>L</mi><mi>c</mi></msup></mrow></math>",
+        "<math><mrow><msup><mi>L</mi><mi>c</mi></msup><mo>=</mo><mi>G</mi><mo>∖</mo><mi>L</mi></mrow></math>",
+        "<math><mrow><mi>P</mi><mo>∖</mo><mi>L</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-mangdoperatorer-eget-arbete",
+      "course": "Ma5",
+      "title": "Eget arbete i NOKflex",
+      "keywords": [
+        "mangdoperatorer",
+        "eget",
+        "arbete",
+        "nokflex"
+      ],
+      "path": "ma5/kapitel-1/mangdoperatorer/index.html",
+      "blob": "300d0021e36947e8036f031d2e3898a71480a2e5",
+      "anchor": "eget-arbete",
+      "location": "eget-arbete",
+      "body": "NOKflex 1214–1222: avgör först vilken mängd som är utgångspunkt. Säg villkoret med egna ord. Rita två cirklar och prova var ett enda element får ligga. Utöka den tänkta katalogen med en titel som ingen valt. Förklara vad som ändras.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/mangdoperatorer/#eget-arbete",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar."
+    },
+    {
+      "id": "ma5-v68-venndiagram-start",
+      "course": "Ma5",
+      "title": "Venndiagram",
+      "keywords": [
+        "venndiagram",
+        "venndiagram"
+      ],
+      "path": "ma5/kapitel-1/venndiagram/index.html",
+      "blob": "9196843aa9d8a9fa4de4ba072b77e414a37a3375",
+      "anchor": "start",
+      "location": "start",
+      "body": "Överlappningen är mängdernas snitt. Följ båda cirkelkanterna. Ordet ligger innanför båda. Bara delen som också ligger innanför den nya cirkeln hör till alla tre. Läs av området som ligger i båda cirklarna. Element där finns i både A och B. Området är snittet A∩B.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/venndiagram/#start",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar."
+    },
+    {
+      "id": "ma5-v68-venndiagram-exempel-1",
+      "course": "Ma5",
+      "title": "Exempel 1 · Trianglar och rektanglar",
+      "keywords": [
+        "venndiagram",
+        "exempel",
+        "trianglar",
+        "rektanglar"
+      ],
+      "path": "ma5/kapitel-1/venndiagram/index.html",
+      "blob": "9196843aa9d8a9fa4de4ba072b77e414a37a3375",
+      "anchor": "exempel-1",
+      "location": "exempel-1",
+      "body": "En triangel har tre hörn och en rektangel fyra. Den måste vara en månghörning. Rita en femhörning och placera den i ramen. En kvadrat har fyra räta vinklar och uppfyller därför kraven för en rektangel. Rita en rektangel med olika långa grannsidor. Den hör hemma i den större rutan men utanför den minsta. En polygon kan inte samtidigt ha tre och fyra hörn. Därför finns inget gemensamt element. Snittet är ∅, så mängderna är disjunkta.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/venndiagram/#exempel-1",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math data-del19-notation=\"\" aria-label=\"G = månghörningar\" display=\"inline\"><mrow><mi>G</mi><mo>=</mo><mtext>månghörningar</mtext></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"A = trianglar\" display=\"inline\"><mrow><mi>A</mi><mo>=</mo><mtext>trianglar</mtext></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"B = rektanglar\" display=\"inline\"><mrow><mi>B</mi><mo>=</mo><mtext>rektanglar</mtext></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>∩</mo><mi>B</mi><mo>=</mo><mo>∅</mo></mrow></math>",
+        "<math><mrow><mo>∅</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-venndiagram-tolka-tva",
+      "course": "Ma5",
+      "title": "Tolka två eller tre mängder",
+      "keywords": [
+        "venndiagram",
+        "tolka",
+        "eller",
+        "mängder"
+      ],
+      "path": "ma5/kapitel-1/venndiagram/index.html",
+      "blob": "9196843aa9d8a9fa4de4ba072b77e414a37a3375",
+      "anchor": "tolka-tva",
+      "location": "tolka-tva",
+      "body": "En person kan tillhöra flera grupper samtidigt när villkoren är förenliga. Vid samma tillfälle och med samma ja-eller-nej-fråga utesluter svaren varandra. Här möts förmåga och vilja. Området ligger utanför cirkeln för betalning. Nu kan du också få betalt. Alla tre villkor gäller samtidigt. Mängderna beskriver motsatta svar inom samma indelning. Ingen person räknas samtidigt som både förstår och inte förstår. Snittet är tomt och cirklarna är disjunkta.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/venndiagram/#tolka-tva",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar."
+    },
+    {
+      "id": "ma5-v68-venndiagram-tolka-tre",
+      "course": "Ma5",
+      "title": "Tre mängder · Vad visar mitten?",
+      "keywords": [
+        "venndiagram",
+        "mängder",
+        "visar",
+        "mitten"
+      ],
+      "path": "ma5/kapitel-1/venndiagram/index.html",
+      "blob": "9196843aa9d8a9fa4de4ba072b77e414a37a3375",
+      "anchor": "tolka-tre",
+      "location": "tolka-tre",
+      "body": "Mittenrutan betyder att ett element tillhör alla tre mängder. Det finns en del som också ligger i den tredje cirkeln och en del som ligger utanför den. ”Upp med händerna” hör till alla tre. Den får en enda plats i mitten. Frasen gäller här bara de två övre grupperna. Den måste stå utanför predikanternas cirkel. Frasen delas av bankrånare och DJ:ar. Den delas också av predikanter. Placera den i trippelsnittet.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/venndiagram/#tolka-tre",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar."
+    },
+    {
+      "id": "ma5-v68-venndiagram-exempel-2a",
+      "course": "Ma5",
+      "title": "Exempel 2 a · Placera serierna i diagrammet",
+      "keywords": [
+        "venndiagram",
+        "exempel",
+        "placera",
+        "serierna",
+        "diagrammet"
+      ],
+      "path": "ma5/kapitel-1/venndiagram/index.html",
+      "blob": "9196843aa9d8a9fa4de4ba072b77e414a37a3375",
+      "anchor": "exempel-2a",
+      "location": "exempel-2a",
+      "body": "Placera först tre-mängdssnittet och fortsätt sedan med parsnitten. Leta igenom Lisas lista innan du väljer plats. Kolla även Veras lista. Den avgör om du ska gå ända in i mitten. Skriv den en gång i mitten. Pröva The Crown. Kontrollera särskilt om Pelle har valt den. The Crown finns hos Vera och Lisa. Den finns inte hos Pelle. Placera den i (V∩L)∖P.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/venndiagram/#exempel-2a",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math><mrow><mi>P</mi><mo>∩</mo><mi>L</mi><mo>∩</mo><mi>V</mi></mrow></math>",
+        "<math><mrow><mo>(</mo><mi>V</mi><mo>∩</mo><mi>L</mi><mo>)</mo><mo>∖</mo><mi>P</mi></mrow></math>",
+        "<math><mrow><mo>(</mo><mi>P</mi><mo>∩</mo><mi>L</mi><mo>)</mo><mo>∖</mo><mi>V</mi></mrow></math>",
+        "<math><mrow><mo>(</mo><mi>V</mi><mo>∩</mo><mi>P</mi><mo>)</mo><mo>∖</mo><mi>L</mi></mrow></math>",
+        "<math><mrow><mi>V</mi><mo>∖</mo><mo>(</mo><mi>L</mi><mo>∪</mo><mi>P</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>L</mi><mo>∖</mo><mo>(</mo><mi>V</mi><mo>∪</mo><mi>P</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>P</mi><mo>∖</mo><mo>(</mo><mi>V</mi><mo>∪</mo><mi>L</mi><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-venndiagram-rakna-regioner",
+      "course": "Ma5",
+      "title": "Exempel 2 a · Räkna regionerna",
+      "keywords": [
+        "venndiagram",
+        "exempel",
+        "räkna",
+        "regionerna"
+      ],
+      "path": "ma5/kapitel-1/venndiagram/index.html",
+      "blob": "9196843aa9d8a9fa4de4ba072b77e414a37a3375",
+      "anchor": "rakna-regioner",
+      "location": "rakna-regioner",
+      "body": "Regionerna är åtskilda, så varje titel räknas en gång. Varje titel har ett bestämt svar för var och en av de tre listorna. Det ger en enda plats. En. Alla tre vill se den, men frågan gäller antalet olika titlar. Antalet är oförändrat. Mitten får två titlar och den gamla platsen blir tom. Räkna titlar, inte bara fyllda områden. Räkna titlarna i varje region. Just här finns en titel i varje fylld region. Diagrammet har sju olika titlar totalt. |P∪L∪V|=7.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/venndiagram/#rakna-regioner",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mo>|</mo><mi>P</mi><mo>∪</mo><mi>L</mi><mo>∪</mo><mi>V</mi><mo>|</mo><mo>=</mo><mn>7</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-venndiagram-exempel-2b",
+      "course": "Ma5",
+      "title": "Exempel 2 b · Beräkna unionen med PIE",
+      "keywords": [
+        "venndiagram",
+        "exempel",
+        "beräkna",
+        "unionen"
+      ],
+      "path": "ma5/kapitel-1/venndiagram/index.html",
+      "blob": "9196843aa9d8a9fa4de4ba072b77e414a37a3375",
+      "anchor": "exempel-2b",
+      "location": "exempel-2b",
+      "body": "Vid tre mängder subtraheras parsnitt och trippelsnittet läggs tillbaka. En gemensam titel räknades två gånger. Följ nu en titel som finns i alla tre. En gång per lista, alltså tre gånger. I alla tre paren. När vi drar bort varje parsnitt har vi tagit bort alla tre förekomsterna. En gång. Därför lägger vi tillbaka trippelsnittet. Pröva nu om Dogs också behöver läggas tillbaka. En titel i tre listor räknas tre gånger när listorna adderas. De tre parsnitten drar sedan bort titeln tre gånger. Den har tagits bort helt, så trippelsnittet läggs tillbaka en gång.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/venndiagram/#exempel-2b",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mo>|</mo><mi>P</mi><mo>∪</mo><mi>L</mi><mo>|</mo><mo>=</mo><mo>|</mo><mi>P</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>L</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>P</mi><mo>∩</mo><mi>L</mi><mo>|</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>|</mo><mi>L</mi><mo>∪</mo><mi>V</mi><mo>∪</mo><mi>P</mi><mo>|</mo><mo>=</mo><mo>|</mo><mi>L</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>V</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>P</mi><mo>|</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>−</mo><mo>|</mo><mi>L</mi><mo>∩</mo><mi>V</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>L</mi><mo>∩</mo><mi>P</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>V</mi><mo>∩</mo><mi>P</mi><mo>|</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>+</mo><mo>|</mo><mi>L</mi><mo>∩</mo><mi>V</mi><mo>∩</mo><mi>P</mi><mo>|</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>4</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>4</mn><mo>−</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>12</mn><mo>−</mo><mn>6</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>7</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>1</mn><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>3</mn><mo>−</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-venndiagram-eget-arbete",
+      "course": "Ma5",
+      "title": "Eget arbete i NOKflex",
+      "keywords": [
+        "venndiagram",
+        "eget",
+        "arbete",
+        "nokflex"
+      ],
+      "path": "ma5/kapitel-1/venndiagram/index.html",
+      "blob": "9196843aa9d8a9fa4de4ba072b77e414a37a3375",
+      "anchor": "eget-arbete",
+      "location": "eget-arbete",
+      "body": "NOKflex 1223–1230: fyll diagrammet från mitten och utåt. Välj en titel och kontrollera alla listor innan du placerar den. Börja med det som alla delar. Följ en titel i en, två och tre listor. Var och en ska till slut bidra en gång.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/venndiagram/#eget-arbete",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar."
+    },
+    {
+      "id": "ma5-v68-delbarhet-start",
+      "course": "Ma5",
+      "title": "Delbarhet och primtal",
+      "keywords": [
+        "delbarhet",
+        "delbarhet",
+        "primtal"
+      ],
+      "path": "ma5/kapitel-2/delbarhet-och-primtal/index.html",
+      "blob": "ac7109e15f5bc4f592924c8a3500529b33fe80d4",
+      "anchor": "start",
+      "location": "start",
+      "body": "14 har faktorerna 2 och 7. Båda ska vara större än ett. Pröva först det minsta möjliga heltalet. Två och sju är faktorer. Fjorton är en multipel av var och en. 2 och 7 är heltal större än 1. 2·7=14. Alltså är 14=2·7; båda är delare till 14.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/delbarhet-och-primtal/#start",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math data-led=\"0\"><mrow><mn>14</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>7</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-delbarhet-delbarhet",
+      "course": "Ma5",
+      "title": "Delare, faktorer och multipler",
+      "keywords": [
+        "delbarhet",
+        "delare",
+        "faktorer",
+        "multipler"
+      ],
+      "path": "ma5/kapitel-2/delbarhet-och-primtal/index.html",
+      "blob": "ac7109e15f5bc4f592924c8a3500529b33fe80d4",
+      "anchor": "delbarhet",
+      "location": "delbarhet",
+      "body": "En delare ger heltalskvot. Läs från vänster. Sju delar fjorton eftersom kvoten är ett heltal. Strecket uttrycker delbarhet och ber dig inte räkna ut en kvot. För tretton blir det en rest. Jämför med produkten på raden ovan. 14/7=2, en heltalskvot. 13/7 är inte ett heltal. Därför gäller 7∣14 men 7∤13.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/delbarhet-och-primtal/#delbarhet",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mn>14</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>7</mn></mrow></math>",
+        "<math data-led=\"1\" display=\"block\"><mrow><mn>7</mn><mo>∣</mo><mn>14</mn></mrow></math>",
+        "<math data-led=\"2\" display=\"block\"><mrow><mn>7</mn><mo>∤</mo><mn>13</mn></mrow></math>",
+        "<math><mrow><mn>7</mn><mo>∣</mo><mn>14</mn></mrow></math>",
+        "<math><mrow><mn>7</mn><mo>∤</mo><mn>13</mn></mrow></math>",
+        "<math><mrow><mi>ℤ</mi></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"{…, −2, −1, 0, 1, 2, …}\" display=\"inline\"><mrow><mo>{</mo><mo>…</mo><mo>,</mo><mo>−</mo><mn>2</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mo>…</mo><mo>}</mo></mrow></math>",
+        "<math><mrow><mi>ℤ</mi><mo>⁺</mo></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"{1, 2, 3, …}\" display=\"inline\"><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mo>…</mo><mo>}</mo></mrow></math>",
+        "<math><mrow><mi>ℕ</mi></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"{0, 1, 2, …}\" display=\"inline\"><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mo>…</mo><mo>}</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-delbarhet-primtal",
+      "course": "Ma5",
+      "title": "Primtal och primtalsfaktorisering",
+      "keywords": [
+        "delbarhet",
+        "primtal",
+        "primtalsfaktorisering"
+      ],
+      "path": "ma5/kapitel-2/delbarhet-och-primtal/index.html",
+      "blob": "ac7109e15f5bc4f592924c8a3500529b33fe80d4",
+      "anchor": "primtal",
+      "location": "primtal",
+      "body": "Primtalsfaktorisering finns; entydigheten är aritmetikens fundamentalsats. Ett har bara en positiv delare. Pröva även att lägga till ettor i produkten för sex. Då skulle samma tal få olika antal faktorer. Sex har fler positiva delare än ett och sig självt. Dela upp just den faktorn. Den står kvar. Bara sexan ersattes med sina primfaktorer. Utan begränsningen kunde 6=2·3 skrivas med valfritt antal ettor. Då vore faktoriseringen inte entydig. Primtal är heltal större än 1 med precis två positiva delare.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/delbarhet-och-primtal/#primtal",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math data-led=\"0\" display=\"block\"><mrow><mn>12</mn><mo>=</mo><mn>6</mn><mo>·</mo><mn>2</mn></mrow></math>",
+        "<math data-led=\"1\" display=\"block\"><mrow><mn>12</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>6</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn></mrow></math>",
+        "<math><mrow><mn>2</mn><mo>·</mo><mn>3</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-delbarhet-delbarhetsregler",
+      "course": "Ma5",
+      "title": "Sex delbarhetsregler",
+      "keywords": [
+        "delbarhet",
+        "delbarhetsregler"
+      ],
+      "path": "ma5/kapitel-2/delbarhet-och-primtal/index.html",
+      "blob": "ac7109e15f5bc4f592924c8a3500529b33fe80d4",
+      "anchor": "delbarhetsregler",
+      "location": "delbarhetsregler",
+      "body": "För 4 räcker de två sista siffrorna eftersom 100 är delbart med 4. Prova att dela ett hundratal med fyra. Vilken del av talet behöver du sedan testa? Varje helt hundratal är delbart med fyra. Undersök därför bara det som återstår. De två sista siffrorna bildar 24. 24/4=6. Alltså är 4∣24 och därmed 4∣124.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/delbarhet-och-primtal/#delbarhetsregler",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math data-led=\"0\"><mrow><mn>4</mn><mo>∣</mo><mn>124</mn></mrow></math>",
+        "<math><mrow><mn>4</mn><mo>∣</mo><mn>24</mn></mrow></math>",
+        "<math><mrow><mn>4</mn><mo>∣</mo><mn>124</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>N</mi><mo>=</mo><mn>10</mn><mi>q</mi><mo>+</mo><mi>r</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>N</mi><mo>=</mo><mn>100</mn><mi>q</mi><mo>+</mo><mi>r</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-delbarhet-kvadratrot",
+      "course": "Ma5",
+      "title": "Hur långt måste vi testa?",
+      "keywords": [
+        "delbarhet",
+        "långt",
+        "måste",
+        "testa"
+      ],
+      "path": "ma5/kapitel-2/delbarhet-och-primtal/index.html",
+      "blob": "ac7109e15f5bc4f592924c8a3500529b33fe80d4",
+      "anchor": "kvadratrot",
+      "location": "kvadratrot",
+      "body": "Ett sammansatt positivt heltal N har en primfaktor som är högst √N. Tre delar femton. Kvoten ger den andra faktorn utan fler provdivisioner. Fem ligger ovanför gränsen. Tre ligger nedanför. Om båda låg ovanför skulle produkten överstiga femton. Produkten kan då bara minska eller förbli lika stor. Kvadraten på den mindre faktorn är alltså högst det ursprungliga talet. I ett kvadrattal kan faktorerna vara lika. Pröva med fyrtionio. Om N=ab sammansatt kan vi välja 1<a≤b. Då a²≤N, alltså a≤√N. Minst en primfaktor delar a och N och är högst √N.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/delbarhet-och-primtal/#kvadratrot",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math><mrow><mi>N</mi></mrow></math>",
+        "<math><mrow><mi>N</mi><mo>=</mo><mi>a</mi><mo>·</mo><mi>b</mi></mrow></math>",
+        "<math><mrow><mn>1</mn><mo>&lt;</mo><mi>a</mi><mo>≤</mo><mi>b</mi></mrow></math>",
+        "<math><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>≤</mo><mi>N</mi></mrow></math>",
+        "<math><mrow><mi>a</mi></mrow></math>",
+        "<math><mrow><mi>N</mi></mrow></math>",
+        "<math><mrow><mi>a</mi></mrow></math>",
+        "<math data-led=\"7\" data-del20-notation=\"\" aria-label=\"3\" display=\"inline\"><mrow><mn>3</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"×\" display=\"inline\"><mrow><mo>×</mo></mrow></math>",
+        "<math data-led=\"9\" data-del20-notation=\"\" aria-label=\"5\" display=\"inline\"><mrow><mn>5</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"=\" display=\"inline\"><mrow><mo>=</mo></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"15\" display=\"inline\"><mrow><mn>15</mn></mrow></math>",
+        "<math data-led=\"12\"><msqrt><mi>N</mi></msqrt></math>",
+        "<math><mrow><mn>9</mn><mo>&lt;</mo><mn>15</mn><mo>&lt;</mo><mn>16</mn></mrow></math>",
+        "<math><mrow><mn>3</mn><mo>&lt;</mo><msqrt><mn>15</mn></msqrt><mo>&lt;</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mn>7</mn><mo>·</mo><mn>7</mn><mo>=</mo><mn>49</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>1</mn><mo>&lt;</mo><mi>a</mi><mo>≤</mo><mi>b</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>N</mi><mo>=</mo><mi>a</mi><mo>·</mo><mi>b</mi><mo>≥</mo><mi>a</mi><mo>·</mo><mi>a</mi><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mo>≤</mo><msqrt><mi>N</mi></msqrt></mrow></math>",
+        "<math display=\"block\"><mrow><mi>p</mi><mo>≤</mo><mi>a</mi><mo>≤</mo><msqrt><mi>N</mi></msqrt></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-delbarhet-exempel-1",
+      "course": "Ma5",
+      "title": "Exempel 1 · Primtalsfaktorisera 15 732",
+      "keywords": [
+        "delbarhet",
+        "exempel",
+        "primtalsfaktorisera"
+      ],
+      "path": "ma5/kapitel-2/delbarhet-och-primtal/index.html",
+      "blob": "ac7109e15f5bc4f592924c8a3500529b33fe80d4",
+      "anchor": "exempel-1",
+      "location": "exempel-1",
+      "body": "Delbarhetsregler kan korta faktoriseringen innan provdivision. Läs de två sista siffrorna och räkna siffersumman var för sig. Pröva nu primtal upp till kvadratroten ur det återstående talet. Kontrollera särskilt att både fyran och nian har delats i två primfaktorer var. 15 732=4·3 933 och 3 933=9·437. 437=19·23. Alltså 15 732=2²·3²·19·23.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/delbarhet-och-primtal/#exempel-1",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math><mrow><mn>4</mn><mo>∣</mo><mn>32</mn></mrow></math>",
+        "<math><mrow><mn>1</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>7</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>18</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>15 732</mn><mo>=</mo><mn>4</mn><mo>·</mo><mn>3 933</mn></mrow></math>",
+        "<math data-led=\"3\" display=\"block\"><mrow><mn>15 732</mn><mo>=</mo><mn>4</mn><mo>·</mo><mn>9</mn><mo>·</mo><mn>437</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>437</mn><mo>=</mo><mn>19</mn><mo>·</mo><mn>23</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>15 732</mn><mo>=</mo><mn>4</mn><mo>·</mo><mn>9</mn><mo>·</mo><mn>19</mn><mo>·</mo><mn>23</mn></mrow></math>",
+        "<math data-led=\"6\" display=\"block\"><mrow><mn>15 732</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>19</mn><mo>·</mo><mn>23</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-delbarhet-exempel-2",
+      "course": "Ma5",
+      "title": "Exempel 2 · Är 107 ett primtal?",
+      "keywords": [
+        "delbarhet",
+        "exempel",
+        "primtal"
+      ],
+      "path": "ma5/kapitel-2/delbarhet-och-primtal/index.html",
+      "blob": "ac7109e15f5bc4f592924c8a3500529b33fe80d4",
+      "anchor": "exempel-2",
+      "location": "exempel-2",
+      "body": "√107 ligger mellan 10 och 11; pröva bara 2, 3, 5 och 7. Börja med tio i kvadrat. Beräkna sedan nästa kvadrattal. Elva i kvadrat är redan för stort. Skriv upp alla mindre primtal. Leta upp två på varandra följande multiplar av sju kring talet. Pröva sedan knappen. 107 är inte delbart med 2, 3 eller 5. 7·15=105 och 7·16=112, så 7 delar inte 107. Inga primtal upp till √107 delar talet; 107 är primtal.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/delbarhet-och-primtal/#exempel-2",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math><mrow><msup><mn>10</mn><mn>2</mn></msup><mo>=</mo><mn>100</mn></mrow></math>",
+        "<math data-led=\"1\"><mrow><msup><mn>11</mn><mn>2</mn></msup><mo>=</mo><mn>121</mn></mrow></math>",
+        "<math><mrow><mn>2</mn><mo>∤</mo><mn>107</mn></mrow></math>",
+        "<math><mrow><mn>3</mn><mo>∤</mo><mn>107</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"1 + 0 + 7 = 8\" display=\"inline\"><mrow><mn>1</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>7</mn><mo>=</mo><mn>8</mn></mrow></math>",
+        "<math><mrow><mn>5</mn><mo>∤</mo><mn>107</mn></mrow></math>",
+        "<math><mrow><mn>7</mn><mo>∤</mo><mn>107</mn></mrow></math>",
+        "<math><mrow><mn>7</mn><mo>·</mo><mn>15</mn><mo>=</mo><mn>105</mn></mrow></math>",
+        "<math><mrow><mn>7</mn><mo>·</mo><mn>16</mn><mo>=</mo><mn>112</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-delbarhet-eget-arbete",
+      "course": "Ma5",
+      "title": "Eget arbete i NOKflex",
+      "keywords": [
+        "delbarhet",
+        "eget",
+        "arbete",
+        "nokflex"
+      ],
+      "path": "ma5/kapitel-2/delbarhet-och-primtal/index.html",
+      "blob": "ac7109e15f5bc4f592924c8a3500529b33fe80d4",
+      "anchor": "eget-arbete",
+      "location": "eget-arbete",
+      "body": "NOKflex 2101–2114: fortsätt dela tills varje faktor är primtal. Skilj mellan att hitta faktorer och att visa att ett tal är ett primtal. Välj sedan ett lämpligt test. Säg vilket tal som delar det andra innan du väljer symbol. Bestäm en övre gräns innan du listar primtalen. Förklara gränsen med ett faktorpar.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/delbarhet-och-primtal/#eget-arbete",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar."
+    },
+    {
+      "id": "ma5-v68-faktorer-start",
+      "course": "Ma5",
+      "title": "Gemensamma och icke gemensamma faktorer",
+      "keywords": [
+        "gemensamma",
+        "gemensamma",
+        "icke",
+        "gemensamma",
+        "faktorer"
+      ],
+      "path": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html",
+      "blob": "183bffbf083c836f0e2d85fa63022f14aa223e54",
+      "anchor": "start",
+      "location": "start",
+      "body": "Matcha lika primfaktorer i faktoriseringarna. Skriv en rad med primfaktorer för varje tal. Varje par behöver en likadan faktor från varje rad. När du använt en tvåa och en trea från varje rad återstår olika faktorer. 12=2·2·3. 18=2·3·3. En tvåa och en trea kan matchas; en tvåa och en trea blir omatchade.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/#start",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math><mrow><mn>12</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn></mrow></math>",
+        "<math data-led=\"1\"><mrow><mn>18</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>3</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-faktorer-begrepp",
+      "course": "Ma5",
+      "title": "Största delaren och minsta multipeln",
+      "keywords": [
+        "gemensamma",
+        "största",
+        "delaren",
+        "minsta",
+        "multipeln"
+      ],
+      "path": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html",
+      "blob": "183bffbf083c836f0e2d85fa63022f14aa223e54",
+      "anchor": "begrepp",
+      "location": "begrepp",
+      "body": "SGD använder gemensamma faktorpar; MGM tar matchade och omatchade. Skriv de första positiva multiplarna av varje tal. Leta efter första träffen i båda listorna. Två och tre har inga gemensamma primfaktorer. Fyra innehåller redan en tvåa. Den ska inte räknas en gång till. 2 och 3 saknar gemensam primfaktor, så minsta multipeln är 2·3=6. 4 innehåller redan en faktor 2. Alltså är MGM(2,4)=4.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/#begrepp",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math data-led=\"0\" display=\"block\"><mrow><mi>MGM</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>)</mo><mo>=</mo><mn>6</mn></mrow></math>",
+        "<math data-led=\"1\" display=\"block\"><mrow><mi>MGM</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>)</mo><mo>=</mo><mn>4</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-faktorer-exempel-1",
+      "course": "Ma5",
+      "title": "Exempel 1 · Största gemensamma delare",
+      "keywords": [
+        "gemensamma",
+        "exempel",
+        "största",
+        "gemensamma",
+        "delare"
+      ],
+      "path": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html",
+      "blob": "183bffbf083c836f0e2d85fa63022f14aa223e54",
+      "anchor": "exempel-1",
+      "location": "exempel-1",
+      "body": "SGD är produkten av primfaktorer som kan matchas. Skriv alla exemplar var för sig. Ge varje tvåa högst en partner. Läs rakt ned i samma kolumn. De två rutorna ger ett exemplar i den gemensamma delaren. Nu är båda tvåorna i den nedre raden upptagna. Gå vidare till treorna. Varje par bidrar en gång. Övriga faktorer saknar partner. 48=2⁴·3 och 60=2²·3·5. Två tvåor och en trea finns i båda. SGD=2²·3=12.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/#exempel-1",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math><mrow><mn>2</mn></mrow></math>",
+        "<math><mrow><mn>2</mn><mo>·</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>=</mo><mn>12</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>48</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>24</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>48</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>8</mn><mo>·</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>48</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>60</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>30</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>60</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>10</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>60</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>5</mn></mrow></math>",
+        "<math data-led=\"6\" display=\"block\"><mrow><mi>SGF</mi><mo>(</mo><mn>48</mn><mo>,</mo><mn>60</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>=</mo><mn>12</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>SGD</mi><mo>(</mo><mn>48</mn><mo>,</mo><mn>60</mn><mo>)</mo><mo>=</mo><mn>12</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-faktorer-relativt-prima",
+      "course": "Ma5",
+      "title": "När SGD är 1",
+      "keywords": [
+        "gemensamma"
+      ],
+      "path": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html",
+      "blob": "183bffbf083c836f0e2d85fa63022f14aa223e54",
+      "anchor": "relativt-prima",
+      "location": "relativt-prima",
+      "body": "Relativt prima tal saknar gemensamma primfaktorer. Dela upp varje tal i primfaktorer. Leta sedan efter en gemensam faktor större än ett. Leta efter just dessa faktorer i den andra raden. Inga faktorer kan paras ihop. Talen är relativt prima trots att båda är sammansatta. Hitta ett eget par med samma egenskap. 15=3·5 och 14=2·7. De har inga gemensamma primfaktorer, så SGD=1. Varken 15 eller 14 är primtal; de är relativt prima.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/#relativt-prima",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math><mrow><mi>SGF</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>a</mi></mrow></math>",
+        "<math><mrow><mi>b</mi></mrow></math>",
+        "<math data-led=\"3\" display=\"block\"><mrow><mn>15</mn><mo>=</mo><mn>3</mn><mo>·</mo><mn>5</mn></mrow></math>",
+        "<math data-led=\"4\" display=\"block\"><mrow><mn>14</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>7</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>SGD</mi><mo>(</mo><mn>15</mn><mo>,</mo><mn>14</mn><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-faktorer-exempel-2",
+      "course": "Ma5",
+      "title": "Exempel 2 · Minsta gemensamma multipel",
+      "keywords": [
+        "gemensamma",
+        "exempel",
+        "minsta",
+        "gemensamma",
+        "multipel"
+      ],
+      "path": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html",
+      "blob": "183bffbf083c836f0e2d85fa63022f14aa223e54",
+      "anchor": "exempel-2",
+      "location": "exempel-2",
+      "body": "MGM innehåller varje behövlig faktor så många gånger som största behovet. Nittiosex ligger mellan sextio och hundratjugo. Vi behöver en multipel av båda talen. Nej, för att vara delbar med fyrtioåtta behöver multipeln alla fyra tvåorna. Femman saknar partner och behövs för att sextio ska dela produkten. Dela produkten med vart och ett av de två ursprungliga talen. Båda kvoterna ska vara heltal. Ta sedan bort en omatchad faktor. Vilket av de två talen delar inte längre produkten? 48=2⁴·3; 60=2²·3·5. Behövs fyra tvåor, en trea och en femma. MGM=2⁴·3·5=240.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/#exempel-2",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math data-led=\"0\"><mrow><mn>96</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>48</mn></mrow></math>",
+        "<math><mrow><mn>2</mn></mrow></math>",
+        "<math><mrow><mn>2</mn><mo>·</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>=</mo><mn>12</mn></mrow></math>",
+        "<math><mrow><mn>12</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn><mo>=</mo><mn>240</mn></mrow></math>",
+        "<math data-led=\"1\" display=\"block\"><mrow><mi>MGM</mi><mo>(</mo><mn>48</mn><mo>,</mo><mn>60</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>5</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>MGM</mi><mo>(</mo><mn>48</mn><mo>,</mo><mn>60</mn><mo>)</mo><mo>=</mo><mn>240</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-faktorer-exempel-3",
+      "course": "Ma5",
+      "title": "Exempel 3 · Käpphästträning",
+      "keywords": [
+        "gemensamma",
+        "exempel",
+        "käpphästträning"
+      ],
+      "path": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html",
+      "blob": "183bffbf083c836f0e2d85fa63022f14aa223e54",
+      "anchor": "exempel-3",
+      "location": "exempel-3",
+      "body": "Första gemensamma mötet är minsta positiva multipel av varvtiderna. Tillbaka vid starten. Tiden måste räcka till ett helt antal varv. Åttio kräver fyra tvåor. Kontrollera sedan hur många treor som behövs för nittio. Leta efter samtliga primfaktorer från sextio i produkten. 90=2·3²·5, 80=2⁴·5, 60=2²·3·5. Ta största exponenterna: 2⁴·3²·5=720. 720 s=12 min.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/#exempel-3",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math data-del20-notation=\"\" aria-label=\"90 s\" display=\"inline\"><mrow><mn>90</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"80 s\" display=\"inline\"><mrow><mn>80</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"60 s\" display=\"inline\"><mrow><mn>60</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>",
+        "<math data-led=\"3\" data-del20-notation=\"\" aria-label=\"90 s\" display=\"inline\"><mrow><mn>90</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"80 s\" display=\"inline\"><mrow><mn>80</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"60 s\" display=\"inline\"><mrow><mn>60</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>",
+        "<math display=\"block\"><mrow><mn>90</mn><mo>=</mo><mn>9</mn><mo>·</mo><mn>10</mn><mo>=</mo><mn>3</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn></mrow></math>",
+        "<math data-led=\"7\" display=\"block\"><mrow><mn>80</mn><mo>=</mo><mn>8</mn><mo>·</mo><mn>10</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>60</mn><mo>=</mo><mn>6</mn><mo>·</mo><mn>10</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn></mrow></math>",
+        "<math data-led=\"9\" display=\"block\"><mrow><mn>3</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn><mo>=</mo><mn>720</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>MGM</mi><mo>(</mo><mn>60</mn><mo>,</mo><mn>80</mn><mo>,</mo><mn>90</mn><mo>)</mo><mo>=</mo><mn>720</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"720 s = 12 minuter\" display=\"inline\"><mrow><mn>720</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">s</mi><mo>=</mo><mn>12</mn><mspace width=\".2em\"/><mtext>minuter</mtext></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-faktorer-eget-arbete",
+      "course": "Ma5",
+      "title": "Eget arbete i NOKflex",
+      "keywords": [
+        "gemensamma",
+        "eget",
+        "arbete",
+        "nokflex"
+      ],
+      "path": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html",
+      "blob": "183bffbf083c836f0e2d85fa63022f14aa223e54",
+      "anchor": "eget-arbete",
+      "location": "eget-arbete",
+      "body": "NOKflex 2115–2127: visa faktorpar före svaret. Skriv först om talet ska dela båda talen eller vara delbart med båda. Motivera sedan vilka faktorer du tar med. Utgå då från de par du kan bilda. Då behöver du också faktorerna som saknar partner.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/#eget-arbete",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar."
+    },
+    {
+      "id": "ma5-v68-kongruens-start",
+      "course": "Ma5",
+      "title": "Kongruens och moduloräkning",
+      "keywords": [
+        "kongruens",
+        "kongruens",
+        "moduloräkning"
+      ],
+      "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+      "blob": "c91b8e314058347b1362ad1fe18b7c1a74c4ed17",
+      "anchor": "start",
+      "location": "start",
+      "body": "Samma rest ger kongruens; differensen är delbar med modulen. Jämför entalen i de båda talen. Tre hela tiotal kan tas bort. Se vad som blir kvar. Två innehåller inget helt tiotal. Ändå får vi samma rest. 32=3·10+2 och 2=0·10+2. Båda har rest 2. Differensen 30 är delbar med 10, så 32≡2 (mod 10).",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/kongruens-och-modulorakning/#start",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math data-led=\"0\" display=\"block\"><mrow><mn>32</mn><mo>=</mo><mn>3</mn><mo>·</mo><mn>10</mn><mo>+</mo><mn>2</mn></mrow></math>",
+        "<math data-led=\"1\" display=\"block\"><mrow><mn>2</mn><mo>=</mo><mn>0</mn><mo>·</mo><mn>10</mn><mo>+</mo><mn>2</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-kongruens-definition",
+      "course": "Ma5",
+      "title": "Kongruenta heltal och restklasser",
+      "keywords": [
+        "kongruens",
+        "kongruenta",
+        "heltal",
+        "restklasser"
+      ],
+      "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+      "blob": "c91b8e314058347b1362ad1fe18b7c1a74c4ed17",
+      "anchor": "definition",
+      "location": "definition",
+      "body": "a≡b (mod n) betyder att n delar a−b. Talen har samma rest för den angivna modulen. Kontrollera genom att ta differensen. Den är minst noll och strikt mindre än modulen. Nej, men ett negativt tal kan representera samma restklass som ett positivt tal. 7−(−1)=8. 8 delar differensen. 7≡−1 (mod 8); den vanliga resten är fortfarande 7.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/kongruens-och-modulorakning/#definition",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><mi>a</mi></mrow></math>",
+        "<math><mrow><mi>b</mi></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math><mrow><mi>a</mi></mrow></math>",
+        "<math><mrow><mi>b</mi></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math data-led=\"8\" display=\"block\"><mrow><mi>a</mi><mo>≡</mo><mi>b</mi><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo><mo>⇔</mo><mi>n</mi><mo>∣</mo><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mn>32</mn><mo>≡</mo><mn>2</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>10</mn><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math data-led=\"11\"><mrow><mn>0</mn><mo>≤</mo><mi>r</mi><mo>&lt;</mo><mi>n</mi></mrow></math>",
+        "<math data-led=\"12\"><mrow><mo>−</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-kongruens-raknelagar",
+      "course": "Ma5",
+      "title": "Fyra räknelagar",
+      "keywords": [
+        "kongruens",
+        "fyra",
+        "räknelagar"
+      ],
+      "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+      "blob": "c91b8e314058347b1362ad1fe18b7c1a74c4ed17",
+      "anchor": "raknelagar",
+      "location": "raknelagar",
+      "body": "Summor, produkter, heltalsfaktorer och positiva potenser bevarar kongruens. Använd samma heltalsfaktor på båda sidor. Modulen ändras inte. Behåll samma positiva heltalsexponent och samma modul. Tänk upprepad multiplikation. 6≡1 (mod 5), eftersom skillnaden är 5. Potenslagen ger 6⁴⁵≡1⁴⁵ (mod 5). 1⁴⁵=1, alltså är resten 1.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/kongruens-och-modulorakning/#raknelagar",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math><mrow><mi>a</mi><mo>≡</mo><mi>b</mi><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>c</mi><mo>≡</mo><mi>d</mi><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>+</mo><mi>c</mi><mo>≡</mo><mi>b</mi><mo>+</mo><mi>d</mi><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>·</mo><mi>c</mi><mo>≡</mo><mi>b</mi><mo>·</mo><mi>d</mi><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math data-led=\"5\"><mrow><mi>k</mi><mo>·</mo><mi>a</mi><mo>≡</mo><mi>k</mi><mo>·</mo><mi>b</mi><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>k</mi></mrow></math>",
+        "<math data-led=\"7\"><mrow><msup><mi>a</mi><mi>m</mi></msup><mo>≡</mo><msup><mi>b</mi><mi>m</mi></msup><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>m</mi></mrow></math>",
+        "<math><mrow><mn>3</mn><mo>≡</mo><mn>5</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>2</mn><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><mn>6</mn><mo>≡</mo><mn>11</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>5</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><mo>·</mo><mn>3</mn><mo>=</mo><mn>6</mn><mo>≡</mo><mn>10</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>5</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>2</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>6</mn><mn>45</mn></msup><mo>≡</mo><msup><mn>11</mn><mn>45</mn></msup><mo>≡</mo><msup><mn>1</mn><mn>45</mn></msup><mo>=</mo><mn>1</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>5</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mo>−</mo><mi>b</mi><mo>=</mo><mi>k</mi><mo>·</mo><mi>n</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>c</mi><mo>−</mo><mi>d</mi><mo>=</mo><mi>l</mi><mo>·</mo><mi>n</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>c</mi><mo>)</mo><mo>−</mo><mo>(</mo><mi>b</mi><mo>+</mo><mi>d</mi><mo>)</mo><mo>=</mo><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo><mo>+</mo><mo>(</mo><mi>c</mi><mo>−</mo><mi>d</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mi>k</mi><mo>·</mo><mi>n</mi><mo>+</mo><mi>l</mi><mo>·</mo><mi>n</mi><mo>=</mo><mi>n</mi><mo>(</mo><mi>k</mi><mo>+</mo><mi>l</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mi>c</mi><mo>−</mo><mi>b</mi><mi>d</mi><mo>=</mo><mi>c</mi><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo><mo>+</mo><mi>b</mi><mo>(</mo><mi>c</mi><mo>−</mo><mi>d</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mi>c</mi><mi>k</mi><mi>n</mi><mo>+</mo><mi>b</mi><mi>l</mi><mi>n</mi><mo>=</mo><mi>n</mi><mo>(</mo><mi>c</mi><mi>k</mi><mo>+</mo><mi>b</mi><mi>l</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>t</mi><mi>a</mi><mo>−</mo><mi>t</mi><mi>b</mi><mo>=</mo><mi>t</mi><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo><mo>=</mo><mi>t</mi><mi>k</mi><mi>n</mi><mo>=</mo><mi>n</mi><mo>(</mo><mi>t</mi><mi>k</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>a</mi><mi>m</mi></msup><mo>≡</mo><msup><mi>b</mi><mi>m</mi></msup><mo>(</mo><mtext>mod</mtext><mi>n</mi><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-kongruens-exempel-1",
+      "course": "Ma5",
+      "title": "Exempel 1 · Läs symbolerna",
+      "keywords": [
+        "kongruens",
+        "exempel",
+        "symbolerna"
+      ],
+      "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+      "blob": "c91b8e314058347b1362ad1fe18b7c1a74c4ed17",
+      "anchor": "exempel-1",
+      "location": "exempel-1",
+      "body": "Mod anger resten; kongruens jämför tal med samma rest. Likhetstecknet anger restens värde. Två tal som ger samma rest. Kontrollera om sex delar deras differens. 28=9·3+1, så resten modulo 3 är 1. 14=2·6+2 och 2=0·6+2. Därför har 14 och 2 samma rest modulo 6.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/kongruens-och-modulorakning/#exempel-1",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math data-led=\"0\" display=\"block\"><mrow><mn>28</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>3</mn><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math data-led=\"1\" display=\"block\"><mrow><mn>14</mn><mo>≡</mo><mn>2</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>6</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mn>28</mn><mo>=</mo><mn>9</mn><mo>·</mo><mn>3</mn><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>14</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>6</mn><mo>+</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><mo>=</mo><mn>0</mn><mo>·</mo><mn>6</mn><mo>+</mo><mn>2</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-kongruens-exempel-2",
+      "course": "Ma5",
+      "title": "Exempel 2 · Byt till enklare tal",
+      "keywords": [
+        "kongruens",
+        "exempel",
+        "till",
+        "enklare"
+      ],
+      "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+      "blob": "c91b8e314058347b1362ad1fe18b7c1a74c4ed17",
+      "anchor": "exempel-2",
+      "location": "exempel-2",
+      "body": "Byt varje tal mot en enklare kongruent representant. Bestäm resten för varje term med samma modul. Addera sedan resterna. Båda faktorerna ligger ett steg under en multipel. Använd samma negativa representant för båda. Ersätt basen i potensen med ett kongruent tal och behåll exponenten. 14≡0, 36≡1 och 80≡3 (mod 7); summan blir 4. 62≡2 och 17≡2 (mod 3); 2·2=4≡1. 13≡2 (mod 11); 2³=8.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/kongruens-och-modulorakning/#exempel-2",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math data-led=\"0\" display=\"block\"><mrow><mn>14</mn><mo>+</mo><mn>36</mn><mo>+</mo><mn>80</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>7</mn><mo>)</mo></mrow></math>",
+        "<math><mrow><mn>14</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>7</mn></mrow></math>",
+        "<math><mrow><mn>36</mn><mo>=</mo><mn>5</mn><mo>·</mo><mn>7</mn><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mn>80</mn><mo>=</mo><mn>11</mn><mo>·</mo><mn>7</mn><mo>+</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>0</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>14</mn><mo>+</mo><mn>36</mn><mo>+</mo><mn>80</mn><mo>≡</mo><mn>4</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>7</mn><mo>)</mo></mrow></math>",
+        "<math data-led=\"6\" display=\"block\"><mrow><mn>62</mn><mo>·</mo><mn>17</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>3</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mn>62</mn><mo>·</mo><mn>17</mn><mo>≡</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>=</mo><mn>4</mn><mo>≡</mo><mn>1</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>3</mn><mo>)</mo></mrow></math>",
+        "<math><mrow><mn>62</mn><mo>=</mo><mn>63</mn><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mn>17</mn><mo>=</mo><mn>18</mn><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"−1\" display=\"inline\"><mrow><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo><mo>·</mo><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math data-led=\"12\" display=\"block\"><mrow><msup><mn>13</mn><mn>3</mn></msup><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>11</mn><mo>)</mo></mrow></math>",
+        "<math><mrow><mn>13</mn><mo>=</mo><mn>11</mn><mo>+</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>13</mn><mn>3</mn></msup><mo>≡</mo><msup><mn>2</mn><mn>3</mn></msup><mo>=</mo><mn>8</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>11</mn><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-kongruens-exempel-3",
+      "course": "Ma5",
+      "title": "Exempel 3 · Förklara siffersumman",
+      "keywords": [
+        "kongruens",
+        "exempel",
+        "förklara",
+        "siffersumman"
+      ],
+      "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+      "blob": "c91b8e314058347b1362ad1fe18b7c1a74c4ed17",
+      "anchor": "exempel-3",
+      "location": "exempel-3",
+      "body": "Alla tiopotenser är kongruenta med 1 modulo 3. Undersök resten för varje platsvärde vid division med tre. Dra bort ett från varje tiopotens. Skillnaden är delbar med tre. Fem hundratal. Eftersom hundra ger rest ett får vi ersätta varje hundratal med en etta i kongruensen. Fem gånger ett. Resten bevaras, även om talet ändras. Gör samma sak med övriga positioner. Skriv talet som 8·1000+5·100+2·10+3. Modulo 3 är 1000, 100 och 10 alla kongruenta med 1. 8 523≡8+5+2+3=18≡0 (mod 3).",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/kongruens-och-modulorakning/#exempel-3",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math data-led=\"0\"><mrow><mn>1 000</mn><mo>≡</mo><mn>100</mn><mo>≡</mo><mn>10</mn><mo>≡</mo><mn>1</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>3</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mn>8 523</mn><mo>=</mo><mn>8</mn><mo>·</mo><mn>1 000</mn><mo>+</mo><mrow data-hundra=\"\"><mn>5</mn><mo>·</mo><mn>100</mn></mrow><mo>+</mo><mn>2</mn><mo>·</mo><mn>10</mn><mo>+</mo><mn>3</mn></mrow></math>",
+        "<math data-led=\"2\" display=\"block\"><mrow><mn>8 523</mn><mo>≡</mo><mn>8</mn><mo>·</mo><mn>1</mn><mo>+</mo><mrow data-ett=\"\"><mn>5</mn><mo>·</mo><mn>1</mn></mrow><mo>+</mo><mn>2</mn><mo>·</mo><mn>1</mn><mo>+</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>8 523</mn><mo>≡</mo><mn>8</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>18</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>8 523</mn><mo>≡</mo><mn>18</mn><mo>≡</mo><mn>0</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>3</mn><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-kongruens-exempel-4",
+      "course": "Ma5",
+      "title": "Exempel 4 · Använd −1 som representant",
+      "keywords": [
+        "kongruens",
+        "exempel",
+        "använd",
+        "representant"
+      ],
+      "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+      "blob": "c91b8e314058347b1362ad1fe18b7c1a74c4ed17",
+      "anchor": "exempel-4",
+      "location": "exempel-4",
+      "body": "47≡−1 (mod 8), och jämn exponent ger 1. Tänk på tecknet när negativa faktorer paras ihop. Fyrtioåtta ligger ett steg ovanför. Då kan du använda minus ett som representant. Minus ett upphöjt till ett udda tal är minus ett. Differensen får då resten sex modulo åtta. Villkoret behövs. 47=6·8−1, alltså 47≡−1 (mod 8). Då 47ⁿ−1≡(−1)ⁿ−1. n är jämnt, så uttrycket blir 1−1=0 modulo 8.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/kongruens-och-modulorakning/#exempel-4",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math data-del20-notation=\"\" aria-label=\"−1\" display=\"inline\"><mrow><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math data-led=\"1\"><mrow><msup><mn>47</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math data-led=\"3\"><mrow><mn>47</mn><mo>=</mo><mn>5</mn><mo>·</mo><mn>8</mn><mo>+</mo><mn>7</mn><mo>=</mo><mn>6</mn><mo>·</mo><mn>8</mn><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"−1\" display=\"inline\"><mrow><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>47</mn><mo>≡</mo><mn>7</mn><mo>≡</mo><mo>−</mo><mn>1</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>8</mn><mo>)</mo></mrow></math>",
+        "<math data-led=\"6\" display=\"block\"><mrow><msup><mn>47</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>≡</mo><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>8</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>1</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math><mrow><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mi>n</mi></msup><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msup><mn>47</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>≡</mo><mn>0</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>8</mn><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-kongruens-exempel-5",
+      "course": "Ma5",
+      "title": "Exempel 5 · Visa att kongruens är transitiv",
+      "keywords": [
+        "kongruens",
+        "exempel",
+        "visa",
+        "kongruens",
+        "transitiv"
+      ],
+      "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+      "blob": "c91b8e314058347b1362ad1fe18b7c1a74c4ed17",
+      "anchor": "exempel-5",
+      "location": "exempel-5",
+      "body": "Skriv både a och c med hjälp av b. Vad händer med b när du tar differensen? Uttryck differensen som en heltalsmultipel av modulen. Gör samma sak för den andra. Båda tecknen i andra parentesen byts. Termerna med b tar då ut varandra. Summan i parentesen är ett heltal. Differensen är därmed delbar med modulen. Skriv a−b=k·n och b−c=l·n för heltal k och l. Då är a=b+k·n och c=b−l·n. Sätt in båda uttrycken. a−c=(b+k·n)−(b−l·n)=k·n+l·n=n(k+l). Eftersom k+l är ett heltal delar n differensen. Alltså är a≡c (mod n).",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/kongruens-och-modulorakning/#exempel-5",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math><mrow><mi>a</mi></mrow></math>",
+        "<math><mrow><mi>b</mi></mrow></math>",
+        "<math><mrow><mi>c</mi></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow></math>",
+        "<math data-led=\"4\"><mrow><mi>a</mi><mo>≡</mo><mi>b</mi><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>b</mi><mo>≡</mo><mi>c</mi><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>≡</mo><mi>c</mi><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>−</mo><mi>b</mi><mo>≡</mo><mn>0</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>b</mi><mo>−</mo><mi>c</mi><mo>≡</mo><mn>0</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math><mrow><mi>k</mi></mrow></math>",
+        "<math><mrow><mi>l</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mo>−</mo><mi>b</mi><mo>=</mo><mi>k</mi><mo>·</mo><mi>n</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>b</mi><mo>−</mo><mi>c</mi><mo>=</mo><mi>l</mi><mo>·</mo><mi>n</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mo>=</mo><mi>b</mi><mo>+</mo><mi>k</mi><mo>·</mo><mi>n</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>c</mi><mo>=</mo><mi>b</mi><mo>−</mo><mi>l</mi><mo>·</mo><mi>n</mi></mrow></math>",
+        "<math data-led=\"16\" display=\"block\"><mrow><mi>a</mi><mo>−</mo><mi>c</mi><mo>=</mo><mo>(</mo><mi>b</mi><mo>+</mo><mi>k</mi><mo>·</mo><mi>n</mi><mo>)</mo><mo>−</mo><mo>(</mo><mi>b</mi><mo>−</mo><mi>l</mi><mo>·</mo><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mo>−</mo><mi>c</mi><mo>=</mo><mi>k</mi><mo>·</mo><mi>n</mi><mo>+</mo><mi>l</mi><mo>·</mo><mi>n</mi></mrow></math>",
+        "<math data-led=\"18\" display=\"block\"><mrow><mi>a</mi><mo>−</mo><mi>c</mi><mo>=</mo><mi>n</mi><mo>(</mo><mi>k</mi><mo>+</mo><mi>l</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>k</mi><mo>+</mo><mi>l</mi></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>∣</mo><mo>(</mo><mi>a</mi><mo>−</mo><mi>c</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>≡</mo><mi>c</mi><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-kongruens-exempel-6",
+      "course": "Ma5",
+      "title": "Exempel 6 · Veckodagen efter 114 dagar",
+      "keywords": [
+        "kongruens",
+        "exempel",
+        "veckodagen",
+        "efter",
+        "dagar"
+      ],
+      "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+      "blob": "c91b8e314058347b1362ad1fe18b7c1a74c4ed17",
+      "anchor": "exempel-6",
+      "location": "exempel-6",
+      "body": "En veckocykel har period 7; resten anger hur långt fram du flyttar. Måndag är utgångspunkten. Först i morgon har en dag gått. Tillbaka till måndag. Bara de återstående dagarna flyttar dig i figuren. Två steg från måndag. Vilken dag blir det om du i stället börjar på fredag? 114=16·7+2, så 114≡2 (mod 7). Rest 0 är måndag; rest 1 tisdag och rest 2 onsdag. Svaret är onsdag.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/kongruens-och-modulorakning/#exempel-6",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math><mrow><mn>16</mn><mo>·</mo><mn>7</mn><mo>=</mo><mn>112</mn></mrow></math>",
+        "<math><mrow><mn>112</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>113</mn></mrow></math>",
+        "<math><mrow><mn>113</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>114</mn></mrow></math>",
+        "<math data-led=\"0\" display=\"block\"><mrow><mn>114</mn><mo>=</mo><mn>7</mn><mo>·</mo><mn>16</mn><mo>+</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>114</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>7</mn><mo>)</mo><mo>=</mo><mn>2</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-kongruens-exempel-7",
+      "course": "Ma5",
+      "title": "Exempel 7 · Klockan om 1 000 timmar",
+      "keywords": [
+        "kongruens",
+        "exempel",
+        "klockan",
+        "timmar"
+      ],
+      "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+      "blob": "c91b8e314058347b1362ad1fe18b7c1a74c4ed17",
+      "anchor": "exempel-7",
+      "location": "exempel-7",
+      "body": "När du börjar på klockan 1 leder varje helt varv tillbaka till 1. Börja på ett. Hela varv tar dig tillbaka till samma timme. Ta bort hela tolvtal. Gå sedan ett steg per återstående timme från ettan. Fyra anger förflyttningen. Räkna fyra steg med tvåan som första steg. Hur många hela varv om 12 timmar får du? 1 000=12·83+4. Efter 83 varv står visaren åter på 1. Gå fyra timmar framåt från 1. Klockan visar 5.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/kongruens-och-modulorakning/#exempel-7",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math><mrow><mn>83</mn><mo>·</mo><mn>12</mn><mo>=</mo><mn>996</mn></mrow></math>",
+        "<math><mrow><mn>1000</mn><mo>−</mo><mn>996</mn><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mn>1</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>1 000</mn><mo>=</mo><mn>12</mn><mo>·</mo><mn>83</mn><mo>+</mo><mn>4</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>1 000</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>12</mn><mo>)</mo><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>1</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>5</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-kongruens-eget-arbete",
+      "course": "Ma5",
+      "title": "Eget arbete i NOKflex",
+      "keywords": [
+        "kongruens",
+        "eget",
+        "arbete",
+        "nokflex"
+      ],
+      "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+      "blob": "c91b8e314058347b1362ad1fe18b7c1a74c4ed17",
+      "anchor": "eget-arbete",
+      "location": "eget-arbete",
+      "body": "NOKflex 2128–2150: skriv representant, räknelag och minsta rest. Ange modulen, välj enklare representanter och säg vilken lag som tillåter bytet. Ta differensen och pröva delbarheten. Markera cykelns startläge innan du går framåt.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/kongruens-och-modulorakning/#eget-arbete",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar."
+    },
+    {
+      "id": "ma5-v68-talsystem-start",
+      "course": "Ma5",
+      "title": "Talsystem med olika baser",
+      "keywords": [
+        "talsystem",
+        "talsystem",
+        "olika",
+        "baser"
+      ],
+      "path": "ma5/kapitel-2/talsystem-med-olika-baser/index.html",
+      "blob": "d845a785f8b45f23510bdbcd78c31629a6c347d7",
+      "anchor": "start",
+      "location": "start",
+      "body": "Positionsvärdet beror på platsen, inte bara på siffran. Börja med entalen och flytta en plats i taget åt vänster. Ett ental. Här står den två steg längre åt vänster. Värdet har multiplicerats med tio två gånger. Från höger är 7 ental, 5 tiotal och 1 hundratal. Siffran 1 står på 10²-platsen. Dess bidrag är 1·100=100.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/talsystem-med-olika-baser/#start",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar."
+    },
+    {
+      "id": "ma5-v68-talsystem-exempel-1",
+      "course": "Ma5",
+      "title": "Exempel 1 · Skriv 6 157 i utvecklad form",
+      "keywords": [
+        "talsystem",
+        "exempel",
+        "skriv",
+        "utvecklad",
+        "form"
+      ],
+      "path": "ma5/kapitel-2/talsystem-med-olika-baser/index.html",
+      "blob": "d845a785f8b45f23510bdbcd78c31629a6c347d7",
+      "anchor": "exempel-1",
+      "location": "exempel-1",
+      "body": "Multiplicera varje siffra med sitt platsvärde. Entalens exponent är noll. Två förflyttningar åt vänster ger hundratal. Den ger en grupp om hundra. Hitta nu femmans bidrag på egen hand. Läs platsvärdena från höger: 1, 10, 100, 1 000. Matcha siffrorna 7, 5, 1, 6 med platserna. 6 157=6·10³+1·10²+5·10+7.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/talsystem-med-olika-baser/#exempel-1",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math data-led=\"0\"><mrow><msup><mn>10</mn><mn>0</mn></msup><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msup><mn>10</mn><mn>1</mn></msup><mo>=</mo><mn>10</mn></mrow></math>",
+        "<math><mrow><msup><mn>10</mn><mn>2</mn></msup><mo>=</mo><mn>100</mn></mrow></math>",
+        "<math><mrow><msup><mn>10</mn><mn>3</mn></msup><mo>=</mo><mn>1 000</mn></mrow></math>",
+        "<math><mrow><msup><mn>10</mn><mn>3</mn></msup></mrow></math>",
+        "<math data-led=\"5\"><mrow><msup><mn>10</mn><mn>2</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>10</mn><mn>1</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>10</mn><mn>0</mn></msup></mrow></math>",
+        "<math data-led=\"8\" display=\"block\"><mrow><mn>6 157</mn><mo>=</mo><mn>6</mn><mo>·</mo><msup><mn>10</mn><mn>3</mn></msup><mo>+</mo><mn>1</mn><mo>·</mo><msup><mn>10</mn><mn>2</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>+</mo><mn>5</mn><mo>·</mo><msup><mn>10</mn><mn>1</mn></msup><mo>+</mo><mn>7</mn><mo>·</mo><msup><mn>10</mn><mn>0</mn></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-talsystem-baser",
+      "course": "Ma5",
+      "title": "Vilka siffror hör till basen?",
+      "keywords": [
+        "talsystem",
+        "vilka",
+        "siffror",
+        "till",
+        "basen"
+      ],
+      "path": "ma5/kapitel-2/talsystem-med-olika-baser/index.html",
+      "blob": "d845a785f8b45f23510bdbcd78c31629a6c347d7",
+      "anchor": "baser",
+      "location": "baser",
+      "body": "Bas b använder siffrorna 0 till b−1. Sju. Åtta enheter bildar en ny grupp på nästa plats. Den står på tvåtalsplatsen. Kontrollera indexet innan du läser talet. Bas 16 använder 0–9 och A–F. B står för 11 och C för 12. C är tillåten och har värdet 12.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/talsystem-med-olika-baser/#baser",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math data-led=\"0\" display=\"block\"><mrow><msub><mn>2</mn><mtext>tio</mtext></msub><mo>=</mo><mn>1</mn><mo>·</mo><msup><mn>2</mn><mn>1</mn></msup><mo>+</mo><mn>0</mn><mo>·</mo><msup><mn>2</mn><mn>0</mn></msup><mo>=</mo><msub><mn>10</mn><mtext>två</mtext></msub></mrow></math>",
+        "<math display=\"block\"><mrow><mn>0</mn><mo>≤</mo><mi>s</mi><mo>&lt;</mo><mi>b</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-talsystem-exempel-2",
+      "course": "Ma5",
+      "title": "Exempel 2 · Skriv tal från tre baser i utvecklad form",
+      "keywords": [
+        "talsystem",
+        "exempel",
+        "skriv",
+        "från",
+        "baser",
+        "utvecklad",
+        "form"
+      ],
+      "path": "ma5/kapitel-2/talsystem-med-olika-baser/index.html",
+      "blob": "d845a785f8b45f23510bdbcd78c31629a6c347d7",
+      "anchor": "exempel-2",
+      "location": "exempel-2",
+      "body": "Börja från höger och använd potenser av respektive bas. Mellan de två ettorna måste både fyrtalsplatsen och tvåtalsplatsen finnas kvar. Åtta. Räkna från höger med exponenterna noll, ett och två. Tre. Bokstaven står för en enda siffra med värdet elva. 1001₂=1·2³+0·2²+0·2+1. 457₈=4·8²+5·8+7. B38₁₆=11·16²+3·16+8.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/talsystem-med-olika-baser/#exempel-2",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math data-led=\"0\"><mrow><msub><mn>1001</mn><mtext>två</mtext></msub></mrow></math>",
+        "<math data-led=\"1\"><mrow><msub><mn>457</mn><mtext>åtta</mtext></msub></mrow></math>",
+        "<math data-led=\"2\"><mrow><msub><mn>B38</mn><mtext>sexton</mtext></msub></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mn>1001</mn><mtext>två</mtext></msub><mo>=</mo><mn>1</mn><mo>·</mo><msup><mn>2</mn><mn>3</mn></msup><mo>+</mo><mn>0</mn><mo>·</mo><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><mn>0</mn><mo>·</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>·</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mn>457</mn><mtext>åtta</mtext></msub><mo>=</mo><mn>4</mn><mo>·</mo><msup><mn>8</mn><mn>2</mn></msup><mo>+</mo><mn>5</mn><mo>·</mo><mn>8</mn><mo>+</mo><mn>7</mn><mo>·</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mn>B38</mn><mtext>sexton</mtext></msub><mo>=</mo><mn>11</mn><mo>·</mo><msup><mn>16</mn><mn>2</mn></msup><mo>+</mo><mn>3</mn><mo>·</mo><mn>16</mn><mo>+</mo><mn>8</mn><mo>·</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-talsystem-exempel-3",
+      "course": "Ma5",
+      "title": "Exempel 3 · Byt till bas tio",
+      "keywords": [
+        "talsystem",
+        "exempel",
+        "till"
+      ],
+      "path": "ma5/kapitel-2/talsystem-med-olika-baser/index.html",
+      "blob": "d845a785f8b45f23510bdbcd78c31629a6c347d7",
+      "anchor": "exempel-3",
+      "location": "exempel-3",
+      "body": "Varje siffra bidrar med siffra gånger platsvärde. Börja med exponent noll till höger. Tre steg åt vänster ger exponent tre. Den står för tolv grupper med sexton i varje. Multiplicera tolv med sexton. Addera sedan bidragen från de övriga platserna. 6504₈=6·8³+5·8²+0·8+4=3396. C=12 i bas 16. 4C3₁₆=4·16²+12·16+3=1219.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/talsystem-med-olika-baser/#exempel-3",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math data-led=\"0\"><mrow><msub><mn>6504</mn><mtext>åtta</mtext></msub></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mn>6504</mn><mtext>åtta</mtext></msub><mo>=</mo><mn>6</mn><mo>·</mo><msup><mn>8</mn><mn>3</mn></msup><mo>+</mo><mn>5</mn><mo>·</mo><msup><mn>8</mn><mn>2</mn></msup><mo>+</mo><mn>0</mn><mo>·</mo><mn>8</mn><mo>+</mo><mn>4</mn><mo>·</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>3 072</mn><mo>+</mo><mn>320</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>4</mn><mo>=</mo><msub><mn>3396</mn><mtext>tio</mtext></msub></mrow></math>",
+        "<math data-led=\"3\"><mrow><msub><mn>4C3</mn><mtext>sexton</mtext></msub></mrow></math>",
+        "<math data-led=\"4\" display=\"block\"><mrow><msub><mn>4C3</mn><mtext>sexton</mtext></msub><mo>=</mo><mn>4</mn><mo>·</mo><msup><mn>16</mn><mn>2</mn></msup><mo>+</mo><mn>12</mn><mo>·</mo><mn>16</mn><mo>+</mo><mn>3</mn><mo>·</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>1 024</mn><mo>+</mo><mn>192</mn><mo>+</mo><mn>3</mn><mo>=</mo><msub><mn>1219</mn><mtext>tio</mtext></msub></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-talsystem-exempel-4a",
+      "course": "Ma5",
+      "title": "Exempel 4 a · Skriv 769 med bas åtta",
+      "keywords": [
+        "talsystem",
+        "exempel",
+        "skriv",
+        "åtta"
+      ],
+      "path": "ma5/kapitel-2/talsystem-med-olika-baser/index.html",
+      "blob": "d845a785f8b45f23510bdbcd78c31629a6c347d7",
+      "anchor": "exempel-4a",
+      "location": "exempel-4a",
+      "body": "Välj största användbara åttapotens och dra av så många som ryms. Öka exponenten tills nästa potens blir för stor. Gå tillbaka en plats. Dra bort femhundratolv. Pröva hur många grupper om sextiofyra som ryms i resten. En enda enhet återstår. Den räcker inte till en åtta. Om nollan stryks flyttas siffrorna före nollan en plats åt höger. Entalet står kvar. 8³=512 ryms en gång; 769−512=257. 8²=64 ryms fyra gånger; resten är 1. Noll åttor ryms, ett ental återstår. 769=1·8³+4·8²+0·8+1=1401₈.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/talsystem-med-olika-baser/#exempel-4a",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math><mrow><mn>769</mn><mo>−</mo><mn>1</mn><mo>·</mo><mn>512</mn><mo>=</mo><mn>257</mn></mrow></math>",
+        "<math><mrow><mn>257</mn><mo>−</mo><mn>4</mn><mo>·</mo><mn>64</mn><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mn>1</mn><mo>−</mo><mn>0</mn><mo>·</mo><mn>8</mn><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mo>·</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>8</mn><mn>0</mn></msup><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>8</mn><mn>1</mn></msup><mo>=</mo><mn>8</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>8</mn><mn>2</mn></msup><mo>=</mo><mn>64</mn></mrow></math>",
+        "<math data-led=\"3\" display=\"block\"><mrow><msup><mn>8</mn><mn>3</mn></msup><mo>=</mo><mn>512</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>8</mn><mn>4</mn></msup><mo>=</mo><mn>4 096</mn><mo>&gt;</mo><mn>769</mn></mrow></math>",
+        "<math><mrow><msup><mn>8</mn><mn>3</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>8</mn><mn>2</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>8</mn><mn>1</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>8</mn><mn>0</mn></msup></mrow></math>",
+        "<math><mrow><mn>769</mn><mo>−</mo><mn>512</mn><mo>=</mo><mn>257</mn></mrow></math>",
+        "<math><mrow><mn>257</mn><mo>−</mo><mn>4</mn><mo>·</mo><mn>64</mn><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msup><mn>8</mn><mn>3</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>8</mn><mn>2</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>8</mn><mn>1</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>8</mn><mn>0</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mn>769</mn><mtext>tio</mtext></msub><mo>=</mo><mn>1</mn><mo>·</mo><msup><mn>8</mn><mn>3</mn></msup><mo>+</mo><mn>4</mn><mo>·</mo><msup><mn>8</mn><mn>2</mn></msup><mo>+</mo><mn>0</mn><mo>·</mo><mn>8</mn><mo>+</mo><mn>1</mn><mo>·</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><msub><mn>1401</mn><mtext>åtta</mtext></msub></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-talsystem-exempel-4b",
+      "course": "Ma5",
+      "title": "Exempel 4 b · Skriv 769 med bas sexton",
+      "keywords": [
+        "talsystem",
+        "exempel",
+        "skriv",
+        "sexton"
+      ],
+      "path": "ma5/kapitel-2/talsystem-med-olika-baser/index.html",
+      "blob": "d845a785f8b45f23510bdbcd78c31629a6c347d7",
+      "anchor": "exempel-4b",
+      "location": "exempel-4b",
+      "body": "Välj största användbara sextonpotens och fyll tomma platser med nollor. Behåll talets värde men använd nu potenser av sexton som platsvärden. Tre grupper ger sjuhundrasextioåtta. En enhet återstår. Trean skulle då stå på sextontalsplatsen. Kontrollera båda talen i utvecklad form. 16²=256 ryms tre gånger; 769−768=1. Ingen 16:a ryms, så sextonplatsen blir 0. 769=3·16²+0·16+1=301₁₆.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/talsystem-med-olika-baser/#exempel-4b",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar.",
+      "workedMath": [
+        "<math><mrow><mn>769</mn><mo>−</mo><mn>3</mn><mo>·</mo><mn>256</mn><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mn>1</mn><mo>−</mo><mn>0</mn><mo>·</mo><mn>16</mn><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mo>·</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>16</mn><mn>0</mn></msup><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>16</mn><mn>1</mn></msup><mo>=</mo><mn>16</mn></mrow></math>",
+        "<math data-led=\"2\" display=\"block\"><mrow><msup><mn>16</mn><mn>2</mn></msup><mo>=</mo><mn>256</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>16</mn><mn>3</mn></msup><mo>=</mo><mn>4 096</mn><mo>&gt;</mo><mn>769</mn></mrow></math>",
+        "<math><mrow><msup><mn>16</mn><mn>2</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>16</mn><mn>1</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>16</mn><mn>0</mn></msup></mrow></math>",
+        "<math><mrow><mn>3</mn><mo>·</mo><mn>256</mn><mo>=</mo><mn>768</mn></mrow></math>",
+        "<math><mrow><mn>4</mn><mo>·</mo><mn>256</mn><mo>=</mo><mn>1 024</mn></mrow></math>",
+        "<math><mrow><msup><mn>16</mn><mn>2</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>16</mn><mn>1</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>16</mn><mn>0</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mn>769</mn><mtext>tio</mtext></msub><mo>=</mo><mn>3</mn><mo>·</mo><msup><mn>16</mn><mn>2</mn></msup><mo>+</mo><mn>0</mn><mo>·</mo><mn>16</mn><mo>+</mo><mn>1</mn><mo>·</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><msub><mn>301</mn><mtext>sexton</mtext></msub></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-v68-talsystem-eget-arbete",
+      "course": "Ma5",
+      "title": "Eget arbete i NOKflex",
+      "keywords": [
+        "talsystem",
+        "eget",
+        "arbete",
+        "nokflex"
+      ],
+      "path": "ma5/kapitel-2/talsystem-med-olika-baser/index.html",
+      "blob": "d845a785f8b45f23510bdbcd78c31629a6c347d7",
+      "anchor": "eget-arbete",
+      "location": "eget-arbete",
+      "body": "NOKflex 2153–2166: visa platsvärden och eventuella nollor. Kontrollera indexet. Motivera ditt första platsvärde innan du räknar vidare. Till bas tio summerar du bidragen från platserna. Hitta största användbara potensen först. Fortsätt nedåt utan att hoppa över en plats.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-2/talsystem-med-olika-baser/#eget-arbete",
+      "review": "Ma5 vecka 6–8, lärarbeslut om AI återstår",
+      "scope": "Undervisningsstöd från lektionsbild och granskade ledtrådar."
     }
   ],
   "coverage": {

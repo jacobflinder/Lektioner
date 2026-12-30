@@ -25,11 +25,11 @@
     </nav>
 <section class="slide" id="start" aria-labelledby="start-title">
   <h1 id="start-title" tabindex="-1">Gemensamma och icke gemensamma faktorer</h1>
-  <div data-start-question><p class="task">Primtalsfaktorisera 12 och 18. Vilka primfaktorer kan du para ihop en och en?</p>
+  <div data-start-question><p class="task">Primtalsfaktorisera 12 och 18. Vilka primfaktorer kan du para ihop <span data-spot="par">en och en</span>?</p>
   <details class="answer" data-start-recall>
   <summary>Visa återkoppling</summary>
   <div class="answer-body">
-  <p><math><mrow><mn>12</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn></mrow></math>, <math><mrow><mn>18</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>3</mn></mrow></math>. En tvåa och en trea kan paras ihop.</p>
+  <p><math><mrow><mn>12</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn></mrow></math>, <math data-led="1"><mrow><mn>18</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>3</mn></mrow></math>. En tvåa och en trea kan paras ihop.</p>
   </div>
   </details></div>
   <h2>Efter lektionen ska du kunna</h2>
@@ -47,7 +47,7 @@
   <details class="answer">
   <summary>Visa lösningen</summary>
   <div class="answer-body">
-  <div class="tal-math"><math display="block"><mrow><mi>MGM</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>)</mo><mo>=</mo><mn>6</mn></mrow></math><math display="block"><mrow><mi>MGM</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>)</mo><mo>=</mo><mn>4</mn></mrow></math>
+  <div class="tal-math"><math data-led="0" display="block"><mrow><mi>MGM</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>)</mo><mo>=</mo><mn>6</mn></mrow></math><math data-led="1" display="block"><mrow><mi>MGM</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>)</mo><mo>=</mo><mn>4</mn></mrow></math>
   </div>
   <p>2 och 3 saknar gemensam primfaktor. För 2 och 4 räcker 4, eftersom det redan är en multipel av 2.</p>
   </div>
@@ -57,6 +57,22 @@
 <section class="slide" id="exempel-1" aria-labelledby="exempel-1-title">
   <h1 id="exempel-1-title" tabindex="-1">Exempel 1 · Största gemensamma delare</h1>
   <p class="task">Vilken är den största gemensamma delaren till 48 och 60? Faktorisera båda talen och para ihop likadana primfaktorer.</p>
+  <div data-tal-walk data-finish="Undersök själv 12 och 18. Vilka faktorer saknar partner?">
+    <button type="button" aria-controls="walk-exempel-1" aria-expanded="false" hidden>Para en faktor i taget</button>
+    <div id="walk-exempel-1" class="tal-walk-body" data-focus-reveal hidden>
+      <table class="numbers"><caption>Primfaktorer · ett par per gemensam kolumn</caption><tbody><tr><th scope="row">48</th><td data-tal-index="9">2</td><td data-tal-index="9">2</td><td data-tal-index="1">2</td><td data-tal-index="2">2</td><td data-tal-index="3">3</td><td>–</td></tr><tr><th scope="row">60</th><td>–</td><td>–</td><td data-tal-index="1">2</td><td data-tal-index="2">2</td><td data-tal-index="3">3</td><td data-tal-index="9">5</td></tr></tbody></table>
+      <div aria-live="polite" aria-relevant="additions text">
+        <div hidden data-focus-reveal data-tal-line="Vilken tvåa i första raden kan du para med den första tvåan i den andra raden?"><math><mrow><mn>2</mn></mrow></math><span>Ett par ger en faktor i produkten.</span></div>
+        <div hidden data-focus-reveal data-tal-line="Hur många tvåor till kan du para ihop?"><math><mrow><mn>2</mn><mo>·</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow></math><span>Nu är båda tvåorna från 60 använda.</span></div>
+        <div hidden data-focus-reveal data-tal-line="Vilken annan faktor kan du para ihop?"><math><mrow><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>=</mo><mn>12</mn></mrow></math><span>De tre paren ger den största gemensamma delaren.</span></div>
+        <p data-tal-prompt></p>
+      </div>
+      <div class="step-controls">
+        <button type="button" data-tal-next>Visa steg 1</button>
+        <button type="button" data-tal-reset>Starta om</button>
+      </div>
+    </div>
+  </div>
   <details class="answer">
   <summary>Visa lösningen</summary>
   <div class="answer-body">
@@ -86,7 +102,7 @@
   </div>
   </div>
   </div>
-  <div class="tal-math"><math display="block"><mrow><mi>SGF</mi><mo>(</mo><mn>48</mn><mo>,</mo><mn>60</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>=</mo><mn>12</mn></mrow></math><math display="block"><mrow><mi>SGD</mi><mo>(</mo><mn>48</mn><mo>,</mo><mn>60</mn><mo>)</mo><mo>=</mo><mn>12</mn></mrow></math>
+  <div class="tal-math"><math data-led="6" display="block"><mrow><mi>SGF</mi><mo>(</mo><mn>48</mn><mo>,</mo><mn>60</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>=</mo><mn>12</mn></mrow></math><math display="block"><mrow><mi>SGD</mi><mo>(</mo><mn>48</mn><mo>,</mo><mn>60</mn><mo>)</mo><mo>=</mo><mn>12</mn></mrow></math>
   </div>
   <p>Ta med båda tvåorna och trean som kan paras ihop. De återstående faktorerna saknar en partner i det andra talet.</p>
   </div>
@@ -101,7 +117,7 @@
   <details class="answer">
   <summary>Visa lösningen</summary>
   <div class="answer-body">
-  <div class="tal-math"><math display="block"><mrow><mn>15</mn><mo>=</mo><mn>3</mn><mo>·</mo><mn>5</mn></mrow></math><math display="block"><mrow><mn>14</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>7</mn></mrow></math><math display="block"><mrow><mi>SGD</mi><mo>(</mo><mn>15</mn><mo>,</mo><mn>14</mn><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math>
+  <div class="tal-math"><math data-led="3" display="block"><mrow><mn>15</mn><mo>=</mo><mn>3</mn><mo>·</mo><mn>5</mn></mrow></math><math data-led="4" display="block"><mrow><mn>14</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>7</mn></mrow></math><math display="block"><mrow><mi>SGD</mi><mo>(</mo><mn>15</mn><mo>,</mo><mn>14</mn><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math>
   </div>
   <p>Varken 15 eller 14 är primtal. De är relativt prima eftersom de saknar gemensamma primfaktorer.</p>
   </div>
@@ -109,8 +125,25 @@
 </section>
 <section class="slide" id="exempel-2" aria-labelledby="exempel-2-title">
   <h1 id="exempel-2-title" tabindex="-1">Exempel 2 · Minsta gemensamma multipel</h1>
-  <p>96 är en multipel av 48, eftersom <math><mrow><mn>96</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>48</mn></mrow></math>.</p>
+  <p>96 är en multipel av 48, eftersom <math data-led="0"><mrow><mn>96</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>48</mn></mrow></math>.</p>
   <p class="task">Hitta den minsta positiva multipeln av både 48 och 60. Använd primfaktorerna från Exempel 1.</p>
+  <div data-tal-walk data-finish="Undersök själv 12 och 18. Vilka faktorer saknar partner? Hur påverkar de multipeln?">
+    <button type="button" aria-controls="walk-exempel-2" aria-expanded="false" hidden>Bygg multipeln från paren</button>
+    <div id="walk-exempel-2" class="tal-walk-body" data-focus-reveal hidden>
+      <table class="numbers"><caption>Primfaktorer · ett par per gemensam kolumn</caption><tbody><tr><th scope="row">48</th><td data-tal-index="4">2</td><td data-tal-index="4">2</td><td data-tal-index="1">2</td><td data-tal-index="2">2</td><td data-tal-index="3">3</td><td>–</td></tr><tr><th scope="row">60</th><td>–</td><td>–</td><td data-tal-index="1">2</td><td data-tal-index="2">2</td><td data-tal-index="3">3</td><td data-tal-index="4">5</td></tr></tbody></table>
+      <div aria-live="polite" aria-relevant="additions text">
+        <div hidden data-focus-reveal data-tal-line="Vilken tvåa i första raden kan du para med den första tvåan i den andra raden?"><math><mrow><mn>2</mn></mrow></math><span>Ett par ger en faktor i produkten.</span></div>
+        <div hidden data-focus-reveal data-tal-line="Hur många tvåor till kan du para ihop?"><math><mrow><mn>2</mn><mo>·</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow></math><span>Nu är båda tvåorna från 60 använda.</span></div>
+        <div hidden data-focus-reveal data-tal-line="Vilken annan faktor kan du para ihop?"><math><mrow><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>=</mo><mn>12</mn></mrow></math><span>De tre paren ger den största gemensamma delaren.</span></div>
+        <div hidden data-focus-reveal data-tal-line="Vilka faktorer behövs utöver paren för att få en multipel av båda talen?"><math><mrow><mn>12</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn><mo>=</mo><mn>240</mn></mrow></math><span>Ta med två tvåor från 48 och femman från 60.</span></div>
+        <p data-tal-prompt></p>
+      </div>
+      <div class="step-controls">
+        <button type="button" data-tal-next>Visa steg 1</button>
+        <button type="button" data-tal-reset>Starta om</button>
+      </div>
+    </div>
+  </div>
   <details class="answer">
   <summary>Visa lösningen</summary>
   <div class="answer-body">
@@ -131,7 +164,7 @@
   </div>
   <div class="work">
   <p>En multipel av 48 måste innehålla fyra tvåor och en trea. En multipel av 60 måste innehålla två tvåor, en trea och en femma. Alla omatchade faktorer tas med. Varje matchat par räknas en gång.</p>
-  <div class="tal-math"><math display="block"><mrow><mi>MGM</mi><mo>(</mo><mn>48</mn><mo>,</mo><mn>60</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>5</mn></mrow></math><math display="block"><mrow><mi>MGM</mi><mo>(</mo><mn>48</mn><mo>,</mo><mn>60</mn><mo>)</mo><mo>=</mo><mn>240</mn></mrow></math>
+  <div class="tal-math"><math data-led="1" display="block"><mrow><mi>MGM</mi><mo>(</mo><mn>48</mn><mo>,</mo><mn>60</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>5</mn></mrow></math><math display="block"><mrow><mi>MGM</mi><mo>(</mo><mn>48</mn><mo>,</mo><mn>60</mn><mo>)</mo><mo>=</mo><mn>240</mn></mrow></math>
   </div>
   <p>120 är en multipel av 60 men räcker inte för 48 eftersom faktoriseringen bara innehåller tre tvåor.</p>
   </div>
@@ -141,9 +174,9 @@
 </section>
 <section class="slide" id="exempel-3" aria-labelledby="exempel-3-title">
   <h1 id="exempel-3-title" tabindex="-1">Exempel 3 · Käpphästträning</h1>
-  <p>Jacob, Martin och Jonas startar samtidigt i arbetsrum 2031. Varje varv går till Salt och Peppar och tillbaka. Martin skrittar på <math data-del20-notation="" aria-label="90 s" display="inline"><mrow><mn>90</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math>, Jacob travar på <math data-del20-notation="" aria-label="80 s" display="inline"><mrow><mn>80</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math> och Jonas galopperar på <math data-del20-notation="" aria-label="60 s" display="inline"><mrow><mn>60</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math>. De slutar när alla tre möts vid 2031 igen. Då bjuder Martin på espresso.</p>
+  <p>Jacob, Martin och Jonas startar samtidigt i arbetsrum 2031. Varje varv går till Salt och Peppar och tillbaka. Martin skrittar på <math data-del20-notation="" aria-label="90 s" display="inline"><mrow><mn>90</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math>, Jacob travar på <math data-del20-notation="" aria-label="80 s" display="inline"><mrow><mn>80</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math> och Jonas galopperar på <math data-del20-notation="" aria-label="60 s" display="inline"><mrow><mn>60</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math>. De slutar när alla tre möts <span data-spot="plats">vid 2031 igen</span>. Då bjuder Martin på espresso.</p>
   <ul class="periods">
-  <li>Martin · <math data-del20-notation="" aria-label="90 s" display="inline"><mrow><mn>90</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math> per varv</li>
+  <li>Martin · <math data-led="3" data-del20-notation="" aria-label="90 s" display="inline"><mrow><mn>90</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math> per varv</li>
   <li>Jacob · <math data-del20-notation="" aria-label="80 s" display="inline"><mrow><mn>80</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math> per varv</li>
   <li>Jonas · <math data-del20-notation="" aria-label="60 s" display="inline"><mrow><mn>60</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math> per varv</li>
   </ul>
@@ -152,10 +185,10 @@
   <summary>Visa lösningen</summary>
   <div class="answer-body">
   <p>Tiden måste vara en multipel av var och en av de tre varvtiderna. Eftersom vi söker första mötet efter start behövs den minsta positiva gemensamma multipeln.</p>
-  <div class="tal-math"><math display="block"><mrow><mn>90</mn><mo>=</mo><mn>9</mn><mo>·</mo><mn>10</mn><mo>=</mo><mn>3</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn></mrow></math><math display="block"><mrow><mn>80</mn><mo>=</mo><mn>8</mn><mo>·</mo><mn>10</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn></mrow></math><math display="block"><mrow><mn>60</mn><mo>=</mo><mn>6</mn><mo>·</mo><mn>10</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn></mrow></math>
+  <div class="tal-math"><math display="block"><mrow><mn>90</mn><mo>=</mo><mn>9</mn><mo>·</mo><mn>10</mn><mo>=</mo><mn>3</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn></mrow></math><math data-led="7" display="block"><mrow><mn>80</mn><mo>=</mo><mn>8</mn><mo>·</mo><mn>10</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn></mrow></math><math display="block"><mrow><mn>60</mn><mo>=</mo><mn>6</mn><mo>·</mo><mn>10</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn></mrow></math>
   </div>
   <p>Vi behöver fyra tvåor för 80, två treor för 90 och en femma. Det räcker också för 60.</p>
-  <div class="tal-math"><math display="block"><mrow><mn>3</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn><mo>=</mo><mn>720</mn></mrow></math><math display="block"><mrow><mi>MGM</mi><mo>(</mo><mn>60</mn><mo>,</mo><mn>80</mn><mo>,</mo><mn>90</mn><mo>)</mo><mo>=</mo><mn>720</mn></mrow></math>
+  <div class="tal-math"><math data-led="9" display="block"><mrow><mn>3</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn><mo>=</mo><mn>720</mn></mrow></math><math display="block"><mrow><mi>MGM</mi><mo>(</mo><mn>60</mn><mo>,</mo><mn>80</mn><mo>,</mo><mn>90</mn><mo>)</mo><mo>=</mo><mn>720</mn></mrow></math>
   </div>
   <p>Första mötet sker efter <strong><math data-del20-notation="" aria-label="720 s = 12 minuter" display="inline"><mrow><mn>720</mn><mspace width=".2em"/><mi mathvariant="normal">s</mi><mo>=</mo><mn>12</mn><mspace width=".2em"/><mtext>minuter</mtext></mrow></math></strong>.</p>
   </div>
@@ -242,11 +275,141 @@
   <ol>
   <li>60 har bara två tvåor, så de andra två tvåorna i 48 får ingen partner.</li>
   <li>Fyra tvåor, en trea och en femma. Produkten är 240.</li>
-  <li>Tiden måste vara en multipel av varje varvtid. Att addera varven säkerställer inte att någon kommit tillbaka.</li>
+  <li>Tiden måste vara en multipel av varje varvtid. Att addera varven säkerställer inte att någon kommit tillbaka. Pröva om 230 är en multipel av var och en av de tre varvtiderna.</li>
   </ol>
   </div>
   </details>
 </section>
   </main>
-<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-source-help></script></body>
+<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-source-help></script>
+<script type="application/json" data-jafla-guide>
+{
+  "start": [
+    [
+      "[data-spot=\"par\"]",
+      "Vad ska vara lika i ett par?",
+      "Skriv en rad med primfaktorer för varje tal. Varje par behöver en likadan faktor från varje rad."
+    ],
+    [
+      "[data-led=\"1\"]",
+      "Vilka faktorer saknar partner?",
+      "När du använt en tvåa och en trea från varje rad återstår olika faktorer."
+    ]
+  ],
+  "begrepp": [
+    [
+      ".task",
+      "Måste du alltid multiplicera de båda talen?",
+      "Skriv de första positiva multiplarna av varje tal. Leta efter första träffen i båda listorna."
+    ],
+    [
+      "[data-led=\"0\"]",
+      "Varför räcker produkten här?",
+      "Två och tre har inga gemensamma primfaktorer."
+    ],
+    [
+      "[data-led=\"1\"]",
+      "Varför blir produkten för stor här?",
+      "Fyra innehåller redan en tvåa. Den ska inte räknas en gång till."
+    ]
+  ],
+  "exempel-1": [
+    [
+      ".task",
+      "Hur många tvåor hittar du i varje tal?",
+      "Skriv alla exemplar var för sig. Ge varje tvåa högst en partner."
+    ],
+    [
+      ".factor-table tbody tr:first-child td:nth-child(4)",
+      "Var finns den första partnern?",
+      "Läs rakt ned i samma kolumn. De två rutorna ger ett exemplar i den gemensamma delaren."
+    ],
+    [
+      ".factor-table tbody tr:last-child td:nth-child(5)",
+      "Går det att bilda ännu ett par av tvåor efter detta?",
+      "Nu är båda tvåorna i den nedre raden upptagna. Gå vidare till treorna."
+    ],
+    [
+      "[data-led=\"6\"]",
+      "Varför bara tre faktorer?",
+      "Varje par bidrar en gång. Övriga faktorer saknar partner."
+    ]
+  ],
+  "relativt-prima": [
+    [
+      ".task",
+      "Vad behöver du undersöka för att avgöra om två tal är relativt prima?",
+      "Dela upp varje tal i primfaktorer. Leta sedan efter en gemensam faktor större än ett."
+    ],
+    [
+      "[data-led=\"3\"]",
+      "Vilka primfaktorer har femton?",
+      "Leta efter just dessa faktorer i den andra raden."
+    ],
+    [
+      "[data-led=\"4\"]",
+      "Finns någon gemensam primfaktor?",
+      "Inga faktorer kan paras ihop. Talen är relativt prima trots att båda är sammansatta. Hitta ett eget par med samma egenskap."
+    ]
+  ],
+  "exempel-2": [
+    [
+      "[data-led=\"0\"]",
+      "Är det här också en multipel av sextio?",
+      "Nittiosex ligger mellan sextio och hundratjugo. Vi behöver en multipel av båda talen."
+    ],
+    [
+      ".factor-table tbody tr:first-child td:nth-child(2)",
+      "Kan den här tvåan utelämnas?",
+      "Nej, för att vara delbar med fyrtioåtta behöver multipeln alla fyra tvåorna."
+    ],
+    [
+      ".factor-table tbody tr:last-child td:last-child",
+      "Vilken faktor kräver sextio dessutom?",
+      "Femman saknar partner och behövs för att sextio ska dela produkten."
+    ],
+    [
+      "[data-led=\"1\"]",
+      "Hur kontrollerar du svaret?",
+      "Dela produkten med vart och ett av de två ursprungliga talen. Båda kvoterna ska vara heltal. Ta sedan bort en omatchad faktor. Vilket av de två talen delar inte längre produkten?"
+    ]
+  ],
+  "exempel-3": [
+    [
+      "[data-spot=\"plats\"]",
+      "Var måste Martin vara när träningen slutar?",
+      "Tillbaka vid starten. Tiden måste räcka till ett helt antal varv."
+    ],
+    [
+      "[data-led=\"7\"]",
+      "Vilken varvtid kräver flest tvåor?",
+      "Åttio kräver fyra tvåor. Kontrollera sedan hur många treor som behövs för nittio."
+    ],
+    [
+      "[data-led=\"9\"]",
+      "Är även Jonas tillbaka?",
+      "Leta efter samtliga primfaktorer från sextio i produkten."
+    ]
+  ],
+  "eget-arbete": [
+    [
+      ".book-range",
+      "Vilken sorts tal söker du?",
+      "Skriv först om talet ska dela båda talen eller vara delbart med båda. Motivera sedan vilka faktorer du tar med."
+    ],
+    [
+      ".answer-body li:first-child",
+      "Letar du efter ett tal som delar båda?",
+      "Utgå då från de par du kan bilda."
+    ],
+    [
+      ".answer-body li:nth-child(2)",
+      "Eller söker du ett tal som båda delar?",
+      "Då behöver du också faktorerna som saknar partner."
+    ]
+  ]
+}
+</script>
+<script defer src="../../../jafla/visa.js"></script>
+</body>
 </html>

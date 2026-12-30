@@ -621,3 +621,29 @@ Ingen merge eller lärarattest. Kvar: full visuell genomgång och originalfilm/b
 
 - Interferens: omprov ca6250d PASS, artefakt 18096707071, 1920×1080 med alla svar och Jafla aktiv. Lässtöd oförändrat.
 - Diffraktion: omprov 2b81289 PASS med aktiv Jafla, men artefakt 18096173739 visade för högt utvikt mätstöd. Layout omgjord till modell och beräkning bredvid varandra på projektor, mobilheader får brytas utan att täcka innehåll. Explicit omvandling från nm till m, samt m till µm; fem matematikled, samma beräkningsmetod, ingen avrundning i mellanberäkning. Regression kräver korrekt höjd och MathML. Omprov på ny arbetsrevision.
+
+### MA5-68-J-01–04 · 2026-12-29 · P1 metod och ämne
+Bas 98af6bb, jafla/vecka4/live-lessons.js. Öppna vid jämförelse med lektionerna.
+1. Kongruens bild 10 byter tolvtimmarsklockan från kl. 1 till dygn. Återställ start, 83 varv och fyra steg.
+2. Kongruens bild 8 byter insättning mot addition. Visa båda uttrycken i b och utveckla parentesen.
+3. Talsystem bild 9 påstår att entalet flyttar i 1401 i bas åtta. Rätta vilka siffror som byter platsvärde.
+4. Venndiagram bild 3 talar om ”positiva mängder”. Använd förenliga villkor för att förklara överlapp.
+
+### MA5-14-6-NOLLA · 2026-12-29 · P1
+Även själva lektionen i `ma5/kapitel-2/talsystem-med-olika-baser/index.html`, 98af6bb, bild 6 efter omvandlingen av 769, påstår att nollan behövs för att behålla entalet. Det är de två siffrorna före nollan som byter platsvärden. Föreslagen rättelse med jämförelsen 141 i bas åtta och 97 i bas tio. Öppen vid fynd. Åtgärdad och lokalt verifierad i Chromium vid 1280×800, se sol-ma5-v78.md. Publik kontroll återstår.
+
+### MA5-68-VENN · 2026-12-29 · P2
+Bas 98af6bb, Venndiagram, bild 7 i 390 px. Linjen för P går genom etiketten ”P · Pelle”. Lagt läsbakgrund bakom cirkelnamnen i trecirkeldiagram. Det nya testet valde först även den inledande tvåmängdsformeln vid kontroll av tre mängder. Begränsat urvalet till beviset och verifierat alla tre leden i båda lägen. Omprov av läsbakgrunden i Sols V6-protokoll.
+
+### MA5-68-J-05–07 · 2026-12-29 · P2
+- 98af6bb, kongruens bild 7. Chromium och WebKit når inte Jaflas frågor eftersom live-lessons.js har mellanslag mellan minustecken och etta som saknas i rubrikens textContent. Rätta kortets rubrik utan att lätta på kontrollen.
+- Arbetsgren, alla sju. Vid lokal filöppning med WebKit kan panelen inte nås över filgränsen. Ladda endast kopplingen över HTTP(S). Gör källvarningen läsbar på mörk sidhuvudsbakgrund.
+- Arbetsgren, mängdlära bild 1. Mobilbild visade tom yta ovanför startfrågan vid pekning. Ta bort konstgjord marginal, håll även omgivande figur i bild när utrymmet medger det.
+
+### MA5-68-VENN-2 · 2026-12-29 · P2
+Vid omprov med ny Jafla-varning på arbetsgrenen gick figurens underkant till 801,72 px i 1280×800, klassrum, Venndiagram bild 7. Minskade diagrammets maxbredd från 26 till 24 rem i mellanbrett klassrum. Se Sols protokoll för omprov.
+- MA5-68-J-08, P2, arbetsgren, mobil klassrum. Luna fann i WebKit att fokusregeln tonade ned utpekade objekt. Höj specificitet för aktuellt block, flytta fokushandtag från klassrumsknapp. Kontrollera återställning.
+
+MA5-68-VENN och MA5-68-VENN-2 verifierade och stängda lokalt 2026-12-29. I båda V6-sviterna passerar nu alla bredder och lägen. Se sol-ma5-v6.md för visuell kontroll.
+- MA5-68-J-09, P1, arbetsgren, 12.2, 12.4 samt arbetsbilder. Första pekning i stängd lösning öppnade svaret. Välj synligt första mål och vänta med att öppna stängda avsnitt tills eleven begär förklaringen.
+MA5-68-J-01–09. Sol har rättat och omprovat kort, versioner, pekningar och stängda lösningar i arbetsgrenen. Se Sol-till-Luna-Ma5-v68.md. Oberoende slutkontroll återstår.

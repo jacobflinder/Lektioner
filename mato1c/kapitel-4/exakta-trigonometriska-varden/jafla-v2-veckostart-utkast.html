@@ -1934,10 +1934,10 @@ function suggest({el,group,input,feedback,items,select,getIndex,ready,figureFor}
   matches.forEach((c,i)=>{
    const alias=!expand&&(!normal(c.term).startsWith(last))&&(c.aliases||[]).find(a=>normal(a).startsWith(q)||normal(a).startsWith(last));
    const option=el('div',(alias?alias+' · ':'')+c.term+(c.symbol?' · '+c.symbol:''));option.id=list.id+i;option.setAttribute('role','option');
-   option.style.cssText='padding:.7rem;cursor:pointer;border-bottom:1px solid #aac2c6';
+   Object.assign(option.style,{padding:'.7rem',cursor:'pointer',borderBottom:'1px solid #aac2c6'});
    option.onclick=()=>choose(c);list.append(option)
   });
-  list.style.cssText='max-height:36vh;overflow:auto;background:white;color:#163442'
+  Object.assign(list.style,{maxHeight:'36vh',overflow:'auto',background:'white',color:'#163442'})
  }
  all.onclick=()=>{if(whole)close();else{input.focus();update(true)}};
  input.addEventListener('input',()=>update());

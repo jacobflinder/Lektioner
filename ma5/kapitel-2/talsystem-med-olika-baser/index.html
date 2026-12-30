@@ -34,7 +34,7 @@
     </nav>
 <section class="slide" id="start" aria-labelledby="start-title">
   <h1 id="start-title" tabindex="-1">Talsystem med olika baser</h1>
-  <div data-start-question><p class="task">Förra lektionen arbetade vi med rester. I talet 6 157 förekommer siffran 1. Vad är ettan värd just här? Vad skulle den vara värd längst till höger?</p>
+  <div data-start-question><p class="task">Förra lektionen arbetade vi med rester. I talet 6 <span data-spot="ett">1</span>57 förekommer siffran 1. Vad är ettan värd just här? Vad skulle den vara värd längst till höger?</p>
   <details class="answer" data-start-recall>
   <summary>Visa återkoppling</summary>
   <div class="answer-body">
@@ -50,7 +50,7 @@
 </section>
 <section class="slide" id="exempel-1" aria-labelledby="exempel-1-title">
   <h1 id="exempel-1-title" tabindex="-1">Exempel 1 · Skriv 6 157 i utvecklad form</h1>
-  <p>Bas tio är ett positionssystem med siffrorna 0–9. Från höger har platserna värdena <math><mrow><msup><mn>10</mn><mn>0</mn></msup><mo>=</mo><mn>1</mn></mrow></math>, <math><mrow><msup><mn>10</mn><mn>1</mn></msup><mo>=</mo><mn>10</mn></mrow></math>, <math><mrow><msup><mn>10</mn><mn>2</mn></msup><mo>=</mo><mn>100</mn></mrow></math> och <math><mrow><msup><mn>10</mn><mn>3</mn></msup><mo>=</mo><mn>1 000</mn></mrow></math>.</p>
+  <p>Bas tio är ett positionssystem med siffrorna 0–9. Från höger har platserna värdena <math data-led="0"><mrow><msup><mn>10</mn><mn>0</mn></msup><mo>=</mo><mn>1</mn></mrow></math>, <math><mrow><msup><mn>10</mn><mn>1</mn></msup><mo>=</mo><mn>10</mn></mrow></math>, <math><mrow><msup><mn>10</mn><mn>2</mn></msup><mo>=</mo><mn>100</mn></mrow></math> och <math><mrow><msup><mn>10</mn><mn>3</mn></msup><mo>=</mo><mn>1 000</mn></mrow></math>.</p>
   <p class="task">Skriv 6 157 som en summa där varje siffra multipliceras med sitt positionsvärde.</p>
   <details class="answer">
   <summary>Visa lösningen</summary>
@@ -63,7 +63,7 @@
   </tr></thead><tbody>
   <tr><td><math><mrow><msup><mn>10</mn><mn>3</mn></msup></mrow></math></td><td>1 000</td><td>6</td>
   </tr>
-  <tr><td><math><mrow><msup><mn>10</mn><mn>2</mn></msup></mrow></math></td><td>100</td><td>1</td>
+  <tr><td><math data-led="5"><mrow><msup><mn>10</mn><mn>2</mn></msup></mrow></math></td><td>100</td><td>1</td>
   </tr>
   <tr><td><math><mrow><msup><mn>10</mn><mn>1</mn></msup></mrow></math></td><td>10</td><td>5</td>
   </tr>
@@ -72,7 +72,7 @@
   </table>
   </div>
   <div class="work">
-  <div class="tal-math"><math display="block"><mrow><mn>6 157</mn><mo>=</mo><mn>6</mn><mo>·</mo><msup><mn>10</mn><mn>3</mn></msup><mo>+</mo><mn>1</mn><mo>·</mo><msup><mn>10</mn><mn>2</mn></msup></mrow></math><math display="block"><mrow><mo>+</mo><mn>5</mn><mo>·</mo><msup><mn>10</mn><mn>1</mn></msup><mo>+</mo><mn>7</mn><mo>·</mo><msup><mn>10</mn><mn>0</mn></msup></mrow></math>
+  <div class="tal-math"><math data-led="8" display="block"><mrow><mn>6 157</mn><mo>=</mo><mn>6</mn><mo>·</mo><msup><mn>10</mn><mn>3</mn></msup><mo>+</mo><mn>1</mn><mo>·</mo><msup><mn>10</mn><mn>2</mn></msup></mrow></math><math display="block"><mrow><mo>+</mo><mn>5</mn><mo>·</mo><msup><mn>10</mn><mn>1</mn></msup><mo>+</mo><mn>7</mn><mo>·</mo><msup><mn>10</mn><mn>0</mn></msup></mrow></math>
   </div>
   <p>Utvecklad form låter varje plats bidra med sitt eget värde.</p>
   </div>
@@ -101,7 +101,7 @@
   <details class="answer">
   <summary>Visa lösningen</summary>
   <div class="answer-body">
-  <div class="tal-math"><math display="block"><mrow><msub><mn>2</mn><mtext>tio</mtext></msub><mo>=</mo><mn>1</mn><mo>·</mo><msup><mn>2</mn><mn>1</mn></msup><mo>+</mo><mn>0</mn><mo>·</mo><msup><mn>2</mn><mn>0</mn></msup><mo>=</mo><msub><mn>10</mn><mtext>två</mtext></msub></mrow></math>
+  <div class="tal-math"><math data-led="0" display="block"><mrow><msub><mn>2</mn><mtext>tio</mtext></msub><mo>=</mo><mn>1</mn><mo>·</mo><msup><mn>2</mn><mn>1</mn></msup><mo>+</mo><mn>0</mn><mo>·</mo><msup><mn>2</mn><mn>0</mn></msup><mo>=</mo><msub><mn>10</mn><mtext>två</mtext></msub></mrow></math>
   </div>
   <p>Det ryms ett tvåtal och noll ental.</p>
   </div>
@@ -110,7 +110,7 @@
 </section>
 <section class="slide" id="exempel-2" aria-labelledby="exempel-2-title">
   <h1 id="exempel-2-title" tabindex="-1">Exempel 2 · Skriv tal från tre baser i utvecklad form</h1>
-  <p class="task">Skriv utvecklad form för <math><mrow><msub><mn>1001</mn><mtext>två</mtext></msub></mrow></math>, <math><mrow><msub><mn>457</mn><mtext>åtta</mtext></msub></mrow></math> och <math><mrow><msub><mn>B38</mn><mtext>sexton</mtext></msub></mrow></math>. Börja från höger och bestäm platsvärdena.</p>
+  <p class="task">Skriv utvecklad form för <math data-led="0"><mrow><msub><mn>1001</mn><mtext>två</mtext></msub></mrow></math>, <math data-led="1"><mrow><msub><mn>457</mn><mtext>åtta</mtext></msub></mrow></math> och <math data-led="2"><mrow><msub><mn>B38</mn><mtext>sexton</mtext></msub></mrow></math>. Börja från höger och bestäm platsvärdena.</p>
   <details class="answer">
   <summary>Visa lösningen</summary>
   <div class="answer-body">
@@ -125,7 +125,7 @@
   <p class="task">Skriv talen med bas tio. Visa vad varje siffra bidrar med.</p>
   <div class="example-parts">
   <div class="work">
-  <p>a. <math><mrow><msub><mn>6504</mn><mtext>åtta</mtext></msub></mrow></math>
+  <p>a. <math data-led="0"><mrow><msub><mn>6504</mn><mtext>åtta</mtext></msub></mrow></math>
   </p>
   <details class="answer">
   <summary>Visa a</summary>
@@ -136,13 +136,13 @@
   </details>
   </div>
   <div class="work">
-  <p>b. <math><mrow><msub><mn>4C3</mn><mtext>sexton</mtext></msub></mrow></math>
+  <p>b. <math data-led="3"><mrow><msub><mn>4C3</mn><mtext>sexton</mtext></msub></mrow></math>
   </p>
   <details class="answer">
   <summary>Visa b</summary>
   <div class="answer-body">
   <p>C har värdet 12 på sextonplatsen. C är en siffra i bas sexton.</p>
-  <div class="tal-math"><math display="block"><mrow><msub><mn>4C3</mn><mtext>sexton</mtext></msub><mo>=</mo><mn>4</mn><mo>·</mo><msup><mn>16</mn><mn>2</mn></msup><mo>+</mo><mn>12</mn><mo>·</mo><mn>16</mn><mo>+</mo><mn>3</mn><mo>·</mo><mn>1</mn></mrow></math><math display="block"><mrow><mo>=</mo><mn>1 024</mn><mo>+</mo><mn>192</mn><mo>+</mo><mn>3</mn><mo>=</mo><msub><mn>1219</mn><mtext>tio</mtext></msub></mrow></math>
+  <div class="tal-math"><math data-led="4" display="block"><mrow><msub><mn>4C3</mn><mtext>sexton</mtext></msub><mo>=</mo><mn>4</mn><mo>·</mo><msup><mn>16</mn><mn>2</mn></msup><mo>+</mo><mn>12</mn><mo>·</mo><mn>16</mn><mo>+</mo><mn>3</mn><mo>·</mo><mn>1</mn></mrow></math><math display="block"><mrow><mo>=</mo><mn>1 024</mn><mo>+</mo><mn>192</mn><mo>+</mo><mn>3</mn><mo>=</mo><msub><mn>1219</mn><mtext>tio</mtext></msub></mrow></math>
   </div>
   </div>
   </details>
@@ -152,12 +152,29 @@
 <section class="slide" id="exempel-4a" aria-labelledby="exempel-4a-title">
   <h1 id="exempel-4a-title" tabindex="-1">Exempel 4 a · Skriv 769 med bas åtta</h1>
   <p class="task">Börja med största användbara potens av 8. Räkna hur många som ryms och fortsätt med det värde som är kvar.</p>
+  <div data-tal-walk data-finish="Skriv nu 768 i samma bas utan hjälp. Vilka platser måste finnas kvar?">
+    <button type="button" aria-controls="walk-exempel-4a" aria-expanded="false" hidden>Bygg talet en plats i taget</button>
+    <div id="walk-exempel-4a" class="tal-walk-body" data-focus-reveal hidden>
+      <table class="numbers"><caption>769 i bas 8</caption><tbody><tr><th scope="row">Värde</th><td>512</td><td>64</td><td>8</td><td>1</td></tr><tr><th scope="row">Siffra</th><td data-tal-index="1" data-digit="1">?</td><td data-tal-index="2" data-digit="4">?</td><td data-tal-index="3" data-digit="0">?</td><td data-tal-index="4" data-digit="1">?</td></tr></tbody></table>
+      <div aria-live="polite" aria-relevant="additions text">
+        <div hidden data-focus-reveal data-tal-line="Hur många grupper om 512 ryms i 769?"><math><mrow><mn>769</mn><mo>−</mo><mn>1</mn><mo>·</mo><mn>512</mn><mo>=</mo><mn>257</mn></mrow></math><span>Gå vidare med 257.</span></div>
+        <div hidden data-focus-reveal data-tal-line="Hur många grupper om 64 ryms i 257?"><math><mrow><mn>257</mn><mo>−</mo><mn>4</mn><mo>·</mo><mn>64</mn><mo>=</mo><mn>1</mn></mrow></math><span>Gå vidare med 1.</span></div>
+        <div hidden data-focus-reveal data-tal-line="Hur många grupper om 8 ryms i 1?"><math><mrow><mn>1</mn><mo>−</mo><mn>0</mn><mo>·</mo><mn>8</mn><mo>=</mo><mn>1</mn></mrow></math><span>Inga grupper ryms här. Skriv ändå en siffra.</span></div>
+        <div hidden data-focus-reveal data-tal-line="Vilken siffra återstår på entalsplatsen?"><math><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mo>·</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow></math><span>Inget återstår. Läs siffrorna från vänster.</span></div>
+        <p data-tal-prompt></p>
+      </div>
+      <div class="step-controls">
+        <button type="button" data-tal-next>Visa steg 1</button>
+        <button type="button" data-tal-reset>Starta om</button>
+      </div>
+    </div>
+  </div>
   <details class="answer">
   <summary>Visa lösningen</summary>
   <div class="answer-body">
   <div class="split set-split">
   <div class="work">
-  <div class="tal-math"><math display="block"><mrow><msup><mn>8</mn><mn>0</mn></msup><mo>=</mo><mn>1</mn></mrow></math><math display="block"><mrow><msup><mn>8</mn><mn>1</mn></msup><mo>=</mo><mn>8</mn></mrow></math><math display="block"><mrow><msup><mn>8</mn><mn>2</mn></msup><mo>=</mo><mn>64</mn></mrow></math><math display="block"><mrow><msup><mn>8</mn><mn>3</mn></msup><mo>=</mo><mn>512</mn></mrow></math><math display="block"><mrow><msup><mn>8</mn><mn>4</mn></msup><mo>=</mo><mn>4 096</mn><mo>&gt;</mo><mn>769</mn></mrow></math>
+  <div class="tal-math"><math display="block"><mrow><msup><mn>8</mn><mn>0</mn></msup><mo>=</mo><mn>1</mn></mrow></math><math display="block"><mrow><msup><mn>8</mn><mn>1</mn></msup><mo>=</mo><mn>8</mn></mrow></math><math display="block"><mrow><msup><mn>8</mn><mn>2</mn></msup><mo>=</mo><mn>64</mn></mrow></math><math data-led="3" display="block"><mrow><msup><mn>8</mn><mn>3</mn></msup><mo>=</mo><mn>512</mn></mrow></math><math display="block"><mrow><msup><mn>8</mn><mn>4</mn></msup><mo>=</mo><mn>4 096</mn><mo>&gt;</mo><mn>769</mn></mrow></math>
   </div>
   <p>Fyra siffror räcker. Börja med 512.</p>
   <div data-choice class="tal-model">
@@ -188,7 +205,7 @@
   </table>
   <div class="tal-math"><math display="block"><mrow><msub><mn>769</mn><mtext>tio</mtext></msub><mo>=</mo><mn>1</mn><mo>·</mo><msup><mn>8</mn><mn>3</mn></msup><mo>+</mo><mn>4</mn><mo>·</mo><msup><mn>8</mn><mn>2</mn></msup><mo>+</mo><mn>0</mn><mo>·</mo><mn>8</mn><mo>+</mo><mn>1</mn><mo>·</mo><mn>1</mn></mrow></math><math display="block"><mrow><mo>=</mo><msub><mn>1401</mn><mtext>åtta</mtext></msub></mrow></math>
   </div>
-  <p>Nollan behövs för att ettan längst till höger ska stå kvar på entalsplatsen.</p>
+  <p>Entalssiffran står kvar även om du stryker nollan. Då flyttas däremot fyran från 64-tal till åttor och den vänstra ettan från 512-tal till 64-tal. Kontrollera själv att 141 i bas åtta blir 97 i bas tio.</p>
   </div>
   </div>
   </div>
@@ -197,12 +214,28 @@
 <section class="slide" id="exempel-4b" aria-labelledby="exempel-4b-title">
   <h1 id="exempel-4b-title" tabindex="-1">Exempel 4 b · Skriv 769 med bas sexton</h1>
   <p class="task">Börja med största användbara potens av 16. Vilka positionssiffror får du?</p>
+  <div data-tal-walk data-finish="Skriv nu 768 i samma bas utan hjälp. Vilka platser måste finnas kvar?">
+    <button type="button" aria-controls="walk-exempel-4b" aria-expanded="false" hidden>Bygg talet en plats i taget</button>
+    <div id="walk-exempel-4b" class="tal-walk-body" data-focus-reveal hidden>
+      <table class="numbers"><caption>769 i bas 16</caption><tbody><tr><th scope="row">Värde</th><td>256</td><td>16</td><td>1</td></tr><tr><th scope="row">Siffra</th><td data-tal-index="1" data-digit="3">?</td><td data-tal-index="2" data-digit="0">?</td><td data-tal-index="3" data-digit="1">?</td></tr></tbody></table>
+      <div aria-live="polite" aria-relevant="additions text">
+        <div hidden data-focus-reveal data-tal-line="Hur många grupper om 256 ryms i 769?"><math><mrow><mn>769</mn><mo>−</mo><mn>3</mn><mo>·</mo><mn>256</mn><mo>=</mo><mn>1</mn></mrow></math><span>Gå vidare med 1.</span></div>
+        <div hidden data-focus-reveal data-tal-line="Hur många grupper om 16 ryms i 1?"><math><mrow><mn>1</mn><mo>−</mo><mn>0</mn><mo>·</mo><mn>16</mn><mo>=</mo><mn>1</mn></mrow></math><span>Inga grupper ryms här. Skriv ändå en siffra.</span></div>
+        <div hidden data-focus-reveal data-tal-line="Vilken siffra återstår på entalsplatsen?"><math><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mo>·</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow></math><span>Inget återstår. Läs siffrorna från vänster.</span></div>
+        <p data-tal-prompt></p>
+      </div>
+      <div class="step-controls">
+        <button type="button" data-tal-next>Visa steg 1</button>
+        <button type="button" data-tal-reset>Starta om</button>
+      </div>
+    </div>
+  </div>
   <details class="answer">
   <summary>Visa lösningen</summary>
   <div class="answer-body">
   <div class="split set-split">
   <div class="work">
-  <div class="tal-math"><math display="block"><mrow><msup><mn>16</mn><mn>0</mn></msup><mo>=</mo><mn>1</mn></mrow></math><math display="block"><mrow><msup><mn>16</mn><mn>1</mn></msup><mo>=</mo><mn>16</mn></mrow></math><math display="block"><mrow><msup><mn>16</mn><mn>2</mn></msup><mo>=</mo><mn>256</mn></mrow></math><math display="block"><mrow><msup><mn>16</mn><mn>3</mn></msup><mo>=</mo><mn>4 096</mn><mo>&gt;</mo><mn>769</mn></mrow></math>
+  <div class="tal-math"><math display="block"><mrow><msup><mn>16</mn><mn>0</mn></msup><mo>=</mo><mn>1</mn></mrow></math><math display="block"><mrow><msup><mn>16</mn><mn>1</mn></msup><mo>=</mo><mn>16</mn></mrow></math><math data-led="2" display="block"><mrow><msup><mn>16</mn><mn>2</mn></msup><mo>=</mo><mn>256</mn></mrow></math><math display="block"><mrow><msup><mn>16</mn><mn>3</mn></msup><mo>=</mo><mn>4 096</mn><mo>&gt;</mo><mn>769</mn></mrow></math>
   </div>
   <div data-choice class="tal-model">
   <p>Välj ett positionsvärde för att följa just det steget.</p>
@@ -282,5 +315,137 @@
   </details>
 </section>
   </main>
-<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-source-help></script></body>
+<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-source-help></script>
+<script type="application/json" data-jafla-guide>
+{
+  "start": [
+    [
+      "[data-spot=\"ett\"]",
+      "Hur många platser från entalen står den här ettan?",
+      "Börja med entalen och flytta en plats i taget åt vänster."
+    ],
+    [
+      "[data-start-recall] p",
+      "Om ettan stod längst till höger i stället, hur mycket skulle den då vara värd?",
+      "Ett ental. Här står den två steg längre åt vänster. Värdet har multiplicerats med tio två gånger."
+    ]
+  ],
+  "exempel-1": [
+    [
+      "[data-led=\"0\"]",
+      "Var börjar du räkna exponenter?",
+      "Entalens exponent är noll."
+    ],
+    [
+      "[data-led=\"5\"]",
+      "Vilket värde har den tredje platsen från höger?",
+      "Två förflyttningar åt vänster ger hundratal."
+    ],
+    [
+      "[data-led=\"8\"]",
+      "Hur syns ettan i summan?",
+      "Den ger en grupp om hundra. Hitta nu femmans bidrag på egen hand."
+    ]
+  ],
+  "baser": [
+    [
+      "tbody tr:nth-child(2) td:last-child",
+      "Vilken är största siffran i bas åtta?",
+      "Sju. Åtta enheter bildar en ny grupp på nästa plats."
+    ],
+    [
+      "[data-led=\"0\"]",
+      "Vad betyder ettan när basen är två?",
+      "Den står på tvåtalsplatsen. Kontrollera indexet innan du läser talet."
+    ]
+  ],
+  "exempel-2": [
+    [
+      "[data-led=\"0\"]",
+      "Vilka platser har noll som siffra?",
+      "Mellan de två ettorna måste både fyrtalsplatsen och tvåtalsplatsen finnas kvar."
+    ],
+    [
+      "[data-led=\"1\"]",
+      "Vilken bas bestämmer platsvärdena?",
+      "Åtta. Räkna från höger med exponenterna noll, ett och två."
+    ],
+    [
+      "[data-led=\"2\"]",
+      "Hur många siffror finns här?",
+      "Tre. Bokstaven står för en enda siffra med värdet elva."
+    ]
+  ],
+  "exempel-3": [
+    [
+      "[data-led=\"0\"]",
+      "Vilket platsvärde hör till sexan?",
+      "Börja med exponent noll till höger. Tre steg åt vänster ger exponent tre."
+    ],
+    [
+      "[data-led=\"3\"]",
+      "Vad betyder bokstaven mitt i talet?",
+      "Den står för tolv grupper med sexton i varje."
+    ],
+    [
+      "[data-led=\"4\"]",
+      "Vilket bidrag ger mittensiffran?",
+      "Multiplicera tolv med sexton. Addera sedan bidragen från de övriga platserna."
+    ]
+  ],
+  "exempel-4a": [
+    [
+      ".task",
+      "Hur väljer du första platsen?",
+      "Öka exponenten tills nästa potens blir för stor. Gå tillbaka en plats."
+    ],
+    [
+      "[data-led=\"3\"]",
+      "Hur mycket återstår efter en sådan grupp?",
+      "Dra bort femhundratolv. Pröva hur många grupper om sextiofyra som ryms i resten."
+    ],
+    [
+      ".positions tbody tr:nth-child(3) td:last-child",
+      "Varför måste den här siffran stå kvar?",
+      "En enda enhet återstår. Den räcker inte till en åtta. Om nollan stryks flyttas siffrorna före nollan en plats åt höger. Entalet står kvar."
+    ]
+  ],
+  "exempel-4b": [
+    [
+      ".task",
+      "Vad ändras när du byter bas?",
+      "Behåll talets värde men använd nu potenser av sexton som platsvärden."
+    ],
+    [
+      "[data-led=\"2\"]",
+      "Hur många sådana grupper ryms?",
+      "Tre grupper ger sjuhundrasextioåtta. En enhet återstår."
+    ],
+    [
+      ".positions tbody tr:nth-child(2) td:last-child",
+      "Vad skulle hända om du strök nollan?",
+      "Trean skulle då stå på sextontalsplatsen. Kontrollera båda talen i utvecklad form."
+    ]
+  ],
+  "eget-arbete": [
+    [
+      ".book-range",
+      "Vilken bas utgår du från och vilken ska du till?",
+      "Kontrollera indexet. Motivera ditt första platsvärde innan du räknar vidare."
+    ],
+    [
+      ".answer-body li:nth-child(2)",
+      "Åt vilket håll byter du bas?",
+      "Till bas tio summerar du bidragen från platserna."
+    ],
+    [
+      ".answer-body li:nth-child(3)",
+      "Vad gör du när du utgår från bas tio?",
+      "Hitta största användbara potensen först. Fortsätt nedåt utan att hoppa över en plats."
+    ]
+  ]
+}
+</script>
+<script defer src="../../../jafla/visa.js"></script>
+</body>
 </html>

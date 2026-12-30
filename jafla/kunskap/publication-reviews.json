@@ -3,7 +3,7 @@
   "lessons": {
     "fy1/kapitel-4/newtons-andra-lag/index.html": {
       "kind": "content",
-      "sourceDigest": "5a562fd5797c0420cf44708c0ba74dff32fb55e840b06c1730b45b8437d033f8",
+      "sourceDigest": "69e8c943ba262467b28a9eb3e6d3461c2c92f813bdecd3afafe2a96d9f42fba8",
       "cardIds": [
         "fy1-force-newton2-book",
         "fy1-force-newton2-model",
@@ -17,7 +17,7 @@
     },
     "mato1c/kapitel-4/ratvinkliga-trianglar/index.html": {
       "kind": "content",
-      "sourceDigest": "3bac04312c083ab6b219b5187fb752d0feeb489ad529c3e687c3544b88a0920b",
+      "sourceDigest": "4b1725cdaceaf6280863d8c064cfabdcb2913215f33270af0213d0cd95f89723",
       "cardIds": [
         "ma3c-trig-ratvinkliga-trianglar-arcus",
         "ma3c-trig-ratvinkliga-trianglar-book",
@@ -32,7 +32,7 @@
     },
     "fy1/kapitel-9/karnreaktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "9f04cf2f22b6dfe33ae93db24076a4f03c1dcf730fe961246a90efb2caa3b589",
+      "sourceDigest": "3232fd3b8e5f62f677967f14ab789a66d6c0b4b7ec84cde07206a1db0a3dced1",
       "cardIds": [
         "fy1-nuclear-alpha",
         "fy1-nuclear-atomic-mass",
@@ -124,7 +124,7 @@
     },
     "fy2/kapitel-3/induktion/index.html": {
       "kind": "content",
-      "sourceDigest": "50084f5bd62a3bb42753d7a233053da7e03a31340721899b1202d428399570b2",
+      "sourceDigest": "5ab302a07d1a884b30519df86badb615819f4b129484773d7816ffe4a1e34cbd",
       "cardIds": [
         "fy2-faraday",
         "fy2-indbook",
@@ -174,7 +174,7 @@
     },
     "fy1/kapitel-9/aktivitet-och-halveringstid/index.html": {
       "kind": "content",
-      "sourceDigest": "2776c602ad51665f893e4c53194ab39e6a43086a4d0e9bb098b3f71a5d8f581c",
+      "sourceDigest": "ebb1a6e2f97749c3a8137c28f0bcb187adde78f95383913a04cf124ceeca0baf",
       "cardIds": [
         "fy1-nuclear-activity",
         "fy1-nuclear-activity-book",
@@ -191,7 +191,7 @@
     },
     "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html": {
       "kind": "content",
-      "sourceDigest": "934f8f3452863140b561d2c9ecb470b63398cde032ae4153200adf1ebdc91e95",
+      "sourceDigest": "f4c17a5f86fe0adc04cf85f91dc7f3932accf73a79c45c5878b111f8a9e768fc",
       "cardIds": [
         "ma3c-trig-exakta-trigonometriska-varden-30-60",
         "ma3c-trig-exakta-trigonometriska-varden-45",
@@ -203,7 +203,7 @@
     },
     "mato1c/kapitel-4/enhetscirkeln/index.html": {
       "kind": "content",
-      "sourceDigest": "c34ad1d1c8578bca3523e00bf0fab0b09e7f3ee906c7357589e4b676665c3cf0",
+      "sourceDigest": "ee5c3fffdb407678838853d158b253251ea6d65ff4bd99713a1c1f5341080d61",
       "cardIds": [
         "ma3c-trig-enhetscirkeln-book",
         "ma3c-trig-enhetscirkeln-circle",
@@ -2001,7 +2001,7 @@
     },
     "fy2/kapitel-4/interferens-spalt-gitter/index.html": {
       "kind": "content",
-      "sourceDigest": "91e815cc9f981dfbd56721a8038b523468f393eabe12d5d1d7e5b760311c2f82",
+      "sourceDigest": "2e63a650e845d6180bd2805469d0daa6526ced3475071cb7cd39f8c2ff622afc",
       "cardIds": [
         "fy2-grating-book",
         "fy2-grating-proof",
@@ -2013,7 +2013,7 @@
     },
     "fy2/kapitel-4/diffraktion/index.html": {
       "kind": "content",
-      "sourceDigest": "d5d6732f67c5da5f2cb6983bf8002d9c991d3faa258b48153d999720b6c36b94",
+      "sourceDigest": "a3d7e40dfa35681a17cfd253262c0d3e82f9ddaffb7e8094d1e9e61af2d50298",
       "cardIds": [
         "fy2-diffraction-book",
         "fy2-diffraction-minima",
@@ -2024,7 +2024,7 @@
     },
     "fy2/kapitel-4/cd-laboration/index.html": {
       "kind": "content",
-      "sourceDigest": "9155128b275c330146f5b82f0ec0fbb154437e0a2bcf35aeb3b7818e2404ad93",
+      "sourceDigest": "5615ae4ccfacfc47f8203b89faefc9ac80e23967e6d2450b1d5372fb7348e55a",
       "cardIds": [
         "fy2-cd-depth",
         "fy2-cd-length",
@@ -2036,7 +2036,7 @@
     },
     "fy2/kapitel-4/brytningslagen/index.html": {
       "kind": "content",
-      "sourceDigest": "4e5fb7b341b5ee3bbb43a16aea6a112088707361b60d270ce7b3167323315ee8",
+      "sourceDigest": "91d3c4abd8aa489d2d4116457a8a605bfd43275b32cdaee7c19a1f782740a8b4",
       "cardIds": [
         "fy2-refraction",
         "fy2-refraction-book",
@@ -2045,6 +2045,121 @@
       ],
       "note": " 2026-12-29: Sol har granskat ändrade webbtexter och befintliga källkort mot tidigare källkarta, uppdaterat sakvillkor och källversion. Ingen ny original-, bok- eller AI-attest. Lunas oberoende granskning och publicering kvarstår. Luna har granskat och förtydligat de ändrade webbtexterna och källbindningen.",
       "coverage": " Bild 1–7 normal och vågsamband, bild 8 Snells lag och härledning, bild 9–10 strålgång och gränsvinkel, bild 11–12 bokarbete och slutkontroll."
+    },
+    "ma5/kapitel-1/mangder-grundbegrepp/index.html": {
+      "sourceDigest": "ed76b0055ef1229d021b949e045d1a07965def7346065be0d0b1b3435ec31a62",
+      "kind": "content",
+      "note": "Metod, figur och ledtrådar jämförda med lektionsstegen. Skyddade bilder utanför korten.",
+      "coverage": "granskning/Astra-Ma5-v6-v8.md och Sols protokoll. Bildankare start, exempel-1, mangdbyggaren, exempel-2a, exempel-2b, exempel-3, exempel-4, exempel-5, eget-arbete.",
+      "cardIds": [
+        "ma5-v68-mangder-start",
+        "ma5-v68-mangder-exempel-1",
+        "ma5-v68-mangder-mangdbyggaren",
+        "ma5-v68-mangder-exempel-2a",
+        "ma5-v68-mangder-exempel-2b",
+        "ma5-v68-mangder-exempel-3",
+        "ma5-v68-mangder-exempel-4",
+        "ma5-v68-mangder-exempel-5",
+        "ma5-v68-mangder-eget-arbete"
+      ]
+    },
+    "ma5/kapitel-1/mangdoperatorer/index.html": {
+      "sourceDigest": "bca59eeb3c2c3f546051c23523bdb66056e311b28d34a83b5cf9697d4625efef",
+      "kind": "content",
+      "note": "Metod, figur och ledtrådar jämförda med lektionsstegen. Skyddade bilder utanför korten.",
+      "coverage": "granskning/Astra-Ma5-v6-v8.md och Sols protokoll. Bildankare start, begrepp, exempel-1, exempel-2a, exempel-2b, exempel-2c, exempel-2d, eget-arbete.",
+      "cardIds": [
+        "ma5-v68-mangdoperatorer-start",
+        "ma5-v68-mangdoperatorer-begrepp",
+        "ma5-v68-mangdoperatorer-exempel-1",
+        "ma5-v68-mangdoperatorer-exempel-2a",
+        "ma5-v68-mangdoperatorer-exempel-2b",
+        "ma5-v68-mangdoperatorer-exempel-2c",
+        "ma5-v68-mangdoperatorer-exempel-2d",
+        "ma5-v68-mangdoperatorer-eget-arbete"
+      ]
+    },
+    "ma5/kapitel-1/venndiagram/index.html": {
+      "sourceDigest": "36cd7cb801efb33f10de4f0ced7373ce930be54a279195973c6448368e9f4baa",
+      "kind": "content",
+      "note": "Metod, figur och ledtrådar jämförda med lektionsstegen. Skyddade bilder utanför korten.",
+      "coverage": "granskning/Astra-Ma5-v6-v8.md och Sols protokoll. Bildankare start, exempel-1, tolka-tva, tolka-tre, exempel-2a, rakna-regioner, exempel-2b, eget-arbete.",
+      "cardIds": [
+        "ma5-v68-venndiagram-start",
+        "ma5-v68-venndiagram-exempel-1",
+        "ma5-v68-venndiagram-tolka-tva",
+        "ma5-v68-venndiagram-tolka-tre",
+        "ma5-v68-venndiagram-exempel-2a",
+        "ma5-v68-venndiagram-rakna-regioner",
+        "ma5-v68-venndiagram-exempel-2b",
+        "ma5-v68-venndiagram-eget-arbete"
+      ]
+    },
+    "ma5/kapitel-2/delbarhet-och-primtal/index.html": {
+      "sourceDigest": "d802a82b8d316bbe3f933a9e0d0280bb1540361d2370a7eaf73d1029917b756b",
+      "kind": "content",
+      "note": "Metod, figur och ledtrådar jämförda med lektionsstegen. Skyddade bilder utanför korten.",
+      "coverage": "granskning/Astra-Ma5-v6-v8.md och Sols protokoll. Bildankare start, delbarhet, primtal, delbarhetsregler, kvadratrot, exempel-1, exempel-2, eget-arbete.",
+      "cardIds": [
+        "ma5-v68-delbarhet-start",
+        "ma5-v68-delbarhet-delbarhet",
+        "ma5-v68-delbarhet-primtal",
+        "ma5-v68-delbarhet-delbarhetsregler",
+        "ma5-v68-delbarhet-kvadratrot",
+        "ma5-v68-delbarhet-exempel-1",
+        "ma5-v68-delbarhet-exempel-2",
+        "ma5-v68-delbarhet-eget-arbete"
+      ]
+    },
+    "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html": {
+      "sourceDigest": "e5f1be7b03174257c0b8b3d6aa060dede8f65748c659b21c75f6a33b8f77b2a2",
+      "kind": "content",
+      "note": "Metod, figur och ledtrådar jämförda med lektionsstegen. Skyddade bilder utanför korten.",
+      "coverage": "granskning/Astra-Ma5-v6-v8.md och Sols protokoll. Bildankare start, begrepp, exempel-1, relativt-prima, exempel-2, exempel-3, eget-arbete.",
+      "cardIds": [
+        "ma5-v68-faktorer-start",
+        "ma5-v68-faktorer-begrepp",
+        "ma5-v68-faktorer-exempel-1",
+        "ma5-v68-faktorer-relativt-prima",
+        "ma5-v68-faktorer-exempel-2",
+        "ma5-v68-faktorer-exempel-3",
+        "ma5-v68-faktorer-eget-arbete"
+      ]
+    },
+    "ma5/kapitel-2/kongruens-och-modulorakning/index.html": {
+      "sourceDigest": "f55a10b50ee893a23b4336bebe38313a8522456f86c91c6bcb20bffcc9383285",
+      "kind": "content",
+      "note": "Metod, figur och ledtrådar jämförda med lektionsstegen. Skyddade bilder utanför korten.",
+      "coverage": "granskning/Astra-Ma5-v6-v8.md och Sols protokoll. Bildankare start, definition, raknelagar, exempel-1, exempel-2, exempel-3, exempel-4, exempel-5, exempel-6, exempel-7, eget-arbete.",
+      "cardIds": [
+        "ma5-v68-kongruens-start",
+        "ma5-v68-kongruens-definition",
+        "ma5-v68-kongruens-raknelagar",
+        "ma5-v68-kongruens-exempel-1",
+        "ma5-v68-kongruens-exempel-2",
+        "ma5-v68-kongruens-exempel-3",
+        "ma5-v68-kongruens-exempel-4",
+        "ma5-v68-kongruens-exempel-5",
+        "ma5-v68-kongruens-exempel-6",
+        "ma5-v68-kongruens-exempel-7",
+        "ma5-v68-kongruens-eget-arbete"
+      ]
+    },
+    "ma5/kapitel-2/talsystem-med-olika-baser/index.html": {
+      "sourceDigest": "767bfa2c5d0cbada4b77cd487e1491355dfa565376b550d17993aaab83173952",
+      "kind": "content",
+      "note": "Metod, figur och ledtrådar jämförda med lektionsstegen. Skyddade bilder utanför korten.",
+      "coverage": "granskning/Astra-Ma5-v6-v8.md och Sols protokoll. Bildankare start, exempel-1, baser, exempel-2, exempel-3, exempel-4a, exempel-4b, eget-arbete.",
+      "cardIds": [
+        "ma5-v68-talsystem-start",
+        "ma5-v68-talsystem-exempel-1",
+        "ma5-v68-talsystem-baser",
+        "ma5-v68-talsystem-exempel-2",
+        "ma5-v68-talsystem-exempel-3",
+        "ma5-v68-talsystem-exempel-4a",
+        "ma5-v68-talsystem-exempel-4b",
+        "ma5-v68-talsystem-eget-arbete"
+      ]
     }
   },
   "shared": {
@@ -2412,11 +2527,11 @@
     },
     "jafla/pedagogik/jafla-local-guide.js": {
       "kind": "content",
-      "sourceDigest": "c4fe6a076e8ab7fd567314c412d3443379f1dfeebe54e66cef4ffc679bf36f63",
+      "sourceDigest": "d5a5934cadbf6513071c237a58c5bfbfd7b6694243bc909e9a59047f151de096",
       "affectedLessons": [
         "fy1/kapitel-4/newtons-andra-lag/index.html"
       ],
-      "note": "Newtons begrepp System och omgivning pekar på lektionens faktiska bild 8, Välj system innan du räknar. De sju tidigare begreppssvaren behålls. Begreppsmeny och hänvisning provade i webbläsare. 2026-12-27. Exakt formulerade frågor från begreppskorten ger direkt rätt förklaring. Newtons befintliga begrepp och navigering bevaras."
+      "note": "Newtons begrepp System och omgivning pekar på lektionens faktiska bild 8, Välj system innan du räknar. De sju tidigare begreppssvaren behålls. Begreppsmeny och hänvisning provade i webbläsare. 2026-12-27. Exakt formulerade frågor från begreppskorten ger direkt rätt förklaring. Newtons befintliga begrepp och navigering bevaras. Stilvärden sätts nu per egenskap för att fungera med panelens säkerhetspolicy. Begrepp, frågor och svar är oförändrade. WebKit och Chromium provade."
     },
     "jafla/pedagogik/sync-jafla15.mjs": {
       "kind": "content",
@@ -3144,19 +3259,56 @@
     },
     "jafla/vecka4/live-lessons.js": {
       "kind": "content",
-      "sourceDigest": "cbd88d111733aaa059b62f4b9779bc5dfef3b309f3ddec5c828bdbe017a811bb",
+      "sourceDigest": "dfdf81f8800d03660062e76491bca2a5467b1bade5259ef504845531eb232c84",
       "affectedLessons": [
         "fy2/kapitel-4/interferens-spalt-gitter/index.html",
         "fy2/kapitel-4/diffraktion/index.html",
         "fy2/kapitel-4/cd-laboration/index.html",
-        "fy2/kapitel-4/brytningslagen/index.html"
+        "fy2/kapitel-4/brytningslagen/index.html",
+        "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+        "ma5/kapitel-1/mangdoperatorer/index.html",
+        "ma5/kapitel-1/venndiagram/index.html",
+        "ma5/kapitel-2/delbarhet-och-primtal/index.html",
+        "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html",
+        "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+        "ma5/kapitel-2/talsystem-med-olika-baser/index.html"
       ],
-      "note": "2026-12-28 Sol: endast två lektionsposter ändrade. Neutral färg och halvbredd, separata övningstal, skillnad på ordningsgränser samt hårstråets mätgeometri. Övriga rutter och kort oförändrade. 2026-12-29 Sol: ändrade enbart CD, brytning och det avgränsade förberedelsestödet inför Andra chansen. De tidigare två lektionsposterna har jämförts byte-/objektvis och är oförändrade. Andra chansen är fortsatt skyddad från kunskapskatalog och bedömningsfacit. Luna ändrade endast brytningsbildens titel och stöd så att GeoGebra Superpos skiljs från den lokala brytningsmodellen."
+      "note": "2026-12-28 Sol: endast två lektionsposter ändrade. Neutral färg och halvbredd, separata övningstal, skillnad på ordningsgränser samt hårstråets mätgeometri. Övriga rutter och kort oförändrade. 2026-12-29 Sol: ändrade enbart CD, brytning och det avgränsade förberedelsestödet inför Andra chansen. De tidigare två lektionsposterna har jämförts byte-/objektvis och är oförändrade. Andra chansen är fortsatt skyddad från kunskapskatalog och bedömningsfacit. Luna ändrade endast brytningsbildens titel och stöd så att GeoGebra Superpos skiljs från den lokala brytningsmodellen. V6–8 granskat samtliga sju lektionsserier. Rättelser enligt MA5-68-J i felloggen. Övriga kurser jämförs mot basrevisionen. JSON-jämförelsen mot 98af6bb visade ändringar enbart i fyra Ma5-rutter. Alla Fy2-poster identiska, samma undervisning och kort."
     },
     "fy2/kapitel-4/qa/interferens-spalt-gitter.cjs": {
       "kind": "technical-only",
       "sourceDigest": "9fcfaae924e1508bf16b5c27d122170f3f465e5e56c1b98cd4038d6ad4804352",
       "note": "2026-12-29: regressionen kräver en aktiv Jafla-knapp vid HTTP-test. Ingen elevlogik eller innehåll förändras; alla tidigare visuella gränser behålls."
+    },
+    "ma5/kapitel-1/mangdlara.css": {
+      "sourceDigest": "69b12607d9cb434ddc0620d845e2f2f5d3077c42e41b6266725b197bf8d96b44",
+      "kind": "technical-only",
+      "note": "Stegvis visning och markering för befintligt stoff i de granskade lektionerna. Ämnesförklaringar och exempel ligger i respektive HTML. Se Sols protokoll för kapitel kapitel-1."
+    },
+    "ma5/kapitel-1/mangdlara.js": {
+      "sourceDigest": "2b659f8b1bd647bb161805418002d39af020248465e07554c23bc332d65b829f",
+      "kind": "technical-only",
+      "note": "Stegvis visning och markering för befintligt stoff i de granskade lektionerna. Ämnesförklaringar och exempel ligger i respektive HTML. Se Sols protokoll för kapitel kapitel-1."
+    },
+    "ma5/kapitel-2/talteori.css": {
+      "sourceDigest": "bebe59138b3a51f7239ca78584d4575e254f230baa3b3d7490d7e413a82e2b84",
+      "kind": "technical-only",
+      "note": "Stegvis visning och markering för befintligt stoff i de granskade lektionerna. Ämnesförklaringar och exempel ligger i respektive HTML. Se Sols protokoll för kapitel kapitel-2."
+    },
+    "ma5/kapitel-2/talteori.js": {
+      "sourceDigest": "848874d3c42f77200820aa2fb730fe6cf454cb16853a82e8b1d7860f4a272958",
+      "kind": "technical-only",
+      "note": "Stegvis visning och markering för befintligt stoff i de granskade lektionerna. Ämnesförklaringar och exempel ligger i respektive HTML. Se Sols protokoll för kapitel kapitel-2."
+    },
+    "ma5/kapitel-1/qa/visuell-mangdlara.cjs": {
+      "sourceDigest": "c1f09c697d3aeaa8f5ab1fa6a038b670c6b66c973de26c4ec331d0cc48bb5b21",
+      "kind": "technical-only",
+      "note": "Playwright-test av lektionsmodeller. Laddas enbart vid lokal kvalitetskontroll."
+    },
+    "ma5/kapitel-2/qa/talsteg.cjs": {
+      "sourceDigest": "aa445d91a8175b4675fc0164ef62198e2c775b6baf18cf87be3cc8cb845ed60d",
+      "kind": "technical-only",
+      "note": "Playwright-test av lektionsmodeller. Laddas enbart vid lokal kvalitetskontroll."
     }
   },
   "exclusions": {
