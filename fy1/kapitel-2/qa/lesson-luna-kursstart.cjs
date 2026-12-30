@@ -121,6 +121,7 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     assert.match(await instruction.innerText(),/Gemensamt.*Vi prövar modellen på projektorn/s);
    }
 
+   if(name==='si-systemet')await page.locator('[data-shape="volume"]').click();
    await page.locator('#repeatmode').click();
    await page.locator('.slide.active .side .jf-link').waitFor({state:'visible'});
    await page.locator('#classmode').click();
