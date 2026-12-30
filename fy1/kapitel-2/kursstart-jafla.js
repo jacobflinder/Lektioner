@@ -216,12 +216,15 @@ btn('Visa mig steg för steg med en figur',()=>{
   const prefix=(el,text,key)=>{if(!el)return;const ns='http://www.w3.org/1998/Math/MathML',row=document.createElementNS(ns,'mrow'),a=document.createElementNS(ns,'mi'),b=document.createElementNS(ns,'mi');a.setAttribute('mathvariant','normal');b.setAttribute('mathvariant','normal');a.textContent=text[0];b.textContent=text.slice(1);a.setAttribute('data-light-anchor',key);row.append(a,b);el.replaceWith(row)};
   prefix(q?.[0]?.querySelector('mi[mathvariant="normal"]'),'ms','time');
   prefix(q?.[1]?.querySelector('mi[mathvariant="normal"]'),'Mm','speed');
-  const units=Array.from(slide?.querySelectorAll('.step p math')||[]).at(-1);
-  if(units)units.setAttribute('data-light-anchor','units');
+  if(slide&&!slide.querySelector('#light-unit-guide')){
+   const source=slide.querySelector('.step p math');
+   if(source){const hint=document.createElement('p');hint.id='light-unit-guide';hint.hidden=true;const math=source.cloneNode(true);math.setAttribute('data-light-anchor','units');hint.append(math);slide.querySelector('.light-route').after(hint)}
+  }
+  slide?.querySelectorAll('.step .calculation .si-math').forEach(e=>e.style.removeProperty('display'));
  }
  let k=0,answer=false;
  function demonstrate(){
-  if(si&&i===3){const slides=active()?.querySelectorAll('.step');if(slides&&k>=1){slides[0]?.classList.add('open');if(k===3)slides[1]?.classList.add('open');document.querySelector('#step')?.dispatchEvent(new Event('input'))}}
+  if(si&&i===3){const slides=active()?.querySelectorAll('.step');if(slides&&k>=1){slides[0]?.classList.add('open');const equations=slides[0]?.querySelectorAll('.si-math');if(equations?.[1])equations[1].style.display=k===1?'none':'';if(k===3){slides[1]?.classList.add('open');const hint=active()?.querySelector('#light-unit-guide');if(hint)hint.hidden=true;}}}
   if(si&&i===7){const b=active()?.querySelector(sequence[k][0]);b?.click();if(k===2){const slider=active()?.querySelector('#dimension-layers input');if(slider){slider.closest('details').open=true;slider.value='10';slider.dispatchEvent(new Event('input',{bubbles:true}))}}}
   if(!si&&i===7){
    const model=active()?.querySelector('#density-model');if(!model)return;
@@ -231,13 +234,14 @@ btn('Visa mig steg för steg med en figur',()=>{
  }
 
  function render(){
- if(si&&i===3&&k===3)active()?.querySelectorAll('.step').forEach(e=>e.classList.add('open'));
+ if(si&&i===3){const hint=active()?.querySelector('#light-unit-guide');if(hint)hint.hidden=k!==3||answer;}
+
  if(!si&&i===7&&k>0){const m=active()?.querySelector('#density-model');if(m&&m.querySelector('#density-point').hasAttribute('hidden')){m.querySelector('#density-material').value='aluminum';m.querySelector('#density-material').dispatchEvent(new Event('change'));m.querySelector('#density-volume').value='20';m.querySelector('#density-volume').dispatchEvent(new Event('input'));m.querySelector('#density-reveal').click()}}
  point(sequence[k][0]);output.replaceChildren();let t=document.createElement('p');t.textContent=sequence[k][answer?2:1];output.append(t);face(answer?4:5);
  const next=document.createElement('button');next.textContent=answer?(k===sequence.length-1?'Pröva själv':'Nästa steg'):'Visa varför';
  next.onclick=()=>{if(!answer){answer=true;demonstrate();render()}else if(++k<sequence.length){answer=false;render()}else{clear();face(6);output.textContent=g[2]}};output.append(next);
  const back=document.createElement('button');back.textContent='Tillbaka';back.disabled=k===0;back.onclick=()=>{k--;answer=false;render()};output.append(back);
- const again=document.createElement('button');again.textContent='Visa igen';again.onclick=()=>{k=0;answer=false;render()};output.append(again)}
+ const again=document.createElement('button');again.textContent='Visa igen';again.onclick=()=>{k=0;answer=false;if(si&&i===3){active()?.querySelectorAll('.step').forEach(e=>e.classList.remove('open'));active()?.querySelectorAll('.si-math').forEach(e=>e.style.removeProperty('display'))}render()};output.append(again)}
  render();
 });
 btn('Hoppa över / stäng stöd',clear);
