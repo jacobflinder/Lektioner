@@ -674,3 +674,17 @@ CI fann horisontell klippning av lutningsformeln Densitet bild 8 vid 390 px och 
 
 ### FY1-KURSSTART-JAFLA-06 · 2026-12-30 · P2
 I 217c4c5 var hjälpvalen samtidiga, förklaringarna korta och pekfiguren olik avataren. SI-systemet och Densitet får stegvis stöd nära valt innehåll, lokala figurer och avatar, samt snedstreck i sammansatta enheter. Horisontella bråk i beräkningar behålls. Vid mobilprov rättades en klippt kub och sökfältets bredd. Se PR för testresultat.
+
+### FY1-KURSSTART-JAFLA-07–12 · 2026-12-30 · Sol till Luna
+- P1, SI bild 7: avrundad frågetext för milligram stämde inte med facit. Fyra decimaler i frågan och lösningen. Lokalt omprov på samtliga tre mätetal.
+- P1, tiopotenser: unärt minus tolkades före potens. Gemensam prioritering i beräkning och förhandsvisning, diagnos beroende på exponentens tecken. Lokalt omprov av −2², (−2)² och 10⁻³.
+- P2, hela elevfrågor: riktade avsikter för 15 frågor enligt Astra, bevarad versal i M/m. Sökning går till förklaring med nya steg. Lokalt omprov av alla avsikter, webbläsarprov för knapp och Enter tillagt.
+- P2, steg och härledningar: ljusets sträcka med 300 · 0,10 och 10⁶ · 10⁻³, materialets densitet via två punkter, volymen ensam och literomvandling. Pekgest flyttas till nytt led i fråge- och figurhjälp. Tidigare steg behålls och separat fördjupning kan väljas.
+- P2, notation: native MathML i hjälpen även för Densitet, upprätta symboler med snedstreck i sammansatta enheter, verkliga bråk för storhetskvoter. Opartisk slutgranskning av synlig notation och layout återstår.
+- Status: rättelser föreslagna i Sols gren. Luna ska kontrollera de nya webbläsarproven, den faktiska pekpositionen och samtliga krav i Astras arbetsorder före godkännande. Publicering sker först efter Luna.
+
+### FY1-KURSSTART-JAFLA-13–16 · Luna · 2026-12-30
+- PR #650, 965b714. Densitetens pektest förväntade sammanhängande text trots MathML-radbrytning. Ändrat till radbrytningstålig kontroll av samma förklaring.
+- SI: hel fråga om ms och m/s gav en allmän begreppsträff. Ny stegvis jämförelse med särskild figur. Tvetydigt m ger två val.
+- SI: sista nollan får jämförelse med ledande och mellanliggande nollor. Densitet: frågan om tyngst material får exempel med olika volymer. Branthet visas med två linjer i samma skala.
+- Syntaxkontroll godkänd. Webbläsarprov för de nya fallen och publiceringskontroll följer på aktuell revision. Se fy1-luna-jafla-650.md.
