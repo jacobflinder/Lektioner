@@ -5176,7 +5176,7 @@
         "härledd enhet"
       ],
       "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
-      "blob": "d26365187450362048d575e9d5612a6e5acc3e7b",
+      "blob": "2f627785966c6ea86de300251230162351725fc5",
       "location": "Bild 1, Bild 2, Bild 6",
       "url": "fy1/kapitel-2/si-systemet/#bild-1",
       "body": "SI ger gemensamma mått för mätningar. Längd meter (m), massa kilogram (kg), tid sekund (s), elektrisk ström ampere (A), temperatur kelvin (K), substansmängd mol (mol), ljusstyrka candela (cd). En fysikalisk storhet är något vi kan mäta. Exempel ℓ=3 m: ℓ är storheten längd, 3 mätetalet och m enheten. Area i m², volym i m³ och hastighet v=s/t i m/s är härledda enheter. Skilj s som storhet för sträcka från s som enhet sekund. Kelvin är SI-grundenhet även när temperatur mäts i °C.",
@@ -5194,7 +5194,7 @@
         "207"
       ],
       "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
-      "blob": "d26365187450362048d575e9d5612a6e5acc3e7b",
+      "blob": "2f627785966c6ea86de300251230162351725fc5",
       "location": "Bild 10",
       "url": "fy1/kapitel-2/si-systemet/#bild-10",
       "body": "Läs s. 18–23. Alla uppgifter 201–207 på s. 23, börja med 201–202 om enhetsomvandlingar och gå vidare till 203–207. Gör klart resten hemma enligt aktuell planering. Sammanfattning: mätetal och enhet, prefix som tiopotens, omvandlingsfaktor i rätt antal dimensioner och s=v·t.",
@@ -5214,7 +5214,7 @@
         "kubikdecimeter"
       ],
       "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
-      "blob": "d26365187450362048d575e9d5612a6e5acc3e7b",
+      "blob": "2f627785966c6ea86de300251230162351725fc5",
       "location": "Bild 8",
       "url": "fy1/kapitel-2/si-systemet/#bild-8",
       "body": "Omvandlingsfaktorn för längd används i två riktningar för area och tre för volym. 1 dm=10 cm, 1 dm²=100 cm² och 1 dm³=1 000 cm³=1 liter. Utgå från sträckan, kvadraten och kuben. Den interaktiva modellen finns i lektionen; dess olika lägen behöver öppnas där. Den nya modellen visar ett lager på 10 × 10 småkuber och upp till tio lager, följt av det bevarade omvandlingsledet.",
@@ -5234,7 +5234,7 @@
         "megameter"
       ],
       "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
-      "blob": "d26365187450362048d575e9d5612a6e5acc3e7b",
+      "blob": "2f627785966c6ea86de300251230162351725fc5",
       "location": "Bild 4",
       "url": "fy1/kapitel-2/si-systemet/#bild-4",
       "body": "Vid konstant hastighet: s=v·t. I lektionens exempel t=0,10 ms=0,10·10⁻³ s och v=300 Mm/s=300·10⁶ m/s. Sätt in: s=v·t=300·10⁶·0,10·10⁻³ m=300·0,10·10⁶·10⁻³ m=30·10⁶⁻³ m=30·10³ m=30 000 m=30 km. Sekunderna förkortas bort. Enhetskontrollen visar m/s multiplicerat med s, vilket ger m.",
@@ -5254,7 +5254,7 @@
         "relativitetsteori"
       ],
       "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
-      "blob": "d26365187450362048d575e9d5612a6e5acc3e7b",
+      "blob": "2f627785966c6ea86de300251230162351725fc5",
       "location": "Bild 5",
       "url": "fy1/kapitel-2/si-systemet/#bild-5",
       "body": "Klassisk fysik beskriver exempelvis en rullande boll. Vid farter nära ljushastigheten behövs relativitetsteori; på atomär och subatomär skala kvantfysik. Mycket små objekt nära ljusfarten kräver relativistisk kvantfysik. Lektionen kopplar Aristoteles, Galilei och Newton till rörelsens beskrivning och Einstein till speciella relativitetsteorin 1905.",
@@ -5275,7 +5275,7 @@
         "mikro"
       ],
       "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
-      "blob": "d26365187450362048d575e9d5612a6e5acc3e7b",
+      "blob": "2f627785966c6ea86de300251230162351725fc5",
       "location": "Bild 1, Bild 3, Bild 7",
       "url": "fy1/kapitel-2/si-systemet/#bild-1",
       "body": "Prefixet motsvarar en tiopotens framför enheten. P peta 10¹⁵, T tera 10¹², G giga 10⁹, M mega 10⁶, k kilo 10³, h hekto 10², da deka 10¹, inget prefix 10⁰, d deci 10⁻¹, c centi 10⁻², m milli 10⁻³, µ mikro 10⁻⁶, n nano 10⁻⁹, p piko 10⁻¹², f femto 10⁻¹⁵, a atto 10⁻¹⁸. Skilj M från m. Ett positivt mätetal på grundpotensform skrivs a·10ⁿ med 1≤a<10. Flyttar man decimaltecknet så att första faktorn blir större måste tiopotensen kompensera. 0,0052 g = 5,2·10⁻³ g = 5,2 mg; 1 500 m = 1,5·10³ m = 1,5 km.",
@@ -20364,7 +20364,7 @@
     "lessons": [
       {
         "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
-        "blob": "d26365187450362048d575e9d5612a6e5acc3e7b",
+        "blob": "2f627785966c6ea86de300251230162351725fc5",
         "cards": [
           {
             "id": "fy1-si-base",
