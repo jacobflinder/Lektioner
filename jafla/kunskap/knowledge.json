@@ -267,7 +267,7 @@
         "223"
       ],
       "path": "fy1/kapitel-2/densitet/densitet.js",
-      "blob": "2d0f39091d7882e073fbb4438ff24a726fd0c618",
+      "blob": "b60797bc05a1225ff22926958f9fcf39d6079947",
       "location": "Bild 10",
       "url": "fy1/kapitel-2/densitet/#bild-10",
       "body": "Läs s. 26–28. Alla uppgifter 214–223 på s. 28. Börja med 214–219, fortsätt med 220–223, gör klart resten hemma. Nästa område är mätnoggrannhet och värdesiffror.",
@@ -287,7 +287,7 @@
         "liter"
       ],
       "path": "fy1/kapitel-2/densitet/densitet.js",
-      "blob": "2d0f39091d7882e073fbb4438ff24a726fd0c618",
+      "blob": "b60797bc05a1225ff22926958f9fcf39d6079947",
       "location": "Bild 2, Bild 3, Bild 4, Bild 5",
       "url": "fy1/kapitel-2/densitet/#bild-2",
       "body": "1 dm³=1 l=1 000 cm³ och 1 cm³=1 ml=0,001 l. Aluminium: 2,7 g/cm³=2 700 g/dm³=2,7 kg/dm³=2 700 kg/m³. Vatten: 1,0 g/cm³=1,0 kg/dm³=1 000 kg/m³. Om samma material fyller 1 000 cm³ i stället för 1 cm³ är både massa och volym 1 000 gånger större. Repetition: 1 m/s=60 m/min=3 600 m/h=3,6 km/h; multiplicera med 3,6 från m/s till km/h, dividera åt andra hållet. 90 km/h=25 m/s. 48 ns=48·10⁻⁹ s=4,8·10·10⁻⁹ s=4,8·10⁻⁸ s. 2,3456 avrundat till tre värdesiffror blir 2,35.",
@@ -307,7 +307,7 @@
         "aluminium"
       ],
       "path": "fy1/kapitel-2/densitet/densitet.js",
-      "blob": "2d0f39091d7882e073fbb4438ff24a726fd0c618",
+      "blob": "b60797bc05a1225ff22926958f9fcf39d6079947",
       "location": "Bild 1, Bild 4, Bild 6",
       "url": "fy1/kapitel-2/densitet/#bild-1",
       "body": "Densiteten ρ=m/V. Stort V för volym, litet v för hastighet. Vid samma volym har det material som har större massa högre densitet. Aluminium ungefär 2,7 g/cm³, vatten ungefär 1,0 g/cm³ (beror bland annat på temperatur och salthalt). Multiplicera definitionens båda led med V: ρ·V=m, alltså m=ρ·V. Dela med ρ: V=m/ρ. Välj form utifrån sökt storhet och enheter som passar ihop.",
@@ -326,10 +326,10 @@
         "massa volym"
       ],
       "path": "fy1/kapitel-2/densitet/densitet.js",
-      "blob": "2d0f39091d7882e073fbb4438ff24a726fd0c618",
+      "blob": "b60797bc05a1225ff22926958f9fcf39d6079947",
       "location": "Bild 7, Bild 8, Bild 9",
       "url": "fy1/kapitel-2/densitet/#bild-7",
-      "body": "För samma material gäller m=ρ·V. Sätt V på x-axeln och m på y-axeln: y=k·x, där k är densiteten. Grafen går genom origo, eftersom noll volym ger noll massa. För aluminium ger ytterligare 10 cm³ ytterligare 27 g, så ρ=Δm/ΔV=27 g/(10 cm³)=2,7 g/cm³. Aluminiumlinjen är brantare än vattenlinjen. Dubblas volymen dubblas massan, densiteten är oförändrad. I den verkliga mätningen: nollställ vågen, mät och väg metallvikter, upprepa avläsningar, beräkna volymen utifrån formen och rita m mot V. Jämför m/V eller uppskatta lutningen av en anpassad linje genom origo. Mätpunkter behöver inte ligga exakt på linjen.",
+      "body": "För samma material gäller m=ρ·V. Sätt V på x-axeln och m på y-axeln: y=k·x, där k är densiteten. Grafen går genom origo, eftersom noll volym ger noll massa. För aluminium ger ytterligare 10 cm³ ytterligare 27 g, så ρ=Δm/ΔV=27 g/(10 cm³)=2,7 g/cm³. Aluminiumlinjen är brantare än vattenlinjen. Dubblas volymen dubblas massan, densiteten är oförändrad. I den verkliga mätningen: nollställ vågen, mät och väg metallvikter, upprepa avläsningar, beräkna volymen utifrån formen och rita m mot V. Jämför m/V eller uppskatta lutningen av en anpassad linje genom origo. Mätpunkter behöver inte ligga exakt på linjen. I modellen visas en referenspunkt vid 10 cm³ och den valda punkten. Vid 20 cm³ aluminium är ΔV=10 cm³ och Δm=27 g. Vid samma volym behöver man välja två olika volymer för en lutningsberäkning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -5176,7 +5176,7 @@
         "härledd enhet"
       ],
       "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
-      "blob": "ae8c32196339621285fcbfe338aa3129712a2faa",
+      "blob": "552accf6541fb834444adda8ef227d29f3d59faa",
       "location": "Bild 1, Bild 2, Bild 6",
       "url": "fy1/kapitel-2/si-systemet/#bild-1",
       "body": "SI ger gemensamma mått för mätningar. Längd meter (m), massa kilogram (kg), tid sekund (s), elektrisk ström ampere (A), temperatur kelvin (K), substansmängd mol (mol), ljusstyrka candela (cd). En fysikalisk storhet är något vi kan mäta. Exempel ℓ=3 m: ℓ är storheten längd, 3 mätetalet och m enheten. Area i m², volym i m³ och hastighet v=s/t i m/s är härledda enheter. Skilj s som storhet för sträcka från s som enhet sekund. Kelvin är SI-grundenhet även när temperatur mäts i °C.",
@@ -5194,7 +5194,7 @@
         "207"
       ],
       "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
-      "blob": "ae8c32196339621285fcbfe338aa3129712a2faa",
+      "blob": "552accf6541fb834444adda8ef227d29f3d59faa",
       "location": "Bild 10",
       "url": "fy1/kapitel-2/si-systemet/#bild-10",
       "body": "Läs s. 18–23. Alla uppgifter 201–207 på s. 23, börja med 201–202 om enhetsomvandlingar och gå vidare till 203–207. Gör klart resten hemma enligt aktuell planering. Sammanfattning: mätetal och enhet, prefix som tiopotens, omvandlingsfaktor i rätt antal dimensioner och s=v·t.",
@@ -5214,10 +5214,10 @@
         "kubikdecimeter"
       ],
       "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
-      "blob": "ae8c32196339621285fcbfe338aa3129712a2faa",
+      "blob": "552accf6541fb834444adda8ef227d29f3d59faa",
       "location": "Bild 8",
       "url": "fy1/kapitel-2/si-systemet/#bild-8",
-      "body": "Omvandlingsfaktorn för längd används i två riktningar för area och tre för volym. 1 dm=10 cm, 1 dm²=100 cm² och 1 dm³=1 000 cm³=1 liter. Utgå från sträckan, kvadraten och kuben. Den interaktiva modellen finns i lektionen; dess olika lägen behöver öppnas där.",
+      "body": "Omvandlingsfaktorn för längd används i två riktningar för area och tre för volym. 1 dm=10 cm, 1 dm²=100 cm² och 1 dm³=1 000 cm³=1 liter. Utgå från sträckan, kvadraten och kuben. Den interaktiva modellen finns i lektionen; dess olika lägen behöver öppnas där. Den nya modellen visar ett lager på 10 × 10 småkuber och upp till tio lager, följt av det bevarade omvandlingsledet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -5234,7 +5234,7 @@
         "megameter"
       ],
       "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
-      "blob": "ae8c32196339621285fcbfe338aa3129712a2faa",
+      "blob": "552accf6541fb834444adda8ef227d29f3d59faa",
       "location": "Bild 4",
       "url": "fy1/kapitel-2/si-systemet/#bild-4",
       "body": "Vid konstant hastighet: s=v·t. I lektionens exempel t=0,10 ms=0,10·10⁻³ s och v=300 Mm/s=300·10⁶ m/s. Sätt in: s=v·t=300·10⁶·0,10·10⁻³ m=300·0,10·10⁶·10⁻³ m=30·10⁶⁻³ m=30·10³ m=30 000 m=30 km. Sekunderna förkortas bort.",
@@ -5254,7 +5254,7 @@
         "relativitetsteori"
       ],
       "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
-      "blob": "ae8c32196339621285fcbfe338aa3129712a2faa",
+      "blob": "552accf6541fb834444adda8ef227d29f3d59faa",
       "location": "Bild 5",
       "url": "fy1/kapitel-2/si-systemet/#bild-5",
       "body": "Klassisk fysik beskriver exempelvis en rullande boll. Vid farter nära ljushastigheten behövs relativitetsteori; på atomär och subatomär skala kvantfysik. Mycket små objekt nära ljusfarten kräver relativistisk kvantfysik. Lektionen kopplar Aristoteles, Galilei och Newton till rörelsens beskrivning och Einstein till speciella relativitetsteorin 1905.",
@@ -5275,7 +5275,7 @@
         "mikro"
       ],
       "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
-      "blob": "ae8c32196339621285fcbfe338aa3129712a2faa",
+      "blob": "552accf6541fb834444adda8ef227d29f3d59faa",
       "location": "Bild 1, Bild 3, Bild 7",
       "url": "fy1/kapitel-2/si-systemet/#bild-1",
       "body": "Prefixet motsvarar en tiopotens framför enheten. P peta 10¹⁵, T tera 10¹², G giga 10⁹, M mega 10⁶, k kilo 10³, h hekto 10², da deka 10¹, inget prefix 10⁰, d deci 10⁻¹, c centi 10⁻², m milli 10⁻³, µ mikro 10⁻⁶, n nano 10⁻⁹, p piko 10⁻¹², f femto 10⁻¹⁵, a atto 10⁻¹⁸. Skilj M från m. Ett positivt mätetal på grundpotensform skrivs a·10ⁿ med 1≤a<10. Flyttar man decimaltecknet så att första faktorn blir större måste tiopotensen kompensera. 0,0052 g = 5,2·10⁻³ g = 5,2 mg; 1 500 m = 1,5·10³ m = 1,5 km.",
@@ -16029,8 +16029,8 @@
       "id": "vt27-fy1-kapitel-2-si-systemet-start",
       "course": "Fy1",
       "title": "Startfråga: SI-systemet · Fysik nivå 1b",
-      "path": "fy1/kapitel-2/si-systemet/index.html",
-      "location": "Startfråga och återblick",
+      "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
+      "location": "Bild 1",
       "keywords": [
         "startfråga",
         "återblick",
@@ -16038,24 +16038,24 @@
         "kapitel",
         "systemet"
       ],
-      "body": "Öppningsfråga: Tänk på en mätning från tidigare fysik eller vardagen. Vilken storhet beskriver den, och vilken enhet använde du?\n\nÅterblick: Aktivera tidigare mätkunskaper och skilj mellan storheten du mäter, mätetalet och enheten. Planeringen namnger ingen föregående lektion inför detta första pass i Andra chansen-kedjan.\n\nBörja med ett eget försök. Öppna återblicken när du har formulerat ditt exempel.",
-      "exercise": "Tänk på en mätning från tidigare fysik eller vardagen. Vilken storhet beskriver den, och vilken enhet använde du?",
-      "hint": "Namnge vad du mätte först. Skriv sedan mätetalet och enheten var för sig.",
-      "motivation": "Detta är första passet i Andra chansen-kedjan. Starten aktiverar tidigare mätkunskaper utan att hitta på en namngiven föregående lektion.",
+      "body": "Startfråga: Hur mycket är 10³ som vanligt tal? Vad betyder en negativ exponent i 10⁻³? Börja med ett eget försök. 10³ är tusen och 10⁻³ är en tusendel.",
+      "exercise": "Vad betyder en negativ exponent?",
+      "hint": "Skriv tiopotensen som en kvot.",
+      "motivation": "Aktiverar tiopotenser före prefix och enhetsbyten.",
       "workedMath": [],
-      "interpretation": "Jafla visar stöd stegvis efter elevens första försök. Källan är den publicerade webbsidan och den här lektionens tillagda startfråga.",
+      "interpretation": "Försök själv innan återkopplingen visas.",
       "kind": "knowledge",
-      "blob": "220b3f52bf2b7217e23aca5019caffb1ac6837f2",
-      "review": "source-bound pilot; teacher review pending",
+      "blob": "552accf6541fb834444adda8ef227d29f3d59faa",
+      "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Avgränsad startfråga och återblick; inte fullständigt facit eller originalkällgranskning",
-      "url": "fy1/kapitel-2/si-systemet/"
+      "url": "fy1/kapitel-2/si-systemet/#bild-1"
     },
     {
       "id": "vt27-fy1-kapitel-2-densitet-start",
       "course": "Fy1",
       "title": "Startfråga: Densitet · Fysik nivå 1b",
-      "path": "fy1/kapitel-2/densitet/index.html",
-      "location": "Startfråga och återblick",
+      "path": "fy1/kapitel-2/densitet/densitet.js",
+      "location": "Bild 1",
       "keywords": [
         "startfråga",
         "återblick",
@@ -16063,17 +16063,17 @@
         "kapitel",
         "densitet"
       ],
-      "body": "Öppningsfråga: Om två föremål har samma volym men olika massa, vilket mått skiljer dem åt?\n\nÅterblick från SI-systemet: Densitet är massa per volym, ρ=m/V. Jämför samma volym och kontrollera att enheterna för massa och volym används konsekvent.\n\nBörja med ett eget försök. Öppna återblicken när du har formulerat vilken regel, definition eller modell som kan hjälpa.",
-      "exercise": "Om två föremål har samma volym men olika massa, vilket mått skiljer dem åt?",
-      "hint": "Densitet är massa per volym, ρ=m/V. Jämför samma volym och kontrollera att enheterna för massa och volym används konsekvent.",
-      "motivation": "Startfrågan kopplar dagens innehåll till SI-systemet och gör elevens val av samband synligt.",
+      "body": "Två lika stora klossar av trä och metall. Förutsäg vad vågen skulle visa och varför. Vid lika volym jämförs massorna; den kloss med större massa har större densitet. Vilken det är beror på materialen.",
+      "exercise": "Två lika stora klossar har olika massa. Hur jämför du densiteten?",
+      "hint": "Vad hålls lika?",
+      "motivation": "Knyt tillbaka till massa, volym och passande enheter.",
       "workedMath": [],
-      "interpretation": "Jafla visar stöd stegvis efter elevens första försök. Källan är den publicerade webbsidan och den här lektionens tillagda startfråga.",
+      "interpretation": "Försök själv före nästa steg.",
       "kind": "knowledge",
-      "blob": "6af83577081c2e1db2b3eb6d2797558039eb400f",
-      "review": "source-bound pilot; teacher review pending",
+      "blob": "b60797bc05a1225ff22926958f9fcf39d6079947",
+      "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Avgränsad startfråga och återblick; inte fullständigt facit eller originalkällgranskning",
-      "url": "fy1/kapitel-2/densitet/"
+      "url": "fy1/kapitel-2/densitet/#bild-1"
     },
     {
       "id": "vt27-fy1-kapitel-2-matnoggrannhet-start",
@@ -20364,7 +20364,7 @@
     "lessons": [
       {
         "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
-        "blob": "ae8c32196339621285fcbfe338aa3129712a2faa",
+        "blob": "552accf6541fb834444adda8ef227d29f3d59faa",
         "cards": [
           {
             "id": "fy1-si-base",
@@ -20414,7 +20414,7 @@
       },
       {
         "path": "fy1/kapitel-2/densitet/densitet.js",
-        "blob": "2d0f39091d7882e073fbb4438ff24a726fd0c618",
+        "blob": "b60797bc05a1225ff22926958f9fcf39d6079947",
         "cards": [
           {
             "id": "fy1-density-definition",
