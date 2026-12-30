@@ -3338,6 +3338,11 @@
       "kind": "technical-only",
       "sourceDigest": "e500a6d0b46192d36ca7af1805b261cd24ee78e7a52475f5bc9df44d982c5e28",
       "note": "Test och bildinsamling för oberoende granskning av SI-systemet och Densitet. Laddas inte av elevsidorna."
+    },
+    "fy1/kapitel-2/qa/lesson-luna-kursstart.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "a321fdfb9060d7070a3c17d6aefe7864058b817c85efa8cabb0c4d6730c56751",
+      "note": "Oberoende webbläsarprov för kursstartens stöd, skyddade lägen och tangentbord. Testfilen laddas inte av elevsidorna."
     }
   },
   "exclusions": {
