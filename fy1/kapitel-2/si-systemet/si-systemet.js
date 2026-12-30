@@ -265,8 +265,8 @@
     const buttons = Array.from(model.querySelectorAll('[data-shape]'));
     const output = model.querySelector('output');
     const check = model.querySelector('[data-check-dimension]');
-    const layers=document.createElement('div'); layers.hidden=true; layers.id='dimension-layers';
-    layers.innerHTML='<label>Visa lager i kuben <input type="range" min="1" max="10" value="1" aria-label="Antal synliga lager"></label><svg viewBox="0 -22 230 150" role="img" aria-label="Stapling av rutnät med hundra kuber per lager"></svg><p aria-live="polite"></p>';
+    const layers=document.createElement('details'); layers.hidden=true; layers.id='dimension-layers';
+    layers.innerHTML='<summary>Undersök kubens lager</summary><label>Visa lager i kuben <input type="range" min="1" max="10" value="1" aria-label="Antal synliga lager"></label><svg viewBox="0 -22 230 150" role="img" aria-label="Stapling av rutnät med hundra kuber per lager"></svg><p aria-live="polite"></p>';
     model.insertBefore(layers,check);
     const layerSlider=layers.querySelector('input');
     function drawLayers(){
@@ -286,7 +286,7 @@
 
     function choose(nextShape) {
       shape = nextShape;
-      layers.hidden=shape!=='volume'; layerSlider.value='1'; drawLayers();
+      layers.hidden=shape!=='volume'; layers.open=false; layerSlider.value='1'; drawLayers();
       const [, title, path, given] = modelShapes[shape];
       model.querySelector('svg title').textContent = title;
       model.querySelector('figure svg path').setAttribute('d', path);
