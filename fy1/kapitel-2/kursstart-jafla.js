@@ -142,7 +142,72 @@ const clear=()=>{gestureActive=false;gestureTarget=null;gestureFallback=null;ges
 const active=()=>document.querySelector('.slide.active');
 const target=()=>{const i=getIndex();const sel=si?(i===3?'.light-route':i===7?'#dimension-model':i===1||i===2?'.side':'.body-copy'):(i===7?'#density-model':i===0||i===3||i===8?'.side':'.body-copy');return active()?.querySelector(sel)};
 function point(selector){if(!guides[getIndex()])return;const t=selector?active()?.querySelector(selector):target();if(!t||!t.getClientRects().length)return;if(mark!==t){clear();mark=t;t.dataset.jaflaOutline=t.style.outline;t.style.outline='3px solid #08788b';if(t.hasAttribute('data-delta-v')||t.hasAttribute('data-delta-m')){t.dataset.jaflaStroke=t.style.stroke;t.style.stroke='#08788b';}}face(2);output.replaceChildren();const cue=document.createElement('p');cue.textContent='Titta här: '+guides[getIndex()][0];output.append(cue);const fallback=newExplanation(cue);beginGesture(null,fallback);const view=document.createElement('button');view.type='button';view.textContent='Till markerad detalj';view.onclick=()=>{t.scrollIntoView({block:'center',behavior:'instant'});positionPointer()};output.append(view);}
+// Lokala räkneuppgifter med återkoppling på tal, enhet och vanliga fel.
+let practiceRound=0;
+function readCalculation(text){
+ const raw=text.trim().replace(/,/g,'.').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/²/g,'^2').replace(/³/g,'^3');
+ if(!raw||raw.length>80||/[^0-9eE+*/^().\-\s]/.test(raw))return NaN;
+ const tokens=raw.match(/(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|[()+*/^\-]/g)||[];
+ if(tokens.join('')!==raw.replace(/\s/g,''))return NaN;
+ let pos=0;
+ function atom(){const t=tokens[pos++];if(t==='('){const v=sum();if(tokens[pos++]!==')')throw Error();return v}if(t==='-')return -atom();if(t==='+')return atom();if(t===undefined||!/^\d|^\./.test(t))throw Error();return Number(t)}
+ function power(){let v=atom();if(tokens[pos]==='^'){pos++;const e=power();if(Math.abs(e)>20)throw Error();v=v**e}return v}
+ function product(){let v=power();while(tokens[pos]==='*'||tokens[pos]==='/'){const op=tokens[pos++],r=power();v=op==='*'?v*r:v/r}return v}
+ function sum(){let v=product();while(tokens[pos]==='+'||tokens[pos]==='-'){const op=tokens[pos++],r=product();v=op==='+'?v+r:v-r}return v}
+ try{const v=sum();return pos===tokens.length&&Number.isFinite(v)?v:NaN}catch{return NaN}
+}
+function practiceSpec(i,round){
+ const n=round%3, pick=a=>a[n];
+ if(!si){
+  const rho=pick([2,2.7,4]),V=pick([3,5,2]),m=rho*V;
+  if(i===3)return {q:'Ett homogent material har densiteten '+rho.toLocaleString('sv-SE')+' g/cm³. Vad är massan vid '+V+' cm³?',v:m,u:'g',wrong:[[rho/V,'Du verkar ha delat densiteten med volymen. Varje cm³ bidrar med '+rho+' g. Multiplicera med antalet cm³.'],[V/rho,'När massan söks multiplicerar du densitet och volym.']],why:'m = ρ · V = '+rho+' g/cm³ · '+V+' cm³ = '+Number(m.toFixed(5))+' g. cm³ förkortas bort.'};
+  if(i===4)return {q:'Aluminium har densiteten 2,7 g/cm³. Vad är densiteten uttryckt i kg/dm³?',v:2.7,u:'kg/dm³',wrong:[[2700,'En dm³ innehåller 1 000 cm³, men 1 000 g är också 1 kg. Faktorerna tar ut varandra.']],why:'2,7 g/cm³ = 2 700 g/dm³ = 2,7 kg/dm³.'};
+  if(i===5)return {q:'En bit har massan '+Number(m.toFixed(5)).toLocaleString('sv-SE')+' g och densiteten '+rho.toLocaleString('sv-SE')+' g/cm³. Hur stor är volymen?',v:V,u:'cm³',wrong:[[m*rho,'Du har multiplicerat. För att få volymen delar du massan med densiteten.']],why:'V = m/ρ = '+Number(m.toFixed(5))+' g / ('+rho+' g/cm³) = '+V+' cm³.'};
+  if(i===7)return {q:'För samma material ökar volymen med '+V+' cm³ och massan med '+Number(m.toFixed(5)).toLocaleString('sv-SE')+' g. Vad är densiteten?',v:rho,u:'g/cm³',wrong:[[m*V,'Lutningen är massaändring delad med volymändring.']],why:'ρ = Δm/ΔV = '+Number(m.toFixed(5))+' g / '+V+' cm³ = '+rho+' g/cm³.'};
+ }else{
+  if(i===7){const x=pick([1,2,3]);return {q:'Hur många cm³ är '+x+' dm³?',v:1000*x,u:'cm³',wrong:[[10*x,'Faktorn 10 gäller en kant. Volymen har tre riktningar.'],[100*x,'100 gäller en area. För volym behövs tre faktorer 10.']],why:x+' · (10 cm)³ = '+(1000*x)+' cm³.'}}
+  if(i===3){const t=pick([2,3,4]);return {q:'En kropp rör sig med 4 m/s i '+t+' s. Hur lång är sträckan i meter?',v:4*t,u:'m',wrong:[[4/t,'Sträckan är hastigheten multiplicerad med tiden.']],why:'s = v · t = 4 m/s · '+t+' s = '+4*t+' m.'}}
+ }
+ return null
+}
+function numericPractice(i,challenge=false){
+ const spec=practiceSpec(i,practiceRound);if(!spec)return false;
+ clear();face(6);
+ const title=document.createElement('p');title.textContent=spec.q;output.append(title);
+ const label=document.createElement('label');label.textContent='Skriv ditt värde eller din beräkning';const input=document.createElement('input');input.type='text';input.setAttribute('aria-label','Beräkning');input.placeholder='Till exempel 2,7 × 3';input.autocomplete='off';label.append(input);output.append(label);
+ const pad=document.createElement('div');pad.className='jf-math-pad';pad.setAttribute('aria-label','Matematikknappar');
+ for(const [key,value] of [['×',' × '],['÷',' / '],['10ˣ','10^'],['x²','^2'],['x³','^3'],['(', '('],[')',')']]){
+  control(pad,key,()=>{input.setRangeText(value,input.selectionStart,input.selectionEnd,'end');input.focus()})
+ }
+ output.append(pad);
+ const unitLabel=document.createElement('label');unitLabel.textContent='Enhet ';const unit=document.createElement('select');unit.setAttribute('aria-label','Svarets enhet');
+ for(const u of ['Välj enhet','g','kg','cm³','dm³','m³','g/cm³','kg/dm³','kg/m³','m','s']){const o=document.createElement('option');o.value=u;o.textContent=u;unit.append(o)}unitLabel.append(unit);output.append(unitLabel);
+ const feedback=document.createElement('div');feedback.className='jf-math-feedback';feedback.setAttribute('role','status');output.append(feedback);let attempts=0;
+ function check(){
+  const v=readCalculation(input.value);feedback.replaceChildren();
+  const msg=t=>{const p=document.createElement('p');p.textContent=t;feedback.append(p)};
+  if(!Number.isFinite(v)){msg('Skriv ett tal eller en beräkning, till exempel 2,7 × 3. Kontrollera parenteserna.');return}
+  if(unit.value==='Välj enhet'){msg('Välj också enhet för den storhet du söker.');return}
+  const close=(a,b)=>Math.abs(a-b)<1e-8*Math.max(1,Math.abs(b));
+  if(close(v,spec.v)&&unit.value===spec.u){face(4);msg('Ditt värde och din enhet stämmer. '+spec.why);control(feedback,'Ny uppgift',()=>{practiceRound++;numericPractice(i,challenge)});return}
+  attempts++;face(3);
+  if(close(v,spec.v))msg('Talet stämmer. Kontrollera enheten för den storhet som efterfrågas.');
+  else {const wrong=spec.wrong.find(([w])=>close(v,w));msg(wrong?wrong[1]:'Börja med att markera vad som är givet och vad du söker. '+(attempts>1?spec.why:'Försök igen med rätt räknesätt.'))}
+  if(attempts===1)control(feedback,'Visa ett förklarande steg',()=>{msg(spec.why)});
+ }
+ control(output,'Kontrollera mitt svar',check).className='jf-primary';
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}});
+ control(output,'Jämför med förklaringen',()=>{
+  feedback.replaceChildren();const solution=document.createElement('p');solution.textContent=spec.why;feedback.append(solution);face(5);
+  control(feedback,'Jag kunde förklara',()=>{face(4);feedback.textContent='Gå vidare till en ny uppgift när du är redo.'});
+  control(feedback,'Jag vill försöka igen',()=>numericPractice(i,challenge));
+ });
+ control(output,'Ny uppgift',()=>{practiceRound++;numericPractice(i,challenge)});
+ return true
+}
+
 function exercise(i,challenge=false){
+ if(numericPractice(i,challenge))return;
  clear();face(6);
  const a=activities[i];if(!a)return;
  const prompt=document.createElement('p');prompt.textContent=a[challenge?6:4];output.append(prompt);
@@ -480,6 +545,35 @@ function firstLook(i){
  const observations=si?['Börja på 1. Varje steg åt höger i figuren delar talet med tio.','Den hela sträckan är 6 m, och tiden är 2 s.','Jämför var bokstäverna och snedstrecket sitter.','Börja med sträckan mellan sändaren och mottagaren.','Hitta kolumnen för större föremål.','Alla tre talen börjar med nollor. Leta efter den första siffran som inte är noll.','De tre uttrycken ska beskriva exakt samma massa.','Längs kanten ryms tio lika stora småkuber.','','Jämför en meter med tio decimeter och hundra centimeter.']:['Klossarna har samma volym. Vi vill jämföra hur mycket massa som ryms i den volymen.','Tänk på samma rörelse under olika lång tid.','Vi vill skriva 48 ns på grundpotensform i sekunder.','Kuberna har samma volym: 1 cm³ vardera.','Varje liten aluminiumkub har volymen 1 cm³ och massan 2,7 g.','Vi börjar med definitionen. Vilken storhet behöver stå ensam?','Titta där vardera grafen möter den lodräta axeln.','Volymen ligger på den vågräta axeln, massan på den lodräta.','Hitta nollstrecket på linjalen.','Vi behöver veta vilka värden vi har och vilken storhet vi söker.'];
  return observations[i]
 }
+// Hjälp till den specifika frågan om liter, skild från materialfiguren.
+function litreQuestionHelp(initial=0){
+ if(si||getIndex()!==3)return;
+ tidy();let phase=initial;
+ function draw(){
+  clear();output.classList.add('jf-story');nav.hidden=true;face(phase===2?4:2);
+  const title=document.createElement('strong');title.textContent='Hur stor del av en liter är 1 cm³?';output.append(title);
+  const fig=document.createElement('figure');fig.className='jf-art';
+  let art='<path d="M25 35H113V123H25Z M25 35L45 19H133L113 35 M113 35L133 19V107L113 123" fill="#d2eee8" stroke="#146b65" stroke-width="2"/>';
+  if(phase>=1){
+   for(let k=1;k<10;k++){let d=8.8*k;art+='<path d="M'+(25+d)+' 35v88 M25 '+(35+d)+'h88" stroke="#368b82" stroke-width=".8" fill="none"/>'}
+  }
+  art+='<text x="69" y="146" text-anchor="middle" font-size="13" fill="#173b48">1 dm = 10 cm</text>';
+  if(phase>=1)art+='<text x="215" y="55" text-anchor="middle" font-size="14" fill="#173b48">10 · 10</text><text x="215" y="76" text-anchor="middle" font-size="14" fill="#006757">= 100 per lager</text>';
+  if(phase>=2)art+='<text x="215" y="105" text-anchor="middle" font-size="14" fill="#173b48">10 lager</text><text x="215" y="126" text-anchor="middle" font-size="14" fill="#006757">= 1 000 kuber</text>';
+  fig.innerHTML='<svg viewBox="0 0 310 160" role="img" aria-label="Kub med kanten 10 centimeter'+(phase?' och hundra rutor i ett lager':'')+'" style="width:100%;display:block">'+art+'</svg>';
+  const cap=document.createElement('figcaption');cap.textContent='Varje liten kub har kanten 1 cm och volymen 1 cm³. Bilden visar ett av kubens lager.';fig.append(cap);output.append(fig);
+  const p=para(['En liter är 1 dm³. En kub med kanten 1 dm har kanten 10 cm. Hur många centimeter ryms längs en kant?','Längs en kant ryms 10 småkuber. Ett lager har 10 rader med 10 kuber i varje rad. Det blir 10 · 10 = 100 kuber.','Kuben är också 10 cm hög. Det behövs därför 10 lager med 100 kuber i varje. Totalt ryms 10 · 10 · 10 = 1 000 kuber. En kubikcentimeter är en tusendel av en liter.'][phase]);
+  if(phase===2){
+   const eq=document.createElement('div');eq.className='jf-volume-equations';eq.innerHTML='<math display="block"><mn>1</mn><mspace width=".2em"/><msup><mi mathvariant="normal">dm</mi><mn>3</mn></msup><mo>=</mo><msup><mrow><mo>(</mo><mn>10</mn><mspace width=".2em"/><mi mathvariant="normal">cm</mi><mo>)</mo></mrow><mn>3</mn></msup><mo>=</mo><msup><mn>10</mn><mn>3</mn></msup><mspace width=".2em"/><msup><mi mathvariant="normal">cm</mi><mn>3</mn></msup><mo>=</mo><mn>1000</mn><mspace width=".2em"/><msup><mi mathvariant="normal">cm</mi><mn>3</mn></msup></math><math display="block"><mn>1</mn><mspace width=".2em"/><msup><mi mathvariant="normal">cm</mi><mn>3</mn></msup><mo>=</mo><mn>0,001</mn><mspace width=".2em"/><mi mathvariant="normal">l</mi></math>';output.append(eq);
+   control(output,'Pröva själv',()=>{tidy();para('Hur många cm³ är 2 liter?');control(output,'Visa svaret',()=>para('2 · 1 000 = 2 000 cm³.'))});
+  }else control(output,'Nästa steg',()=>{phase++;draw()}).className='jf-primary';
+  if(phase)control(output,'Tillbaka',()=>{phase--;draw()});
+  control(output,'Visa igen',()=>{phase=0;draw()});
+  if(phase)control(output,'Börja från grunden',()=>{phase=0;draw()});
+  const focus=newExplanation(p,phase===2?'answer':'text');focusOutput();beginGesture(focus);
+ }
+ draw()
+}
 function lessonHelp(i,mode='why',initial=0){
  if(!stories[i]||i!==getIndex())return;
  tidy();const [question,a,b]=stories[i];let phase=initial;
@@ -597,10 +691,11 @@ document.querySelectorAll('.slide').forEach((slide,i)=>{
  blocks.forEach((block,j)=>{
  const b=document.createElement('button');b.type='button';b.className='jf-link';b.hidden=true;b.dataset.focusExclude='';
  const step=block.matches('.step'),side=block.matches('.side');
+ const localQuestion=!si&&i===3&&!step&&!side?block.querySelector('.question'):null;
  const label=step?'Hur kom vi hit?':side?(block.querySelector('table')?'Förklara tabellen':'Förklara figuren'):'Hjälp mig här';
  b.innerHTML='<img alt="" src="'+avatar.src+'">'+label;
- block.append(b);
- b.onclick=()=>{origin=b;showHelp();dock(b);lessonHelp(i,'why',step?1:0);
+ if(localQuestion){localQuestion.after(b);b.setAttribute('aria-label','Hjälp mig med frågan om liter och kubikcentimeter')}else block.append(b);
+ b.onclick=()=>{origin=b;showHelp();dock(b);if(localQuestion){litreQuestionHelp();return}lessonHelp(i,'why',step?1:0);
  if(step){
  const local=Number(block.dataset.step);
  const reason=si?{3:['Tiden måste uttryckas i sekunder för att sekunderna i hastighetens nämnare ska kunna förkortas bort.','Samla 300 och 0,10 för sig. De ger 30. Tiopotenserna ger tusen. Då får du 30 000 meter.'],6:['Faktorn blev tusen gånger större. Därför behövs 10⁻³.','Från 1 500 till 1,5 delar vi med tusen. Faktorn 10³ återställer värdet.']}:{1:['Varje minut går du 60 meter. På en timme hinner du sextio sådana sträckor.','För att gå tillbaka till m/s delar du 90 med 3,6. Kontrollera genom att multiplicera 25 med 3,6.'],2:['Behåll de tre första värdesiffrorna i 2,3456. Siffran direkt efter fyran är 5, så höj fyran till fem: 2,35.','Skriv 48 som 4,8 gånger tio. Tio gånger 10⁻⁹ är 10⁻⁸.'],3:['En liter är 1 dm³. En liten cm³ är en av tusen lika stora delar av litern.'],4:['En dm³ innehåller tusen cm³. Massan i gram blir därför tusen gånger större än för en cm³.','En m³ innehåller tusen dm³. Multiplicera därför 2,7 kg med tusen.']};
