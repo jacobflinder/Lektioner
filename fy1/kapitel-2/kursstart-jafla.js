@@ -135,7 +135,7 @@ function newExplanation(node,kind='text'){
 function beginGesture(target=null,fallback=null){
  gestureTarget=target;gestureFallback=fallback;gestureActive=true;gesture.classList.remove('jf-motion');positionPointer();
  // Force only one intentional motion for each new teaching step; no loop.
- void gesture.offsetWidth;gesture.classList.add('jf-motion')
+ void gesture.offsetWidth;gesture.classList.add('jf-motion');if(target?.isConnected)target.scrollIntoView({block:'nearest',behavior:'instant'})
 }
 addEventListener('resize',positionPointer);addEventListener('scroll',positionPointer,true);
 const clear=()=>{gestureActive=false;gestureTarget=null;gestureFallback=null;gesture.hidden=true;gesture.classList.remove('jf-motion');if(gesture.parentNode!==panel)panel.insertBefore(gesture,nav);avatar.hidden=false;avatar.style.removeProperty('display');output.classList.remove('jf-story');if(mark){mark.style.outline=mark.dataset.jaflaOutline||'';mark.style.stroke=mark.dataset.jaflaStroke||'';delete mark.dataset.jaflaOutline;delete mark.dataset.jaflaStroke;mark=null}output.replaceChildren();pointer.style.display='none'};
