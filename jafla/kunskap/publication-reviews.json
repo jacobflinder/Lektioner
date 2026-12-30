@@ -1538,7 +1538,7 @@
     },
     "fy1/kapitel-2/si-systemet/index.html": {
       "kind": "content",
-      "sourceDigest": "98171cc14933d699c13f7f3307304de81d5f03df30dcbd86a5eb09ecfea555fb",
+      "sourceDigest": "a1ad09f235ff82f5ebea83516532c9725826677982f2c8d6ee853129d9d62644",
       "cardIds": [
         "fy1-si-base",
         "fy1-si-book",
@@ -1567,7 +1567,7 @@
     },
     "fy1/kapitel-2/densitet/index.html": {
       "kind": "content",
-      "sourceDigest": "da5c93fc2992574a83ef6f711200104624ff4f8fc3746d2b841cd68e6a10996d",
+      "sourceDigest": "08c064be37e0c336f33c57a2aa3b3e3ea13f94e5f3803d64467ed52c46153267",
       "cardIds": [
         "fy1-density-book",
         "fy1-density-convert",
@@ -3312,7 +3312,7 @@
     },
     "fy1/kapitel-2/kursstart-jafla.js": {
       "kind": "content",
-      "sourceDigest": "0bba0275f05e1f0429e775301211b5fdb004e53d01f376e596455b75ab0be5f7",
+      "sourceDigest": "384cab0dfdfcefbb71eea7c04dc9bdadc5951b175965855ce6469652b0579c42",
       "affectedLessons": [
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html"
@@ -3326,7 +3326,7 @@
     },
     "fy1/kapitel-2/qa/lesson-kursstart-jafla.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "3063e9fa2b242bcdb6ad4f7f9ca57e2cc553c0a284b8578f4bb066b4b81d4f65",
+      "sourceDigest": "727958dd0ed6825f023505d1b9253c0e2f93d54970e327f0a5653013cbeda2ca",
       "note": "Browser-QA för befintligt innehåll och valbart stöd. Testfilen laddas inte av elevsidorna och ändrar inga elevsvar."
     }
   },
