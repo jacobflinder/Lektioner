@@ -1538,7 +1538,7 @@
     },
     "fy1/kapitel-2/si-systemet/index.html": {
       "kind": "content",
-      "sourceDigest": "39371ab9b501d91792b6a79dcd06a725c38aae584ad35bf9a0ef22c07ea4dc2e",
+      "sourceDigest": "27bebe293cf16af1338fa477de1fd46a0d442a4fb930693a095c15c4e7fa3824",
       "cardIds": [
         "fy1-si-base",
         "fy1-si-book",
@@ -1567,7 +1567,7 @@
     },
     "fy1/kapitel-2/densitet/index.html": {
       "kind": "content",
-      "sourceDigest": "62e2498099712c1e5d50e4077114634f9667e2064051aff3e515b6aaeff15237",
+      "sourceDigest": "8c11cfc4220bb41b10c64d836eb52daa7aa41a50ffe035eba4843de60c004a8a",
       "cardIds": [
         "fy1-density-book",
         "fy1-density-convert",
@@ -3312,7 +3312,7 @@
     },
     "fy1/kapitel-2/kursstart-jafla.js": {
       "kind": "content",
-      "sourceDigest": "1f312c067fa2fa7d1ddc78a63b940e8d620acc338678eb90fc43b6bd823c4c27",
+      "sourceDigest": "af67a032743dd8e6278b1b7a671db9b30b0670aed462b3b4f118899a665941bc",
       "affectedLessons": [
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html"
@@ -3341,7 +3341,7 @@
     },
     "fy1/kapitel-2/qa/lesson-luna-kursstart.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "74d9c9f84fa7fe03d3d1cab05dd575a6ec47662d98efb64e3dba9cd0383e4b12",
+      "sourceDigest": "b13200f093f50c2a419a1cd727e7fdb6581a105e17dbc2bcfa6b0883c2fa58cb",
       "note": "Webbläsarprov för kursstartens hjälp, figursteg och enhetstypografi. Laddas enbart under test."
     },
     "fy1/kapitel-2/qa/lesson-densitet.cjs": {

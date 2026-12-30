@@ -49,8 +49,6 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
    await shared.waitFor({state:'visible'});
    await page.waitForFunction(()=>!document.querySelector('button[data-jafla-source-help]')?.disabled,{},{timeout:20000});
    await shared.click();
-   await host.getByText('Fler val',{exact:true}).click();
-   await host.getByRole('button',{name:'Öppna övrig bildhjälp'}).click();
    const sharedDialog=page.locator('[data-jafla-source-dialog]');
    await sharedDialog.waitFor({state:'visible'});
    for(const index of name==='si-systemet'?['8','10']:['10']){
@@ -58,6 +56,7 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     await shared.waitFor({state:'hidden'});
     await sharedDialog.waitFor({state:'hidden'});
     assert(await host.isHidden());
+    assert(await page.locator('#jf-start-guide').isHidden());
     assert.equal(await page.locator('html').getAttribute('data-fy1-protected'),'');
    }
    await page.locator('#jump').selectOption('0');
