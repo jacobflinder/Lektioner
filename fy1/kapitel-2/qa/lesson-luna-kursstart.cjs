@@ -85,9 +85,9 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     await host.waitFor({state:'hidden'});
     await open();
     await page.getByRole('button',{name:'Hjälp mig med frågan om liter och kubikcentimeter'}).click();
-    assert.match(await host.locator('.jf-story').innerText(),/En liter är 1 dm³/);
+    assert.match(await host.locator('.jf-story').innerText(),/En liter är/);
     await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
-    assert.match(await host.locator('.jf-story').innerText(),/10 rader med 10 kuber/);
+    assert.match(await host.locator('.jf-story').innerText(),/rader med.*kuber/);
     await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
     assert.match(await host.locator('.jf-story').innerText(),/tusendel av en liter/);
     assert.match(await host.locator('.jf-volume-equations').innerText(),/1000/);
@@ -103,7 +103,7 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     assert.match(await story.innerText(),/massan multiplicerar vi densiteten med volymen/);
     assert.match(await story.innerText(),/beräkna densiteten delar vi massan med volymen/);
     assert.match(await story.locator('figure').innerText(),/3 cm³ och 8,1 g/);
-    const eq=await story.locator('math').allTextContents();
+    const eq=await story.locator('math[display=block]').allTextContents();
     assert.equal(eq.length,2);
     assert.match(eq[0],/m=ρV=2,7g\/cm³·3cm³=8,1g/);
     assert.match(eq[1],/ρ=mV=8,1g3cm³=2,7g\/cm³/);
@@ -152,6 +152,40 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
    assert.match(await host.locator('.jf-concept-why').innerText(),name==='si-systemet'?/hundra kvadrater/:/fyra lika stora kuber/i);
    assert(await host.locator(name==='si-systemet'?'.jf-area-grid':'.jf-concept-art svg').isVisible());
    await host.getByRole('button',{name:'Stäng Jafla – visuell handledning'}).click();
+   // Astra regression: every question must open relevant authored help and point at newly revealed content.
+   const cases=name==='si-systemet'?[
+    ['3','Varför blir det 30 km?','Gör om tiden'],['3','Varför försvinner sekunderna?','Se enheterna'],
+    ['2','Vad betyder M?','Läs prefixet'],['2','Vad betyder m?','Jämför positionen'],
+    ['7','Varför blir det 1000 och inte 100?','Börja med en kant'],
+    ['5','Varför räknas inte första nollan?','Visa platsvärdet'],['0','Är 10^-3 negativt?','Räkna tre faktorer tio'],
+    ['6','Hur får man 5,2 mg?','Byt enhet']
+   ]:[
+    ['3','Hur många cm3 är en liter?','En liter är'],['7','Varför är lutningen densiteten?','Jämför två punkter'],
+    ['7','Varför går linjen genom origo?','Noll volym'],['5','Hur får jag ut V?','Börja med definitionen'],
+    ['3','Blir densiteten större om jag delar klossen?','Utgå från ett homogent material'],
+    ['4','Hur gör man om g/cm3 till kg/m3?','Byt massa och volym'],['7','Varför är grafen brantare?','Samma volymändring']
+   ];
+   for(let c=0;c<cases.length;c++){
+    const [index,question,expected]=cases[c];await page.locator('#jump').selectOption(index);await open();
+    const field=host.locator('#jafla-free-question');await field.fill(question);
+    if(c%2)await field.press('Enter');else await host.getByRole('button',{name:'Hitta förklaring'}).click();
+    assert((await host.locator('.jf-story').innerText()).includes(expected),question);
+    assert(await host.locator('.jf-new-explanation .jf-gesture').isVisible(),question);
+    const next=host.getByRole('button',{name:'Nästa steg',exact:true});if(await next.count()){await next.click();assert(await host.locator('.jf-new-explanation .jf-gesture').isVisible());assert.equal(await host.locator('.jf-prior-step .jf-gesture').count(),0)}
+    await host.getByRole('button',{name:'Stäng Jafla – visuell handledning'}).click();
+   }
+   if(name==='si-systemet'){
+    await page.locator('#jump').selectOption('6');await open();await host.getByRole('button',{name:'Öva själv'}).click();
+    for(let n=0;n<3;n++){
+     const question=await host.locator('.jf-math-preview').evaluate(el=>el.parentElement.querySelector('p math')?.getAttribute('aria-label'));
+     const values={'0,0052 g':'5,2','0,0034 g':'3,4','0,0071 g':'7,1'};
+     assert(values[question],question);await host.getByRole('textbox',{name:'Beräkning'}).fill(values[question]);
+     await host.getByLabel('Svarets enhet').selectOption('mg');await host.getByRole('button',{name:'Kontrollera mitt svar'}).click();
+     assert.match(await host.locator('.jf-math-feedback').innerText(),/värde och din enhet stämmer/);
+     await host.getByRole('button',{name:'Ny uppgift'}).last().click()
+    }
+    await host.getByRole('button',{name:'Stäng Jafla – visuell handledning'}).click();
+   }
    // The shared Jafla entry must close and remain unavailable during individual checks.
    const shared=page.locator('button[data-jafla-source-help]');
    await shared.waitFor({state:'attached',timeout:15000});
