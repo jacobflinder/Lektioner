@@ -94,7 +94,7 @@ guides[bookIndex]=['Välj en metod från tidigare bilder.','Öva först själv o
 activities[bookIndex]=['Välj bild efter vilket begrepp du behöver.','Repetera ett av de genomgångna exemplen.','Börja med att skriva givna och sökta storheter.','Läs målen och gröna rutor.','Välj en ny uppgift från en tidigare bild.','','Förklara din lösningsmetod för en kamrat.','Kontrollera att värden och enheter är rimliga.'];
 const $=s=>document.querySelector(s), getIndex=()=>Number($('#jump').value);
 const host=document.createElement('aside');host.id='fy1-kursstart-jafla';host.dataset.focusExclude='';
-host.style.cssText='max-width:45rem;margin:12px auto;padding:10px;border:1px solid #aac2c6;border-radius:12px;background:#f4faf9;color:#173b48';
+host.style.cssText='box-sizing:border-box;width:min(100%,45rem);min-width:0;overflow-wrap:anywhere;margin:12px auto;padding:10px;border:1px solid #aac2c6;border-radius:12px;background:#f4faf9;color:#173b48';
 const launch=document.createElement('button');launch.textContent='Öppna Jafla – visuell handledning'; launch.type='button';launch.setAttribute('aria-expanded','false');const panel=document.createElement('div');panel.hidden=true;host.append(launch,panel);$('.end-controls').after(host);
 const avatar=document.createElement('img');avatar.width=84;avatar.height=84;avatar.alt='Jafla';avatar.style.cssText='object-fit:contain;display:block';panel.append(avatar);
 const face=n=>{avatar.src='../../../jafla/avatar/pose-'+n+'.jpg'};face(4);
@@ -194,6 +194,7 @@ document.addEventListener('click',e=>{if(e.target.closest('button[data-jafla-sou
 launch.onclick=()=>{const other=document.querySelector('[data-jafla-source-dialog]:not([hidden])');if(other)document.querySelector('button[data-jafla-source-help]')?.click();panel.hidden=!panel.hidden;launch.textContent=panel.hidden?'Öppna Jafla – visuell handledning':'Stäng Jafla – visuell handledning';launch.setAttribute('aria-expanded',String(!panel.hidden));if(panel.hidden)clear();else face(4)};
 const input=panel.querySelector('#jafla-free-question');
 const ask=panel.querySelector('.jafla-query-controls button');
+const responsive=document.createElement('style');responsive.textContent='#fy1-kursstart-jafla *{min-width:0;box-sizing:border-box} #fy1-kursstart-jafla button{max-width:100%;white-space:normal;overflow-wrap:anywhere} #fy1-kursstart-jafla input,#fy1-kursstart-jafla select{max-width:100%} #fy1-kursstart-jafla .jafla-query-controls{flex-wrap:wrap;max-width:100%} #fy1-kursstart-jafla .jafla-query-controls input{width:min(100%,20rem)}';host.append(responsive);
 function disambiguate(e){if(!si||!['m','M','ms','m/s','Mm/s'].includes(input.value.trim()))return;
  e.preventDefault();e.stopImmediatePropagation();const value=input.value.trim();
  clear();face(4);output.textContent=value==='m'?'m kan vara meter eller prefixet milli. Se vilken enhet det står intill.':value==='M'?'Stora M är mega, faktorn 10⁶.':value==='ms'?'ms är millisekund, 10⁻³ s.':value==='m/s'?'m/s är meter per sekund.':'Mm/s betyder megameter per sekund, 10⁶ m/s.';
