@@ -1538,7 +1538,7 @@
     },
     "fy1/kapitel-2/si-systemet/index.html": {
       "kind": "content",
-      "sourceDigest": "27bebe293cf16af1338fa477de1fd46a0d442a4fb930693a095c15c4e7fa3824",
+      "sourceDigest": "504a7aeed11bf60b61a546c894b4f2a78a60c0c0ca64d57b31d9d96e0d9c068e",
       "cardIds": [
         "fy1-si-base",
         "fy1-si-book",
@@ -1548,7 +1548,7 @@
         "fy1-si-prefix",
         "vt27-fy1-kapitel-2-si-systemet-start"
       ],
-      "note": "30 dec 2026: Sol har gått igenom bevarat innehåll och källkort, lagermodell/graf samt författat lokala begrepp och övningar. Tidigare dokumenterad originalkontroll gäller enligt Jacob. Browserprov och oberoende K01–K26-attest hanteras separat.",
+      "note": "30 dec 2026: Sol har gått igenom bevarat innehåll och källkort, lagermodell/graf samt författat lokala begrepp och övningar. Tidigare dokumenterad originalkontroll gäller enligt Jacob. Browserprov och oberoende K01–K26-attest hanteras separat. Andra pilotgranskningen: enbart Jaflas frivilliga stöd; kontroll av 48 respektive 21 begrepp, inga ändringar i ordinarie lösningar eller skyddade uppföljningar.",
       "coverage": "granskning/fy1-kursstart-sol-luna.md; granskning/fy1-si-systemet-gy25.md; granskning/fy1-densitet-gy25.md. Samtliga 11 bilder per lektion; skyddade uppföljningar undantas från Jafla."
     },
     "fy1/kapitel-4/vagn-och-vikt/index.html": {
@@ -1567,7 +1567,7 @@
     },
     "fy1/kapitel-2/densitet/index.html": {
       "kind": "content",
-      "sourceDigest": "8c11cfc4220bb41b10c64d836eb52daa7aa41a50ffe035eba4843de60c004a8a",
+      "sourceDigest": "72f948e9c435b3e0d1f19918d20b0ab616877ce9d63bab45c6b40a5f91123841",
       "cardIds": [
         "fy1-density-book",
         "fy1-density-convert",
@@ -1575,7 +1575,7 @@
         "fy1-density-slope",
         "vt27-fy1-kapitel-2-densitet-start"
       ],
-      "note": "30 dec 2026: Sol har gått igenom bevarat innehåll och källkort, lagermodell/graf samt författat lokala begrepp och övningar. Tidigare dokumenterad originalkontroll gäller enligt Jacob. Browserprov och oberoende K01–K26-attest hanteras separat.",
+      "note": "30 dec 2026: Sol har gått igenom bevarat innehåll och källkort, lagermodell/graf samt författat lokala begrepp och övningar. Tidigare dokumenterad originalkontroll gäller enligt Jacob. Browserprov och oberoende K01–K26-attest hanteras separat. Andra pilotgranskningen: enbart Jaflas frivilliga stöd; kontroll av 48 respektive 21 begrepp, inga ändringar i ordinarie lösningar eller skyddade uppföljningar.",
       "coverage": "granskning/fy1-kursstart-sol-luna.md; granskning/fy1-si-systemet-gy25.md; granskning/fy1-densitet-gy25.md. Samtliga 11 bilder per lektion; skyddade uppföljningar undantas från Jafla."
     },
     "fy1/kapitel-3/v-t-och-a-t-grafer/index.html": {
@@ -3312,12 +3312,12 @@
     },
     "fy1/kapitel-2/kursstart-jafla.js": {
       "kind": "content",
-      "sourceDigest": "af67a032743dd8e6278b1b7a671db9b30b0670aed462b3b4f118899a665941bc",
+      "sourceDigest": "a54c5d8cbdb002aded947dbcb1f191da7c7c9f837cc05d8c89c88dfd366d2ad0",
       "affectedLessons": [
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html"
       ],
-      "note": "Endast de två kursstartslektionerna. Lokala steg, figurer, hjälp intill innehåll och upprätta enheter. Ämneskort och exempel har samma källor."
+      "note": "Andra pilotgranskningen: 69 ämnesspecifika begreppssvar, exempel med egna värden, skilda stödvägar och pekpose. Endast två avgränsade lektioner. Tidigare originalkontroll enligt lärarbeslut; ingen ändring av huvudlektionernas innehåll eller AI-godkännanden."
     },
     "fy1/kapitel-2/qa/si-systemet.cjs": {
       "kind": "technical-only",
@@ -3326,8 +3326,8 @@
     },
     "fy1/kapitel-2/qa/lesson-kursstart-jafla.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "b8880f91006e5a190fc94d8c9545d91737b748786b8d985f61f7c185bcd2577d",
-      "note": "Webbläsarprov för kursstartens hjälp, figursteg och enhetstypografi. Laddas enbart under test."
+      "sourceDigest": "173c5ccea7d8a99822c4c48004c6afdb7420f43bf727a2a4638a360f58aba4c4",
+      "note": "Utökad browser-QA. Testfilen laddas inte av elevsidorna."
     },
     "fy1/kapitel-2/qa/lesson-visa-fysik.cjs": {
       "kind": "technical-only",
@@ -3341,8 +3341,8 @@
     },
     "fy1/kapitel-2/qa/lesson-luna-kursstart.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "b13200f093f50c2a419a1cd727e7fdb6581a105e17dbc2bcfa6b0883c2fa58cb",
-      "note": "Webbläsarprov för kursstartens hjälp, figursteg och enhetstypografi. Laddas enbart under test."
+      "sourceDigest": "f6784126bbfbc0a4318641c8e43ff739627dd1b25e601502e7720d5e15e87bf0",
+      "note": "Utökad browser-QA. Testfilen laddas inte av elevsidorna."
     },
     "fy1/kapitel-2/qa/lesson-densitet.cjs": {
       "kind": "technical-only",
