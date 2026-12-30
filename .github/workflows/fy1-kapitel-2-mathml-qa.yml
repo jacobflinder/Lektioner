@@ -4,6 +4,10 @@ on:
     paths:
       - "fy1/kapitel-2/**"
       - ".github/workflows/fy1-kapitel-2-mathml-qa.yml"
+  pull_request:
+    paths:
+      - "fy1/kapitel-2/**"
+      - ".github/workflows/fy1-kapitel-2-mathml-qa.yml"
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
