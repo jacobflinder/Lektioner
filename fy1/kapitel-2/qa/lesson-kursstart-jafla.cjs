@@ -11,11 +11,11 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
    await page.goto(base+'/fy1/kapitel-2/'+name+'/');
    const host=page.locator('#fy1-kursstart-jafla'), launch=host.getByRole('button',{name:'Öppna Jafla'});
    const go=async n=>{await page.locator('#jump').selectOption(String(n-1));await page.waitForTimeout(20)};
-   const open=async()=>{if(await launch.isVisible())await launch.click()};
-   const prompt=host.getByRole('searchbox');
+   const open=async()=>{if(!await prompt.isVisible()){await launch.waitFor({state:'visible'});await launch.click();await prompt.waitFor({state:'visible',timeout:5000})}};
+   const prompt=host.locator('#jafla-free-question');
    for(let n=1;n<=11;n++){await go(n);const blocked=n===11||(name==='si-systemet'&&n===9);assert.equal(await host.isHidden(),blocked);
     if(blocked)continue;
-    await open();assert(await prompt.isVisible());
+    await open();assert(await prompt.isVisible(),name+' '+width+' slide '+n);
     await host.getByRole('button',{name:'Visa ett enklare exempel',exact:true}).click();
     const before=await host.innerText();
     await host.getByRole('button',{name:'Visa ett ännu enklare exempel',exact:true}).click();assert.notEqual(await host.innerText(),before);
@@ -34,7 +34,7 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
    await page.locator('#reset').click();
    if(name==='si-systemet'){
     await page.locator('[data-shape="volume"]').click();
-    const layers=page.locator('#dimension-layers');assert(await layers.isVisible());assert.equal(await layers.locator('svg > g').count(),1);
+    const layers=page.locator('#dimension-layers');assert(await layers.isVisible());await layers.locator('summary').click();assert.equal(await layers.locator('svg > g').count(),1);
     await layers.locator('input').fill('10');assert.equal(await layers.locator('svg > g').count(),10);
     assert.equal(await page.locator('#dimension-model output').innerText(),'');
    }else{
