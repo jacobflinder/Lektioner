@@ -22,6 +22,7 @@
 
 - Begreppssvaren kompletterades med motiveringssteg, vanlig feltolkning och jämförelse efter eget försök. Hela frågor om ms/m/s, nollor, rå och grafkvoten får en uttrycklig begreppskoppling.
 - Ljusguiden markerar avståndet och prefixen var för sig. Omvandlingarna visas successivt. Grafguiden markerar vågrät och lodrät ändring. Aluminiumlinjen finns kvar vid vattenval.
+- Den gemensamma Jafla-ingången stängs också på Socrative och individuell målkontroll. Ett öppet gemensamt hjälpfönster stängs vid bildbyte till dessa lägen.
 - Lokala bilder och ansiktsposer återanvänds. Stödet är frivilligt och lagrar inga elevsvar. Bedömningsbilderna undantas. Gemensam sökning och navigering bevaras.
 - Påverkansgranskning och källfingeravtryck synkades med kunskapsbiblioteket. Inga AI-godkännanden skapades.
 
@@ -37,29 +38,35 @@ K01–K26 gäller båda lektionerna. PASS nedan avser innehållsgranskningen dä
 | K04 | PASS | PASS | Definition före tillämpning, mellanled på 4/6 respektive 5/6 |
 | K05 | PASS | PASS | Tre mål på 1 och individuell kontroll på 11 |
 | K06 | PASS | PASS | Eget försök, parjämförelse, frivillig fördjupning |
-| K07 | Omprov | Omprov | Stöd stängt på bedömningsbilder, nya hjälpspår |
+| K07 | PASS | PASS | Skyddade bilder och egna stödpunkter, omprov i lesson-luna-kursstart.cjs |
 | K08 | PASS | PASS | Sammanhängande originalled och kompletteringar |
-| K09 | Omprov | Omprov | MathML i källan, rendering i webbläsarprov |
+| K09 | PASS | PASS | MathML i källan och webbläsarprov |
 | K10 | PASS med tidigare kontroll | PASS med tidigare kontroll | Tidigare bok- och planeringskartor |
 | K11 | PASS med tidigare kontroll | PASS med tidigare kontroll | Socrative 9, laboration 9, filmer och bok |
 | K12 | PASS | PASS | Ljusfigur, kub och grafer |
-| K13 | Omprov | Omprov | Figurgeometri och grafens axlar |
-| K14 | Omprov | Omprov | Samma värden och enheter i modell och räkning |
-| K15 | Omprov | Omprov | Styrda steg och bevarade tidigare led |
-| K16 | Omprov | Omprov | Formval och lager, material och volym |
-| K17 | Omprov | Omprov | Steg, bakåt och upprepning |
-| K18 | Omprov | Omprov | Gemensamt fokusläge |
-| K19 | Omprov | Omprov | Projektor- och mobilbilder |
-| K20 | Omprov | Omprov | Chromium och WebKit, bildinspektion |
-| K21 | Omprov | Omprov | Tangentbord, reset och navigering |
+| K13 | PASS | PASS | Figurgeometri och grafens axlar, visuell kontroll |
+| K14 | PASS | PASS | Samma värden och enheter i modell och räkning |
+| K15 | PASS | PASS | Styrda steg och bevarade tidigare led |
+| K16 | PASS | PASS | Formval och lager, material och volym |
+| K17 | PASS | PASS | Steg, bakåt och upprepning |
+| K18 | PASS | PASS | Gemensamt fokusläge och befintliga fokusprov |
+| K19 | PASS | PASS | Projektor- och mobilbilder, fem bredder i Jafla-provet |
+| K20 | PASS | PASS | Chromium och WebKit samt visuell inspektion av 1280/390 före och efter visning |
+| K21 | PASS | PASS | Tangentbord, reset och navigering, webbläsarprov |
 | K22 | PASS med tidigare kontroll | PASS med tidigare kontroll | Källkartor och före/efter mot main |
-| K23 | Omprov | Omprov | Synkade källor och publiceringskontroll |
+| K23 | PASS | PASS | Synkade källor och kunskapskontroller |
 | K24 | PASS | PASS | Fynd och rättelser i denna rapport och felloggen |
-| K25 | Omprov | Omprov | CI, sampublicering och aktiv Pages-version |
-| K26 | Omprov | Omprov | Slutstatus efter bildkontroll och publicering |
+| K25 | CI krävs | CI krävs | Full CI och sampublicering av båda ingångarna |
+| K26 | Efter publicering | Efter publicering | Kontrollera aktiv Pages-version och båda elevvägarna efter sammanslagning |
 
 J15 är beslutad för de sju referenslektionerna. För denna ordinarie Fy1-produktion används tillämpliga krav på begrepp, stöd, synk och visuell kontroll. En särskild J15-motor med automatisk matematisk rättning ingår inte i dessa två lektioner. Svar jämförs av eleven. Ingen automatisk kunskapsattest ges.
 
-## Kvarstående kontroll
+## Prov och begränsningar
 
-Granska insamlade bilder och testloggar på aktuell revision. Kontrollera särskilt A–C, sökfrågor, pekmål, positiva miner, fokusläge och återställning. Publicering får ske när tillämpliga kontroller är godkända. Klassrumsprövning och verklig utrustning redovisas separat efter undervisningen. Jämför då anonymt om eleverna kan skilja ms från m/s, förklara tredje tiotalet i kuben och ange lutningens enhet utan Jafla.
+Kör `node fy1/kapitel-2/qa/lesson-luna-kursstart.cjs` och `node fy1/kapitel-2/qa/lesson-kursstart-jafla.cjs` i Chromium och WebKit. Övriga kapitelprov och bildfångst körs av arbetsflödet fy1-kapitel-2-mathml-qa. PASS för webbläsarprov förutsätter grön körning på PR-revisionen. Testerna omfattar lokala begrepp, frågor, hjälpval, peksteg, skyddade lägen, tangentbord och överflöde. Skärmbilder i klassrum och repetition har inspekterats vid 1280 och 390 px. Övriga bredder fångas och kontrolleras automatiskt. Fysisk projektor och pekskärm har inte provats.
+
+Gzip för respektive lektionsfil ändrades från 7 740 till 8 780 byte för SI-systemet och från 7 068 till 8 285 byte för Densitet. Den nya gemensamma kursstartfilen är 13 793 byte gzip och Jaflas lokala guide 16 992 byte gzip. Värdena är lokala komprimeringsmätningar, inte uppmätt nätverkstrafik på Pages. Webbläsarprovet kontrollerar att inga externa anrop görs och loggar resursöverföring. Inga modell- eller videoanrop behövs för de lokala gesterna.
+
+## Publiceringskontroll
+
+Kontrollera grön CI på aktuell revision före sammanslagning. Verifiera därefter båda elevvägarna från kursplaneringen och aktiv Pages-version. Resultatet av publiceringskontrollen redovisas i PR och slutbesked. Klassrumsprövning och verklig utrustning redovisas separat efter undervisningen. Jämför då anonymt om eleverna kan skilja ms från m/s, förklara tredje tiotalet i kuben och ange lutningens enhet utan Jafla.
