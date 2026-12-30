@@ -307,7 +307,8 @@ const summary=document.createElement('summary');summary.textContent='Fler val';m
 panel.prepend(avatar);panel.append(more,query);
 const css=document.createElement('style');css.textContent=`
 #fy1-kursstart-jafla{font:normal 1rem/1.45 system-ui;text-align:left;clear:both}
-#fy1-kursstart-jafla [hidden],.jf-link[hidden]{display:none!important}
+#fy1-kursstart-jafla [hidden],.jf-link[hidden],#fy1-kursstart-jafla:has(>div[hidden]),html[data-jf-single-entry] button[data-jafla-source-help]{display:none!important}
+#jf-start-guide img{width:30px;height:30px;object-fit:cover;border-radius:50%;vertical-align:middle;margin-right:7px}
 #fy1-kursstart-jafla img{float:left;width:60px;height:60px;border-radius:50%;margin:0 10px 6px 0}
 #fy1-kursstart-jafla nav{padding:8px 0;background:none;position:static}
 #fy1-kursstart-jafla summary{cursor:pointer;padding:7px 0;font-weight:650}
@@ -466,12 +467,13 @@ function showHelp(){
 }
 launch.onclick=()=>{if(!panel.hidden)return closeHelp();showHelp();host.scrollIntoView({block:'nearest'})};
 control(actions,'Hoppa över / stäng stöd',closeHelp);
-control(actions,'Öppna övrig bildhjälp',()=>{closeHelp();const b=document.querySelector('button[data-jafla-source-help]');if(b&&!b.disabled)b.click()});
+control(actions,'Fler frågor till bilden',()=>{const b=document.querySelector('button[data-jafla-source-help]');if(!b||b.disabled){tidy();para('Bildfrågorna är inte redo. Du kan fortsätta med den lokala förklaringen eller försöka igen om en stund.');return}closeHelp();b.click()});
 // Keep the existing source panel independently reachable. The new guide has
 // its own entry: neither launcher may open both panels.
 const startGuide=document.createElement('button');
 startGuide.type='button';startGuide.id='jf-start-guide';startGuide.dataset.focusExclude='';
-startGuide.textContent='Jafla – förklara';startGuide.setAttribute('aria-controls',host.id);
+startGuide.innerHTML='<img alt="" src="../../../jafla/avatar/pose-4.jpg">Jafla';startGuide.setAttribute('aria-controls',host.id);
+document.documentElement.dataset.jfSingleEntry='';
 startGuide.setAttribute('aria-expanded','false');
 document.querySelector('header .toolbar').append(startGuide);
 startGuide.onclick=()=>{if(!panel.hidden){closeHelp();return}showHelp();
@@ -481,7 +483,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('button[data-jafla-source-help]')&&!panel.hidden)closeHelp();
 },true);
 const renameSource=()=>{const b=document.querySelector('button[data-jafla-source-help]');
- if(b&&!b.dataset.jfRenamed){b.dataset.jfRenamed='true';const label=[...b.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(label)label.textContent='Bildfrågor';b.setAttribute('aria-label','Jafla – bildfrågor')}};
+ if(b&&!b.dataset.jfRenamed){b.dataset.jfRenamed='true';b.tabIndex=-1;b.setAttribute('aria-hidden','true')}};
 new MutationObserver(renameSource).observe(document.querySelector('header'),{childList:true,subtree:true});renameSource();
 document.querySelectorAll('.slide').forEach((slide,i)=>{
  if(!guides[i])return;
