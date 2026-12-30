@@ -95,7 +95,7 @@ activities[bookIndex]=['Välj bild efter vilket begrepp du behöver.','Repetera 
 const $=s=>document.querySelector(s), getIndex=()=>Number($('#jump').value);
 const host=document.createElement('aside');host.id='fy1-kursstart-jafla';host.dataset.focusExclude='';
 host.style.cssText='max-width:45rem;margin:12px auto;padding:10px;border:1px solid #aac2c6;border-radius:12px;background:#f4faf9;color:#173b48';
-const launch=document.createElement('button');launch.textContent='Öppna Jafla – visuell handledning'; launch.type='button';launch.setAttribute('aria-expanded','false');const panel=document.createElement('div');panel.hidden=true;host.append(launch,panel);$('#stage').before(host);
+const launch=document.createElement('button');launch.textContent='Öppna Jafla – visuell handledning'; launch.type='button';launch.setAttribute('aria-expanded','false');const panel=document.createElement('div');panel.hidden=true;host.append(launch,panel);$('.end-controls').after(host);
 const avatar=document.createElement('img');avatar.width=84;avatar.height=84;avatar.alt='Jafla';avatar.style.cssText='object-fit:contain;display:block';panel.append(avatar);
 const face=n=>{avatar.src='../../../jafla/avatar/pose-'+n+'.jpg'};face(4);
 const nav=document.createElement('nav');nav.setAttribute('aria-label','Välj hjälp');nav.style.cssText='display:flex;flex-wrap:wrap;gap:6px';panel.append(nav);
@@ -124,7 +124,7 @@ addEventListener('resize',positionPointer);addEventListener('scroll',positionPoi
 const clear=()=>{if(mark){mark.style.outline=mark.dataset.jaflaOutline||'';delete mark.dataset.jaflaOutline;mark=null}output.replaceChildren();pointer.style.display='none'};
 const active=()=>document.querySelector('.slide.active');
 const target=()=>{const i=getIndex();const sel=si?(i===3?'.light-route':i===7?'#dimension-model':i===1||i===2?'.side':'.body-copy'):(i===7?'#density-model':i===0||i===3||i===8?'.side':'.body-copy');return active()?.querySelector(sel)};
-function point(selector){if(!guides[getIndex()])return;const t=selector?active()?.querySelector(selector):target();if(!t||!t.getClientRects().length)return;if(mark!==t){clear();mark=t;t.dataset.jaflaOutline=t.style.outline;t.style.outline='3px solid #08788b';}positionPointer();if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&pointer.style.display==='block')pointer.animate([{transform:'translateX(-5px)'},{transform:'translateX(0)'}],{duration:220});face(5);output.textContent='👉 '+guides[getIndex()][0];}
+function point(selector){if(!guides[getIndex()])return;const t=selector?active()?.querySelector(selector):target();if(!t||!t.getClientRects().length)return;if(mark!==t){clear();mark=t;t.dataset.jaflaOutline=t.style.outline;t.style.outline='3px solid #08788b';}positionPointer();if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&pointer.style.display==='block')pointer.animate([{transform:'translateX(-5px)'},{transform:'translateX(0)'}],{duration:220});face(5);output.textContent='👉 '+guides[getIndex()][0];const view=document.createElement('button');view.type='button';view.textContent='Till markerad detalj';view.onclick=()=>{t.scrollIntoView({block:'center',behavior:'instant'});positionPointer()};output.append(view);}
 function exercise(i,challenge=false){
  clear();face(6);
  const a=activities[i];if(!a)return;
@@ -174,7 +174,7 @@ btn('Visa mig steg för steg med en figur',()=>{
  ]:[[null,g[0],g[1]]];
  let k=0,answer=false;
  function demonstrate(){
-  if(si&&i===7){const b=active()?.querySelector(sequence[k][0]);b?.click();if(k===2){const slider=active()?.querySelector('#dimension-layers input');if(slider){slider.value='10';slider.dispatchEvent(new Event('input',{bubbles:true}))}}}
+  if(si&&i===7){const b=active()?.querySelector(sequence[k][0]);b?.click();if(k===2){const slider=active()?.querySelector('#dimension-layers input');if(slider){slider.closest('details').open=true;slider.value='10';slider.dispatchEvent(new Event('input',{bubbles:true}))}}}
   if(!si&&i===7){
    const model=active()?.querySelector('#density-model');if(!model)return;
    if(k===0){const input=model.querySelector('input');input.value='10';input.dispatchEvent(new Event('input',{bubbles:true}));if(model.querySelector('#density-point').hasAttribute('hidden'))model.querySelector('#density-reveal').click();}
