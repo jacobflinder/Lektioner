@@ -36,6 +36,23 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     await host.getByRole('button',{name:'Hitta förklaring'}).click();
     assert((await host.innerText()).length>40,term);
    }
+   if(name==='si-systemet'){
+    await page.locator('#jump').selectOption('7');await host.waitFor({state:'hidden'});await open();
+    await page.getByRole('button',{name:'Hjälp mig med frågan på bilden'}).click();
+    assert.match(await host.locator('.jf-si-question-art').innerText(),/10 dm|10 cm/);
+    await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
+    await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
+    assert.match(await host.locator('.jf-story').innerText(),/10³ cm³ = 1 000 cm³/);
+    await host.getByRole('button',{name:'Pröva själv'}).click();
+    await host.getByRole('textbox',{name:'Beräkning'}).fill('100');
+    await host.getByLabel('Svarets enhet').selectOption('cm³');
+    await host.getByRole('button',{name:'Kontrollera mitt svar'}).click();
+    assert.match(await host.locator('.jf-math-feedback').innerText(),/tre faktorer/);
+    await host.getByRole('textbox',{name:'Beräkning'}).fill('10^3');
+    await host.getByRole('button',{name:'Kontrollera mitt svar'}).click();
+    assert.match(await host.locator('.jf-math-feedback').innerText(),/värde och din enhet stämmer/);
+    await host.getByRole('button',{name:'Stäng Jafla – visuell handledning'}).click();
+   }
    if(name==='densitet'){
     await page.locator('#jump').selectOption('3');
     await host.waitFor({state:'hidden'});await open();
