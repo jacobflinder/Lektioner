@@ -34,12 +34,14 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
    }
    await page.locator('#jump').selectOption('7');
    await open();
-   await host.getByRole('button',{name:'Visa mig steg för steg med en figur'}).click();
-   for(let i=0;i<(name==='si-systemet'?2:3);i++){
-    await host.getByRole('button',{name:'Visa varför',exact:true}).click();
-    await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
-   }
+   await page.locator('.slide.active .side .jf-link').click();
+   assert(await host.locator('.jf-art svg').isVisible());
    await host.getByRole('button',{name:'Visa varför',exact:true}).click();
+   await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
+   assert.match(await host.innerText(),name==='si-systemet'?/tio lager/:/27 extra grammen/);
+   await host.getByRole('button',{name:'Tillbaka',exact:true}).click();
+   await host.getByRole('button',{name:'Visa igen',exact:true}).click();
+   await host.getByRole('button',{name:'Stäng Jafla – visuell handledning'}).click();
    // The shared Jafla entry must close and remain unavailable during individual checks.
    const shared=page.locator('button[data-jafla-source-help]');
    await shared.waitFor({state:'visible',timeout:15000});
@@ -47,6 +49,8 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
    await shared.waitFor({state:'visible'});
    await page.waitForFunction(()=>!document.querySelector('button[data-jafla-source-help]')?.disabled,{},{timeout:20000});
    await shared.click();
+   await host.getByText('Fler val',{exact:true}).click();
+   await host.getByRole('button',{name:'Öppna övrig bildhjälp'}).click();
    const sharedDialog=page.locator('[data-jafla-source-dialog]');
    await sharedDialog.waitFor({state:'visible'});
    for(const index of name==='si-systemet'?['8','10']:['10']){
