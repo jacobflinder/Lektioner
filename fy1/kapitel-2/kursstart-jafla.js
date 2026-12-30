@@ -196,7 +196,7 @@ btn('Visa var jag ska titta',()=>point());
 btn('Visa mig steg för steg med en figur',()=>{
  const i=getIndex(),g=guides[i];if(!g)return;
  const sequence=si&&i===3?[
- ['.light-route .route','Vad är det sökta avståndet?','Sträckan mellan sändare och mottagare.'],
+ ['[data-light-anchor="distance"]','Vad är det sökta avståndet?','Sträckan mellan sändare och mottagare.'],
  ['[data-light-anchor="time"]','Vad betyder milli i ms?','Tidsvärdet multipliceras med 10⁻³.'],
  ['[data-light-anchor="speed"]','Vad betyder stora M i Mm/s?','Hastighetsvärdet multipliceras med 10⁶.'],
  ['[data-light-anchor="units"]','Vilka enheter tar ut varandra?','Vid s = vt multipliceras m/s med s. Meter återstår.']
@@ -212,8 +212,10 @@ btn('Visa mig steg för steg med en figur',()=>{
  ]:[[null,g[0],g[1]]];
  if(si&&i===3){
   const slide=active(),q=slide?.querySelectorAll('.question math');
-  if(q?.[0])q[0].setAttribute('data-light-anchor','time');
-  if(q?.[1])q[1].setAttribute('data-light-anchor','speed');
+  const distance=slide?.querySelector('.light-route path[d^="M102 143"]');if(distance)distance.setAttribute('data-light-anchor','distance');
+  const prefix=(el,text,key)=>{if(!el)return;const ns='http://www.w3.org/1998/Math/MathML',row=document.createElementNS(ns,'mrow'),a=document.createElementNS(ns,'mi'),b=document.createElementNS(ns,'mi');a.setAttribute('mathvariant','normal');b.setAttribute('mathvariant','normal');a.textContent=text[0];b.textContent=text.slice(1);a.setAttribute('data-light-anchor',key);row.append(a,b);el.replaceWith(row)};
+  prefix(q?.[0]?.querySelector('mi[mathvariant="normal"]'),'ms','time');
+  prefix(q?.[1]?.querySelector('mi[mathvariant="normal"]'),'Mm','speed');
   const units=Array.from(slide?.querySelectorAll('.step p math')||[]).at(-1);
   if(units)units.setAttribute('data-light-anchor','units');
  }
