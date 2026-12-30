@@ -1538,7 +1538,7 @@
     },
     "fy1/kapitel-2/si-systemet/index.html": {
       "kind": "content",
-      "sourceDigest": "d4dee74a883fa9dcb9c6db7290333481bddab83003a839b52129d896d5d85bd8",
+      "sourceDigest": "59994b7fa7148babd5161c6ecf67804487b9973b122a74f442bd6068994d9fca",
       "cardIds": [
         "fy1-si-base",
         "fy1-si-book",
@@ -1567,7 +1567,7 @@
     },
     "fy1/kapitel-2/densitet/index.html": {
       "kind": "content",
-      "sourceDigest": "e12fca5bbd36d24faa0b3c7e1cd978c9d4a30a808d8bf49d040c14a69bb5e4e9",
+      "sourceDigest": "dde1b0571ac9d2944980e3a11262c8e7bfead9e49e842a287f3ecbcbceffbf20",
       "cardIds": [
         "fy1-density-book",
         "fy1-density-convert",
@@ -3312,7 +3312,7 @@
     },
     "fy1/kapitel-2/kursstart-jafla.js": {
       "kind": "content",
-      "sourceDigest": "30d724a3fcdc10d81b061fb00a95057cd65c458d701d5feb0cb3724dc4cf999f",
+      "sourceDigest": "5e56e54ee5b377fafa25c6867753eb10cc9f5817ff315ba88557614634fdf673",
       "affectedLessons": [
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html"
@@ -3341,7 +3341,7 @@
     },
     "fy1/kapitel-2/qa/lesson-luna-kursstart.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "1ee2422fa6f4c56239754b368194e3d205b364268b86a46a0908955acb8940b2",
+      "sourceDigest": "7540f1f4f8ef697cbe9685dbf800c3e38906daf26be8f9bb3daa4693b0a205f5",
       "note": "Verifierar en elevingång, lokalt pekande i figur, förklaringsled och svar samt reducerad rörelse, med tidigare innehållskontroller bevarade. Reviderad ämnesgranskning efter lärarens rättelse om densitet, samt tydlig skillnad mellan gemensam modellprövning och eget arbete; ny slutkontroll krävs."
     },
     "fy1/kapitel-2/qa/lesson-densitet.cjs": {
