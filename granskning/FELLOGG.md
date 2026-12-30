@@ -668,3 +668,6 @@ CI fann horisontell klippning av lutningsformeln Densitet bild 8 vid 390 px och 
 - P2, pekning: ljusguiden behövde precisare mål och separata avslöjanden. Prefix och avstånd har egna ankare, omvandlingarna visas i följd. Omprov i PR #645.
 - P2, graf: skillnaderna behövde separata pekmål och aluminiumlinjen saknades vid direkt vattenval. Två riktade ankare och namngiven jämförelselinje införda.
 - P2, QA: testet väntade på ett fjärde steg i SI-kuben som har tre steg. Testet rättat. Nya tekniska testfiler registrerade i publiceringskontrollen. Omprov på aktuell revision krävs.
+
+### FY1-KURSSTART-LUNA-05 · 2026-12-30
+- P2, den gemensamma Jafla-ingången syntes på Socrative och individuell målkontroll trots att lokalt stöd var stängt. Ingång och öppet hjälpfönster stängs nu lokalt på skyddade bilder. Webbläsarprovet kontrollerar växling, återgång och tangentbord. Se fy1-luna-kursstart.md för omprov och publiceringskontroll.
