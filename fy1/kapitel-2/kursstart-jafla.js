@@ -486,7 +486,7 @@ function lessonHelp(i,mode='why',initial=0){
  function draw(){
   clear();output.classList.add('jf-story');nav.hidden=true;face([2,5,4][phase]);first.textContent=phase===0?'Jag fattar inte':phase===1?'Jag fattar fortfarande inte':'Börja från grunden';simple.hidden=phase===0;
   const title=document.createElement('strong');title.textContent=question;const fig=diagram(i,phase);output.append(title,fig);indicate(fig,i,phase);const cue=document.createElement('p');cue.className='jf-cue';cue.textContent=['Titta först: '+guides[i][0],'Så hänger det ihop','Nu kopplar vi till beräkningen'][phase];output.append(cue);const observation=para(firstLook(i));if(phase)observation.className='jf-prior-step';
-  if(!si&&i===7)para('Exempel: aluminium, från 10 till 20 cm³. Pröva egna värden i modellen på lektionsbilden.');
+  if(!si&&i===7)para('Exempel: aluminium, från 10 till 20 cm³. Under genomgången prövar vi modellen tillsammans på projektorn. Vid eget arbete kan du ändra värdena själv.');
   const newPart=phase?para(a):null;
   let responsePart=null;
   if(si&&i===3&&phase)para('0,10 ms = 0,10 · 10⁻³ s. Stora M i Mm/s betyder mega, så hastigheten är 300 · 10⁶ m/s.');
