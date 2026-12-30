@@ -1538,7 +1538,7 @@
     },
     "fy1/kapitel-2/si-systemet/index.html": {
       "kind": "content",
-      "sourceDigest": "582596cc9bbe1928cbe829585011ec5a87c087e2d589fc229545bfd2a84360c9",
+      "sourceDigest": "27bebe293cf16af1338fa477de1fd46a0d442a4fb930693a095c15c4e7fa3824",
       "cardIds": [
         "fy1-si-base",
         "fy1-si-book",
@@ -1567,7 +1567,7 @@
     },
     "fy1/kapitel-2/densitet/index.html": {
       "kind": "content",
-      "sourceDigest": "fdb37ee0568f14fdb4bf5d7f40324c55777478b90bd65b6bbecc1a021ebc5176",
+      "sourceDigest": "8c11cfc4220bb41b10c64d836eb52daa7aa41a50ffe035eba4843de60c004a8a",
       "cardIds": [
         "fy1-density-book",
         "fy1-density-convert",
@@ -3312,12 +3312,12 @@
     },
     "fy1/kapitel-2/kursstart-jafla.js": {
       "kind": "content",
-      "sourceDigest": "4127e677300655ff4d057d0c44049f187b4b8ee0921a108e3c011d9f250d229c",
+      "sourceDigest": "af67a032743dd8e6278b1b7a671db9b30b0670aed462b3b4f118899a665941bc",
       "affectedLessons": [
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html"
       ],
-      "note": "Lektionsspecifika begrepp, egna övningar, positiva avatarposer och visuella ledtrådar. Endast två lektionsingångar laddar filen. Egenkontroll i PR #645; oberoende slutgranskning krävs."
+      "note": "Endast de två kursstartslektionerna. Lokala steg, figurer, hjälp intill innehåll och upprätta enheter. Ämneskort och exempel har samma källor."
     },
     "fy1/kapitel-2/qa/si-systemet.cjs": {
       "kind": "technical-only",
@@ -3326,8 +3326,8 @@
     },
     "fy1/kapitel-2/qa/lesson-kursstart-jafla.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "b8efcb5942cda0a53c40f8c75a7a6180574c6c77ee5427a43afdb6d11a17e4f6",
-      "note": "Browser-QA för befintligt innehåll och valbart stöd. Testfilen laddas inte av elevsidorna och ändrar inga elevsvar."
+      "sourceDigest": "b8880f91006e5a190fc94d8c9545d91737b748786b8d985f61f7c185bcd2577d",
+      "note": "Webbläsarprov för kursstartens hjälp, figursteg och enhetstypografi. Laddas enbart under test."
     },
     "fy1/kapitel-2/qa/lesson-visa-fysik.cjs": {
       "kind": "technical-only",
@@ -3341,8 +3341,13 @@
     },
     "fy1/kapitel-2/qa/lesson-luna-kursstart.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "a321fdfb9060d7070a3c17d6aefe7864058b817c85efa8cabb0c4d6730c56751",
-      "note": "Oberoende webbläsarprov för kursstartens stöd, skyddade lägen och tangentbord. Testfilen laddas inte av elevsidorna."
+      "sourceDigest": "b13200f093f50c2a419a1cd727e7fdb6581a105e17dbc2bcfa6b0883c2fa58cb",
+      "note": "Webbläsarprov för kursstartens hjälp, figursteg och enhetstypografi. Laddas enbart under test."
+    },
+    "fy1/kapitel-2/qa/lesson-densitet.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "003ce3fa1d520325b28dc8007b50f136d2d48a94f1118ba478f83f5a0be11ceb",
+      "note": "Webbläsarprov för kursstartens hjälp, figursteg och enhetstypografi. Laddas enbart under test."
     }
   },
   "exclusions": {

@@ -671,3 +671,6 @@ CI fann horisontell klippning av lutningsformeln Densitet bild 8 vid 390 px och 
 
 ### FY1-KURSSTART-LUNA-05 · 2026-12-30
 - P2, den gemensamma Jafla-ingången syntes på Socrative och individuell målkontroll trots att lokalt stöd var stängt. Ingång och öppet hjälpfönster stängs nu lokalt på skyddade bilder. Webbläsarprovet kontrollerar växling, återgång och tangentbord. Se fy1-luna-kursstart.md för omprov och publiceringskontroll.
+
+### FY1-KURSSTART-JAFLA-06 · 2026-12-30 · P2
+I 217c4c5 var hjälpvalen samtidiga, förklaringarna korta och pekfiguren olik avataren. SI-systemet och Densitet får stegvis stöd nära valt innehåll, lokala figurer och avatar, samt snedstreck i sammansatta enheter. Horisontella bråk i beräkningar behålls. Vid mobilprov rättades en klippt kub och sökfältets bredd. Se PR för testresultat.

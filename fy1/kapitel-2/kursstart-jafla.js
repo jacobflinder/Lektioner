@@ -102,28 +102,19 @@ const avatar=document.createElement('img');avatar.width=84;avatar.height=84;avat
 const face=n=>{avatar.src='../../../jafla/avatar/pose-'+n+'.jpg'};face(4);
 const nav=document.createElement('nav');nav.setAttribute('aria-label','Välj hjälp');nav.style.cssText='display:flex;flex-wrap:wrap;gap:6px';panel.append(nav);
 const output=document.createElement('div');output.setAttribute('aria-live','polite');panel.append(output);let mark=null;
-const pointer=document.createElement('span');pointer.innerHTML=`<svg style="width:64px;height:58px" aria-hidden="true" viewBox="0 0 84 76">
-      <path d="M3 76Q3 49 24 48H43Q59 48 62 76" fill="#22222b"/>
-      <path d="M19 50L30 76M46 50L36 76" stroke="#f8ce54" stroke-width="4"/>
-      <path d="M19 50L30 76M46 50L36 76" stroke="#2658a0" stroke-width="2"/>
-      <g class="jv-head">
-        <path d="M13 25C10 -2 52 -6 52 24Q59 24 52 34Q50 53 34 53Q17 53 14 35Q6 24 13 25" stroke="#743f30" stroke-width="1.5" fill="#f3b07f"/>
-        <path d="M15 31Q20 41 24 36Q35 31 44 36Q48 39 51 31Q50 53 34 53Q16 53 15 31" fill="#624035"/>
-        <path d="M18 19Q23 15 29 18M37 18Q44 14 49 17" stroke="#633728" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <path d="M15 22H31Q32 33 23 32Q15 32 15 22M36 22H52Q52 32 44 32Q36 32 36 22" fill="#fff5e3" stroke="#201e23" stroke-width="2.5"/>
-        <path d="M31 24Q34 22 36 24M34 27L36 31L32 32" stroke="#422b22" fill="none" stroke-width="1.8"/>
-        <g class="jv-eyes" fill="#33221f"><circle cx="24" cy="27" r="3"/><circle cx="44" cy="27" r="3"/></g>
-        <path class="jv-smile" d="M25 38Q34 42 44 37Q35 53 25 38" fill="white" stroke="#f3b07f" stroke-width="1.6"/>
-      </g>
-      <g class="jv-arm" stroke="#803e25" stroke-width="1.4" fill="#f3b07f">
-        <path d="M49 60Q59 76 72 61L78 25L67 24L61 49L56 51Z"/>
-        <path d="M67 28Q63 23 63 17Q64 14 68 18V5Q70 0 73 5V15Q81 14 81 20L78 28Z"/>
-        <path d="M46 51L54 46Q61 45 64 54L55 66Q46 65 46 51" fill="#24232a" stroke="#24232a"/>
-      </g>
-    </svg>`;pointer.setAttribute('aria-hidden','true');pointer.style.cssText='position:fixed;pointer-events:none;z-index:20;color:#086c7b;font-size:30px;line-height:1;display:none';document.body.append(pointer);
-function positionPointer(){if(!mark||!mark.isConnected||panel.hidden||host.hidden){pointer.style.display='none';return}const r=mark.getBoundingClientRect();const room=r.left>=68&&r.top>=0&&r.top<innerHeight-58;pointer.style.display=room?'block':'none';if(room){pointer.style.left=(r.left-67)+'px';pointer.style.top=Math.max(0,r.top)+'px'}}
+const pointer=document.createElement('span');pointer.innerHTML='<img alt="" style="width:44px;height:44px;border-radius:50%;vertical-align:middle" src="../../../jafla/avatar/pose-5.jpg"><svg width="20" height="22" viewBox="0 0 20 22" style="vertical-align:middle"><path d="M0 11H17M10 4L17 11L10 18" stroke="#006758" stroke-width="3" fill="none"/></svg>';pointer.setAttribute('aria-hidden','true');pointer.style.cssText='position:fixed;pointer-events:none;z-index:20;color:#086c7b;font-size:30px;line-height:1;display:none';document.body.append(pointer);
+function positionPointer(){
+ if(mark?.isConnected&&mark.hasAttribute('data-jf-point')){
+  const svg=mark.ownerSVGElement,box=svg.getBoundingClientRect(),r=mark.getBoundingClientRect();
+  const y=r.top+r.height/2;
+  const room=!panel.hidden&&!host.hidden&&innerWidth>=850&&box.left>76&&y>26&&y<innerHeight-26;
+  pointer.style.display=room?'block':'none';
+  if(room){pointer.querySelector('img').src=avatar.src;pointer.style.left=(box.left-72)+'px';pointer.style.top=(y-22)+'px'}
+  return
+ }
+ if(!mark||!mark.isConnected||panel.hidden||host.hidden){pointer.style.display='none';return}const r=mark.getBoundingClientRect();const room=innerWidth>=760&&r.left>=68&&![...document.elementsFromPoint(r.left-33,r.top+20)].some(e=>e.closest('math,button,td,p,text'))&&r.top>=0&&r.top<innerHeight-58;pointer.style.display=room?'block':'none';if(room){pointer.style.left=(r.left-67)+'px';pointer.style.top=Math.max(0,r.top-11)+'px';if(mark.hasAttribute('data-jf-point')){const box=pointer.getBoundingClientRect();const hit=[...mark.ownerSVGElement.querySelectorAll('text')].some(e=>{const t=e.getBoundingClientRect();return t.left<box.right&&t.right>box.left&&t.top<box.bottom&&t.bottom>box.top});if(hit)pointer.style.display='none'}}}
 addEventListener('resize',positionPointer);addEventListener('scroll',positionPointer,true);
-const clear=()=>{if(mark){mark.style.outline=mark.dataset.jaflaOutline||'';mark.style.stroke=mark.dataset.jaflaStroke||'';delete mark.dataset.jaflaOutline;delete mark.dataset.jaflaStroke;mark=null}output.replaceChildren();pointer.style.display='none'};
+const clear=()=>{avatar.style.removeProperty('display');output.classList.remove('jf-story');if(mark){mark.style.outline=mark.dataset.jaflaOutline||'';mark.style.stroke=mark.dataset.jaflaStroke||'';delete mark.dataset.jaflaOutline;delete mark.dataset.jaflaStroke;mark=null}output.replaceChildren();pointer.style.display='none'};
 const active=()=>document.querySelector('.slide.active');
 const target=()=>{const i=getIndex();const sel=si?(i===3?'.light-route':i===7?'#dimension-model':i===1||i===2?'.side':'.body-copy'):(i===7?'#density-model':i===0||i===3||i===8?'.side':'.body-copy');return active()?.querySelector(sel)};
 function point(selector){if(!guides[getIndex()])return;const t=selector?active()?.querySelector(selector):target();if(!t||!t.getClientRects().length)return;if(mark!==t){clear();mark=t;t.dataset.jaflaOutline=t.style.outline;t.style.outline='3px solid #08788b';if(t.hasAttribute('data-delta-v')||t.hasAttribute('data-delta-m')){t.dataset.jaflaStroke=t.style.stroke;t.style.stroke='#08788b';}}positionPointer();if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&pointer.style.display==='block')pointer.animate([{transform:'translateX(-5px)'},{transform:'translateX(0)'}],{duration:220});face(5);output.textContent='👉 '+guides[getIndex()][0];const view=document.createElement('button');view.type='button';view.textContent='Till markerad detalj';view.onclick=()=>{t.scrollIntoView({block:'center',behavior:'instant'});positionPointer()};output.append(view);}
@@ -136,19 +127,80 @@ function exercise(i,challenge=false){
  const yes=document.createElement('button');yes.textContent='Jag kunde förklara';yes.onclick=()=>{face(4);output.replaceChildren(document.createTextNode('Bra att du kunde motivera. Pröva nästa uppgift själv.'))};
  const retry=document.createElement('button');retry.textContent='Jag vill försöka igen';retry.onclick=()=>{face(3);exercise(i,challenge)};output.append(yes,retry)};output.append(reveal)
 }
-function display(i,mode){if(!guides[i]||i!==getIndex())return;clear();face(mode==='practice'?6:4);const g=guides[i];if(mode==='practice'){exercise(i);return}output.textContent=mode==='why'?g[1]:mode==='summary'?activities[i][0]:g[0];}
+function display(i,mode){if(!guides[i]||i!==getIndex())return;clear();face(mode==='practice'?6:4);const g=guides[i];if(mode==='practice'){exercise(i);return}lessonHelp(i,mode,1);}
 const rows=data.pages.map((p,i)=>({title:p.title,body:(p.body||'').replace(/<[^>]*>/g,' '),protected:!guides[i]}));
-function figureFor(c){
- const fig=document.createElement('figure');fig.style.margin='8px 0';
- const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
- svg.setAttribute('viewBox','0 0 300 90');svg.setAttribute('role','img');svg.setAttribute('aria-label','Begrepp: '+c.term);svg.style.cssText='max-width:100%;height:auto';
- const t=(x,y,label)=>{const a=document.createElementNS(svg.namespaceURI,'text');a.setAttribute('x',x);a.setAttribute('y',y);a.setAttribute('font-size','14');a.setAttribute('fill','#173b48');a.textContent=label;svg.append(a)};
- if(si&&c.slide===8){svg.innerHTML='<path d="M24 64H84V4H24Z M104 64h60V24h-60Z M104 24l25 -20h60v40l-25 20 M164 24l25 -20" fill="#def0ed" stroke="#146b7b"/>';t(22,84,'Yta');t(104,84,'Volym');}
- else if(!si&&c.slide===4){svg.innerHTML='<rect x="20" y="12" width="56" height="56" fill="#d5e9f4" stroke="#146b7b"/><rect x="170" y="12" width="56" height="56" fill="#dedede" stroke="#146b7b"/>';t(16,85,'Vatten: 1 g');t(150,85,'Aluminium: 2,7 g');}
- else if(!si&&c.slide===8){svg.innerHTML='<path d="M25 5V75H280M25 75L235 15M95 55H165V35" stroke="#146b7b" fill="none" stroke-width="2"/>';t(0,12,'m');t(280,85,'V');t(115,72,'ΔV');t(169,50,'Δm');}
- else return undefined;
- fig.append(svg);return fig;
+const stories=si?[
+ ['Hur tar vi ett steg åt vänster?','Från 100 till 10 delar vi med tio. Samma regel gäller när vi passerar 1.','Tre steg från 1 ger en tiondel, en hundradel och en tusendel. Minustecknet visar åt vilket håll vi går. Alla talen är positiva.','1000|100|10|1|0,1|0,01|0,001'],
+ ['Vad betyder ”per sekund”?','Tänk dig att du går 6 meter på 2 sekunder med konstant fart. Dela vägen i två lika långa delar.','Varje del är 3 meter. Därför anger vi hastigheten i meter per sekund. I formeln står s för sträckan, i enheten står s för sekund.','0 m|3 m|6 m'],
+ ['Var finns snedstrecket?','I ms sitter m direkt framför s. Milli gör sekunden tusen gånger mindre. I m/s delar vi en sträcka med en tid.','I Mm/s hör M till meter. Varje megameter är en miljon meter. Läs därför tecknen från vänster innan du räknar.','ms|m/s|Mm/s'],
+ ['Vad söker vi mellan sändaren och mottagaren?','Vi söker sträckan. På en sekund går ljuset 300 miljoner meter i modellen. Hur stor del av en sekund har vi här?','Milli betyder en tusendel. Tiden är en tiotusendels sekund. Ljuset hinner därför en tiotusendel av sträckan på en sekund.','Sändare|s = ?|Mottagare'],
+ ['Hur hittar vi bollens ruta?','Följ kolumnen för större föremål. En boll är stor jämfört med en atom. Välj nu rad genom att jämföra farten med ljusets.','Bollen är långsam i den jämförelsen. Där raden och kolumnen möts hittar vi klassisk fysik. Om farten närmade sig ljusets skulle raden ändras.','Storlek|Fart|Modell'],
+ ['Var börjar precisionen synas?','Täck över nollorna framför femman. De anger hur litet talet är. Börja räkna värdesiffror vid femman.','I 0,00520 g anger den sista nollan en extra decimal. I 0,00502 g ligger nollan mellan 5 och 2. Tar vi bort den ändras själva värdet.','0,0052|0,00520|0,00502'],
+ ['Hur kan 5,2 och 0,0052 beskriva samma massa?','När 0,0052 blir 5,2 har talet blivit tusen gånger större. För att behålla massan måste varje enhet bli tusen gånger mindre.','En tusendels gram är ett milligram. Därför är 5,2 mg precis samma massa som 0,0052 g.','0,0052 g|5,2 · 10⁻³ g|5,2 mg'],
+ ['Varifrån kommer den tredje faktorn tio?','Lägg tio småkuber i en rad. Tio sådana rader täcker botten. Du har nu 100 småkuber i ett lager.','Varje småkub är 1 cm hög. Kuben är 10 cm hög, så vi behöver tio lager. Vi får 10 · 100 småkuber, var och en med volymen 1 cm³.','Kant|Lager|Kub'],
+ null,['Vad behöver du för att börja?','Skriv vad du vet och stryk under den enhet som efterfrågas. Jämför först hur stora enheterna är.','Byter du från meter till centimeter behövs fler centimeter för samma längd. Använd det som kontroll av ditt svar.','1 m|10 dm|100 cm']
+]:[
+ ['Vad kan vågen säga om klossarna?','Båda tar lika stor plats. Tänk dig att vi delar vardera klossen i lika många lika stora småkuber.','Den tyngre klossen har då mer massa i varje liten kub om materialet är jämnt fördelat. Vid olika volym behöver vi först jämföra lika stora delar.','Trä|Metall'],
+ ['Varför just 3,6?','Vid 1 m/s går du 60 m på en minut. En timme består av 60 sådana minuter. Då blir sträckan 60 · 60 m.','3 600 m är 3,6 km. Samma rörelse kan alltså beskrivas med 1 m/s eller 3,6 km/h. På vägen tillbaka delar vi med 3,6.','1 s|1 min|1 h'],
+ ['Varför ändras exponenten?','Nano står för en miljarddel. Skriv 48 som 4,8 gånger 10. Den extra tian hör ihop med tiopotensen.','Tio miljarddelar är en hundramiljondel. Därför blir exponenten −8 när 48 blir 4,8. Vid avrundning av 2,3456 är det i stället den första borttagna siffran 5 som gör att 4 höjs till 5.','48 ns|48 · 10⁻⁹ s|4,8 · 10⁻⁸ s'],
+ ['Vad betyder per kubikcentimeter?','Gå tillbaka till klossarna. Vi tar en lika stor bit av varje material för att jämförelsen ska bli rättvis. Här jämför vi i stället vatten och aluminium.','Varje kub rymmer 1 cm³. Vattnet har massan ungefär 1 g och aluminiumet 2,7 g. Division med volymen ger just massan i en sådan kub.','Vatten|Aluminium'],
+ ['Varför ändras talet när vi byter enhet?','Fyll 1 dm³ med 1 000 småkuber av aluminium. Varje cm³ har massan 2,7 g. Tillsammans blir det 2 700 g, alltså 2,7 kg.','Nu har vi 2,7 kg i varje dm³. En m³ rymmer 1 000 dm³. Därför får vi 2 700 kg i en m³ av samma material.','1 cm³|1 dm³|1 m³'],
+ ['Hur får vi volymen ensam?','V står i nämnaren. Multiplicera båda leden med V. Då tar faktorerna V ut varandra på höger sida och massan återstår där.','Nu är volymen multiplicerad med densiteten. Dela båda leden med densiteten. Tänk på hur många bitar om 2,7 g som ryms i 27 g. Varje bit upptar 1 cm³.','ρ = m/V|ρV = m|V = m/ρ'],
+ ['Vad kostar resan innan taxin har rullat?','Läs av priset vid noll körd sträcka. Där finns startavgiften. För potatis betalar du däremot ingenting när du köper noll kilogram.','Vid dubbla sträckan fördubblas körkostnaden men startavgiften tas bara ut en gång. Potatisens hela pris fördubblas. Därför är bara potatispriset proportionellt mot mängden.','Potatis|Taxi'],
+ ['Varför delar vi 27 med 10?','Följ aluminiumlinjen från 10 till 20 cm³. Vågrätt tillkommer 10 cm³. Lodrätt ser du att massan ökar från 27 till 54 g.','De 27 extra grammen hör till tio nya kuber av samma material. Fördela dem lika för att få massan för en enda cm³. Varje kub har massan 2,7 g. Det är därför lutningen anger densiteten.','10 cm³|20 cm³'],
+ ['Var ska linjalen börja?','Lägg kanten vid nollstrecket. Om kanten är vid 1 cm och föremålet slutar vid 4 cm är längden skillnaden, alltså 3 cm.','Vågen behöver också en nollpunkt. Ett fel i nollan följer med vid varje vägning. Kontrollera därför nollan innan du jämför vikter av samma material.','0|1|2|3|4'],
+ ['Vilken storhet söker du?','Skriv enheten som svaret ska få. Om du söker volym behöver du veta hur mycket massa som ryms i varje kubikcentimeter.','Dela hela massan med massan per kubikcentimeter. Antalet sådana kuber ger volymen i cm³.','Massa|Densitet|Volym']
+];
+function diagram(i,phase=2,c){
+ const f=document.createElement('figure');f.className='jf-art';
+ let art='',caption='',labels=stories[i][3].split('|');
+ const teal='#006757',orange='#a04010',ink='#153948';
+ const line=(x,y,X,Y,col=ink,w=2)=>art+='<path d="M'+x+' '+y+' L'+X+' '+Y+'" fill="none" stroke="'+col+'" stroke-width="'+w+'"/>';
+ const txt=(x,y,t,col=ink,size=14)=>art+='<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+col+'" font-size="'+size+'">'+t+'</text>';
+ function cube(x,y,s,color){art+='<g transform="translate('+x+' '+y+') scale('+s/20+')" stroke="'+teal+'" stroke-width=".8"><path fill="'+color+'" d="M0 0h20v20H0Z"/><path fill="#d7f6ef" d="M0 0l6 -5h20l-6 5Z"/><path fill="#86c8bc" d="M20 0l6 -5v20l-6 5Z"/></g>'}
+ if(!si&&i===7){
+  line(42,12,42,132);line(42,132,292,132);txt(40,11,'m (g)',ink,12);txt(265,151,'V (cm³)',ink,12);
+  line(42,132,262,22,teal,3);
+  for(const [x,y,v,m] of [[132,87,10,27],[222,42,20,54]]){
+   line(x,132,x,y,'#b3c7c7',1);line(42,y,x,y,'#b3c7c7',1);txt(24,y+4,m);txt(x,148,v);art+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+ink+'"/>'
+  }
+  if(phase>=1){line(132,87,222,87,teal,3);txt(177,105,'+10 cm³',teal);line(222,87,222,42,orange,3);txt(255,70,'+27 g',orange)}
+  if(phase>=2){for(let j=0;j<10;j++)cube(14+29*j,174,20,j?'#c3eee6':'#ffce98');txt(155,215,'10 lika stora delar av de 27 grammen')}
+  caption='Aluminium · samma material i båda punkterna';
+ }else if(!si&&i===6){
+  for(let j=0;j<2;j++){let x=25+j*153;line(x,29,x,112);line(x,112,x+119,112);txt(x+4,21,'kr');txt(x+105,129,j?'sträcka':'kg',ink,12);txt(x-9,125,'0');line(x,j?77:112,x+108,35,teal,3);art+='<circle cx="'+x+'" cy="'+(j?77:112)+'" r="4" fill="'+orange+'"/>';txt(x+65,146,labels[j]);if(j&&phase)txt(x+62,96,'startavgift',orange)}
+  caption='Jämför de orange punkterna vid noll.';
+ }else if(!si&&(i===0||i===3)){
+  cube(31,28,57,'#ffdbab');cube(186,28,57,'#b1d9e3');labels.forEach((v,j)=>{txt(69+155*j,107,v);if(phase&&i===3)txt(69+155*j,128,j?'2,7 g':'≈ 1 g',teal)});
+  caption=i===3?'Varje kub har volymen 1 cm³.':'Samma volym. Vilken massa visar vågen?';
+ }else if((si&&i===7)||(!si&&i===4)){
+  for(let j=0;j<10;j++){cube(9+j*9,85,7,'#c7e9ea');if(phase>0)for(let k=0;k<10;k++)art+='<rect x="'+(111+j*8)+'" y="'+(18+k*8)+'" width="8" height="8" stroke="#13746c" stroke-width=".6" fill="#d6f5ee"/>';if(phase>1)art+='<path d="M207 '+(88-j*7)+'l16 -10h66l-16 10v7h-66Z M273 '+(88-j*7)+'l16 -10v7l-16 10Z" fill="'+(j===9?'#ffce98':'#b0e6dc')+'" stroke="#006757" stroke-width="1"/>' }
+  txt(54,121,'En rad');if(phase>0)txt(151,121,'Ett lager');if(phase>1)txt(249,121,'Tio lager');caption='Varje liten kub har kanten 1 cm.';
+ }else if(!si&&i===5){
+  const block=(s)=>'<math display="block">'+s+'</math>',v=a=>'<mi>'+a+'</mi>',frac=(a,b)=>'<mfrac><mrow>'+a+'</mrow><mrow>'+b+'</mrow></mfrac>',eq='<mo>=</mo>',dot='<mo>·</mo>',V=v('V'),m=v('m'),r=v('ρ');
+  f.innerHTML=block(r+eq+frac(m,V))+(phase?block(r+dot+V+eq+frac(m,V)+dot+V)+block(r+V+eq+m):'')+(phase>1?block(frac(r+V,r)+eq+frac(m,r))+block(V+eq+frac(m,r)):'');return f;
+ }else if(si&&i===5){
+  ['0,0052','0,00520','0,00502'].forEach((a,j)=>[...a].forEach((d,k)=>txt(64+30*k,28+39*j,d,phase&&k>=4?(d==='0'?orange:teal):ink,23)));caption='Börja på femman. Vilka nollor ligger efter den?';
+ }else if(si&&i===4){
+  ['Mycket litet','Större'].forEach((a,j)=>txt(138+j*110,16,a,ink,12));['Låg fart','Nära ljusfart'].forEach((a,j)=>txt(43,49+42*j,a,ink,12));
+  for(let j=0;j<4;j++){let x=85+j%2*109,y=25+42*Math.floor(j/2);art+='<rect x="'+x+'" y="'+y+'" width="107" height="40" fill="'+(phase&&j===1?'#ffe1ae':'#d9f1ef')+'"/>';txt(x+53,y+24,['Kvantfysik','Klassisk fysik','Rel. kvantfysik','Relativitetsteori'][j],ink,12)}
+  caption='Bollen · följ kolumnen för storlek och raden för fart.';
+ }else{
+  if(si&&i===1&&c&&c.aliases.length>=2&&c.term!=='Hastighet')labels=[c.term,c.aliases[0],c.symbol];
+  if(si&&i===1&&c?.term==='Celsius')labels=['Temperatur','kelvin','K'];
+  if(si&&i===2&&c&&prefixes.some(p=>p[0]===c.term)){const p=prefixes.find(p=>p[0]===c.term);labels=[p[0],p[1]||'–','10'+[...String(p[2])].map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]||'⁻').join('')]}
+  const w=308/labels.length;
+  labels.forEach((a,j)=>{let x=w*(j+.5);if(j)line(x-w,52,x,52,teal);line(x,44,x,60,teal,3);txt(x,30,a,j===1?orange:ink,Math.min(15,1.56*w/a.length));
+   if(phase){const extra=si?[['10³','10²','10¹','10⁰','10⁻¹','10⁻²','10⁻³'],['0 s','1 s','2 s'],['millisekund','meter per s','Mm per s'],['0,10 ms','300 Mm/s',''],[],[],['× 1 000','× 10⁻³','milli']]:[[],['1 m','60 m','3 600 m'],['nano','48 = 4,8 · 10','10 · 10⁻⁹']];
+    if(extra[i]?.[j]&&!(si&&c&&(i===1||i===2)))txt(x,83,extra[i][j],teal,12)}
+  });caption=si&&i===3?'Schematisk ljuspuls från vänster till höger.':!si&&i===8?'Mät mellan två streck. Längden anges i cm.':'';
+ }
+ const h=!si&&i===7?(phase>1?226:158):!si&&i===6?156:art.includes('<rect')||art.includes('scale(')||si&&i===5?142:96;
+ f.innerHTML='<svg viewBox="0 0 310 '+h+'" role="img" aria-label="'+stories[i][0]+'" style="width:100%;display:block;font:14px system-ui">'+art+'</svg>';
+ if(caption){const cap=document.createElement('figcaption');cap.textContent=caption;f.append(cap)}
+ return f;
 }
+function figureFor(c){return diagram(c.slide-1,2,c)}
 // Förklaringssteg hör till samma bild som begreppet.
 const reasoning=si?[
  ['10³ är 1 000. En negativ exponent betyder att vi tar inversen.','10⁻³ är −1 000.','10⁻³ är 1/1 000, alltså 0,001.'],
@@ -171,7 +223,7 @@ const reasoning=si?[
  ['Nollställ vågen, mät föremålets mått och beräkna volymen. Jämför kvoter för samma material.','Alla mätpunkter måste ligga exakt på linjen.','Mätosäkerhet kan ge spridning kring en anpassad linje.']
 ];
 let last=-1;
-const guide=JaflaLocalGuide.mount({host:panel,kind:si?'si':'density',rows,concepts,figureFor,getIndex,request:i=>{Fy1Lesson.show(i);last=i;clear();guide.context(i);host.hidden=false;panel.hidden=false;launch.textContent='Stäng Jafla – visuell handledning';launch.setAttribute('aria-expanded','true')},display,openLesson:()=>active()?.scrollIntoView(),face,ready:()=>!!guides[getIndex()]});
+const guide=JaflaLocalGuide.mount({host:panel,kind:si?'si':'density',rows,concepts,figureFor,getIndex,request:i=>{Fy1Lesson.show(i);last=i;clear();guide.context(i);host.hidden=false;panel.hidden=false;startGuide.setAttribute('aria-expanded','true');launch.textContent='Stäng Jafla – visuell handledning';launch.setAttribute('aria-expanded','true')},display,openLesson:()=>active()?.scrollIntoView(),face,ready:()=>!!guides[getIndex()]});
 // Komplettera gemensamma begreppssvar med lokalt granskade motiveringssteg.
 const results=panel.querySelector('.jafla-query-results');
 new MutationObserver(()=>{
@@ -179,77 +231,182 @@ new MutationObserver(()=>{
  if(!title||results.querySelector('[data-reasoning]'))return;
  const concept=concepts.find(c=>c.term===title.textContent),r=reasoning[(concept?.slide||0)-1];
  if(!r)return;
+ const story=stories[concept.slide-1];
+ const why=document.createElement('p');why.textContent=story[1];
+ if(si&&concept.slide===1)why.textContent=story[1];
+ if(si&&concept.slide===2&&concept.symbol&&concept.aliases.length>=2&&concept.term!=='Hastighet')why.textContent='Läs från vänster. Först står det vi mäter, sedan vad enheten heter och sist hur den skrivs efter ett tal.';
+ if(si&&concept.slide===3&&prefixes.some(p=>p[0]===concept.term))why.textContent='Byt ut prefixet mot faktorn till höger. En negativ exponent ger en mindre enhet, en positiv en större. Utan prefix är faktorn ett.';title.nextElementSibling.after(why);
  const box=document.createElement('details');box.dataset.reasoning='';
  const summary=document.createElement('summary');summary.textContent='Förklara steg för steg';box.append(summary);
- const list=document.createElement('ol');for(const line of [concept.definition,r[0]]){const li=document.createElement('li');li.textContent=line;list.append(li)}box.append(list);
+ const list=document.createElement('ol');for(const line of [r[0],story[2]]){const li=document.createElement('li');li.textContent=line;list.append(li)}box.append(list);
  const check=document.createElement('details'),label=document.createElement('summary');label.textContent='Pröva en vanlig tolkning';check.append(label);
  const prompt=document.createElement('p');prompt.textContent=r[1]+' Stämmer det? Förklara varför.';check.append(prompt);
  const answer=document.createElement('details'),a=document.createElement('summary');a.textContent='Jämför med förklaringen';answer.append(a);const correction=document.createElement('p');correction.textContent=r[2];answer.append(correction);check.append(answer);box.append(check);results.append(box);
 }).observe(results,{childList:true});
-function btn(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;nav.append(b);return b}
-for(const [label,k,n] of [['Jag fattar inte',0,3],['Jag fattar fortfarande inte',2,5],['Kan du sammanfatta?',0,4],['Visa ett enklare exempel',1,3],['Visa ett ännu enklare exempel',2,3],['Vad behöver jag kunna?',3,4]])btn(label,()=>{clear();face(n);output.textContent=activities[getIndex()]?.[k]||''});
-btn('Förklara varför',()=>display(getIndex(),'why'));
-btn('Ge mig en uppgift',()=>exercise(getIndex()));
-btn('Testa om jag förstått',()=>exercise(getIndex()));
-btn('Utmana mig mer',()=>exercise(getIndex(),true));
-btn('Visa var jag ska titta',()=>point());
-btn('Visa mig steg för steg med en figur',()=>{
- const i=getIndex(),g=guides[i];if(!g)return;
- const sequence=si&&i===3?[
- ['[data-light-anchor="distance"]','Vad är det sökta avståndet?','Sträckan mellan sändare och mottagare.'],
- ['[data-light-anchor="time"]','Vad betyder milli i ms?','Tidsvärdet multipliceras med 10⁻³.'],
- ['[data-light-anchor="speed"]','Vad betyder stora M i Mm/s?','Hastighetsvärdet multipliceras med 10⁶.'],
- ['[data-light-anchor="units"]','Vilka enheter tar ut varandra?','Vid s = vt multipliceras m/s med s. Meter återstår.']
- ]:si&&i===7?[
- ['#dimension-model [data-shape="length"]','Hur många centimeter ryms längs en kant?','Tio. Välj längd i modellen.'],
- ['#dimension-model [data-shape="area"]','Hur många rader innehåller en kvadrat?','Tio rader med tio rutor. Välj area.'],
- ['#dimension-model [data-shape="volume"]','Hur många lager behövs i kuben?','Tio lager. Välj volym och dra lagerväljaren.']
- ]:!si&&i===7?[
- ['#density-volume','Förutsäg massan vid tio kubikcentimeter.','Pröva i modellen och välj sedan tjugo.'],
- ['[data-delta-v]','Vilken ändring ser du vågrätt?','Volymen ökar från 10 till 20 cm³.'],
- ['[data-delta-m]','Vilken ändring ser du lodrätt?','Massan ökar från 27 till 54 g.'],
- ['#density-result','Vad är kvoten mellan ändringarna?','Dela massaändringen med volymändringen. Enheten blir g/cm³.']
- ]:[[null,g[0],g[1]]];
- if(si&&i===3){
-  const slide=active(),q=slide?.querySelectorAll('.question math');
-  const distance=slide?.querySelector('.light-route path[d^="M102 143"]');if(distance)distance.setAttribute('data-light-anchor','distance');
-  const prefix=(el,text,key)=>{if(!el)return;const ns='http://www.w3.org/1998/Math/MathML',row=document.createElementNS(ns,'mrow'),a=document.createElementNS(ns,'mi'),b=document.createElementNS(ns,'mi');a.setAttribute('mathvariant','normal');b.setAttribute('mathvariant','normal');a.textContent=text[0];b.textContent=text.slice(1);a.setAttribute('data-light-anchor',key);row.append(a,b);el.replaceWith(row)};
-  prefix(q?.[0]?.querySelector('mi[mathvariant="normal"]'),'ms','time');
-  prefix(q?.[1]?.querySelector('mi[mathvariant="normal"]'),'Mm','speed');
-  if(slide&&!slide.querySelector('#light-unit-guide')){
-   const source=slide.querySelector('.step p math');
-   if(source){const hint=document.createElement('p');hint.id='light-unit-guide';hint.hidden=true;const math=source.cloneNode(true);math.setAttribute('data-light-anchor','units');hint.append(math);slide.querySelector('.light-route').after(hint)}
-  }
-  slide?.querySelectorAll('.step .calculation .si-math').forEach(e=>e.style.removeProperty('display'));
+const query=panel.querySelector('.jafla-query'), actions=document.createElement('div'), more=document.createElement('details');
+const summary=document.createElement('summary');summary.textContent='Fler val';more.append(summary,actions);
+panel.prepend(avatar);panel.append(more,query);
+const css=document.createElement('style');css.textContent=`
+#fy1-kursstart-jafla{font:normal 1rem/1.45 system-ui;text-align:left;clear:both}
+#fy1-kursstart-jafla [hidden],.jf-link[hidden]{display:none!important}
+#fy1-kursstart-jafla img{float:left;width:60px;height:60px;border-radius:50%;margin:0 10px 6px 0}
+#fy1-kursstart-jafla nav{padding:8px 0;background:none;position:static}
+#fy1-kursstart-jafla summary{cursor:pointer;padding:7px 0;font-weight:650}
+#fy1-kursstart-jafla button,.jf-link{font:600 .94rem/1.3 system-ui;border:1px solid #96b6bd;background:white;color:#17424a;border-radius:10px;padding:9px 11px;margin:2px;cursor:pointer}
+#fy1-kursstart-jafla nav button:first-child,#fy1-kursstart-jafla .jf-primary{background:#09616a;color:white}
+#fy1-kursstart-jafla .jf-art{max-width:23rem;background:white;padding:8px;border-radius:10px;margin:10px auto}
+#fy1-kursstart-jafla math{font-size:1.15em;margin-block:7px}
+#fy1-kursstart-jafla .jafla-query{clear:both;padding-top:10px;border-top:1px solid #c5dada}
+#fy1-kursstart-jafla [aria-live]{clear:both}
+#fy1-kursstart-jafla p{margin:8px 0}
+.jf-link{display:block;color:#065863;margin:5px 0;font-size:.88rem}
+.jf-link img{width:26px;height:26px;border-radius:50%;vertical-align:middle;margin-right:6px}
+@media print{.jf-link,#fy1-kursstart-jafla{display:none!important}}`;
+css.textContent+='#fy1-kursstart-jafla .jafla-query-controls input{flex:1 1 11rem} #fy1-kursstart-jafla .jafla-query-controls{gap:4px} #fy1-kursstart-jafla .jf-art{position:relative}';
+css.textContent+=`
+#fy1-kursstart-jafla:has(.jf-story){width:min(100%,61rem)!important}
+#fy1-kursstart-jafla .jf-story>strong{display:block;font-size:1.13em;margin-block:8px}
+#fy1-kursstart-jafla:has(.jf-story)>div>img{float:right;width:44px;height:44px}
+#fy1-kursstart-jafla:has(.jf-story)>button{font-size:.84rem;padding:6px 9px}
+@media(min-width:850px){
+ #fy1-kursstart-jafla .jf-story{display:flow-root;padding-left:72px}
+ #fy1-kursstart-jafla .jf-story>.jf-art{float:left;width:44%;margin:5px 22px 10px 0}
+ #fy1-kursstart-jafla .jf-story>math,#fy1-kursstart-jafla .jf-story>div{overflow:auto}
+ #fy1-kursstart-jafla .jf-story>button:first-of-type{clear:left}
+ #fy1-kursstart-jafla:has(.jf-story)>div>img{display:none!important}
+}
+`;document.head.append(css);
+function control(parent,label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;parent.append(b);return b}
+const home=$('.end-controls');
+function indicate(fig,i,phase){
+ const svg=fig.querySelector('svg');if(!svg){avatar.style.setProperty('display','block','important');return}
+ avatar.style.removeProperty('display');
+ const targets=si?[[157,53],[156,52],[52,52],[153,54],[244,45],[157,65],[154,53],[54,89],[0,0],[150,52]]:[[58,61],[155,52],[155,52],[190,64],[52,89],null,[178,77],[132,87],[94,51],[155,52]];
+ let [x,y]=targets[i];
+ if(!si&&i===7){[x,y]=[[132,87],[177,87],[222,64]][phase]}
+ if(si&&i===7||!si&&i===4){[x,y]=[[54,89],[151,60],[249,40]][phase]}
+ if(si&&i===2)x=[52,154,257][phase];
+ if(si&&i===3){[x,y]=[[153,52],[52,79],[154,79]][phase]}
+ if(si&&i===5){y=[20,60,99][phase];x=[184,244,214][phase]}
+ if(!si&&i===6&&phase===2)x=25,y=112;
+ const dot=document.createElementNS(svg.namespaceURI,'circle');dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r',11);dot.setAttribute('stroke','#9c4409');dot.setAttribute('fill','none');dot.setAttribute('stroke-width',2);dot.dataset.jfPoint='';svg.append(dot);
+ mark=dot;positionPointer()
+}
+const originalClear=()=>{nav.hidden=false;simple.hidden=true;first.textContent='Jag fattar inte'};
+output.addEventListener('click',e=>{if(e.target.textContent==='Pröva själv')originalClear()},true);
+query.addEventListener('input',()=>{originalClear();more.open=false});
+query.addEventListener('click',()=>{originalClear();clear()},true);
+let origin=null;
+function dock(node){
+ if(!node?.isConnected){home.after(host);return}
+ const layout=node.closest('.layout');
+ if(layout&&innerWidth>=850)layout.after(host);else node.after(host)
+}
+function tidy(){
+ clear();results.replaceChildren();more.open=false;nav.hidden=false;first.textContent='Jag fattar inte';simple.textContent='Visa ett enklare exempel';simple.hidden=true;
+}
+function focusOutput(){output.tabIndex=-1;output.focus({preventScroll:true});output.scrollIntoView({block:'nearest',behavior:'instant'})}
+function lessonHelp(i,mode='why',initial=0){
+ if(!stories[i]||i!==getIndex())return;
+ tidy();const [question,a,b]=stories[i];let phase=initial;
+ function draw(){
+  clear();output.classList.add('jf-story');nav.hidden=true;face([1,5,4][phase]);first.textContent=phase===0?'Jag fattar inte':phase===1?'Jag fattar fortfarande inte':'Börja från grunden';simple.hidden=phase===0;
+  const title=document.createElement('strong');title.textContent=question;const fig=diagram(i,phase);output.append(title,fig);indicate(fig,i,phase);
+  if(!si&&i===7&&$('#density-material').value==='water')para('Du har valt vatten. Här jämför vi i stället två punkter för aluminium.');
+  if(phase)para(a);
+  if(si&&i===3&&phase)para('0,10 ms = 0,10 · 10⁻³ s. Stora M i Mm/s betyder mega, så hastigheten är 300 · 10⁶ m/s.');
+  if(si&&i===3&&phase===2){para('Multiplicera hastigheten med tiden. Sekunderna förkortas bort. Exponenterna ger 6 − 3 = 3.');const math=[...active().querySelectorAll('.step .si-math')].filter(el=>!host.contains(el));for(const eq of [...math].slice(2)){const strip=document.createElement('div');strip.style.overflowX='auto';strip.append(eq.cloneNode(true));output.append(strip)}}
+  if(!si&&i===6&&phase===2)para('Samma idé gäller för massa och volym. Noll volym av materialet ger noll massa. Dubbel volym ger dubbel massa.');
+  if(phase===1)para(si&&i===3?'Vad blir 6 − 3 när vi samlar tiopotenserna?':si&&i===7?'Hur många lager behövs?':!si&&i===7?'Hur många gram tillkommer för varje ny kubikcentimeter?':guides[i][2]);
+  if(phase===2){
+   para(b);
+   if(!si&&i===7)output.insertAdjacentHTML('beforeend','<math display="block"><mi>ρ</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>m</mi></mrow><mrow><mi>Δ</mi><mi>V</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>54</mn><mo>−</mo><mn>27</mn></mrow><mrow><mn>20</mn><mo>−</mo><mn>10</mn></mrow></mfrac><mspace width=".25em"/><mtext>g/cm³</mtext></math><math display="block"><mi>ρ</mi><mo>=</mo><mfrac><mrow><mn>27</mn><mspace width=".24em"/><mtext>g</mtext></mrow><mrow><mn>10</mn><mspace width=".24em"/><mtext>cm³</mtext></mrow></mfrac><mo>=</mo><mn>2,7</mn><mspace width=".24em"/><mtext>g/cm³</mtext></math>');
+   control(output,'Pröva själv',()=>exercise(i)).className='jf-primary';
+  }else control(output,phase?'Nästa steg':'Visa varför',()=>{phase++;draw()}).className='jf-primary';
+  if(phase)control(output,'Tillbaka',()=>{phase--;draw()});
+  if(phase)control(output,'Visa igen',()=>{phase=0;draw()});
+  if(phase)control(output,phase===1?'Jag fattar fortfarande inte':'Börja från grunden',()=>{if(phase===1){phase=2;draw()}else simpler({currentTarget:first})});
+  if(phase===2)control(output,'Nu förstår jag',()=>{tidy();face(6);para('Vill du prova utan hjälp?');control(output,'Testa om jag förstått',()=>exercise(i));control(output,'Till lektionen',closeHelp)});
+  focusOutput();positionPointer()
  }
- let k=0,answer=false;
- function demonstrate(){
-  if(si&&i===3){const slides=active()?.querySelectorAll('.step');if(slides&&k>=1){slides[0]?.classList.add('open');const equations=slides[0]?.querySelectorAll('.si-math');if(equations?.[1])equations[1].style.display=k===1?'none':'';if(k===3){slides[1]?.classList.add('open');const hint=active()?.querySelector('#light-unit-guide');if(hint)hint.hidden=true;}}}
-  if(si&&i===7){const b=active()?.querySelector(sequence[k][0]);b?.click();if(k===2){const slider=active()?.querySelector('#dimension-layers input');if(slider){slider.closest('details').open=true;slider.value='10';slider.dispatchEvent(new Event('input',{bubbles:true}))}}}
-  if(!si&&i===7){
-   const model=active()?.querySelector('#density-model');if(!model)return;
-   if(k===0){const input=model.querySelector('input');input.value='10';input.dispatchEvent(new Event('input',{bubbles:true}));if(model.querySelector('#density-point').hasAttribute('hidden'))model.querySelector('#density-reveal').click();}
-   if(k===1){const input=model.querySelector('input');input.value='20';input.dispatchEvent(new Event('input',{bubbles:true}));if(model.querySelector('#density-point').hasAttribute('hidden'))model.querySelector('#density-reveal').click();}
-  }
- }
-
- function render(){
- if(si&&i===3){const hint=active()?.querySelector('#light-unit-guide');if(hint)hint.hidden=k!==3||answer;}
-
- if(!si&&i===7&&k>0){const m=active()?.querySelector('#density-model');if(m&&m.querySelector('#density-point').hasAttribute('hidden')){m.querySelector('#density-material').value='aluminum';m.querySelector('#density-material').dispatchEvent(new Event('change'));m.querySelector('#density-volume').value='20';m.querySelector('#density-volume').dispatchEvent(new Event('input'));m.querySelector('#density-reveal').click()}}
- point(sequence[k][0]);output.replaceChildren();let t=document.createElement('p');t.textContent=sequence[k][answer?2:1];output.append(t);face(answer?4:5);
- const next=document.createElement('button');next.textContent=answer?(k===sequence.length-1?'Pröva själv':'Nästa steg'):'Visa varför';
- next.onclick=()=>{if(!answer){answer=true;demonstrate();render()}else if(++k<sequence.length){answer=false;render()}else{clear();face(6);output.textContent=g[2]}};output.append(next);
- const back=document.createElement('button');back.textContent='Tillbaka';back.disabled=k===0;back.onclick=()=>{k--;answer=false;render()};output.append(back);
- const again=document.createElement('button');again.textContent='Visa igen';again.onclick=()=>{k=0;answer=false;if(si&&i===3){active()?.querySelectorAll('.step').forEach(e=>e.classList.remove('open'));active()?.querySelectorAll('.si-math').forEach(e=>e.style.removeProperty('display'))}render()};output.append(again)}
- render();
+ draw()
+}
+function para(s){const p=document.createElement('p');p.textContent=s;output.append(p)}
+function simpler(e){
+ nav.hidden=false;first.textContent='Jag fattar inte';
+ const i=getIndex(),again=e.currentTarget.textContent.includes('ännu')||e.currentTarget.textContent.includes('grunden');
+ clear();face(3);simple.hidden=false;simple.textContent='Visa ett ännu enklare exempel';
+ para(activities[i][again?2:1]);output.append(diagram(i,1));para(stories[i][1]);control(output,'Till förklaringen',()=>lessonHelp(i,'why',2));focusOutput()
+}
+const first=control(nav,'Jag fattar inte',()=>{if(first.textContent==='Börja från grunden')simpler({currentTarget:first});else lessonHelp(getIndex(),'why',first.textContent.includes('fortfarande')?2:1)});
+control(nav,'Visa och förklara',()=>lessonHelp(getIndex()));
+control(nav,'Öva själv',()=>{tidy();exercise(getIndex());focusOutput()});
+const simple=control(nav,'Visa ett enklare exempel',simpler);simple.hidden=true;
+for(const [label,fn] of [
+ ['Kan du sammanfatta?',()=>{para(activities[getIndex()][0]);output.append(diagram(getIndex()))}],
+ ['Vad behöver jag kunna?',()=>para(activities[getIndex()][3])],
+ ['Förklara varför',()=>lessonHelp(getIndex(),'why',1)],
+ ['Visa ett enklare exempel',()=>simpler({currentTarget:simple})],
+ ['Ge mig en uppgift',()=>exercise(getIndex())],['Testa om jag förstått',()=>exercise(getIndex())],
+ ['Utmana mig mer',()=>exercise(getIndex(),true)],['Visa var jag ska titta',()=>point()],
+ ['Visa mig steg för steg med en figur',()=>lessonHelp(getIndex())]
+])control(actions,label,()=>{tidy();fn();focusOutput()});
+function closeHelp(){tidy();panel.hidden=true;startGuide.setAttribute('aria-expanded','false');launch.textContent='Öppna Jafla – visuell handledning';launch.setAttribute('aria-expanded','false');dock();document.querySelectorAll('.jf-link').forEach(x=>x.hidden=true);launch.focus({preventScroll:true});if(origin?.isConnected)origin.scrollIntoView({block:'center'});origin=null}
+function showHelp(){
+ if(!guides[getIndex()])return;
+ if(document.querySelector('[data-jafla-source-dialog]:not([hidden])'))document.querySelector('button[data-jafla-source-help]')?.click();
+ panel.hidden=false;startGuide.setAttribute('aria-expanded','true');launch.textContent='Stäng Jafla – visuell handledning';launch.setAttribute('aria-expanded','true');face(4);
+ active().querySelectorAll('.jf-link').forEach(b=>b.hidden=false);
+}
+launch.onclick=()=>{if(!panel.hidden)return closeHelp();showHelp();host.scrollIntoView({block:'nearest'})};
+control(actions,'Hoppa över / stäng stöd',closeHelp);
+control(actions,'Öppna övrig bildhjälp',()=>{closeHelp();const b=document.querySelector('button[data-jafla-source-help]');if(b&&!b.disabled)b.click()});
+// Keep the existing source panel independently reachable. The new guide has
+// its own entry: neither launcher may open both panels.
+const startGuide=document.createElement('button');
+startGuide.type='button';startGuide.id='jf-start-guide';startGuide.dataset.focusExclude='';
+startGuide.textContent='Jafla – förklara';startGuide.setAttribute('aria-controls',host.id);
+startGuide.setAttribute('aria-expanded','false');
+document.querySelector('header .toolbar').append(startGuide);
+startGuide.onclick=()=>{if(!panel.hidden){closeHelp();return}showHelp();
+ const link=active()?.querySelector('.jf-link');if(link){origin=link;dock(link)}
+ host.scrollIntoView({block:'center',behavior:'instant'})};
+document.addEventListener('click',e=>{
+ if(e.target.closest('button[data-jafla-source-help]')&&!panel.hidden)closeHelp();
+},true);
+const renameSource=()=>{const b=document.querySelector('button[data-jafla-source-help]');
+ if(b&&!b.dataset.jfRenamed){b.dataset.jfRenamed='true';const label=[...b.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(label)label.textContent='Bildfrågor';b.setAttribute('aria-label','Jafla – bildfrågor')}};
+new MutationObserver(renameSource).observe(document.querySelector('header'),{childList:true,subtree:true});renameSource();
+document.querySelectorAll('.slide').forEach((slide,i)=>{
+ if(!guides[i])return;
+ const blocks=slide.querySelectorAll('.body-copy,.side,.step');
+ blocks.forEach((block,j)=>{
+ const b=document.createElement('button');b.type='button';b.className='jf-link';b.hidden=true;b.dataset.focusExclude='';
+ const step=block.matches('.step'),side=block.matches('.side');
+ const label=step?'Hur kom vi hit?':side?(block.querySelector('table')?'Förklara tabellen':'Förklara figuren'):'Hjälp mig här';
+ b.innerHTML='<img alt="" src="'+avatar.src+'">'+label;
+ block.append(b);
+ b.onclick=()=>{origin=b;showHelp();dock(b);lessonHelp(i,'why',step?1:0);
+ if(step){
+ const local=Number(block.dataset.step);
+ const reason=si?{3:['Tiden måste uttryckas i sekunder för att sekunderna i hastighetens nämnare ska kunna förkortas bort.','Samla 300 och 0,10 för sig. De ger 30. Tiopotenserna ger tusen. Då får du 30 000 meter.'],6:['Faktorn blev tusen gånger större. Därför behövs 10⁻³.','Från 1 500 till 1,5 delar vi med tusen. Faktorn 10³ återställer värdet.']}:{1:['Varje minut går du 60 meter. På en timme hinner du sextio sådana sträckor.','För att gå tillbaka till m/s delar du 90 med 3,6. Kontrollera genom att multiplicera 25 med 3,6.'],2:['Behåll 2,34. Siffran direkt efter fyran är 5, så avrunda uppåt till 2,35.','Skriv 48 som 4,8 gånger tio. Tio gånger 10⁻⁹ är 10⁻⁸.'],3:['En liter är 1 dm³. En liten cm³ är en av tusen lika stora delar av litern.'],4:['En dm³ innehåller tusen cm³. Massan i gram blir därför tusen gånger större än för en cm³.','En m³ innehåller tusen dm³. Multiplicera därför 2,7 kg med tusen.']};
+ if(reason[i]?.[local]){const note=document.createElement('p');note.textContent=reason[i][local];output.prepend(note)}
+ const m=block.querySelector('math');if(m){const math=m.cloneNode(true);math.setAttribute('display','block');const strip=document.createElement('div');strip.style.overflowX='auto';strip.append(math);output.prepend(strip)}}
+ if(side||step){const t=block.querySelector('svg,table,math');if(t&&t.getClientRects().length){t.animate([{outline:'3px solid #08788b'},{outline:'3px solid transparent'}],{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:900})}}
+ };
+ });
 });
-btn('Hoppa över / stäng stöd',clear);
-document.addEventListener('click',e=>{if(e.target.closest('button[data-jafla-source-help]')&&!panel.hidden){panel.hidden=true;launch.textContent='Öppna Jafla – visuell handledning';launch.setAttribute('aria-expanded','false');clear()}},true);
-launch.onclick=()=>{const other=document.querySelector('[data-jafla-source-dialog]:not([hidden])');if(other)document.querySelector('button[data-jafla-source-help]')?.click();panel.hidden=!panel.hidden;launch.textContent=panel.hidden?'Öppna Jafla – visuell handledning':'Stäng Jafla – visuell handledning';launch.setAttribute('aria-expanded',String(!panel.hidden));if(panel.hidden)clear();else face(4)};
+function flatUnits(root){
+ for(const f of root.querySelectorAll('mfrac')){
+ const [a,b]=f.children;if(!a||!b||!a.querySelector('mi[mathvariant=normal]')&&!a.matches('mi[mathvariant=normal]'))continue;
+ if(!/^(m|km|Mm|g|kg)$/.test(a.textContent.trim())||! /^(s|min|h|cm3|dm3|m3)$/.test(b.textContent.trim()))continue;
+ const row=document.createElementNS(f.namespaceURI,'mrow'),slash=document.createElementNS(f.namespaceURI,'mo');slash.textContent='/';slash.setAttribute('lspace','0');slash.setAttribute('rspace','0');row.append(a,slash,b);f.replaceWith(row)
+ }
+}
+flatUnits($('#stage'));const densityOut=$('#density-result');if(densityOut)new MutationObserver(()=>flatUnits(densityOut)).observe(densityOut,{childList:true});
 const input=panel.querySelector('#jafla-free-question');
-const ask=panel.querySelector('.jafla-query-controls button');
-const responsive=document.createElement('style');responsive.textContent='html[data-fy1-protected] [data-jafla-source-help],html[data-fy1-protected] [data-jafla-source-status],html[data-fy1-protected] [data-jafla-source-dialog]{display:none!important} #fy1-kursstart-jafla *{min-width:0;box-sizing:border-box} #fy1-kursstart-jafla button{max-width:100%;white-space:normal;overflow-wrap:anywhere} #fy1-kursstart-jafla input,#fy1-kursstart-jafla select{max-width:100%} #fy1-kursstart-jafla .jafla-query-controls{flex-wrap:wrap;max-width:100%} #fy1-kursstart-jafla .jafla-query-controls input{width:min(100%,20rem)}';host.append(responsive);
+const ask=panel.querySelector('.jafla-query-controls button');input.placeholder='Skriv din fråga';
+const responsive=document.createElement('style');responsive.textContent='html[data-fy1-protected] #jf-start-guide,html[data-fy1-protected] [data-jafla-source-help],html[data-fy1-protected] [data-jafla-source-status],html[data-fy1-protected] [data-jafla-source-dialog]{display:none!important} #fy1-kursstart-jafla *{min-width:0;box-sizing:border-box} #fy1-kursstart-jafla button{max-width:100%;white-space:normal;overflow-wrap:anywhere} #fy1-kursstart-jafla input,#fy1-kursstart-jafla select{max-width:100%} #fy1-kursstart-jafla .jafla-query-controls{flex-wrap:wrap;max-width:100%} #fy1-kursstart-jafla .jafla-query-controls input{width:min(100%,20rem)}';host.append(responsive);
 function disambiguate(e){if(!si||!['m','M','ms','m/s','Mm/s'].includes(input.value.trim()))return;
  e.preventDefault();e.stopImmediatePropagation();const value=input.value.trim();
  clear();face(4);output.textContent=value==='m'?'m kan vara meter eller prefixet milli. Se vilken enhet det står intill.':value==='M'?'Stora M är mega, faktorn 10⁶.':value==='ms'?'ms är millisekund, 10⁻³ s.':value==='m/s'?'m/s är meter per sekund.':'Mm/s betyder megameter per sekund, 10⁶ m/s.';
@@ -261,18 +418,19 @@ function routeQuestion(e){
  const q=input.value.trim().toLocaleLowerCase('sv-SE');
  let term;
  if(si&&/ms.*m\/s|m\/s.*ms/.test(q))term='Millisekund';
- else if(si&&/sista nollan|mellanliggande nolla/.test(q))term='Avslutande nolla';
+ else if(si&&/mellanliggande nolla/.test(q))term='Mellanliggande nolla';else if(si&&/sista nollan/.test(q))term='Avslutande nolla';
  else if(!si&&/betyder (rå|rho|ρ)/.test(q))term='Densitet';
  else if(!si&&/tyngst.*densitet|densitet.*tyngst/.test(q))term='Densitet';
- else if(!si&&/delar.*27.*10/.test(q))term='Lutning';
+ else if(!si&&/delar.*27.*10|27.*delat.*10/.test(q))term='Lutning';
  else if(/varför blir.*tusen/.test(q)){
-  if(getIndex()===7)term=si?'Kubikenhet':'Lutning';
+  if(si&&getIndex()===7)term='Kubikenhet';
   else if(!si&&getIndex()===4)term='Densitetens enheter';
   else {e.preventDefault();e.stopImmediatePropagation();clear();face(4);output.textContent='Menar du prefixet kilo, kubens lager eller ett byte av densitetsenhet? Välj ett begrepp i listan.';return}
  }
  if(!term)return;
  e.preventDefault();e.stopImmediatePropagation();
  const c=concepts.find(x=>x.term===term);if(!c)return;
+ if(!si&&term==='Lutning'&&getIndex()===7){lessonHelp(7,'why',1);return}
  clear();face(4);results.replaceChildren();
  const title=document.createElement('strong');title.textContent=c.term;results.append(title);
  const definition=document.createElement('p');definition.textContent=c.definition;results.append(definition);
@@ -283,15 +441,15 @@ function routeQuestion(e){
 }
 ask.addEventListener('click',routeQuestion,true);
 input.addEventListener('keydown',e=>{if(e.key==='Enter')routeQuestion(e)},true);
-input.addEventListener('input',()=>face(1));ask.addEventListener('click',disambiguate,true);input.addEventListener('keydown',e=>{if(e.key==='Enter')disambiguate(e)},true);
+input.addEventListener('input',()=>{clear();face(1)});ask.addEventListener('click',disambiguate,true);input.addEventListener('keydown',e=>{if(e.key==='Enter')disambiguate(e)},true);
 function sync(){let i=getIndex();if(i===last)return;last=i;
- const protectedSlide=!guides[i];
+ dock();origin=null;tidy();document.querySelectorAll('.jf-link').forEach(x=>x.hidden=true);const protectedSlide=!guides[i];
  if(protectedSlide){
   document.querySelectorAll('[data-jafla-source-dialog]:not([hidden])').forEach(()=>document.querySelector('[data-jafla-source-help]')?.click());
   document.documentElement.dataset.fy1Protected='';
  }else delete document.documentElement.dataset.fy1Protected;
- clear();guide.context(i);host.hidden=protectedSlide;panel.hidden=true;launch.textContent='Öppna Jafla – visuell handledning';launch.setAttribute('aria-expanded','false');
+ clear();guide.context(i);host.hidden=protectedSlide;startGuide.hidden=protectedSlide;panel.hidden=true;startGuide.setAttribute('aria-expanded','false');launch.textContent='Öppna Jafla – visuell handledning';launch.setAttribute('aria-expanded','false');
 }
 new MutationObserver(sync).observe($('#stage'),{subtree:true,attributes:true,attributeFilter:['aria-hidden']});
-document.querySelectorAll('.slide').forEach(el=>el.addEventListener('lesson:reset',()=>{clear();panel.hidden=true;launch.textContent='Öppna Jafla – visuell handledning';launch.setAttribute('aria-expanded','false');input.value='';input.dispatchEvent(new Event('input'))}));sync();
+document.querySelectorAll('.slide').forEach(el=>el.addEventListener('lesson:reset',()=>{dock();origin=null;tidy();document.querySelectorAll('.jf-link').forEach(x=>x.hidden=true);panel.hidden=true;startGuide.setAttribute('aria-expanded','false');launch.textContent='Öppna Jafla – visuell handledning';launch.setAttribute('aria-expanded','false');input.value='';input.dispatchEvent(new Event('input'))}));sync();
 })();

@@ -21,8 +21,8 @@ lesson({
     assert(await line.isVisible());
     assert(await point.isVisible());
     const values=async()=>model.locator('output math').allTextContents().then(a=>a.map(x=>x.replace(/\s/g,'')));
-    assert.deepEqual(await values(), ['10cm3','27g','2,7gcm3']);
-    assert.equal(await model.locator('output mfrac').count(),1);
+    assert.deepEqual(await values(), ['10cm3','27g','2,7g/cm3']);
+    assert.equal(await model.locator('output mfrac').count(),0);
     assert.equal(await model.locator('#density-volume-value math msup').count(),1);
     assert.equal(await model.locator('svg foreignObject math').count(),14);
     assert.deepEqual(await model.locator('[data-density-tick="x"] math').allTextContents(),['0','10','20','30','40','50']);
@@ -32,14 +32,14 @@ lesson({
     await size.focus();
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowRight');
-    assert.deepEqual(await values(), ['20cm3','54g','2,7gcm3']);
+    assert.deepEqual(await values(), ['20cm3','54g','2,7g/cm3']);
     assert(Number(await point.getAttribute('cy')) < firstY);
     const aluminumEnd = Number(await line.getAttribute('y2'));
     await shot('aluminium');
     await model.getByRole('combobox').selectOption('water');
     assert(await point.isHidden());
     await model.getByRole('button', { name: 'Pröva i modellen' }).click();
-    assert.deepEqual(await values(), ['20cm3','20g','1gcm3']);
+    assert.deepEqual(await values(), ['20cm3','20g','1g/cm3']);
     assert(Number(await line.getAttribute('y2')) > aluminumEnd);
     await size.fill('0');
     assert.equal(Number(await point.getAttribute('cy')), Number(await line.getAttribute('y1')));
