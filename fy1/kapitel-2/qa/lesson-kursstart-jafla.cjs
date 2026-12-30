@@ -20,7 +20,7 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     await host.getByRole('button',{name:'Jag fattar inte',exact:true}).click();
     assert(await host.locator('.jf-art').first().isVisible());
     await host.getByRole('button',{name:'Jag fattar fortfarande inte',exact:true}).click();
-    await host.getByRole('button',{name:'Börja från grunden',exact:true}).click();
+    assert(await host.getByRole('button',{name:'Visa ett ännu enklare exempel',exact:true}).isVisible());
     const before=await host.innerText();
     await host.getByRole('button',{name:'Visa ett ännu enklare exempel',exact:true}).click();assert.notEqual(await host.innerText(),before);
     await host.getByRole('button',{name:'Öva själv'}).click();await host.getByRole('button',{name:'Jämför med förklaringen'}).click();assert(await host.getByRole('button',{name:'Jag vill försöka igen'}).isVisible());
