@@ -31,6 +31,7 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
    assert(await host.getByRole('button',{name:'Visa varför',exact:true}).isVisible());
    await host.getByRole('button',{name:'Visa varför',exact:true}).click();await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
    await host.getByRole('button',{name:'Hoppa över / stäng stöd'}).click();
+   await page.locator('#reset').click();
    if(name==='si-systemet'){
     await page.locator('[data-shape="volume"]').click();
     const layers=page.locator('#dimension-layers');assert(await layers.isVisible());assert.equal(await layers.locator('svg > g').count(),1);
