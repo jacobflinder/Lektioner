@@ -8,6 +8,18 @@
 
 ## Öppna fynd
 
+### FY1-KURSSTART-001 – Svårtolkad volymmodell och densitetsgraf
+- Upptäckt 2026-12-30 i Astras granskning av SI-systemet bild 8 och Densitet bild 8. Prioritet P2. Källfiler: kapitel-2/si-systemet/si-systemet.js och kapitel-2/densitet/densitet.js. Se PR #645.
+- Belägg: rutnätet visar kubens utsida men inte lager inuti; grafens enpunktsmodell gjorde ändringskvoten svår att följa. Sol lade till expanderbar lagermodell, referenspunkt, lutningstriangel och jämförelselinje.
+- CI visade att extra lager på projektor kunde hamna utanför skärmen. Lagervisningen gjordes frivilligt expanderbar. Ursprunglig modell och omvandlingskedja kvar.
+- Status: Åtgärdad, ny browserkontroll och Lunas bildgranskning återstår.
+
+### FY1-KURSSTART-002 – Begreppssökning och visuellt stöd behöver kompletteras
+- Upptäckt 2026-12-30, båda kursstartlektionerna. Prioritet P2. PR #645. Kunskapskort fanns men lektionsspecifikt elevstöd behövde utökas.
+- Rättelse: gemensam begreppssökning med aktuella bildankare, egna frågor och exempel, markeringar, steg, positiv avatar och skyddade kontrollbilder. Befintlig källbunden panel bevarad. CI-testets roll ändrades från searchbox till faktisk combobox via fält-ID. Källmanifest och kunskapssynk uppdaterade.
+- Status: Åtgärdad, ny browserkontroll och Lunas granskning återstår.
+
+
 ### FY1-AK1-START-001 – SI-systemet pekade på obelagd föregångare
 - Upptäckt 2026-12-22 vid källkontroll av första Fy1 Åk1-passet i vårpaketet. Prioritet P2. Källor: `fy1/planering/index.html` v. 3–4 och `gemensamt/start-brygga-vt.js`.
 - Belägg: planeringen anger bara ”Fortfarande ht” före SI-systemet och namnger ingen lektion ”Fysikens mätstorheter”. Bryggan påstod ändå att detta var föregående lektion.
