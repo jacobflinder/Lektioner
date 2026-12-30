@@ -9,7 +9,7 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
    const errors=[],external=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(new URL(r.url()).origin!==new URL(base).origin&& !r.url().startsWith('data:'))external.push(r.url())});
    await page.goto(base+'/fy1/kapitel-2/'+name+'/');
    const host=page.locator('#fy1-kursstart-jafla');
-   const open=()=>host.getByRole('button',{name:'Öppna Jafla'}).click();
+   const open=()=>page.locator('#jf-start-guide').click();
    await open();
    const all=host.getByRole('button',{name:'Alla begrepp'});
    await all.click();
@@ -21,9 +21,13 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     await options.nth(i).click();
     const result=host.locator('.jafla-query-results');
     assert(await result.locator('strong').isVisible());
+    await result.locator('.jf-concept-why').waitFor({state:'visible'});
+    assert((await result.locator('.jf-concept-why').innerText()).length>25);
+    assert(await result.locator('.jf-concept-path span').count());
     await result.getByText('Förklara steg för steg').click();
     await result.getByText('Pröva en vanlig tolkning').click();
     await result.getByText('Jämför med förklaringen').click();
+    const check=result.locator('details[data-reasoning] details details p');assert(await check.isVisible());assert((await check.innerText()).trim().length>0,'Kontrollfrågan måste ha ett faktiskt svar');
     assert(await result.locator('button').getByText('Visa i lektionen').count()||await result.getByRole('button',{name:'Visa i lektionen'}).count());
    }
    const input=host.locator('#jafla-free-question');
@@ -32,23 +36,69 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     await host.getByRole('button',{name:'Hitta förklaring'}).click();
     assert((await host.innerText()).length>40,term);
    }
+   if(name==='densitet'){
+    await page.locator('#jump').selectOption('3');
+    await host.waitFor({state:'hidden'});await open();
+    await host.getByRole('button',{name:'Visa och förklara'}).click();
+    await host.getByRole('button',{name:'Visa varför',exact:true}).click();
+    assert.match(await host.locator('.jf-story').innerText(),/Aluminium har alltså mer massa i samma volym/);
+    await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
+    const story=host.locator('.jf-story');
+    assert.match(await story.innerText(),/massan multiplicerar vi densiteten med volymen/);
+    assert.match(await story.innerText(),/beräkna densiteten delar vi massan med volymen/);
+    assert.match(await story.locator('figure').innerText(),/3 cm³ och 8,1 g/);
+    const eq=await story.locator('math').allTextContents();
+    assert.equal(eq.length,2);
+    assert.match(eq[0],/m=ρV=2,7g\/cm³·3cm³=8,1g/);
+    assert.match(eq[1],/ρ=mV=8,1g3cm³=2,7g\/cm³/);
+    assert.doesNotMatch(await story.innerText(),/Division med volymen ger just massan/);
+    await host.getByRole('button',{name:'Stäng Jafla – visuell handledning'}).click();
+   }
    await page.locator('#jump').selectOption('7');
+   const instruction=page.locator('.slide.active .body-copy');
+   assert.match(await instruction.innerText(),/på projektorn/);
+   assert.match(await instruction.innerText(),/Vid eget arbete efter genomgången/);
+   assert(await page.locator('#jf-start-guide').isVisible(),'Jafla ska kännas igen även i klassrumsläget');
+   if(name==='densitet'){
+    assert.match(await instruction.innerText(),/Enskilt på papper/);
+    assert.match(await instruction.innerText(),/Par.*Jämför era förutsägelser och motiveringar/s);
+    assert.match(await instruction.innerText(),/Gemensamt.*Vi prövar modellen på projektorn/s);
+   }
+
+   await page.locator('#repeatmode').click();
+   await page.locator('.slide.active .side .jf-link').waitFor({state:'visible'});
+   await page.locator('#classmode').click();
    await open();
    await page.locator('.slide.active .side .jf-link').click();
    assert(await host.locator('.jf-art svg').isVisible());
+   assert.match(await host.locator('.jf-cue').innerText(),/Titta först/);
+   const gesture=page.locator('.jf-gesture');assert(await gesture.isVisible());
+   assert.equal(await gesture.evaluate(e=>getComputedStyle(e).animationIterationCount),'1');
+   assert.equal(await gesture.evaluate(e=>getComputedStyle(e).animationName),'jf-point-once');
+   assert.equal(await page.locator('.jf-gesture:visible').count(),1);
    await host.getByRole('button',{name:'Visa varför',exact:true}).click();
+   assert(await host.locator('.jf-new-explanation .jf-gesture').isVisible());
    await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
+   assert(await host.locator('[data-jf-new=answer] .jf-gesture').isVisible());
    assert.match(await host.innerText(),name==='si-systemet'?/tio lager/:/27 extra grammen/);
    await host.getByRole('button',{name:'Tillbaka',exact:true}).click();
    await host.getByRole('button',{name:'Visa igen',exact:true}).click();
+   await host.locator('#jafla-free-question').fill(name==='si-systemet'?'area':'densitet');
+   await host.getByRole('button',{name:'Hitta förklaring'}).click();
+   await host.locator('.jf-concept-why').waitFor({state:'visible'});
+   assert.match(await host.locator('.jf-concept-why').innerText(),name==='si-systemet'?/hundra kvadrater/:/fyra lika stora kuber/i);
+   assert(await host.locator(name==='si-systemet'?'.jf-area-grid':'.jf-concept-art svg').isVisible());
    await host.getByRole('button',{name:'Stäng Jafla – visuell handledning'}).click();
    // The shared Jafla entry must close and remain unavailable during individual checks.
    const shared=page.locator('button[data-jafla-source-help]');
-   await shared.waitFor({state:'visible',timeout:15000});
+   await shared.waitFor({state:'attached',timeout:15000});
+   assert(await shared.isHidden());
    await page.locator('#jump').selectOption('0');
-   await shared.waitFor({state:'visible'});
+   await page.locator('#jf-start-guide').waitFor({state:'visible'});
    await page.waitForFunction(()=>!document.querySelector('button[data-jafla-source-help]')?.disabled,{},{timeout:20000});
-   await shared.click();
+   await open();
+   await host.getByText('Fler val',{exact:true}).click();
+   await host.getByRole('button',{name:'Fler frågor till bilden'}).click();
    const sharedDialog=page.locator('[data-jafla-source-dialog]');
    await sharedDialog.waitFor({state:'visible'});
    for(const index of name==='si-systemet'?['8','10']:['10']){
@@ -60,8 +110,8 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     assert.equal(await page.locator('html').getAttribute('data-fy1-protected'),'');
    }
    await page.locator('#jump').selectOption('0');
-   await shared.waitFor({state:'visible'});
-   assert(await host.isVisible());
+   await page.locator('#jf-start-guide').waitFor({state:'visible'});
+   assert(await host.isHidden());
    await page.locator('#jump').focus();
    await page.keyboard.press('End');
    await page.keyboard.press('Home');
