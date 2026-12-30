@@ -249,7 +249,7 @@ document.addEventListener('click',e=>{if(e.target.closest('button[data-jafla-sou
 launch.onclick=()=>{const other=document.querySelector('[data-jafla-source-dialog]:not([hidden])');if(other)document.querySelector('button[data-jafla-source-help]')?.click();panel.hidden=!panel.hidden;launch.textContent=panel.hidden?'Öppna Jafla – visuell handledning':'Stäng Jafla – visuell handledning';launch.setAttribute('aria-expanded',String(!panel.hidden));if(panel.hidden)clear();else face(4)};
 const input=panel.querySelector('#jafla-free-question');
 const ask=panel.querySelector('.jafla-query-controls button');
-const responsive=document.createElement('style');responsive.textContent='#fy1-kursstart-jafla *{min-width:0;box-sizing:border-box} #fy1-kursstart-jafla button{max-width:100%;white-space:normal;overflow-wrap:anywhere} #fy1-kursstart-jafla input,#fy1-kursstart-jafla select{max-width:100%} #fy1-kursstart-jafla .jafla-query-controls{flex-wrap:wrap;max-width:100%} #fy1-kursstart-jafla .jafla-query-controls input{width:min(100%,20rem)}';host.append(responsive);
+const responsive=document.createElement('style');responsive.textContent='html[data-fy1-protected] [data-jafla-source-help],html[data-fy1-protected] [data-jafla-source-status],html[data-fy1-protected] [data-jafla-source-dialog]{display:none!important} #fy1-kursstart-jafla *{min-width:0;box-sizing:border-box} #fy1-kursstart-jafla button{max-width:100%;white-space:normal;overflow-wrap:anywhere} #fy1-kursstart-jafla input,#fy1-kursstart-jafla select{max-width:100%} #fy1-kursstart-jafla .jafla-query-controls{flex-wrap:wrap;max-width:100%} #fy1-kursstart-jafla .jafla-query-controls input{width:min(100%,20rem)}';host.append(responsive);
 function disambiguate(e){if(!si||!['m','M','ms','m/s','Mm/s'].includes(input.value.trim()))return;
  e.preventDefault();e.stopImmediatePropagation();const value=input.value.trim();
  clear();face(4);output.textContent=value==='m'?'m kan vara meter eller prefixet milli. Se vilken enhet det står intill.':value==='M'?'Stora M är mega, faktorn 10⁶.':value==='ms'?'ms är millisekund, 10⁻³ s.':value==='m/s'?'m/s är meter per sekund.':'Mm/s betyder megameter per sekund, 10⁶ m/s.';
@@ -284,7 +284,14 @@ function routeQuestion(e){
 ask.addEventListener('click',routeQuestion,true);
 input.addEventListener('keydown',e=>{if(e.key==='Enter')routeQuestion(e)},true);
 input.addEventListener('input',()=>face(1));ask.addEventListener('click',disambiguate,true);input.addEventListener('keydown',e=>{if(e.key==='Enter')disambiguate(e)},true);
-function sync(){let i=getIndex();if(i===last)return;last=i;clear();guide.context(i);host.hidden=!guides[i];panel.hidden=true;launch.textContent='Öppna Jafla – visuell handledning';launch.setAttribute('aria-expanded','false');}
+function sync(){let i=getIndex();if(i===last)return;last=i;
+ const protectedSlide=!guides[i];
+ if(protectedSlide){
+  document.querySelectorAll('[data-jafla-source-dialog]:not([hidden])').forEach(()=>document.querySelector('[data-jafla-source-help]')?.click());
+  document.documentElement.dataset.fy1Protected='';
+ }else delete document.documentElement.dataset.fy1Protected;
+ clear();guide.context(i);host.hidden=protectedSlide;panel.hidden=true;launch.textContent='Öppna Jafla – visuell handledning';launch.setAttribute('aria-expanded','false');
+}
 new MutationObserver(sync).observe($('#stage'),{subtree:true,attributes:true,attributeFilter:['aria-hidden']});
 document.querySelectorAll('.slide').forEach(el=>el.addEventListener('lesson:reset',()=>{clear();panel.hidden=true;launch.textContent='Öppna Jafla – visuell handledning';launch.setAttribute('aria-expanded','false');input.value='';input.dispatchEvent(new Event('input'))}));sync();
 })();
