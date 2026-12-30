@@ -35,7 +35,7 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
    await page.locator('#jump').selectOption('7');
    await open();
    await host.getByRole('button',{name:'Visa mig steg för steg med en figur'}).click();
-   for(let i=0;i<3;i++){
+   for(let i=0;i<(name==='si-systemet'?2:3);i++){
     await host.getByRole('button',{name:'Visa varför',exact:true}).click();
     await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
    }
