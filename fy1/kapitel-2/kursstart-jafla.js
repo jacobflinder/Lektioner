@@ -634,7 +634,7 @@ function siEquation(expression){
   if(t==='('){e=row(op('('),sequence(')'),op(')'));if(tokens[pos]===')')pos++}
   else if(/^\d/.test(t))e=mnode('mn',t.replaceAll(' ','\u2009'));
   else if(/^[A-Za-zµρΔ]/.test(t)){
-   const unit=units.has(t)&&!((t==='s'||t==='m')&&tokens[pos]==='='&&!(pos>1&&(/^\d/.test(tokens[pos-2])||/^[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+$/.test(tokens[pos-2]))))&&!(t==='s'&&expression==='v = s/t')&&!(t==='m'&&/ρ/.test(expression)&&!/^\d/.test(tokens[pos-2]||''))&&!/^[₀₁₂₃₄₅₆₇₈₉]+$/.test(tokens[pos]||'');
+   const unit=units.has(t)&&!((t==='s'||t==='m')&&tokens[pos]==='='&&!(pos>1&&(/^\d/.test(tokens[pos-2])||tokens[pos-2]==='/'||/^[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+$/.test(tokens[pos-2]))))&&!(t==='s'&&expression==='v = s/t')&&!(t==='m'&&/ρ/.test(expression)&&!/^\d/.test(tokens[pos-2]||''))&&!/^[₀₁₂₃₄₅₆₇₈₉]+$/.test(tokens[pos]||'');
    e=mnode('mi',t);if(unit)e.setAttribute('mathvariant','normal')
   }else e=op(t);
   if(/^[₀₁₂₃₄₅₆₇₈₉]+$/.test(tokens[pos]||'')){const sub=mnode('msub');sub.append(e,mnode('mn',[...tokens[pos++]].map(c=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).join('')));e=sub}
@@ -665,7 +665,7 @@ function siMathText(text){
  const f=document.createDocumentFragment();
  const escape=s=>s.replace(/[.*+?^\x7b\x7d()|[\]\\]/g,'\\$&');
  const equations=[...siEquations].sort((a,b)=>b.length-a.length).map(escape).join('|');
- const pattern=new RegExp(equations+String.raw`|\d+(?:,\d+)?\s+(?:m|g|kg|cm³|dm³|m³)\s+/\s+\d+(?:,\d+)?\s+(?:s|cm³|dm³|m³)|1\s*/\s*10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+|(?<![A-Za-z0-9])\d+(?: \d{3})*(?:,\d+)?\s*(?:Mm/s|km/h|m/s|g/cm³|kg/dm³|kg/m³|cm³|cm²|dm³|dm²|m³|m²|ms|ns|mg|kg|km|cm|dm|Mm|ml|m|s|g|l)(?![A-Za-zÅÄÖåäö])|10\^-?\d+|10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+|(?<![A-Za-z0-9])\d+(?: \d{3})*(?:,\d+)?(?![A-Za-z0-9])`,'g');
+ const pattern=new RegExp(equations+String.raw`|\d+(?:,\d+)?\s+(?:m|g|kg|cm³|dm³|m³)\s+/\s+\d+(?:,\d+)?\s+(?:s|cm³|dm³|m³)|1\s*/\s*10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+|(?<![A-Za-z0-9])\d+(?: \d{3})*(?:,\d+)?\s*(?:Mm/s|km/h|m/s|g/cm³|kg/dm³|kg/m³|cm³|cm²|dm³|dm²|m³|m²|ms|ns|mg|kg|km|cm|dm|Mm|ml|m|s|g|l)(?![A-Za-zÅÄÖåäö])|(?<![A-Za-zÅÄÖåäö])(?:Mm/s|km/h|m/s|g/cm³|kg/dm³|kg/m³)(?![A-Za-zÅÄÖåäö])|10\^-?\d+|10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+|(?<![A-Za-z0-9])\d+(?: \d{3})*(?:,\d+)?(?![A-Za-z0-9])`,'g');
  let last=0;for(const m of text.matchAll(pattern)){
   if(m.index>last)f.append(document.createTextNode(text.slice(last,m.index)));
   const tok=m[0];
@@ -734,6 +734,7 @@ function siQuestionHelp(i){
    if(n<phase)section.className='jf-prior-step';else section.dataset.jfCurrent='';
    const h=document.createElement('strong');h.textContent=heading;section.append(h);
    const p=document.createElement('p');p.append(siMathText(reason));section.append(p);
+   if(i===3&&n===3){section.append(siEquation('300 · 0,10 = 30'),siEquation('10⁶ · 10⁻³ = 10³'))}
    if(equation){const eq=siEquation(equation);section.append(eq)}
    output.append(section)
   }
@@ -1008,7 +1009,19 @@ function targetedHelp(key){
  function draw(){
   clear();output.classList.add('jf-story');nav.hidden=true;face(phase===steps.length-1?4:2);
   const h=document.createElement('strong');h.textContent=title;output.append(h);
-  const art=diagram(i,Math.min(phase,2));output.append(art);
+  const art=diagram(i,Math.min(phase,2));
+  if(key==='split'){
+   art.replaceChildren();
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   svg.setAttribute('viewBox','0 0 310 140');svg.setAttribute('role','img');svg.setAttribute('aria-label',phase?'Två bitar med två lika stora kuber vardera':'Fyra lika stora kuber, tre gram per kub');
+   for(let j=0;j<4;j++){const x=17+j*50+(phase&&j>=2?65:0),y=24;
+    const g=document.createElementNS(svg.namespaceURI,'g');
+    g.innerHTML='<path d="M'+x+' '+y+'h36v36h-36z m0 0l9 -9h36l-9 9 m0 36l9 -9v-36" fill="#c7e9ea" stroke="#146b65" stroke-width="1.5"/><text x="'+(x+18)+'" y="82" text-anchor="middle" fill="#173b48" font-size="12">3 g</text>';
+    svg.append(g)
+   }
+   const caption=document.createElement('figcaption');caption.textContent=phase?'Varje bit: 6 g och 2 cm³. Varje liten kub: 1 cm³.':'Hela klossen: 12 g och 4 cm³. Varje liten kub: 1 cm³.';art.append(svg,caption)
+  }
+  output.append(art);
   let current;
   for(let n=0;n<=phase;n++){
    const section=document.createElement('div');section.className=n===phase?'jf-current-step':'jf-prior-step';
