@@ -21,7 +21,8 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     await host.getByRole('button',{name:'Visa ett ännu enklare exempel',exact:true}).click();assert.notEqual(await host.innerText(),before);
     await host.getByRole('button',{name:'Testa om jag förstått'}).click();await host.getByRole('button',{name:'Jämför med förklaringen'}).click();assert(await host.getByRole('button',{name:'Jag vill försöka igen'}).isVisible());
     await host.getByRole('button',{name:'Jag kunde förklara'}).click();
-    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'overflow '+name+' '+width+' slide '+n);
+    const overflowing=await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1?[]:[...document.querySelectorAll('body *')].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(e=>[e.tagName,e.id,String(e.className),Math.round(e.getBoundingClientRect().right),e.textContent.slice(0,60)]));
+    assert.deepEqual(overflowing,[],'overflow '+name+' '+width+' slide '+n);
    }
    await go(name==='si-systemet'?3:4);await open();
    await prompt.fill(name==='si-systemet'?'m':'rå');await host.getByRole('button',{name:'Hitta förklaring'}).click();
@@ -41,7 +42,7 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     await page.locator('#density-reveal').click();await page.locator('#density-volume').fill('20');
     assert(await page.locator('[data-triangle]').isVisible());assert.match(await page.locator('#density-result').innerText(),/ΔV = 10 cm³.*Δm = 27 g/);
     await page.locator('#density-material').selectOption('water');assert(await page.locator('#density-comparison').isHidden());
-    await page.locator('#density-reveal').click();assert.match(await page.locator('#density-comparison').innerText(),/Aluminium/);
+    await page.locator('#density-reveal').click();assert.match(await page.locator('#density-comparison').textContent(),/Aluminium/);
    }
    await fs.mkdir('fy1-qa-screenshots/kursstart-jafla',{recursive:true});await page.screenshot({path:'fy1-qa-screenshots/kursstart-jafla/'+name+'-'+width+'.png',fullPage:true});
    await page.locator('#reset').click();assert(await host.getByRole('button',{name:'Öppna Jafla'}).isVisible());
