@@ -74,7 +74,18 @@ const target=()=>{const i=getIndex();const sel=si?(i===3?'.light-route':i===7?'#
 function point(selector){if(!guides[getIndex()])return;const t=selector?active()?.querySelector(selector):target();if(!t)return;if(mark!==t){clear();mark=t;t.dataset.jaflaOutline=t.style.outline;t.style.outline='3px solid #08788b';}face(5);output.textContent='👉 '+guides[getIndex()][0];}
 function display(i,mode){if(!guides[i]||i!==getIndex())return;output.replaceChildren();face(mode==='practice'?6:4);const g=guides[i];output.textContent=mode==='practice'?g[2]:mode==='why'||mode==='summary'?g[1]:g[0];}
 const rows=data.pages.map((p,i)=>({title:p.title,body:(p.body||'').replace(/<[^>]*>/g,' '),protected:!guides[i]}));
-const guide=JaflaLocalGuide.mount({host:panel,kind:si?'si':'density',rows,concepts,getIndex,request:i=>{Fy1Lesson.show(i);last=i;clear();guide.context(i);host.hidden=false;panel.hidden=false},display,openLesson:()=>active()?.scrollIntoView(),face,ready:()=>!!guides[getIndex()]});
+function figureFor(c){
+ const fig=document.createElement('figure');fig.style.margin='8px 0';
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox','0 0 300 90');svg.setAttribute('role','img');svg.setAttribute('aria-label','Begrepp: '+c.term);svg.style.cssText='max-width:100%;height:auto';
+ const t=(x,y,label)=>{const a=document.createElementNS(svg.namespaceURI,'text');a.setAttribute('x',x);a.setAttribute('y',y);a.setAttribute('font-size','14');a.setAttribute('fill','#173b48');a.textContent=label;svg.append(a)};
+ if(si&&c.slide===8){svg.innerHTML='<path d="M24 64H84V4H24Z M104 64h60V24h-60Z M104 24l25 -20h60v40l-25 20 M164 24l25 -20" fill="#def0ed" stroke="#146b7b"/>';t(22,84,'Yta');t(104,84,'Volym');}
+ else if(!si&&c.slide===4){svg.innerHTML='<rect x="20" y="12" width="56" height="56" fill="#d5e9f4" stroke="#146b7b"/><rect x="170" y="12" width="56" height="56" fill="#dedede" stroke="#146b7b"/>';t(16,85,'Vatten: 1 g');t(150,85,'Aluminium: 2,7 g');}
+ else if(!si&&c.slide===8){svg.innerHTML='<path d="M25 5V75H280M25 75L235 15M95 55H165V35" stroke="#146b7b" fill="none" stroke-width="2"/>';t(0,12,'m');t(280,85,'V');t(115,72,'ΔV');t(169,50,'Δm');}
+ else return undefined;
+ fig.append(svg);return fig;
+}
+const guide=JaflaLocalGuide.mount({host:panel,kind:si?'si':'density',rows,concepts,figureFor,getIndex,request:i=>{Fy1Lesson.show(i);last=i;clear();guide.context(i);host.hidden=false;panel.hidden=false},display,openLesson:()=>active()?.scrollIntoView(),face,ready:()=>!!guides[getIndex()]});
 function btn(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;nav.append(b);return b}
 for(const [label,k,n] of [['Jag fattar inte',0,3],['Jag fattar fortfarande inte',0,5],['Kan du sammanfatta?',1,4],['Förklara varför',1,5],['Visa ett enklare exempel',0,3],['Visa ett ännu enklare exempel',0,3],['Vad behöver jag kunna?',0,4],['Ge mig en uppgift',2,6],['Testa om jag förstått',2,2],['Utmana mig mer',2,6]])btn(label,()=>{clear();face(n);output.textContent=guides[getIndex()]?.[k]||''});
 btn('Visa var jag ska titta',()=>point());
