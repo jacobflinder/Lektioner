@@ -200,8 +200,8 @@
         const ref=10, refMass=ref*density;
         const x1=graphX(ref),y1=graphY(refMass),x2=graphX(currentVolume),y2=graphY(currentMass);
         const other=2.7;
-        if(material.value==='water'&&compared) comparison.innerHTML=`<path d="M56 232L403 ${graphY(50*other)}" stroke="#ad531c" stroke-dasharray="6 4" fill="none"/><text x="225" y="${graphY(90)}" font-size="12">Aluminium</text>`;
-        if(currentVolume!==ref)comparison.innerHTML+=`<path d="M${x1} ${y1}H${x2}V${y2}" data-triangle="true" stroke="#b65c19" stroke-width="2" fill="none" stroke-dasharray="4 3"/><circle data-reference-point="true" cx="${x1}" cy="${y1}" r="5" fill="#146b7b"/>`;
+        if(material.value==='water') comparison.innerHTML=`<path d="M56 232L403 ${graphY(50*other)}" stroke="#ad531c" stroke-dasharray="6 4" fill="none"/><text x="225" y="${graphY(90)}" font-size="12">Aluminium</text>`;
+        if(currentVolume!==ref)comparison.innerHTML+=`<path d="M${x1} ${y1}H${x2}V${y2}" data-triangle="true" stroke="#b65c19" stroke-width="2" fill="none" stroke-dasharray="4 3"/><path d="M${x1} ${y1}H${x2}" data-delta-v="true" stroke="transparent" stroke-width="8" fill="none"/><path d="M${x2} ${y1}V${y2}" data-delta-m="true" stroke="transparent" stroke-width="8" fill="none"/><circle data-reference-point="true" cx="${x1}" cy="${y1}" r="5" fill="#146b7b"/>`;
         result.innerHTML = `${label}: ${inline(q(currentVolume, cm3))} ger ${inline(q(format.format(currentMass), u('g')))}. Lutning ${inline(q(format.format(density), gcm3))}.`;
         if(currentVolume!==ref)result.append(document.createTextNode(' Jämför ändringarna från 10 cm³: ΔV = '+format.format(currentVolume-ref)+' cm³, Δm = '+format.format(currentMass-refMass)+' g.'));else result.append(document.createTextNode(' Välj en annan volym för att jämföra två punkter.'));
         if(material.value==='aluminum')compared=true;
