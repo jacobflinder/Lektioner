@@ -4,10 +4,10 @@
 const data=Fy1Lesson.data, si=data.title==='SI-systemet';
 const C=(slide,term,symbol,definition,question,aliases=[])=>({slide,term,symbol,definition,question,aliases});
 const common=[
-C(2,'Hastighet','v','Sträcka per tidsenhet. Vid konstant hastighet gäller v = s/t.','Vilken enhet bildas av meter och sekund?',['fart','m/s']),
+C(2,'Hastighet','v','Vid konstant fart gäller v = s/t: sträckan längs rörelsen delad med tiden.','Vilken enhet bildas av meter och sekund?',['fart','m/s']),
 C(si?3:3,'Prefix','','En faktor som skrivs före en enhet.','Vad betyder ett prefix före sekund?'),
 C(si?7:3,'Grundpotensform','','Ett tal skrivs som en faktor från 1 till mindre än 10 multiplicerad med en tiopotens (för positiva tal).','Hur kompenserar exponenten om faktorn blir tio gånger större?'),
-C(si?6:3,'Värdesiffra','','En siffra som anger mätvärdets precision. Ledande nollor räknas inte.','Hur många värdesiffror har 0,00502?',['värdesiffror','nolla','avrundning']),
+C(si?6:3,'Värdesiffra','','En siffra som bidrar till hur noggrant ett mätvärde anges. Ledande nollor räknas inte; antal värdesiffror är inte i sig ett mått på mätosäkerheten.','Hur många värdesiffror har 0,00502?',['värdesiffror','nolla','avrundning']),
 C(si?8:4,'Volym','V','Hur mycket utrymme föremålet upptar.','Hur många cm³ går det på en dm³?',['cm3','dm3','kubikcentimeter','liter'])
 ];
 const prefixes=[['peta','P',15],['tera','T',12],['giga','G',9],['mega','M',6],['kilo','k',3],['hekto','h',2],['deka','da',1],['utan prefix','',0],['deci','d',-1],['centi','c',-2],['milli','m',-3],['mikro','µ',-6],['nano','n',-9],['piko','p',-12],['femto','f',-15],['atto','a',-18]];
@@ -30,9 +30,9 @@ C(6,'Mätetal','','Talet i ett mätvärde.','Vilket är mätetalet i 3 m?',['mä
 C(6,'Enhet','','Det mått som mätetalet anges i.','Vilken är enheten i 3 m?'),
 C(8,'Area','A','Storleken på en yta.','Varför används två längdfaktorer?',['cm2','m²','kvadratcentimeter']),
 C(8,'Liter','l','En liter är en kubikdecimeter.','Hur många kubikcentimeter går det på en liter?',['dm³','milliliter','ml']),
-C(8,'Kubikenhet','','En längdenhet i tre riktningar.','Varför blir det tre faktorer tio?',['omvandlingsfaktor','kubikenhet'])
+C(8,'Kubikenhet','','En volymenhet: en kub med sidan en längdenhet.','Varför blir det tre faktorer tio?',['omvandlingsfaktor','kubikenhet'])
 ]:[
-C(1,'Massa','m','Massa är en fysikalisk storhet som mäts i kilogram eller gram. Den är inte samma sak som volym.','Vad säger massan om densiteten om volymen är lika?',['vikt']),
+C(1,'Massa','m','Massa beskriver bland annat ett föremåls tröghet. Den mäts i kilogram eller gram. Volym beskriver i stället hur stor plats föremålet tar.','Vad säger massan om densiteten om volymen är lika?',['vikt']),
 C(2,'Enhetsomvandling','3,6','Från m/s till km/h multipliceras med 3,6, tillbaka delas med 3,6.','Hur många meter går man på en timme vid 1 m/s?',['km/h','3,6']),
 C(2,'Medelhastighet','v','Sträckan delad med tiden för rörelsen. Vid konstant hastighet är den lika med hastigheten under hela rörelsen.','Hur långt hinner du på en timme vid 1 m/s?'),
 C(3,'Nano','n','En miljarddel, 10 upphöjt till −9.','Vad betyder ns?',['ns']),
@@ -63,7 +63,7 @@ null,null,null
 ['Vad är lika hos klossarna?','Vid lika volym jämför vi massan.','Hur jämför du olika stora klossar?'],
 ['Hur långt hinner du på en minut?','60 gånger 60 ger sträckan på en timme.','Varför delar vi vid km/h till m/s?'],
 ['Vilka siffror behåller du?','Titta på första borttagna siffran.','Hur påverkas exponenten när faktorn blir större?'],
-['Jämför lika stora kuber.','Densitet betyder massa per volymenhet.','Vad betyder 2,7 gram per kubikcentimeter?'],
+['Jämför lika stora kuber.','Densitet är massa per volymenhet (ρ = m/V), inte massa. Massan ges av m = ρV.','Vad betyder 2,7 gram per kubikcentimeter?'],
 ['Följ massan i 1 000 kubikcentimeter.','Både massa och volym byter enhet.','Varför är 2,7 g/cm³ samma densitet som 2 700 kg/m³?'],
 ['Vilken storhet söker du?','Gör samma operation i båda led.','Vilken enhet behövs om volymen söks?'],
 ['Var börjar grafen?','Vid proportionalitet är förhållandet konstant.','Varför innebär taxins startavgift ett annat samband?'],
@@ -84,12 +84,12 @@ const activities=si?[
 ['Två lika stora föremål kan ha olika massa.','Två lika stora klossar har massorna 2 g och 4 g. Den senare har högre densitet.','Samma volym: jämför massorna.','Massa och volym.','Två klossar är lika stora. A väger 30 g och B 15 g. Vilken har högst densitet?','A','Kan en mindre kloss ha högre densitet trots lägre massa?','Ja, kvoten massa/volym avgör.'],
 ['Byt enhet genom att följa sträckan under samma tid.','2 m/s = 7,2 km/h.','1 m/s = 3,6 km/h.','60 minuter per timme och 1 000 meter per kilometer.','Omvandla 72 km/h till m/s.','20 m/s','Härled faktorn 3,6 med sekunder och meter.','1 m/s · 3 600 s/h = 3 600 m/h = 3,6 km/h.'],
 ['Räkna värdesiffror från första siffran som inte är noll.','2,346 avrundas till 2,35 med tre värdesiffror.','2,34 har tre värdesiffror.','Avrundning och tiopotenser.','Skriv 25 ns på grundpotensform i sekunder.','2,5·10⁻⁸ s','Förklara exponentsteget från 25·10⁻⁹.','25 = 2,5·10¹ så 10¹·10⁻⁹ = 10⁻⁸.'],
-['Densitet är massan delad med volymen.','6 g för 2 cm³ ger 3 g/cm³.','2 g för 1 cm³ ger 2 g/cm³.','Massa, volym och division.','Beräkna densiteten för 12 g och 4 cm³.','3 g/cm³','Hur påverkas densiteten om massa och volym båda tredubblas?','Den är oförändrad eftersom kvoten är densamma.'],
+['Densitet är massan delad med volymen.','6 g för 2 cm³ ger 3 g/cm³.','En kub med volymen 1 cm³ och massan 2 g har densiteten 2 g/cm³. Samma material i 2 cm³ har massan 4 g.','Massa, volym och division.','Beräkna densiteten för 12 g och 4 cm³.','ρ = m/V = 12 g / 4 cm³ = 3 g/cm³. Kvoten anger massan per kubikcentimeter, inte hela massan.','Hur påverkas densiteten om massa och volym båda tredubblas?','Den är oförändrad eftersom kvoten är densamma.'],
 ['Byt både täljare och nämnare när densiteten byter enhet.','3 g/cm³ = 3 kg/dm³ = 3 000 kg/m³.','1 g/cm³ = 1 kg/dm³.','1 dm³ = 1 000 cm³ och 1 kg = 1 000 g.','Skriv 0,8 g/cm³ i kg/m³.','800 kg/m³','Förklara varför faktorn mellan g/cm³ och kg/dm³ är ett.','Både massa och volym skalas med samma faktor 1 000.'],
-['Börja i definitionen och gör samma operation på båda leden.','ρ = m/V ger m = ρV. Om ρ = 2 g/cm³ och V = 3 cm³ blir m = 6 g.','Om ρ = 1 g/cm³ och V = 2 cm³ blir m = 2 g.','Multiplikation och division av båda leden.','En metallbit har massan 20 g och densiteten 4 g/cm³. Beräkna volymen.','5 cm³','Motivera varför m/ρ har enheten cm³.','g dividerat med g/cm³ ger cm³.'],
-['En proportionell graf börjar i origo och har konstant lutning.','2 g/cm³ ger 2 g vid 1 cm³ och 4 g vid 2 cm³.','Vid volym noll är massan noll i modellen.','Axlar, koordinater och räta linjer.','I modellen m = 3V, vad är massan vid 4 cm³?','12 g','Förklara varför en taxi med startavgift inte är proportionell.','Kostnaden är större än noll vid noll sträcka.'],
-['I en massa–volymgraf är lutningens enhet massa per volym.','Från 2 cm³ och 4 g till 4 cm³ och 8 g: Δm/ΔV = 4/2 = 2 g/cm³.','10 g per 5 cm³ ger 2 g/cm³.','Läs av båda axlarna och dividera ändringar.','Massan ökar 15 g för en volymökning på 5 cm³. Vad är densiteten?','3 g/cm³','Varför är kvoten Δm/ΔV densamma för två valfria olika punkter på samma ideala linje?','Sambandet är linjärt med konstant lutning.'],
-['Mät först massa och mått, beräkna volym, jämför först därefter kvoterna.','Två idealiska vikter av samma material kan ge 10 g/5 cm³ och 20 g/10 cm³.','En vikt vägs och mäts med passande enheter.','Använd våg och linjal samt skriv enheter.','En uppmätt massa är 24 g och volymen 8 cm³. Vad blir densiteten?','3 g/cm³','Varför hamnar verkliga mätpunkter ibland utanför en anpassad linje?','Mätosäkerhet påverkar massa och volym; materialskillnad kan också påverka.']
+['Börja i definitionen ρ = m/V. Avgör vilken storhet som söks. Gör samma operation på båda leden så att den står ensam.','ρ = m/V ger m = ρV. Om ρ = 2 g/cm³ och V = 3 cm³ blir m = 6 g.','Om ρ = 1 g/cm³ och V = 2 cm³ blir m = 2 g.','Multiplikation och division av båda leden.','En metallbit har massan 20 g och densiteten 4 g/cm³. Beräkna volymen.','V = m/ρ = 20 g / (4 g/cm³) = 5 cm³. Gram förkortas bort.','Motivera varför m/ρ har enheten cm³.','g dividerat med g/cm³ ger cm³.'],
+['En proportionell graf är en rät linje genom origo och har konstant lutning.','2 g/cm³ ger 2 g vid 1 cm³ och 4 g vid 2 cm³.','Vid volym noll är massan noll i modellen.','Axlar, koordinater och räta linjer.','Ett homogent material har densiteten 3 g/cm³. Vad är massan vid volymen 4 cm³?','m = ρV = 3 g/cm³ · 4 cm³ = 12 g. Kubikcentimeter förkortas bort.','Förklara varför en taxi med startavgift inte är proportionell.','Kostnaden är större än noll vid noll sträcka.'],
+['I en massa–volymgraf är lutningens enhet massa per volym.','Från 2 cm³ och 4 g till 4 cm³ och 8 g: Δm/ΔV = 4/2 = 2 g/cm³.','10 g per 5 cm³ ger 2 g/cm³.','Läs av båda axlarna och dividera ändringar.','Massan ökar 15 g för en volymökning på 5 cm³. Vad är densiteten?','ρ = Δm/ΔV = 15 g / 5 cm³ = 3 g/cm³.','Varför är kvoten Δm/ΔV densamma för två valfria olika punkter på samma ideala linje?','Sambandet är linjärt med konstant lutning.'],
+['Mät först massa och mått, beräkna volym, jämför först därefter kvoterna.','Två idealiska vikter av samma material kan ge 10 g/5 cm³ och 20 g/10 cm³.','En vikt vägs och mäts med passande enheter.','Använd våg och linjal samt skriv enheter.','En uppmätt massa är 24 g och volymen 8 cm³. Vad blir densiteten?','ρ = m/V = 24 g / 8 cm³ = 3 g/cm³.','Varför hamnar verkliga mätpunkter ibland utanför en anpassad linje?','Mätosäkerhet påverkar massa och volym; materialskillnad kan också påverka.']
 ];
 const bookIndex=9;
 guides[bookIndex]=['Välj en metod från tidigare bilder.','Öva först själv och ta hjälp med begrepp eller ett eget liknande exempel.','Vilket lektionsmål tränar du nu?'];
@@ -154,26 +154,26 @@ function exercise(i,challenge=false){
 function display(i,mode){if(!guides[i]||i!==getIndex())return;clear();face(mode==='practice'?6:4);const g=guides[i];if(mode==='practice'){exercise(i);return}lessonHelp(i,mode,1);}
 const rows=data.pages.map((p,i)=>({title:p.title,body:(p.body||'').replace(/<[^>]*>/g,' '),protected:!guides[i]}));
 const stories=si?[
- ['Vad händer när vi delar med tio?','Från 100 till 10 delar vi med tio. Samma regel gäller när vi passerar 1.','Tre steg från 1 ger en tiondel, en hundradel och en tusendel. Minustecknet visar åt vilket håll vi går. Alla talen är positiva.','1000|100|10|1|0,1|0,01|0,001'],
- ['Vad betyder ”per sekund”?','Tänk dig att du går 6 meter på 2 sekunder med konstant fart. Dela vägen i två lika långa delar.','Varje del är 3 meter. Därför anger vi hastigheten i meter per sekund. I formeln står s för sträckan, i enheten står s för sekund.','0 m|3 m|6 m'],
+ ['Vad händer när vi delar med tio?','Från 100 till 10 delar vi med tio. Samma regel gäller när vi passerar 1.','Tre steg från 1 ger en tiondel, en hundradel och en tusendel. En negativ exponent betyder att vi tar inversen av en positiv tiopotens: 10⁻³ = 1/10³ = 0,001. Alla dessa tal är positiva.','1000|100|10|1|0,1|0,01|0,001'],
+ ['Vad betyder ”per sekund”?','Tänk dig att du går 6 meter på 2 sekunder med konstant fart. Dela tiden i två intervall på en sekund. Du hinner lika långt i båda intervallen.','På varje sekund hinner du 3 meter. Kvoten 6 m / 2 s = 3 m/s anger sträckan per tidsenhet. I formeln står s för sträckan, i enheten står s för sekund.','0 m|3 m|6 m'],
  ['Var finns snedstrecket?','I ms sitter m direkt framför s. Milli gör sekunden tusen gånger mindre. I m/s delar vi en sträcka med en tid.','I Mm/s hör M till meter. Varje megameter är en miljon meter. Läs därför tecknen från vänster innan du räknar.','ms|m/s|Mm/s'],
  ['Vad söker vi mellan sändaren och mottagaren?','Vi söker sträckan. På en sekund går ljuset 300 miljoner meter i modellen. Hur stor del av en sekund har vi här?','Milli betyder en tusendel. Tiden är en tiotusendels sekund. Ljuset hinner därför en tiotusendel av sträckan på en sekund.','Sändare|s = ?|Mottagare'],
  ['Hur hittar vi bollens ruta?','Följ kolumnen för större föremål. En boll är stor jämfört med en atom. Välj nu rad genom att jämföra farten med ljusets.','Bollen är långsam i den jämförelsen. Där raden och kolumnen möts hittar vi klassisk fysik. Om farten närmade sig ljusets skulle raden ändras.','Storlek|Fart|Modell'],
- ['Var börjar precisionen synas?','Täck över nollorna framför femman. De anger hur litet talet är. Börja räkna värdesiffror vid femman.','I 0,00520 g anger den sista nollan en extra decimal. I 0,00502 g ligger nollan mellan 5 och 2. Tar vi bort den ändras själva värdet.','0,0052|0,00520|0,00502'],
- ['Hur kan 5,2 och 0,0052 beskriva samma massa?','När 0,0052 blir 5,2 har talet blivit tusen gånger större. För att behålla massan måste varje enhet bli tusen gånger mindre.','En tusendels gram är ett milligram. Därför är 5,2 mg precis samma massa som 0,0052 g.','0,0052 g|5,2 · 10⁻³ g|5,2 mg'],
+ ['Var börjar precisionen synas?','Täck över nollorna framför femman. De anger hur litet talet är. Börja räkna värdesiffror vid femman.','I 0,00520 g anger sista nollan en ytterligare värdesiffra jämfört med 0,0052 g. Mätetalen har samma numeriska värde. I 0,00502 g ligger nollan mellan 5 och 2. Tar vi bort den ändras själva värdet.','0,0052|0,00520|0,00502'],
+ ['Hur kan 5,2 och 0,0052 beskriva samma massa?','Vi skriver om mätetalet 0,0052 till 5,2 · 10⁻³. Faktorn 5,2 är tusen gånger större och 10⁻³ kompenserar precis. Enheten är fortfarande gram.','En tusendels gram är ett milligram. Därför är 5,2 mg precis samma massa som 0,0052 g.','0,0052 g|5,2 · 10⁻³ g|5,2 mg'],
  ['Varifrån kommer den tredje faktorn tio?','Lägg tio småkuber i en rad. Tio sådana rader täcker botten. Du har nu 100 småkuber i ett lager.','Varje småkub är 1 cm hög. Kuben är 10 cm hög, så vi behöver tio lager. Vi får 10 · 100 småkuber, var och en med volymen 1 cm³.','Kant|Lager|Kub'],
  null,['Vad behöver du för att börja?','Skriv vad du vet och stryk under den enhet som efterfrågas. Jämför först hur stora enheterna är.','Byter du från meter till centimeter behövs fler centimeter för samma längd. Använd det som kontroll av ditt svar.','1 m|10 dm|100 cm']
 ]:[
  ['Vad kan vågen säga om klossarna?','Båda tar lika stor plats. Tänk dig att vi delar vardera klossen i lika många lika stora småkuber.','Den tyngre klossen har då mer massa i varje liten kub om materialet är jämnt fördelat. Vid olika volym behöver vi först jämföra lika stora delar.','Trä|Metall'],
  ['Varför just 3,6?','Vid 1 m/s går du 60 m på en minut. En timme består av 60 sådana minuter. Då blir sträckan 60 · 60 m.','3 600 m är 3,6 km. Samma rörelse kan alltså beskrivas med 1 m/s eller 3,6 km/h. På vägen tillbaka delar vi med 3,6.','1 s|1 min|1 h'],
  ['Varför ändras exponenten?','Nano står för en miljarddel. Skriv 48 som 4,8 gånger 10. Den extra tian hör ihop med tiopotensen.','Tio miljarddelar är en hundramiljondel. Därför blir exponenten −8 när 48 blir 4,8. Vid avrundning av 2,3456 är det i stället den första borttagna siffran 5 som gör att 4 höjs till 5.','48 ns|48 · 10⁻⁹ s|4,8 · 10⁻⁸ s'],
- ['Vad betyder per kubikcentimeter?','Gå tillbaka till klossarna. Vi tar en lika stor bit av varje material för att jämförelsen ska bli rättvis. Här jämför vi i stället vatten och aluminium.','Varje kub rymmer 1 cm³. Vattnet har massan ungefär 1 g och aluminiumet 2,7 g. Division med volymen ger just massan i en sådan kub.','Vatten|Aluminium'],
- ['Varför ändras talet när vi byter enhet?','Fyll 1 dm³ med 1 000 småkuber av aluminium. Varje cm³ har massan 2,7 g. Tillsammans blir det 2 700 g, alltså 2,7 kg.','Nu har vi 2,7 kg i varje dm³. En m³ rymmer 1 000 dm³. Därför får vi 2 700 kg i en m³ av samma material.','1 cm³|1 dm³|1 m³'],
+ ['Vad betyder per kubikcentimeter?','Titta på de lika stora kuberna. Båda har volymen 1 cm³. Vattnets massa är ungefär 1 g, aluminiumets är 2,7 g. Aluminium har alltså mer massa i samma volym. Därför är aluminiumets densitet större.','Densiteten 2,7 g/cm³ betyder att varje kubikcentimeter aluminium har massan 2,7 g. Tre sådana kuber har tillsammans volymen 3 cm³ och massan 8,1 g. Vill vi beräkna massan multiplicerar vi densiteten med volymen. Vill vi i stället beräkna densiteten delar vi massan med volymen. Svaret får då enheten g/cm³, inte g.','Vatten|Aluminium'],
+ ['Varför ändras talet när vi byter enhet?','En dm är 10 cm, så 1 dm³ rymmer 10 · 10 · 10 = 1 000 kubikcentimeter. Varje cm³ aluminium har massan 2,7 g. Massan i 1 dm³ blir därför 1 000 · 2,7 g = 2 700 g = 2,7 kg. Densiteten är då 2,7 kg/dm³.','En meter är 10 dm. En m³ rymmer därför 1 000 dm³. Massan blir 1 000 · 2,7 kg = 2 700 kg. Densiteten är 2 700 kg/m³. Den har inte ändrats: vi har bara bytt hur stor volymenhet vi jämför massan med.','1 cm³|1 dm³|1 m³'],
  ['Hur får vi volymen ensam?','V står i nämnaren. Multiplicera båda leden med V. Då tar faktorerna V ut varandra på höger sida och massan återstår där.','Nu är volymen multiplicerad med densiteten. Dela båda leden med densiteten. Tänk på hur många bitar om 2,7 g som ryms i 27 g. Varje bit upptar 1 cm³.','ρ = m/V|ρV = m|V = m/ρ'],
  ['Vad kostar resan innan taxin har rullat?','Läs av priset vid noll körd sträcka. Där finns startavgiften. För potatis betalar du däremot ingenting när du köper noll kilogram.','Vid dubbla sträckan fördubblas körkostnaden men startavgiften tas bara ut en gång. Potatisens hela pris fördubblas. Därför är bara potatispriset proportionellt mot mängden.','Potatis|Taxi'],
- ['Varför delar vi 27 med 10?','Följ aluminiumlinjen från 10 till 20 cm³. Vågrätt tillkommer 10 cm³. Lodrätt ser du att massan ökar från 27 till 54 g.','De 27 extra grammen hör till tio nya kuber av samma material. Fördela dem lika för att få massan för en enda cm³. Varje kub har massan 2,7 g. Det är därför lutningen anger densiteten.','10 cm³|20 cm³'],
+ ['Varför delar vi 27 med 10?','Följ aluminiumlinjen från 10 till 20 cm³. Vågrätt tillkommer 10 cm³. Lodrätt ser du att massan ökar från 27 till 54 g.','De 27 extra grammen hör till 10 cm³ av samma material. Varje kubikcentimeter bidrar med lika mycket massa. Därför delar vi massaändringen 27 g med volymändringen 10 cm³. Kvoten 2,7 g/cm³ är densiteten, inte en massa. Om vi i stället söker massan för 10 cm³ multiplicerar vi 2,7 g/cm³ med 10 cm³ och får 27 g.','10 cm³|20 cm³'],
  ['Var ska linjalen börja?','Lägg kanten vid nollstrecket. Om kanten är vid 1 cm och föremålet slutar vid 4 cm är längden skillnaden, alltså 3 cm.','Vågen behöver också en nollpunkt. Ett fel i nollan följer med vid varje vägning. Kontrollera därför nollan innan du jämför vikter av samma material.','0|1|2|3|4'],
- ['Vilken storhet söker du?','Skriv enheten som svaret ska få. Om du söker volym behöver du veta hur mycket massa som ryms i varje kubikcentimeter.','Dela hela massan med massan per kubikcentimeter. Antalet sådana kuber ger volymen i cm³.','Massa|Densitet|Volym']
+ ['Vilken storhet söker du?','Skriv enheten som svaret ska få. Om du söker volym behöver du veta hur mycket massa som ryms i varje kubikcentimeter.','Om volymen söks delar vi massan med densiteten: V = m/ρ. Enheten g/(g/cm³) blir cm³. Söker vi massan multiplicerar vi i stället: m = ρV. Söker vi densiteten delar vi massa med volym: ρ = m/V.','Massa|Densitet|Volym']
 ];
 function diagram(i,phase=2,c){
  const f=document.createElement('figure');f.className='jf-art';
@@ -194,10 +194,18 @@ function diagram(i,phase=2,c){
  }else if(!si&&i===6){
   for(let j=0;j<2;j++){let x=25+j*153;line(x,29,x,112);line(x,112,x+119,112);txt(x+4,21,'kr');txt(x+105,129,j?'sträcka':'kg',ink,12);txt(x-9,125,'0');line(x,j?77:112,x+108,35,teal,3);art+='<circle cx="'+x+'" cy="'+(j?77:112)+'" r="4" fill="'+orange+'"/>';txt(x+65,146,labels[j]);if(j&&phase)txt(x+62,96,'startavgift',orange)}
   caption='Jämför de orange punkterna vid noll.';
- }else if(!si&&(i===0||i===3)){
+ }else if(!si&&i===3&&phase===2){
+   for(let j=0;j<3;j++){cube(31+j*99,28,44,'#b1d9e3');txt(53+j*99,93,'1 cm³',ink,13);txt(53+j*99,111,'2,7 g',teal,13)}
+   line(31,119,283,119,teal);txt(155,137,'Totalt: 3 cm³ och 8,1 g',ink,13);
+   caption='Samma aluminium, tre gånger så stor volym. Densiteten i varje del är 2,7 g/cm³.';
+  }else if(!si&&(i===0||i===3)){
   cube(31,28,57,'#ffdbab');cube(186,28,57,'#b1d9e3');labels.forEach((v,j)=>{txt(69+155*j,107,v);if(phase&&i===3)txt(69+155*j,128,j?'2,7 g':'≈ 1 g',teal)});
-  caption=i===3?'Varje kub har volymen 1 cm³.':'Samma volym. Vilken massa visar vågen?';
- }else if((si&&i===7)||(!si&&i===4)){
+  caption=i===3?'Varje kub har volymen 1 cm³. '+(phase?'Densitet: vatten ≈ 1 g/cm³, aluminium 2,7 g/cm³.':'Jämför massorna när volymen är lika.'):'Samma volym. Vilken massa visar vågen?';
+ }else if(!si&&i===4){
+  const cases=[['1 cm³','2,7 g',26],['1 dm³','2,7 kg',43],['1 m³','2 700 kg',62]];
+  for(let j=0;j<=phase;j++){const [v,m,size]=cases[j];const x=53+j*102;cube(x-size/2,80-size,size,'#b1d9e3');txt(x,100,v);txt(x,119,m,teal,13);if(j)txt(x-51,38,'× 1 000',orange,10)}
+  caption='Schematisk bild, inte skalenlig. Varje större kub har 1 000 gånger föregående kubs volym och massa. Densiteten är densamma.';
+ }else if(si&&i===7){
   for(let j=0;j<10;j++){cube(9+j*9,85,7,'#c7e9ea');if(phase>0)for(let k=0;k<10;k++)art+='<rect x="'+(111+j*8)+'" y="'+(18+k*8)+'" width="8" height="8" stroke="#13746c" stroke-width=".6" fill="#d6f5ee"/>';if(phase>1)art+='<path d="M207 '+(88-j*7)+'l16 -10h66l-16 10v7h-66Z M273 '+(88-j*7)+'l16 -10v7l-16 10Z" fill="'+(j===9?'#ffce98':'#b0e6dc')+'" stroke="#006757" stroke-width="1"/>' }
   txt(54,121,'En rad');if(phase>0)txt(151,121,'Ett lager');if(phase>1)txt(249,121,'Tio lager');caption='Varje liten kub har kanten 1 cm.';
  }else if(!si&&i===5){
@@ -227,7 +235,7 @@ function diagram(i,phase=2,c){
 // These cards are explanations of the selected concept, not slide summaries.
 // Each row has a visual example, a causal explanation, and a common contrast.
 const precise={
- 'Hastighet':['6 m på 2 s → 3 m på 1 s','Dela sträckan i två lika långa tidsdelar. Vid konstant hastighet ger varje sekund samma sträcka: 3 m. Därför betyder 3 m/s tre meter per sekund.','6 m/s är inte enbart en sträcka: tiden måste också anges.'],
+ 'Hastighet':['6 m på 2 s → 3 m på 1 s','Dela tiden 2 s i två intervall på 1 s. Vid konstant fart hinner man lika långt i båda intervallen. Dela därför 6 m med 2 s och få 3 m/s. Därför betyder 3 m/s tre meter per sekund.','6 m är en sträcka. 6 m/s beskriver fart: för varje sekund tillkommer 6 m vid konstant fart.'],
  'Medelhastighet':['6 m på 2 s → 3 m/s','Dela hela sträckan med hela tiden. Resultatet säger hur långt man i genomsnitt hinner på en sekund i detta exempel.','Medelhastigheten behöver inte vara hastigheten i varje ögonblick.'],
  'Prefix':['1 km = 1 000 m','Prefixet kilo gör enheten tusen gånger större. Ett sådant mått motsvarar därför tusen meter.','Prefixet är en faktor, inte en egen fysikalisk storhet.'],
  'Grundpotensform':['0,0052 → 5,2 · 10⁻³','När 0,0052 blir 5,2 blir faktorn tusen gånger större. För att värdet ska vara oförändrat multiplicerar vi därför med en tusendel.','5,2 · 10³ är ett helt annat värde.'],
@@ -244,7 +252,7 @@ const precise={
  'Kvantfysik':['atom → mycket liten skala','På atomskala behövs en modell som tar hänsyn till kvanteffekter.','En liten vardagsboll är inte liten på atomskala.'],
  'Relativistisk kvantfysik':['mycket liten skala + relativistiska effekter','När både kvanteffekter och relativistiska effekter är viktiga behövs en modell som tar hänsyn till båda.','Modellvalet avgörs inte av bara en av egenskaperna.'],
  'Storhet':['ℓ = 3 m | ℓ → längd','ℓ står för det vi mäter. Talet 3 anger antalet och m anger måttet.','Storheten är längd, inte talet 3 eller enheten meter.'],
- 'Ledande nollor':['0,00 | 52 → 2 värdesiffror','Nollorna före femman placerar decimaltecknet så att rätt storleksordning anges. Starta räkningen vid femman.','Ledande nollor räknas inte som värdesiffror.'],
+ 'Ledande nollor':['0,00 | 52 → 2 värdesiffror','Nollorna före femman visar femmans platsvärde. I 0,0052 står femman på tusendelsplatsen. Starta räkningen vid femman.','Ledande nollor räknas inte som värdesiffror.'],
  'Mellanliggande nolla':['0,00 | 502 → 3 värdesiffror','Nollan mellan 5 och 2 anger en plats i själva mätetalet. Om den tas bort blir talet 0,0052, vilket är ett annat värde.','Nollan mellan värdesiffrorna räknas.'],
  'Avslutande nolla':['0,0052 | 0,00520','Båda mätetalen har samma numeriska värde. Den avslutande nollan efter decimaltecknet visar att mätvärdet angetts med ytterligare en värdesiffra.','Det andra talet har tre värdesiffror, det första två.'],
  'Celsius':['temperatur → °C eller K','Celsius och kelvin är två temperaturskalor. Kelvin är SI-grundenheten för temperatur.','Grundenheten är K, inte °C.'],
@@ -256,11 +264,11 @@ const precise={
  'Massa':['lika stora klossar | 30 g | 15 g','När volymen hålls lika betyder mer massa också mer massa per volymenhet. Den första klossen har därför högre densitet.','Om volymerna skiljer sig måste man jämföra kvoterna.'],
  'Enhetsomvandling':['1 m/s → 3 600 m/h → 3,6 km/h','På en timme går det 3 600 sekunder. En meter varje sekund ger 3 600 m under timmen. Dela med tusen för kilometer.','Omvandlingen tillbaka görs med division med 3,6.'],
  'Nano':['48 ns = 48 · 10⁻⁹ s = 4,8 · 10⁻⁸ s','Nano betyder en miljarddel. När 48 skrivs som 4,8 gånger tio höjs exponenten med ett.','Nano är inte milli, som betyder en tusendel.'],
- 'Densitet':['4 cm³ | 12 g → 3 g/cm³','Dela 12 gram lika mellan fyra kuber om 1 cm³. Varje kub får då 3 g. Kvoten är densiteten för homogent material.','En större bit av samma material kan ha större massa men samma densitet.'],
+ 'Densitet':['4 cm³ | 12 g → 3 g/cm³','Fyra lika stora kuber av samma homogena material har tillsammans massan 12 g och volymen 4 cm³. En kub har massan 3 g. Densiteten anger massan per volymenhet: 12 g / 4 cm³ = 3 g/cm³. Det är en densitet, inte massan 3 g. För att få massan av exempelvis 2 cm³ multiplicerar vi 3 g/cm³ med 2 cm³ och får 6 g.','En större bit av samma material kan ha större massa men samma densitet.'],
  'Densitetens enheter':['2,7 g/cm³ → 2,7 kg/dm³ → 2 700 kg/m³','Tusen små cm³ ryms i en dm³. Deras sammanlagda massa är 2 700 g, alltså 2,7 kg. I en m³ ryms i sin tur tusen dm³.','Materialets densitet har inte ändrats, bara enheten och mätetalet.'],
- 'Lösa ut':['ρ = m/V → ρV = m → V = m/ρ','Multiplicera båda led med V för att få bort V ur nämnaren. Dela sedan båda led med ρ när V söks.','Samma operation måste göras på båda leden för att likheten ska bevaras.'],
+ 'Lösa ut':['ρ = m/V → ρV = m → V = m/ρ','Utgå från ρ = m/V. Multiplicera båda led med V: ρV = m. Om massan söks är vi klara. Om volymen söks delar vi därefter båda leden med ρ: V = m/ρ. Exempel: ρ = 2 g/cm³ och V = 3 cm³ ger m = 6 g. Om m = 6 g och ρ = 2 g/cm³ ger V = 3 cm³.','Samma operation måste göras på båda leden för att likheten ska bevaras.'],
  'Proportionalitet':['0 cm³ → 0 g | 10 cm³ → 27 g | 20 cm³ → 54 g','Dubbel volym ger dubbel massa för samma material. Vid noll volym är massan noll i modellen. Därför är kvoten konstant och grafen går genom origo.','En rät linje med startvärde skilt från noll är inte proportionell.'],
- 'Lutning':['ΔV = 10 cm³ | Δm = 27 g','Mellan två punkter på aluminiumlinjen ökar volymen med tio cm³ och massan med 27 g. Dela massaändringen med volymändringen för att få 2,7 g/cm³.','Lutningen är inte själva massan i en punkt.'],
+ 'Lutning':['ΔV = 10 cm³ | Δm = 27 g','Mellan två punkter på aluminiumlinjen ökar volymen med tio cm³ och massan med 27 g. Dela massaändringen 27 g med volymändringen 10 cm³ för att få densiteten 2,7 g/cm³. Det betyder att varje ny cm³ bidrar med 2,7 g massa.','Lutningen är inte själva massan i en punkt.'],
  'Origo':['(0, 0) → V = 0 cm³, m = 0 g','Origo är där axlarna möts, så båda värdena är noll. För samma material har modellen ingen massa vid noll volym.','En startavgift gör att taxigrafen inte börjar i origo.'],
  'Mätpunkt':['(10 cm³, 27 g) → volym på x, massa på y','Gå först vågrätt längs volymaxeln till 10. Gå sedan lodrätt till 27 g. Punkten visar de två värden som hör ihop.','Byt inte plats på axlarnas värden.'],
  'Ändring':['V₁ = 10 cm³ | V₂ = 20 cm³ → ΔV = 10 cm³','Delta betyder skillnaden mellan värden. Ta det andra värdet minus det första: 20 − 10.','ΔV är förändringen, inte hela slutvolymen.'],
@@ -270,6 +278,56 @@ const precise={
  'Regression':['mätpunkter → anpassad linje → lutning','Anpassa en linje till flera uppmätta par av massa och volym från samma material. Linjens lutning uppskattar densiteten.','En felaktig eller osäker mätpunkt behöver inte ligga exakt på linjen.']
 };
 const baseExamples={'Längd':'3 m','Massa':'2 kg','Tid':'5 s','Elektrisk ström':'2 A','Temperatur':'293 K','Substansmängd':'1 mol','Ljusstyrka':'5 cd'};
+const checkAnswers={
+ "Hastighet": "Meter per sekund (m/s). Sträckans enhet meter delas med tidens enhet sekund.",
+ "Prefix": "Prefixet anger en faktor före enheten. Milli före sekund betyder exempelvis en tusendels sekund.",
+ "Grundpotensform": "Exponentens värde minskar med ett om faktorn blir tio gånger större, så produkten är oförändrad.",
+ "Värdesiffra": "Tre: 5, 0 och 2. Nollan mellan 5 och 2 räknas, inte nollorna framför 5.",
+ "Volym": "1 000 cm³. En kub med kanten 1 dm = 10 cm har volymen 10 · 10 · 10 cm³.",
+ "Tiopotens": "10⁻³ = 1/10³ = 1/1 000 = 0,001.",
+ "SI-systemet": "För att kunna jämföra och kommunicera mätningar. Mätetalet utan enheten talar inte om hur stor storheten är.",
+ "Härledd enhet": "Sträckans enhet meter delas med tidens enhet sekund, vilket ger m/s.",
+ "Millisekund": "I ms är m prefixet milli. I m/s är m längdenheten meter.",
+ "Megameter per sekund": "Stora M betyder mega, en miljon.",
+ "Sträcka": "Meter (m). I (m/s) · s förkortas sekunderna bort.",
+ "Klassisk fysik": "Storlek jämförd med atomskalan och fart jämförd med ljusets fart. En stor, relativt långsam boll kan beskrivas klassiskt.",
+ "Relativitetsteori": "När farten närmar sig ljusets fart behövs relativistiska effekter. Bedöm även storleken.",
+ "Kvantfysik": "Om kvanteffekter är viktiga behövs kvantfysik; bedöm även om relativistiska effekter är viktiga.",
+ "Relativistisk kvantfysik": "Både kvanteffekter och relativistiska effekter måste vara viktiga.",
+ "Storhet": "ℓ är beteckningen för längd. 3 är mätetalet och m är enheten.",
+ "Ledande nollor": "Nollorna före femman räknas inte. Värdesiffrorna är 5 och 2.",
+ "Mellanliggande nolla": "Ja. Nollan mellan 5 och 2 behövs för att ange talet.",
+ "Avslutande nolla": "Den sista nollan visar en ytterligare angiven värdesiffra: tre i stället för två.",
+ "Celsius": "Kelvin (K).",
+ "Mätetal": "3.",
+ "Enhet": "Meter (m).",
+ "Area": "En yta mäts i två oberoende längdriktningar: längd · bredd ger exempelvis cm².",
+ "Liter": "1 000 cm³, eftersom 1 liter = 1 dm³ = (10 cm)³.",
+ "Kubikenhet": "En faktor tio i varje riktning: längd, bredd och höjd.",
+ "Massa": "Vid lika volym innebär större massa större densitet, eftersom ρ = m/V.",
+ "Enhetsomvandling": "3 600 m. En timme är 3 600 s; 1 m/s · 3 600 s = 3 600 m.",
+ "Medelhastighet": "3 600 m vid 1 m/s under hela timmen, eftersom tiden är 3 600 s.",
+ "Nano": "Nanosekund: en miljarddel av en sekund, 10⁻⁹ s.",
+ "Densitet": "2,7 g/cm³ betyder att 1 cm³ av materialet har massan 2,7 g. Massan för 3 cm³ är 8,1 g; densiteten är alltjämt 2,7 g/cm³.",
+ "Densitetens enheter": "Samma massa och volym uttrycks med andra enheter. I 1 dm³ aluminium finns 1 000 cm³ och massan är 2 700 g = 2,7 kg. Alltså 2,7 g/cm³ = 2,7 kg/dm³.",
+ "Lösa ut": "Multiplicera båda leden med V. Då får vi ρV = m. Massan beräknas genom multiplikation; först om vi söker V delar vi båda leden med ρ.",
+ "Proportionalitet": "Vid noll körd sträcka finns redan en startavgift. Den blir inte dubbelt så stor när sträckan fördubblas; därför är inte hela kostnaden proportionell.",
+ "Lutning": "Densiteten är massaändring per volymändring. Här 27 g / 10 cm³ = 2,7 g/cm³.",
+ "Origo": "0 g. Noll volym av materialet motsvarar noll massa i modellen.",
+ "Mätpunkt": "Lodräta axeln, y-axeln, märkt m (g).",
+ "Ändring": "Ta slutvolym minus startvolym, ΔV = V₂ − V₁. Exempel: 20 cm³ − 10 cm³ = 10 cm³.",
+ "Idealmodell": "Mätosäkerhet i massa eller volym kan ge avvikelser. Olika material kan också ha olika densitet.",
+ "Mätning": "För att tom våg ska visa 0 g. Annars kan ett nollpunktsfel ingå i varje mätning.",
+ "Nollställning": "Om tom våg visar 2 g och felet är konstant, blir varje avläsning 2 g för hög.",
+ "Regression": "Punkterna måste beskriva samma samband. Olika material kan ha olika densitet och därmed olika lutning."
+};
+function answerFor(c){
+ const pref=si&&prefixes.find(p=>p[0]===c.term);
+ if(pref){const e=pref[2];return 'Faktorn är '+(e>0?'större än ett':e<0?'mindre än ett':'exakt ett')+'. Den är 10 upphöjt till '+e+'.';}
+ if(si&&baseExamples[c.term])return 'SI-grundenheten är '+c.aliases[0]+' ('+c.symbol+').';
+ if(!checkAnswers[c.term])throw Error('Missing Jafla check answer: '+c.term);
+ return checkAnswers[c.term];
+}
 function conceptDetail(c){
  const pref=si&&prefixes.find(p=>p[0]===c.term);
  if(pref){const [name,symbol,e]=pref;
@@ -324,7 +382,7 @@ new MutationObserver(()=>{
  const list=document.createElement('ol');for(const line of [example,explanation,contrast]){const li=document.createElement('li');li.textContent=line;list.append(li)}box.append(list);
  const check=document.createElement('details'),label=document.createElement('summary');label.textContent='Pröva en vanlig tolkning';check.append(label);
  const prompt=document.createElement('p');prompt.textContent=concept.question+' Tänk själv innan du öppnar nästa del.';check.append(prompt);
- const answer=document.createElement('details'),a=document.createElement('summary');a.textContent='Jämför med förklaringen';answer.append(a);const correction=document.createElement('p');correction.textContent=contrast+' '+explanation;answer.append(correction);check.append(answer);box.append(check);results.append(box);
+ const answer=document.createElement('details'),a=document.createElement('summary');a.textContent='Jämför med förklaringen';answer.append(a);const correction=document.createElement('p');correction.textContent=answerFor(concept);answer.append(correction);check.append(answer);box.append(check);results.append(box);
 }).observe(results,{childList:true});
 const query=panel.querySelector('.jafla-query'), actions=document.createElement('div'), more=document.createElement('details');
 const summary=document.createElement('summary');summary.textContent='Fler val';more.append(summary,actions);
@@ -391,7 +449,9 @@ function indicate(fig,i,phase){
  const targets=si?[[157,53],[156,52],[52,52],[153,54],[244,45],[157,65],[154,53],[54,89],[0,0],[150,52]]:[[58,61],[155,52],[155,52],[190,64],[52,89],null,[178,77],[132,87],[94,51],[155,52]];
  let [x,y]=targets[i];
  if(!si&&i===7){[x,y]=[[132,87],[177,87],[222,64]][phase]}
- if(si&&i===7||!si&&i===4){[x,y]=[[54,89],[151,60],[249,40]][phase]}
+  if(!si&&i===3&&phase===2){[x,y]=[155,111]}
+ if(si&&i===7){[x,y]=[[54,89],[151,60],[249,40]][phase]}
+  if(!si&&i===4){[x,y]=[[53,65],[155,60],[257,50]][phase]}
  if(si&&i===2)x=[52,154,257][phase];
  if(si&&i===3){[x,y]=[[153,52],[52,79],[154,79]][phase]}
  if(si&&i===5){y=[20,60,99][phase];x=[184,244,214][phase]}
@@ -429,11 +489,12 @@ function lessonHelp(i,mode='why',initial=0){
   if(si&&i===3&&phase)para('0,10 ms = 0,10 · 10⁻³ s. Stora M i Mm/s betyder mega, så hastigheten är 300 · 10⁶ m/s.');
   if(si&&i===3&&phase===2){para('Multiplicera hastigheten med tiden. Sekunderna förkortas bort. Exponenterna ger 6 − 3 = 3.');const math=[...active().querySelectorAll('.step .si-math')].filter(el=>!host.contains(el));for(const eq of [...math].slice(2)){const strip=document.createElement('div');strip.style.overflowX='auto';strip.append(eq.cloneNode(true));output.append(strip)}}
   if(!si&&i===6&&phase===2)para('Samma idé gäller för massa och volym. Noll volym av materialet ger noll massa. Dubbel volym ger dubbel massa.');
-  if(phase===1)para(si&&i===3?'Vad blir 6 − 3 när vi samlar tiopotenserna?':si&&i===7?'Hur många lager behövs?':!si&&i===7?'Hur många gram tillkommer för varje ny kubikcentimeter?':guides[i][2]);
+  if(phase===1)para(!si&&i===4?'Hur många dm³ ryms i 1 m³? Vad blir då massan?':!si&&i===3?'Vad blir massan av tre sådana aluminiumkuber? Tänk först: en kub har massan 2,7 g.':si&&i===3?'Vad blir 6 − 3 när vi samlar tiopotenserna?':si&&i===7?'Hur många lager behövs?':!si&&i===7?'Hur många gram tillkommer för varje ny kubikcentimeter?':guides[i][2]);
   if(phase===2){
    responsePart=para(b);
    if(si&&i===7)output.insertAdjacentHTML('beforeend','<math display="block"><mn>10</mn><mspace width=".2em"/><mi mathvariant="normal">cm</mi><mo>·</mo><mn>10</mn><mspace width=".2em"/><mi mathvariant="normal">cm</mi><mo>·</mo><mn>10</mn><mspace width=".2em"/><mi mathvariant="normal">cm</mi><mo>=</mo><mn>1000</mn><mspace width=".24em"/><msup><mi mathvariant="normal">cm</mi><mn>3</mn></msup></math>');
-   if(!si&&i===7)output.insertAdjacentHTML('beforeend','<math display="block"><mi>ρ</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>m</mi></mrow><mrow><mi>Δ</mi><mi>V</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>54</mn><mo>−</mo><mn>27</mn></mrow><mrow><mn>20</mn><mo>−</mo><mn>10</mn></mrow></mfrac><mspace width=".25em"/><mtext>g/cm³</mtext></math><math display="block"><mi>ρ</mi><mo>=</mo><mfrac><mrow><mn>27</mn><mspace width=".24em"/><mtext>g</mtext></mrow><mrow><mn>10</mn><mspace width=".24em"/><mtext>cm³</mtext></mrow></mfrac><mo>=</mo><mn>2,7</mn><mspace width=".24em"/><mtext>g/cm³</mtext></math>');
+   if(!si&&i===3)output.insertAdjacentHTML('beforeend','<math display="block"><mi>m</mi><mo>=</mo><mi>ρ</mi><mi>V</mi><mo>=</mo><mn>2,7</mn><mspace width=".24em"/><mtext>g/cm³</mtext><mo>·</mo><mn>3</mn><mspace width=".24em"/><mtext>cm³</mtext><mo>=</mo><mn>8,1</mn><mspace width=".24em"/><mtext>g</mtext></math><math display="block"><mi>ρ</mi><mo>=</mo><mfrac><mi>m</mi><mi>V</mi></mfrac><mo>=</mo><mfrac><mrow><mn>8,1</mn><mspace width=".24em"/><mtext>g</mtext></mrow><mrow><mn>3</mn><mspace width=".24em"/><mtext>cm³</mtext></mrow></mfrac><mo>=</mo><mn>2,7</mn><mspace width=".24em"/><mtext>g/cm³</mtext></math>');
+    if(!si&&i===7)output.insertAdjacentHTML('beforeend','<math display="block"><mi>ρ</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>m</mi></mrow><mrow><mi>Δ</mi><mi>V</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>54</mn><mo>−</mo><mn>27</mn></mrow><mrow><mn>20</mn><mo>−</mo><mn>10</mn></mrow></mfrac><mspace width=".25em"/><mtext>g/cm³</mtext></math><math display="block"><mi>ρ</mi><mo>=</mo><mfrac><mrow><mn>27</mn><mspace width=".24em"/><mtext>g</mtext></mrow><mrow><mn>10</mn><mspace width=".24em"/><mtext>cm³</mtext></mrow></mfrac><mo>=</mo><mn>2,7</mn><mspace width=".24em"/><mtext>g/cm³</mtext></math>');
    if(output.querySelector(':scope > math:last-of-type'))responsePart=output.querySelector(':scope > math:last-of-type');
    control(output,'Pröva själv',()=>exercise(i)).className='jf-primary';
   }else control(output,phase?'Nästa steg':'Visa varför',()=>{phase++;draw()}).className='jf-primary';
@@ -450,7 +511,7 @@ function para(s){const p=document.createElement('p');p.textContent=s;output.appe
 // A smaller worked example must use the same numbers in the figure and explanation.
 const alternative=si?[
  [['10²','100'],['10¹','10'],'Två faktorer tio ger hundra.','En faktor tio ger tio.'],
- [['6 m','2 s','3 m/s'],['1 m','1 s','1 m/s'],'Dela sex meter i två lika långa tidsdelar.','En meter under en sekund är en meter per sekund.'],
+ [['6 m','2 s','3 m/s'],['1 m','1 s','1 m/s'],'Under två sekunder med konstant fart hinner du sex meter. Varje sekund tillryggalägger du tre meter, så farten är 3 m/s.','En meter under en sekund är en meter per sekund.'],
  [['2 km','2 · 1 000 m','2 000 m'],['1 km','1 000 m'],'Kilo betyder tusen, så två sådana enheter är två tusen meter.','Kilo ersätts med faktorn tusen.'],
  [['2 m/s','3 s','6 m'],['1 m/s','1 s','1 m'],'Två meter i varje sekund, tre gånger.','En meter under en sekund ger en meter.'],
  [['fotboll','stor','låg fart'],['bok','stor','stilla'],'Jämför med atomer och ljusets fart.','Boken är stor jämfört med en atom och farten är noll.'],
@@ -462,11 +523,11 @@ const alternative=si?[
  [['2 g','4 g','samma volym'],['lika volym','jämför massa'],'Klossarna tar lika stor plats. Den andra har dubbelt så stor massa.','Jämför samma volym så att jämförelsen blir rättvis.'],
  [['2 m/s','7 200 m/h','7,2 km/h'],['1 m/s','3 600 m/h','3,6 km/h'],'Två meter varje sekund ger 7 200 meter per timme.','En meter i varje sekund ger 3 600 meter på en timme.'],
  [['2,346','2,35'],['2,34','3 värdesiffror'],'Siffran efter fyran är sex, så fyran höjs till fem.','Börja vid tvåan och räkna tre siffror.'],
- [['3 g','3 g'],['2 g'],'Två lika stora kuber om 1 cm³ delar sex gram lika.','En kub om 1 cm³ har massan två gram.'],
+ [['3 g','3 g'],['2 g'],'Två kuber av samma material är vardera 1 cm³. Deras sammanlagda massa är 6 g. Densiteten är 6 g / 2 cm³ = 3 g/cm³; massan i varje kub är 3 g.','En kub om 1 cm³ har massan 2 g. Densiteten är 2 g / 1 cm³ = 2 g/cm³. Densitet och massa har olika enheter.'],
  [['3 g/cm³','3 kg/dm³','3 000 kg/m³'],['1 g/cm³','1 kg/dm³'],'En dm³ innehåller tusen små cm³ och gram omvandlas till kilogram.','Tusen kuber med massan ett gram vardera har massan ett kilogram.'],
  [['2 g/cm³','3 cm³','6 g'],['1 g/cm³','2 cm³','2 g'],'Varje cm³ bidrar med två gram, tre gånger.','Två lika stora kuber har ett gram vardera.'],
  [['1 cm³ → 2 g','2 cm³ → 4 g'],['0 cm³ → 0 g'],'Dubbelt så stor volym ger dubbelt så stor massa.','Ingen volym av materialet innebär ingen massa i modellen.'],
- [['2 cm³ → 4 g','4 cm³ → 8 g'],['5 cm³ → 10 g'],'Massaändringen fyra gram hör till volymändringen två cm³.','Fördela tio gram på fem lika stora kuber.'],
+ [['2 cm³ → 4 g','4 cm³ → 8 g'],['5 cm³ → 10 g'],'Massaändringen fyra gram hör till volymändringen två cm³.','Fem kuber om 1 cm³ har tillsammans massan 10 g. Varje kub har massan 2 g; densiteten är 10 g / 5 cm³ = 2 g/cm³.'],
  [['5 cm³ → 10 g','10 cm³ → 20 g'],['våg → massa','linjal → mått'],'Båda kvoterna måste stämma för samma ideala material.','Måtten behövs för att beräkna volymen.'],
  [['m','V','ρ'],['givna värden','sökt storhet'],'Välj de värden du behöver och skriv enheterna.','Börja med att avgöra vad frågan söker.']
 ];
@@ -539,7 +600,7 @@ document.querySelectorAll('.slide').forEach((slide,i)=>{
  b.onclick=()=>{origin=b;showHelp();dock(b);lessonHelp(i,'why',step?1:0);
  if(step){
  const local=Number(block.dataset.step);
- const reason=si?{3:['Tiden måste uttryckas i sekunder för att sekunderna i hastighetens nämnare ska kunna förkortas bort.','Samla 300 och 0,10 för sig. De ger 30. Tiopotenserna ger tusen. Då får du 30 000 meter.'],6:['Faktorn blev tusen gånger större. Därför behövs 10⁻³.','Från 1 500 till 1,5 delar vi med tusen. Faktorn 10³ återställer värdet.']}:{1:['Varje minut går du 60 meter. På en timme hinner du sextio sådana sträckor.','För att gå tillbaka till m/s delar du 90 med 3,6. Kontrollera genom att multiplicera 25 med 3,6.'],2:['Behåll 2,34. Siffran direkt efter fyran är 5, så avrunda uppåt till 2,35.','Skriv 48 som 4,8 gånger tio. Tio gånger 10⁻⁹ är 10⁻⁸.'],3:['En liter är 1 dm³. En liten cm³ är en av tusen lika stora delar av litern.'],4:['En dm³ innehåller tusen cm³. Massan i gram blir därför tusen gånger större än för en cm³.','En m³ innehåller tusen dm³. Multiplicera därför 2,7 kg med tusen.']};
+ const reason=si?{3:['Tiden måste uttryckas i sekunder för att sekunderna i hastighetens nämnare ska kunna förkortas bort.','Samla 300 och 0,10 för sig. De ger 30. Tiopotenserna ger tusen. Då får du 30 000 meter.'],6:['Faktorn blev tusen gånger större. Därför behövs 10⁻³.','Från 1 500 till 1,5 delar vi med tusen. Faktorn 10³ återställer värdet.']}:{1:['Varje minut går du 60 meter. På en timme hinner du sextio sådana sträckor.','För att gå tillbaka till m/s delar du 90 med 3,6. Kontrollera genom att multiplicera 25 med 3,6.'],2:['Behåll de tre första värdesiffrorna i 2,3456. Siffran direkt efter fyran är 5, så höj fyran till fem: 2,35.','Skriv 48 som 4,8 gånger tio. Tio gånger 10⁻⁹ är 10⁻⁸.'],3:['En liter är 1 dm³. En liten cm³ är en av tusen lika stora delar av litern.'],4:['En dm³ innehåller tusen cm³. Massan i gram blir därför tusen gånger större än för en cm³.','En m³ innehåller tusen dm³. Multiplicera därför 2,7 kg med tusen.']};
  if(reason[i]?.[local]){const note=document.createElement('p');note.textContent=reason[i][local];output.prepend(note)}
  const m=block.querySelector('math');if(m){const math=m.cloneNode(true);math.setAttribute('display','block');const strip=document.createElement('div');strip.style.overflowX='auto';strip.append(math);output.prepend(strip)}}
  if(side||step){const t=block.querySelector('svg,table,math');if(t&&t.getClientRects().length){t.animate([{outline:'3px solid #08788b'},{outline:'3px solid transparent'}],{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:900})}}
@@ -570,7 +631,8 @@ function routeQuestion(e){
  let term;
  if(si&&/ms.*m\/s|m\/s.*ms/.test(q))term='Millisekund';
  else if(si&&/mellanliggande nolla/.test(q))term='Mellanliggande nolla';else if(si&&/sista nollan/.test(q))term='Avslutande nolla';
- else if(!si&&/betyder (rå|rho|ρ)/.test(q))term='Densitet';
+ else if(!si&&/betyder (rå|rho|ρ)|per kubikcentimeter|massa per volym/.test(q))term='Densitet';
+  else if(!si&&/(beräkna|räkna ut|bestämma|får vi|får man) (ut )?(massan|volymen)|varför (multiplicerar|delar).*densitet/.test(q))term='Lösa ut';
  else if(!si&&/tyngst.*densitet|densitet.*tyngst/.test(q))term='Densitet';
  else if(!si&&/delar.*27.*10|27.*delat.*10/.test(q))term='Lutning';
  else if(/varför blir.*tusen/.test(q)){
@@ -582,6 +644,7 @@ function routeQuestion(e){
  e.preventDefault();e.stopImmediatePropagation();
  const c=concepts.find(x=>x.term===term);if(!c)return;
  if(!si&&term==='Lutning'&&getIndex()===7){lessonHelp(7,'why',1);return}
+  if(!si&&term==='Densitet'&&getIndex()===3&&/per kubikcentimeter|massa per volym/.test(q)){lessonHelp(3,'why',0);return}
  clear();face(4);results.replaceChildren();
  const title=document.createElement('strong');title.textContent=c.term;results.append(title);
  const definition=document.createElement('p');definition.textContent=c.definition;results.append(definition);
