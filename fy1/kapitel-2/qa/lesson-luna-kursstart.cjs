@@ -38,6 +38,20 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
    }
    if(name==='densitet'){
     await page.locator('#jump').selectOption('3');
+    await host.waitFor({state:'hidden'});await open();
+    await host.getByRole('button',{name:'Öva själv'}).click();
+    const calc=host.getByRole('textbox',{name:'Beräkning'});
+    await calc.fill('2/3');
+    await host.getByLabel('Svarets enhet').selectOption('g');
+    await host.getByRole('button',{name:'Kontrollera mitt svar'}).click();
+    assert.match(await host.locator('[role=status]').last().innerText(),/delat densiteten/);
+    await calc.fill('2 × 3');
+    await host.getByRole('button',{name:'Kontrollera mitt svar'}).click();
+    assert.match(await host.locator('[role=status]').last().innerText(),/värde och din enhet stämmer/);
+    await host.getByRole('button',{name:'Ny uppgift'}).last().click();
+    assert.match(await host.locator('.jf-math-pad').innerText(),/10ˣ/);
+    await host.getByRole('button',{name:'Stäng Jafla – visuell handledning'}).click();
+    await page.locator('#jump').selectOption('3');
     await host.waitFor({state:'hidden'});
     await page.getByRole('button',{name:'Hjälp mig med frågan om liter och kubikcentimeter'}).click();
     assert.match(await host.locator('.jf-story').innerText(),/En liter är 1 dm³/);
