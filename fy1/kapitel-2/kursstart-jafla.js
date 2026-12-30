@@ -4,15 +4,15 @@
 const data=Fy1Lesson.data, si=data.title==='SI-systemet';
 const C=(slide,term,symbol,definition,question,aliases=[])=>({slide,term,symbol,definition,question,aliases});
 const common=[
-C(si?2:2,'Hastighet','v','Sträcka per tidsenhet. Vid konstant hastighet gäller v = s/t.','Vilken enhet bildas av meter och sekund?',['fart','m/s']),
+C(2,'Hastighet','v','Sträcka per tidsenhet. Vid konstant hastighet gäller v = s/t.','Vilken enhet bildas av meter och sekund?',['fart','m/s']),
 C(si?3:3,'Prefix','','En faktor som skrivs före en enhet.','Vad betyder ett prefix före sekund?'),
-C(si?7:3,'Grundpotensform','','En positiv faktor från 1 till mindre än 10 multiplicerad med en tiopotens.','Hur kompenserar exponenten om faktorn blir tio gånger större?'),
+C(si?7:3,'Grundpotensform','','Ett tal skrivs som en faktor från 1 till mindre än 10 multiplicerad med en tiopotens (för positiva tal).','Hur kompenserar exponenten om faktorn blir tio gånger större?'),
 C(si?6:3,'Värdesiffra','','En siffra som anger mätvärdets precision. Ledande nollor räknas inte.','Hur många värdesiffror har 0,00502?',['värdesiffror','nolla','avrundning']),
 C(si?8:4,'Volym','V','Hur mycket utrymme föremålet upptar.','Hur många cm³ går det på en dm³?',['cm3','dm3','kubikcentimeter','liter'])
 ];
 const prefixes=[['peta','P',15],['tera','T',12],['giga','G',9],['mega','M',6],['kilo','k',3],['hekto','h',2],['deka','da',1],['utan prefix','',0],['deci','d',-1],['centi','c',-2],['milli','m',-3],['mikro','µ',-6],['nano','n',-9],['piko','p',-12],['femto','f',-15],['atto','a',-18]];
 const concepts=common.concat(si?[
-C(1,'Tiopotens','','10 upphöjt till en exponent. Negativ exponent ger ett positivt bråk.','Vad är 10⁻³?',['exponent','negativ exponent']),
+C(1,'Tiopotens','','10 upphöjt till en exponent. En negativ exponent betyder att vi tar inversen av motsvarande positiva tiopotens.','Vad är 10⁻³?',['exponent','negativ exponent']),
 C(2,'SI-systemet','SI','Internationellt system med gemensamma måttenheter.','Varför behöver vi gemensamma enheter?',['grundenhet']),
 ...['Längd|m|meter','Massa|kg|kilogram','Tid|s|sekund','Elektrisk ström|A|ampere','Temperatur|K|kelvin','Substansmängd|mol|mol','Ljusstyrka|cd|candela'].map(t=>{const [a,b,c]=t.split('|');return C(2,a,b,'SI-grundenheten är '+c+'.','Vilken grundenhet hör till '+a.toLowerCase()+'?',[c,b])}),
 C(2,'Härledd enhet','','Enhet bildad av andra enheter, exempelvis m/s.','Hur bildas hastighetens enhet?'),
@@ -32,7 +32,7 @@ C(8,'Area','A','Storleken på en yta.','Varför används två längdfaktorer?',[
 C(8,'Liter','l','En liter är en kubikdecimeter.','Hur många kubikcentimeter går det på en liter?',['dm³','milliliter','ml']),
 C(8,'Kubikenhet','','En längdenhet i tre riktningar.','Varför blir det tre faktorer tio?',['omvandlingsfaktor','kubikenhet'])
 ]:[
-C(1,'Massa','m','Mängden massa i ett föremål, mäts i kg eller g.','Vad säger massan om densiteten om volymen är lika?',['vikt']),
+C(1,'Massa','m','Massa är en fysikalisk storhet som mäts i kilogram eller gram. Den är inte samma sak som volym.','Vad säger massan om densiteten om volymen är lika?',['vikt']),
 C(2,'Enhetsomvandling','3,6','Från m/s till km/h multipliceras med 3,6, tillbaka delas med 3,6.','Hur många meter går man på en timme vid 1 m/s?',['km/h','3,6']),
 C(2,'Medelhastighet','v','Sträckan delad med tiden för rörelsen. Vid konstant hastighet är den lika med hastigheten under hela rörelsen.','Hur långt hinner du på en timme vid 1 m/s?'),
 C(3,'Nano','n','En miljarddel, 10 upphöjt till −9.','Vad betyder ns?',['ns']),
@@ -102,14 +102,14 @@ const avatar=document.createElement('img');avatar.width=84;avatar.height=84;avat
 const face=n=>{avatar.src='../../../jafla/avatar/pose-'+n+'.jpg'};face(4);
 const nav=document.createElement('nav');nav.setAttribute('aria-label','Välj hjälp');nav.style.cssText='display:flex;flex-wrap:wrap;gap:6px';panel.append(nav);
 const output=document.createElement('div');output.setAttribute('aria-live','polite');panel.append(output);let mark=null;
-const pointer=document.createElement('span');pointer.innerHTML='<img alt="" style="width:44px;height:44px;border-radius:50%;vertical-align:middle" src="../../../jafla/avatar/pose-5.jpg"><svg width="20" height="22" viewBox="0 0 20 22" style="vertical-align:middle"><path d="M0 11H17M10 4L17 11L10 18" stroke="#006758" stroke-width="3" fill="none"/></svg>';pointer.setAttribute('aria-hidden','true');pointer.style.cssText='position:fixed;pointer-events:none;z-index:20;color:#086c7b;font-size:30px;line-height:1;display:none';document.body.append(pointer);
+const pointer=document.createElement('span');pointer.innerHTML='<img alt="" style="width:44px;height:44px;border-radius:50%;vertical-align:middle" src="../../../jafla/avatar/pose-2.jpg"><svg width="20" height="22" viewBox="0 0 20 22" style="vertical-align:middle"><path d="M0 11H17M10 4L17 11L10 18" stroke="#006758" stroke-width="3" fill="none"/></svg>';pointer.setAttribute('aria-hidden','true');pointer.style.cssText='position:fixed;pointer-events:none;z-index:20;color:#086c7b;font-size:30px;line-height:1;display:none';document.body.append(pointer);
 function positionPointer(){
  if(mark?.isConnected&&mark.hasAttribute('data-jf-point')){
   const svg=mark.ownerSVGElement,box=svg.getBoundingClientRect(),r=mark.getBoundingClientRect();
   const y=r.top+r.height/2;
   const room=!panel.hidden&&!host.hidden&&innerWidth>=850&&box.left>76&&y>26&&y<innerHeight-26;
   pointer.style.display=room?'block':'none';
-  if(room){pointer.querySelector('img').src=avatar.src;pointer.style.left=(box.left-72)+'px';pointer.style.top=(y-22)+'px'}
+  if(room){pointer.querySelector('img').src='../../../jafla/avatar/pose-2.jpg';pointer.style.left=(box.left-72)+'px';pointer.style.top=(y-22)+'px'}
   return
  }
  if(!mark||!mark.isConnected||panel.hidden||host.hidden){pointer.style.display='none';return}const r=mark.getBoundingClientRect();const room=innerWidth>=760&&r.left>=68&&![...document.elementsFromPoint(r.left-33,r.top+20)].some(e=>e.closest('math,button,td,p,text'))&&r.top>=0&&r.top<innerHeight-58;pointer.style.display=room?'block':'none';if(room){pointer.style.left=(r.left-67)+'px';pointer.style.top=Math.max(0,r.top-11)+'px';if(mark.hasAttribute('data-jf-point')){const box=pointer.getBoundingClientRect();const hit=[...mark.ownerSVGElement.querySelectorAll('text')].some(e=>{const t=e.getBoundingClientRect();return t.left<box.right&&t.right>box.left&&t.top<box.bottom&&t.bottom>box.top});if(hit)pointer.style.display='none'}}}
@@ -117,7 +117,7 @@ addEventListener('resize',positionPointer);addEventListener('scroll',positionPoi
 const clear=()=>{avatar.style.removeProperty('display');output.classList.remove('jf-story');if(mark){mark.style.outline=mark.dataset.jaflaOutline||'';mark.style.stroke=mark.dataset.jaflaStroke||'';delete mark.dataset.jaflaOutline;delete mark.dataset.jaflaStroke;mark=null}output.replaceChildren();pointer.style.display='none'};
 const active=()=>document.querySelector('.slide.active');
 const target=()=>{const i=getIndex();const sel=si?(i===3?'.light-route':i===7?'#dimension-model':i===1||i===2?'.side':'.body-copy'):(i===7?'#density-model':i===0||i===3||i===8?'.side':'.body-copy');return active()?.querySelector(sel)};
-function point(selector){if(!guides[getIndex()])return;const t=selector?active()?.querySelector(selector):target();if(!t||!t.getClientRects().length)return;if(mark!==t){clear();mark=t;t.dataset.jaflaOutline=t.style.outline;t.style.outline='3px solid #08788b';if(t.hasAttribute('data-delta-v')||t.hasAttribute('data-delta-m')){t.dataset.jaflaStroke=t.style.stroke;t.style.stroke='#08788b';}}positionPointer();if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&pointer.style.display==='block')pointer.animate([{transform:'translateX(-5px)'},{transform:'translateX(0)'}],{duration:220});face(5);output.textContent='👉 '+guides[getIndex()][0];const view=document.createElement('button');view.type='button';view.textContent='Till markerad detalj';view.onclick=()=>{t.scrollIntoView({block:'center',behavior:'instant'});positionPointer()};output.append(view);}
+function point(selector){if(!guides[getIndex()])return;const t=selector?active()?.querySelector(selector):target();if(!t||!t.getClientRects().length)return;if(mark!==t){clear();mark=t;t.dataset.jaflaOutline=t.style.outline;t.style.outline='3px solid #08788b';if(t.hasAttribute('data-delta-v')||t.hasAttribute('data-delta-m')){t.dataset.jaflaStroke=t.style.stroke;t.style.stroke='#08788b';}}positionPointer();if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&pointer.style.display==='block')pointer.animate([{transform:'translateX(-5px)'},{transform:'translateX(0)'}],{duration:220});face(2);output.textContent='Titta här: '+guides[getIndex()][0];const view=document.createElement('button');view.type='button';view.textContent='Till markerad detalj';view.onclick=()=>{t.scrollIntoView({block:'center',behavior:'instant'});positionPointer()};output.append(view);}
 function exercise(i,challenge=false){
  clear();face(6);
  const a=activities[i];if(!a)return;
@@ -130,7 +130,7 @@ function exercise(i,challenge=false){
 function display(i,mode){if(!guides[i]||i!==getIndex())return;clear();face(mode==='practice'?6:4);const g=guides[i];if(mode==='practice'){exercise(i);return}lessonHelp(i,mode,1);}
 const rows=data.pages.map((p,i)=>({title:p.title,body:(p.body||'').replace(/<[^>]*>/g,' '),protected:!guides[i]}));
 const stories=si?[
- ['Hur tar vi ett steg åt vänster?','Från 100 till 10 delar vi med tio. Samma regel gäller när vi passerar 1.','Tre steg från 1 ger en tiondel, en hundradel och en tusendel. Minustecknet visar åt vilket håll vi går. Alla talen är positiva.','1000|100|10|1|0,1|0,01|0,001'],
+ ['Vad händer när vi delar med tio?','Från 100 till 10 delar vi med tio. Samma regel gäller när vi passerar 1.','Tre steg från 1 ger en tiondel, en hundradel och en tusendel. Minustecknet visar åt vilket håll vi går. Alla talen är positiva.','1000|100|10|1|0,1|0,01|0,001'],
  ['Vad betyder ”per sekund”?','Tänk dig att du går 6 meter på 2 sekunder med konstant fart. Dela vägen i två lika långa delar.','Varje del är 3 meter. Därför anger vi hastigheten i meter per sekund. I formeln står s för sträckan, i enheten står s för sekund.','0 m|3 m|6 m'],
  ['Var finns snedstrecket?','I ms sitter m direkt framför s. Milli gör sekunden tusen gånger mindre. I m/s delar vi en sträcka med en tid.','I Mm/s hör M till meter. Varje megameter är en miljon meter. Läs därför tecknen från vänster innan du räknar.','ms|m/s|Mm/s'],
  ['Vad söker vi mellan sändaren och mottagaren?','Vi söker sträckan. På en sekund går ljuset 300 miljoner meter i modellen. Hur stor del av en sekund har vi här?','Milli betyder en tusendel. Tiden är en tiotusendels sekund. Ljuset hinner därför en tiotusendel av sträckan på en sekund.','Sändare|s = ?|Mottagare'],
@@ -200,48 +200,107 @@ function diagram(i,phase=2,c){
  if(caption){const cap=document.createElement('figcaption');cap.textContent=caption;f.append(cap)}
  return f;
 }
-function figureFor(c){return diagram(c.slide-1,2,c)}
-// Förklaringssteg hör till samma bild som begreppet.
-const reasoning=si?[
- ['10³ är 1 000. En negativ exponent betyder att vi tar inversen.','10⁻³ är −1 000.','10⁻³ är 1/1 000, alltså 0,001.'],
- ['Läs grundstorheten och enheten i samma rad. Bilda sedan hastighet av sträcka delat med tid.','s betyder alltid sekund.','s kan beteckna sträckan i en formel. Efter ett mätetal betyder s sekund.'],
- ['Dela upp beteckningen i prefix och enhet. Läs sedan bråkstrecket.','ms och m/s betyder samma sak.','ms är millisekund. m/s är meter per sekund.'],
- ['Skriv först tiden i sekunder och hastigheten i meter per sekund. Multiplicera sedan och kontrollera enheten.','M och m ger samma faktor.','Stora M är mega, lilla m framför enhet är milli.'],
- ['Läs först storlek, sedan fart i tabellen. Välj rutan där de möts.','Bara föremålets fart avgör modellen.','I tabellens modellval spelar både storlek och fart roll.'],
- ['Identifiera storhetsbeteckningen, mätetalet och enheten. Börja räkna värdesiffror vid första siffran som inte är noll.','Alla nollor räknas likadant.','Ledande nollor räknas inte. En nolla mellan värdesiffror räknas.'],
- ['Flytta decimaltecknet så att faktorn ligger mellan 1 och 10. Kompensera med tiopotensen.','Du kan ändra faktorn utan att ändra exponenten.','När faktorn blir tio gånger större minskar exponenten med ett.'],
- ['En kant har tio centimeter. En kvadrat har tio gånger tio rutor. En kub har tio lager av hundra småkuber.','En kub har lika många småkuber som rutor på en sida.','Varje lager har hundra småkuber och kuben har tio lager.']
-]:[
- ['Jämför först volymerna. Vid lika volym ger större massa högre densitet.','Störst massa betyder alltid högst densitet.','Jämför massan per volymenhet när volymerna skiljer sig.'],
- ['Följ samma rörelse under en sekund och en timme. Byt sedan meter till kilometer.','Du multiplicerar med 3,6 åt båda hållen.','Från m/s till km/h multiplicerar du med 3,6. Tillbaka delar du med 3,6.'],
- ['Räkna värdesiffrorna från första siffran som inte är noll. Vid prefixbyte följer enheten med.','Nano betyder en tusendel.','Nano betyder 10⁻⁹. Milli betyder 10⁻³.'],
- ['Jämför lika stora kuber. Dela massan med volymen för att få massa per volymenhet.','Densitet är samma sak som massa.','Densiteten anger massa per volymenhet.'],
- ['Byt enhet för både massa och volym. Kontrollera kvoten med samma material.','Det räcker att byta volymens enhet.','Både täljare och nämnare måste uttryckas i de nya enheterna.'],
- ['Börja med ρ = m/V. Multiplicera båda leden med V. Dela sedan båda leden med ρ om V söks.','Du kan multiplicera massa och densitet för att få volym.','För volym delar du massan med densiteten. Enheten blir cm³ om massan anges i g och densiteten i g/cm³.'],
- ['Läs av värdet vid noll på den vågräta axeln. Kontrollera sedan om linjen går genom origo.','Alla räta linjer beskriver proportionalitet.','En proportionell graf är en rät linje genom origo.'],
- ['Läs av volymändringen vågrätt och massaändringen lodrätt. Dela massaändringen med volymändringen.','Lutningen är bara massan i den övre punkten.','Lutningen är Δm/ΔV och har enheten g/cm³ när axlarna har g och cm³.'],
- ['Nollställ vågen, mät föremålets mått och beräkna volymen. Jämför kvoter för samma material.','Alla mätpunkter måste ligga exakt på linjen.','Mätosäkerhet kan ge spridning kring en anpassad linje.']
-];
+// These cards are explanations of the selected concept, not slide summaries.
+// Each row has a visual example, a causal explanation, and a common contrast.
+const precise={
+ 'Hastighet':['6 m på 2 s → 3 m på 1 s','Dela sträckan i två lika långa tidsdelar. Vid konstant hastighet ger varje sekund samma sträcka: 3 m. Därför betyder 3 m/s tre meter per sekund.','6 m/s är inte enbart en sträcka: tiden måste också anges.'],
+ 'Medelhastighet':['6 m på 2 s → 3 m/s','Dela hela sträckan med hela tiden. Resultatet säger hur långt man i genomsnitt hinner på en sekund i detta exempel.','Medelhastigheten behöver inte vara hastigheten i varje ögonblick.'],
+ 'Prefix':['1 km = 1 000 m','Prefixet kilo gör enheten tusen gånger större. Ett sådant mått motsvarar därför tusen meter.','Prefixet är en faktor, inte en egen fysikalisk storhet.'],
+ 'Grundpotensform':['0,0052 → 5,2 · 10⁻³','När 0,0052 blir 5,2 blir faktorn tusen gånger större. För att värdet ska vara oförändrat multiplicerar vi därför med en tusendel.','5,2 · 10³ är ett helt annat värde.'],
+ 'Värdesiffra':['0,00 | 502 → 3 värdesiffror','Börja på femman. Nollan mellan femman och tvåan behövs för att ange själva talet och räknas också.','De tre nollorna framför femman anger storleksordningen, inte precisionen.'],
+ 'Volym':['1 dm × 1 dm × 1 dm = 1 dm³','Varje kant är 10 cm. Ett lager innehåller 10 · 10 småkuber och kuben innehåller tio lager.','Area räknar två riktningar, volym tre.'],
+ 'Tiopotens':['10³ → 10² → 10¹ → 10⁰ → 10⁻¹','Varje steg åt höger betyder division med tio. Efter 1 kommer 0,1. Tre steg från 1 ger 0,001.','Ett negativt exponenttecken gör inte talet negativt.'],
+ 'SI-systemet':['längd → meter → m','Gemensamma enheter gör att ett mätetal betyder samma sak för olika personer. Exempelvis kan två längder i meter jämföras direkt.','Mätetalet utan enheten räcker inte: 3 m och 3 cm är olika längder.'],
+ 'Härledd enhet':['meter per sekund → m/s','När sträcka delas med tid måste även enheterna delas. Det ger meter per sekund.','m/s är inte en SI-grundenhet; den är bildad av två.'],
+ 'Millisekund':['ms = 10⁻³ s | m/s = meter per sekund','I ms sitter m direkt framför s och står för milli. Snedstrecket i m/s visar i stället att en sträcka delas med en tid.','ms och m/s är olika enheter.'],
+ 'Megameter per sekund':['Mm/s = 10⁶ m/s','Läs först stora M som mega, sedan lilla m som meter. En megameter är en miljon meter.','Stora M är inte samma prefix som lilla m.'],
+ 'Sträcka':['2 m/s · 3 s = 6 m','Varje sekund tillkommer två meter. Under tre sekunder blir det tre sådana delar.','Tiden multipliceras med hastigheten; sekunderna förkortas bort.'],
+ 'Klassisk fysik':['fotboll → stor + låg fart','Jämför bollens storlek med en atom och farten med ljusets. Då passar klassisk fysik för den här rörelsen.','Storlek och fart behöver bedömas tillsammans.'],
+ 'Relativitetsteori':['större föremål → fart nära ljusets','Vid farter nära ljusets räcker inte den klassiska beskrivningen av rörelsen. Då behövs relativitetsteori.','Hög fart betyder nära ljusets fart i denna jämförelse, inte bara snabbt i vardagen.'],
+ 'Kvantfysik':['atom → mycket liten skala','På atomskala behövs en modell som tar hänsyn till kvanteffekter.','En liten vardagsboll är inte liten på atomskala.'],
+ 'Relativistisk kvantfysik':['mycket liten skala + relativistiska effekter','När både kvanteffekter och relativistiska effekter är viktiga behövs en modell som tar hänsyn till båda.','Modellvalet avgörs inte av bara en av egenskaperna.'],
+ 'Storhet':['ℓ = 3 m | ℓ → längd','ℓ står för det vi mäter. Talet 3 anger antalet och m anger måttet.','Storheten är längd, inte talet 3 eller enheten meter.'],
+ 'Ledande nollor':['0,00 | 52 → 2 värdesiffror','Nollorna före femman placerar decimaltecknet så att rätt storleksordning anges. Starta räkningen vid femman.','Ledande nollor räknas inte som värdesiffror.'],
+ 'Mellanliggande nolla':['0,00 | 502 → 3 värdesiffror','Nollan mellan 5 och 2 anger en plats i själva mätetalet. Om den tas bort blir talet 0,0052, vilket är ett annat värde.','Nollan mellan värdesiffrorna räknas.'],
+ 'Avslutande nolla':['0,0052 | 0,00520','Båda mätetalen har samma numeriska värde. Den avslutande nollan efter decimaltecknet visar att mätvärdet angetts med ytterligare en värdesiffra.','Det andra talet har tre värdesiffror, det första två.'],
+ 'Celsius':['temperatur → °C eller K','Celsius och kelvin är två temperaturskalor. Kelvin är SI-grundenheten för temperatur.','Grundenheten är K, inte °C.'],
+ 'Mätetal':['ℓ = 3 m | 3 → mätetal','Talet anger hur många av enheten som längden motsvarar. Tre meter är tre längder på en meter.','Samma mätetal med annan enhet kan betyda en annan längd.'],
+ 'Enhet':['3 m | 3 cm','Enheten anger vilket standardmått vi räknar i. Tre meter och tre centimeter är därför inte lika långa.','Enheten är inte en del av själva mätetalet.'],
+ 'Area':['10 cm × 10 cm = 100 cm²','Tio rutor i varje rad och tio rader ger hundra kvadrater med arean 1 cm².','En kvadrat har två längdriktningar, inte tre.'],
+ 'Liter':['1 l = 1 dm³ = 1 000 cm³','En liter fyller en kub med kanten 1 dm. Tio lager med hundra småkuber vardera ger tusen cm³.','1 cm³ motsvarar 1 ml, inte 1 l.'],
+ 'Kubikenhet':['10 cm × 10 cm × 10 cm = 1 000 cm³','Varje kant bidrar med en faktor tio. Multiplicera längd, bredd och höjd.','Det räcker inte att multiplicera omvandlingsfaktorn med tre.'],
+ 'Massa':['lika stora klossar | 30 g | 15 g','När volymen hålls lika betyder mer massa också mer massa per volymenhet. Den första klossen har därför högre densitet.','Om volymerna skiljer sig måste man jämföra kvoterna.'],
+ 'Enhetsomvandling':['1 m/s → 3 600 m/h → 3,6 km/h','På en timme går det 3 600 sekunder. En meter varje sekund ger 3 600 m under timmen. Dela med tusen för kilometer.','Omvandlingen tillbaka görs med division med 3,6.'],
+ 'Nano':['48 ns = 48 · 10⁻⁹ s = 4,8 · 10⁻⁸ s','Nano betyder en miljarddel. När 48 skrivs som 4,8 gånger tio höjs exponenten med ett.','Nano är inte milli, som betyder en tusendel.'],
+ 'Densitet':['4 cm³ | 12 g → 3 g/cm³','Dela 12 gram lika mellan fyra kuber om 1 cm³. Varje kub får då 3 g. Kvoten är densiteten för homogent material.','En större bit av samma material kan ha större massa men samma densitet.'],
+ 'Densitetens enheter':['2,7 g/cm³ → 2,7 kg/dm³ → 2 700 kg/m³','Tusen små cm³ ryms i en dm³. Deras sammanlagda massa är 2 700 g, alltså 2,7 kg. I en m³ ryms i sin tur tusen dm³.','Materialets densitet har inte ändrats, bara enheten och mätetalet.'],
+ 'Lösa ut':['ρ = m/V → ρV = m → V = m/ρ','Multiplicera båda led med V för att få bort V ur nämnaren. Dela sedan båda led med ρ när V söks.','Samma operation måste göras på båda leden för att likheten ska bevaras.'],
+ 'Proportionalitet':['0 cm³ → 0 g | 10 cm³ → 27 g | 20 cm³ → 54 g','Dubbel volym ger dubbel massa för samma material. Vid noll volym är massan noll i modellen. Därför är kvoten konstant och grafen går genom origo.','En rät linje med startvärde skilt från noll är inte proportionell.'],
+ 'Lutning':['ΔV = 10 cm³ | Δm = 27 g','Mellan två punkter på aluminiumlinjen ökar volymen med tio cm³ och massan med 27 g. Dela massaändringen med volymändringen för att få 2,7 g/cm³.','Lutningen är inte själva massan i en punkt.'],
+ 'Origo':['(0, 0) → V = 0 cm³, m = 0 g','Origo är där axlarna möts, så båda värdena är noll. För samma material har modellen ingen massa vid noll volym.','En startavgift gör att taxigrafen inte börjar i origo.'],
+ 'Mätpunkt':['(10 cm³, 27 g) → volym på x, massa på y','Gå först vågrätt längs volymaxeln till 10. Gå sedan lodrätt till 27 g. Punkten visar de två värden som hör ihop.','Byt inte plats på axlarnas värden.'],
+ 'Ändring':['V₁ = 10 cm³ | V₂ = 20 cm³ → ΔV = 10 cm³','Delta betyder skillnaden mellan värden. Ta det andra värdet minus det första: 20 − 10.','ΔV är förändringen, inte hela slutvolymen.'],
+ 'Idealmodell':['idealt: 10 cm³ → 27 g | mätt: nära 27 g','I modellen har materialet konstant densitet. En verklig mätning kan avvika något när mått eller massa är osäkra.','En avvikelse betyder inte automatiskt att sambandet är fel.'],
+ 'Mätning':['våg → massa | linjal → längd','Vågen ger massan. Linjalen ger de mått som behövs för att beräkna volymen utifrån formen.','Linjalen mäter inte volym direkt i det här försöket.'],
+ 'Nollställning':['tom våg → 0 g | föremål → avläst massa','Om vågen redan visar 2 g när den är tom läggs ett fel på alla avläsningar. Nollställ därför innan du väger.','Avläs inte föremålets massa förrän tomvågens nollpunkt kontrollerats.'],
+ 'Regression':['mätpunkter → anpassad linje → lutning','Anpassa en linje till flera uppmätta par av massa och volym från samma material. Linjens lutning uppskattar densiteten.','En felaktig eller osäker mätpunkt behöver inte ligga exakt på linjen.']
+};
+const baseExamples={'Längd':'3 m','Massa':'2 kg','Tid':'5 s','Elektrisk ström':'2 A','Temperatur':'293 K','Substansmängd':'1 mol','Ljusstyrka':'5 cd'};
+function conceptDetail(c){
+ const pref=si&&prefixes.find(p=>p[0]===c.term);
+ if(pref){const [name,symbol,e]=pref;
+  const factor=new Intl.NumberFormat('sv-SE',{maximumFractionDigits:20,useGrouping:true}).format(10**e);
+  return [name+' → '+(symbol||'inget tecken')+' → '+factor,'Prefixet står precis före enheten och betyder att enheten multipliceras med faktorn '+factor+'. '+(e===0?'Utan prefix är faktorn ett.':e<0?'En sådan enhet är mindre än enheten utan prefix.':'En sådan enhet är större än enheten utan prefix.'),'Läs stora och små bokstäver noggrant. Prefixets symbol är inte en egen enhet.']
+ }
+ if(si&&baseExamples[c.term])return [c.term+' → '+c.aliases[0]+' → '+baseExamples[c.term],'För '+c.term.toLowerCase()+' har vi en gemensam grundenhet: '+c.aliases[0]+'. Exemplet visar hur enheten skrivs direkt efter mätetalet.','Storheten är det vi mäter; enheten är det mått vi använder.'];
+ return precise[c.term];
+}
+function tiles(labels,kind='cube'){
+ const f=document.createElement('div'),ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+ const w=310/labels.length;
+ svg.setAttribute('viewBox','0 0 310 102');svg.setAttribute('role','img');svg.setAttribute('aria-label',labels.join(', '));svg.style.cssText='display:block;width:100%;font:14px system-ui';
+ labels.forEach((label,i)=>{
+  const x=w*(i+.5),left=x-23;
+  const g=document.createElementNS(ns,'g');
+  const art=kind==='cube'?'<path d="M'+left+' 28h42v42h-42Z" fill="#caeae4" stroke="#146b65"/><path d="M'+left+' 28l10 -8h42l-10 8Z" fill="#e1f4ef" stroke="#146b65"/><path d="M'+(left+42)+' 28l10 -8v42l-10 8Z" fill="#85c8b9" stroke="#146b65"/>':'<rect x="'+(x-w/2+5)+'" y="24" width="'+(w-10)+'" height="42" rx="4" fill="#cfece6" stroke="#146b65"/>';
+  g.innerHTML=art;const t=document.createElementNS(ns,'text');t.setAttribute('x',x);t.setAttribute('y','92');t.setAttribute('text-anchor','middle');t.setAttribute('fill','#153948');t.textContent=label;g.append(t);svg.append(g)
+ });f.append(svg);return f;
+}
+function conceptVisual(c){
+ const [example]=conceptDetail(c),f=document.createElement('figure');f.className='jf-art jf-concept-art';
+ // The visual is a structured reading path or a physical representation with matching values.
+ if(si&&['Volym','Liter','Kubikenhet'].includes(c.term)||!si&&['Densitetens enheter','Lösa ut','Lutning','Mätpunkt','Ändring','Origo','Proportionalitet'].includes(c.term)){
+  const index=!si&&['Lutning','Mätpunkt','Ändring','Origo','Proportionalitet'].includes(c.term)?7:c.slide-1;
+  const g=diagram(index,c.term==='Mätpunkt'||c.term==='Origo'||c.term==='Proportionalitet'?0:c.term==='Ändring'?1:2,c);f.append(...g.childNodes);
+ }else if(c.term==='Densitet')f.append(tiles(['3 g','3 g','3 g','3 g']));
+ else if(c.term==='Massa'&&!si)f.append(tiles(['30 g','15 g']));
+ else if(c.term==='Hastighet'||c.term==='Medelhastighet')f.append(tiles(['3 m på 1 s','3 m på 1 s'],'strip'));
+ else if(c.term==='Area'){
+  const grid=document.createElement('div');grid.className='jf-area-grid';grid.setAttribute('role','img');grid.setAttribute('aria-label','10 rader med 10 rutor, varje ruta 1 cm²');for(let i=0;i<100;i++)grid.append(document.createElement('span'));f.append(grid);
+ }
+ const path=document.createElement('div');path.className='jf-concept-path';path.setAttribute('aria-label','Exempel');
+ for(const part of example.split(/ → | \| /)){const span=document.createElement('span');span.textContent=part;path.append(span)}
+ f.append(path);return f;
+}
+function figureFor(c){return conceptVisual(c)}
 let last=-1;
-const guide=JaflaLocalGuide.mount({host:panel,kind:si?'si':'density',rows,concepts,figureFor,getIndex,request:i=>{Fy1Lesson.show(i);last=i;clear();guide.context(i);host.hidden=false;panel.hidden=false;startGuide.setAttribute('aria-expanded','true');launch.textContent='Stäng Jafla – visuell handledning';launch.setAttribute('aria-expanded','true')},display,openLesson:()=>active()?.scrollIntoView(),face,ready:()=>!!guides[getIndex()]});
+const guide=JaflaLocalGuide.mount({host:panel,kind:si?'si':'density',rows,concepts,figureFor,getIndex,request:i=>{Fy1Lesson.show(i);last=i;clear();host.hidden=false;showHelp();const b=active()?.querySelector('.jf-link');if(b){origin=b;dock(b)}guide.context(i)},display,openLesson:()=>active()?.scrollIntoView(),face,ready:()=>!!guides[getIndex()]});
 // Komplettera gemensamma begreppssvar med lokalt granskade motiveringssteg.
 const results=panel.querySelector('.jafla-query-results');
 new MutationObserver(()=>{
  const title=results.querySelector(':scope > strong');
  if(!title||results.querySelector('[data-reasoning]'))return;
- const concept=concepts.find(c=>c.term===title.textContent),r=reasoning[(concept?.slide||0)-1];
- if(!r)return;
- const story=stories[concept.slide-1];
- const why=document.createElement('p');why.textContent=story[1];
- if(si&&concept.slide===1)why.textContent=story[1];
- if(si&&concept.slide===2&&concept.symbol&&concept.aliases.length>=2&&concept.term!=='Hastighet')why.textContent='Läs från vänster. Först står det vi mäter, sedan vad enheten heter och sist hur den skrivs efter ett tal.';
- if(si&&concept.slide===3&&prefixes.some(p=>p[0]===concept.term))why.textContent='Byt ut prefixet mot faktorn till höger. En negativ exponent ger en mindre enhet, en positiv en större. Utan prefix är faktorn ett.';title.nextElementSibling.after(why);
+ const concept=concepts.find(c=>c.term===title.textContent);
+ if(!concept)return;
+ const [example,explanation,contrast]=conceptDetail(concept);
+ const figure=results.querySelector('.jf-art');
+ const why=document.createElement('p');why.className='jf-concept-why';why.textContent=explanation;(figure||title.nextElementSibling).after(why);
  const box=document.createElement('details');box.dataset.reasoning='';
  const summary=document.createElement('summary');summary.textContent='Förklara steg för steg';box.append(summary);
- const list=document.createElement('ol');for(const line of [r[0],story[2]]){const li=document.createElement('li');li.textContent=line;list.append(li)}box.append(list);
+ const list=document.createElement('ol');for(const line of [example,explanation,contrast]){const li=document.createElement('li');li.textContent=line;list.append(li)}box.append(list);
  const check=document.createElement('details'),label=document.createElement('summary');label.textContent='Pröva en vanlig tolkning';check.append(label);
- const prompt=document.createElement('p');prompt.textContent=r[1]+' Stämmer det? Förklara varför.';check.append(prompt);
- const answer=document.createElement('details'),a=document.createElement('summary');a.textContent='Jämför med förklaringen';answer.append(a);const correction=document.createElement('p');correction.textContent=r[2];answer.append(correction);check.append(answer);box.append(check);results.append(box);
+ const prompt=document.createElement('p');prompt.textContent=concept.question+' Tänk själv innan du öppnar nästa del.';check.append(prompt);
+ const answer=document.createElement('details'),a=document.createElement('summary');a.textContent='Jämför med förklaringen';answer.append(a);const correction=document.createElement('p');correction.textContent=contrast+' '+explanation;answer.append(correction);check.append(answer);box.append(check);results.append(box);
 }).observe(results,{childList:true});
 const query=panel.querySelector('.jafla-query'), actions=document.createElement('div'), more=document.createElement('details');
 const summary=document.createElement('summary');summary.textContent='Fler val';more.append(summary,actions);
@@ -264,6 +323,15 @@ const css=document.createElement('style');css.textContent=`
 @media print{.jf-link,#fy1-kursstart-jafla{display:none!important}}`;
 css.textContent+='#fy1-kursstart-jafla .jafla-query-controls input{flex:1 1 11rem} #fy1-kursstart-jafla .jafla-query-controls{gap:4px} #fy1-kursstart-jafla .jf-art{position:relative}';
 css.textContent+=`
+#fy1-kursstart-jafla .jf-concept-path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:8px 0}
+#fy1-kursstart-jafla .jf-concept-path span{border:1px solid #a9ccca;border-radius:8px;padding:8px;background:#eff8f5;color:#164b4a;font-size:1.04rem;text-align:center;overflow-wrap:anywhere}
+#fy1-kursstart-jafla .jf-concept-path span+span:before{content:'→ ';color:#14756a}
+#fy1-kursstart-jafla .jf-cue{font-weight:650;color:#075b56}
+#fy1-kursstart-jafla .jf-alt-cubes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px}
+#fy1-kursstart-jafla .jf-alt-cubes span{border:2px solid #19776b;background:#d3eee7;padding:8px;text-align:center;border-radius:5px}
+#fy1-kursstart-jafla .jf-concept-why{clear:both}
+#fy1-kursstart-jafla .jf-area-grid{display:grid;grid-template-columns:repeat(10,1fr);aspect-ratio:1;max-width:180px;margin:auto;border:1px solid #19776b}
+#fy1-kursstart-jafla .jf-area-grid span{background:#d3eee7;border:1px solid #19776b}
 #fy1-kursstart-jafla:has(.jf-story){width:min(100%,61rem)!important}
 #fy1-kursstart-jafla .jf-story>strong{display:block;font-size:1.13em;margin-block:8px}
 #fy1-kursstart-jafla:has(.jf-story)>div>img{float:right;width:44px;height:44px}
@@ -273,7 +341,7 @@ css.textContent+=`
  #fy1-kursstart-jafla .jf-story>.jf-art{float:left;width:44%;margin:5px 22px 10px 0}
  #fy1-kursstart-jafla .jf-story>math,#fy1-kursstart-jafla .jf-story>div{overflow:auto}
  #fy1-kursstart-jafla .jf-story>button:first-of-type{clear:left}
- #fy1-kursstart-jafla:has(.jf-story)>div>img{display:none!important}
+ #fy1-kursstart-jafla:has(.jf-story)>div>img{display:block;width:60px;height:60px}
 }
 `;document.head.append(css);
 function control(parent,label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;parent.append(b);return b}
@@ -295,7 +363,7 @@ function indicate(fig,i,phase){
 const originalClear=()=>{nav.hidden=false;simple.hidden=true;first.textContent='Jag fattar inte'};
 output.addEventListener('click',e=>{if(e.target.textContent==='Pröva själv')originalClear()},true);
 query.addEventListener('input',()=>{originalClear();more.open=false});
-query.addEventListener('click',()=>{originalClear();clear()},true);
+query.addEventListener('click',e=>{if(e.target.closest('.jafla-query-controls')||e.target.closest('[role=option]')){originalClear();clear()}},true);
 let origin=null;
 function dock(node){
  if(!node?.isConnected){home.after(host);return}
@@ -306,13 +374,17 @@ function tidy(){
  clear();results.replaceChildren();more.open=false;nav.hidden=false;first.textContent='Jag fattar inte';simple.textContent='Visa ett enklare exempel';simple.hidden=true;
 }
 function focusOutput(){output.tabIndex=-1;output.focus({preventScroll:true});output.scrollIntoView({block:'nearest',behavior:'instant'})}
+function firstLook(i){
+ const observations=si?['Börja på 1. Varje steg åt höger i figuren delar talet med tio.','Den hela sträckan är 6 m, och tiden är 2 s.','Jämför var bokstäverna och snedstrecket sitter.','Börja med sträckan mellan sändaren och mottagaren.','Hitta kolumnen för större föremål.','Alla tre talen börjar med nollor. Leta efter den första siffran som inte är noll.','De tre uttrycken ska beskriva exakt samma massa.','Längs kanten ryms tio lika stora småkuber.','','Jämför en meter med tio decimeter och hundra centimeter.']:['Klossarna har samma volym. Vi vill jämföra hur mycket massa som ryms i den volymen.','Tänk på samma rörelse under olika lång tid.','Vi vill skriva 48 ns på grundpotensform i sekunder.','Kuberna har samma volym: 1 cm³ vardera.','Varje liten aluminiumkub har volymen 1 cm³ och massan 2,7 g.','Vi börjar med definitionen. Vilken storhet behöver stå ensam?','Titta där vardera grafen möter den lodräta axeln.','Volymen ligger på den vågräta axeln, massan på den lodräta.','Hitta nollstrecket på linjalen.','Vi behöver veta vilka värden vi har och vilken storhet vi söker.'];
+ return observations[i]
+}
 function lessonHelp(i,mode='why',initial=0){
  if(!stories[i]||i!==getIndex())return;
  tidy();const [question,a,b]=stories[i];let phase=initial;
  function draw(){
-  clear();output.classList.add('jf-story');nav.hidden=true;face([1,5,4][phase]);first.textContent=phase===0?'Jag fattar inte':phase===1?'Jag fattar fortfarande inte':'Börja från grunden';simple.hidden=phase===0;
-  const title=document.createElement('strong');title.textContent=question;const fig=diagram(i,phase);output.append(title,fig);indicate(fig,i,phase);
-  if(!si&&i===7&&$('#density-material').value==='water')para('Du har valt vatten. Här jämför vi i stället två punkter för aluminium.');
+  clear();output.classList.add('jf-story');nav.hidden=true;face([2,5,4][phase]);first.textContent=phase===0?'Jag fattar inte':phase===1?'Jag fattar fortfarande inte':'Börja från grunden';simple.hidden=phase===0;
+  const title=document.createElement('strong');title.textContent=question;const fig=diagram(i,phase);output.append(title,fig);indicate(fig,i,phase);const cue=document.createElement('p');cue.className='jf-cue';cue.textContent=['Titta först: '+guides[i][0],'Så hänger det ihop','Nu kopplar vi till beräkningen'][phase];output.append(cue);if(!phase)para(firstLook(i));
+  if(!si&&i===7)para('I Jaflas fasta exempel använder vi aluminium och punkterna 10 och 20 cm³. Din valda volym och ditt material i lektionsmodellen ändras inte.');
   if(phase)para(a);
   if(si&&i===3&&phase)para('0,10 ms = 0,10 · 10⁻³ s. Stora M i Mm/s betyder mega, så hastigheten är 300 · 10⁶ m/s.');
   if(si&&i===3&&phase===2){para('Multiplicera hastigheten med tiden. Sekunderna förkortas bort. Exponenterna ger 6 − 3 = 3.');const math=[...active().querySelectorAll('.step .si-math')].filter(el=>!host.contains(el));for(const eq of [...math].slice(2)){const strip=document.createElement('div');strip.style.overflowX='auto';strip.append(eq.cloneNode(true));output.append(strip)}}
@@ -325,18 +397,50 @@ function lessonHelp(i,mode='why',initial=0){
   }else control(output,phase?'Nästa steg':'Visa varför',()=>{phase++;draw()}).className='jf-primary';
   if(phase)control(output,'Tillbaka',()=>{phase--;draw()});
   if(phase)control(output,'Visa igen',()=>{phase=0;draw()});
-  if(phase)control(output,phase===1?'Jag fattar fortfarande inte':'Börja från grunden',()=>{if(phase===1){phase=2;draw()}else simpler({currentTarget:first})});
+  if(phase)control(output,phase===1?'Jag fattar fortfarande inte':'Börja från grunden',()=>{simpler({currentTarget:{textContent:phase===1?'Visa ett enklare exempel':'Börja från grunden'}})});
   if(phase===2)control(output,'Nu förstår jag',()=>{tidy();face(6);para('Vill du prova utan hjälp?');control(output,'Testa om jag förstått',()=>exercise(i));control(output,'Till lektionen',closeHelp)});
   focusOutput();positionPointer()
  }
  draw()
 }
 function para(s){const p=document.createElement('p');p.textContent=s;output.append(p)}
+// A smaller worked example must use the same numbers in the figure and explanation.
+const alternative=si?[
+ [['10²','100'],['10¹','10'],'Två faktorer tio ger hundra.','En faktor tio ger tio.'],
+ [['6 m','2 s','3 m/s'],['1 m','1 s','1 m/s'],'Dela sex meter i två lika långa tidsdelar.','En meter under en sekund är en meter per sekund.'],
+ [['2 km','2 · 1 000 m','2 000 m'],['1 km','1 000 m'],'Kilo betyder tusen, så två sådana enheter är två tusen meter.','Kilo ersätts med faktorn tusen.'],
+ [['2 m/s','3 s','6 m'],['1 m/s','1 s','1 m'],'Två meter i varje sekund, tre gånger.','En meter under en sekund ger en meter.'],
+ [['fotboll','stor','låg fart'],['bok','stor','stilla'],'Jämför med atomer och ljusets fart.','Boken är stor jämfört med en atom och farten är noll.'],
+ [['7','kg'],['1','m'],'Sju är antalet; kg är vad vi räknar.','Ett är antalet; meter är enheten.'],
+ [['450 m','4,5 · 10² m'],['20 m','2 · 10¹ m'],'När faktorn delas med hundra måste vi multiplicera med hundra igen.','Två gånger tio är tjugo.'],
+ [['10 rader','10 rutor/rad','100 cm²'],['1 dm','10 cm'],'Räkna rutorna rad för rad.','Längd mäts längs en enda kant.'],
+ null,[['exempel','givna värden','sökt enhet'],['1 m','100 cm'],'Skriv givna och sökta storheter före formeln.','En meter innehåller hundra centimeter.']
+]:[
+ [['2 g','4 g','samma volym'],['lika volym','jämför massa'],'Klossarna tar lika stor plats. Den andra har dubbelt så stor massa.','Jämför samma volym så att jämförelsen blir rättvis.'],
+ [['2 m/s','7 200 m/h','7,2 km/h'],['1 m/s','3 600 m/h','3,6 km/h'],'Två meter varje sekund ger 7 200 meter per timme.','En meter i varje sekund ger 3 600 meter på en timme.'],
+ [['2,346','2,35'],['2,34','3 värdesiffror'],'Siffran efter fyran är sex, så fyran höjs till fem.','Börja vid tvåan och räkna tre siffror.'],
+ [['3 g','3 g'],['2 g'],'Två lika stora kuber om 1 cm³ delar sex gram lika.','En kub om 1 cm³ har massan två gram.'],
+ [['3 g/cm³','3 kg/dm³','3 000 kg/m³'],['1 g/cm³','1 kg/dm³'],'En dm³ innehåller tusen små cm³ och gram omvandlas till kilogram.','Tusen kuber med massan ett gram vardera har massan ett kilogram.'],
+ [['2 g/cm³','3 cm³','6 g'],['1 g/cm³','2 cm³','2 g'],'Varje cm³ bidrar med två gram, tre gånger.','Två lika stora kuber har ett gram vardera.'],
+ [['1 cm³ → 2 g','2 cm³ → 4 g'],['0 cm³ → 0 g'],'Dubbelt så stor volym ger dubbelt så stor massa.','Ingen volym av materialet innebär ingen massa i modellen.'],
+ [['2 cm³ → 4 g','4 cm³ → 8 g'],['5 cm³ → 10 g'],'Massaändringen fyra gram hör till volymändringen två cm³.','Fördela tio gram på fem lika stora kuber.'],
+ [['5 cm³ → 10 g','10 cm³ → 20 g'],['våg → massa','linjal → mått'],'Båda kvoterna måste stämma för samma ideala material.','Måtten behövs för att beräkna volymen.'],
+ [['m','V','ρ'],['givna värden','sökt storhet'],'Välj de värden du behöver och skriv enheterna.','Börja med att avgöra vad frågan söker.']
+];
+function alternateWhy(i,again){return alternative[i][again?3:2]}
+function simpleVisual(i,again){
+ const items=alternative[i][again?1:0],el=document.createElement('div');
+ if(!si&&i===3)return tiles(items);
+ if(!si&&i===0&&!again)return tiles(['2 g','4 g']);
+ el.className=!si&&i===3?'jf-alt-cubes':'jf-concept-path';
+ for(const item of items){const part=document.createElement('span');part.textContent=item;el.append(part)}
+ return el
+}
 function simpler(e){
  nav.hidden=false;first.textContent='Jag fattar inte';
  const i=getIndex(),again=e.currentTarget.textContent.includes('ännu')||e.currentTarget.textContent.includes('grunden');
  clear();face(3);simple.hidden=false;simple.textContent='Visa ett ännu enklare exempel';
- para(activities[i][again?2:1]);output.append(diagram(i,1));para(stories[i][1]);control(output,'Till förklaringen',()=>lessonHelp(i,'why',2));focusOutput()
+ const ex=activities[i][again?2:1];const f=document.createElement('figure');f.className='jf-art jf-concept-art';f.append(simpleVisual(i,again));output.append(f);para(ex);para(alternateWhy(i,again));control(output,'Till förklaringen',()=>lessonHelp(i,'why',1));focusOutput()
 }
 const first=control(nav,'Jag fattar inte',()=>{if(first.textContent==='Börja från grunden')simpler({currentTarget:first});else lessonHelp(getIndex(),'why',first.textContent.includes('fortfarande')?2:1)});
 control(nav,'Visa och förklara',()=>lessonHelp(getIndex()));
@@ -351,12 +455,14 @@ for(const [label,fn] of [
  ['Utmana mig mer',()=>exercise(getIndex(),true)],['Visa var jag ska titta',()=>point()],
  ['Visa mig steg för steg med en figur',()=>lessonHelp(getIndex())]
 ])control(actions,label,()=>{tidy();fn();focusOutput()});
-function closeHelp(){tidy();panel.hidden=true;startGuide.setAttribute('aria-expanded','false');launch.textContent='Öppna Jafla – visuell handledning';launch.setAttribute('aria-expanded','false');dock();document.querySelectorAll('.jf-link').forEach(x=>x.hidden=true);launch.focus({preventScroll:true});if(origin?.isConnected)origin.scrollIntoView({block:'center'});origin=null}
+function linkVisibility(){document.querySelectorAll('.jf-link').forEach(x=>x.hidden=!(x.closest('.slide.active')&&guides[getIndex()]&&(!panel.hidden||document.body.classList.contains('repeat'))))}
+new MutationObserver(linkVisibility).observe(document.body,{attributes:true,attributeFilter:['class']});
+function closeHelp(){tidy();panel.hidden=true;startGuide.setAttribute('aria-expanded','false');launch.textContent='Öppna Jafla – visuell handledning';launch.setAttribute('aria-expanded','false');dock();linkVisibility();const back=origin?.isConnected&&!origin.hidden?origin:startGuide;back.focus({preventScroll:true});if(origin?.isConnected)origin.scrollIntoView({block:'nearest'});origin=null}
 function showHelp(){
  if(!guides[getIndex()])return;
  if(document.querySelector('[data-jafla-source-dialog]:not([hidden])'))document.querySelector('button[data-jafla-source-help]')?.click();
  panel.hidden=false;startGuide.setAttribute('aria-expanded','true');launch.textContent='Stäng Jafla – visuell handledning';launch.setAttribute('aria-expanded','true');face(4);
- active().querySelectorAll('.jf-link').forEach(b=>b.hidden=false);
+ linkVisibility();
 }
 launch.onclick=()=>{if(!panel.hidden)return closeHelp();showHelp();host.scrollIntoView({block:'nearest'})};
 control(actions,'Hoppa över / stäng stöd',closeHelp);
@@ -416,6 +522,7 @@ function disambiguate(e){if(!si||!['m','M','ms','m/s','Mm/s'].includes(input.val
 function routeQuestion(e){
 
  const q=input.value.trim().toLocaleLowerCase('sv-SE');
+ if(/\b(prov|facit|veckokoll|examination)\b/i.test(q)||!guides[getIndex()])return;
  let term;
  if(si&&/ms.*m\/s|m\/s.*ms/.test(q))term='Millisekund';
  else if(si&&/mellanliggande nolla/.test(q))term='Mellanliggande nolla';else if(si&&/sista nollan/.test(q))term='Avslutande nolla';
@@ -436,7 +543,7 @@ function routeQuestion(e){
  const definition=document.createElement('p');definition.textContent=c.definition;results.append(definition);
  const figure=figureFor(c);if(figure)results.append(figure);
  const question=document.createElement('p');question.textContent=c.question;results.append(question);
- const link=document.createElement('button');link.type='button';link.textContent='Visa i lektionen';link.onclick=()=>{Fy1Lesson.show(c.slide-1);active()?.scrollIntoView()};results.append(link);
+ const link=document.createElement('button');link.type='button';link.textContent='Visa i lektionen';link.onclick=()=>{const i=c.slide-1;Fy1Lesson.show(i);last=i;guide.context(i);showHelp();const b=active()?.querySelector('.jf-link');if(b){origin=b;dock(b)}lessonHelp(i,'why',0)};results.append(link);
 
 }
 ask.addEventListener('click',routeQuestion,true);
@@ -448,8 +555,8 @@ function sync(){let i=getIndex();if(i===last)return;last=i;
   document.querySelectorAll('[data-jafla-source-dialog]:not([hidden])').forEach(()=>document.querySelector('[data-jafla-source-help]')?.click());
   document.documentElement.dataset.fy1Protected='';
  }else delete document.documentElement.dataset.fy1Protected;
- clear();guide.context(i);host.hidden=protectedSlide;startGuide.hidden=protectedSlide;panel.hidden=true;startGuide.setAttribute('aria-expanded','false');launch.textContent='Öppna Jafla – visuell handledning';launch.setAttribute('aria-expanded','false');
+ clear();guide.context(i);host.hidden=protectedSlide;startGuide.hidden=protectedSlide;panel.hidden=true;startGuide.setAttribute('aria-expanded','false');launch.textContent='Öppna Jafla – visuell handledning';launch.setAttribute('aria-expanded','false');linkVisibility();
 }
 new MutationObserver(sync).observe($('#stage'),{subtree:true,attributes:true,attributeFilter:['aria-hidden']});
-document.querySelectorAll('.slide').forEach(el=>el.addEventListener('lesson:reset',()=>{dock();origin=null;tidy();document.querySelectorAll('.jf-link').forEach(x=>x.hidden=true);panel.hidden=true;startGuide.setAttribute('aria-expanded','false');launch.textContent='Öppna Jafla – visuell handledning';launch.setAttribute('aria-expanded','false');input.value='';input.dispatchEvent(new Event('input'))}));sync();
+document.querySelectorAll('.slide').forEach(el=>el.addEventListener('lesson:reset',()=>{dock();origin=null;tidy();document.querySelectorAll('.jf-link').forEach(x=>x.hidden=true);panel.hidden=true;startGuide.setAttribute('aria-expanded','false');launch.textContent='Öppna Jafla – visuell handledning';launch.setAttribute('aria-expanded','false');input.value='';input.dispatchEvent(new Event('input'));linkVisibility()}));sync();
 })();
