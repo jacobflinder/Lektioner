@@ -1538,7 +1538,7 @@
     },
     "fy1/kapitel-2/si-systemet/index.html": {
       "kind": "content",
-      "sourceDigest": "87b8a9ef6991cf4fca6bc4f0aa36c4608149814f63b81875c0b4a0f69bbed348",
+      "sourceDigest": "1bcf2d849f56d8400c1f0aeae205c12a5bb3b109deca12c0f3105ed5fb58719d",
       "cardIds": [
         "fy1-si-base",
         "fy1-si-book",
@@ -1548,7 +1548,7 @@
         "fy1-si-prefix",
         "vt27-fy1-kapitel-2-si-systemet-start"
       ],
-      "note": "30 dec 2026: Sol har gått igenom bevarat innehåll och källkort, lagermodell/graf samt författat lokala begrepp och övningar. Tidigare dokumenterad originalkontroll gäller enligt Jacob. Browserprov och oberoende K01–K26-attest hanteras separat. Andra pilotgranskningen: enbart Jaflas frivilliga stöd; kontroll av 48 respektive 21 begrepp, inga ändringar i ordinarie lösningar eller skyddade uppföljningar. Senare lärarbeslut: modellen styrs gemensamt på projektorn under genomgång. Enskilt tänkande på papper och parsamtal bevaras; individuell modellprövning efteråt. Jafla är synlig även i klassrumsläge. Stoff, metod, uppgifter och ordning bevaras; ämnesrättat lokalt stöd och ändrade instruktioner kräver ny QA.",
+      "note": "30 dec 2026: Sol har gått igenom bevarat innehåll och källkort, lagermodell/graf samt författat lokala begrepp och övningar. Tidigare dokumenterad originalkontroll gäller enligt Jacob. Browserprov och oberoende K01–K26-attest hanteras separat. Andra pilotgranskningen: enbart Jaflas frivilliga stöd; kontroll av 48 respektive 21 begrepp, inga ändringar i ordinarie lösningar eller skyddade uppföljningar. Senare lärarbeslut: modellen styrs gemensamt på projektorn under genomgång. Enskilt tänkande på papper och parsamtal bevaras; individuell modellprövning efteråt. Jafla är synlig även i klassrumsläge. Stoff, metod, uppgifter och ordning bevaras; ämnesrättat lokalt stöd och ändrade instruktioner kräver ny QA. Hjälp till literfrågan har egen stegvis beräkning, skild från materialfiguren.",
       "coverage": "granskning/fy1-kursstart-sol-luna.md; granskning/fy1-si-systemet-gy25.md; granskning/fy1-densitet-gy25.md. Samtliga 11 bilder per lektion; skyddade uppföljningar undantas från Jafla."
     },
     "fy1/kapitel-4/vagn-och-vikt/index.html": {
@@ -1567,7 +1567,7 @@
     },
     "fy1/kapitel-2/densitet/index.html": {
       "kind": "content",
-      "sourceDigest": "e5e6017bcfdcbd64a3f6e895a47f1e85ec5dc57aff346a8b873ee3af9aac1772",
+      "sourceDigest": "8241bb6f03511c1c56cc43707f76eabf32b240139ba948f9e11c61ca883af43c",
       "cardIds": [
         "fy1-density-book",
         "fy1-density-convert",
@@ -1575,7 +1575,7 @@
         "fy1-density-slope",
         "vt27-fy1-kapitel-2-densitet-start"
       ],
-      "note": "30 dec 2026: Sol har gått igenom bevarat innehåll och källkort, lagermodell/graf samt författat lokala begrepp och övningar. Tidigare dokumenterad originalkontroll gäller enligt Jacob. Browserprov och oberoende K01–K26-attest hanteras separat. Andra pilotgranskningen: enbart Jaflas frivilliga stöd; kontroll av 48 respektive 21 begrepp, inga ändringar i ordinarie lösningar eller skyddade uppföljningar. Senare lärarbeslut: modellen styrs gemensamt på projektorn under genomgång. Enskilt tänkande på papper och parsamtal bevaras; individuell modellprövning efteråt. Jafla är synlig även i klassrumsläge. Stoff, metod, uppgifter och ordning bevaras; ämnesrättat lokalt stöd och ändrade instruktioner kräver ny QA.",
+      "note": "30 dec 2026: Sol har gått igenom bevarat innehåll och källkort, lagermodell/graf samt författat lokala begrepp och övningar. Tidigare dokumenterad originalkontroll gäller enligt Jacob. Browserprov och oberoende K01–K26-attest hanteras separat. Andra pilotgranskningen: enbart Jaflas frivilliga stöd; kontroll av 48 respektive 21 begrepp, inga ändringar i ordinarie lösningar eller skyddade uppföljningar. Senare lärarbeslut: modellen styrs gemensamt på projektorn under genomgång. Enskilt tänkande på papper och parsamtal bevaras; individuell modellprövning efteråt. Jafla är synlig även i klassrumsläge. Stoff, metod, uppgifter och ordning bevaras; ämnesrättat lokalt stöd och ändrade instruktioner kräver ny QA. Hjälp till literfrågan har egen stegvis beräkning, skild från materialfiguren.",
       "coverage": "granskning/fy1-kursstart-sol-luna.md; granskning/fy1-si-systemet-gy25.md; granskning/fy1-densitet-gy25.md. Samtliga 11 bilder per lektion; skyddade uppföljningar undantas från Jafla."
     },
     "fy1/kapitel-3/v-t-och-a-t-grafer/index.html": {
@@ -3312,7 +3312,7 @@
     },
     "fy1/kapitel-2/kursstart-jafla.js": {
       "kind": "content",
-      "sourceDigest": "14fd1b402d2de216ac81d9fc87b32658e5c4c6198d564c688d15d098f73bf7cf",
+      "sourceDigest": "2f3b5ce5eaabffd4d8e67de8b664eec75c6189903c47e86cf1791be2d89e96d5",
       "affectedLessons": [
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html"
@@ -3341,7 +3341,7 @@
     },
     "fy1/kapitel-2/qa/lesson-luna-kursstart.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "e0a662cec7014ac42bc1db0c2cc1ff557b7b0dd4420c6bb572e5a4e2be430ef8",
+      "sourceDigest": "b5df5500452073da69828aae1ea2d3cf9bf5dbe47e6e34e8b95440fac6730e52",
       "note": "Verifierar en elevingång, lokalt pekande i figur, förklaringsled och svar samt reducerad rörelse, med tidigare innehållskontroller bevarade. Reviderad ämnesgranskning efter lärarens rättelse om densitet, samt tydlig skillnad mellan gemensam modellprövning och eget arbete; ny slutkontroll krävs."
     },
     "fy1/kapitel-2/qa/lesson-densitet.cjs": {
