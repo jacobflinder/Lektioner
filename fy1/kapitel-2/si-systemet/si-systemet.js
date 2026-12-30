@@ -145,7 +145,7 @@
             ${math(op('=') + product(number(30), exponentDifference) + space + unit('m'))}
             ${math(op('=') + product(number(30), ten(3)) + space + unit('m'))}
             ${math(op('=') + metres('30 000') + op('=') + measure(30, unit('km')))}
-          </div><p>Sekunderna förkortas bort i hastighet gånger tid. Ljuset hinner <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>30</mn><mspace width=".24em"/><mi mathvariant="normal">km</mi></mrow></math>.</p>`
+          </div><p>Enhetskontroll: ${smallMath(product(speedUnit,unit('s'))+op('=')+unit('m'))}. Sekunderna förkortas bort i hastighet gånger tid. Ljuset hinner <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>30</mn><mspace width=".24em"/><mi mathvariant="normal">km</mi></mrow></math>.</p>`
         ]
       },
       {
