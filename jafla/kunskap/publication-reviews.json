@@ -3326,7 +3326,7 @@
     },
     "fy1/kapitel-2/qa/lesson-kursstart-jafla.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "173c5ccea7d8a99822c4c48004c6afdb7420f43bf727a2a4638a360f58aba4c4",
+      "sourceDigest": "19ac1080b97c123a4b62aad6035a03fb3ab2c7b8aa4bbd5e458e6a7a98164b92",
       "note": "Utökad browser-QA. Testfilen laddas inte av elevsidorna."
     },
     "fy1/kapitel-2/qa/lesson-visa-fysik.cjs": {
