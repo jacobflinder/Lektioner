@@ -265,7 +265,7 @@
     const buttons = Array.from(model.querySelectorAll('[data-shape]'));
     const output = model.querySelector('output');
     const check = model.querySelector('[data-check-dimension]');
-    const layers=document.createElement('div'); layers.hidden=true;
+    const layers=document.createElement('div'); layers.hidden=true; layers.id='dimension-layers';
     layers.innerHTML='<label>Visa lager i kuben <input type="range" min="1" max="10" value="1" aria-label="Antal synliga lager"></label><svg viewBox="0 -22 230 150" role="img" aria-label="Stapling av rutnät med hundra kuber per lager"></svg><p aria-live="polite"></p>';
     model.insertBefore(layers,check);
     const layerSlider=layers.querySelector('input');
@@ -273,9 +273,9 @@
       const count=Number(layerSlider.value);
       let html='';
       for(let z=0;z<count;z++){
-        const y=95-z*8,x=20+z*2;
-        html+=`<g transform="translate(${x} ${y})"><path d="M0 0H120L160 -40H40Z" fill="#def0ed" stroke="#146b7b"/>`;
-        for(let i=1;i<10;i++)html+=`<path d="M${i*12} 0l40 -40M${i*4} ${-i*4}h120" stroke="#146b7b" stroke-width=".65"/>`;
+        const y=95-z*8,x=20;
+        html+=`<g transform="translate(${x} ${y})"><path d="M0 0H120V8H0Z M120 0l40 -40v8l-40 40Z" fill="#a8d1d4" stroke="#146b7b"/><path d="M0 0H120L160 -40H40Z" fill="#def0ed" stroke="#146b7b"/>`;
+        for(let i=1;i<10;i++)html+=`<path d="M${i*12} 8V0l40 -40M${i*4} ${-i*4}h120v8" stroke="#146b7b" stroke-width=".65"/>`;
         html+='</g>';
       }
       layers.querySelector('svg').innerHTML=html;
@@ -289,7 +289,7 @@
       layers.hidden=shape!=='volume'; layerSlider.value='1'; drawLayers();
       const [, title, path, given] = modelShapes[shape];
       model.querySelector('svg title').textContent = title;
-      model.querySelector('svg path').setAttribute('d', path);
+      model.querySelector('figure svg path').setAttribute('d', path);
       model.querySelector('[data-given]').innerHTML = dimensionMath[shape][0];
       model.querySelector('svg foreignObject div').innerHTML = dimensionMath[shape][0];
       const lines = [];
