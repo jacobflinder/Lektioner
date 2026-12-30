@@ -1,0 +1,51 @@
+const assert=require('node:assert/strict');
+const {chromium,webkit}=require('playwright');
+const fs=require('node:fs/promises');
+const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
+(async()=>{
+ const browser=await (process.env.BROWSER==='webkit'?webkit:chromium).launch();
+ try {
+  for(const name of ['si-systemet','densitet'])for(const width of [320,390,768,1280,1920]){
+   const page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});
+   const errors=[];const remote=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('data:'))remote.push(r.url())});
+   await page.goto(base+'/fy1/kapitel-2/'+name+'/');
+   const host=page.locator('#fy1-kursstart-jafla'), launch=host.getByRole('button',{name:'Öppna Jafla'});
+   const go=async n=>{await page.locator('#jump').selectOption(String(n-1));await page.waitForTimeout(20)};
+   const open=async()=>{if(await launch.isVisible())await launch.click()};
+   const prompt=host.getByRole('searchbox');
+   for(let n=1;n<=11;n++){await go(n);const blocked=n===11||(name==='si-systemet'&&n===9);assert.equal(await host.isHidden(),blocked);
+    if(blocked)continue;
+    await open();assert(await prompt.isVisible());
+    await host.getByRole('button',{name:'Visa ett enklare exempel',exact:true}).click();
+    const before=await host.innerText();
+    await host.getByRole('button',{name:'Visa ett ännu enklare exempel',exact:true}).click();assert.notEqual(await host.innerText(),before);
+    await host.getByRole('button',{name:'Testa om jag förstått'}).click();await host.getByRole('button',{name:'Jämför med förklaringen'}).click();assert(await host.getByRole('button',{name:'Jag vill försöka igen'}).isVisible());
+    await host.getByRole('button',{name:'Jag kunde förklara'}).click();
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'overflow '+name+' '+width+' slide '+n);
+   }
+   await go(name==='si-systemet'?3:4);await open();
+   await prompt.fill(name==='si-systemet'?'m':'rå');await host.getByRole('button',{name:'Hitta förklaring'}).click();
+   assert.match(await host.innerText(),name==='si-systemet'?/meter.*milli/:/Densitet/i);
+   await go(8);await open();
+   await host.getByRole('button',{name:'Visa mig steg för steg med en figur'}).click();
+   assert(await host.getByRole('button',{name:'Visa varför',exact:true}).isVisible());
+   await host.getByRole('button',{name:'Visa varför',exact:true}).click();await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
+   await host.getByRole('button',{name:'Hoppa över / stäng stöd'}).click();
+   if(name==='si-systemet'){
+    await page.locator('[data-shape="volume"]').click();
+    const layers=page.locator('#dimension-layers');assert(await layers.isVisible());assert.equal(await layers.locator('svg > g').count(),1);
+    await layers.locator('input').fill('10');assert.equal(await layers.locator('svg > g').count(),10);
+    assert.equal(await page.locator('#dimension-model output').innerText(),'');
+   }else{
+    await page.locator('#density-reveal').click();await page.locator('#density-volume').fill('20');
+    assert(await page.locator('[data-triangle]').isVisible());assert.match(await page.locator('#density-result').innerText(),/ΔV = 10 cm³.*Δm = 27 g/);
+    await page.locator('#density-material').selectOption('water');assert(await page.locator('#density-comparison').isHidden());
+    await page.locator('#density-reveal').click();assert.match(await page.locator('#density-comparison').innerText(),/Aluminium/);
+   }
+   await fs.mkdir('fy1-qa-screenshots/kursstart-jafla',{recursive:true});await page.screenshot({path:'fy1-qa-screenshots/kursstart-jafla/'+name+'-'+width+'.png',fullPage:true});
+   await page.locator('#reset').click();assert(await host.getByRole('button',{name:'Öppna Jafla'}).isVisible());
+   assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);await page.close();
+  }
+ }finally{await browser.close()}
+ console.log('PASS Fy1 course start, local support, protected slides, replay, responsive, model comparisons')
+})().catch(e=>{console.error(e);process.exit(1)});
