@@ -126,16 +126,22 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
    await open();
    await page.locator('.slide.active .side .jf-link').click();
    assert(await host.locator('.jf-art svg').isVisible());
-   assert.match(await host.locator('.jf-cue').innerText(),/Titta först/);
    const gesture=page.locator('.jf-gesture');assert(await gesture.isVisible());
    assert.equal(await gesture.evaluate(e=>getComputedStyle(e).animationIterationCount),'1');
    assert.equal(await gesture.evaluate(e=>getComputedStyle(e).animationName),'jf-point-once');
    assert.equal(await page.locator('.jf-gesture:visible').count(),1);
-   await host.getByRole('button',{name:'Visa varför',exact:true}).click();
-   assert(await host.locator('.jf-new-explanation .jf-gesture').isVisible());
-   await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
-   assert(await host.locator('[data-jf-new=answer] .jf-gesture').isVisible());
-   assert.match(await host.innerText(),name==='si-systemet'?/tio lager/:/27 extra grammen/);
+   if(name==='si-systemet'){
+    assert.match(await host.innerText(),/Förklara figuren eller tabellen/);
+    await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
+    assert.match(await host.innerText(),/tio lager/i);
+   }else{
+    assert.match(await host.locator('.jf-cue').innerText(),/Titta först/);
+    await host.getByRole('button',{name:'Visa varför',exact:true}).click();
+    assert(await host.locator('.jf-new-explanation .jf-gesture').isVisible());
+    await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
+    assert(await host.locator('[data-jf-new=answer] .jf-gesture').isVisible());
+    assert.match(await host.innerText(),/27 extra grammen/);
+   }
    await host.getByRole('button',{name:'Tillbaka',exact:true}).click();
    await host.getByRole('button',{name:'Visa igen',exact:true}).click();
    await host.locator('#jafla-free-question').fill(name==='si-systemet'?'area':'densitet');
