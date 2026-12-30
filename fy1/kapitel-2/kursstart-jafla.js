@@ -746,7 +746,7 @@ function siFigureHelp(i,block){
   const title=document.createElement('strong');title.textContent='Förklara figuren eller tabellen';output.append(title);
   const visual=document.createElement('div');visual.className='jf-art';
   for(const source of block.querySelectorAll('table,svg')){
-   if(source.closest('svg')!==source&&source.closest('svg'))continue;
+   if(source.closest('[hidden],details:not([open])')||source.closest('svg')!==source&&source.closest('svg'))continue;
    const copy=source.cloneNode(true);
    for(const e of [copy,...copy.querySelectorAll('[id],[aria-labelledby]')]){e.removeAttribute('id');e.removeAttribute('aria-labelledby')}
    visual.append(copy);
