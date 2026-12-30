@@ -38,6 +38,17 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
    }
    if(name==='densitet'){
     await page.locator('#jump').selectOption('3');
+    await host.waitFor({state:'hidden'});
+    await page.getByRole('button',{name:'Hjälp mig med frågan om liter och kubikcentimeter'}).click();
+    assert.match(await host.locator('.jf-story').innerText(),/En liter är 1 dm³/);
+    await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
+    assert.match(await host.locator('.jf-story').innerText(),/10 rader med 10 kuber/);
+    await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
+    assert.match(await host.locator('.jf-story').innerText(),/tusendel av en liter/);
+    assert.match(await host.locator('.jf-volume-equations').innerText(),/1000/);
+    await host.getByRole('button',{name:'Tillbaka',exact:true}).click();
+    assert.match(await host.locator('.jf-story').innerText(),/100 kuber/);
+    await host.getByRole('button',{name:'Stäng Jafla – visuell handledning'}).click();
     await host.waitFor({state:'hidden'});await open();
     await host.getByRole('button',{name:'Visa och förklara'}).click();
     await host.getByRole('button',{name:'Visa varför',exact:true}).click();
