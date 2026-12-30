@@ -150,7 +150,9 @@
         <p>Modellen visar idealvärden. Verkliga mätpunkter kan ligga på båda sidor om den anpassade linjen.</p>`,
       side: graph,
       steps: [`<p>För aluminium ger ytterligare <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>10</mn><mspace width=".24em"/><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></math> ytterligare <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>27</mn><mspace width=".24em"/><mi mathvariant="normal">g</mi></mrow></math>. Kvoten av ändringarna är lutningen.</p>
-        ${eq(rho, f(o('Δ') + mass, o('Δ') + volume), f(q(54,u('g')) + o('−') + q(27,u('g')), q(20,cm3)+o('−')+q(10,cm3)), f(q(27, u('g')), q(10, cm3)), q('2,7', gcm3))}
+        ${eq(rho, f(o('Δ') + mass, o('Δ') + volume))}
+        ${eq(rho, f(q(54,u('g')) + o('−') + q(27,u('g')), q(20,cm3)+o('−')+q(10,cm3)))}
+        ${eq(rho, f(q(27, u('g')), q(10, cm3)), q('2,7', gcm3))}
         <p>Aluminiumlinjen är brantare än vattenlinjen. När vi dubblar volymen av samma material dubblas massan och densiteten är densamma.</p>`]
     },
     {
