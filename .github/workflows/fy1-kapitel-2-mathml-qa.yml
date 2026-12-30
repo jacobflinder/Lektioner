@@ -42,6 +42,7 @@ jobs:
           BROWSER=webkit node fy1/kapitel-2/qa/lesson-luna-kursstart.cjs
           BROWSER=webkit node fy1/kapitel-2/qa/lesson-kursstart-jafla.cjs
       - name: Capture course-start views
+        if: always()
         run: node fy1/kapitel-2/qa/visual-luna-kursstart.cjs
       - name: Export review previews
         if: always()
