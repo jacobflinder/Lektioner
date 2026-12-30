@@ -75,6 +75,7 @@
 .si-model output { padding: .55rem; background: var(--ok); border-radius: .45rem; }
 
 @media (max-width: 430px) {
-  .unit-table :is(th, td) { padding-inline: .27rem; }
+  .unit-table { table-layout: fixed; font-size: .94em; }
+  .unit-table :is(th, td) { padding-inline: .22rem; overflow-wrap: anywhere; }
   .end-controls .group > button { padding: .5rem .55rem; font-size: .9rem; }
 }
