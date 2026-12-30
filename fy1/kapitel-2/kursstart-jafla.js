@@ -165,6 +165,10 @@ function practiceSpec(i,round){
   if(i===5)return {q:'En bit har massan '+Number(m.toFixed(5)).toLocaleString('sv-SE')+' g och densiteten '+rho.toLocaleString('sv-SE')+' g/cm³. Hur stor är volymen?',v:V,u:'cm³',wrong:[[m*rho,'Du har multiplicerat. För att få volymen delar du massan med densiteten.']],why:'V = m/ρ = '+Number(m.toFixed(5))+' g / ('+rho+' g/cm³) = '+V+' cm³.'};
   if(i===7)return {q:'För samma material ökar volymen med '+V+' cm³ och massan med '+Number(m.toFixed(5)).toLocaleString('sv-SE')+' g. Vad är densiteten?',v:rho,u:'g/cm³',wrong:[[m*V,'Lutningen är massaändring delad med volymändring.']],why:'ρ = Δm/ΔV = '+Number(m.toFixed(5))+' g / '+V+' cm³ = '+rho+' g/cm³.'};
  }else{
+  if(i===0){const e=pick([3,-3,-2]),v=10**e;return {q:'Vad är 10^'+e+' som decimaltal?',v,u:'utan enhet',wrong:[[e,'En negativ exponent betyder inversen av en positiv tiopotens, inte ett negativt tal.']],why:'10^'+e+' = '+(e<0?'1 / 10^'+(-e)+' = ':'')+v.toLocaleString('sv-SE')+'.'}}
+  if(i===1){const x=pick([3,5,8]);return {q:'En sträcka är '+x*2+' m och tiden är 2 s. Vad är medelfarten i m/s?',v:x,u:'m/s',wrong:[[x*4,'Dela sträckan med tiden för att få meter per sekund.']],why:'v = s/t = '+x*2+' m / 2 s = '+x+' m/s.'}}
+  if(i===2){const x=pick([2,4,7]);return {q:'Skriv '+x+' km i meter.',v:x*1000,u:'m',wrong:[[x*10,'Kilo betyder 10³, alltså 1 000. Multiplicera med 1 000.']],why:x+' km = '+x+' · 10³ m = '+x*1000+' m.'}}
+  if(i===6){const x=pick([0.0052,0.0034,0.0071]);return {q:'Hur många milligram är '+x.toLocaleString('sv-SE')+' g?',v:x*1000,u:'mg',wrong:[[x/1000,'Ett milligram är en tusendel av ett gram. Antalet milligram blir större.']],why:x.toLocaleString('sv-SE')+' g = '+(x*1000).toLocaleString('sv-SE')+' mg eftersom 1 g = 1 000 mg.'}}
   if(i===7){const x=pick([1,2,3]);return {q:'Hur många cm³ är '+x+' dm³?',v:1000*x,u:'cm³',wrong:[[10*x,'Faktorn 10 gäller en kant. Volymen har tre riktningar.'],[100*x,'100 gäller en area. För volym behövs tre faktorer 10.']],why:x+' · (10 cm)³ = '+(1000*x)+' cm³.'}}
   if(i===3){const t=pick([2,3,4]);return {q:'En kropp rör sig med 4 m/s i '+t+' s. Hur lång är sträckan i meter?',v:4*t,u:'m',wrong:[[4/t,'Sträckan är hastigheten multiplicerad med tiden.']],why:'s = v · t = 4 m/s · '+t+' s = '+4*t+' m.'}}
  }
@@ -181,7 +185,7 @@ function numericPractice(i,challenge=false){
  }
  output.append(pad);
  const unitLabel=document.createElement('label');unitLabel.textContent='Enhet ';const unit=document.createElement('select');unit.setAttribute('aria-label','Svarets enhet');
- for(const u of ['Välj enhet','g','kg','cm³','dm³','m³','g/cm³','kg/dm³','kg/m³','m','s']){const o=document.createElement('option');o.value=u;o.textContent=u;unit.append(o)}unitLabel.append(unit);output.append(unitLabel);
+ for(const u of ['Välj enhet','g','kg','cm³','dm³','m³','g/cm³','kg/dm³','kg/m³','m','s','m/s','km/h','mg','utan enhet']){const o=document.createElement('option');o.value=u;o.textContent=u;unit.append(o)}unitLabel.append(unit);output.append(unitLabel);
  const feedback=document.createElement('div');feedback.className='jf-math-feedback';feedback.setAttribute('role','status');output.append(feedback);let attempts=0;
  function check(){
   const v=readCalculation(input.value);feedback.replaceChildren();
@@ -546,6 +550,49 @@ function firstLook(i){
  return observations[i]
 }
 // Hjälp till den specifika frågan om liter, skild från materialfiguren.
+// Frågestöd för SI-systemet, kopplat till frågan på respektive bild.
+const siQuestionSteps={
+ 0:[['10³','10 · 10 · 10','1 000'],['10⁻³','1 / (10 · 10 · 10)','0,001']],
+ 2:[['Mm/s','M + m','s'],['M = mega','10⁶','1 000 000'],['Mm/s','10⁶ m/s','1 000 000 m/s']],
+ 3:[['t = 0,10 ms','1 ms = 10⁻³ s','t = 10⁻⁴ s'],['v = 300 Mm/s','300 · 10⁶ m/s','3 · 10⁸ m/s'],['s = v · t','3 · 10⁸ m/s · 10⁻⁴ s','s = 30 000 m = 30 km']],
+ 4:[['Storlek','Boll jämfört med atom','Större föremål'],['Fart','Långt under ljusets fart','Klassisk fysik']],
+ 5:[['0,0052','5 och 2','2 värdesiffror'],['0,00520','5, 2 och sista 0','3 värdesiffror'],['0,00502','5, 0 och 2','3 värdesiffror']],
+ 6:[['0,0052 g','5,2 · 10⁻³ g','5,2 mg'],['1 500 m','1,5 · 10³ m','1,5 km']],
+ 7:[['1 dm = 10 cm','10 · 10 = 100','1 dm² = 100 cm²'],['1 dm = 10 cm','10 · 10 · 10 = 1 000','1 dm³ = 1 000 cm³']]
+};
+const siQuestionReasons={
+ 0:['En positiv exponent anger hur många faktorer 10 som multipliceras. Tre faktorer ger 1 000.','En negativ exponent ger inversen. 10⁻³ = 1/10³ = 0,001. Talet är positivt.'],
+ 2:['Läs stora M direkt före lilla m. M är prefixet mega och m är meter.','Snedstrecket betyder per sekund. Prefixet i Mm/s är M, som betyder en miljon.'],
+ 3:['Milli betyder en tusendel. 0,10 ms = 0,10 · 10⁻³ s = 10⁻⁴ s.','Mega betyder en miljon. 300 Mm/s = 300 · 10⁶ m/s = 3 · 10⁸ m/s.','Multiplicera hastigheten med tiden. Sekunderna förkortas bort och 10⁸ · 10⁻⁴ = 10⁴. Sträckan blir 3 · 10⁴ m = 30 km.'],
+ 4:['Jämför bollens storlek med atomskalan och dess fart med ljusets fart.','Bollen är stor på atomskalan och rör sig långsamt jämfört med ljuset. Klassisk fysik beskriver rörelsen väl.'],
+ 5:['Nollorna före första siffran som inte är noll räknas inte.','I 0,00520 räknas också sista nollan. I 0,00502 räknas nollan mellan 5 och 2.'],
+ 6:['Grundpotensform har en faktor från 1 till mindre än 10. Flytta decimaltecknet och kompensera med tiopotensen.','Milli betyder 10⁻³ och kilo betyder 10³. Därför är 0,0052 g = 5,2 mg och 1 500 m = 1,5 km.'],
+ 7:['En decimeter är tio centimeter. För area räknar vi två riktningar och får 10² cm².','För volym räknar vi också höjden. 1 dm³ = (10 cm)³ = 10³ cm³ = 1 000 cm³.']
+};
+function siQuestionHelp(i){
+ if(!si||getIndex()!==i||!siQuestionSteps[i])return;
+ tidy();let phase=0;
+ function draw(){
+  clear();output.classList.add('jf-story');nav.hidden=true;face(phase===2?4:2);
+  const title=document.createElement('strong');title.textContent='Förklara frågan på bilden';output.append(title);
+  const rows=siQuestionSteps[i],reasons=siQuestionReasons[i];
+  const fig=document.createElement('figure');fig.className='jf-art jf-si-question-art';
+  if(i===7){const drawing=diagram(i,phase);fig.append(...drawing.childNodes)}
+  for(const row of rows.slice(0,phase+1)){
+   const line=document.createElement('div');line.className='jf-concept-path';
+   for(const v of row){const cell=document.createElement('span');cell.textContent=v;line.append(cell)}fig.append(line)
+  }
+  output.append(fig);
+  const p=para(reasons[Math.min(phase,reasons.length-1)]);
+  if(phase<2)control(output,'Nästa steg',()=>{phase++;draw()}).className='jf-primary';
+  else control(output,'Pröva själv',()=>exercise(i)).className='jf-primary';
+  if(phase)control(output,'Tillbaka',()=>{phase--;draw()});
+  control(output,'Visa igen',()=>{phase=0;draw()});
+  const focus=newExplanation(p,phase===2?'answer':'text');focusOutput();beginGesture(focus)
+ }
+ draw()
+}
+
 function litreQuestionHelp(initial=0){
  if(si||getIndex()!==3)return;
  tidy();let phase=initial;
@@ -691,11 +738,11 @@ document.querySelectorAll('.slide').forEach((slide,i)=>{
  blocks.forEach((block,j)=>{
  const b=document.createElement('button');b.type='button';b.className='jf-link';b.hidden=true;b.dataset.focusExclude='';
  const step=block.matches('.step'),side=block.matches('.side');
- const localQuestion=!si&&i===3&&!step&&!side?block.querySelector('.question'):null;
+ const localQuestion=(!step&&!side&&(!si&&i===3||si&&!!siQuestionSteps[i]))?block.querySelector('.question'):null;
  const label=step?'Hur kom vi hit?':side?(block.querySelector('table')?'Förklara tabellen':'Förklara figuren'):'Hjälp mig här';
  b.innerHTML='<img alt="" src="'+avatar.src+'">'+label;
- if(localQuestion){localQuestion.after(b);b.setAttribute('aria-label','Hjälp mig med frågan om liter och kubikcentimeter')}else block.append(b);
- b.onclick=()=>{origin=b;showHelp();dock(b);if(localQuestion){litreQuestionHelp();return}lessonHelp(i,'why',step?1:0);
+ if(localQuestion){localQuestion.after(b);b.setAttribute('aria-label',si?'Hjälp mig med frågan på bilden':'Hjälp mig med frågan om liter och kubikcentimeter')}else block.append(b);
+ b.onclick=()=>{origin=b;showHelp();dock(b);if(localQuestion){if(si)siQuestionHelp(i);else litreQuestionHelp();return}lessonHelp(i,'why',step?1:0);
  if(step){
  const local=Number(block.dataset.step);
  const reason=si?{3:['Tiden måste uttryckas i sekunder för att sekunderna i hastighetens nämnare ska kunna förkortas bort.','Samla 300 och 0,10 för sig. De ger 30. Tiopotenserna ger tusen. Då får du 30 000 meter.'],6:['Faktorn blev tusen gånger större. Därför behövs 10⁻³.','Från 1 500 till 1,5 delar vi med tusen. Faktorn 10³ återställer värdet.']}:{1:['Varje minut går du 60 meter. På en timme hinner du sextio sådana sträckor.','För att gå tillbaka till m/s delar du 90 med 3,6. Kontrollera genom att multiplicera 25 med 3,6.'],2:['Behåll de tre första värdesiffrorna i 2,3456. Siffran direkt efter fyran är 5, så höj fyran till fem: 2,35.','Skriv 48 som 4,8 gånger tio. Tio gånger 10⁻⁹ är 10⁻⁸.'],3:['En liter är 1 dm³. En liten cm³ är en av tusen lika stora delar av litern.'],4:['En dm³ innehåller tusen cm³. Massan i gram blir därför tusen gånger större än för en cm³.','En m³ innehåller tusen dm³. Multiplicera därför 2,7 kg med tusen.']};
