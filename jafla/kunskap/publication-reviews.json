@@ -1538,7 +1538,7 @@
     },
     "fy1/kapitel-2/si-systemet/index.html": {
       "kind": "content",
-      "sourceDigest": "c0506c6b10955c568a3b69694cfb4999aab9a9f3644a220f64e89cc0fa10b337",
+      "sourceDigest": "98171cc14933d699c13f7f3307304de81d5f03df30dcbd86a5eb09ecfea555fb",
       "cardIds": [
         "fy1-si-base",
         "fy1-si-book",
@@ -1548,8 +1548,8 @@
         "fy1-si-prefix",
         "vt27-fy1-kapitel-2-si-systemet-start"
       ],
-      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter. 2026-12-22: rättat obelagd föregångare 'Fysikens mätstorheter'; planeringen namnger ingen föregående lektion inför detta första pass i Andra chansen-kedjan. Tidigare mätkunskaper aktiveras i stället.\n2026-12-23: K05-uppföljning av den versionsbundna vårterminsbryggan: startfråga och återblick för rutten är kontrollerade mot föregående lektionsinnehåll. Ordinarie undervisningskort och facit är oförändrade.",
-      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Första SI-passet saknar namngiven föregångare i planeringen och använder en ärlig aktivering av tidigare mätkunskaper. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+      "note": "30 dec 2026: Sol har gått igenom bevarat innehåll och källkort, lagermodell/graf samt författat lokala begrepp och övningar. Tidigare dokumenterad originalkontroll gäller enligt Jacob. Browserprov och oberoende K01–K26-attest hanteras separat.",
+      "coverage": "granskning/fy1-kursstart-sol-luna.md; granskning/fy1-si-systemet-gy25.md; granskning/fy1-densitet-gy25.md. Samtliga 11 bilder per lektion; skyddade uppföljningar undantas från Jafla."
     },
     "fy1/kapitel-4/vagn-och-vikt/index.html": {
       "kind": "content",
@@ -1567,7 +1567,7 @@
     },
     "fy1/kapitel-2/densitet/index.html": {
       "kind": "content",
-      "sourceDigest": "d965be8f784aadb088647723abfd679db0213802a22d4be0e4d44e198ae38585",
+      "sourceDigest": "da5c93fc2992574a83ef6f711200104624ff4f8fc3746d2b841cd68e6a10996d",
       "cardIds": [
         "fy1-density-book",
         "fy1-density-convert",
@@ -1575,8 +1575,8 @@
         "fy1-density-slope",
         "vt27-fy1-kapitel-2-densitet-start"
       ],
-      "note": "Källbunden komplettering: startfråga, länkad återblick och source-bound Jafla-stöd. Originalsidans övriga innehåll är bevarat som granskningsbas; detta är inte en full K01–K26-attest. 2026-12-22 K05 omgranskad mot föregående-lektionskopplingen: startfråga, dold återblick och svar kontrollerade. Grundsidans övriga innehåll är oförändrat; detta är inte en full ny K01–K26-attest. 2026-12-22 K05/K09 omgranskad: föregående-lektionskopplingen och den dolda återblicken kontrollerade; bryggtexten är prosa och lektionsmatematik ligger kvar i MathML. Detta noterar endast bryggan, inte full attest av övriga K-punkter. 2026-12-22 K05-källstickprov: planering v. 4 placerar SI-systemet 20 jan. före Densitet 23 jan. Startfrågan jämför massa vid samma volym och återblicken använder ρ=m/V. Den befintliga källkartan anger 27 g per 10 cm³ och 54 g per 20 cm³; dessa värden stämmer med densitetsmodellen.\n2026-12-23: K05-uppföljning av den versionsbundna vårterminsbryggan: startfråga och återblick för rutten är kontrollerade mot föregående lektionsinnehåll. Ordinarie undervisningskort och facit är oförändrade.",
-      "coverage": "Granskar den tillagda startfrågan/återblicken och dess koppling till den här sidans befintliga innehåll. Fyra steg med MathML/figur gäller live Jafla-rutter; fyra sidor behåller sina redan befintliga paneler. Avgränsad ändring, inte full K01–K26."
+      "note": "30 dec 2026: Sol har gått igenom bevarat innehåll och källkort, lagermodell/graf samt författat lokala begrepp och övningar. Tidigare dokumenterad originalkontroll gäller enligt Jacob. Browserprov och oberoende K01–K26-attest hanteras separat.",
+      "coverage": "granskning/fy1-kursstart-sol-luna.md; granskning/fy1-si-systemet-gy25.md; granskning/fy1-densitet-gy25.md. Samtliga 11 bilder per lektion; skyddade uppföljningar undantas från Jafla."
     },
     "fy1/kapitel-3/v-t-och-a-t-grafer/index.html": {
       "kind": "content",
@@ -3309,6 +3309,25 @@
       "sourceDigest": "aa445d91a8175b4675fc0164ef62198e2c775b6baf18cf87be3cc8cb845ed60d",
       "kind": "technical-only",
       "note": "Playwright-test av lektionsmodeller. Laddas enbart vid lokal kvalitetskontroll."
+    },
+    "fy1/kapitel-2/kursstart-jafla.js": {
+      "kind": "content",
+      "sourceDigest": "0bba0275f05e1f0429e775301211b5fdb004e53d01f376e596455b75ab0be5f7",
+      "affectedLessons": [
+        "fy1/kapitel-2/si-systemet/index.html",
+        "fy1/kapitel-2/densitet/index.html"
+      ],
+      "note": "Lektionsspecifika begrepp, egna övningar, positiva avatarposer och visuella ledtrådar. Endast två lektionsingångar laddar filen. Egenkontroll i PR #645; oberoende slutgranskning krävs."
+    },
+    "fy1/kapitel-2/qa/si-systemet.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "164d31ad95d819da8c8040756cc511d1d8ebc05c940ef3752e6ba5428a0af5bf",
+      "note": "Browser-QA för befintligt innehåll och valbart stöd. Testfilen laddas inte av elevsidorna och ändrar inga elevsvar."
+    },
+    "fy1/kapitel-2/qa/lesson-kursstart-jafla.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "3063e9fa2b242bcdb6ad4f7f9ca57e2cc553c0a284b8578f4bb066b4b81d4f65",
+      "note": "Browser-QA för befintligt innehåll och valbart stöd. Testfilen laddas inte av elevsidorna och ändrar inga elevsvar."
     }
   },
   "exclusions": {
