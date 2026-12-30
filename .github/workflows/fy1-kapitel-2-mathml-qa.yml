@@ -4,6 +4,10 @@ on:
     paths:
       - "fy1/kapitel-2/**"
       - ".github/workflows/fy1-kapitel-2-mathml-qa.yml"
+  pull_request:
+    paths:
+      - "fy1/kapitel-2/**"
+      - ".github/workflows/fy1-kapitel-2-mathml-qa.yml"
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -11,7 +15,7 @@ concurrency:
 jobs:
   chapter-2:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 20
     permissions:
       contents: read
     steps:
@@ -32,6 +36,30 @@ jobs:
             node "$script" || failed=1
           done
           exit "$failed"
+      - name: WebKit course-start checks
+        run: |
+          npx playwright install --with-deps webkit
+          BROWSER=webkit node fy1/kapitel-2/qa/lesson-luna-kursstart.cjs
+          BROWSER=webkit node fy1/kapitel-2/qa/lesson-kursstart-jafla.cjs
+      - name: Capture course-start views
+        if: always()
+        run: node fy1/kapitel-2/qa/visual-luna-kursstart.cjs
+      - name: Export review previews
+        if: always()
+        run: |
+          python3 -m pip install --break-system-packages Pillow
+          python3 - <<'PY'
+          from PIL import Image,ImageOps,ImageDraw
+          from pathlib import Path
+          import base64,io
+          root=Path('fy1-qa-screenshots/luna-chromium')
+          for f in sorted(root.glob('*')):
+              if '-1280-classmode-' not in f.name and '-390-repeatmode-' not in f.name: continue
+              im=Image.open(f).convert('RGB')
+              im.thumbnail((1000,1600))
+              b=io.BytesIO();im.save(b,format='JPEG',quality=48)
+              print('LUNA_PREVIEW '+f.name+' '+base64.b64encode(b.getvalue()).decode())
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:

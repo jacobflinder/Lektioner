@@ -1,0 +1,73 @@
+const assert=require('node:assert/strict');
+const {chromium,webkit}=require('playwright');
+const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
+(async()=>{
+ const browser=await (process.env.BROWSER==='webkit'?webkit:chromium).launch();
+ try{
+  for(const name of ['si-systemet','densitet']){
+   const page=await browser.newPage({viewport:{width:1280,height:800}});
+   const errors=[],external=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(new URL(r.url()).origin!==new URL(base).origin&& !r.url().startsWith('data:'))external.push(r.url())});
+   await page.goto(base+'/fy1/kapitel-2/'+name+'/');
+   const host=page.locator('#fy1-kursstart-jafla');
+   const open=()=>host.getByRole('button',{name:'Öppna Jafla'}).click();
+   await open();
+   const all=host.getByRole('button',{name:'Alla begrepp'});
+   await all.click();
+   const count=await host.getByRole('option').count();
+   assert(count>= (name==='si-systemet'?48:19));
+   for(let i=0;i<count;i++){
+    const options=host.getByRole('option');
+    if(!await options.count())await all.click();
+    await options.nth(i).click();
+    const result=host.locator('.jafla-query-results');
+    assert(await result.locator('strong').isVisible());
+    await result.getByText('Förklara steg för steg').click();
+    await result.getByText('Pröva en vanlig tolkning').click();
+    await result.getByText('Jämför med förklaringen').click();
+    assert(await result.locator('button').getByText('Visa i lektionen').count()||await result.getByRole('button',{name:'Visa i lektionen'}).count());
+   }
+   const input=host.locator('#jafla-free-question');
+   for(const term of name==='si-systemet'?['m','M','ms','m/s','Mm/s','kelvin','värdesiffra']:['ρ','rho','rå','cm3','lutning']){
+    await input.fill(term);
+    await host.getByRole('button',{name:'Hitta förklaring'}).click();
+    assert((await host.innerText()).length>40,term);
+   }
+   await page.locator('#jump').selectOption('7');
+   await open();
+   await host.getByRole('button',{name:'Visa mig steg för steg med en figur'}).click();
+   for(let i=0;i<(name==='si-systemet'?2:3);i++){
+    await host.getByRole('button',{name:'Visa varför',exact:true}).click();
+    await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
+   }
+   await host.getByRole('button',{name:'Visa varför',exact:true}).click();
+   // The shared Jafla entry must close and remain unavailable during individual checks.
+   const shared=page.locator('button[data-jafla-source-help]');
+   await shared.waitFor({state:'visible',timeout:15000});
+   await page.locator('#jump').selectOption('0');
+   await shared.waitFor({state:'visible'});
+   await page.waitForFunction(()=>!document.querySelector('button[data-jafla-source-help]')?.disabled,{},{timeout:20000});
+   await shared.click();
+   const sharedDialog=page.locator('[data-jafla-source-dialog]');
+   await sharedDialog.waitFor({state:'visible'});
+   for(const index of name==='si-systemet'?['8','10']:['10']){
+    await page.locator('#jump').selectOption(index);
+    await shared.waitFor({state:'hidden'});
+    await sharedDialog.waitFor({state:'hidden'});
+    assert(await host.isHidden());
+    assert.equal(await page.locator('html').getAttribute('data-fy1-protected'),'');
+   }
+   await page.locator('#jump').selectOption('0');
+   await shared.waitFor({state:'visible'});
+   assert(await host.isVisible());
+   await page.locator('#jump').focus();
+   await page.keyboard.press('End');
+   await page.keyboard.press('Home');
+   await page.getByRole('button',{name:'Återställ bilden'}).click();
+   assert.deepEqual(errors,[]);assert.deepEqual(external,[],'Lokalt stöd ska fungera utan externa anrop');
+   const sizes=await page.evaluate(()=>performance.getEntriesByType('resource').reduce((a,r)=>a+ r.transferSize,0));
+   console.log(name+' browser resource transfer bytes (inklusive lokalt stöd och cache): '+sizes);
+   await page.close();
+  }
+ }finally{await browser.close()}
+ console.log('PASS independent course-start concept explanations and guided steps');
+})().catch(e=>{console.error(e);process.exit(1)});

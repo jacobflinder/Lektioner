@@ -37,6 +37,7 @@
         <foreignObject x="56" y="0" width="85" height="22"><div xmlns="http://www.w3.org/1999/xhtml" style="font:13px system-ui;color:#173b48;text-align:left;line-height:1.15"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>(</mo><mi mathvariant="normal">g</mi><mo>)</mo></mrow></math></div></foreignObject><foreignObject x="320" y="255" width="83" height="26"><div xmlns="http://www.w3.org/1999/xhtml" style="font:13px system-ui;color:#173b48;text-align:right;line-height:1.15"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo>(</mo><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>)</mo></mrow></math></div></foreignObject>
       </g>
       <line id="density-line" x1="56" y1="232" x2="403" y2="232" stroke="#08788b" stroke-width="3" hidden="hidden"/>
+      <g id="density-comparison" hidden="hidden"></g>
       <circle id="density-point" r="6" fill="#ad531c" stroke="#fff" stroke-width="2" hidden="hidden"/>
     </svg>
     <button class="primary" type="button" id="density-reveal">Pröva i modellen</button>
@@ -98,7 +99,7 @@
     {
       title: 'Massa per volym',
       label: 'Densitet',
-      body: `<p>Densitet är massa per volymenhet. Vi skriver <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ρ</mi></mrow></math> (rå) för densiteten, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math> för massan och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math> för volymen. Lägg märke till stort <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math> för volym och litet <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math> för hastighet.</p>
+      body: `<p>Återvänd till startfrågan: klossarna har samma volym. Densitet är massa per volymenhet. Vi skriver <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ρ</mi></mrow></math> (rå) för densiteten, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math> för massan och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math> för volymen. Lägg märke till stort <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math> för volym och litet <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math> för hastighet.</p>
         ${densityLaw}<p>Aluminium har densiteten ungefär <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2,7</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">g</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math> och vatten ungefär <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1,0</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">g</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math>. Vattnets densitet varierar bland annat med temperatur och salthalt.</p>
         ${question('En kubikdecimeter är en liter. Hur stor del av en liter är en kubikcentimeter?')}`,
       side: "<figure id=\"density-unit-cubes\" class=\"panel chapter-figure\" style=\"margin:0;padding:12px\"><svg viewBox=\"0 0 400 210\" role=\"img\" aria-label=\"Lika stora kuber med volymen en kubikcentimeter\" style=\"display:block;width:100%;height:auto\"><g font-family=\"system-ui,sans-serif\" font-size=\"16\" fill=\"#173b48\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"#146b7b\" stroke-width=\"2.5\"><path d=\"M52 46h76v76h-76z\" fill=\"#b6dce7\"/><path d=\"M52 46l24 -18h76l-24 18z\" fill=\"#eef5f7\"/><path d=\"M128 46l24 -18v76l-24 18z\" fill=\"#a9c5cc\"/></g><g stroke=\"#146b7b\" stroke-width=\"2.5\"><path d=\"M244 46h76v76h-76z\" fill=\"#aab7bf\"/><path d=\"M244 46l24 -18h76l-24 18z\" fill=\"#eef5f7\"/><path d=\"M320 46l24 -18v76l-24 18z\" fill=\"#a9c5cc\"/></g><text x=\"90\" y=\"145\" text-anchor=\"middle\">Vatten</text><text x=\"282\" y=\"145\" text-anchor=\"middle\">Aluminium</text><foreignObject x=\"40\" y=\"150\" width=\"100\" height=\"23\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font:16px system-ui;color:#173b48;text-align:center;line-height:1.15\">ca <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1,0</mn><mspace width=\".24em\"/><mi mathvariant=\"normal\">g</mi></mrow></math></div></foreignObject><foreignObject x=\"232\" y=\"150\" width=\"100\" height=\"23\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font:16px system-ui;color:#173b48;text-align:center;line-height:1.15\">ca <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>2,7</mn><mspace width=\".24em\"/><mi mathvariant=\"normal\">g</mi></mrow></math></div></foreignObject><foreignObject x=\"40\" y=\"173\" width=\"100\" height=\"24\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font:16px system-ui;color:#173b48;text-align:center;line-height:1.15\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1</mn><mspace width=\".24em\"/><msup><mrow><mi mathvariant=\"normal\">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></math></div></foreignObject><foreignObject x=\"232\" y=\"173\" width=\"100\" height=\"24\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font:16px system-ui;color:#173b48;text-align:center;line-height:1.15\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>1</mn><mspace width=\".24em\"/><msup><mrow><mi mathvariant=\"normal\">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></math></div></foreignObject></g></svg><figcaption style=\"margin-top:8px\">Varje kub motsvarar samma volym. Vattenkuben representerar en kubikcentimeter vatten.</figcaption></figure>",
@@ -122,19 +123,22 @@
       title: 'Räkna med densitet',
       label: 'Från samma samband',
       body: `<p>Utgå från definitionen. Om vi multiplicerar båda leden med <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math> får vi massan. Om vi sedan delar båda leden med <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ρ</mi></mrow></math> får vi volymen.</p>
+        ${densityLaw}
+        ${question('Vilken form passar när volymen är sökt? Motivera innan lösningen visas.')}`,
+      steps: [`Multiplicera båda leden med V.
         ${eq(mul(rho, volume), mul(f(mass, volume), volume), mass)}
         ${eq(mass, mul(rho, volume))}
+        Dela sedan båda leden med ρ.
         ${eq(f(mass, rho), f(mul(rho, volume), rho), volume)}
         ${eq(volume, f(mass, rho))}
-        ${question('Vilken form passar när du har vägt en metallbit och vill beräkna dess volym? Motivera med den sökta storheten.')}`,
-      steps: ['<p>Volymen är sökt. Dela den uppmätta massan med metallens densitet. Med massa i gram och densitet i <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mi mathvariant="normal">g</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math> blir volymen i <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></math>.</p>']
+        Volymen är sökt. Dela den uppmätta massan med metallens densitet. Med massa i gram och densitet i g/cm³ blir volymen i cm³.`]
     },
     {
       title: 'När börjar grafen i origo?',
       label: 'Proportionalitet',
       body: `<p>För samma material gäller <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>=</mo><mi>ρ</mi><mo>·</mo><mi>V</mi></mrow></math>. Med volym på x-axeln och massa på y-axeln motsvarar det <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>=</mo><mi>k</mi><mo>·</mo><mi>x</mi></mrow></math>, där lutningen <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> är densiteten.</p>
         ${question('Potatis kostar <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>12,90</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">kr</mi></mrow><mrow><mi mathvariant="normal">kg</mi></mrow></mfrac></mrow></math> och en taxi tar en startavgift. Vilken av prisgraferna har samma form som massans graf mot volym?')}`,
-      steps: ['<p>Potatisen. Noll kilogram kostar noll kronor. För ett material motsvarar noll volym också noll massa. Taxins startavgift ger ett pris redan vid noll körd sträcka.</p>']
+      steps: ['<p>Potatisen. Noll kilogram kostar noll kronor. För ett material motsvarar noll volym också noll massa. Taxins startavgift ger ett pris redan vid noll körd sträcka.</p><figure class="panel chapter-figure"><svg viewBox="0 0 360 150" style="width:100%;height:auto" role="img" aria-label="Schematisk jämförelse. Potatisens prisgraf börjar i origo; taxins prisgraf börjar ovanför origo."><g stroke="#173b48" fill="none" stroke-width="1.5"><path d="M25 25V118H160M205 25V118H340"/></g><g stroke="#146b7b" stroke-width="3" fill="none"><path d="M25 118L152 36"/><path d="M205 90L332 36"/></g><g fill="#173b48" font-size="12"><text x="25" y="12">Potatis</text><text x="205" y="12">Taxi</text><text x="25" y="23">kr</text><text x="205" y="23">kr</text><text x="12" y="132">0</text><text x="192" y="132">0</text><text x="145" y="134">kg</text><text x="302" y="134">sträcka</text><text x="210" y="84">startavgift</text></g></svg><figcaption>Schematiska grafer. Jämför deras skärning med prisaxeln.</figcaption></figure>']
     },
     {
       title: 'Lutningen visar densiteten',
@@ -146,13 +150,15 @@
         <p>Modellen visar idealvärden. Verkliga mätpunkter kan ligga på båda sidor om den anpassade linjen.</p>`,
       side: graph,
       steps: [`<p>För aluminium ger ytterligare <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>10</mn><mspace width=".24em"/><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></math> ytterligare <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>27</mn><mspace width=".24em"/><mi mathvariant="normal">g</mi></mrow></math>. Kvoten av ändringarna är lutningen.</p>
-        ${eq(rho, f(o('Δ') + mass, o('Δ') + volume), f(q(27, u('g')), q(10, cm3)), q('2,7', gcm3))}
+        ${eq(rho, f(o('Δ') + mass, o('Δ') + volume))}
+        ${eq(rho, f(q(54,u('g')) + o('−') + q(27,u('g')), q(20,cm3)+o('−')+q(10,cm3)))}
+        ${eq(rho, f(q(27, u('g')), q(10, cm3)), q('2,7', gcm3))}
         <p>Aluminiumlinjen är brantare än vattenlinjen. När vi dubblar volymen av samma material dubblas massan och densiteten är densamma.</p>`]
     },
     {
       title: 'Mät densiteten på riktigt',
       label: 'Gruppaktivitet',
-      body: `<p>Hämta metallvikter, linjal och våg. Mät och väg tillsammans. Använd flera vikter av samma material om ni har det.</p>
+      body: `<p>Hämta metallvikter, linjal och våg. Mät och väg tillsammans. Använd flera vikter av samma material om ni har det. Anteckna material, mått, massa, beräknad volym och kvoten. Jämför bara punkter från samma material på en gemensam linje.</p>
         <ol><li>Nollställ vågen och skriv massan i gram.</li>
         <li>Mät viktens mått i centimeter och beräkna volymen för dess form. Upprepa mätningen och jämför era avläsningar.</li>
         <li>Rita en punkt per vikt med volymen på x-axeln och massan på y-axeln. Jämför <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mi>m</mi></mrow><mrow><mi>V</mi></mrow></mfrac></mrow></math> från olika vikter eller uppskatta lutningen på en linje genom origo.</li></ol>
@@ -169,6 +175,8 @@
     const line = model.querySelector('#density-line');
     const point = model.querySelector('#density-point');
     const description = model.querySelector('desc');
+    const comparison=model.querySelector('#density-comparison');
+    let compared=false;
     const result = model.querySelector('output');
     const button = model.querySelector('button');
     const format = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 2 });
@@ -181,13 +189,22 @@
       volumeLabel.innerHTML = inline(q(currentVolume, cm3));
       size.setAttribute('aria-valuetext', currentVolume + ' kubikcentimeter');
       line.toggleAttribute('hidden', !revealed);
+      comparison.toggleAttribute('hidden',!revealed);
+      comparison.replaceChildren();
       point.toggleAttribute('hidden', !revealed);
       button.textContent = revealed ? 'Dölj modellens svar' : 'Pröva i modellen';
       if (revealed) {
         line.setAttribute('y2', graphY(50 * density));
         point.setAttribute('cx', graphX(currentVolume));
         point.setAttribute('cy', graphY(currentMass));
+        const ref=10, refMass=ref*density;
+        const x1=graphX(ref),y1=graphY(refMass),x2=graphX(currentVolume),y2=graphY(currentMass);
+        const other=2.7;
+        if(material.value==='water') comparison.innerHTML=`<path d="M56 232L403 ${graphY(50*other)}" stroke="#ad531c" stroke-dasharray="6 4" fill="none"/><text x="225" y="${graphY(90)}" font-size="12">Aluminium</text>`;
+        if(currentVolume!==ref)comparison.innerHTML+=`<path d="M${x1} ${y1}H${x2}V${y2}" data-triangle="true" stroke="#b65c19" stroke-width="2" fill="none" stroke-dasharray="4 3"/><path d="M${x1} ${y1}H${x2}" data-delta-v="true" stroke="transparent" stroke-width="8" fill="none"/><path d="M${x2} ${y1}V${y2}" data-delta-m="true" stroke="transparent" stroke-width="8" fill="none"/><circle data-reference-point="true" cx="${x1}" cy="${y1}" r="5" fill="#146b7b"/>`;
         result.innerHTML = `${label}: ${inline(q(currentVolume, cm3))} ger ${inline(q(format.format(currentMass), u('g')))}. Lutning ${inline(q(format.format(density), gcm3))}.`;
+        if(currentVolume!==ref)result.append(document.createTextNode(' Jämför ändringarna från 10 cm³: ΔV = '+format.format(currentVolume-ref)+' cm³, Δm = '+format.format(currentMass-refMass)+' g.'));else result.append(document.createTextNode(' Välj en annan volym för att jämföra två punkter.'));
+        if(material.value==='aluminum')compared=true;
         description.textContent = `En rät linje genom origo. ${label}: ${currentVolume} kubikcentimeter ger ${format.format(currentMass)} gram. Lutning ${format.format(density)} gram per kubikcentimeter.`;
       } else {
         result.textContent = '';
@@ -199,7 +216,7 @@
     size.addEventListener('input', update);
     material.addEventListener('change', () => { revealed = false; update(); });
     model.closest('.slide').addEventListener('lesson:reset', () => {
-      material.value = 'aluminum';
+      material.value = 'aluminum'; compared=false;
       size.value = '10';
       revealed = false;
       update();
@@ -207,11 +224,14 @@
     update();
   }
 
+  const notes = ["Kontrollera om eleven utgår från lika volym.", "Lyssna efter om eleven byter enhet åt rätt håll.", "Låt eleven först återkalla siffror och prefix själv.", "Återvänd till startfrågan. Vid störst massa vinner, jämför lika volymer.", "Knyt tillbaka till SI-kubens lager. Kontrollera massa och volym separat.", "Låt eleven välja operation före visning. Kontrollera enheten.", "Fråga vad noll innebär i respektive graf.", "Låt eleven visa båda ändringarna och deras enheter.", "Om vikterna är olika material, använd separata mätserier eller kvoter.", "Följ upp med begrepp eller enhetsbyte efter elevens försök.", "Samla individuellt svar, använd fel för att välja återblick."];
+  activity.forEach((page,i)=>{page.teacher=[page.teacher,notes[i+1]].filter(Boolean).join(" ")});
   publish({
     title: 'Densitet',
     goals,
     start: {
       title: 'Samma storlek, olika massa',
+      teacher: notes[0],
       body: '<p>Tänk dig två klossar som är lika stora, en av trä och en av metall. Tänk enskilt och skriv vad en våg skulle visa och varför.</p>',
       side: "<figure id=\"density-equal-cubes\" class=\"panel chapter-figure\" style=\"margin:0;padding:12px\"><svg viewBox=\"0 0 400 175\" role=\"img\" aria-label=\"Två lika stora klossar, en av trä och en av metall\" style=\"display:block;width:100%;height:auto\"><g font-family=\"system-ui,sans-serif\" font-size=\"16\" fill=\"#173b48\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"#146b7b\" stroke-width=\"2.5\"><path d=\"M52 56h76v76h-76z\" fill=\"#d8b188\"/><path d=\"M52 56l24 -18h76l-24 18z\" fill=\"#eef5f7\"/><path d=\"M128 56l24 -18v76l-24 18z\" fill=\"#a9c5cc\"/></g><g stroke=\"#146b7b\" stroke-width=\"2.5\"><path d=\"M244 56h76v76h-76z\" fill=\"#acbcc5\"/><path d=\"M244 56l24 -18h76l-24 18z\" fill=\"#eef5f7\"/><path d=\"M320 56l24 -18v76l-24 18z\" fill=\"#a9c5cc\"/></g><text x=\"90\" y=\"156\" text-anchor=\"middle\">Trä</text><text x=\"282\" y=\"156\" text-anchor=\"middle\">Metall</text><path d=\"M52 142h76 M244 142h76\" stroke=\"#173b48\" stroke-width=\"1.5\"/></g></svg><figcaption style=\"margin-top:8px\">Samma volym – vad visar vågen?</figcaption></figure>",
       steps: ['<p>Klossarna har samma volym. Klossen med större massa har större densitet. Vilken kloss det är beror på vilka material vi valt.</p>']
@@ -219,7 +239,7 @@
     activity,
     book: {
       exercisePages: 's. 28',
-      body: '<p>Läs s. 26–28. Gör <strong>alla uppgifter 214–223</strong> på s. 28. Börja med 214–219 och fortsätt med 220–223. Gör klart resten hemma.</p><p>Inför nästa lektion kan du se <a href="https://youtu.be/hGL4-QOJRc8">Mätnoggrannhet och värdesiffror</a>.</p>',
+      body: '<p>Läs s. 26–28. Gör <strong>alla uppgifter 214–223</strong> på s. 28. Börja med 214–219 och fortsätt med 220–223. Gör klart resten hemma.</p><p>Läs särskilt de gröna rutorna noggrant. Inför nästa lektion kan du se <a href="https://youtu.be/hGL4-QOJRc8">Mätnoggrannhet och värdesiffror</a>.</p>',
       summary: ['Densitet är massa delad med volym.', '<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">g</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>1</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">kg</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">dm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>1 000</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">kg</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math>.', 'Massan är densiteten gånger volymen. I ett diagram med massa mot volym är lutningen densiteten.']
     },
     connect

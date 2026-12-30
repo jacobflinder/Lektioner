@@ -128,7 +128,7 @@
         title: 'Hur långt hinner ljuset?',
         label: 'Räkna med SI-enheter',
         body: `<div class="question">Hur långt hinner ljuset på <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,10</mn><mspace width=".24em"/><mi mathvariant="normal">ms</mi></mrow></math> om hastigheten är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>300</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">Mm</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math>?</div>
-          <p>Räkna på papper. Byt ut milli och mega mot tiopotenser, skriv sambandet för sträckan och jämför sedan mellanleden i par.</p>
+          <p>Räkna på papper. Peka först ut sökt avstånd i figuren. Byt ut milli och mega mot tiopotenser, skriv sambandet för sträckan och jämför sedan mellanleden i par.</p>
           ${eq(variable('s'), product(variable('v'), variable('t')))}`,
         side: `<figure class="panel light-route">
           <svg viewBox="0 0 400 180" role="img" aria-label="Ljuspuls från en sändare mot en mottagare" style="display:block;width:100%;height:auto"><g font-family="system-ui,sans-serif" font-size="16" fill="#173b48" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="44" width="76" height="52" rx="8" fill="#dceff4" stroke="#146b7b" stroke-width="2"/><circle cx="94" cy="70" r="8" fill="#fff" stroke="#173b48" stroke-width="2"/><rect x="306" y="44" width="76" height="52" rx="8" fill="#dceff4" stroke="#146b7b" stroke-width="2"/><circle cx="306" cy="70" r="8" fill="#fff" stroke="#173b48" stroke-width="2"/><path d="M103 70H294" stroke="#a04715" stroke-width="4" stroke-dasharray="8 5"/><path d="M280 62l14 8-14 8" fill="none" stroke="#a04715" stroke-width="3"/><text x="55" y="120" text-anchor="middle">Sändare</text><text x="345" y="120" text-anchor="middle">Mottagare</text><path d="M102 143H298 M102 137v12 M298 137v12" stroke="#173b48" stroke-width="2"/><foreignObject x="145" y="149" width="110" height="30"><div xmlns="http://www.w3.org/1999/xhtml" style="font:16px system-ui;color:#173b48;text-align:center;line-height:1.15"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>=</mo><mo>?</mo></mrow></math></div></foreignObject></g></svg><figcaption style="margin-top:8px">Schematisk ljuspuls. Avståndet är det du ska beräkna.</figcaption>
@@ -145,7 +145,7 @@
             ${math(op('=') + product(number(30), exponentDifference) + space + unit('m'))}
             ${math(op('=') + product(number(30), ten(3)) + space + unit('m'))}
             ${math(op('=') + metres('30 000') + op('=') + measure(30, unit('km')))}
-          </div><p>Sekunderna förkortas bort i hastighet gånger tid. Ljuset hinner <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>30</mn><mspace width=".24em"/><mi mathvariant="normal">km</mi></mrow></math>.</p>`
+          </div><p>Enhetskontroll: ${smallMath(product(speedUnit,unit('s'))+op('=')+unit('m'))}. Sekunderna förkortas bort i hastighet gånger tid. Ljuset hinner <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>30</mn><mspace width=".24em"/><mi mathvariant="normal">km</mi></mrow></math>.</p>`
         ]
       },
       {
@@ -194,7 +194,7 @@
       {
         title: 'Grundpotensform och prefix',
         label: 'Samma värde på olika sätt',
-        body: `<p>På grundpotensform skriver vi ett positivt mätetal som ett tal från 1 upp till 10, multiplicerat med en tiopotens. Behåll enheten i varje led.</p>
+        body: `<p>På grundpotensform skriver vi ett positivt mätetal som ett tal som är minst 1 och mindre än 10, multiplicerat med en tiopotens. Behåll enheten i varje led.</p>
           <div class="question">Skriv <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,0052</mn><mspace width=".24em"/><mi mathvariant="normal">g</mi></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1 500</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math> på grundpotensform. Skriv sedan båda mätvärdena med ett passande prefix.</div>
           <p>Flytta decimaltecknet så att det står efter den första siffran som är skild från noll. Bestäm sedan hur tiopotensen ska kompensera för flytten.</p>`,
         steps: [
@@ -224,7 +224,7 @@
         title: 'Arbeta i boken',
         label: 'Fysikens grunder',
         body: `<p>Läs s. 18–23. Gör <strong>alla uppgifter 201–207</strong> på s. 23. Börja med 201–202 om enhetsomvandlingar och gå sedan vidare till 203–207. Gör klart resten hemma till tisdag.</p>
-          <p>Inför nästa lektion kan du se <a href="https://youtu.be/7h5fS8NQA8Y">genomgången om densitet</a>.</p>
+          <p>Läs särskilt de gröna rutorna i boken noggrant och försök förklara sambanden. Inför nästa lektion kan du se <a href="https://youtu.be/7h5fS8NQA8Y">genomgången om densitet</a>.</p>
           <details class="reference" id="work-summary"><summary>Visa eller dölj sammanfattningen</summary><ul>
             <li>Ett mätvärde behöver både mätetal och enhet.</li>
             <li>Byt prefixet mot dess tiopotens och låt enheten följa med i beräkningen.</li>
@@ -256,6 +256,8 @@
     ]
   };
 
+  const notes = ["Lyssna efter skillnaden mellan negativ exponent och negativt tal. Låt eleven skriva en tusendel själv.", "Låt eleverna välja rätt rad för tid och längd. Kontrollera skillnaden mellan symbolen s och enheten s.", "Be om motivering före svar. Vid m/s som millisekund, be eleven leta efter bråkstrecket.", "Kontrollera att eleverna skrivit bägge prefixfaktorerna och enheterna. Låt dem motivera varför sekunderna förkortas.", "Be om båda skälen, storlek och fart.", "Jämför lika mätvärde med olika precision. Låt eleven ringa in räknade siffror.", "Låt eleven motivera kompensationen med en tiopotens före andra exemplet.", "Låt eleverna räkna längd, rader och lager innan svar.", "Samla individuellt svar, jämför i par och samla individuellt på nytt.", "Följ upp vilka enhetsbyten eleverna fastnar på.", "Samla individuella svar före återkoppling och återvänd till bild 2, 6, 7 eller 4 vid behov."];
+  data.pages.forEach((page,i)=>{page.teacher=[page.teacher,notes[i]].filter(Boolean).join(" ")});
   document.querySelector('#lesson-data').textContent = JSON.stringify(data);
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -263,13 +265,31 @@
     const buttons = Array.from(model.querySelectorAll('[data-shape]'));
     const output = model.querySelector('output');
     const check = model.querySelector('[data-check-dimension]');
+    const layers=document.createElement('details'); layers.hidden=true; layers.id='dimension-layers';
+    layers.innerHTML='<summary>Undersök kubens lager</summary><label>Visa lager i kuben <input type="range" min="1" max="10" value="1" aria-label="Antal synliga lager"></label><svg viewBox="0 -22 230 150" role="img" aria-label="Stapling av rutnät med hundra kuber per lager"></svg><p aria-live="polite"></p>';
+    model.insertBefore(layers,check);
+    const layerSlider=layers.querySelector('input');
+    function drawLayers(){
+      const count=Number(layerSlider.value);
+      let html='';
+      for(let z=0;z<count;z++){
+        const y=95-z*8,x=20;
+        html+=`<g transform="translate(${x} ${y})"><path d="M0 0H120V8H0Z M120 0l40 -40v8l-40 40Z" fill="#a8d1d4" stroke="#146b7b"/><path d="M0 0H120L160 -40H40Z" fill="#def0ed" stroke="#146b7b"/>`;
+        for(let i=1;i<10;i++)html+=`<path d="M${i*12} 8V0l40 -40M${i*4} ${-i*4}h120v8" stroke="#146b7b" stroke-width=".65"/>`;
+        html+='</g>';
+      }
+      layers.querySelector('svg').innerHTML=html;
+      layers.querySelector('p').textContent=count+' lager. Varje lager har 10 rader med 10 småkuber. Hur många ryms i hela kuben?';
+    }
+    layerSlider.addEventListener('input',drawLayers);
     let shape = 'length';
 
     function choose(nextShape) {
       shape = nextShape;
+      layers.hidden=shape!=='volume'; layers.open=false; layerSlider.value='1'; drawLayers();
       const [, title, path, given] = modelShapes[shape];
       model.querySelector('svg title').textContent = title;
-      model.querySelector('svg path').setAttribute('d', path);
+      model.querySelector('figure svg path').setAttribute('d', path);
       model.querySelector('[data-given]').innerHTML = dimensionMath[shape][0];
       model.querySelector('svg foreignObject div').innerHTML = dimensionMath[shape][0];
       const lines = [];
@@ -286,7 +306,7 @@
     }
 
     buttons.forEach(button => button.addEventListener('click', () => choose(button.dataset.shape)));
-    check.addEventListener('click', () => { output.innerHTML = dimensionMath[shape][1]; });
+    check.addEventListener('click', () => { output.innerHTML = dimensionMath[shape][1]; if(shape==="volume"){layerSlider.value="10";drawLayers()} });
     model.closest('.slide').addEventListener('lesson:reset', () => choose('length'));
     choose('length');
 

@@ -43,8 +43,8 @@ async function shot(page,viewport,name) {
         await shot(page,viewport,'fysikens-modeller');
         await go(page,8);
         const dimension=page.locator('#dimension-model');
-        if(viewport.width===1920) assert((await dimension.locator('svg').boundingBox()).width>=400,'Dimensionsmodellen ska vara tydlig i projektorvyn');
-        if(viewport.width===1280) assert((await dimension.locator('svg').boundingBox()).width>=350,'Dimensionsmodellen ska vara tydlig på dator');
+        if(viewport.width===1920) assert((await dimension.locator('figure svg').boundingBox()).width>=400,'Dimensionsmodellen ska vara tydlig i projektorvyn');
+        if(viewport.width===1280) assert((await dimension.locator('figure svg').boundingBox()).width>=350,'Dimensionsmodellen ska vara tydlig på dator');
         for(const [shape,label,count,answer] of [['length','1dm',9,'1dm=10cm'],['area','1dm2',18,'1dm2=10cm·10cm=100cm2'],['volume','1dm3',54,'1dm3=10cm·10cm·10cm=1000cm3']]){
           await dimension.locator('[data-shape="'+shape+'"]').click();
           assert.equal((await dimension.locator('svg foreignObject math').textContent()).replace(/\s/g,''),label);
