@@ -95,13 +95,31 @@ activities[bookIndex]=['Välj bild efter vilket begrepp du behöver.','Repetera 
 const $=s=>document.querySelector(s), getIndex=()=>Number($('#jump').value);
 const host=document.createElement('aside');host.id='fy1-kursstart-jafla';host.dataset.focusExclude='';
 host.style.cssText='max-width:45rem;margin:12px auto;padding:10px;border:1px solid #aac2c6;border-radius:12px;background:#f4faf9;color:#173b48';
-const launch=document.createElement('button');launch.textContent='Öppna Jafla'; launch.type='button';launch.setAttribute('aria-expanded','false');const panel=document.createElement('div');panel.hidden=true;host.append(launch,panel);$('#stage').before(host);
+const launch=document.createElement('button');launch.textContent='Öppna Jafla – visuell handledning'; launch.type='button';launch.setAttribute('aria-expanded','false');const panel=document.createElement('div');panel.hidden=true;host.append(launch,panel);$('#stage').before(host);
 const avatar=document.createElement('img');avatar.width=84;avatar.height=84;avatar.alt='Jafla';avatar.style.cssText='object-fit:contain;display:block';panel.append(avatar);
 const face=n=>{avatar.src='../../../jafla/avatar/pose-'+n+'.jpg'};face(4);
 const nav=document.createElement('nav');nav.setAttribute('aria-label','Välj hjälp');nav.style.cssText='display:flex;flex-wrap:wrap;gap:6px';panel.append(nav);
 const output=document.createElement('div');output.setAttribute('aria-live','polite');panel.append(output);let mark=null;
-const pointer=document.createElement('span');pointer.textContent='☞';pointer.setAttribute('aria-hidden','true');pointer.style.cssText='position:fixed;pointer-events:none;z-index:20;color:#086c7b;font-size:30px;line-height:1;display:none';document.body.append(pointer);
-function positionPointer(){if(!mark||!mark.isConnected||panel.hidden||host.hidden){pointer.style.display='none';return}const r=mark.getBoundingClientRect();const room=r.left>=34&&r.top>=0&&r.top<innerHeight-30;pointer.style.display=room?'block':'none';if(room){pointer.style.left=(r.left-34)+'px';pointer.style.top=Math.max(0,r.top)+'px'}}
+const pointer=document.createElement('span');pointer.innerHTML=`<svg style="width:64px;height:58px" aria-hidden="true" viewBox="0 0 84 76">
+      <path d="M3 76Q3 49 24 48H43Q59 48 62 76" fill="#22222b"/>
+      <path d="M19 50L30 76M46 50L36 76" stroke="#f8ce54" stroke-width="4"/>
+      <path d="M19 50L30 76M46 50L36 76" stroke="#2658a0" stroke-width="2"/>
+      <g class="jv-head">
+        <path d="M13 25C10 -2 52 -6 52 24Q59 24 52 34Q50 53 34 53Q17 53 14 35Q6 24 13 25" stroke="#743f30" stroke-width="1.5" fill="#f3b07f"/>
+        <path d="M15 31Q20 41 24 36Q35 31 44 36Q48 39 51 31Q50 53 34 53Q16 53 15 31" fill="#624035"/>
+        <path d="M18 19Q23 15 29 18M37 18Q44 14 49 17" stroke="#633728" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M15 22H31Q32 33 23 32Q15 32 15 22M36 22H52Q52 32 44 32Q36 32 36 22" fill="#fff5e3" stroke="#201e23" stroke-width="2.5"/>
+        <path d="M31 24Q34 22 36 24M34 27L36 31L32 32" stroke="#422b22" fill="none" stroke-width="1.8"/>
+        <g class="jv-eyes" fill="#33221f"><circle cx="24" cy="27" r="3"/><circle cx="44" cy="27" r="3"/></g>
+        <path class="jv-smile" d="M25 38Q34 42 44 37Q35 53 25 38" fill="white" stroke="#f3b07f" stroke-width="1.6"/>
+      </g>
+      <g class="jv-arm" stroke="#803e25" stroke-width="1.4" fill="#f3b07f">
+        <path d="M49 60Q59 76 72 61L78 25L67 24L61 49L56 51Z"/>
+        <path d="M67 28Q63 23 63 17Q64 14 68 18V5Q70 0 73 5V15Q81 14 81 20L78 28Z"/>
+        <path d="M46 51L54 46Q61 45 64 54L55 66Q46 65 46 51" fill="#24232a" stroke="#24232a"/>
+      </g>
+    </svg>`;pointer.setAttribute('aria-hidden','true');pointer.style.cssText='position:fixed;pointer-events:none;z-index:20;color:#086c7b;font-size:30px;line-height:1;display:none';document.body.append(pointer);
+function positionPointer(){if(!mark||!mark.isConnected||panel.hidden||host.hidden){pointer.style.display='none';return}const r=mark.getBoundingClientRect();const room=r.left>=68&&r.top>=0&&r.top<innerHeight-58;pointer.style.display=room?'block':'none';if(room){pointer.style.left=(r.left-67)+'px';pointer.style.top=Math.max(0,r.top)+'px'}}
 addEventListener('resize',positionPointer);addEventListener('scroll',positionPointer,true);
 const clear=()=>{if(mark){mark.style.outline=mark.dataset.jaflaOutline||'';delete mark.dataset.jaflaOutline;mark=null}output.replaceChildren();pointer.style.display='none'};
 const active=()=>document.querySelector('.slide.active');
@@ -130,7 +148,7 @@ function figureFor(c){
  fig.append(svg);return fig;
 }
 let last=-1;
-const guide=JaflaLocalGuide.mount({host:panel,kind:si?'si':'density',rows,concepts,figureFor,getIndex,request:i=>{Fy1Lesson.show(i);last=i;clear();guide.context(i);host.hidden=false;panel.hidden=false;launch.textContent='Stäng Jafla';launch.setAttribute('aria-expanded','true')},display,openLesson:()=>active()?.scrollIntoView(),face,ready:()=>!!guides[getIndex()]});
+const guide=JaflaLocalGuide.mount({host:panel,kind:si?'si':'density',rows,concepts,figureFor,getIndex,request:i=>{Fy1Lesson.show(i);last=i;clear();guide.context(i);host.hidden=false;panel.hidden=false;launch.textContent='Stäng Jafla – visuell handledning';launch.setAttribute('aria-expanded','true')},display,openLesson:()=>active()?.scrollIntoView(),face,ready:()=>!!guides[getIndex()]});
 function btn(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;nav.append(b);return b}
 for(const [label,k,n] of [['Jag fattar inte',0,3],['Jag fattar fortfarande inte',2,5],['Kan du sammanfatta?',0,4],['Visa ett enklare exempel',1,3],['Visa ett ännu enklare exempel',2,3],['Vad behöver jag kunna?',3,4]])btn(label,()=>{clear();face(n);output.textContent=activities[getIndex()]?.[k]||''});
 btn('Förklara varför',()=>display(getIndex(),'why'));
@@ -155,15 +173,25 @@ btn('Visa mig steg för steg med en figur',()=>{
  ['#density-result','Vad är kvoten mellan ändringarna?','Dela massaändringen med volymändringen. Enheten blir g/cm³.']
  ]:[[null,g[0],g[1]]];
  let k=0,answer=false;
+ function demonstrate(){
+  if(si&&i===7){const b=active()?.querySelector(sequence[k][0]);b?.click();if(k===2){const slider=active()?.querySelector('#dimension-layers input');if(slider){slider.value='10';slider.dispatchEvent(new Event('input',{bubbles:true}))}}}
+  if(!si&&i===7){
+   const model=active()?.querySelector('#density-model');if(!model)return;
+   if(k===0){const input=model.querySelector('input');input.value='10';input.dispatchEvent(new Event('input',{bubbles:true}));if(model.querySelector('#density-point').hasAttribute('hidden'))model.querySelector('#density-reveal').click();}
+   if(k===1){const input=model.querySelector('input');input.value='20';input.dispatchEvent(new Event('input',{bubbles:true}));if(model.querySelector('#density-point').hasAttribute('hidden'))model.querySelector('#density-reveal').click();}
+  }
+ }
+
  function render(){point(sequence[k][0]);output.replaceChildren();let t=document.createElement('p');t.textContent=sequence[k][answer?2:1];output.append(t);face(answer?4:5);
  const next=document.createElement('button');next.textContent=answer?(k===sequence.length-1?'Pröva själv':'Nästa steg'):'Visa varför';
- next.onclick=()=>{if(!answer){answer=true;render()}else if(++k<sequence.length){answer=false;render()}else{clear();face(6);output.textContent=g[2]}};output.append(next);
+ next.onclick=()=>{if(!answer){answer=true;demonstrate();render()}else if(++k<sequence.length){answer=false;render()}else{clear();face(6);output.textContent=g[2]}};output.append(next);
  const back=document.createElement('button');back.textContent='Tillbaka';back.disabled=k===0;back.onclick=()=>{k--;answer=false;render()};output.append(back);
  const again=document.createElement('button');again.textContent='Visa igen';again.onclick=()=>{k=0;answer=false;render()};output.append(again)}
  render();
 });
 btn('Hoppa över / stäng stöd',clear);
-launch.onclick=()=>{panel.hidden=!panel.hidden;launch.textContent=panel.hidden?'Öppna Jafla':'Stäng Jafla';launch.setAttribute('aria-expanded',String(!panel.hidden));if(panel.hidden)clear();else face(4)};
+document.addEventListener('click',e=>{if(e.target.closest('button[data-jafla-source-help]')&&!panel.hidden){panel.hidden=true;launch.textContent='Öppna Jafla – visuell handledning';launch.setAttribute('aria-expanded','false');clear()}},true);
+launch.onclick=()=>{const other=document.querySelector('[data-jafla-source-dialog]:not([hidden])');if(other)document.querySelector('button[data-jafla-source-help]')?.click();panel.hidden=!panel.hidden;launch.textContent=panel.hidden?'Öppna Jafla – visuell handledning':'Stäng Jafla – visuell handledning';launch.setAttribute('aria-expanded',String(!panel.hidden));if(panel.hidden)clear();else face(4)};
 const input=panel.querySelector('#jafla-free-question');
 const ask=panel.querySelector('.jafla-query-controls button');
 function disambiguate(e){if(!si||!['m','M','ms','m/s','Mm/s'].includes(input.value.trim()))return;
@@ -171,7 +199,7 @@ function disambiguate(e){if(!si||!['m','M','ms','m/s','Mm/s'].includes(input.val
  clear();face(4);output.textContent=value==='m'?'m kan vara meter eller prefixet milli. Se vilken enhet det står intill.':value==='M'?'Stora M är mega, faktorn 10⁶.':value==='ms'?'ms är millisekund, 10⁻³ s.':value==='m/s'?'m/s är meter per sekund.':'Mm/s betyder megameter per sekund, 10⁶ m/s.';
 }
 input.addEventListener('input',()=>face(1));ask.addEventListener('click',disambiguate,true);input.addEventListener('keydown',e=>{if(e.key==='Enter')disambiguate(e)},true);
-function sync(){let i=getIndex();if(i===last)return;last=i;clear();guide.context(i);host.hidden=!guides[i];panel.hidden=true;launch.textContent='Öppna Jafla';launch.setAttribute('aria-expanded','false');}
+function sync(){let i=getIndex();if(i===last)return;last=i;clear();guide.context(i);host.hidden=!guides[i];panel.hidden=true;launch.textContent='Öppna Jafla – visuell handledning';launch.setAttribute('aria-expanded','false');}
 new MutationObserver(sync).observe($('#stage'),{subtree:true,attributes:true,attributeFilter:['aria-hidden']});
-document.querySelectorAll('.slide').forEach(el=>el.addEventListener('lesson:reset',()=>{clear();panel.hidden=true;launch.textContent='Öppna Jafla';launch.setAttribute('aria-expanded','false');input.value='';input.dispatchEvent(new Event('input'))}));sync();
+document.querySelectorAll('.slide').forEach(el=>el.addEventListener('lesson:reset',()=>{clear();panel.hidden=true;launch.textContent='Öppna Jafla – visuell handledning';launch.setAttribute('aria-expanded','false');input.value='';input.dispatchEvent(new Event('input'))}));sync();
 })();
