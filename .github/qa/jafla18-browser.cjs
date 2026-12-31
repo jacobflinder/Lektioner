@@ -13,11 +13,11 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
   await ctx.close();ctx=await engine.launchPersistentContext(dir,{viewport:{width:1280,height:800},reducedMotion:'reduce'});page=await ctx.newPage();
   await page.goto(base+'fy1/kapitel-2/densitet/');await page.locator('#repeatmode').click();await page.locator('#jump').selectOption('3');await page.locator('#jf-start-guide').click();host=page.locator('#fy1-kursstart-jafla');await host.getByRole('button',{name:'Öva själv'}).click();
   const input=host.getByRole('textbox',{name:'Beräkning'});await input.fill('2/3');await host.getByLabel('Svarets enhet').selectOption('g');await host.getByRole('button',{name:'Kontrollera mitt svar'}).click();
-  await host.getByRole('button',{name:'Visa återblick'}).waitFor();await host.getByRole('button',{name:'Visa återblick'}).click();assert.match(await host.innerText(),/densitet/i);await page.screenshot({path:'/tmp/j17-evidence/j18-densitet.png',fullPage:true});
+  await host.getByRole('button',{name:'Visa återblick'}).waitFor();await host.getByRole('button',{name:'Visa återblick'}).click();assert.match(await host.innerText(),/Hur stor del av en liter är 1 cm³/);assert.match(await host.innerText(),/1 dm = 10 cm/);await page.screenshot({path:'/tmp/j17-evidence/j18-densitet.png',fullPage:true});
   await page.locator('#classmode').click();assert(await host.locator('[data-j18-settings]').isHidden());assert.equal(await host.locator('[data-j18-recall]').count(),0);
   await page.locator('#repeatmode').click();const other=await ctx.newPage();await other.goto(base+'fy1/kapitel-2/si-systemet/');await other.evaluate(k=>localStorage.setItem(k,JSON.stringify({v:1,enabled:false,items:[]})),key);await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k))?.enabled===false,key);
   await page.goto(base+'mato1c/kapitel-4/exakta-trigonometriska-varden/?larare=1');await page.locator('#jump').selectOption('7');
-  await page.locator('#jafla-launch').click();await page.locator('#jafla-drawer [data-j18-settings] summary').click();
+  await page.locator('#jafla-launch').click();await page.locator('#jafla-drawer [data-j18-settings] summary').click();await page.getByRole('button',{name:'Slå på lokalt minne'}).click();
   await page.locator('.slide.active [data-reveal="rationalize-two"]').click();await page.locator('.slide.active .j17-local-link').last().click();
   let frame=page.frameLocator('#jafla-drawer iframe');await frame.locator('#j17-local').getByRole('button',{name:'Nästa steg'}).click();
   await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).items.some(x=>x.code==='radical'),key);

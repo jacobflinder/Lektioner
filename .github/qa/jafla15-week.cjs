@@ -2,6 +2,15 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const source=fs.readFileSync('jafla/pedagogik/jafla15-runtime.js','utf8');
 const E=vm.runInNewContext(source+'\ncreateJafla15()');
+async function verifyPrompt(frame,q){
+ const explain=frame.locator('#explain'),text=await explain.textContent();
+ const fraction=/^Skriv (\d+)\/√([23]) exakt med heltal i nämnaren[.]$/.exec(q.prompt);
+ if(!fraction){assert.ok(text.includes(q.prompt),q.prompt+' / '+text);return}
+ assert.equal(await explain.locator('math mfrac msqrt').count(),1);
+ assert.equal(await explain.locator('math mfrac > :first-child').textContent(),fraction[1]);
+ assert.equal(await explain.locator('math msqrt').textContent(),fraction[2]);
+ assert.match(text,/exakt med heltal i nämnaren[.]/);
+}
 const lessons=[
  ['fy1/kapitel-9/karnreaktioner','nuclear','jafla-panel.html'],
  ['mato1c/kapitel-4/ratvinkliga-trianglar','triangle','jafla-panel.html'],
@@ -460,7 +469,7 @@ async function verifySharedFocus(page,frame,kind,width){
    await page.locator('#jump').selectOption(String(i));
    await frame.locator('#context').filter({hasText:'Bild '+(i+1)+' av '}).waitFor();
    await frame.getByRole('button',{name:'Träna med eget svar',exact:true}).click();
-   assert.ok((await frame.locator('#explain').textContent()).includes(q.prompt));
+   await verifyPrompt(frame,q);
    const input=frame.locator('#choices > form input');
    const preview=frame.locator('.j15-preview');
    const formatHelp=frame.locator('.j15-input-help');
@@ -587,7 +596,7 @@ async function verifySharedFocus(page,frame,kind,width){
   await page.locator('#jump').selectOption(String(i));
   await nf.locator('#jafla-context').filter({hasText:'Bild '+(i+1)+' av '}).waitFor();
   await nf.getByRole('button',{name:'Träna med eget svar',exact:true}).click();
-  assert.ok((await nf.locator('#explain').textContent()).includes(q.prompt));
+  await verifyPrompt(nf,q);
   const input=nf.locator('.j15-form input'),feedback=nf.locator('#choices .feedback');
   // Wait for the input preview and its asynchronously resized iframe before a
   // single real pointer click; do not retry an activation that is lost.
