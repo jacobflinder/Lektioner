@@ -4,6 +4,10 @@
 
 Börja med [lektionsmallen](granskning/lektionsstandard-1.7.md), [hela Jaflapaketet](jafla/pedagogik/JAFLA-1.7.md), [protokollet](granskning/jafla-1.7-protokoll.md) och [Astras arbetsorder till Sol](granskning/jafla-1.7-sol.md). Gäller utveckling av SI-systemet, Densitet och Exakta trigonometriska värden. Bevara samtliga tidigare krav och kontroller. Ingen generell övergång före Lunas granskning, Jacobs prövning och uttryckliga godkännande. Äldre referenspaket och övriga kurser behåller sina regler.
 
+## Jafla 1.8 · piloter och lokalt minne
+
+För SI-systemet, Densitet och Exakta trigonometriska värden gäller även [Jafla 1.8](jafla/pedagogik/JAFLA-1.8.md). Lärarens senare beslut innebär att lokalt minne är på i individuellt läge, med insyn, radering och avstängning. Klassrumsläget använder inget personligt minne. Delad profil delar minne. Övriga krav och publiceringsgrindar kvarstår. Ingen generell utrullning följer av pilotpublicering.
+
 ## Jafla 1.5 – referenspaket och kravbas (2026-12-16)
 
 För utveckling och granskning av de sju referenslektionerna: läs [Jafla 1.5 – kravspecifikation](jafla/pedagogik/JAFLA-1.5-KRAVSPECIFIKATION.md) och [granskningsprotokollet](granskning/jafla-v2027-02-utkast.md). J15-01–J15-24 kompletterar K01–K26. Enligt lärarens senare beslut utvecklas, granskas och rättas de sju sammanhållet före ny publicering. Detta undantag gäller referenspaketet, inte övrig lektionsproduktion. Kravbasen är ännu inte slutgodkänd som generell standard; fastställande sker efter granskning, elevprövning och lärarbeslut. Ingen publicering eller ny attest enbart på grund av denna dokumentation.

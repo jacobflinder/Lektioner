@@ -732,3 +732,7 @@ Riktat webbläsarprov: samma bild valdes i två lägen utan återställning. Nä
 
 ### J17-LUNA-17 · 2026-12-31 · P2 · PR 652
 WebKit 390, Densitet bild 2: den sammanhängande omvandlingen från meter per minut till meter per timme överskred bildytan i tre tillstånd i körning 52983438184. Delade likheten i två fullständiga likheter med samma faktorer och enheter. Fyra källkort och lektionsbindningen omgranskade och uppdaterade. Lokala matematik- och publiceringsprov passerar. Omprov i WebKit återstår.
+
+### J18-LUNA-01 · 2026-12-31 · P2 · Åtgärdad
+- Ma3c Exakta trigonometriska värden, bild 4. Den statiska SVG-triangeln i index.html hade höjd 255 och bas 361 i stället för en liksidig proportion. Den dynamiska konstruktionen använde korrekta proportioner. Reservbilden har nu bas 290 och höjd 251,147, med flyttade etiketter. Kontrollera statisk och dynamisk geometri i browserprovet.
+- De fyra källkorten och deras källkarta är återbundna efter granskning av att endast SVG-geometrin ändrades. Vid första CI-omprovet upptäcktes den saknade kortbindningen. Lokala katalog- och publiceringsprov passerar efter rättelsen. Slutlig webbläsar- och publiceringskontroll återstår.
