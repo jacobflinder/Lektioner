@@ -4,11 +4,11 @@ function createJafla18Memory({individual,storage=()=>localStorage,now=()=>Date.n
  const topics={volume:{label:'Volymenheter – kant, lager och kub',max:2},radical:{label:'Förlänga bråk med en rot',max:7},prefix:{label:'Prefix och enheter',max:4},precision:{label:'Värdesiffror',max:3},density:{label:'Densitet och formelomskrivning',max:5},slope:{label:'Densitet och lutning',max:4}};
  const valid=(code,step)=>Object.hasOwn(topics,code)&&Number.isInteger(step)&&step>=0&&step<=topics[code].max;
  let session=new Map(),ignored=new Set(),shownHere=new Set();
- const read=()=>{if(!individual()||!persistentAllowed())return null;try{const raw=JSON.parse(storage().getItem(key)||'null');if(raw?.v!==1||raw.enabled!==true||!Array.isArray(raw.items))return null;
+ const read=()=>{if(!individual()||!persistentAllowed())return null;try{const stored=storage().getItem(key);if(stored===null)return {v:1,enabled:true,items:[]};const raw=JSON.parse(stored);if(raw?.v!==1||raw.enabled!==true||!Array.isArray(raw.items))return null;
  const items=raw.items.filter(x=>x&&valid(x.code,x.step)&&Number.isInteger(x.day)&&x.day<=day()&&day()-x.day<ttl).map(({code,step,day})=>({code,step,day}));const clean={v:1,enabled:true,items:[...new Map(items.map(x=>[x.code,x])).values()]};if(JSON.stringify(raw)!==JSON.stringify(clean))write(clean);return clean}catch{return null}};
  function write(data){try{storage().setItem(key,JSON.stringify(data));return true}catch{return false}}
  function enable(){return individual()&&persistentAllowed()&&write({v:1,enabled:true,items:[]})}
- function disable(){try{storage().removeItem(key)}catch{}reset()}
+ function disable(){try{storage().setItem(key,JSON.stringify({v:1,enabled:false,items:[]}))}catch{}reset()}
  function erase(){const data=read();if(data)write({v:1,enabled:true,items:[]});reset()}
  function remove(code){const data=read();if(data)write({...data,items:data.items.filter(x=>x.code!==code)});ignored.add(code)}
  function record(code,step){const data=read();if(!data||!valid(code,step))return false;shownHere.add(code);return write({...data,items:[...data.items.filter(x=>x.code!==code),{code,step,day:day()}]})}
@@ -40,10 +40,10 @@ function mountJafla18Settings(memory,host,individual){
  const btn=(name,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=fn;body.append(b);return b};
  function clearRecaps(){document.querySelectorAll("[data-j18-recall]").forEach(x=>x.remove())}
  function refresh(){root.hidden=!individual();body.replaceChildren();if(root.hidden){root.open=false;return}
-  const p=document.createElement('p');p.textContent='Tillfälligt minne under arbetspasset. Nollställ när du byter elev. Testminnet för förklaringar finns endast i din webbläsarprofil. En annan webbläsare eller profil har eget minne. Rensade webbplatsdata tar bort minnet. Använd inte på delad dator. Poster gallras efter 30 dagar.';body.append(p);
+  const p=document.createElement('p');p.textContent='Tillfälligt minne under arbetspasset. Nollställ när du byter elev. Minnet för visade förklaringar är på i individuellt läge och finns endast i din webbläsarprofil. En annan webbläsare eller profil har eget minne. Rensade webbplatsdata tar bort minnet. Använd inte på delad dator. Poster gallras efter 30 dagar.';body.append(p);
   btn('Nollställ arbetspassets minne',()=>{memory.reset();clearRecaps();refresh()});
   const data=memory.read();
-  if(!data){if(['localhost','127.0.0.1'].includes(location.hostname))btn('Aktivera lokalt testminne',()=>{if(!memory.enable())p.textContent='Lagring är inte tillgänglig. Du kan fortsätta utan lokalt minne.';else refresh()});else{const t=document.createElement('p');t.textContent='Minne mellan lektioner är avstängt i elevdrift.';body.append(t)}return}
+  if(!data){const t=document.createElement('p');t.textContent='Minnet är avstängt eller lagringen är otillgänglig.';body.append(t);btn('Slå på lokalt minne',()=>{if(!memory.enable())t.textContent='Lagring är inte tillgänglig.';else refresh()});return}
   for(const item of data.items){const row=document.createElement('p');row.textContent=memory.topics[item.code].label+' ';body.append(row);const b=document.createElement('button');b.type='button';b.textContent='Ta bort';b.onclick=()=>{memory.remove(item.code);clearRecaps();refresh()};row.append(b)}
   btn('Radera alla förklaringar',()=>{memory.erase();clearRecaps();refresh()});
   btn('Stäng av och radera minnet',()=>{memory.disable();clearRecaps();refresh()});

@@ -3,7 +3,7 @@
  const point=document.createElement('span');point.className='j17-point';point.setAttribute('role','img');point.setAttribute('aria-label','Jafla pekar mot det nya steget');
  const root=document.getElementById('result');
  if(!root)return;
- const allowed='#steps .solution-step,#explain p,#figure figure,#feedback p,#feedback,#explain math';
+ const allowed='#steps .solution-step,#explain p,#figure figure,#feedback [data-j18-recall],#feedback p,#feedback,#explain math';
  new MutationObserver(records=>{
   if(root.hidden){point.remove();return}
   let target=null;

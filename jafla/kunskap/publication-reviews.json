@@ -191,7 +191,7 @@
     },
     "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html": {
       "kind": "content",
-      "sourceDigest": "71ace5706d02a4a3c0ea13481f45ac6ec728a1611433d03465d443c95bebf065",
+      "sourceDigest": "5505c27dc327d0ed37c3d192094a2befff9f29240c66ce4cd116033cb20d05fc",
       "cardIds": [
         "ma3c-trig-exakta-trigonometriska-varden-30-60",
         "ma3c-trig-exakta-trigonometriska-varden-45",
@@ -1538,7 +1538,7 @@
     },
     "fy1/kapitel-2/si-systemet/index.html": {
       "kind": "content",
-      "sourceDigest": "4c2a133f69ce797c17c158cdfdef4f9cabacaf68f9c3a381271f8235dcda2259",
+      "sourceDigest": "42e6e24709f834e8a485f7b046405b13ebf7645c111d49f3a251f4f957ea9fca",
       "cardIds": [
         "fy1-si-base",
         "fy1-si-book",
@@ -1567,7 +1567,7 @@
     },
     "fy1/kapitel-2/densitet/index.html": {
       "kind": "content",
-      "sourceDigest": "c37db945975ac69dbac4c1857ce12ecbffe719109271c4188aa843f2be80db85",
+      "sourceDigest": "a96eb58d35ad7895c760f04e3a7eb204e9313c77b0d3b183f2384a1348526bdc",
       "cardIds": [
         "fy1-density-book",
         "fy1-density-convert",
@@ -3314,12 +3314,12 @@
     },
     "fy1/kapitel-2/kursstart-jafla.js": {
       "kind": "content",
-      "sourceDigest": "5b63e3d42d20991abc1f8a24d0736d31298b765b051d9d448da5e24d091a2ac8",
+      "sourceDigest": "c33fc6dd79182b4e4b09e778f3c09a747c087af802b812f51d4204c60c6ff26f",
       "affectedLessons": [
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html"
       ],
-      "note": "J17 pilot. Gemensam lokal inmatning, mellanfrågor och nya övningar. Densitetens formelstöd markerar aktuellt MathML-led för pekanimationen. Hastighetsomvandlingen är delad i två fullständiga likheter för WebKit på mobil. Fyra källkort kontrollerade och ombundna utan ändrat innehåll. Övrigt innehåll bevarat. Ej lärarattest.\nPR #653: SI:s prefix/precision/volym och densitetens literfråga, 54 g-variant samt kodad frivillig återblick. Lokala parser-, enhets- och 468 generatorprov passerar. Originallektionernas index och ordinarie lösningsskript är oförändrade; full ny webbläsargranskning separat. Nästa revision skiljer radera allt från stänga av och flyttar Ma3c:s återblick till aktuellt svar med MathML och pekfigur; lokalt omprov passerar."
+      "note": "J17 pilot. Gemensam lokal inmatning, mellanfrågor och nya övningar. Densitetens formelstöd markerar aktuellt MathML-led för pekanimationen. Hastighetsomvandlingen är delad i två fullständiga likheter för WebKit på mobil. Fyra källkort kontrollerade och ombundna utan ändrat innehåll. Övrigt innehåll bevarat. Ej lärarattest.\nPR #653: SI:s prefix/precision/volym och densitetens literfråga, 54 g-variant samt kodad frivillig återblick. Lokala parser-, enhets- och 468 generatorprov passerar. Originallektionernas index och ordinarie lösningsskript är oförändrade; full ny webbläsargranskning separat. Nästa revision skiljer radera allt från stänga av och flyttar Ma3c:s återblick till aktuellt svar med MathML och pekfigur; lokalt omprov passerar. Jacob har beslutat att lokalt minne ska vara på i individuellt läge. Avstängning raderar poster och sparar avstängningsvalet."
     },
     "fy1/kapitel-2/qa/si-systemet.cjs": {
       "kind": "technical-only",
@@ -3362,23 +3362,23 @@
     },
     "jafla/pedagogik/jafla18-memory.js": {
       "kind": "content",
-      "sourceDigest": "8c8a796b9c49fb72326ab6bce0a656551dfb9b4e43837605ef8b6131f15f4697",
+      "sourceDigest": "dd7c04e4b3b618eccfd5501b55685af7e9d5dcccdcae1bc320ecdf9330d492c5",
       "affectedLessons": [
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html",
         "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html"
       ],
-      "note": "Gemensam, avgränsad lokal förklaringsminnesmodul med kodvitlista, expiry, radering, individuellt läge och opt-in; elevdrift är avstängd. Enhetsprov passerar, full browsergranskning separat. Nästa revision skiljer radera allt från stänga av och flyttar Ma3c:s återblick till aktuellt svar med MathML och pekfigur; lokalt omprov passerar."
+      "note": "Gemensam, avgränsad lokal förklaringsminnesmodul med kodvitlista, expiry, radering, individuellt läge och opt-in; elevdrift är avstängd. Enhetsprov passerar, full browsergranskning separat. Nästa revision skiljer radera allt från stänga av och flyttar Ma3c:s återblick till aktuellt svar med MathML och pekfigur; lokalt omprov passerar. Jacob har beslutat att lokalt minne ska vara på i individuellt läge. Avstängning raderar poster och sparar avstängningsvalet."
     },
     "jafla/pedagogik/jafla17-build.mjs": {
       "kind": "content",
-      "sourceDigest": "c872657a6f8fd4f123cc50949f89dd2003d773560a3e6c95bd386ac98f25a908",
+      "sourceDigest": "826d75d687dd174467a7910691625be18f187a00f406ffb5bc41f4fe617d63cb",
       "affectedLessons": [
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html",
         "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html"
       ],
-      "note": "Avgränsad pilotgenerering: minnesmodul, rotberoende meddelanden och förhandsvisning. Synkprov bekräftar att övriga kopior är oförändrade. Nästa revision skiljer radera allt från stänga av och flyttar Ma3c:s återblick till aktuellt svar med MathML och pekfigur; lokalt omprov passerar."
+      "note": "Avgränsad pilotgenerering: minnesmodul, rotberoende meddelanden och förhandsvisning. Synkprov bekräftar att övriga kopior är oförändrade. Nästa revision skiljer radera allt från stänga av och flyttar Ma3c:s återblick till aktuellt svar med MathML och pekfigur; lokalt omprov passerar. Jacob har beslutat att lokalt minne ska vara på i individuellt läge. Avstängning raderar poster och sparar avstängningsvalet."
     },
     "jafla/pedagogik/jafla17-exact-local.js": {
       "kind": "content",
@@ -3387,6 +3387,14 @@
         "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html"
       ],
       "note": "Kopplar registrerade rotförklaringar till faktiskt visade relevanta steg. Tidigare triangelkonstruktioner och metoder bevarade; browseromprov separat."
+    },
+    "jafla/pedagogik/jafla17-point.js": {
+      "kind": "content",
+      "sourceDigest": "ffb27dea4bcb04cd712ad0558b54898b1be485920a00449a8d9485a0a98d637d",
+      "affectedLessons": [
+        "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html"
+      ],
+      "note": "Pekgesten återanvänds även vid frivillig återblick på rotbråk. Endast Jaflas förklaring påverkas. Visuellt omprov krävs."
     }
   },
   "exclusions": {
