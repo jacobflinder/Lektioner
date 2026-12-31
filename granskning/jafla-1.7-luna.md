@@ -9,7 +9,7 @@ PR #652 innehåller SI-systemet, Densitet och Exakta trigonometriska värden. Gr
 ## Källor och avgränsning
 
 - Fy1: Jacobs tidigare medgivande till tidigare originalkontroll gäller SI-systemet och Densitet. Se fy1-si-systemet-gy25.md, fy1-densitet-gy25.md och fy1-luna-jafla-650.md. Originalfilm och aktuell bokupplaga har inte nykontrollerats här.
-- Ma3c: tidigare dokumenterad innehållskarta i ma3c-vt27/vecka-02-03/exakta-varden-overlamning.md. Ingen ny direkt originalfilm eller bokkontroll. Beslut om ny metodavvikelse krävs om en konflikt upptäcks.
+- Ma3c: tidigare dokumenterad innehållskarta i ma3c-vt27/vecka-02-03/exakta-varden-overlamning.md. Ingen ny direkt originalfilm eller bokkontroll. Historisk bas 4d7188dde2e465ffeaae7dcaeb10cbecbacf679b hämtades och jämfördes separat. Alla 11 bildtitlar, 57 MathML-uttryck och sparade övningsobjekt överensstämmer. Beslut om ny metodavvikelse krävs om en konflikt upptäcks.
 - De tre ordinarie index-HTML-filerna är identiska med Astras bas 34d1b4884a10cdfa097260188f8dde7157a55ffc. Det styrker att grundtexten bevarats, men räcker inte ensamt för att verifiera alla ursprungliga källor eller interaktioner.
 
 ## Oberoende räkneprov
@@ -27,7 +27,8 @@ PR #652 innehåller SI-systemet, Densitet och Exakta trigonometriska värden. Gr
 3. Densitet bild 5, J17-LUNA-10. WebKit 390 visade två för breda enhetskedjor. Varje omvandling är nu delad i två fullständiga likheter med bibehållna enheter. Nytt webbläsarprov kontrollerar sidbredden efter öppning.
 4. SI och Densitet, J17-LUNA-11. Även den ordinarie lektionens enhetsuttryck hade kvar lodräta bråk. Enhetskvoterna återges nu med upprätta symboler och snedstreck i MathML. Storhetskvoter och matematiska bråk behåller bråkstreck. Ett prov granskar även dolda steg och sammanfattningar.
 5. Ma3c, J17-LUNA-13. I den renderade figurhjälpen kunde peklinjen passera genom en sidetikett. Etiketterna har flyttats och ett webbläsarprov för samtliga konstruktionssteg har lagts till. Omprov på den nya kodrevisionen återstår.
-6. SI och Densitet. Sammansatta enheter visas upprätt på samma rad med snedstreck. Storhetskvoter behåller bråkstreck. Hjälpen för literfrågan visar kubens tre dimensioner och följs av en egen fråga. Se Sols protokoll för tidigare rättelser och testbevis.
+6. SI bild 11, J17-LUNA-14. WebKit 390 klippte slutkontrollens likheter i bildytan. Likheterna visas nu på separata rader med samma räkneordning. Bildprovet kontrollerar även MathML-rader mot bildytans gränser.
+7. SI och Densitet. Sammansatta enheter visas upprätt på samma rad med snedstreck. Storhetskvoter behåller bråkstreck. Hjälpen för literfrågan visar kubens tre dimensioner och följs av en egen fråga. Se Sols protokoll för tidigare rättelser och testbevis.
 
 ## Bildvis kontroll
 
@@ -49,7 +50,7 @@ Startvyer och öppnade steg jämfördes i de insamlade skärmbilderna. Tabellen 
 
 ## Test och faktisk bildinspektion
 
-- De 103 respektive 105 genererade MathML-uttrycken i SI och Densitet är välformade och matematiskt oförändrade efter normalisering av enhetsnotationen. Tio källbundna kort och två granskningsposter uppdaterades efter kontroll, utan ny AI-attest. Katalog-, sök- och publiceringsprov passerar lokalt även mot Astras bas. Se J17-LUNA-12.
+- De 106 respektive 105 genererade MathML-uttrycken i SI och Densitet är välformade. Före uppdelningen av SI:s slutkontroll jämfördes de 103 respektive 105 uttrycken matematiskt efter normalisering av enhetsnotationen. Slutkontrollens likheter har därefter delats med bevarade värden och räkneordning. Tio källbundna kort och två granskningsposter uppdaterades efter kontroll, utan ny AI-attest. Katalog-, sök- och publiceringsprov passerar lokalt även mot Astras bas. Se J17-LUNA-12.
 - Lokalt passerar även `node .github/qa/jafla17-units.cjs` för båda lektionernas genererade innehåll. Därutöver passerar parser- och räkneproven, sju genererade kopior och 205 versionsbindningar över 1 415 poster.
 - [Riktad pilotmatris](https://github.com/jacobflinder/Lektioner/actions/runs/52978220945) på fa7114886a37bf454b2e17d73c79675bcba1325d: Chromium och WebKit PASS. Den prövar fyra bredder, elevsvar, återgång, ekvationsfel, figurens nästa/föregående steg och lokala frågor. Den nya grafetiketten ingick inte i den revisionen.
 - Samma körnings bildartefakter innehåller 107 tillstånd per avslutad kombination, med start, steg, detalj och vissa avslöjanden. Chromium 390/768/1280/1920 och WebKit 390/768/1280 var klara vid granskningen. Bilder i klassrum och repetition samt Ma3c:s lektion har inspekterats i urval. Särskilt granskades konstruktionssteg, kuber, enheter och taxigraf. WebKit 390 visade ett överflöde på Densitet bild 5 som rättats efter insamlingen. Inspektionen täcker inte varje bild och representativt tillstånd i alla åtta kombinationer.

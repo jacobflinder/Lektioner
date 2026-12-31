@@ -246,10 +246,13 @@
         steps: [
           '<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ℓ</mi></mrow></math> betecknar längden, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn></mrow></math> är mätetalet och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">m</mi></mrow></math> är enheten meter. Meter och sekund bildar <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi mathvariant="normal">m</mi></mrow><mo>/</mo><mrow><mi mathvariant="normal">s</mi></mrow></mrow></mrow></math>.</p>',
           `<p>Tre värdesiffror. Behåll den avslutande nollan i båda skrivsätten.</p>
-          ${eq(measure('0,00520', unit('g')), product(number('5,20'), ten(-3)) + space + unit('g'), measure('5,20', unit('mg')))}`,
+          ${eq(measure('0,00520', unit('g')), product(number('5,20'), ten(-3)) + space + unit('g'))}
+          ${eq(product(number('5,20'), ten(-3)) + space + unit('g'), measure('5,20', unit('mg')))}`,
           `<div class="calculation">
-            ${eq(variable('t'), measure(250, unit('ms')), product(number(250), ten(-3)) + space + unit('s'), measure('0,250', unit('s')))}
-            ${eq(variable('s'), product(variable('v'), variable('t')), product(measure('2,0', speedUnit), measure('0,250', unit('s'))), metres('0,50'))}
+            ${eq(variable('t'), measure(250, unit('ms')), product(number(250), ten(-3)) + space + unit('s'))}
+            ${eq(variable('t'), measure('0,250', unit('s')))}
+            ${eq(variable('s'), product(variable('v'), variable('t')))}
+            ${eq(variable('s'), product(measure('2,0', speedUnit), measure('0,250', unit('s'))), metres('0,50'))}
           </div><p>Vagnen rör sig <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,50</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math>.</p>`
         ]
       }

@@ -20,6 +20,11 @@ const settle=p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestA
    const box=e.getBoundingClientRect();
    const visible=n=>!!n.getClientRects().length&&!n.closest('[hidden]')&&getComputedStyle(n).visibility!=='hidden'&&getComputedStyle(n).display!=='none';
    const overflow=[...e.querySelectorAll('math,svg,button,input,select')].filter(visible).filter(n=>{const r=n.getBoundingClientRect();return r.left< -2||r.right>innerWidth+2}).map(n=>n.localName+':'+n.textContent.slice(0,40));
+   for(const row of e.querySelectorAll('math[display="block"] > mrow')){
+    if(row.closest('svg')||!visible(row))continue;
+    const r=row.getBoundingClientRect();
+    if(r.left<box.left-2||r.right>box.right+2)overflow.push('math utanför bildytan: '+row.textContent.slice(0,60));
+   }
    const malformed=[...e.querySelectorAll('mfrac,msup,msub,mroot')].filter(n=>n.children.length!==2).map(n=>n.outerHTML.slice(0,150));
    return {width:box.width,height:box.height,documentWidth:document.documentElement.scrollWidth,overflow,malformed};
   });
@@ -64,5 +69,7 @@ const settle=p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestA
   await browser.close();
  }
  if(errors.length)throw Error(errors.join('\n'));
+ const clipped=records.filter(r=>r.overflow.length||r.malformed.length);
+ if(clipped.length)throw Error('Klippning eller ogiltig MathML: '+JSON.stringify(clipped.map(r=>[r.file,r.overflow,r.malformed])));
  console.log('Captured '+records.length+' states');
 })().catch(e=>{console.error(e);process.exit(1)});

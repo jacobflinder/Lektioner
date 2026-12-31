@@ -720,3 +720,6 @@ Efter ändrad enhetsnotation var tio källbundna kort och två lektionsposter in
 
 ### J17-LUNA-13 · 2026-12-31 · P2 · PR 652
 I WebKit 390 gick peklinjen genom sidetiketten i Ma3c:s figurhjälp. Flyttade etiketterna i kvadrat- och triangelkonstruktionen och lade till ett webbläsarprov för varje steg. Syntax-, katalog- och synkprov passerar lokalt. Webbläsaromprov på den nya kodrevisionen återstår.
+
+### J17-LUNA-14 · 2026-12-31 · P2 · PR 652
+WebKit 390, SI bild 11: slutkontrollens långa MathML-likheter klipptes i bildytan. Likheterna har delats i fullständiga led utan ändrade mätvärden. Bildprovet kontrollerar nu även matematikens gränser mot bildytan. Sex källkort och berörda revisionsbindningar omgranskades och synkades. Lokala struktur-, katalog-, matematik- och synkprov passerar. Omprov i webbläsare återstår.
