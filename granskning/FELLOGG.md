@@ -729,3 +729,6 @@ Densitet bild 6: figurhjälpen består av MathML utan SVG. Jafla pekade på bild
 
 ### J17-LUNA-16 · 2026-12-31 · P3 · PR 652
 Riktat webbläsarprov: samma bild valdes i två lägen utan återställning. När steget redan var öppet doldes nästa steg-knappen och testet fick timeout. Provet återställer nu bilden före varje öppning. Omprov krävs.
+
+### J17-LUNA-17 · 2026-12-31 · P2 · PR 652
+WebKit 390, Densitet bild 2: den sammanhängande omvandlingen från meter per minut till meter per timme överskred bildytan i tre tillstånd i körning 52983438184. Delade likheten i två fullständiga likheter med samma faktorer och enheter. Fyra källkort och lektionsbindningen omgranskade och uppdaterade. Lokala matematik- och publiceringsprov passerar. Omprov i WebKit återstår.

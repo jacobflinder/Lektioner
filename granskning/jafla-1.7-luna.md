@@ -137,3 +137,5 @@ Statusarna följer protokollets ord. PASS gäller endast när det angivna beläg
 ## Senaste rättelsen
 
 Densitet bild 6 har en figurhjälp med enbart MathML. Jafla markerar nu det senaste matematiska ledet och riktar pekanimationen dit när utrymmet medger det. Ett riktat webbläsarprov har lagts till. Omprovet på denna revision återstår. Se J17-LUNA-15 i felloggen.
+
+WebKit 390 i körning 52983438184 hittade även en för lång hastighetsomvandling på Densitet bild 2. Den är delad i två fullständiga likheter. Fyra källkort och lektionsbindningen har uppdaterats efter kontroll. De båda riktade webbläsarproven fick timeout när samma bild återvaldes utan återställning. Testet återställer nu bilden mellan lägena. Nytt omprov krävs för båda rättelserna. Se J17-LUNA-16–17.

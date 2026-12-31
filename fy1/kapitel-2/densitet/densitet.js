@@ -75,7 +75,8 @@
       steps: [
         `<p>På en minut hinner vi 60 meter. På en timme hinner vi 60 gånger så långt.</p>
          ${eq(q(1, ms), q(60, mmin))}
-         ${eq(q(60, mmin), mul(n(60), n(60)) + mh, q('3 600', mh))}
+         ${eq(q(60, mmin), mul(n(60), n(60)) + mh)}
+         ${eq(mul(n(60), n(60)) + mh, q('3 600', mh))}
          ${eq(q('3 600', mh), q('3,6', kmh))}`,
         `<p>Från <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi mathvariant="normal">m</mi></mrow><mo>/</mo><mrow><mi mathvariant="normal">s</mi></mrow></mrow></mrow></math> till <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi mathvariant="normal">km</mi></mrow><mo>/</mo><mrow><mi mathvariant="normal">h</mi></mrow></mrow></mrow></math> multiplicerar vi med 3,6. I andra riktningen delar vi med 3,6.</p>
          ${eq(q(90, kmh), f(n(90), n('3,6')) + ms, q(25, ms))}

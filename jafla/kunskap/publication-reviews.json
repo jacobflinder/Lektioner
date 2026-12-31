@@ -1567,7 +1567,7 @@
     },
     "fy1/kapitel-2/densitet/index.html": {
       "kind": "content",
-      "sourceDigest": "20a0d3267ed5c7775b24dd9d617b98c573b7eb6e9c60bb283805e0e3413adc5e",
+      "sourceDigest": "134d7947cc04e118a6d3846539d8925c52851986582fadbeaeeb1265493a86d5",
       "cardIds": [
         "fy1-density-book",
         "fy1-density-convert",
@@ -3317,7 +3317,7 @@
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html"
       ],
-      "note": "J17 pilot. Gemensam lokal inmatning, mellanfrågor och nya övningar. Densitetens formelstöd markerar aktuellt MathML-led för pekanimationen. Övrigt innehåll bevarat. Ej lärarattest."
+      "note": "J17 pilot. Gemensam lokal inmatning, mellanfrågor och nya övningar. Densitetens formelstöd markerar aktuellt MathML-led för pekanimationen. Hastighetsomvandlingen är delad i två fullständiga likheter för WebKit på mobil. Fyra källkort kontrollerade och ombundna utan ändrat innehåll. Övrigt innehåll bevarat. Ej lärarattest."
     },
     "fy1/kapitel-2/qa/si-systemet.cjs": {
       "kind": "technical-only",
@@ -3356,7 +3356,7 @@
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html"
       ],
-      "note": "J17 pilot. Gemensam lokal inmatning, mellanfrågor och nya övningar. Densitetens formelstöd markerar aktuellt MathML-led för pekanimationen. Övrigt innehåll bevarat. Ej lärarattest."
+      "note": "J17 pilot. Gemensam lokal inmatning, mellanfrågor och nya övningar. Densitetens formelstöd markerar aktuellt MathML-led för pekanimationen. Hastighetsomvandlingen är delad i två fullständiga likheter för WebKit på mobil. Fyra källkort kontrollerade och ombundna utan ändrat innehåll. Övrigt innehåll bevarat. Ej lärarattest."
     }
   },
   "exclusions": {
