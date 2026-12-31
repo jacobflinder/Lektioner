@@ -119,3 +119,6 @@ Status avser alla tre piloter var för sig. EJ KONTROLLERAD betyder att ett delp
 | J18-04 | PASS | PASS | PASS | Radering, avstängning och synkronisering mellan flikar provas. |
 | J18-05 | PASS | PASS | PASS | Arbetsminne nollställs och personliga återblickar döljs i klassrum. Delad profil delar lagring. |
 | J18-06 | PASS | PASS | PASS | Vitlista och hantering av nekad lagring provas lokalt. Ingen minnesserver eller överföring av råsvar i modulen. |
+## Senaste rättelse av pilotprovet
+
+Pilotkörning 53014004596 nådde Ma3c men testet mätte kvadratbildens triangel i stället för den liksidiga triangeln. Testet avgränsas nu till rätt bild. Det lokala geometriprovet passerar. Omkörning i Chromium och WebKit krävs före publicering.

@@ -61,7 +61,9 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
   await page.locator('#jafla-launch').waitFor();
   // Check the fallback SVG and the rendered construction independently.
   const source=await fs.readFile('mato1c/kapitel-4/exakta-trigonometriska-varden/index.html','utf8');
-  const match=source.match(/class="triangle-outline" d="M (\d+) (\d+) L (\d+) (\d+) L (\d+) ([\d.]+) Z"/);
+  const triangleSlide=source.match(/<section[^>]*data-title="Den halva liksidiga triangeln"[\s\S]*?<\/section>/)?.[0];
+  assert(triangleSlide,'Bilden med den liksidiga triangeln ska finnas');
+  const match=triangleSlide.match(/class="triangle-outline" d="M (\d+) (\d+) L (\d+) (\d+) L (\d+) ([\d.]+) Z"/);
   assert(match,'Liksidig triangel ska ha mätbara hörn');
   const [,x1,y1,x2,y2,x3,y3]=match.map(Number);
   const lengths=[Math.hypot(x2-x1,y2-y1),Math.hypot(x3-x2,y3-y2),Math.hypot(x1-x3,y1-y3)];

@@ -744,3 +744,6 @@ Ma3c Exakta trigonometriska värden hänvisar till s. 221 och 4113–4119. Lära
 ### J18-LUNA-03 · 2026-12-31 · P2 · Åtgärdad
 
 Webbläsarproven 53011888977 och 53011888974 upptäckte att Jaflas öppningsknapp saknades i Ma3c. Den statiska triangelrättelsen ändrade HTML-filens Git-blob, men Jaflas källskydd hade kvar det tidigare värdet. Uppdaterade källskyddet och granskningspostens digest. Ett enhetsprov binder nu skyddet till den faktiska HTML-filen. Ny webbläsarkörning krävs.
+### J18-LUNA-04 · 2026-12-31 · P2 · Åtgärdad
+
+Pilotproven i Chromium och WebKit i körning 53014004596 valde första triangelns SVG, som hör till kvadratbilden, när den liksidiga reservfiguren skulle mätas. Provet avgränsas nu till bilden ”Den halva liksidiga triangeln”. Ett lokalt geometriprov ger sidlängderna 290, 289,9997 och 289,9997. Ny körning i båda webbläsarna krävs.
