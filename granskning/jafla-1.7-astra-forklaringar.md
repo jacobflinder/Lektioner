@@ -19,6 +19,30 @@ Börja med en genomgång av alla 33 bilder. Skriv upp vad eleven sannolikt fråg
 4. Prova känt, tvetydigt och oväntat fel, ogiltig syntax, upprepat fel, rätt med stöd och två självständiga lösningar. Bevara elevens svar under hjälp. Minska stöd vid framsteg. Nästa utmaning ska kräva motivering eller överföring till en annan situation. Låt stödet vara tillgängligt.
 5. Utred [SI-kontrollen](https://github.com/jacobflinder/Lektioner/actions/runs/52991635374) mot basen. Den förväntade HTML-filen saknar tre Jafla-resurser. Verifiera avsikten och testa deras närvaro, antal och ordning med bibehållet skydd av övrig källa. Utred även [webbkontrollen](https://github.com/jacobflinder/Lektioner/actions/runs/52991635192) separat. Felet gällde Fy2 Brytningslagen. Alla tre piloternas navigation passerade. Ändra inte Fy2 inom denna order.
 
+## Jafla 1.7 · Sol genomför tillfälligt minne i alla tre piloter
+
+Komplettera J17-05–07. Låt Jafla ibland återkomma till något eleven övat på tidigare under samma arbetspass. Följ både svårigheter och framsteg. Behåll nuvarande matematikskript och elevens möjlighet att välja stöd eller utmaning.
+
+- [ ] Använd endast arbetsminnet på den öppna lektionssidan i individuellt arbetsläge. Behåll sammanhanget mellan uppgifter, bildbyten och när panelen stängs och öppnas igen. Visa en kort förklaring och ett val att nollställa minnet. Rensa vid avslutat pass, omladdning, sidutträde även vid bakåtnavigering och byte till klassrumsläge. Inga personliga påminnelser eller insamling i klassrumsläget.
+- [ ] Håll endast reda på delmoment, återkommande felmönster, använt stöd och självständiga framsteg. Spara inga namn, identifierare, fritextfrågor eller svarskopior i minnet. Ingen webbläsarlagring, inga uppgifter i URL, loggar eller nätverksanrop. Använd aldrig historiken för betyg eller omdömen om elevens förmåga.
+- [ ] Efter ett enstaka eller tvetydigt fel, fråga hur eleven tänkte. Vid ett återkommande tydligt mönster, erbjud en kort ledtråd nästa gång samma mellanled behövs. Låt eleven först försöka själv. Erbjud en frivillig återblick efter en annan uppgift. Avstå vid orelaterade frågor, upprepa inte samma påminnelse och respektera ett nej.
+- [ ] Skilj lösning med hjälp från självständig lösning på en ny, likvärdig uppgift. Ge ibland konkret positiv återkoppling på det eleven nu klarar. Efter två självständiga korrekta förstaförsök i följd inom delmomentet, tona ned stödet, sluta påminna om det gamla felet och erbjud fördjupning. Behåll hjälp på begäran.
+
+### Sol testar och Luna verifierar oberoende
+
+| Pilot | Händelse under samma pass | Förväntad återkoppling vid en senare uppgift |
+|---|---|---|
+| SI-systemet | Eleven har räknat ett lager i stället för hela kuben och fått hjälp. | ”Du räknade nyss hur många små kuber som ryms i ett lager. Hur många lager ryms på höjden?” Visa lagren på begäran. |
+| Densitet | Eleven har behövt hjälp att lösa ut massan och klarar sedan en ny uppgift själv. | ”Nu multiplicerade du densiteten med volymen på egen hand. Hur kan du se på enheten att svaret är en massa?” |
+| Exakta trigonometriska värden | Eleven har tidigare behövt stöd för att få ett heltal i nämnaren. | Bekräfta först ett korrekt exakt värde. När uppgiften kräver omskrivning, erbjud ”Vill du se igen varför vi får förlänga med roten ur tre?” Anpassa roten till den aktuella nämnaren. |
+
+Använd exemplen endast när elevens faktiska steg ger stöd för formuleringen. Prova även en elev som klarar allt från början. Dokumentera både när Jafla ska återkoppla och när Jafla ska vara tyst. Testa nytt pass på delad dator, byte till projektor och tillbaka, omladdning, återställning, bakåtnavigering och två flikar. Kontrollera att inget följer med till nästa elev efter nollställning och att minnesfunktionen inte skriver eller skickar elevdata. Lägg bevisen i överlämningen.
+
+## Jafla 1.8 · separat planeringspunkt för Sol
+
+- [ ] Beskriv hur ett lokalt minne mellan lektioner och kapitel skulle kunna erbjuda repetition efter några dagar eller veckor och uppmärksamma framsteg. Exempelvis kan eleven återanvända SI-lektionens volymomvandling i Densitet. Beskriv även hur eleven kan se, rätta, stänga av och radera minnet, hur automatisk gallring ska fungera och hur delade enheter skyddas.
+- [ ] Dokumentera ändamål, minsta datamängd, åtkomst, lagringstid och risker. Låt huvudmannen med dataskyddsombudets stöd bedöma rättslig grund, regler för lokal lagring och behov av konsekvensbedömning före aktivering. Ingen beständig historik, elevinloggning eller synk mellan lektioner i denna PR. J17-07 gäller fortsatt. Beslut om 1.8 hanteras separat från publiceringen av 1.7.
+
 ## Överlämning och publicering
 
 Sol dokumenterar före och efter per bild, konkret elevsvar, förväntad och faktisk återkoppling, pekmål, nytt försök, revision och testbevis. Redovisa samtliga 57 punkter per pilot enligt protokollet, även öppna punkter. Uppdatera fellogg, synk och berörda källkort. Lämna PR till Luna och meddela Jacob när det är dags att byta.
