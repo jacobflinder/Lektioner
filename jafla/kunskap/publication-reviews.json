@@ -1538,7 +1538,7 @@
     },
     "fy1/kapitel-2/si-systemet/index.html": {
       "kind": "content",
-      "sourceDigest": "42e6e24709f834e8a485f7b046405b13ebf7645c111d49f3a251f4f957ea9fca",
+      "sourceDigest": "1166165ba4a1eb4bd22a0b7815bfc6f1bf9b4d07d893560ceef014d110f66892",
       "cardIds": [
         "fy1-si-base",
         "fy1-si-book",
@@ -1548,7 +1548,7 @@
         "fy1-si-prefix",
         "vt27-fy1-kapitel-2-si-systemet-start"
       ],
-      "note": "30 dec 2026: Sol har gått igenom bevarat innehåll och källkort, lagermodell/graf samt författat lokala begrepp och övningar. Tidigare dokumenterad originalkontroll gäller enligt Jacob. Browserprov och oberoende K01–K26-attest hanteras separat. Andra pilotgranskningen: enbart Jaflas frivilliga stöd; kontroll av 48 respektive 21 begrepp, inga ändringar i ordinarie lösningar eller skyddade uppföljningar. Senare lärarbeslut: modellen styrs gemensamt på projektorn under genomgång. Enskilt tänkande på papper och parsamtal bevaras; individuell modellprövning efteråt. Jafla är synlig även i klassrumsläge. Stoff, metod, uppgifter och ordning bevaras; ämnesrättat lokalt stöd och ändrade instruktioner kräver ny QA. Hjälp till literfrågan har egen stegvis beräkning, skild från materialfiguren.\nJ17 pilot 2026-12-31: endast frivilligt stöd och dess inmatning, återkoppling och lokala ingångar utvecklade. Ordinarie innehåll bevaras. Oberoende slutkontroll återstår. Luna 2026-12-31: omgranskat ändrade enhetsuttryck i lektionskoden. Alla genererade MathML-uttryck jämförda semantiskt före och efter normalisering av enhetsnotationen. Övriga korttexter och metoder bevarade. Slutkontrollens likheter har därefter delats för mobil läsbarhet. Mätvärden och beräkningsordning är bevarade. Ingen ny lärar- eller AI-attest.\nPR #653: versionsbunden påverkan kontrollerad. Frivilligt Jafla-stöd kompletterat, befintliga källkort och ordinarie lektionsinnehåll bevarade. Lokala matematik- och synkprov passerar; webbläsaromprov separat.",
+      "note": "30 dec 2026: Sol har gått igenom bevarat innehåll och källkort, lagermodell/graf samt författat lokala begrepp och övningar. Tidigare dokumenterad originalkontroll gäller enligt Jacob. Browserprov och oberoende K01–K26-attest hanteras separat. Andra pilotgranskningen: enbart Jaflas frivilliga stöd; kontroll av 48 respektive 21 begrepp, inga ändringar i ordinarie lösningar eller skyddade uppföljningar. Senare lärarbeslut: modellen styrs gemensamt på projektorn under genomgång. Enskilt tänkande på papper och parsamtal bevaras; individuell modellprövning efteråt. Jafla är synlig även i klassrumsläge. Stoff, metod, uppgifter och ordning bevaras; ämnesrättat lokalt stöd och ändrade instruktioner kräver ny QA. Hjälp till literfrågan har egen stegvis beräkning, skild från materialfiguren.\nJ17 pilot 2026-12-31: endast frivilligt stöd och dess inmatning, återkoppling och lokala ingångar utvecklade. Ordinarie innehåll bevaras. Oberoende slutkontroll återstår. Luna 2026-12-31: omgranskat ändrade enhetsuttryck i lektionskoden. Alla genererade MathML-uttryck jämförda semantiskt före och efter normalisering av enhetsnotationen. Övriga korttexter och metoder bevarade. Slutkontrollens likheter har därefter delats för mobil läsbarhet. Mätvärden och beräkningsordning är bevarade. Ingen ny lärar- eller AI-attest.\nPR #653: versionsbunden påverkan kontrollerad. Frivilligt Jafla-stöd kompletterat, befintliga källkort och ordinarie lektionsinnehåll bevarade. Lokala matematik- och synkprov passerar; webbläsaromprov separat. Rättning av enhetslösa taluppgifter och specifik återkoppling om tiopotenser. Räknefall och inmatning kontrolleras i regressionstester.",
       "coverage": "granskning/fy1-kursstart-sol-luna.md; granskning/fy1-si-systemet-gy25.md; granskning/fy1-densitet-gy25.md. Samtliga 11 bilder per lektion; skyddade uppföljningar undantas från Jafla."
     },
     "fy1/kapitel-4/vagn-och-vikt/index.html": {
@@ -1567,7 +1567,7 @@
     },
     "fy1/kapitel-2/densitet/index.html": {
       "kind": "content",
-      "sourceDigest": "a96eb58d35ad7895c760f04e3a7eb204e9313c77b0d3b183f2384a1348526bdc",
+      "sourceDigest": "79b351785e33b57535e2f794c8582e076e8f27be3038f10aae78e5ee0997e93c",
       "cardIds": [
         "fy1-density-book",
         "fy1-density-convert",
@@ -1575,7 +1575,7 @@
         "fy1-density-slope",
         "vt27-fy1-kapitel-2-densitet-start"
       ],
-      "note": "30 dec 2026: Sol har gått igenom bevarat innehåll och källkort, lagermodell/graf samt författat lokala begrepp och övningar. Tidigare dokumenterad originalkontroll gäller enligt Jacob. Browserprov och oberoende K01–K26-attest hanteras separat. Andra pilotgranskningen: enbart Jaflas frivilliga stöd; kontroll av 48 respektive 21 begrepp, inga ändringar i ordinarie lösningar eller skyddade uppföljningar. Senare lärarbeslut: modellen styrs gemensamt på projektorn under genomgång. Enskilt tänkande på papper och parsamtal bevaras; individuell modellprövning efteråt. Jafla är synlig även i klassrumsläge. Stoff, metod, uppgifter och ordning bevaras; ämnesrättat lokalt stöd och ändrade instruktioner kräver ny QA. Hjälp till literfrågan har egen stegvis beräkning, skild från materialfiguren.\nJ17 pilot 2026-12-31: endast frivilligt stöd och dess inmatning, återkoppling och lokala ingångar utvecklade. Ordinarie innehåll bevaras. Oberoende slutkontroll återstår. Luna 2026-12-31: omgranskat ändrade enhetsuttryck i lektionskoden. Alla genererade MathML-uttryck jämförda semantiskt före och efter normalisering av enhetsnotationen. Övriga korttexter och metoder bevarade. Ingen ny lärar- eller AI-attest.\nPR #653: versionsbunden påverkan kontrollerad. Frivilligt Jafla-stöd kompletterat, befintliga källkort och ordinarie lektionsinnehåll bevarade. Lokala matematik- och synkprov passerar; webbläsaromprov separat.",
+      "note": "30 dec 2026: Sol har gått igenom bevarat innehåll och källkort, lagermodell/graf samt författat lokala begrepp och övningar. Tidigare dokumenterad originalkontroll gäller enligt Jacob. Browserprov och oberoende K01–K26-attest hanteras separat. Andra pilotgranskningen: enbart Jaflas frivilliga stöd; kontroll av 48 respektive 21 begrepp, inga ändringar i ordinarie lösningar eller skyddade uppföljningar. Senare lärarbeslut: modellen styrs gemensamt på projektorn under genomgång. Enskilt tänkande på papper och parsamtal bevaras; individuell modellprövning efteråt. Jafla är synlig även i klassrumsläge. Stoff, metod, uppgifter och ordning bevaras; ämnesrättat lokalt stöd och ändrade instruktioner kräver ny QA. Hjälp till literfrågan har egen stegvis beräkning, skild från materialfiguren.\nJ17 pilot 2026-12-31: endast frivilligt stöd och dess inmatning, återkoppling och lokala ingångar utvecklade. Ordinarie innehåll bevaras. Oberoende slutkontroll återstår. Luna 2026-12-31: omgranskat ändrade enhetsuttryck i lektionskoden. Alla genererade MathML-uttryck jämförda semantiskt före och efter normalisering av enhetsnotationen. Övriga korttexter och metoder bevarade. Ingen ny lärar- eller AI-attest.\nPR #653: versionsbunden påverkan kontrollerad. Frivilligt Jafla-stöd kompletterat, befintliga källkort och ordinarie lektionsinnehåll bevarade. Lokala matematik- och synkprov passerar; webbläsaromprov separat. Rättning av enhetslösa taluppgifter och specifik återkoppling om tiopotenser. Räknefall och inmatning kontrolleras i regressionstester.",
       "coverage": "granskning/fy1-kursstart-sol-luna.md; granskning/fy1-si-systemet-gy25.md; granskning/fy1-densitet-gy25.md. Samtliga 11 bilder per lektion; skyddade uppföljningar undantas från Jafla."
     },
     "fy1/kapitel-3/v-t-och-a-t-grafer/index.html": {
@@ -3314,12 +3314,12 @@
     },
     "fy1/kapitel-2/kursstart-jafla.js": {
       "kind": "content",
-      "sourceDigest": "c33fc6dd79182b4e4b09e778f3c09a747c087af802b812f51d4204c60c6ff26f",
+      "sourceDigest": "7b95155a9f77e43e9b9f59d13f20603613f6b7773c05f147fabb715ad63cc8eb",
       "affectedLessons": [
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html"
       ],
-      "note": "J17 pilot. Gemensam lokal inmatning, mellanfrågor och nya övningar. Densitetens formelstöd markerar aktuellt MathML-led för pekanimationen. Hastighetsomvandlingen är delad i två fullständiga likheter för WebKit på mobil. Fyra källkort kontrollerade och ombundna utan ändrat innehåll. Övrigt innehåll bevarat. Ej lärarattest.\nPR #653: SI:s prefix/precision/volym och densitetens literfråga, 54 g-variant samt kodad frivillig återblick. Lokala parser-, enhets- och 468 generatorprov passerar. Originallektionernas index och ordinarie lösningsskript är oförändrade; full ny webbläsargranskning separat. Nästa revision skiljer radera allt från stänga av och flyttar Ma3c:s återblick till aktuellt svar med MathML och pekfigur; lokalt omprov passerar. Jacob har beslutat att lokalt minne ska vara på i individuellt läge. Avstängning raderar poster och sparar avstängningsvalet."
+      "note": "J17 pilot. Gemensam lokal inmatning, mellanfrågor och nya övningar. Densitetens formelstöd markerar aktuellt MathML-led för pekanimationen. Hastighetsomvandlingen är delad i två fullständiga likheter för WebKit på mobil. Fyra källkort kontrollerade och ombundna utan ändrat innehåll. Övrigt innehåll bevarat. Ej lärarattest.\nPR #653: SI:s prefix/precision/volym och densitetens literfråga, 54 g-variant samt kodad frivillig återblick. Lokala parser-, enhets- och 468 generatorprov passerar. Originallektionernas index och ordinarie lösningsskript är oförändrade; full ny webbläsargranskning separat. Nästa revision skiljer radera allt från stänga av och flyttar Ma3c:s återblick till aktuellt svar med MathML och pekfigur; lokalt omprov passerar. Jacob har beslutat att lokalt minne ska vara på i individuellt läge. Avstängning raderar poster och sparar avstängningsvalet. Rättning av enhetslösa taluppgifter och specifik återkoppling om tiopotenser. Räknefall och inmatning kontrolleras i regressionstester."
     },
     "fy1/kapitel-2/qa/si-systemet.cjs": {
       "kind": "technical-only",
@@ -3353,12 +3353,12 @@
     },
     "fy1/kapitel-2/jafla17-fy-tasks.js": {
       "kind": "content",
-      "sourceDigest": "f39acf6e18e37c0824ad698046905fc957206b6a35e98e93fd346c50d5edc8d0",
+      "sourceDigest": "2980444c9ec960be38c6de1ac2fc6358d4e1ffdc5d3b8b41f63e3bca195923f7",
       "affectedLessons": [
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html"
       ],
-      "note": "J17 pilot. Gemensam lokal inmatning, mellanfrågor och nya övningar. Densitetens formelstöd markerar aktuellt MathML-led för pekanimationen. Hastighetsomvandlingen är delad i två fullständiga likheter för WebKit på mobil. Fyra källkort kontrollerade och ombundna utan ändrat innehåll. Övrigt innehåll bevarat. Ej lärarattest."
+      "note": "J17 pilot. Gemensam lokal inmatning, mellanfrågor och nya övningar. Densitetens formelstöd markerar aktuellt MathML-led för pekanimationen. Hastighetsomvandlingen är delad i två fullständiga likheter för WebKit på mobil. Fyra källkort kontrollerade och ombundna utan ändrat innehåll. Övrigt innehåll bevarat. Ej lärarattest. Rättning av enhetslösa taluppgifter och specifik återkoppling om tiopotenser. Räknefall och inmatning kontrolleras i regressionstester."
     },
     "jafla/pedagogik/jafla18-memory.js": {
       "kind": "content",

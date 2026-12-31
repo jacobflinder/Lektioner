@@ -747,6 +747,13 @@ const Jafla17FyTasks=(()=>{
  const fmt=x=>String(Number(x.toFixed(9))).replace('.',',');
  const choice=(prompt,choices,correct,explain)=>({type:'choice',prompt,choices,correct,explain,foundation:explain,stepIndex:null});
  const num=(prompt,expected,unit,explain)=>({type:'number',prompt,expected:String(expected),unit,explain,foundation:explain,stepIndex:null,tolerance:1e-9});
+ function powerOfTen(e){
+  const value=10**e, expanded=e>0?Array(e).fill('10').join(' · '):'1 / ('+Array(-e).fill('10').join(' · ')+')';
+  const why='10^'+e+' = '+expanded+' = '+fmt(value)+'. '+(e>0?'Exponentens värde anger antalet faktorer 10.':'Minustecknet i exponenten betyder att vi tar inversen av den positiva tiopotensen.');
+  const candidates=e>0?[[10**(e-1),'Det är 10^'+(e-1)+'. I 10^'+e+' finns '+e+' faktorer 10: '+expanded+'.'],[10**(e+1),'Det är 10^'+(e+1)+'. Räkna antalet faktorer 10 i '+expanded+'.'],[10*e,'Exponentens värde anger antalet faktorer 10. Beräkna '+expanded+'.']]:[[10**(e+1),'Du har dividerat med 10 en gång för lite. Beräkna '+expanded+'.'],[10**(e-1),'Du har dividerat med 10 en gång för mycket. Beräkna '+expanded+'.'],[-value,'En negativ exponent gör inte talet negativt. Ta inversen: '+expanded+'.'],[10**(-e),'En negativ exponent ger inversen av 10^'+(-e)+'. Beräkna '+expanded+'.']];
+  const wrong=candidates.filter(([v],i)=>v!==value&&candidates.findIndex(([w])=>w===v)===i);
+  return {q:'Vad är 10^'+e+' som decimaltal?',v:value,u:'utan enhet',wrong,why,exponent:e,checks:[choice(e>0?'Vad betyder exponenten?':'Vad betyder minustecknet i exponenten?',e>0?['Antalet faktorer 10','10 multiplicerat med exponenten']:['Ta inversen av den positiva tiopotensen','Gör talet negativt'],0,e>0?'10^'+e+' betyder '+expanded+'.':'10^'+e+' = '+expanded+'.')]};
+ }
  function make(si,i,round,level,legacy){
   const k=round%12+1, harder=level===2, rho=[2.7,1,7.8,2.4,8.9,1.2][round%6],V=(harder?10:2)+k,m=Number((rho*V).toFixed(6));
   const spec=(q,v,u,wrong,why,checks,form)=>({q,v,u,wrong,why,checks,form});
@@ -772,7 +779,7 @@ const Jafla17FyTasks=(()=>{
   if(!si&&i===5&&(round>=3||harder))return spec('En bit har massan '+fmt(m)+' g och densiteten '+fmt(rho)+' g/cm³. Bestäm volymen.',V,'cm³',[[m*rho,'Du söker volymen. Dela massan med densiteten.']],'V = m/ρ = '+fmt(m)+' g / ('+fmt(rho)+' g/cm³) = '+V+' cm³.',densityChecks('volume'));
   if(!si&&i===7&&(round>=3||harder))return spec('Volymen ökar med '+V+' cm³ och massan med '+fmt(m)+' g. Bestäm grafens lutning.',rho,'g/cm³',[[m*V,'Lutning är ändring i y-led delad med ändring i x-led.']],'ρ = Δm/ΔV = '+fmt(m)+' g / '+V+' cm³ = '+fmt(rho)+' g/cm³.',densityChecks('slope'));
   if(si&&(round>=3||harder)){
-   if(i===0){const e=(harder?-1:1)*(k%6+1);return spec('Skriv 10^'+e+' som decimaltal.',10**e,'utan enhet',[[e,'Exponentens värde anger antalet faktorer tio.']],'10^'+e+' = '+fmt(10**e)+'.',[choice('Hur hanteras en negativ exponent?',['Ta inversen','Byt tecken på talet'],0,'10⁻³ = 1/10³.')]);}
+   if(i===0){const e=(harder?-1:1)*(k%6+1);return powerOfTen(e);}
    if(i===1||i===3){const t=k+2,v=harder?4.5:4,dist=v*t;return i===1?spec('En kropp rör sig '+fmt(dist)+' m på '+t+' s. Bestäm medelfarten.',v,'m/s',[[dist*t,'Dela sträckan med tiden.']],'v = s/t = '+fmt(dist)+' m / '+t+' s = '+fmt(v)+' m/s.',[]):spec('En kropp rör sig '+t+' s med '+fmt(v)+' m/s. Bestäm sträckan.',dist,'m',[[v/t,'Multiplicera hastigheten med tiden.']],'s = v · t = '+fmt(v)+' m/s · '+t+' s = '+fmt(dist)+' m.',[]);}
    if(i===2)return spec('Omvandla '+k+' km till meter.',k*1000,'m',[[k*10,'Kilo betyder tusen.']],k+' km = '+k*1000+' m.',[]);
    if(i===6)return spec('Omvandla '+fmt(k/10000)+' g till mg.',k/10,'mg',[[k/1e7,'Milligram är mindre än gram. Antalet blir större.']],fmt(k/10000)+' g = '+fmt(k/10)+' mg.',[]);
@@ -794,7 +801,7 @@ const Jafla17FyTasks=(()=>{
   if(si&&[2,6].includes(i))return [num('Vilken faktor hör till kilo eller omvandling från gram till milligram?',1000,'','1 km = 1000 m och 1 g = 1000 mg.')];
   return [choice('Vilket steg börjar du med?',['Identifiera given och sökt storhet','Skriv av ett tal utan enhet'],0,'Utgå från frågan och kontrollera enheterna.')];
  }
- return {make,checks};
+ return {make,checks,powerOfTen};
 })();
 
 /* J17 generated runtime end */
@@ -979,7 +986,7 @@ function legacyPracticeSpec(i,round){
   if(i===5)return {q:'En bit har massan '+Number(m.toFixed(5)).toLocaleString('sv-SE')+' g och densiteten '+rho.toLocaleString('sv-SE')+' g/cm³. Hur stor är volymen?',v:V,u:'cm³',wrong:[[m*rho,'Det talet kan komma av att multiplicera. För att få volymen delar du massan med densiteten.']],why:'V = m/ρ = '+Number(m.toFixed(5))+' g / ('+rho+' g/cm³) = '+V+' cm³.'};
   if(i===7)return {q:'För samma material ökar volymen med '+V+' cm³ och massan med '+Number(m.toFixed(5)).toLocaleString('sv-SE')+' g. Vad är densiteten?',v:rho,u:'g/cm³',wrong:[[m*V,'Lutningen är massaändring delad med volymändring.']],why:'ρ = Δm/ΔV = '+Number(m.toFixed(5))+' g / '+V+' cm³ = '+rho+' g/cm³.'};
  }else{
-  if(i===0){const e=pick([3,-3,-2]),v=10**e;return {q:'Vad är 10^'+e+' som decimaltal?',v,u:'utan enhet',wrong:e>0?[[e,'Exponentens värde anger antalet faktorer tio. Multiplicera 10 · 10 · 10.']]:[[e,'Exponentens värde anger hur många gånger du delar 1 med tio.'],[-v,'En negativ exponent ger en invers. Talet är positivt.'],[-(10**(-e)),'En negativ exponent ger en invers. Börja med 1 och dela med tio.']],why:'10^'+e+' = '+(e<0?'1 / 10^'+(-e)+' = ':'')+v.toLocaleString('sv-SE')+'.'}}
+  if(i===0){return Jafla17FyTasks.powerOfTen(pick([3,-3,-2]));}
   if(i===1){const x=pick([3,5,8]);return {q:'En sträcka är '+x*2+' m och tiden är 2 s. Vad är medelfarten i m/s?',v:x,u:'m/s',wrong:[[x*4,'Dela sträckan med tiden för att få meter per sekund.']],why:'v = s/t = '+x*2+' m / 2 s = '+x+' m/s.'}}
   if(i===2){const x=pick([2,4,7]);return {q:'Skriv '+x+' km i meter.',v:x*1000,u:'m',wrong:[[x*10,'Kilo betyder 10³, alltså 1 000. Multiplicera med 1 000.']],why:x+' km = '+x+' · 10³ m = '+x*1000+' m.'}}
   if(i===6){const x=pick([0.0052,0.0034,0.0071]);return {q:'Hur många milligram är '+x.toLocaleString('sv-SE',{minimumFractionDigits:4,maximumFractionDigits:4})+' g?',v:x*1000,u:'mg',wrong:[[x/1000,'Ett milligram är en tusendel av ett gram. Antalet milligram blir större.']],why:x.toLocaleString('sv-SE',{minimumFractionDigits:4,maximumFractionDigits:4})+' g = '+(x*1000).toLocaleString('sv-SE')+' mg eftersom 1 g = 1 000 mg.'}}
@@ -1006,18 +1013,20 @@ function numericPractice(i,challenge=false){
  const progress=progress17.get(i)||createJafla17Progress();progress17.set(i,progress);
  const saved=drafts17.get(i), draft=saved?.round===practiceRound?saved:{round:practiceRound,level:progress.level,value:"",unit:"Välj enhet",attempts:0,assisted:false};
  const spec=practiceSpec(i,practiceRound,draft.level);if(!spec)return false;drafts17.set(i,draft);
+ const unitless=spec.u==='utan enhet'||spec.u==='';
+ if(unitless)draft.unit='utan enhet';
  clear();face(6);
  const title=document.createElement('p');title.append(siMathText(spec.q));output.append(title);
  const label=document.createElement('label');label.textContent='Skriv ditt värde eller din beräkning';const input=document.createElement('input');input.type='text';input.setAttribute('aria-label','Beräkning');input.placeholder='Till exempel 2,7 × 3';input.autocomplete='off';input.maxLength=120;label.append(input);output.append(label);
  const preview=document.createElement('div');preview.className='jf-math-preview';preview.setAttribute('aria-label','Förhandsvisning av beräkningen');output.append(preview);
  function readEntry(){return Jafla17SplitUnit(input.value)}
- function updatePreview(){draft.value=input.value;draft.unit=unit.value;const entry=readEntry(),math=calculationPreview(entry.value);preview.replaceChildren(...(math?[math]:[]));const u=entry.unit||unit.value;if(math&&u!=='Välj enhet'&&u!=='utan enhet'){const space=mnode('mspace');space.setAttribute('width','0.25em');math.append(space,...siEquation(u).childNodes);math.setAttribute('display','inline');math.setAttribute('aria-label',entry.value+' '+u)}}
+ function updatePreview(){draft.value=input.value;draft.unit=unit.value;const entry=readEntry(),math=calculationPreview(entry.value);preview.replaceChildren(...(math?[math]:[]));const u=unitless?'utan enhet':entry.unit||unit.value;if(math&&u!=='Välj enhet'&&u!=='utan enhet'){const space=mnode('mspace');space.setAttribute('width','0.25em');math.append(space,...siEquation(u).childNodes);math.setAttribute('display','inline');math.setAttribute('aria-label',entry.value+' '+u)}}
  input.addEventListener('input',updatePreview);
  const pad=document.createElement('div');pad.className='jf-math-pad';pad.setAttribute('aria-label','Matematikknappar');
  Jafla17Keyboard(input,pad,updatePreview,false,true);
  output.append(pad);
  const unitLabel=document.createElement('label');unitLabel.textContent='Enhet ';const unit=document.createElement('select');unit.setAttribute('aria-label','Svarets enhet');
- for(const u of ['Välj enhet','g','kg','cm³','dm³','m³','g/cm³','kg/dm³','kg/m³','m','s','m/s','km/h','mg','utan enhet']){const o=document.createElement('option');o.value=u;o.textContent=u;unit.append(o)}unitLabel.append(unit);output.append(unitLabel);unit.addEventListener('change',updatePreview);
+ for(const u of ['Välj enhet','g','kg','cm³','dm³','m³','g/cm³','kg/dm³','kg/m³','m','s','m/s','km/h','mg','utan enhet']){const o=document.createElement('option');o.value=u;o.textContent=u;unit.append(o)}unitLabel.append(unit);if(!unitless)output.append(unitLabel);unit.addEventListener('change',updatePreview);
  const feedback=document.createElement('div');feedback.className='jf-math-feedback';feedback.setAttribute('role','status');output.append(feedback);let attempts=draft.attempts,assisted=draft.assisted,finished=false;input.value=draft.value;unit.value=draft.unit;updatePreview();
  const diagnostic=mountJ15Diagnosis(math17,{steps:[]},Jafla17FyTasks.checks(si,i,spec),output,()=>{assisted=draft.assisted=true});
  const helpButton=control(output,'Undersök mina mellanled',()=>diagnostic.start());
@@ -1039,15 +1048,16 @@ function numericPractice(i,challenge=false){
   const entry=readEntry(),v=readCalculation(entry.value),selected=entry.unit||unit.value;feedback.replaceChildren();
   const msg=t=>{const p=document.createElement('p');p.append(siMathText(t));feedback.append(p)};
   if(!Number.isFinite(v)){msg('Skriv ett tal eller en beräkning, till exempel 2,7 × 3. Kontrollera parenteserna.');return}
+  if(unitless&&entry.unit){msg('Frågan gäller ett rent tal. Skriv svaret utan enhet.');return}
   if(entry.unit&&unit.value!=='Välj enhet'&&unit.value!==entry.unit){msg('Du har skrivit en annan enhet än den du valt. Kontrollera vilken enhet du menar.');return}
   if(selected==='Välj enhet'){msg('Välj också enhet för den storhet du söker.');return}
   const close=(a,b)=>Math.abs(a-b)<=1e-9*Math.max(1e-9,Math.abs(b));
   if(close(v,spec.v)&&selected===spec.u){
    if(spec.form&&!spec.form(entry.value)){msg('Talet stämmer. Skriv svaret med exakt tre värdesiffror. En nolla efter decimaltecknet kan behövas för att visa precisionen.');return}
-   finished=true;drafts17.delete(i);diagnostic.hide();progress.result(true,assisted,attempts+1);const memoryOutcome=j18.attempt(codeFor(i),i+':'+practiceRound,{correct:true,assisted,first:attempts===0});face(4);msg('Ditt värde och din enhet stämmer.');const last=practiceExplanation(feedback,spec.why);beginGesture(newExplanation(last,'answer'));input.readOnly=true;unit.disabled=true;checkButton.hidden=true;helpButton.hidden=true;compareButton.hidden=true;pad.hidden=true;memoryReminder(i,feedback,memoryOutcome);return}
+   finished=true;drafts17.delete(i);diagnostic.hide();progress.result(true,assisted,attempts+1);const memoryOutcome=j18.attempt(codeFor(i),i+':'+practiceRound,{correct:true,assisted,first:attempts===0});face(4);msg(unitless?'Ditt värde stämmer.':'Ditt värde och din enhet stämmer.');const last=practiceExplanation(feedback,spec.why);beginGesture(newExplanation(last,'answer'));input.readOnly=true;unit.disabled=true;checkButton.hidden=true;helpButton.hidden=true;compareButton.hidden=true;pad.hidden=true;memoryReminder(i,feedback,memoryOutcome);return}
   attempts++;draft.attempts=attempts;progress.result(false,assisted,attempts);face(3);
   if(close(v,spec.v))msg('Talet stämmer. Den sökta storheten ska anges i '+spec.u+'. Se hur enheterna förkortas i lösningen.');
-  else {const wrong=spec.wrong.filter(([w])=>Math.abs(v-w)<=Math.max(.0000001,Math.abs(w)*.0005));const outcome=j18.attempt(codeFor(i),i+':'+practiceRound,{correct:false,known:wrong.length===1,assisted,first:attempts===1});msg(wrong.length===1?wrong[0][1]:'Skriv gärna ett mellanled så att du kan kontrollera vilken operation du valde. Börja med vad som är givet och vad du söker.');if(attempts>=2){progress.lower();diagnostic.start()}memoryReminder(i,feedback,outcome)}
+  else {const wrong=spec.wrong.filter(([w])=>Math.abs(v-w)<=Math.max(.0000001,Math.abs(w)*.0005));const outcome=j18.attempt(codeFor(i),i+':'+practiceRound,{correct:false,known:wrong.length===1,assisted,first:attempts===1});msg(wrong.length===1?wrong[0][1]:unitless?'Utgå från uttrycket i frågan och kontrollera ett steg i taget. Visa förklaringen om du vill se hur det räknas ut.':'Skriv gärna ett mellanled så att du kan kontrollera vilken operation du valde. Börja med vad som är givet och vad du söker.');if(attempts>=2){progress.lower();diagnostic.start()}memoryReminder(i,feedback,outcome)}
   if(attempts===1)control(feedback,'Visa ett förklarande steg',()=>{assisted=draft.assisted=true;j18.markHelp(codeFor(i));diagnostic.start()});
  }
  const checkButton=control(output,'Kontrollera mitt svar',check);checkButton.className='jf-primary';

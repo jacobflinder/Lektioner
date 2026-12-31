@@ -3,6 +3,13 @@ const Jafla17FyTasks=(()=>{
  const fmt=x=>String(Number(x.toFixed(9))).replace('.',',');
  const choice=(prompt,choices,correct,explain)=>({type:'choice',prompt,choices,correct,explain,foundation:explain,stepIndex:null});
  const num=(prompt,expected,unit,explain)=>({type:'number',prompt,expected:String(expected),unit,explain,foundation:explain,stepIndex:null,tolerance:1e-9});
+ function powerOfTen(e){
+  const value=10**e, expanded=e>0?Array(e).fill('10').join(' · '):'1 / ('+Array(-e).fill('10').join(' · ')+')';
+  const why='10^'+e+' = '+expanded+' = '+fmt(value)+'. '+(e>0?'Exponentens värde anger antalet faktorer 10.':'Minustecknet i exponenten betyder att vi tar inversen av den positiva tiopotensen.');
+  const candidates=e>0?[[10**(e-1),'Det är 10^'+(e-1)+'. I 10^'+e+' finns '+e+' faktorer 10: '+expanded+'.'],[10**(e+1),'Det är 10^'+(e+1)+'. Räkna antalet faktorer 10 i '+expanded+'.'],[10*e,'Exponentens värde anger antalet faktorer 10. Beräkna '+expanded+'.']]:[[10**(e+1),'Du har dividerat med 10 en gång för lite. Beräkna '+expanded+'.'],[10**(e-1),'Du har dividerat med 10 en gång för mycket. Beräkna '+expanded+'.'],[-value,'En negativ exponent gör inte talet negativt. Ta inversen: '+expanded+'.'],[10**(-e),'En negativ exponent ger inversen av 10^'+(-e)+'. Beräkna '+expanded+'.']];
+  const wrong=candidates.filter(([v],i)=>v!==value&&candidates.findIndex(([w])=>w===v)===i);
+  return {q:'Vad är 10^'+e+' som decimaltal?',v:value,u:'utan enhet',wrong,why,exponent:e,checks:[choice(e>0?'Vad betyder exponenten?':'Vad betyder minustecknet i exponenten?',e>0?['Antalet faktorer 10','10 multiplicerat med exponenten']:['Ta inversen av den positiva tiopotensen','Gör talet negativt'],0,e>0?'10^'+e+' betyder '+expanded+'.':'10^'+e+' = '+expanded+'.')]};
+ }
  function make(si,i,round,level,legacy){
   const k=round%12+1, harder=level===2, rho=[2.7,1,7.8,2.4,8.9,1.2][round%6],V=(harder?10:2)+k,m=Number((rho*V).toFixed(6));
   const spec=(q,v,u,wrong,why,checks,form)=>({q,v,u,wrong,why,checks,form});
@@ -28,7 +35,7 @@ const Jafla17FyTasks=(()=>{
   if(!si&&i===5&&(round>=3||harder))return spec('En bit har massan '+fmt(m)+' g och densiteten '+fmt(rho)+' g/cm³. Bestäm volymen.',V,'cm³',[[m*rho,'Du söker volymen. Dela massan med densiteten.']],'V = m/ρ = '+fmt(m)+' g / ('+fmt(rho)+' g/cm³) = '+V+' cm³.',densityChecks('volume'));
   if(!si&&i===7&&(round>=3||harder))return spec('Volymen ökar med '+V+' cm³ och massan med '+fmt(m)+' g. Bestäm grafens lutning.',rho,'g/cm³',[[m*V,'Lutning är ändring i y-led delad med ändring i x-led.']],'ρ = Δm/ΔV = '+fmt(m)+' g / '+V+' cm³ = '+fmt(rho)+' g/cm³.',densityChecks('slope'));
   if(si&&(round>=3||harder)){
-   if(i===0){const e=(harder?-1:1)*(k%6+1);return spec('Skriv 10^'+e+' som decimaltal.',10**e,'utan enhet',[[e,'Exponentens värde anger antalet faktorer tio.']],'10^'+e+' = '+fmt(10**e)+'.',[choice('Hur hanteras en negativ exponent?',['Ta inversen','Byt tecken på talet'],0,'10⁻³ = 1/10³.')]);}
+   if(i===0){const e=(harder?-1:1)*(k%6+1);return powerOfTen(e);}
    if(i===1||i===3){const t=k+2,v=harder?4.5:4,dist=v*t;return i===1?spec('En kropp rör sig '+fmt(dist)+' m på '+t+' s. Bestäm medelfarten.',v,'m/s',[[dist*t,'Dela sträckan med tiden.']],'v = s/t = '+fmt(dist)+' m / '+t+' s = '+fmt(v)+' m/s.',[]):spec('En kropp rör sig '+t+' s med '+fmt(v)+' m/s. Bestäm sträckan.',dist,'m',[[v/t,'Multiplicera hastigheten med tiden.']],'s = v · t = '+fmt(v)+' m/s · '+t+' s = '+fmt(dist)+' m.',[]);}
    if(i===2)return spec('Omvandla '+k+' km till meter.',k*1000,'m',[[k*10,'Kilo betyder tusen.']],k+' km = '+k*1000+' m.',[]);
    if(i===6)return spec('Omvandla '+fmt(k/10000)+' g till mg.',k/10,'mg',[[k/1e7,'Milligram är mindre än gram. Antalet blir större.']],fmt(k/10000)+' g = '+fmt(k/10)+' mg.',[]);
@@ -50,5 +57,5 @@ const Jafla17FyTasks=(()=>{
   if(si&&[2,6].includes(i))return [num('Vilken faktor hör till kilo eller omvandling från gram till milligram?',1000,'','1 km = 1000 m och 1 g = 1000 mg.')];
   return [choice('Vilket steg börjar du med?',['Identifiera given och sökt storhet','Skriv av ett tal utan enhet'],0,'Utgå från frågan och kontrollera enheterna.')];
  }
- return {make,checks};
+ return {make,checks,powerOfTen};
 })();
