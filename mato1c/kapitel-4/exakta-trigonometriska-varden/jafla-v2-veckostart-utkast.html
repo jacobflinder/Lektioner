@@ -2426,7 +2426,18 @@ let previous='';new MutationObserver(()=>{const text=feedback.textContent.trim()
   aMultiply:'<mn>12</mn><mo>·</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mn>12</mn><mo>·</mo><mfrac><mi>a</mi><mn>12</mn></mfrac>',
   aEnd:'<mi>a</mi><mo>=</mo><mn>6</mn><mspace width=".2em"/><mi mathvariant="normal">cm</mi>'
  };
- const figures=['Leta efter den räta vinkeln och jämför kateterna.','Diagonalen ligger mitt emot den räta vinkeln. De båda kateterna är lika långa.','Markera vinkeln 45°. Båda sidrollerna har längden 1.','Höjden delar basen och toppvinkeln i två. Den ursprungliga sidan 2 är hypotenusa.','Byt referensvinkel mellan 30° och 60°. Samma sida byter roll från motstående till närliggande.','Jämför de två kateterna. Hypotenusan förkortas i kvoten sinus genom cosinus.','Vid 0° ligger radien längs x-axeln. Vid 90° ligger den längs y-axeln. Tangens vid 90° saknar värde eftersom cosinus är noll.','Förläng med samma rot i täljare och nämnare.','Markera vinkeln, sedan den sökta sidan. Läs hypotenusan 12 cm.',''];
+ const figures=[
+  ['Börja med kvadratens två lika långa sidor.','Dra diagonalen. Den delar kvadraten i två rätvinkliga trianglar.','Den räta vinkeln är 90°. De andra två vinklarna är lika och summerar till 90°, alltså är de 45° vardera.'],
+  ['Leta efter den räta vinkeln. De två sidor som möts där är kateterna.','Båda kateterna har längden 1. Sidan mitt emot den räta vinkeln är hypotenusan.','Pythagoras ger d² = 1² + 1² = 2. Ta den positiva roten eftersom d är en längd.','@sqrt(2)'],
+  ['Välj vinkeln 45°. Sidan mitt emot vinkeln är motstående katet.','Den andra kateten möter vinkeln och är närliggande. Hypotenusan ligger mitt emot den räta vinkeln.','Båda kateterna är 1 och hypotenusan är √2. Därför blir sinus och cosinus lika.','@sqrt(2)/2'],
+  ['Leta efter den liksidiga triangelns tre sidor. Alla är 2.','Höjden delar basen i två delar med längden 1. Deltrianglarna är rätvinkliga.','I den ena deltriangeln är 2 hypotenusan och h en katet. Pythagoras ger h² = 2² − 1² = 3.','@sqrt(3)'],
+  ['Välj vinkeln 30° och följ sidan mitt emot den. Den är 1.','Den närliggande kateten är √3 och hypotenusan är 2. Sinus är 1/2 och cosinus är √3/2.','Vid 60° byter kateterna roller. Hypotenusan är fortfarande 2.'],
+  ['Vid 30° är motstående katet 1 och närliggande katet √3.','Sinus och cosinus har samma hypotenusa i nämnaren. När vi delar dem förkortas hypotenusan bort.','@1/sqrt(3)','Förläng med √3 för att få heltal i nämnaren.','@sqrt(3)/3'],
+  ['Vid 0° ligger radien längs den vågräta axeln. Den lodräta projektionen är 0.','Vid 90° ligger radien längs den lodräta axeln. Den vågräta projektionen är 0.','Tangens är sinus delat med cosinus. Vid 90° skulle vi dela med 0, så tangens är odefinierad.'],
+  ['Titta på rotuttrycket i nämnaren. Vi vill skriva nämnaren som ett heltal.','Multiplicera täljare och nämnare med samma rot. Bråkets värde ändras inte.','@sqrt(2)/2'],
+  ['Markera vinkeln 30° och hypotenusan 12 cm.','Motstående katet är a och närliggande är b. Använd sinus för a och cosinus för b.','Multiplicera båda leden med 12 i respektive ekvation.','#aEnd','#bEnd'],
+  []
+ ];
  let local=null,previousHidden=true,localIndex=-1,generation=100000,holder=null;
  function close(restore=true){if(!local)return;local.remove();local=null;holder=null;$('actions').hidden=false;if(restore)$('result').hidden=previousHidden}
  document.addEventListener('click',e=>{if(local&&e.target.closest('button')&&['Hitta förklaring','Alla begrepp'].includes(e.target.closest('button').textContent.trim()))close()},true);
@@ -2437,15 +2448,37 @@ let previous='';new MutationObserver(()=>{const text=feedback.textContent.trim()
   if(d?.type==='jafla:guide-figures'&&local&&holder?.isConnected&&d.index===localIndex&&d.generation===generation){JaflaLessonBridge.render(holder,d.figures);return}
   if(d?.type==='jafla:context'&&local&&(d.index!==localIndex||d.reset))close(false);
   if(d?.type!=='jafla17:local'||d.index!==index||index<0||index>=10)return;
-  const isFigure=d.kind==='figure',ls=isFigure?[figures[index]]:questions[index]?.[d.number];
+  const isFigure=d.kind==='figure',ls=isFigure?figures[index]:questions[index]?.[d.number];
   if(!ls?.length||!ls[0])return;
   close();localIndex=index;previousHidden=$('result').hidden;$('result').hidden=true;$('actions').hidden=true;
   local=document.createElement('section');local.className='result';local.id='j17-local';local.setAttribute('aria-label','Jafla – riktad hjälp');
   $('result').before(local);const h=document.createElement('h2');h.textContent=isFigure?'Förklara figuren':'Hjälp med frågan';local.append(h);
   const items=document.createElement('div'),nav=document.createElement('div');local.append(items,nav);
-  let shown=0;const next=button('Nästa steg',()=>reveal(shown+1));const back=button('Föregående steg',()=>reveal(shown-1));const again=button('Börja om',()=>reveal(1));function reveal(count){shown=Math.max(1,Math.min(ls.length,count));items.replaceChildren();for(let i=0;i<shown;i++){const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;align-items:center;margin:8px 0';const hand=document.createElement('span');hand.className='j17-point';hand.setAttribute('aria-label','Jafla pekar');const p=document.createElement('div');p.style.minWidth='0';const line=ls[i];if(line.startsWith('@'))p.innerHTML=J15.preview(line.slice(1));else if(line.startsWith('#')&&sym[line.slice(1)])p.innerHTML='<math display="block">'+sym[line.slice(1)]+'</math>';else p.textContent=line;if(i===shown-1)row.append(hand);row.append(p);items.append(row)}next.hidden=shown>=ls.length;back.hidden=shown<=1;again.hidden=shown<=1}
+  function drawConstruction(step){
+   if(!isFigure||![1,3].includes(index))return;
+   const square=index===1,ns='http://www.w3.org/2000/svg';
+   const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 320 240');svg.setAttribute('role','img');svg.setAttribute('aria-label',square?'Kvadratens konstruktion':'Liksidig triangel och höjd');svg.style.cssText='width:100%;max-width:380px;display:block;margin:auto';
+   const add=(tag,attrs,txt)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(txt)n.textContent=txt;svg.append(n)};
+   const path=(d,stroke='#17384b',width=3)=>add('path',{d,fill:'none',stroke,'stroke-width':width,'stroke-linecap':'round'});
+   const label=(x,y,t)=>add('text',{x,y,fill:'#17384b','font-size':16,'text-anchor':'middle'},t);
+   if(square){
+    path('M70 20H260V210H70Z');label(165,232,'1');label(48,120,'1');
+    if(step===1)path('M70 20V210H260','#a34a24',5);
+    if(step>=2){path('M70 20L260 210',step===2?'#a34a24':'#08766b',4);label(185,100,'d')}
+    if(step>=3){path('M70 191H89V210','#08766b');label(238,191,'45°');label(91,44,'45°')}
+   }else{
+    path('M50 205H270L160 14Z');label(92,105,'2');label(229,105,'2');
+    if(step===1)path('M50 205H270L160 14Z','#a34a24',4);
+    if(step<2)label(160,226,'2');
+    if(step>=2){path('M160 14V205','#a34a24',4);path('M160 190H175V205');label(105,225,'1');label(215,225,'1');label(174,120,'h')}
+    if(step>=3)label(179,49,'30°');
+   }
+   holder.replaceChildren(svg);
+  }
+  let shown=0;const next=button('Nästa steg',()=>reveal(shown+1));const back=button('Föregående steg',()=>reveal(shown-1));const again=button('Börja om',()=>reveal(1));function reveal(count){shown=Math.max(1,Math.min(ls.length,count));items.replaceChildren();for(let i=0;i<shown;i++){const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;align-items:center;margin:8px 0';const hand=document.createElement('span');hand.className='j17-point';hand.setAttribute('aria-label','Jafla pekar');const p=document.createElement('div');p.style.minWidth='0';const line=ls[i];if(line.startsWith('@'))p.innerHTML=J15.preview(line.slice(1));else if(line.startsWith('#')&&sym[line.slice(1)])p.innerHTML='<math display="block">'+sym[line.slice(1)]+'</math>';else p.textContent=line;if(i===shown-1)row.append(hand);row.append(p);items.append(row)}drawConstruction(shown);next.hidden=shown>=ls.length;back.hidden=shown<=1;again.hidden=shown<=1}
+  holder=document.createElement('div');local.insertBefore(holder,items);
   nav.append(next,back,again,button('Tillbaka till Jafla',()=>close()));reveal(1);
-  holder=document.createElement('div');local.insertBefore(holder,items);send('jafla:guide-figure',{index,generation:++generation});
+  if(isFigure&&[1,3].includes(index))drawConstruction(shown);else send('jafla:guide-figure',{index,generation:++generation});
  });
 })();
 

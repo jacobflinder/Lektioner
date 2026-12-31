@@ -53,7 +53,14 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
   assert(await frame.locator('#result').isHidden());assert(await frame.locator('#actions').isVisible());
   await page.locator('.slide.active').getByRole('button',{name:'Förklara figuren',exact:true}).click();
   await frame.locator('#j17-local').getByRole('heading',{name:'Förklara figuren'}).waitFor();
-  await frame.locator('#j17-local .jafla-source-figures img').first().waitFor();
+  await frame.locator('#j17-local svg').waitFor();
+  assert.equal(await frame.locator('#j17-local svg path').count(),2);
+  await frame.locator('#j17-local').getByRole('button',{name:'Nästa steg'}).click();
+  assert.equal(await frame.locator('#j17-local svg path').count(),2);
+  assert.match(await frame.locator('#j17-local').innerText(),/diagonalen/);
+  await frame.locator('#j17-local').getByRole('button',{name:'Nästa steg'}).click();
+  assert.equal(await frame.locator('#j17-local svg path').count(),3);
+  await frame.locator('#j17-local').getByRole('button',{name:'Föregående steg'}).click();
   await page.screenshot({path:'/tmp/j17-evidence/exakta-figur-'+width+'.png',fullPage:true});
   await frame.locator('#j17-local').getByRole('button',{name:'Tillbaka till Jafla'}).click();assert(await frame.locator('#actions').isVisible());
   for(const i of [0,1,2,3,4,5,6,8,9]){
