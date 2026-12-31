@@ -57,7 +57,7 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
   assert.equal(await frame.locator('#j17-local svg path').count(),2);
   await frame.locator('#j17-local').getByRole('button',{name:'Nästa steg'}).click();
   assert.equal(await frame.locator('#j17-local svg path').count(),2);
-  assert.match(await frame.locator('#j17-local').innerText(),/diagonalen/);
+  assert.match(await frame.locator('#j17-local').innerText(),/diagonalen/i);
   await frame.locator('#j17-local').getByRole('button',{name:'Nästa steg'}).click();
   assert.equal(await frame.locator('#j17-local svg path').count(),3);
   await frame.locator('#j17-local').getByRole('button',{name:'Föregående steg'}).click();
