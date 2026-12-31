@@ -711,3 +711,6 @@ Densitet bild 7: ordet startavgift låg över taxins linje i bildartefakten frå
 
 ### J17-LUNA-10 · 2026-12-31 · P2 · PR 652
 WebKit 390, Densitet bild 5 i klassrum och repetition: långa enhetskedjor gav dokumentbredd 410 px. Bildartefakt 18334994185 i körning 52978220945 visar klippningen. Delade kedjorna i fullständiga likheter med bevarade enheter och lade till ett webbläsarprov av sidbredden efter öppning. Ny webbläsarkörning krävs på korrigerad kod.
+
+### J17-LUNA-11 · 2026-12-31 · P2 · PR 652
+SI och Densitet: ordinarie lektionsstöd använde matematiska bråk även för rena enhetskvoter. Ändrat dessa till upprätta enheter med snedstreck i MathML. Storhetskvoter och räknebråk behålls. Lokalt prov av genererade lektionsdata, även dolda steg och sammanfattningar, passerar med .github/qa/jafla17-units.cjs. Ny webbläsarkontroll av den ändrade visningen krävs.

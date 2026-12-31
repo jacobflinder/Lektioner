@@ -25,7 +25,8 @@ PR #652 innehåller SI-systemet, Densitet och Exakta trigonometriska värden. Gr
 1. Ma3c bild 2, J17-SOL-08. Före beskrev figurhjälpen diagonalen innan den syntes. Efter byggs kvadrat och diagonal stegvis med markering av det nya objektet. Motsvarande höjd i den liksidiga triangeln visas när den införs. Riktade prov kontrollerar nästa/föregående steg och markerat objekt.
 2. Densitet bild 7, J17-LUNA-09. På den inspekterade bilden låg ordet startavgift över taxins linje. Etiketten flyttades under linjen och ovanför x-axeln i densitet.js. Den korrigerade SVG:n renderades separat och inspekterades. Ett webbläsarprov för etikettens läge har lagts till. Omprov på den nya kodrevisionen krävs.
 3. Densitet bild 5, J17-LUNA-10. WebKit 390 visade två för breda enhetskedjor. Varje omvandling är nu delad i två fullständiga likheter med bibehållna enheter. Nytt webbläsarprov kontrollerar sidbredden efter öppning.
-4. SI och Densitet. Sammansatta enheter visas upprätt på samma rad med snedstreck. Storhetskvoter behåller bråkstreck. Hjälpen för literfrågan visar kubens tre dimensioner och följs av en egen fråga. Se Sols protokoll för tidigare rättelser och testbevis.
+4. SI och Densitet, J17-LUNA-11. Även den ordinarie lektionens enhetsuttryck hade kvar lodräta bråk. Enhetskvoterna återges nu med upprätta symboler och snedstreck i MathML. Storhetskvoter och matematiska bråk behåller bråkstreck. Ett prov granskar även dolda steg och sammanfattningar.
+5. SI och Densitet. Sammansatta enheter visas upprätt på samma rad med snedstreck. Storhetskvoter behåller bråkstreck. Hjälpen för literfrågan visar kubens tre dimensioner och följs av en egen fråga. Se Sols protokoll för tidigare rättelser och testbevis.
 
 ## Bildvis kontroll
 
@@ -47,7 +48,7 @@ Startvyer och öppnade steg jämfördes i de insamlade skärmbilderna. Tabellen 
 
 ## Test och faktisk bildinspektion
 
-- Lokalt passerar parser- och räkneproven, sju genererade kopior och 205 versionsbindningar över 1 415 poster.
+- Lokalt passerar även `node .github/qa/jafla17-units.cjs` för båda lektionernas genererade innehåll. Därutöver passerar parser- och räkneproven, sju genererade kopior och 205 versionsbindningar över 1 415 poster.
 - [Riktad pilotmatris](https://github.com/jacobflinder/Lektioner/actions/runs/52978220945) på fa7114886a37bf454b2e17d73c79675bcba1325d: Chromium och WebKit PASS. Den prövar fyra bredder, elevsvar, återgång, ekvationsfel, figurens nästa/föregående steg och lokala frågor. Den nya grafetiketten ingick inte i den revisionen.
 - Samma körnings bildartefakter innehåller 107 tillstånd per avslutad kombination, med start, steg, detalj och vissa avslöjanden. Chromium 390/768/1280/1920 och WebKit 390/768/1280 var klara vid granskningen. Bilder i klassrum och repetition samt Ma3c:s lektion har inspekterats i urval. Särskilt granskades konstruktionssteg, kuber, enheter och taxigraf. WebKit 390 visade ett överflöde på Densitet bild 5 som rättats efter insamlingen. Inspektionen täcker inte varje bild och representativt tillstånd i alla åtta kombinationer.
 - [Omprov på korrigerad kod](https://github.com/jacobflinder/Lektioner/actions/runs/52978571230) avser endast föregående kodrevision och är ännu inte slutfört vid denna notering. Körningen omfattar även den nya etikettkontrollen. Den ska kontrolleras på rätt SHA före slutgrind.

@@ -25,6 +25,7 @@ jobs:
       - run: |
           node jafla/pedagogik/sync-jafla15.mjs --check
           node .github/qa/jafla17-unit.cjs
+          node .github/qa/jafla17-units.cjs
           node jafla/vecka4/build-live-source-versions.mjs --check
       - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps ${{ matrix.browser }}
       - run: |
