@@ -4,6 +4,9 @@ on:
     branches: ['sol/jafla-1.7-piloter', 'sol/jafla-1.7-forklaringar']
     paths:
       - 'jafla/pedagogik/jafla17*'
+      - 'jafla/pedagogik/jafla15*'
+      - 'jafla/vecka3/math.js'
+      - 'jafla/vecka4/norm-tasks.js'
       - 'jafla/pedagogik/jafla18*'
       - 'fy1/kapitel-2/**'
       - 'mato1c/kapitel-4/exakta-trigonometriska-varden/**'
@@ -13,6 +16,9 @@ on:
   pull_request:
     paths:
       - 'jafla/pedagogik/jafla17*'
+      - 'jafla/pedagogik/jafla15*'
+      - 'jafla/vecka3/math.js'
+      - 'jafla/vecka4/norm-tasks.js'
       - 'jafla/pedagogik/jafla18*'
       - 'fy1/kapitel-2/**'
       - 'mato1c/kapitel-4/exakta-trigonometriska-varden/**'
@@ -37,6 +43,8 @@ jobs:
       - run: |
           node jafla/pedagogik/sync-jafla15.mjs --check
           node .github/qa/jafla17-unit.cjs
+          node .github/qa/jafla17-all-generators.cjs
+          node jafla/vecka4/check-norm-tasks.mjs
           node .github/qa/jafla17-units.cjs
           node .github/qa/jafla18-unit.cjs
           node jafla/vecka4/build-live-source-versions.mjs --check

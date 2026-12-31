@@ -383,11 +383,11 @@ function fig(type,v={}){
  if(type==='heat'){b=rect(34,68,135,90,'#fce5cc')+rect(221,68,135,90,'#d8edf0')+arrow(170,110,220,110,'#a94e12')+txt(44,55,'Varmare')+txt(239,55,'Kallare')+txt(80,184,'Energi överförs vid temperaturskillnad.');label='Värme överförs spontant från högre till lägre temperatur.'}
  if(type==='thermal'){b=rect(55,45,95,140)+rect(75,65,55,100,'#f8cb91')+arrow(155,113,220,113,'#a94e12')+txt(230,94,'m = '+v.m+' kg')+txt(230,119,'ΔT = '+v.dt+' K')+txt(230,144,'c = '+v.c+' J/(kg·K)');label='Storheterna i Q = mcΔT hör till samma föremål.'}
  if(type==='wave'){let pts=[];for(let i=0;i<=320;i++){let x=i/320*4*Math.PI,y=120-35*Math.sin(x)-(v.n?20*Math.sin(v.n*x):0);pts.push((35+i)+','+y.toFixed(2))}b=line(35,120,360,120)+line(35,42,35,194)+'<polyline points="'+pts.join(' ')+'" fill="none" stroke="#176c88" stroke-width="2.5"/>'+txt(35,32,'Utslag')+txt(265,190,'Läge')+txt(35,218,v.n?'Grundton + överton':'Periodisk våg');label='Kurvan visar hur utslaget varierar längs vågen i modellen.'}
- if(type==='mag'){b=rect(70,35,240,150);for(let x=95;x<310;x+=35)for(let y=55;y<185;y+=32)b+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="none" stroke="#205e83"/>'+line(x-3,y-3,x+3,y+3)+line(x-3,y+3,x+3,y-3);b+=arrow(190,153,190,67,'#a94e12')+arrow(190,110,275,110,'#176c88')+txt(14,210,'B in i planet')+txt(135,230,'I uppåt')+txt(247,92,'F åt höger');label='Kryss visar fält in i bilden. Ström uppåt ger kraft åt höger.'}
+ if(type==='mag'){b=rect(70,35,240,150);for(let x=95;x<310;x+=35)for(let y=55;y<185;y+=32)b+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="none" stroke="#205e83"/>'+line(x-3,y-3,x+3,y+3)+line(x-3,y+3,x+3,y-3);b+=arrow(190,153,190,67,'#a94e12')+arrow(190,110,105,110,'#176c88')+txt(14,210,'B in i planet')+txt(135,230,'I uppåt')+txt(72,92,'F åt vänster');label='Kryss visar fält in i bilden. Ström uppåt ger kraft åt vänster.'}
 
  if(type==='phase'){b=line(45,180,345,180)+line(45,180,45,34)+line(50,155,130,95,'#176c88')+line(130,95,260,95,'#a94e12')+line(260,95,330,43,'#176c88')+txt(7,28,'T')+txt(285,204,'Energi')+txt(140,83,'Smältning')+txt(55,143,'Is')+txt(300,38,'Vatten');label='Temperaturen är konstant under smältningen i modellen trots att energi tillförs.'}
  if(type==='particle'){b=rect(50,32,260,145);for(let x=75;x<310;x+=35)for(let y=52;y<170;y+=32)b+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="none" stroke="#205e83"/>'+line(x-3,y-3,x+3,y+3)+line(x-3,y+3,x+3,y-3);
- b+='<circle cx="170" cy="111" r="13" fill="#f3b35e" stroke="#205e83"/>'+txt(165,116,'+')+arrow(170,100,170,50,'#a94e12')+arrow(183,111,270,111)+txt(180,49,'v')+txt(271,107,'F')+txt(45,205,'B in i planet');label='En positiv laddning rör sig uppåt i ett magnetfält in i planet och påverkas åt höger.'}
+ b+='<circle cx="170" cy="111" r="13" fill="#f3b35e" stroke="#205e83"/>'+txt(165,116,'+')+arrow(170,100,170,50,'#a94e12')+arrow(157,111,85,111)+txt(180,49,'v')+txt(70,107,'F')+txt(45,205,'B in i planet');label='En positiv laddning rör sig uppåt i ett magnetfält in i planet och påverkas åt vänster.'}
  if(type==='motion'){b=rect(60,77,65,58)+arrow(125,105,275,105)+txt(67,110,'Partikel')+txt(190,90,'v = '+v.v+' m/s')+txt(60,170,'Rörelseenergi: Eₖ = mv²/2');label='Hastighetspilen hör till partikeln. Rörelseenergin beror på massan och hastigheten i kvadrat.'}
  if(type==='electric'){b=rect(55,38,12,146,'#d8edf0')+rect(315,38,12,146,'#fce5cc')+txt(45,28,'−')+txt(315,28,'+');for(let y=65;y<=165;y+=34)b+=arrow(305,y,78,y);b+='<circle cx="190" cy="113" r="13" fill="#f3b35e" stroke="#205e83"/>'+txt(185,118,'+')+txt(98,210,'E = '+v.e+' N/C');label='Fältet går från plus till minus. En positiv laddning påverkas i fältets riktning.'}
 
@@ -419,7 +419,77 @@ function fig(type,v={}){
 
  return b?'<figure><svg viewBox="0 0 390 245" role="img" aria-label="'+escape(label)+'">'+b+'</svg><figcaption>'+escape(label)+'</figcaption></figure>':'';
 }
-const mml=s=>'<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow>'+String(s).match(/\d+(?:[.,]\d+)?|[A-Za-zÅÄÖåäöα-ωΑ-Ω]+|[^\s]/gu).map(t=>/^\d/.test(t)?'<mn>'+escape(t)+'</mn>':/^[A-Za-zÅÄÖåäöα-ωΑ-Ω]+$/u.test(t)?'<mi>'+escape(t)+'</mi>':'<mo>'+escape(t)+'</mo>').join('')+'</mrow></math>';
+// Render the authored expressions as MathML. Keep fractions, powers and units
+// structural so the same notation remains readable on small screens.
+const mml=s=>{
+ const supers='⁰¹²³⁴⁵⁶⁷⁸⁹',subs='₀₁₂₃₄₅₆₇₈₉';
+ const superMap=Object.fromEntries([...supers].map((c,i)=>[c,String(i)]));superMap['⁻']='−';
+ const subMap=Object.fromEntries([...subs].map((c,i)=>[c,String(i)]));Object.assign(subMap,{'ₙ':'n','ₖ':'k'});
+ const tag=(name,x,attrs='')=>'<'+name+attrs+'>'+x+'</'+name+'>';
+ const row=x=>tag('mrow',x), mo=x=>tag('mo',escape(x)), mn=x=>tag('mn',escape(String(x).replace('.',',')));
+ const mi=(x,unit=false)=>tag('mi',escape(x),unit?' mathvariant="normal"':'');
+ const power=(base,exp)=>tag('msup',row(base)+row(exp));
+ const fraction=(a,b)=>tag('mfrac',row(a)+row(b));
+ function postfix(base,chars,table,tagName){
+  const v=[...chars].map(c=>table[c]).join(''),n=/^−/.test(v)?mo('−')+tag('mn',escape(v.slice(1))):/^\d+$/.test(v)?tag('mn',escape(v)):mi(v);
+  return tag(tagName,row(base)+row(n));
+ }
+ function unitPart(part){
+  const match=part.match(/^(.+?)([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)$/);
+  if(!match)return mi(part,true);
+  const exp=[...match[2]].map(c=>superMap[c]).join('');
+  return power(mi(match[1],true),exp.startsWith('−')?mo('−')+mn(exp.slice(1)):mn(exp));
+ }
+ function unit(text){
+  const parts=text.split('/');
+  const product=x=>x.split('·').map(unitPart).join(mo('·'));
+  return parts.length===2?fraction(product(parts[0]),product(parts[1])):product(text);
+ }
+ function render(text){
+  const t=text.trim();if(!t)return '';
+  let depth=0,bar=false,equals=[],signs=[],slashes=[];
+  for(let i=0;i<t.length;i++){
+   const c=t[i];
+   if(c==='(')depth++;else if(c===')')depth--;else if(c==='|')bar=!bar;
+   if(depth||bar)continue;
+   if('=≈≠<>≤≥'.includes(c))equals.push(i);
+   else if((c==='+'||c==='−'||c==='-')&&i>0&&!/[=≈≠<>≤≥+−*/·(eE-]\s*$/.test(t.slice(0,i)))signs.push(i);
+   else if(c==='/')slashes.push(i);
+  }
+  const split=(positions)=>{
+   let last=0,result='';
+   for(const i of positions){result+=render(t.slice(last,i))+mo(t[i]==='-'?'−':t[i]);last=i+1}
+   return row(result+render(t.slice(last)));
+  };
+  if(equals.length)return split(equals);
+  if(signs.length)return split(signs);
+  if(slashes.length){const i=slashes.at(-1);return fraction(render(t.slice(0,i)),render(t.slice(i+1)))}
+  const tokens=t.match(/\d+(?:[.,]\d+)?(?:[eE][+−-]?\d+)?|(?:arcsin|arccos|sin|cos|tan|ln|på)|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+|[₀₁₂₃₄₅₆₇₈₉ₙₖ]+|[^\s]/gu)||[];
+  let out='';
+  for(let i=0;i<tokens.length;i++){
+   let x=tokens[i],node;
+   if(/^\d/.test(x)){
+    const [mant,exp]=x.toLowerCase().split('e');
+    node=exp===undefined?mn(mant):row(mn(mant)+mo('·')+power(mn(10),(/^[−-]/.test(exp)?mo('−')+mn(exp.slice(1)):mn(exp.replace('+','')))));
+   }else if(x==='√'&&/^\d/.test(tokens[i+1]||'')){node=tag('msqrt',mn(tokens[++i]))}
+   else if(['sin','cos','tan','ln','arcsin','arccos'].includes(x))node=mi(x,true);
+   else if(x==='på')node=tag('mtext',' på ');
+   else if(/^[A-Za-zÅÄÖåäöµα-ωΑ-Ω]$/u.test(x))node=mi(x);
+   else if(x==='('){let n=1,j=i+1;for(;j<tokens.length&&n;j++){if(tokens[j]==='(')n++;if(tokens[j]===')')n--}
+    if(n){node=mo(x)}else{node=row(mo('(')+render(tokens.slice(i+1,j-1).join(' '))+mo(')'));i=j-1}
+   }else node=mo(x==='-'?'−':x);
+   const next=tokens[i+1];
+   if(next&&[...next].every(c=>Object.hasOwn(superMap,c))){node=postfix(node,next,superMap,'msup');i++}
+   else if(next&&[...next].every(c=>Object.hasOwn(subMap,c))){node=postfix(node,next,subMap,'msub');i++}
+   out+=node;
+  }
+  return row(out);
+ }
+ let expr=String(s).trim(),suffix='';
+ const units=['m/s²','m/s','N/C','N·s','m²','m³','Hz','Wb','Bq','J','N','C','T','K','V','kg','m','s'];
+ for(const u of units)if(expr.endsWith(' '+u)){expr=expr.slice(0,-u.length).trimEnd();suffix=unit(u);break}
+ return '<math xmlns="http://www.w3.org/1998/Math/MathML">'+row(render(expr)+(suffix?'<mspace width="0.25em"/>'+suffix:''))+'</math>';
+};
 function task(id,topic,serial=0){
  if(!lookup(id))return null;
  const k=2+Math.abs(Math.trunc(serial))%5, t=Number(topic);
@@ -444,13 +514,13 @@ function task(id,topic,serial=0){
  }
  if(id==='live-norm-klang'){
   if(t===0||t===1){const base=80+k*20,n=t===0?2:3+k%3;return result('En harmonisk ton har grundfrekvensen '+base+' Hz. Bestäm frekvensen för harmonisk nummer '+n+' i Hz.',base*n,'Hz','Den n:te harmoniska har n gånger grundfrekvensen.',[step('Identifiera','Grundfrekvensen är '+base+' Hz och ordningstalet är '+n+'.'),step('Multiplicera','Frekvenserna i den harmoniska serien är heltalsmultiplar.','fₙ = n · f₁'),step('Resultat','Multiplicera.','f = '+n+' · '+base+' = '+base*n+' Hz')],f('wave',{n}),cp('Vilket är ordningstalet?',n,'Läs harmonisk nummer i frågan.'))}
-  if(t===2){const f0=100*k,v=340;return {...result('En ljudvåg har frekvensen '+f0+' Hz och hastigheten 340 m/s. Bestäm våglängden i meter.',Number((v/f0).toFixed(4)),'m','Använd v=fλ.',[step('Samband','Hastigheten är frekvens gånger våglängd.','v = fλ'),step('Lös ut','Dela med frekvensen.','λ = v/f'),step('Beräkna','Sätt in värdena.','λ = 340/'+f0+' = '+Number((v/f0).toFixed(4))+' m')],f('wave',{n:0})),exact:false,tolerance:0.00005}}
+  if(t===2){const f0=100*k,v=340;return {...result('En ljudvåg har frekvensen '+f0+' Hz och hastigheten 340 m/s. Bestäm våglängden i meter. Avrunda vid behov till fyra decimaler.',Number((v/f0).toFixed(4)),'m','Använd v=fλ.',[step('Samband','Hastigheten är frekvens gånger våglängd.','v = fλ'),step('Lös ut','Dela med frekvensen.','λ = v/f'),step('Beräkna','Sätt in värdena.','λ = 340/'+f0+' ≈ '+Number((v/f0).toFixed(4))+' m')],f('wave',{n:0})),exact:false,tolerance:0.00005}}
   return choice('Två instrument spelar samma grundfrekvens. Vad kan ge olika klang?',['Olika fördelning av övertonernas styrka.','Grundfrekvensen måste vara olika.','Alla ljudvågor har alltid samma form.'],0,'Övertonernas relativa styrkor påverkar den sammanlagda vågens form och klang.',f('wave',{n:2}));
  }
  if(id==='live-norm-emdemo'){
   if(t===0)return choice('Kryssen i figuren visar ett magnetfält in i bildplanet. Vilken riktning har B?',['In i bildplanet','Ut ur bildplanet','Uppåt i bildplanet'],0,'Kryss markerar en pil som går bort från betraktaren. En punkt markerar motsatt riktning.',f('mag'));
-  if(t===3)return choice('Strömmen i figuren vänds medan magnetfältet är oförändrat. Åt vilket håll verkar då kraften?',['Åt vänster','Åt höger','Kraften försvinner'],0,'När strömmen vänds byter den magnetiska kraften riktning. Jämför med pilen i ursprungsläget.',f('mag'));
-  if(t===1)return choice('I figuren går strömmen uppåt och magnetfältet in i bildplanet. Åt vilket håll verkar kraften på ledaren?',['Åt höger','Åt vänster','Uppåt'],0,'Strömriktning kryss fältriktning ger kraft åt höger. Kraften är vinkelrät mot båda.',f('mag'));
+  if(t===3)return choice('Strömmen i figuren vänds medan magnetfältet är oförändrat. Åt vilket håll verkar då kraften?',['Åt höger','Åt vänster','Kraften försvinner'],0,'När strömmen vänds byter den magnetiska kraften riktning. Jämför med pilen i ursprungsläget.',f('mag'));
+  if(t===1)return choice('I figuren går strömmen uppåt och magnetfältet in i bildplanet. Åt vilket håll verkar kraften på ledaren?',['Åt vänster','Åt höger','Uppåt'],0,'Använd högerhandsregeln för strömmens riktning och magnetfältet. Kraften pekar åt vänster, vinkelrätt mot båda.',f('mag'));
   const B=k/10,v=1000*k,q=2e-6,F=q*v*B;return result('En positiv laddning på 2 µC rör sig vinkelrätt mot ett fält på '+B+' T med '+v+' m/s. Bestäm kraftens belopp i N.',Number(F.toPrecision(8)),'N','Vid 90° är sin θ=1.',[step('Vinkel','Hastigheten står vinkelrätt mot fältet.'),step('Samband','Använd F=|q|vB sin θ.','F = |q|vB'),step('Sätt in','Omvandla mikroculomb till coulomb.','F = 0,000002 · '+v+' · '+B+' = '+Number(F.toPrecision(8))+' N')],f('particle',{v,B}),cp('Hur många coulomb är 2 µC?',0.000002,'Mikro betyder en miljondel.'));
  }
  if(id==='live-norm-emrakna'){

@@ -44,7 +44,9 @@ status(E.make('exact',1,0,1),'2√2','correct');
 status(E.make('circle',2,0,1),'1','correct');
 status(E.make('decay',3,0,1),'160','correct');
 status(E.make('flux',18,0,1),'-2','correct');
-status(E.make('flux',18,2,1),'0','correct');
+const nonzeroFlux=E.make('flux',18,2,1);
+assert.notEqual(E.val(E.parse(nonzeroFlux.expected)),0,'distractors must not coincide with the correct flux');
+status(nonzeroFlux,nonzeroFlux.expected,'correct');
 assert.equal(E.assess(exact,'√2/2').text,'Rätt!');
 assert.equal(E.assess(E.make('circle',9,2,1),'23,58; 156,42').text,'Rätt! Båda vinklarna ligger i intervallet.');
 assert.ok(E.assess(exact,'1/√2').text.length>6,'form-specific feedback remains');
@@ -225,7 +227,7 @@ assert.equal(diagnosticCases,1584);assert.equal(checkpointCount,4688);
 assert.ok(roundedWrongCount>0);assert.equal(roundedWrongCount,roundedHandledCount);
 assert.ok(ambiguousCount>0);
 assert.equal(E.assess(E.make('triangle',3,0,1),'20,78').known,true);
-assert.equal(E.assess(E.make('flux',18,2,1),'0').status,'correct');
+assert.equal(E.assess(nonzeroFlux,'0').status,'wrong');
 console.log('PASS '+roundedHandledCount+' rounded wrong answers and '+ambiguousCount+' ambiguous authored matches');
 console.log('PASS '+diagnosticCases+' diagnostic cases and '+checkpointCount+' checkpoint evaluations');
 
@@ -504,7 +506,7 @@ async function verifySharedFocus(page,frame,kind,width){
     await preview.locator('[aria-label="Vinkel 2"] math').waitFor();
    }else if(q.unit){
     await input.fill(q.expected+q.unit);
-    await preview.locator('math mi[mathvariant="normal"]').waitFor();
+    await preview.locator('math mi[mathvariant="normal"]').first().waitFor();
    }else await input.fill(q.expected);
    await frame.getByRole('button',{name:'Kontrollera',exact:true}).click();
    assert.ok([3,4,6].includes(await pose()),'Positiv gest vid rätt svar');
@@ -633,7 +635,7 @@ async function verifySharedFocus(page,frame,kind,width){
    throw error;
   }
   await verifyDialogue(nf,input,E.diagnose(q,'newton',i,0,1));
-  await input.fill(q.expected+' '+q.unit);await nf.locator('.j15-preview math mi[mathvariant="normal"]').waitFor();await nf.getByRole('button',{name:'Kontrollera',exact:true}).click();
+  await input.fill(q.expected+' '+q.unit);await nf.locator('.j15-preview math mi[mathvariant="normal"]').first().waitFor();await nf.getByRole('button',{name:'Kontrollera',exact:true}).click();
   assert.match(await feedback.textContent(),/^Rätt!/);
   for(let j=0;j<q.steps.length;j++){
    const before=await nf.locator('#math .solution-step').evaluateAll(a=>a.map(e=>e.innerHTML));

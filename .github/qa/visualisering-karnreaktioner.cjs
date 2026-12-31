@@ -98,15 +98,16 @@ async function chain(p,tag){
  };
  eq(withoutRuntime(unitReviewedPanel),withoutRuntime(previousPanel),'unit repair changes only shared runtime and UI');
  const stripLocal=h=>h.replace(/\n?\/\* Jafla local CSS begin \*\/[\s\S]*?\/\* Jafla local CSS end \*\/\n?/,'').replace(/\n?\/\* Jafla local guide begin \*\/[\s\S]*?\/\* Jafla local guide end \*\/\n?/,'');
- // The only panel change is the shared nuclear figure correction, checked
- // against the pre-change source and the pinned didactic content commit.
+ // The shared nuclear figure correction is checked against pinned sources.
  const figurePath='gemensamt/lektionsfigurer-vecka2.js';
  const previousFigure=execFileSync('git',['show','deb876e4730e5c14195c6fb5ecad05ed1f7464f8:'+figurePath],{encoding:'utf8'});
  const didacticFigure=execFileSync('git',['show','2519e0cb51b7f06d60153fffac6651744d82aa5d:'+figurePath],{encoding:'utf8'});
  eq(await fs.readFile(figurePath,'utf8'),didacticFigure,'pinned didactic figure source');
  eq(unitReviewedPanel.split(previousFigure).length,2,'one exact previous shared figure source');
  const didacticPanel=unitReviewedPanel.replace(previousFigure,didacticFigure);
- eq(stripLocal(panel).replace(/\s+<\/style>/,'</style>').replace(/\s+<\/script>/,'</script>'),stripLocal(didacticPanel).replace(/\s+<\/style>/,'</style>').replace(/\s+<\/script>/,'</script>'),'preserved reviewed panel outside generated local guide and intentional shared figure change');
+ // The shared runtime is regenerated separately and checked by sync-jafla15.
+ // Preserve the rest of the reviewed panel and its authored question bank.
+ eq(withoutRuntime(panel).replace(/\s+<\/style>/,'</style>').replace(/\s+<\/script>/,'</script>'),withoutRuntime(didacticPanel).replace(/\s+<\/style>/,'</style>').replace(/\s+<\/script>/,'</script>'),'preserved reviewed panel outside generated runtime, local guide and intentional shared figure change');
 
  const bank=h=>JSON.parse(h.match(/const data=(\[[^\n]*\]);/)[1]);
  const before=bank(old(root+'jafla-panel.html')),after=bank(panel);
