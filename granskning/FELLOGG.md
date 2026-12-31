@@ -736,3 +736,7 @@ WebKit 390, Densitet bild 2: den sammanhängande omvandlingen från meter per mi
 ### J18-LUNA-01 · 2026-12-31 · P2 · Åtgärdad
 - Ma3c Exakta trigonometriska värden, bild 4. Den statiska SVG-triangeln i index.html hade höjd 255 och bas 361 i stället för en liksidig proportion. Den dynamiska konstruktionen använde korrekta proportioner. Reservbilden har nu bas 290 och höjd 251,147, med flyttade etiketter. Kontrollera statisk och dynamisk geometri i browserprovet.
 - De fyra källkorten och deras källkarta är återbundna efter granskning av att endast SVG-geometrin ändrades. Vid första CI-omprovet upptäcktes den saknade kortbindningen. Lokala katalog- och publiceringsprov passerar efter rättelsen. Slutlig webbläsar- och publiceringskontroll återstår.
+
+### J18-LUNA-02 · 2026-12-31 · P1 · Blockerad
+
+Ma3c Exakta trigonometriska värden hänvisar till s. 221 och 4113–4119. Lärarens plan anger s. 221, medan en extern plan för 5000+ 3c 2021 anger s. 219 och en annan uppgiftsfördelning. Planerna kan avse olika upplagor eller urval. Den aktuella bokens relevanta sidor och samtliga deluppgifter har inte kunnat verifieras. Fy1:s sid- och uppgiftsintervall stöds av kursplaneringen och tidigare källkartor, men fullständig kontroll av deluppgifterna saknas även där. Verifiera aktuell upplaga och aktuella sidor innan publiceringsgrinden K10 stängs. Ingen sid- eller metodändring görs utifrån en extern plan ensam.
