@@ -2,7 +2,7 @@
 
 ## Omfattning och beslut
 
-PR #652 innehåller SI-systemet, Densitet och Exakta trigonometriska värden. Granskningen omfattar kodrevisionen med rättade enheter, peketiketter och markering av aktuellt matematiskt led i Densitet. Webbläsaromprov på den senaste kodrevisionen återstår. Se [Sols protokoll](jafla-1.7-sol-protokoll.md), [granskningsrutinen](jafla-1.7-protokoll.md) och [K01–K26](gemensam-checklista.md).
+PR #652 innehåller SI-systemet, Densitet och Exakta trigonometriska värden. Granskningen omfattar kodrevisionen med rättade enheter, peketiketter och markering av aktuellt matematiskt led i Densitet. Riktade webbläsarprov och bildinsamling passerade på kodrevision bdaa1c4622f0cf0db4bc3764a476cab5c9f6e96b. Fullständig manuell bild- och källkontroll återstår. Se [Sols protokoll](jafla-1.7-sol-protokoll.md), [granskningsrutinen](jafla-1.7-protokoll.md) och [K01–K26](gemensam-checklista.md).
 
 **Beslut: lämnas för lärarens granskning i PR. Ingen elevpublicering eller generell standardattest.** Full färdigstatus är ännu inte styrkt. Särskilt saknas full oberoende kontroll av samtliga äldre lösningar och bokuppgifter samt avslutad bildinspektion enligt K20/K22. Se matrisen. Ingen ändring av ordinarie metod eller skyddade uppföljningar är avsedd.
 
@@ -23,10 +23,10 @@ PR #652 innehåller SI-systemet, Densitet och Exakta trigonometriska värden. Gr
 ## Rättelser och före/efter
 
 1. Ma3c bild 2, J17-SOL-08. Före beskrev figurhjälpen diagonalen innan den syntes. Efter byggs kvadrat och diagonal stegvis med markering av det nya objektet. Motsvarande höjd i den liksidiga triangeln visas när den införs. Riktade prov kontrollerar nästa/föregående steg och markerat objekt.
-2. Densitet bild 7, J17-LUNA-09. På den inspekterade bilden låg ordet startavgift över taxins linje. Etiketten flyttades under linjen och ovanför x-axeln i densitet.js. Den korrigerade SVG:n renderades separat och inspekterades. Ett webbläsarprov för etikettens läge har lagts till. Omprov på den nya kodrevisionen krävs.
+2. Densitet bild 7, J17-LUNA-09. På den inspekterade bilden låg ordet startavgift över taxins linje. Etiketten flyttades under linjen och ovanför x-axeln i densitet.js. Den korrigerade SVG:n renderades separat och inspekterades. Ett webbläsarprov för etikettens läge har lagts till. Omprov genomfört i slutkörningen nedan.
 3. Densitet bild 5, J17-LUNA-10. WebKit 390 visade två för breda enhetskedjor. Varje omvandling är nu delad i två fullständiga likheter med bibehållna enheter. Nytt webbläsarprov kontrollerar sidbredden efter öppning.
 4. SI och Densitet, J17-LUNA-11. Även den ordinarie lektionens enhetsuttryck hade kvar lodräta bråk. Enhetskvoterna återges nu med upprätta symboler och snedstreck i MathML. Storhetskvoter och matematiska bråk behåller bråkstreck. Ett prov granskar även dolda steg och sammanfattningar.
-5. Ma3c, J17-LUNA-13. I den renderade figurhjälpen kunde peklinjen passera genom en sidetikett. Etiketterna har flyttats och ett webbläsarprov för samtliga konstruktionssteg har lagts till. Omprov på den nya kodrevisionen återstår.
+5. Ma3c, J17-LUNA-13. I den renderade figurhjälpen kunde peklinjen passera genom en sidetikett. Etiketterna har flyttats och ett webbläsarprov för samtliga konstruktionssteg har lagts till. Omprov genomfört i slutkörningen nedan.
 6. SI bild 11, J17-LUNA-14. WebKit 390 klippte slutkontrollens likheter i bildytan. Likheterna visas nu på separata rader med samma räkneordning. Bildprovet kontrollerar även MathML-rader mot bildytans gränser.
 7. SI och Densitet. Sammansatta enheter visas upprätt på samma rad med snedstreck. Storhetskvoter behåller bråkstreck. Hjälpen för literfrågan visar kubens tre dimensioner och följs av en egen fråga. Se Sols protokoll för tidigare rättelser och testbevis.
 
@@ -55,7 +55,7 @@ Startvyer och öppnade steg jämfördes i de insamlade skärmbilderna. Tabellen 
 - [Riktad pilotmatris](https://github.com/jacobflinder/Lektioner/actions/runs/52978220945) på fa7114886a37bf454b2e17d73c79675bcba1325d: Chromium och WebKit PASS. Den prövar fyra bredder, elevsvar, återgång, ekvationsfel, figurens nästa/föregående steg och lokala frågor. Den nya grafetiketten ingick inte i den revisionen.
 - Samma körnings bildartefakter innehåller 107 tillstånd per avslutad kombination, med start, steg, detalj och vissa avslöjanden. Chromium 390/768/1280/1920 och WebKit 390/768/1280 var klara vid granskningen. Bilder i klassrum och repetition samt Ma3c:s lektion har inspekterats i urval. Särskilt granskades konstruktionssteg, kuber, enheter och taxigraf. WebKit 390 visade ett överflöde på Densitet bild 5 som rättats efter insamlingen. Inspektionen täcker inte varje bild och representativt tillstånd i alla åtta kombinationer.
 - [Omprov på taxigrafens kodrevision](https://github.com/jacobflinder/Lektioner/actions/runs/52978571230), c8812634c230501adbcd4ba1f62eb1da4715753c, passerade i båda motorerna. Samtliga åtta bildartefakter innehåller 107 tillstånd vardera utan trasig MathML eller sidfel. Bildmåtten visar ännu mobilöverskridandet på Densitet bild 5, som därefter rättats. Taxietiketten har inspekterats i WebKit 390. Nytt omprov på den senaste kodrevisionen krävs.
-- Storlek mot Astras bas, direktrefererade HTML-, skript-, bild- och CSS-filer, summerade var för sig med gzip. SI: 313 800 → 403 920 råa byte och 106 731 → 136 270 gzip-byte. Densitet: 319 378 → 409 639 och 107 378 → 136 939 byte. Ma3c: 278 757 → 279 982 och 129 738 → 130 212 byte. Detta är en filberäkning, inte uppmätt nätverkstrafik. Reproducera med `python .github/qa/jafla17-size.py 34d1b4884a10cdfa097260188f8dde7157a55ffc`. Webbläsarprovet kontrollerar även externa anrop under elevvägarna.
+- Storlek mot Astras bas, direktrefererade HTML-, skript-, bild- och CSS-filer, summerade var för sig med gzip. SI: 313 800 → 404 053 råa byte och 106 731 → 136 332 gzip-byte. Densitet: 319 378 → 409 811 och 107 378 → 137 006 byte. Ma3c: 278 757 → 279 982 och 129 738 → 130 212 byte. Detta är en filberäkning, inte uppmätt nätverkstrafik. Reproducera med `python .github/qa/jafla17-size.py 34d1b4884a10cdfa097260188f8dde7157a55ffc`. Webbläsarprovet kontrollerar även externa anrop under elevvägarna.
 - Ingen fysisk projektor, verklig elevprövning eller verifiering av nya Pages-resurser har gjorts. Klassrumsprövning och lärarens beslut om standarden redovisas separat.
 
 ## Kontrollmatris
@@ -136,6 +136,13 @@ Statusarna följer protokollets ord. PASS gäller endast när det angivna beläg
 
 ## Senaste rättelsen
 
-Densitet bild 6 har en figurhjälp med enbart MathML. Jafla markerar nu det senaste matematiska ledet och riktar pekanimationen dit när utrymmet medger det. Ett riktat webbläsarprov har lagts till. Omprovet på denna revision återstår. Se J17-LUNA-15 i felloggen.
+Densitet bild 6 har en figurhjälp med enbart MathML. Jafla markerar nu det senaste matematiska ledet och riktar pekanimationen dit när utrymmet medger det. Ett riktat webbläsarprov har lagts till. Omprovet passerade i slutkörningen nedan. Se J17-LUNA-15 i felloggen.
 
-WebKit 390 i körning 52983438184 hittade även en för lång hastighetsomvandling på Densitet bild 2. Den är delad i två fullständiga likheter. Fyra källkort och lektionsbindningen har uppdaterats efter kontroll. De båda riktade webbläsarproven fick timeout när samma bild återvaldes utan återställning. Testet återställer nu bilden mellan lägena. Nytt omprov krävs för båda rättelserna. Se J17-LUNA-16–17.
+WebKit 390 i körning 52983438184 hittade även en för lång hastighetsomvandling på Densitet bild 2. Den är delad i två fullständiga likheter. Fyra källkort och lektionsbindningen har uppdaterats efter kontroll. De båda riktade webbläsarproven fick timeout när samma bild återvaldes utan återställning. Testet återställer nu bilden mellan lägena. Båda rättelserna passerade omprovet nedan. Se J17-LUNA-16–17.
+
+## Slutomprov av kodrevisionen
+
+- [Jafla 1.7 pilot QA](https://github.com/jacobflinder/Lektioner/actions/runs/52986158072) på bdaa1c4622f0cf0db4bc3764a476cab5c9f6e96b slutfördes med 10 av 10 godkända jobb. Riktade prov passerade i Chromium och WebKit. De åtta bildjobben gav 107 tillstånd vardera vid 390, 768, 1280 och 1920 px, totalt 856. Bildmått, MathML och sidfel kontrollerades automatiskt utan kvarstående fel.
+- Faktiska bilder granskades i urval, däribland WebKit 390 för start och steg, WebKit 768 för Densitets klassrumsbilder, WebKit 1920 för Ma3c:s klassrumsbilder samt jämförande vyer i WebKit 1280 och Chromium 1920. Detta är inte fullständig manuell inspektion av alla 856 tillstånd. K20 förblir därför öppen.
+- [Riktad Fy1 MathML-QA](https://github.com/jacobflinder/Lektioner/actions/runs/52986158006) passerade. [Bred Fy1-kurskontroll](https://github.com/jacobflinder/Lektioner/actions/runs/52986158034) pågick vid rapporteringen. Kontrollera dess slutresultat före ett publiceringsbeslut.
+- Tre lokala interaktiva förhandsvisningar kan köras från det separata förhandsvisningspaketet. PR-diffen innehåller de ursprungliga lektionsfilerna. Ingen Pages-publicering eller generell standardattest har gjorts.
