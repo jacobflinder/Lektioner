@@ -749,3 +749,11 @@ Webbläsarproven 53011888977 och 53011888974 upptäckte att Jaflas öppningsknap
 Pilotproven i Chromium och WebKit i körning 53014004596 valde första triangelns SVG, som hör till kvadratbilden, när den liksidiga reservfiguren skulle mätas. Provet avgränsas nu till bilden ”Den halva liksidiga triangeln”. Ett lokalt geometriprov ger sidlängderna 290, 289,9997 och 289,9997. Ny körning i båda webbläsarna krävs.
 
 Omprovet [53016567041](https://github.com/jacobflinder/Lektioner/actions/runs/53016567041) passerade i Chromium och WebKit. Rättelsen av testets urval är verifierad.
+
+### JAF-ALL-01 · 2026-12-31 · P2 · Åtgärdad
+
+Gemensamma generatorer kunde erbjuda ett felalternativ som sammanföll med facit. Magnetkraftens riktning var omvänd i två normfigurer och i tillhörande svar. Rättade kontrollen, figurerna och facit. Svarstolkningen hanterar nu tusentalsmellanrum och små tal med tiopotenser. Enhetsnotation och bråk återges strukturellt i MathML. Generatorprovet täcker 3 888 fall i tre kodkopior och 384 normfall. Det omfattar även magnetkraftens riktning. Lektionernas centrala metoder har inte omprövats genom dessa tekniska prov.
+
+### JAF-ALL-02 · 2026-12-31 · P2 · Åtgärdad
+
+Strukturkontroll av 8 063 MathML-uttryck i 232 registrerade lektionssidor fann en saknad sluttagg för bråket under rottecknet i stavpendelns periodformel. Taggen återställdes och villkoret små svängningar förtydligades. Kontroll av taggar och antal delar körs nu vid ändringar i lektionskatalogen. Kontrollen verifierar struktur och omfattar inte en fullständig ämnesgranskning av varje uttryck eller varje fritextsvar.

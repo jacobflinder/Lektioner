@@ -122,7 +122,7 @@ function norm(n,d=1n,r=1,denRoot=false){
 // Separate the restricted input syntax, exact arithmetic and presentation.
 // A tree contains only whitelisted number literals and arithmetic operators.
 function parseTree(raw){
- let s=String(raw).trim().replace(/[−–]/g,'-').replace(/,/g,'.').replace(/[·×]/g,'*').replace(/÷/g,'/').replace(/√\s*(\d+)/g,'sqrt($1)').replace(/√\s*\(/g,'sqrt(').replace(/²/g,'^2').replace(/³/g,'^3');
+ let s=String(raw).trim().replace(/(?<![\d.,])\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?!\d|[ \u00a0\u202f]+\d)/g,v=>v.replace(/[ \u00a0\u202f]/g,'')).replace(/[−–]/g,'-').replace(/,/g,'.').replace(/[·×]/g,'*').replace(/÷/g,'/').replace(/√\s*(\d+)/g,'sqrt($1)').replace(/√\s*\(/g,'sqrt(').replace(/²/g,'^2').replace(/³/g,'^3');
  if(!s||s.length>120)throw Error('syntax');
  const ts=[];const re=/\s*(sqrt|(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?|[()+*/^-])/gy;
  let pos=0;while(pos<s.length){re.lastIndex=pos;const m=re.exec(s);if(!m){if(!s.slice(pos).trim())break;throw Error('syntax')}ts.push(m[1]);pos=re.lastIndex;if(ts.length>80)throw Error('range')}
@@ -132,11 +132,11 @@ function parseTree(raw){
  if(++depth>16)throw Error('depth');let t=ts[i++],a;
  if(t==='('){a=['group',expr()];if(ts[i++]!==')')throw Error('syntax')}
  else if(t==='sqrt'){if(ts[i++]!=='(')throw Error('syntax');a=['sqrt',expr()];if(ts[i++]!==')')throw Error('syntax')}
- else if(number(t)){const [mant,exp='0']=t.toLowerCase().split('e');if(mant.length>30||!Number.isInteger(Number(exp))||Math.abs(Number(exp))>20)throw Error('range');a=['num',t]}
+ else if(number(t)){const [mant,exp='0']=t.toLowerCase().split('e');if(mant.length>30||!Number.isInteger(Number(exp))||Math.abs(Number(exp))>32)throw Error('range');a=['num',t]}
  else throw Error('syntax');
  depth--;return a;
  }
- function power(){let a=atom();if(ts[i]==='^'){i++;let grouped=ts[i]==='(';if(grouped)i++;let sign=1;if(ts[i]==='-'||ts[i]==='+')sign=ts[i++]==='-'?-1:1;let t=ts[i++];if(!/^[0-6]$/.test(t||''))throw Error('range');if(grouped&&ts[i++]!==')')throw Error('syntax');a=['pow',a,sign*Number(t)]}return a}
+ function power(){let a=atom();if(ts[i]==='^'){i++;let grouped=ts[i]==='(';if(grouped)i++;let sign=1;if(ts[i]==='-'||ts[i]==='+')sign=ts[i++]==='-'?-1:1;let t=ts[i++];if(!/^\d{1,2}$/.test(t||'')||Number(t)>32)throw Error('range');if(grouped&&ts[i++]!==')')throw Error('syntax');a=['pow',a,sign*Number(t)]}return a}
  function unary(){let sign=1;while(ts[i]==='+'||ts[i]==='-')if(ts[i++]==='-')sign=-sign;let a=power();return sign===-1?['neg',a]:a}
  function term(){let a=unary(),division=false;
  while(i<ts.length){let t=ts[i];if(t==='*'||t==='/'){i++;let b=unary();a=[t==='*'?'mul':'div',a,b];if(t==='/')division=true}
@@ -211,7 +211,19 @@ const val=a=>Number(a.n)/Number(a.d)*Math.sqrt(a.r);
 const same=(a,b)=>a.n===b.n&&a.d===b.d&&a.r===b.r;
 const fmt=n=>String(Number(n.toFixed(8))).replace('.',',').replace('-','−');
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const mn=x=>'<mn>'+esc(x)+'</mn>',mi=x=>'<mi>'+esc(x)+'</mi>',mo=x=>'<mo>'+esc(x)+'</mo>',row=(...x)=>'<mrow>'+x.join('')+'</mrow>',fr=(a,b)=>'<mfrac>'+row(a)+row(b)+'</mfrac>',root=x=>'<msqrt>'+mn(x)+'</msqrt>',sup=(a,b)=>'<msup>'+row(a)+row(b)+'</msup>',sub=(a,b)=>'<msub>'+mi(a)+mn(b)+'</msub>',m=(...x)=>'<math display="block">'+row(...x)+'</math>',eq=mo('='),mul=mo('·'),minus=mo('−'),unit=x=>'<mspace width=".2em"/><mi mathvariant="normal">'+esc(x)+'</mi>',fn=(f,v)=>mi(f)+mo('⁡')+mn(v)+mo('°');
+const mn=x=>'<mn>'+esc(x)+'</mn>',mi=x=>'<mi>'+esc(x)+'</mi>',mo=x=>'<mo>'+esc(x)+'</mo>',row=(...x)=>'<mrow>'+x.join('')+'</mrow>',fr=(a,b)=>'<mfrac>'+row(a)+row(b)+'</mfrac>',root=x=>'<msqrt>'+mn(x)+'</msqrt>',sup=(a,b)=>'<msup>'+row(a)+row(b)+'</msup>',sub=(a,b)=>'<msub>'+mi(a)+mn(b)+'</msub>',m=(...x)=>'<math display="block">'+row(...x)+'</math>',eq=mo('='),mul=mo('·'),minus=mo('−'),unit=x=>'<mspace width=".2em"/>'+unitExpression(x),fn=(f,v)=>mi(f)+mo('⁡')+mn(v)+mo('°');
+// Unit symbols are upright, with structural powers and quotients.
+function unitExpression(text){
+ const exponents={'²':'2','³':'3','⁻¹':'−1'};
+ const part=s=>{
+  const match=s.match(/^(.*?)(²|³|⁻¹)$/),base='<mi mathvariant="normal">'+esc(match?match[1]:s)+'</mi>';
+  if(!match)return base;
+  const exponent=exponents[match[2]],sign=exponent.startsWith('−');
+  return '<msup><mrow>'+base+'</mrow><mrow>'+(sign?mo('−')+mn(exponent.slice(1)):mn(exponent))+'</mrow></msup>';
+ };
+ const parts=String(text).split('/'),product=s=>s.split('·').map(part).join(mo('·'));
+ return parts.length===2?fr(product(parts[0]),product(parts[1])):product(String(text));
+}
 const p=x=>'<p>'+esc(x)+'</p>';
 const step=(title,body,figure)=>({title,body:body.startsWith('<')?body:p(body),figure});
 const figure=(svg,label)=>'<figure class="scheme"><svg viewBox="0 0 360 245" role="img" aria-label="'+esc(label)+'" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto"><g font-family="system-ui,sans-serif" font-size="15" fill="#18323c">'+svg+'</g></svg><figcaption>'+esc(label)+'</figcaption></figure>';
@@ -338,7 +350,7 @@ function make(kind,i,serial=0,level=1){
  if(id==='exact45')steps=[step('Välj kvot',m(fn(f,45),eq,fr(mn(1),root(2)))),step('Förläng med √2',m(fr(mn(1),root(2)),eq,fr(mn(1)+mul+root(2),root(2)+mul+root(2)),eq,fr(root(2),mn(2))))];
  else if(id==='tan30'){const sn=angle===30?mn(1):angle===45?root(2):root(3),cn=angle===30?root(3):angle===45?root(2):mn(1);steps=[step('Sätt in sinus och cosinus',m(fn('tan',angle),eq,fr(fr(sn,mn(2)),fr(cn,mn(2))))),step('Dividera och förenkla',m(fr(sn,cn),eq,final))];}
  else steps=[step('Välj koordinat eller sidroll',id==='end'?'Sinus är höjden och cosinus är den vågräta koordinaten.':((f==='sin'?'Motstående':'Närliggande')+' katet till '+angle+'° har längden '+(expected==='1/2'?'1':'√3')+'. Hypotenusan har längden 2.')),step('Exakt värde',m(fn(f,angle),eq,final))];
- set('Bestäm '+f+' '+angle+'° exakt'+(id==='end'?'.':' med heltal i nämnaren.'),expected,'',h,steps,[er(id==='tan30'?'sqrt(3)':id==='exact45'?'sqrt(2)':id==='end'?String(1-Number(expected)):expected==='1/2'?'sqrt(3)/2':'1/2','Kontrollera vilken kvot eller koordinat som hör till vinkeln.')],{figure:fig,rational:id!=='end'});
+ set('Bestäm '+f+' '+angle+'° exakt'+(id==='end'?'.':' med heltal i nämnaren.'),expected,'',h,steps,[er(id==='tan30'?(angle===60?'sqrt(3)/3':'sqrt(3)'):id==='exact45'?'sqrt(2)':id==='end'?String(1-Number(expected)):expected==='1/2'?'sqrt(3)/2':'1/2','Kontrollera vilken kvot eller koordinat som hör till vinkeln.')],{figure:fig,rational:id!=='end'});
  }else if(id==='rational'){
  const r=j%2?2:3,num=k+hard*2;
  set('Skriv '+num+'/√'+r+' exakt med heltal i nämnaren.',num+'*sqrt('+r+')/'+r,'','Förläng med samma rot i täljare och nämnare.',[step('Förläng',m(fr(mn(num),root(r)),eq,fr(mn(num)+mul+root(r),root(r)+mul+root(r)))),step('Förenkla',m(eq,fr(mn(num)+root(r),mn(r))))],[er(num+'/'+r,'Även täljaren ska multipliceras med roten.')],{rational:true});
@@ -379,7 +391,7 @@ function make(kind,i,serial=0,level=1){
  set(prompt,a1+'; '+a2,'°',hint,steps,[],{pairAngles:d.angles,pairLow:d.low,pairHigh:d.high,exact:d.exact,tolerance:d.exact?0:.0050000001,figure:circleEquationFigure(d,d.base?2:0)});
  }else if(id==='half'){
  const halves=hard?4:1+j%3,n0=16*(20+5*j),answer=n0/2**halves;
- set('Ett prov har '+n0+' moderkärnor. Hur många återstår i den statistiska modellen efter '+halves+' halveringstider?',answer,'','Varje halveringstid återstår hälften av föregående antal.',[step('Halveringslagen',m(N,eq,sub('N',0),mul,sup(row(mo('('),fr(mn(1),mn(2)),mo(')')),mi('t/T½')))),step('Sätt in',m(N,eq,mn(n0),mul,sup(row(mo('('),fr(mn(1),mn(2)),mo(')')),mn(halves)),eq,mn(answer)),graphDecay(n0,halves,true))],[er(n0/2,'Det är resultatet efter en halveringstid. Upprepa för varje halvering.')],{figure:graphDecay(n0,halves,false)});
+ set('Ett prov har '+n0+' moderkärnor. Hur många återstår i den statistiska modellen efter '+halves+(halves===1?' halveringstid?':' halveringstider?'),answer,'','Varje halveringstid återstår hälften av föregående antal.',[step('Halveringslagen',m(N,eq,sub('N',0),mul,sup(row(mo('('),fr(mn(1),mn(2)),mo(')')),mi('t/T½')))),step('Sätt in',m(N,eq,mn(n0),mul,sup(row(mo('('),fr(mn(1),mn(2)),mo(')')),mn(halves)),eq,mn(answer)),graphDecay(n0,halves,true))],[er(n0/2,'Det är resultatet efter en halveringstid. Upprepa för varje halvering.')],{figure:graphDecay(n0,halves,false)});
  }else if(id==='lambda'||id==='activity'){
  const T=10*(2+j%5),n0=1600+400*j,halves=hard?3:2,lambda=Math.LN2/T,n=n0/2**halves,answer=id==='lambda'?Number(lambda.toFixed(4)):Number((lambda*n).toFixed(2));
  set(id==='lambda'?'Halveringstiden är '+T+' s. Beräkna sönderfallskonstanten med fyra decimaler.':'N₀ = '+n0+' kärnor, halveringstiden '+T+' s. Bestäm aktiviteten efter '+(T*halves)+' s, med två decimaler.',fmt(answer),id==='lambda'?'s⁻¹':'Bq','Sönderfallskonstanten är ln 2 delat med halveringstiden i sekunder.',[step('Sönderfallskonstanten',m(mi('λ'),eq,fr(mi('ln')+mn(2),mn(T)),unit('s⁻¹'))),...(id==='lambda'?[step('Svar',m(mi('λ'),mo('≈'),mn(fmt(answer)),unit('s⁻¹')))]:[step('Antal kvar',m(N,eq,mn(n0),mul,sup(row(mo('('),fr(mn(1),mn(2)),mo(')')),mn(halves)),eq,mn(n))),step('Aktiviteten',m(A,eq,mi('λ'),N,eq,fr(mi('ln')+mn(2),mn(T)),mul,mn(n)),graphDecay(n0,halves,true)),step('Svar',m(A,mo('≈'),mn(fmt(answer)),unit('Bq'))+p('Behåll det oavrundade värdet på sönderfallskonstanten i mellanleden.'))])],id==='activity'?[er(lambda*n0,'Du har räknat startaktiviteten. Använd antalet moderkärnor som återstår.')]:[],{exact:false,tolerance:id==='lambda'?.0000500001:.00500001});
@@ -390,7 +402,7 @@ function make(kind,i,serial=0,level=1){
  const B=(2+j%5)/10,L=20+10*(j%4),speed=hard?4:2,answer=B*L/100*speed;
  set('Staven, farten och magnetfältet är parvis vinkelräta. B = '+fmt(B)+' T, L = '+L+' cm, v = '+speed+' m/s. Beräkna spänningens belopp.',fmt(answer),'V','Omvandla längden från centimeter till meter först.',[step('Längden',m(mi('L'),eq,mn(L),unit('cm'),eq,mn(fmt(L/100)),unit('m'))),step('Samband',m(U,eq,mi('B'),mi('L'),mi('v'))),step('Beräkna',m(U,eq,mn(fmt(B)),mul,mn(fmt(L/100)),mul,mn(speed),eq,mn(fmt(answer)),unit('V')))],[er(answer*100,'Du verkar ha satt in centimeter i stället för meter.')]);
  }else if(id==='flux'){
- const delta=[4,-4,0,2,-2,6,-6,8,-8,3,-3,0][j],dt=[.2,.4,.5,.8][j%4],turns=100*(hard?3:1+j%2),answer=-turns*delta*.001/dt;
+ const delta=[4,-4,1,2,-2,6,-6,8,-8,3,-3,-1][j],dt=[.2,.4,.5,.8][j%4],turns=100*(hard?3:1+j%2),answer=-turns*delta*.001/dt;
  set('Med lektionens valda positiva orientering ändras flödet genom varje varv med '+fmt(delta)+' mWb på '+fmt(dt)+' s. Spolen har '+turns+' varv. Bestäm medelspänningen med tecken.',fmt(answer),'V','Omvandla mWb till Wb. Minustecknet i induktionslagen anger polariteten.',[step('Flödesändringen',m(mi('ΔΦ'),eq,mn(fmt(delta)),mul,sup(mn(10),row(minus,mn(3))),eq,mn(fmt(delta*.001)),unit('Wb')),graphFlux(delta,dt,true,turns)),step('Induktionslagen',m(U,eq,minus,N,mul,fr(mi('ΔΦ'),mi('Δt')))),step('Sätt in',m(U,eq,minus,mn(turns),mul,fr(mn(fmt(delta*.001)),mn(fmt(dt))),eq,mn(fmt(answer)),unit('V')))],[er(-answer,'Kontrollera minustecknet i induktionslagen.'),er(answer*1000,'Kom ihåg att en milliwéber är en tusendels weber.')],{figure:graphFlux(delta,dt,false,turns)});
  }
  if(id==='half'&&i===3){
@@ -403,7 +415,14 @@ function make(kind,i,serial=0,level=1){
  }
  if(id==='lambda'){const T=10*(2+j%5);q.errors.push(er(1/T,'Det kan vara inversen av halveringstiden. Sönderfallskonstanten innehåller också ln 2.'),er(T/Math.LN2,'Sönderfallskonstanten har enheten invers tid. Kontrollera vilken storhet som står i nämnaren.'));}
  if(id==='carbon'){const h=1+j%4;q.errors.push(er(h,'Det kan vara antalet halveringstider. Vi söker åldern i år.'),er(5730/2**h,'Den återstående andelen är inte samma sak som en andel av halveringstiden. Följ halveringarna.'));}
- if(!q.expected)throw Error('missing task');if(q.pairAngles)q.expected.split(';').forEach(parse);else parse(q.expected);return q;
+ if(!q.expected)throw Error('missing task');
+ if(q.pairAngles)q.expected.split(';').forEach(parse);
+ else {
+  const expected=parse(q.expected);
+  // A distractor is useful only when it differs from every accepted answer.
+  q.errors=q.errors.filter(e=>{try{const candidate=parse(e.value);return !same(candidate,expected)&&(q.exact||Math.abs(val(candidate)-val(expected))>q.tolerance)}catch{return true}});
+ }
+ return q;
 }
 
 /* Checkpoints are authored by lesson and task type, not inferred from a student's final answer.
@@ -517,7 +536,7 @@ function diagnose(q,kind,i,serial=0,level=1){
  n('Skriv stavens längd i meter.',fmt(L/100),'m','En centimeter är en hundradels meter.',0);
  c('Vilket samband gäller för beloppet när B, L och v är parvis vinkelräta?',['U = BLv','U = Bv/L','U = BL/v'],0,'Sätt magnetkraftens och den elektriska kraftens belopp lika och lös ut U.');
  }else if(id==='flux'){
- const delta=[4,-4,0,2,-2,6,-6,8,-8,3,-3,0][j],dt=[.2,.4,.5,.8][j%4],turns=100*(hard?3:1+j%2);
+ const delta=[4,-4,1,2,-2,6,-6,8,-8,3,-3,-1][j],dt=[.2,.4,.5,.8][j%4],turns=100*(hard?3:1+j%2);
  n('Omvandla flödesändringen till weber, med tecken.',fmt(delta*.001),'Wb','Prefixet milli betyder 10⁻³. Behåll förändringens tecken.',0);
  c('Vad är flödesgrafens lutning?',['Flödets höjd','Flödesändring / tidsintervall'],1,'Lutningen beror på förändring per tid, inte flödets höjd.');
  n('Beräkna lutningen i Wb/s (minst fyra decimaler).',fmt(delta*.001/dt),'Wb/s','Dividera flödesändringen i weber med tidsintervallet i sekunder.',null,.000050001);
@@ -608,12 +627,12 @@ function assess(q,answer){
  if(q.rational&&a.denRoot)return {status:'form',text:'Rätt värde! Uppgiften ber om heltal i nämnaren. Förläng eller förenkla uttrycket.'};
  return {status:'correct',text:q.follow?'Rätt! '+q.follow:'Rätt!'};
  }
- if(q.exact&&Math.abs(x-y)<.005&&b.r!==1)return {status:'form',text:'Det är nära värdet, men här söker vi ett exakt uttryck. Behåll roten i svaret.'};
+ if(q.exact&&Math.abs(x-y)<.005*Math.abs(y)&&b.r!==1)return {status:'form',text:'Det är nära värdet, men här söker vi ett exakt uttryck. Behåll roten i svaret.'};
  // Match the task's requested rounding, not an arbitrary relative band.
  const possible=new Set();
  for(const e of q.errors){try{
   const candidate=parse(e.value),z=val(candidate);
-  const numericNoise=Math.max(1e-10,Math.abs(z)*1e-12);
+  const numericNoise=Math.max(Number.MIN_VALUE,Math.abs(z)*1e-12);
   if(same(a,candidate)||Math.abs(x-z)<=Math.max(numericNoise,q.exact?0:q.tolerance||0))possible.add(e.feedback);
  }catch{}}
  if(possible.size===1)return {status:'wrong',known:true,text:'Ett möjligt tankefel: '+[...possible][0]};

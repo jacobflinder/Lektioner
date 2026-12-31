@@ -1,11 +1,9 @@
-// The pilots share the audited J15 parser and diagnosis; generate a pilot-only
-// variant so the other five embedded panels remain byte-for-byte unchanged.
+// The pilots share the J15 parser and diagnosis with the other panels.
+// Add the pilot-specific guidance and memory during generation.
 import fs from 'node:fs';
 const replace=(s,a,b)=>{if(s.split(a).length!==2)throw Error('Missing/ambiguous J17 anchor: '+a.slice(0,60));return s.replace(a,b)};
 export function pilotRuntime(runtime){
- let out=replace(runtime,"let s=String(raw).trim().replace(/[−–]/g", "let s=String(raw).trim().replace(/(?<![\\d.,])\\d{1,3}(?:[ \\u00a0\\u202f]\\d{3})+(?!\\d|[ \\u00a0\\u202f]+\\d)/g, v=>v.replace(/[ \\u00a0\\u202f]/g,'' )).replace(/[−–]/g");
- out=replace(out,"if(!/^[0-6]$/.test(t||''))throw Error('range');","if(!/^\\d{1,2}$/.test(t||'')||Number(t)>20)throw Error('range');");
- out=replace(out,"if(possible.size===1)return", "if(/^Bestäm (?:sin|cos) 45°/.test(q.prompt)&&same(a,parse('1/2')))return {status:'wrong',known:true,text:'Kan du ha läst av 30° eller 60°? Jämför vinkeln med den halva kvadratens 45°. Vilken katet och hypotenusa hör till vinkeln?'};\n if(possible.size===1)return");
+ let out=replace(runtime,"if(possible.size===1)return", "if(/^Bestäm (?:sin|cos) 45°/.test(q.prompt)&&same(a,parse('1/2')))return {status:'wrong',known:true,text:'Kan du ha läst av 30° eller 60°? Jämför vinkeln med den halva kvadratens 45°. Vilken katet och hypotenusa hör till vinkeln?'};\n if(possible.size===1)return");
  return out+'\n'+fs.readFileSync('jafla/pedagogik/jafla17-shared.js','utf8')+'\n'+fs.readFileSync('jafla/pedagogik/jafla18-memory.js','utf8');
 }
 export function pilotUI(ui){
