@@ -3,7 +3,7 @@
  * --check reports stale copies without writing. 
  */
 import fs from 'node:fs';
-import {pilotRuntime,pilotUI,pilotPoint,generateFy} from './jafla17-build.mjs';
+import {pilotRuntime,pilotUI,pilotPoint,generateFy,generateExactMemory} from './jafla17-build.mjs';
 const runtime=fs.readFileSync('jafla/pedagogik/jafla15-runtime.js','utf8');
 const ui=fs.readFileSync('jafla/pedagogik/jafla15-ui-template.js','utf8');
 const focusSource=fs.readFileSync('gemensamt/fokuslage.js','utf8');
@@ -88,3 +88,5 @@ if(process.argv.includes('--check')){if(comparableFocusWhitespace(out)!==compara
 else if(out!==newtonHTML)fs.writeFileSync(newtonPath,out);
 generateFy(runtime,process.argv.includes('--check'));
 console.log('PASS seven inline runtime/UI and shared focus copies');
+
+generateExactMemory(process.argv.includes("--check"));

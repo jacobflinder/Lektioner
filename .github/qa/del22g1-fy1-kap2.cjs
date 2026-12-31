@@ -6,17 +6,36 @@ const engine=process.env.QA_BROWSER||'chromium',width=Number(process.env.QA_WIDT
 const pause=p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r)))));
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024});
 
+const approvedPilot='9eb1cb44d18d967437f01461885761dd9732914e';
+const jaflaTags=['<link rel="stylesheet" href="../../../jafla/pedagogik/jafla-local-guide.css">','<script src="../../../jafla/pedagogik/jafla-local-guide.js"></script>','<script src="../kursstart-jafla.js"></script>'];
 const addon='<link rel="stylesheet" href="../../../gemensamt/fokuslage.css" data-focus-asset><script defer src="../../../gemensamt/fokuslage.js" data-focus-asset></script><style data-focus-asset>html[data-focus-pedagogical="fy1-kap2"] #pf-ui[data-pf-docked="true"]{left:clamp(0px,var(--pf-dock-left,0px),max(0px,calc(100vw - 56px)))}</style>';
 async function exactSource(){for(const f of ledger){
  let originalHTML=git('show',baseline+':'+f.path),originalScript=git('show',baseline+':'+f.script);
  for(const edit of f.htmlRepairs||[]){assert.equal(originalHTML.split(edit.before).length,2);originalHTML=originalHTML.replace(edit.before,()=>edit.after)}
  for(const edit of f.scriptRepairs||[]){assert.equal(originalScript.split(edit.before).length,2);originalScript=originalScript.replace(edit.before,()=>edit.after)}
- assert.equal((await fs.readFile(f.path,'utf8')).replace(' data-focus-pedagogical="fy1-kap2"','').replace(addon,''),originalHTML,f.path);
+ const pilot=/\/(si-systemet|densitet)\/index\.html$/.test(f.path);
+ const actual=await fs.readFile(f.path,'utf8');
+ if(pilot){
+  const approvedHTML=git('show',approvedPilot+':'+f.path),approvedScript=git('show',approvedPilot+':'+f.script);
+  assert.equal(actual,approvedHTML,f.path+' approved pilot HTML');
+  assert.equal(await fs.readFile(f.script,'utf8'),approvedScript,f.script+' approved pilot script');
+  assert(jaflaTags.every(t=>actual.split(t).length===2),f.path+' exactly three Jafla resources');
+  assert(jaflaTags.every((t,i)=>!i||actual.indexOf(t)>actual.indexOf(jaflaTags[i-1])),f.path+' Jafla resource order');
+  await fs.writeFile('/tmp/before/'+f.path,approvedHTML.replace(' data-focus-pedagogical="fy1-kap2"','').replace(addon,''));
+  await fs.writeFile('/tmp/before/'+f.script,approvedScript);
+  const teacher=f.path.replace('index.html','lararstod.html');assert.equal(git('ls-tree','--name-only',baseline,teacher).trim(),'');await assert.rejects(fs.access(teacher),{code:'ENOENT'});
+  continue;
+ }
+ assert.equal(actual.replace(' data-focus-pedagogical="fy1-kap2"','').replace(addon,''),originalHTML,f.path);
  assert.equal(await fs.readFile(f.script,'utf8'),originalScript,f.script);
  if(f.htmlRepairs?.length)await fs.writeFile('/tmp/before/'+f.path,originalHTML);
  if(f.scriptRepairs?.length)await fs.writeFile('/tmp/before/'+f.script,originalScript);
  const teacher=f.path.replace('index.html','lararstod.html');assert.equal(git('ls-tree','--name-only',baseline,teacher).trim(),'');await assert.rejects(fs.access(teacher),{code:'ENOENT'});
-}for(const path of ['fy1/gemensamt/app.js','fy1/gemensamt/lektion.css','fy1/kapitel-2/lektion.js','fy1/kapitel-2/lektion.css','fy1/kapitel-2/si-systemet/si-systemet.css','gemensamt/fokuslage.css'])assert.equal(await fs.readFile(path,'utf8'),git('show',baseline+':'+path),path);}
+}
+ for(const path of ['fy1/kapitel-2/kursstart-jafla.js','jafla/pedagogik/jafla-local-guide.js','jafla/pedagogik/jafla-local-guide.css']){
+  const content=git('show',approvedPilot+':'+path);await fs.mkdir('/tmp/before/'+require('node:path').dirname(path),{recursive:true});await fs.writeFile('/tmp/before/'+path,content);
+ }
+ for(const path of ['fy1/gemensamt/app.js','fy1/gemensamt/lektion.css','fy1/kapitel-2/lektion.js','fy1/kapitel-2/lektion.css','fy1/kapitel-2/si-systemet/si-systemet.css','gemensamt/fokuslage.css'])assert.equal(await fs.readFile(path,'utf8'),git('show',baseline+':'+path),path);}
 async function snapshot(p){return p.evaluate(()=>{
  const s=document.querySelector('.slide.active');
  const vis=e=>{if(!e.getClientRects().length||e.closest('[hidden]'))return false;for(let a=e;a&&a!==s;a=a.parentElement){if(a.matches('details:not([open])')&&a!==e&&!a.querySelector(':scope > summary')?.contains(e))return false;const c=getComputedStyle(a);if(c.visibility==='hidden'||c.display==='none')return false}return true};

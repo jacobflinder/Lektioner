@@ -1,19 +1,23 @@
 name: Jafla 1.7 pilot QA
 on:
   push:
-    branches: ['sol/jafla-1.7-piloter']
+    branches: ['sol/jafla-1.7-piloter', 'sol/jafla-1.7-forklaringar']
     paths:
       - 'jafla/pedagogik/jafla17*'
+      - 'jafla/pedagogik/jafla18*'
       - 'fy1/kapitel-2/**'
       - 'mato1c/kapitel-4/exakta-trigonometriska-varden/**'
       - '.github/qa/jafla17-*'
+      - '.github/qa/jafla18-*'
       - '.github/workflows/jafla17-pilots.yml'
   pull_request:
     paths:
       - 'jafla/pedagogik/jafla17*'
+      - 'jafla/pedagogik/jafla18*'
       - 'fy1/kapitel-2/**'
       - 'mato1c/kapitel-4/exakta-trigonometriska-varden/**'
       - '.github/qa/jafla17-*'
+      - '.github/qa/jafla18-*'
       - '.github/workflows/jafla17-pilots.yml'
   workflow_dispatch:
 permissions:
@@ -34,12 +38,14 @@ jobs:
           node jafla/pedagogik/sync-jafla15.mjs --check
           node .github/qa/jafla17-unit.cjs
           node .github/qa/jafla17-units.cjs
+          node .github/qa/jafla18-unit.cjs
           node jafla/vecka4/build-live-source-versions.mjs --check
       - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps ${{ matrix.browser }}
       - run: |
           python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/j17-http.log 2>&1 &
           curl --fail --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:8123/ >/dev/null
           node .github/qa/jafla17-browser.cjs
+          node .github/qa/jafla18-browser.cjs
         env:
           BROWSER: ${{ matrix.browser }}
       - uses: actions/upload-artifact@v4

@@ -6,12 +6,15 @@ export function pilotRuntime(runtime){
  let out=replace(runtime,"let s=String(raw).trim().replace(/[−–]/g", "let s=String(raw).trim().replace(/(?<![\\d.,])\\d{1,3}(?:[ \\u00a0\\u202f]\\d{3})+(?!\\d|[ \\u00a0\\u202f]+\\d)/g, v=>v.replace(/[ \\u00a0\\u202f]/g,'' )).replace(/[−–]/g");
  out=replace(out,"if(!/^[0-6]$/.test(t||''))throw Error('range');","if(!/^\\d{1,2}$/.test(t||'')||Number(t)>20)throw Error('range');");
  out=replace(out,"if(possible.size===1)return", "if(/^Bestäm (?:sin|cos) 45°/.test(q.prompt)&&same(a,parse('1/2')))return {status:'wrong',known:true,text:'Kan du ha läst av 30° eller 60°? Jämför vinkeln med den halva kvadratens 45°. Vilken katet och hypotenusa hör till vinkeln?'};\n if(possible.size===1)return");
- return out+'\n'+fs.readFileSync('jafla/pedagogik/jafla17-shared.js','utf8');
+ return out+'\n'+fs.readFileSync('jafla/pedagogik/jafla17-shared.js','utf8')+'\n'+fs.readFileSync('jafla/pedagogik/jafla18-memory.js','utf8');
 }
 export function pilotUI(ui){
  const start=ui.indexOf('  function insert('),end=ui.indexOf("  input.addEventListener('input',refresh);",start);
  if(start<0||end<0)throw Error('J17 keyboard anchor');
- return ui.slice(0,start)+'  Jafla17Keyboard(input,tools,refresh,q.pairAngles);\n'+ui.slice(end);
+ let result=ui.slice(0,start)+'  Jafla17Keyboard(input,tools,refresh,q.pairAngles);\n'+ui.slice(end);
+ result=replace(result,"   attempts++;","   attempts++;\n   send('jafla18:attempt',{index:slide,task:taskSerial,correct:a.status==='correct',known:a.known===true,assisted:usedHelp,first:attempts===1});");
+ result=replace(result,"   revealed++;","   if([2,5,7].includes(slide)&&/förläng|nämnaren.*rot/i.test(s.title+' '+s.body))send('jafla18:shown',{index:slide,code:'radical',step:Math.min(7,revealed)});\n   revealed++;");
+ return result;
 }
 export function pilotPoint(html){
  const fy=fs.readFileSync('fy1/kapitel-2/kursstart-jafla.js','utf8');
@@ -32,4 +35,13 @@ export function generateFy(runtime,check){
  const result=block+previous;
  if(check){if(result!==before)throw Error('Outdated J17 Fy1 inline runtime')}
  else fs.writeFileSync(fy,result);
+}
+
+export function generateExactMemory(check){
+ const p='mato1c/kapitel-4/exakta-trigonometriska-varden/jafla.js',before=fs.readFileSync(p,'utf8');
+ const a='/* J18 shared memory begin */',b='/* J18 shared memory end */';
+ const block=a+'\n'+fs.readFileSync('jafla/pedagogik/jafla18-memory.js','utf8')+'\n'+b+'\n';
+ const previous=before.startsWith(a)?before.slice(before.indexOf(b)+b.length+1):before;
+ const out=block+previous;
+ if(check){if(out!==before)throw Error('Outdated J18 parent memory')}else fs.writeFileSync(p,out);
 }
