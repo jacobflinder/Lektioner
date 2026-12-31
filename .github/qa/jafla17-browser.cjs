@@ -10,6 +10,22 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
    await page.goto(base+'fy1/kapitel-2/'+name+'/');
    await page.locator('#jump').selectOption(name==='si-systemet'?'3':'3');
    assert.equal(await page.locator('#stage math mfrac').evaluateAll(nodes=>nodes.filter(n=>[...n.querySelectorAll('mi')].length>0&&[...n.querySelectorAll('mi')].every(m=>m.getAttribute('mathvariant')==='normal')&&[...n.querySelectorAll('mn')].every(m=>m.closest('msup'))&&!n.querySelector('mo')).length),0);
+   if(name==='si-systemet'){
+    await page.locator('#jump').selectOption('0');
+    await page.locator('#jf-start-guide').click();const guide=page.locator('#fy1-kursstart-jafla');
+    await guide.getByRole('button',{name:'Öva själv'}).click();
+    const answer=guide.getByRole('textbox',{name:'Beräkning'});
+    assert.equal(await guide.getByLabel('Svarets enhet').count(),0,'Rena tal ska sakna enhetsväljare');
+    await answer.fill('100');
+    assert.doesNotMatch(await guide.locator('.jf-math-preview').innerText(),/cm|kg/);
+    await guide.getByRole('button',{name:'Kontrollera mitt svar'}).click();
+    assert.match(await guide.locator('.jf-math-feedback').textContent(),/3 faktorer 10/);
+    await answer.fill('1000');await guide.getByRole('button',{name:'Kontrollera mitt svar'}).click();
+    assert.match(await guide.locator('.jf-math-feedback').innerText(),/Ditt värde stämmer/);
+    await guide.getByRole('button',{name:'Ny uppgift',exact:true}).click();
+    assert.equal(await guide.getByLabel('Svarets enhet').count(),0);
+    await page.goto(base+'fy1/kapitel-2/si-systemet/');
+   }
    if(name==='densitet'){
     await page.locator('#jump').selectOption('5');
     await page.locator('#jf-start-guide').click();

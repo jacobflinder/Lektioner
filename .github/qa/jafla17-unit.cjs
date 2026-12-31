@@ -67,3 +67,16 @@ console.log('PASS '+audited+' independent Fy1 numeric task cases, including all 
  assert.ok(source.includes('await blob(url)!=="'+sha+'"'),'Ma3c Jaflas källskydd måste matcha aktuell lektionsfil');
  console.log('PASS Ma3c Jafla source guard');
 }
+
+// Pure powers must never acquire a physical unit and common errors need specific feedback.
+for(const e of [-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]){
+ const q=T.powerOfTen(e);
+ assert.equal(q.u,'utan enhet');assert.equal(q.v,10**e);
+ assert.equal(q.checks[0].correct,0);
+ assert.ok(q.wrong.every(([v])=>v!==q.v));
+}
+const thousand=T.powerOfTen(3);
+assert.match(thousand.wrong.find(([v])=>v===100)[1],/3 faktorer 10/);
+assert.match(thousand.why,/10 · 10 · 10 = 1000/);
+assert.match(T.powerOfTen(-3).why,/1 \/ \(10 · 10 · 10\)/);
+console.log('PASS unitless powers and specific exponent feedback');
