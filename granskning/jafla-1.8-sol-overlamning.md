@@ -18,15 +18,15 @@ Tidigare pilotkarta, återanvänd som kontrollunderlag. Per bild anges tidigare 
 | 11 | Slutkontroll skyddad | Slutkontroll skyddad | Bokarbete och mål skyddade |
 
 ## Ändringar
-- SI bild 6: samma värde i mg, sista nollan visar precision, inte större massa. Bild 8: registrera faktiskt visad förklaring om volym.
-- Densitet bild 4: håll literfrågan skild från materialfiguren. Ny volymkontroll i förklaringen med svar 2 000, 20, 200 och återkoppling om kant/lager/höjd. Tidigare massaövningar och formelomskrivningskontroller kvar. Efter eget försök kan tidigare SI-förklaring erbjudas.
-- Ma3c: registrera rotförlängning när relevant steg visats. Kodad återkoppling från eget svar i den sandboxade ramen; endast validerade meddelanden från ramen och aktuell bild. Inga svarskopior skickas till minnesmodulen. Återblick visar varför samma positiva rot över sig själv är 1.
+- SI bild 3: ms, m/s och Mm/s separeras. SI bild 6: samma värde i mg, sista nollan visar precision, inte större massa. Bild 8: registrera faktiskt visad förklaring om volym.
+- Densitet bild 4: håll literfrågan skild från materialfiguren. Ny volymkontroll i förklaringen med svar 2 000, 20, 200 och återkoppling om kant/lager/höjd. Tidigare massaövningar och formelomskrivningskontroller kvar; ytterligare variant med 2,7 g/cm³ och 20 cm³ (54 g), inklusive de tre angivna felmönstren. Efter eget försök kan tidigare SI-förklaring erbjudas.
+- Ma3c: registrera rotförlängning när relevant steg visats; återblick efter en relevant uppgift, med aktuell rot två eller tre. Kodad återkoppling från eget svar i den sandboxade ramen; endast validerade meddelanden från ramen och aktuell bild. Inga svarskopior skickas till minnesmodulen. Återblick visar varför samma positiva rot över sig själv är 1.
 - Gemensamt: arbetsminne för felmönster, stöd, självständigt förstaförsök, nedtoning efter två egna lyckade försök. Lokal testprofil på localhost, ej aktivering på GitHub Pages. Radering, avstängning, gallring, klassrumsspärr, begränsade kodvärden. Ingen minnesserver.
 - SI-regressionen: tre godkända Jafla-resursers antal och ordning kontrolleras; HTML och lektionsskript för två piloter låses mot den publicerade godkända revisionen. Övriga lektioner behåller historisk jämförelse. Fy2 Brytningslagen ligger utanför uppdraget; tidigare webbkontroll rapporterade navigation i tre piloter som godkänd, fel i Fy2. Ingen rättelse där.
 
 ## Testbevis
 Lokalt: 468 numeriska generatorfall (12 startvärden, tre nivåer), parser, ekvationer, precision, typade enheter och 85 oberoende matematiska prov passerar. Synk av sju genererade kopior och källbindning av 205 poster passerar. Ny J18-enhetstest: vitlista, opt-in, 30 dagar, isolering, radering, nekad lagring, stöd/framsteg och nollställning passerar.
-Körbara Chromium/WebKit-prov är kopplade till GitHub Actions, inklusive persistent testprofil, omstart, SI→Densitet, återblick, klassrum och radering. Webbläsare saknas i den lokala exekveringsmiljön; inga nya skärmbilder eller webbläsarresultat intygas innan körningen är grön.
+Körbara Chromium/WebKit-prov är kopplade till GitHub Actions, inklusive persistent testprofil, omstart, SI→Densitet, återblick, klassrum och radering samt Ma3c:s rotbråksåterblick. Webbläsare saknas i den lokala exekveringsmiljön; inga nya skärmbilder eller webbläsarresultat intygas innan körningen är grön.
 
 ## J18-01–06
 | Krav | Byggt | Verifiering |

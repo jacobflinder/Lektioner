@@ -218,18 +218,20 @@ const refreshMemory=mountJafla18Settings(j18,drawer,j18Individual);
 function memoryMessage(d){
  if(!open||!j18Individual()||d.index!==index||![2,5,7].includes(index))return;
  if(d.type==='jafla18:shown'&&d.code==='radical'&&j18.valid(d.code,d.step)){j18.record(d.code,d.step);refreshMemory();return}
- if(d.type!=='jafla18:attempt'||!Number.isInteger(d.task)||d.task<0||d.task>10000||!['correct','known','assisted','first'].every(k=>typeof d[k]==='boolean'))return;
+ if(d.type!=='jafla18:attempt'||![2,3].includes(d.root)||!Number.isInteger(d.task)||d.task<0||d.task>10000||!['correct','known','assisted','first'].every(k=>typeof d[k]==='boolean'))return;
  const result=j18.attempt('radical',index+':'+d.task,d);
  drawer.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove());
  if(!result.praise&&!result.suggest&&!j18.recall('radical'))return;
  const box=document.createElement('div');box.dataset.j18Recall='';box.style.cssText='padding:8px;border:1px solid #aac2c6;border-radius:8px';
- const p=document.createElement('p');p.textContent=result.praise?'Nu klarade du en ny uppgift själv efter tidigare stöd. Bra jobbat!':'Vill du se igen varför vi får förlänga med samma rot?';box.append(p);
+ const p=document.createElement('p');p.textContent=result.praise?'Nu klarade du en ny uppgift själv efter tidigare stöd. Bra jobbat!':'Vill du se igen varför vi får förlänga med roten ur '+(d.root===2?'två':'tre')+'?';box.append(p);
  if(!result.mastered&&(result.suggest||j18.recall('radical'))){j18.dismiss('radical');
- const yes=document.createElement('button');yes.type='button';yes.textContent='Visa återblick';yes.onclick=()=>{if(!j18Individual()||index!==d.index)return;const t=document.createElement('p');t.textContent='Multiplicera med 1 skrivet som samma positiva rot i täljare och nämnare. Då bevaras värdet i bråket. Välj roten som finns i din egen nämnare.';box.append(t);const formula=document.createElement('div');formula.innerHTML='<math><mfrac><msqrt><mi>a</mi></msqrt><msqrt><mi>a</mi></msqrt></mfrac><mo>=</mo><mn>1</mn><mspace width=".5em"/><mo>(</mo><mi>a</mi><mo>&gt;</mo><mn>0</mn><mo>)</mo></math>';box.append(formula);yes.disabled=true};box.append(yes)}
+ const yes=document.createElement('button');yes.type='button';yes.textContent='Visa återblick';yes.onclick=()=>{if(!j18Individual()||index!==d.index)return;const t=document.createElement('p');t.textContent='Multiplicera med 1 skrivet som samma positiva rot i täljare och nämnare. Då bevaras värdet i bråket. Välj roten som finns i din egen nämnare.';box.append(t);const formula=document.createElement('div');formula.innerHTML='<math><mfrac><msqrt><mn>'+d.root+'</mn></msqrt><msqrt><mn>'+d.root+'</mn></msqrt></mfrac><mo>=</mo><mn>1</mn></math>';box.append(formula);yes.disabled=true};box.append(yes)}
  const no=document.createElement('button');no.type='button';no.textContent='Stäng återblick';no.onclick=()=>box.remove();box.append(no);drawer.append(box)
 }
 
 function send(reset=false){if(open&&ready&&index>=0&&frame?.contentWindow)frame.contentWindow.postMessage({type:'jafla:context',index,reset},'*')}
+drawer.addEventListener('click',e=>{if(e.target.textContent==='Nollställ arbetspassets minne')send(true)});
+addEventListener('pagehide',()=>{if(frame){frame.remove();frame=null;ready=false;open=false;drawer.hidden=true;launcher.setAttribute('aria-expanded','false')}});
 new MutationObserver(()=>{if(!j18Individual()&&frame){send(true);}}).observe(document.body,{attributes:true,attributeFilter:['class']});
 function shut(focus=true){if(!open)return;open=false;drawer.hidden=true;launcher.setAttribute('aria-expanded','false');face.src=poses[0];if(focus){launcher.focus({preventScroll:true});launcher.scrollIntoView({block:'nearest',behavior:'instant'})}}
 function sync(){const current=stage.querySelector('.slide.active'),n=slides.indexOf(current);const title=titleOf(current);

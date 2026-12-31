@@ -12,7 +12,7 @@ export function pilotUI(ui){
  const start=ui.indexOf('  function insert('),end=ui.indexOf("  input.addEventListener('input',refresh);",start);
  if(start<0||end<0)throw Error('J17 keyboard anchor');
  let result=ui.slice(0,start)+'  Jafla17Keyboard(input,tools,refresh,q.pairAngles);\n'+ui.slice(end);
- result=replace(result,"   attempts++;","   attempts++;\n   send('jafla18:attempt',{index:slide,task:taskSerial,correct:a.status==='correct',known:a.known===true,assisted:usedHelp,first:attempts===1});");
+ result=replace(result,"   attempts++;","   attempts++;\n   const root=slide===2?2:slide===5&&/30°/.test(q.prompt)?3:slide===7?Number(/√([23])/.exec(q.prompt)?.[1]):0;\n   if(root===2||root===3)send('jafla18:attempt',{index:slide,root,task:taskSerial,correct:a.status==='correct',known:a.known===true,assisted:usedHelp,first:attempts===1});");
  result=replace(result,"   revealed++;","   if([2,5,7].includes(slide)&&/förläng|nämnaren.*rot/i.test(s.title+' '+s.body))send('jafla18:shown',{index:slide,code:'radical',step:Math.min(7,revealed)});\n   revealed++;");
  return result;
 }

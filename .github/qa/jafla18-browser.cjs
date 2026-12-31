@@ -16,6 +16,16 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
   await host.getByRole('button',{name:'Visa återblick'}).waitFor();await host.getByRole('button',{name:'Visa återblick'}).click();assert.match(await host.innerText(),/liter/);await page.screenshot({path:'/tmp/j17-evidence/j18-densitet.png',fullPage:true});
   await page.locator('#classmode').click();assert(await host.locator('[data-j18-settings]').isHidden());assert.equal(await host.locator('[data-j18-recall]').count(),0);
   await page.locator('#repeatmode').click();const other=await ctx.newPage();await other.goto(base+'fy1/kapitel-2/si-systemet/');await other.evaluate(k=>localStorage.removeItem(k),key);await page.waitForFunction(k=>localStorage.getItem(k)===null,key);
-  console.log('PASS J18 SI→Densitet restart, voluntary recall, classroom and deletion');
+  await page.goto(base+'mato1c/kapitel-4/exakta-trigonometriska-varden/?larare=1');await page.locator('#jump').selectOption('7');
+  await page.locator('#jafla-launch').click();await page.locator('#jafla-drawer [data-j18-settings] summary').click();await page.getByRole('button',{name:'Aktivera lokalt testminne'}).click();
+  await page.locator('.slide.active [data-reveal="rationalize-two"]').click();await page.locator('.slide.active .j17-local-link').last().click();
+  let frame=page.frameLocator('#jafla-drawer iframe');await frame.locator('#j17-local').getByRole('button',{name:'Nästa steg'}).click();
+  await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).items.some(x=>x.code==='radical'),key);
+  await page.reload();await page.locator('#jump').selectOption('7');await page.locator('#jafla-launch').click();frame=page.frameLocator('#jafla-drawer iframe');
+  await frame.getByRole('button',{name:'Träna med eget svar'}).click();await frame.getByRole('textbox').last().fill('1');await frame.getByRole('button',{name:'Kontrollera',exact:true}).click();
+  await page.getByRole('button',{name:'Visa återblick'}).waitFor();await page.getByRole('button',{name:'Visa återblick'}).click();assert.equal(await page.locator('[data-j18-recall] math').count(),1);
+  await page.screenshot({path:'/tmp/j17-evidence/j18-ma3c.png',fullPage:true});
+  await page.locator('#mode').click();assert(await page.locator('#jafla-drawer [data-j18-settings]').isHidden());assert.equal(await page.locator('[data-j18-recall]').count(),0);
+  console.log('PASS J18 SI→Densitet restart, voluntary recall, classroom and deletion; Ma3c radical recall');
  }finally{if(ctx)await ctx.close();await fs.rm(dir,{recursive:true,force:true})}
 })().catch(e=>{console.error(e);process.exit(1)});

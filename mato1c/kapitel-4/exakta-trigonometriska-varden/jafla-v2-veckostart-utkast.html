@@ -894,7 +894,8 @@ function ownAnswer(){
    feedback(a.text);
    j15React(a.status==='correct');if(a.status==='unsupported')return;
    attempts++;
-   send('jafla18:attempt',{index:slide,task:taskSerial,correct:a.status==='correct',known:a.known===true,assisted:usedHelp,first:attempts===1});
+   const root=slide===2?2:slide===5&&/30°/.test(q.prompt)?3:slide===7?Number(/√([23])/.exec(q.prompt)?.[1]):0;
+   if(root===2||root===3)send('jafla18:attempt',{index:slide,root,task:taskSerial,correct:a.status==='correct',known:a.known===true,assisted:usedHelp,first:attempts===1});
    if(a.status==='correct'){
     correct=true;diagnosis.hide();diagnoseButton.disabled=true;check.disabled=true;input.readOnly=true;tools.querySelectorAll('button').forEach(b=>b.disabled=true);
     if(attempts===1&&!usedHelp){streak++;if(streak>=2){level=Math.min(2,level+1);streak=0;feedback(a.text+' Två uppgifter utan ledtråd!')}}else{streak=0;feedback(a.text+' Pröva en ny uppgift utan ledtråd.');}

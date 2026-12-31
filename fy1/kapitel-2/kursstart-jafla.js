@@ -960,7 +960,7 @@ let currentFigureBlock=null;
 let practiceRound=0;
 const math17=createJafla15();
 const progress17=new Map(),drafts17=new Map();
-function resetLocalProgress(){progress17.clear();drafts17.clear();j18.reset()}
+function resetLocalProgress(){progress17.clear();drafts17.clear();j18.reset();if(output.querySelector('.jf-math-preview')||output.querySelector('[data-j17-return]'))tidy()}
 addEventListener('pagehide',resetLocalProgress);
 new MutationObserver(()=>{if(!memoryIndividual())resetLocalProgress()}).observe(document.body,{attributes:true,attributeFilter:['class']});
 panel.addEventListener('click',e=>{if(e.target.textContent==='Nollställ arbetspassets minne')resetLocalProgress()});
@@ -1043,10 +1043,10 @@ function numericPractice(i,challenge=false){
   const close=(a,b)=>Math.abs(a-b)<=1e-9*Math.max(1e-9,Math.abs(b));
   if(close(v,spec.v)&&selected===spec.u){
    if(spec.form&&!spec.form(entry.value)){msg('Talet stämmer. Skriv svaret med exakt tre värdesiffror. En nolla efter decimaltecknet kan behövas för att visa precisionen.');return}
-   finished=true;drafts17.delete(i);diagnostic.hide();progress.result(true,assisted,attempts+1);const memoryOutcome=j18.attempt(codeFor(i),practiceRound,{correct:true,assisted,first:attempts===0});face(4);msg('Ditt värde och din enhet stämmer.');const last=practiceExplanation(feedback,spec.why);beginGesture(newExplanation(last,'answer'));input.readOnly=true;unit.disabled=true;checkButton.hidden=true;helpButton.hidden=true;compareButton.hidden=true;pad.hidden=true;memoryReminder(i,feedback,memoryOutcome);return}
+   finished=true;drafts17.delete(i);diagnostic.hide();progress.result(true,assisted,attempts+1);const memoryOutcome=j18.attempt(codeFor(i),i+':'+practiceRound,{correct:true,assisted,first:attempts===0});face(4);msg('Ditt värde och din enhet stämmer.');const last=practiceExplanation(feedback,spec.why);beginGesture(newExplanation(last,'answer'));input.readOnly=true;unit.disabled=true;checkButton.hidden=true;helpButton.hidden=true;compareButton.hidden=true;pad.hidden=true;memoryReminder(i,feedback,memoryOutcome);return}
   attempts++;draft.attempts=attempts;progress.result(false,assisted,attempts);face(3);
   if(close(v,spec.v))msg('Talet stämmer. Den sökta storheten ska anges i '+spec.u+'. Se hur enheterna förkortas i lösningen.');
-  else {const wrong=spec.wrong.filter(([w])=>Math.abs(v-w)<=Math.max(.0000001,Math.abs(w)*.0005));const outcome=j18.attempt(codeFor(i),practiceRound,{correct:false,known:wrong.length===1,assisted,first:attempts===1});msg(wrong.length===1?wrong[0][1]:'Skriv gärna ett mellanled så att du kan kontrollera vilken operation du valde. Börja med vad som är givet och vad du söker.');if(attempts>=2){progress.lower();diagnostic.start()}memoryReminder(i,feedback,outcome)}
+  else {const wrong=spec.wrong.filter(([w])=>Math.abs(v-w)<=Math.max(.0000001,Math.abs(w)*.0005));const outcome=j18.attempt(codeFor(i),i+':'+practiceRound,{correct:false,known:wrong.length===1,assisted,first:attempts===1});msg(wrong.length===1?wrong[0][1]:'Skriv gärna ett mellanled så att du kan kontrollera vilken operation du valde. Börja med vad som är givet och vad du söker.');if(attempts>=2){progress.lower();diagnostic.start()}memoryReminder(i,feedback,outcome)}
   if(attempts===1)control(feedback,'Visa ett förklarande steg',()=>{assisted=draft.assisted=true;j18.markHelp(codeFor(i));diagnostic.start()});
  }
  const checkButton=control(output,'Kontrollera mitt svar',check);checkButton.className='jf-primary';
@@ -1526,9 +1526,9 @@ const siQuestionSteps={
   ['Kontrollera tecknet','En negativ exponent ger här ett positivt tal mindre än ett. Produkten med motsvarande positiva tiopotens är ett.','10³ · 10⁻³ = 1']
  ],
  2:[
-  ['Läs enheten','I Mm/s betyder snedstrecket ”per sekund”. Titta sedan på de två bokstäverna framför strecket.',''],
+  ['Läs enheten','I m/s står m för meter och snedstrecket betyder per sekund. I ms står m först som prefix: milli, en tusendel. Vilken enhet hör bokstaven ihop med? Ett ensamt m behöver sitt sammanhang – det kan också vara en storhetssymbol.',''],
   ['Skilj prefix från enhet','Stora M är prefixet mega. Lilla m är symbolen för meter. Tillsammans betyder Mm megameter.',''],
-  ['Sätt in faktorn','En megameter är en miljon meter. Hastigheten uttrycks därför i en miljon meter per sekund.','1 Mm = 10⁶ m']
+  ['Sätt in faktorn','En megameter är en miljon meter. Jämför ms, m/s och Mm/s: i första fallet tid, i de två andra hastighet. Vilket m är ett prefix?','1 Mm/s = 10⁶ m/s']
  ],
  3:[
   ['Gör om tiden','Milli betyder en tusendel. Multiplicera därför 0,10 med 10⁻³ för att få tiden i sekunder.','0,10 ms = 0,10 · 10⁻³ s'],
@@ -1629,7 +1629,18 @@ function siFigureHelp(i,block){
 document.addEventListener('click',e=>{const shape=e.target.closest('[data-shape]');if(shape&&currentFigureBlock?.contains(shape)&&!panel.hidden)queueMicrotask(()=>{if(currentFigureBlock&&!panel.hidden)siFigureHelp(getIndex(),currentFigureBlock)})});
 function litreQuestionHelp(initial=0){
  if(si||getIndex()!==3)return;
- tidy();let phase=initial;
+ tidy();let phase=initial,round=0;
+ function volumePractice(){
+  clear();const n=2+round++%8;para('Hur många kubikcentimeter ryms i '+n+' dm³?');
+  const label=document.createElement('label');label.textContent='Beräkning i cm³ ';const input=document.createElement('input');input.setAttribute('aria-label','Antal kubikcentimeter');input.autocomplete='off';input.maxLength=120;label.append(input);output.append(label);
+  const preview=document.createElement('div');preview.className='jf-math-preview';output.append(preview);
+  const update=()=>{const math=calculationPreview(input.value);preview.replaceChildren(...(math?[math]:[]))};input.addEventListener('input',update);
+  const pad=document.createElement('div');pad.className='jf-math-pad';output.append(pad);Jafla17Keyboard(input,pad,update,false,true);
+  const feedback=para('');control(output,'Kontrollera',()=>{const v=readCalculation(input.value);const correct=v===n*1000;
+   feedback.replaceChildren(siMathText(correct?'Precis! '+n+' gånger 1 000 småkuber.':!Number.isFinite(v)?'Skriv ett tal eller en beräkning.':v===n*100?'Du har räknat ett lager. Hur många lager finns på höjden?':v===n*10?'Du har räknat längs en kant. Hur många kuber ryms i ett lager?':'Utgå från 1 dm³ = 1 000 cm³ och multiplicera med antalet kubikdecimeter.'));face(correct?4:3);
+   if(correct&&!output.querySelector('[data-j18-new-volume]')){input.readOnly=true;const btn=control(output,'Ny uppgift',volumePractice);btn.dataset.j18NewVolume=''}
+  });control(output,'Tillbaka',()=>draw());focusOutput()
+ }
  function draw(){
   clear();output.classList.add('jf-story');nav.hidden=true;face(phase===2?4:2);
   const title=document.createElement('strong');title.textContent='Hur stor del av en liter är 1 cm³?';output.append(title);
@@ -1643,10 +1654,11 @@ function litreQuestionHelp(initial=0){
   if(phase>=2)art+='<text x="215" y="105" text-anchor="middle" font-size="14" fill="#173b48">10 lager</text><text x="215" y="126" text-anchor="middle" font-size="14" fill="#006757">= 1 000 kuber</text>';
   fig.innerHTML='<svg viewBox="0 0 310 160" role="img" aria-label="Kub med kanten 10 centimeter'+(phase?' och hundra rutor i ett lager':'')+'" style="width:100%;display:block">'+art+'</svg>';
   const cap=document.createElement('figcaption');cap.textContent='Varje liten kub har kanten 1 cm och volymen 1 cm³. Bilden visar ett av kubens lager.';fig.append(cap);output.append(fig);
-  const texts=['En liter är 1 dm³. En kub med kanten 1 dm har kanten 10 cm. Hur många centimeter ryms längs en kant?','Längs en kant ryms 10 småkuber. Ett lager har 10 rader med 10 kuber i varje rad. Det blir 10 · 10 = 100 kuber.','Kuben är också 10 cm hög. Det behövs därför 10 lager med 100 kuber i varje. Totalt ryms 10 · 10 · 10 = 1 000 kuber. En kubikcentimeter är en tusendel av en liter.'];for(let n=0;n<phase;n++)para(texts[n]).className='jf-prior-step';const p=para(texts[phase]);
+  const texts=['En liter är 1 dm³. En kub med kanten 1 dm har kanten 10 cm. Hur många centimeter ryms längs en kant?','Längs en kant ryms 10 småkuber. Ett lager har 10 rader med 10 kuber i varje rad. Det blir 10 · 10 = 100 kuber.','Kuben är också 10 cm hög. Det behövs därför 10 lager med 100 kuber i varje. Totalt ryms 10 · 10 · 10 = 1 000 kuber. En kubikcentimeter är en tusendel av en liter, alltså 1 mL.'];for(let n=0;n<phase;n++)para(texts[n]).className='jf-prior-step';const p=para(texts[phase]);
   if(phase===2){
    const eq=document.createElement('div');eq.className='jf-volume-equations';eq.innerHTML='<math display="block"><mn>1</mn><mspace width=".2em"/><msup><mi mathvariant="normal">dm</mi><mn>3</mn></msup><mo>=</mo><msup><mrow><mo>(</mo><mn>10</mn><mspace width=".2em"/><mi mathvariant="normal">cm</mi><mo>)</mo></mrow><mn>3</mn></msup><mo>=</mo><msup><mn>10</mn><mn>3</mn></msup><mspace width=".2em"/><msup><mi mathvariant="normal">cm</mi><mn>3</mn></msup><mo>=</mo><mn>1000</mn><mspace width=".2em"/><msup><mi mathvariant="normal">cm</mi><mn>3</mn></msup></math><math display="block"><mn>1</mn><mspace width=".2em"/><msup><mi mathvariant="normal">cm</mi><mn>3</mn></msup><mo>=</mo><mn>0,001</mn><mspace width=".2em"/><mi mathvariant="normal">l</mi></math>';output.append(eq);
-   control(output,'Pröva själv',()=>{clear();const n=phase===2?2:3;para('Hur många kubikcentimeter ryms i '+n+' dm³?');const input=document.createElement('input');input.setAttribute('aria-label','Antal kubikcentimeter');input.inputMode='decimal';output.append(input);const feedback=para('');control(output,'Kontrollera',()=>{const v=readCalculation(input.value);feedback.textContent=v===n*1000?'Precis! '+n+' gånger 1 000 småkuber.':v===n*100?'Du har räknat ett lager. Hur många lager finns på höjden?':v===n*10?'Du har räknat längs en kant. Hur många kuber ryms i ett lager?':'Utgå från 1 dm³ = 1 000 cm³ och multiplicera med antalet kubikdecimeter.';});control(output,'Tillbaka',()=>draw());});
+   control(output,'Pröva själv',volumePractice);
+
   }else control(output,'Nästa steg',()=>{phase++;draw()}).className='jf-primary';
   if(phase)control(output,'Tillbaka',()=>{phase--;draw()});
   control(output,'Visa igen',()=>{phase=0;draw()});
