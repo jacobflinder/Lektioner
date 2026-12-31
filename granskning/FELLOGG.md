@@ -717,3 +717,6 @@ SI och Densitet: ordinarie lektionsstöd använde matematiska bråk även för r
 
 ### J17-LUNA-12 · 2026-12-31 · P2 · PR 652
 Efter ändrad enhetsnotation var tio källbundna kort och två lektionsposter inaktuella. Granskade kortens innehåll mot ändrad kod och jämförde genererad matematik före/efter med enhetskvoter normaliserade. De 103 respektive 105 uttrycken är matematiskt oförändrade. Uppdaterade källblobbar och lektionsfingeravtryck med granskningsnotis. Katalog-, sök-, publicerings- och synkprov PASS lokalt, även publiceringskontroll mot Astras bas. Inga nya AI-godkännanden.
+
+### J17-LUNA-13 · 2026-12-31 · P2 · PR 652
+I WebKit 390 gick peklinjen genom sidetiketten i Ma3c:s figurhjälp. Flyttade etiketterna i kvadrat- och triangelkonstruktionen och lade till ett webbläsarprov för varje steg. Syntax-, katalog- och synkprov passerar lokalt. Webbläsaromprov på den nya kodrevisionen återstår.

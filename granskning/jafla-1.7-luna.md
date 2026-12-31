@@ -2,7 +2,7 @@
 
 ## Omfattning och beslut
 
-PR #652 innehåller SI-systemet, Densitet och Exakta trigonometriska värden. Granskningen gäller kodrevisionen med taxigrafens rättade etikett. Dokumentationsändringar efter koden ändrar inte lektionerna. Se [Sols protokoll](jafla-1.7-sol-protokoll.md), [granskningsrutinen](jafla-1.7-protokoll.md) och [K01–K26](gemensam-checklista.md).
+PR #652 innehåller SI-systemet, Densitet och Exakta trigonometriska värden. Granskningen omfattar kodrevisionen med rättade enheter och peketiketter. Webbläsaromprov på den senaste kodrevisionen återstår. Se [Sols protokoll](jafla-1.7-sol-protokoll.md), [granskningsrutinen](jafla-1.7-protokoll.md) och [K01–K26](gemensam-checklista.md).
 
 **Beslut: lämnas för lärarens granskning i PR. Ingen elevpublicering eller generell standardattest.** Full färdigstatus är ännu inte styrkt. Särskilt saknas full oberoende kontroll av samtliga äldre lösningar och bokuppgifter samt avslutad bildinspektion enligt K20/K22. Se matrisen. Ingen ändring av ordinarie metod eller skyddade uppföljningar är avsedd.
 
@@ -26,7 +26,8 @@ PR #652 innehåller SI-systemet, Densitet och Exakta trigonometriska värden. Gr
 2. Densitet bild 7, J17-LUNA-09. På den inspekterade bilden låg ordet startavgift över taxins linje. Etiketten flyttades under linjen och ovanför x-axeln i densitet.js. Den korrigerade SVG:n renderades separat och inspekterades. Ett webbläsarprov för etikettens läge har lagts till. Omprov på den nya kodrevisionen krävs.
 3. Densitet bild 5, J17-LUNA-10. WebKit 390 visade två för breda enhetskedjor. Varje omvandling är nu delad i två fullständiga likheter med bibehållna enheter. Nytt webbläsarprov kontrollerar sidbredden efter öppning.
 4. SI och Densitet, J17-LUNA-11. Även den ordinarie lektionens enhetsuttryck hade kvar lodräta bråk. Enhetskvoterna återges nu med upprätta symboler och snedstreck i MathML. Storhetskvoter och matematiska bråk behåller bråkstreck. Ett prov granskar även dolda steg och sammanfattningar.
-5. SI och Densitet. Sammansatta enheter visas upprätt på samma rad med snedstreck. Storhetskvoter behåller bråkstreck. Hjälpen för literfrågan visar kubens tre dimensioner och följs av en egen fråga. Se Sols protokoll för tidigare rättelser och testbevis.
+5. Ma3c, J17-LUNA-13. I den renderade figurhjälpen kunde peklinjen passera genom en sidetikett. Etiketterna har flyttats och ett webbläsarprov för samtliga konstruktionssteg har lagts till. Omprov på den nya kodrevisionen återstår.
+6. SI och Densitet. Sammansatta enheter visas upprätt på samma rad med snedstreck. Storhetskvoter behåller bråkstreck. Hjälpen för literfrågan visar kubens tre dimensioner och följs av en egen fråga. Se Sols protokoll för tidigare rättelser och testbevis.
 
 ## Bildvis kontroll
 
@@ -52,7 +53,7 @@ Startvyer och öppnade steg jämfördes i de insamlade skärmbilderna. Tabellen 
 - Lokalt passerar även `node .github/qa/jafla17-units.cjs` för båda lektionernas genererade innehåll. Därutöver passerar parser- och räkneproven, sju genererade kopior och 205 versionsbindningar över 1 415 poster.
 - [Riktad pilotmatris](https://github.com/jacobflinder/Lektioner/actions/runs/52978220945) på fa7114886a37bf454b2e17d73c79675bcba1325d: Chromium och WebKit PASS. Den prövar fyra bredder, elevsvar, återgång, ekvationsfel, figurens nästa/föregående steg och lokala frågor. Den nya grafetiketten ingick inte i den revisionen.
 - Samma körnings bildartefakter innehåller 107 tillstånd per avslutad kombination, med start, steg, detalj och vissa avslöjanden. Chromium 390/768/1280/1920 och WebKit 390/768/1280 var klara vid granskningen. Bilder i klassrum och repetition samt Ma3c:s lektion har inspekterats i urval. Särskilt granskades konstruktionssteg, kuber, enheter och taxigraf. WebKit 390 visade ett överflöde på Densitet bild 5 som rättats efter insamlingen. Inspektionen täcker inte varje bild och representativt tillstånd i alla åtta kombinationer.
-- [Omprov på korrigerad kod](https://github.com/jacobflinder/Lektioner/actions/runs/52978571230) avser endast föregående kodrevision och är ännu inte slutfört vid denna notering. Körningen omfattar även den nya etikettkontrollen. Den ska kontrolleras på rätt SHA före slutgrind.
+- [Omprov på taxigrafens kodrevision](https://github.com/jacobflinder/Lektioner/actions/runs/52978571230), c8812634c230501adbcd4ba1f62eb1da4715753c, passerade i båda motorerna. Samtliga åtta bildartefakter innehåller 107 tillstånd vardera utan trasig MathML eller sidfel. Bildmåtten visar ännu mobilöverskridandet på Densitet bild 5, som därefter rättats. Taxietiketten har inspekterats i WebKit 390. Nytt omprov på den senaste kodrevisionen krävs.
 - Ingen fysisk projektor, verklig elevprövning eller verifiering av nya Pages-resurser har gjorts. Klassrumsprövning och lärarens beslut om standarden redovisas separat.
 
 ## Kontrollmatris

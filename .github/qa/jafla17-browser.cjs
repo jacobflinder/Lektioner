@@ -77,7 +77,29 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
   assert.equal(await frame.locator('#j17-local [data-construction-mark]').count(),1);
   await frame.locator('#j17-local').getByRole('button',{name:'Föregående steg'}).click();
   await page.screenshot({path:'/tmp/j17-evidence/exakta-figur-'+width+'.png',fullPage:true});
+  async function checkConstructionLabels(){
+   for(let step=0;step<3;step++){
+    const overlaps=await frame.locator('#j17-local svg').evaluate(svg=>{
+     const mark=svg.querySelector('[data-construction-mark]');
+     const start=mark.getPointAtLength(0),end=mark.getPointAtLength(mark.getTotalLength());
+     return [...svg.querySelectorAll('text')].filter(label=>{
+      const b=label.getBBox();
+      return start.y>=b.y&&start.y<=b.y+b.height&&Math.min(start.x,end.x)<b.x+b.width&&Math.max(start.x,end.x)>b.x;
+     }).map(label=>label.textContent);
+    });
+    assert.deepEqual(overlaps,[],'Peklinjen får inte täcka figurens etiketter');
+    const next=frame.locator('#j17-local').getByRole('button',{name:'Nästa steg'});
+    if(await next.isVisible())await next.click();else break;
+   }
+  }
+  await frame.locator('#j17-local').getByRole('button',{name:'Börja om'}).click();
+  await checkConstructionLabels();
   await frame.locator('#j17-local').getByRole('button',{name:'Tillbaka till Jafla'}).click();assert(await frame.locator('#actions').isVisible());
+  await page.locator('#jump').selectOption('3');
+  await page.locator('.slide.active').getByRole('button',{name:'Förklara figuren',exact:true}).click();
+  await frame.locator('#j17-local svg').waitFor();
+  await checkConstructionLabels();
+  await frame.locator('#j17-local').getByRole('button',{name:'Tillbaka till Jafla'}).click();
   for(const i of [0,1,2,3,4,5,6,8,9]){
    await page.locator('#jump').selectOption(String(i));await frame.locator('#context').filter({hasText:'Bild '+(i+1)+' av '}).waitFor();
    const links=page.locator('.slide.active .j17-local-link:visible');

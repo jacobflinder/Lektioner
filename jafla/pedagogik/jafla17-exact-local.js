@@ -57,12 +57,12 @@
    const path=(d,stroke='#17384b',width=3)=>add('path',{d,fill:'none',stroke,'stroke-width':width,'stroke-linecap':'round'});
    const label=(x,y,t)=>add('text',{x,y,fill:'#17384b','font-size':16,'text-anchor':'middle'},t);
    if(square){
-    path('M70 20H260V210H70Z');label(165,232,'1');label(48,120,'1');
+    path('M70 20H260V210H70Z');label(165,232,'1');label(48,147,'1');
     if(step===1)path('M70 20V210H260','#a34a24',5);
     if(step>=2){path('M70 20L260 210',step===2?'#a34a24':'#08766b',4);label(185,100,'d')}
     if(step>=3){path('M70 191H89V210','#08766b');label(238,191,'45°');label(91,44,'45°')}
    }else{
-    path('M50 205H270L160 14Z');label(92,105,'2');label(229,105,'2');
+    path('M50 205H270L160 14Z');label(68,145,'2');label(229,105,'2');
     if(step===1)path('M50 205H270L160 14Z','#a34a24',4);
     if(step<2)label(160,226,'2');
     if(step>=2){path('M160 14V205','#a34a24',4);path('M160 190H175V205');label(105,225,'1');label(215,225,'1');label(174,120,'h')}
