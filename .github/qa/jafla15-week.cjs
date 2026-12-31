@@ -167,7 +167,8 @@ function verifyDiagnosis(kind,i,j,level,q){
 
 for(const [dir,kind,file] of lessons){
  const html=fs.readFileSync(dir+'/'+file,'utf8');
- assert.ok(html.includes(source),'runtime copy differs: '+kind);
+ const runtime=kind==='exact'?fs.readFileSync('jafla/pedagogik/jafla17-runtime.generated.js','utf8'):source;
+ assert.ok(html.includes(runtime),'runtime copy differs: '+kind);
  assert.ok(html.includes('const J15Kind="'+kind+'";'));
  new vm.Script(html.slice(html.indexOf('<script>')+8,html.lastIndexOf('</script>')));
  for(const i of Object.keys(E.map[kind]))for(let j=0;j<12;j++)for(const level of [0,1,2]){

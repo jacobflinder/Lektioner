@@ -191,7 +191,7 @@
     },
     "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html": {
       "kind": "content",
-      "sourceDigest": "24f1240c85c5557b717fd95f6cc843c13fe4b265413a55927985ddbdf5f990a1",
+      "sourceDigest": "4a818f046e4d5ae608cb0da71c2b72e826cb093761f1083df4a15efd3b5cbbf2",
       "cardIds": [
         "ma3c-trig-exakta-trigonometriska-varden-30-60",
         "ma3c-trig-exakta-trigonometriska-varden-45",
@@ -3341,7 +3341,7 @@
     },
     "fy1/kapitel-2/qa/lesson-luna-kursstart.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "a7f11773c97a3291d57d39af9a7e58039b7e055bed64f5bc86b9ccbd656e8df5",
+      "sourceDigest": "ac8b9cb3714a273ce3505b325492065fea2a089af11f51fdba52dd991463c616",
       "note": "Verifierar en elevingång, lokalt pekande i figur, förklaringsled och svar samt reducerad rörelse, med tidigare innehållskontroller bevarade. Reviderad ämnesgranskning efter lärarens rättelse om densitet, samt tydlig skillnad mellan gemensam modellprövning och eget arbete; ny slutkontroll krävs."
     },
     "fy1/kapitel-2/qa/lesson-densitet.cjs": {
