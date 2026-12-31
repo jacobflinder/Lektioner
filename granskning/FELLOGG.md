@@ -8,6 +8,12 @@
 
 ## Öppna fynd
 
+### J17-FY1-01 – Tal med tusentalsmellanrum och rotuttryck
+2026-12-31 · P2 · Öppen (verifierat). Fy1 kapitel 2, SI-systemet bild 8 och gemensam inmatning i Densitet. Webbstöd fy1/kapitel-2/kursstart-jafla.js, 44978e985f9915a75f4976ff41e1b9a5b7807d62, readCalculation. 1 000 och √(4) ger NaN. Eleven kan inte återanvända visat tusentalsskrivsätt. Inför delad tolkning och prov enligt J17-04. Rotstöd är ett utökat krav.
+
+### J17-FY1-02 – Ny uppgift upprepar samma omvandling
+2026-12-31 · P2 · Öppen (verifierat). Fy1 kapitel 2, Densitet bild 5, webbstöd fy1/kapitel-2/kursstart-jafla.js, 44978e985f9915a75f4976ff41e1b9a5b7807d62, practiceSpec(4, round). Fyra på varandra följande anrop ger samma fråga om 2,7 g/cm³. Ny självständig kontroll uteblir. Variera mätetalen och kontrollera facit och enhet enligt J17-06.
+
 ### FY1-KURSSTART-001 – Svårtolkad volymmodell och densitetsgraf
 - Upptäckt 2026-12-30 i Astras granskning av SI-systemet bild 8 och Densitet bild 8. Prioritet P2. Källfiler: kapitel-2/si-systemet/si-systemet.js och kapitel-2/densitet/densitet.js. Se PR #645.
 - Belägg: rutnätet visar kubens utsida men inte lager inuti; grafens enpunktsmodell gjorde ändringskvoten svår att följa. Sol lade till expanderbar lagermodell, referenspunkt, lutningstriangel och jämförelselinje.
