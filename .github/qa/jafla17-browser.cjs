@@ -13,7 +13,7 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
    await input.fill(name==='si-systemet'?'1 000':'2/3');await unit.selectOption(name==='si-systemet'?'cm³':'g');
    const original=await input.inputValue(),originalUnit=await unit.inputValue();
    await host.getByRole('button',{name:'Jag fattar inte',exact:true}).click();
-   await host.getByRole('button',{name:'Öva själv'}).click();assert.equal(await input.inputValue(),original);assert.equal(await unit.inputValue(),originalUnit);
+   await host.getByRole('button',{name:'Tillbaka till min uppgift'}).click();assert.equal(await input.inputValue(),original);assert.equal(await unit.inputValue(),originalUnit);
    assert.equal(await host.locator('.jf-math-preview math').count(),1);
    assert(await host.locator('.jf-math-preview math mi[mathvariant=normal]').count());
    await host.getByRole('button',{name:'Kontrollera mitt svar'}).click();
@@ -56,6 +56,16 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
   await frame.locator('#j17-local .jafla-source-figures img').first().waitFor();
   await page.screenshot({path:'/tmp/j17-evidence/exakta-figur-'+width+'.png',fullPage:true});
   await frame.locator('#j17-local').getByRole('button',{name:'Tillbaka till Jafla'}).click();assert(await frame.locator('#actions').isVisible());
+  for(const i of [0,1,2,3,4,5,6,8,9]){
+   await page.locator('#jump').selectOption(String(i));await frame.locator('#context').filter({hasText:'Bild '+(i+1)+' av '}).waitFor();
+   const links=page.locator('.slide.active .j17-local-link:visible');
+   for(let j=0;j<await links.count();j++){
+    await links.nth(j).click();await frame.locator('#j17-local').waitFor();
+    assert((await frame.locator('#j17-local').innerText()).length>40);
+    if(i===8&&await links.nth(j).evaluate(e=>e.previousElementSibling?.textContent.includes('Vilken operation')))assert.match(await frame.locator('#j17-local').innerText(),/a ensam/);
+    await frame.locator('#j17-local').getByRole('button',{name:'Tillbaka till Jafla'}).click();
+   }
+  }
   assert.deepEqual(errors,[]);await page.close();
  }}finally{await browser.close()}
  console.log('PASS J17 browser pilots');

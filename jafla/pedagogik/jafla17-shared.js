@@ -50,7 +50,7 @@ function Jafla17DensityEquation(raw,goal='m'){
  }
  try{
   const left=parse(parts[0]),right=parse(parts[1]),d=left.map((n,i)=>n-right[i]);
-  if(![1,-1].some(sign=>expected.every((n,i)=>d[i]===sign*n)))return {status:'wrong'};
+  if(!d[0]||!expected.every((n,i)=>d[i]===d[0]*n))return {status:'wrong'};
   const isolated=parts[0]===goal||parts[1]===goal;
   return {status:'correct',isolated};
  }catch{return {status:'unsupported'}}

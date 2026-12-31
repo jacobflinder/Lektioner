@@ -694,3 +694,13 @@ I 217c4c5 var hjälpvalen samtidiga, förklaringarna korta och pekfiguren olik a
 - SI: hel fråga om ms och m/s gav en allmän begreppsträff. Ny stegvis jämförelse med särskild figur. Tvetydigt m ger två val.
 - SI: sista nollan får jämförelse med ledande och mellanliggande nollor. Densitet: frågan om tyngst material får exempel med olika volymer. Branthet visas med två linjer i samma skala.
 - Syntaxkontroll godkänd. Webbläsarprov för de nya fallen och publiceringskontroll följer på aktuell revision. Se fy1-luna-jafla-650.md.
+
+### J17-SOL-01–07 · 2026-12-31 · PR 652 · Sol
+- 01 P2, Ma3c bild 8, 51e959d: andra lokala frågan saknade egen ingång när föregående exempel öppnats. Rättat; båda motorerna passerade det särskilda provet 52928458859 på 6827c40.
+- 02 P2, äldre J15-regression, 6827c40: det kumulativa innehållsprovet räknade den avsiktligt flyttade avatarens DOM-element som lektionsinnehåll. Jämför fortsatt hela övriga DOM-innehållet och kräv separat rätt pekmål. Omprov på ny revision krävs.
+- 03 P2, Fy1 på 6827c40, faktiska artefakter j17-chromium/j17-webkit: enheten stod på egen rad i förhandsvisningen, dubbla knappar för ny uppgift efter rätt svar, små fält. Enheten ingår nu i samma MathML, avslutad räkneuppgift har en ny-uppgift-knapp, större inmatningsfält. Rätt svar får pekning vid nytt matematiskt led.
+- 04 P2, Ma3c på 6827c40: tidigare uppmuntran och många generella val följde med vid lokalt steg. Rensa gammal uppmuntran, dölj generella val i den lokala vägen och återställ dem efteråt. Ny fråga (bild 9, isolering av a) får egen hjälp inklusive matematiska mellanled.
+- 05 P2, SI och Densitet: korrekt numeriskt värde utan tillräcklig precision behöver särskild kontroll. Lägg till avrundningsvariant med sista nollan och exakt tre värdesiffror. 468 oberoende numeriska provfall i .github/qa/jafla17-unit.cjs passerar.
+- 06 P2, Fy1 på 049e9a5, körning 52961042924: elev som lämnade en pågående övning för en förklaring såg inte återgångsknappen. Inför explicit ”Tillbaka till min uppgift” med oförändrat värde/enhet och markering att hjälp har använts. Nytt webbläsarprov för återgång.
+- 07 P2, Ma3c bild 9, lokal operation/ekvation: de två frågorna kräver olika stöd. Separat första ledtråd, symboliskt bråk och multiplikation av båda led; steg visa/rulla tillbaka kontrolleras. Avgränsning: ingen generell fri CAS.
+- Status för 02–07: rättelser i Sols gren; omprov och visuell kontroll på slutrevisionen krävs, se J17-protokollet. Ingen publicering.

@@ -661,7 +661,7 @@ function Jafla17DensityEquation(raw,goal='m'){
  }
  try{
   const left=parse(parts[0]),right=parse(parts[1]),d=left.map((n,i)=>n-right[i]);
-  if(![1,-1].some(sign=>expected.every((n,i)=>d[i]===sign*n)))return {status:'wrong'};
+  if(!d[0]||!expected.every((n,i)=>d[i]===d[0]*n))return {status:'wrong'};
   const isolated=parts[0]===goal||parts[1]===goal;
   return {status:'correct',isolated};
  }catch{return {status:'unsupported'}}
@@ -915,6 +915,17 @@ function legacyPracticeSpec(i,round){
 function practiceSpec(i,round,level=1){
  const q=Jafla17FyTasks.make(si,i,round,level,legacyPracticeSpec(i,round));if(!q)return q;const decimal=s=>s.replace(/(?<=\d)\.(?=\d)/g,',');return {...q,why:decimal(q.why),wrong:q.wrong.map(([n,t])=>[n,decimal(t)])};
 }
+// Keep new numeric solutions as native mathematical lines, not prose with slash fractions.
+function practiceExplanation(host,text){
+ const power=t=>t.replace(/10\^(-?\d+)/g,(_,n)=>'10'+n.replace(/[-0-9]/g,c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)]));
+ const match=text.match(/^([^.!?]+? = [^.!?]+)(?:\.\s*(.*))?$/);
+ if(!match){const p=document.createElement('p');p.append(siMathText(text));host.append(p);return p}
+ const terms=power(match[1]).split(' = ');let last;
+ const first=siEquation(terms[0]+' = '+terms[1]);first.setAttribute('display','block');host.append(first);last=first;
+ for(const t of terms.slice(2)){const math=mnode('math');math.setAttribute('display','block');math.setAttribute('aria-label','= '+t);math.append(mnode('mo','='),...siEquation(t).childNodes);host.append(math);last=math}
+ if(match[2]){const p=document.createElement('p');p.append(siMathText(match[2]));host.append(p)}
+ return last
+}
 function numericPractice(i,challenge=false){
  const progress=progress17.get(i)||createJafla17Progress();progress17.set(i,progress);
  const saved=drafts17.get(i), draft=saved?.round===practiceRound?saved:{round:practiceRound,level:progress.level,value:"",unit:"Välj enhet",attempts:0,assisted:false};
@@ -942,8 +953,8 @@ function numericPractice(i,challenge=false){
   control(group,'Kontrollera mina ekvationer',()=>{
    assisted=draft.assisted=true;const r=Jafla17DensitySteps(entry.value,i===3?'m':'V');info.replaceChildren();
    const message=r.status==='unsupported'?'Jag kan inte kontrollera rad '+r.line+' i detta moment. Använd ρ, m, V, 1, multiplikation, division och parenteser.':'';
-   const msg=r.status==='wrong'?'Rad '+r.line+' har ändrat sambandet. Vilken operation måste göras på båda leden för att få bort V i nämnaren?':r.status==='correct'?(r.isolated?'Sambandet är bevarat på alla rader och den sökta storheten står ensam.':'Sambandet är bevarat. Fortsätt tills den sökta storheten står ensam.'):message;
-   info.append(document.createTextNode(msg));if(r.status==='wrong')control(info,'Visa varför',()=>{info.append(siEquation('ρ · V = (m/V) · V = m'));});
+   const msg=r.status==='wrong'?'Rad '+r.line+' har ändrat sambandet. '+(i===3?'Vilken operation måste göras på båda leden för att få bort V i nämnaren?':'Utgå från ρV = m. Vilken operation får V ensam utan att ändra likheten?'):r.status==='correct'?(r.isolated?'Sambandet är bevarat på alla rader och den sökta storheten står ensam.':'Sambandet är bevarat. Fortsätt tills den sökta storheten står ensam.'):message;
+   info.append(document.createTextNode(msg));if(r.status==='wrong')control(info,'Visa varför',()=>{info.append(siEquation('ρ · V = (m/V) · V = m'));if(i===5)info.append(siEquation('V = m/ρ'));});
   });group.append(info);output.append(group);
  }
 
@@ -957,7 +968,7 @@ function numericPractice(i,challenge=false){
   const close=(a,b)=>Math.abs(a-b)<=1e-9*Math.max(1e-9,Math.abs(b));
   if(close(v,spec.v)&&selected===spec.u){
    if(spec.form&&!spec.form(entry.value)){msg('Talet stämmer. Skriv svaret med exakt tre värdesiffror. En nolla efter decimaltecknet kan behövas för att visa precisionen.');return}
-   finished=true;drafts17.delete(i);diagnostic.hide();progress.result(true,assisted,attempts+1);face(4);msg('Ditt värde och din enhet stämmer. '+spec.why);input.readOnly=true;unit.disabled=true;checkButton.hidden=true;helpButton.hidden=true;compareButton.hidden=true;pad.hidden=true;return}
+   finished=true;drafts17.delete(i);diagnostic.hide();progress.result(true,assisted,attempts+1);face(4);msg('Ditt värde och din enhet stämmer.');const last=practiceExplanation(feedback,spec.why);beginGesture(newExplanation(last,'answer'));input.readOnly=true;unit.disabled=true;checkButton.hidden=true;helpButton.hidden=true;compareButton.hidden=true;pad.hidden=true;return}
   attempts++;draft.attempts=attempts;progress.result(false,assisted,attempts);face(3);
   if(close(v,spec.v))msg('Talet stämmer. Den sökta storheten ska anges i '+spec.u+'. Se hur enheterna förkortas i lösningen.');
   else {const wrong=spec.wrong.filter(([w])=>Math.abs(v-w)<=Math.max(.0000001,Math.abs(w)*.0005));msg(wrong.length===1?wrong[0][1]:'Skriv gärna ett mellanled så att du kan kontrollera vilken operation du valde. Börja med vad som är givet och vad du söker.');if(attempts>=2){progress.lower();diagnostic.start()}}
@@ -966,7 +977,7 @@ function numericPractice(i,challenge=false){
  const checkButton=control(output,'Kontrollera mitt svar',check);checkButton.className='jf-primary';
  input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}});
  const compareButton=control(output,'Jämför med förklaringen',()=>{
-  assisted=draft.assisted=true;feedback.replaceChildren();const solution=document.createElement('p');solution.append(siMathText(spec.why));feedback.append(solution);face(5);
+  assisted=draft.assisted=true;feedback.replaceChildren();const last=practiceExplanation(feedback,spec.why);face(5);beginGesture(newExplanation(last,'answer'));
   control(feedback,'Jag kunde förklara',()=>{face(4);feedback.textContent='Gå vidare till en ny uppgift när du är redo.'});
   control(feedback,'Jag vill försöka igen',()=>{feedback.replaceChildren();input.focus()});
  });
@@ -1314,7 +1325,13 @@ function dock(node){
 function tidy(){currentFigureBlock=null;
  clear();results.replaceChildren();more.open=false;nav.hidden=false;first.textContent='Jag fattar inte';simple.textContent='Visa ett enklare exempel';simple.hidden=true;
 }
-function focusOutput(){output.tabIndex=-1;output.focus({preventScroll:true});output.scrollIntoView({block:'nearest',behavior:'instant'})}
+function focusOutput(){
+ const i=getIndex(),draft=drafts17.get(i);
+ if(draft?.round===practiceRound&&!output.querySelector('.jf-math-preview')&&output.childNodes.length&&!output.querySelector('[data-j17-return]')){
+  draft.assisted=true;const back=control(output,'Tillbaka till min uppgift',()=>{tidy();exercise(i);output.querySelector('input[aria-label="Beräkning"]')?.focus()});back.dataset.j17Return='';
+ }
+ output.tabIndex=-1;output.focus({preventScroll:true});output.scrollIntoView({block:'nearest',behavior:'instant'})
+}
 function firstLook(i){
  const observations=si?['Börja på 1. Varje steg åt höger i figuren delar talet med tio.','Den hela sträckan är 6 m, och tiden är 2 s.','Jämför var bokstäverna och snedstrecket sitter.','Börja med sträckan mellan sändaren och mottagaren.','Hitta kolumnen för större föremål.','Alla tre talen börjar med nollor. Leta efter den första siffran som inte är noll.','De tre uttrycken ska beskriva exakt samma massa.','Längs kanten ryms tio lika stora småkuber.','','Jämför en meter med tio decimeter och hundra centimeter.']:['Klossarna har samma volym. Vi vill jämföra hur mycket massa som ryms i den volymen.','Tänk på samma rörelse under olika lång tid.','Vi vill skriva 48 ns på grundpotensform i sekunder.','Kuberna har samma volym: 1 cm³ vardera.','Varje liten aluminiumkub har volymen 1 cm³ och massan 2,7 g.','Vi börjar med definitionen. Vilken storhet behöver stå ensam?','Titta där vardera grafen möter den lodräta axeln.','Volymen ligger på den vågräta axeln, massan på den lodräta.','Hitta nollstrecket på linjalen.','Vi behöver veta vilka värden vi har och vilken storhet vi söker.'];
  return observations[i]
