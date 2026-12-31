@@ -19,7 +19,9 @@ Börja med en genomgång av alla 33 bilder. Skriv upp vad eleven sannolikt fråg
 4. Prova känt, tvetydigt och oväntat fel, ogiltig syntax, upprepat fel, rätt med stöd och två självständiga lösningar. Bevara elevens svar under hjälp. Minska stöd vid framsteg. Nästa utmaning ska kräva motivering eller överföring till en annan situation. Låt stödet vara tillgängligt.
 5. Utred [SI-kontrollen](https://github.com/jacobflinder/Lektioner/actions/runs/52991635374) mot basen. Den förväntade HTML-filen saknar tre Jafla-resurser. Verifiera avsikten och testa deras närvaro, antal och ordning med bibehållet skydd av övrig källa. Utred även [webbkontrollen](https://github.com/jacobflinder/Lektioner/actions/runs/52991635192) separat. Felet gällde Fy2 Brytningslagen. Alla tre piloternas navigation passerade. Ändra inte Fy2 inom denna order.
 
-## Jafla 1.7 · Sol genomför tillfälligt minne i alla tre piloter
+## Jafla 1.7 · Tillfälligt minne i alla tre piloter
+
+Detta är grundläget när 1.8 är avstängt. Kravet på rensning vid sidbyte gäller passets tillfälliga uppgifter. För lokalt sparade förklaringar gäller 1.8 nedan.
 
 Komplettera J17-05–07. Låt Jafla ibland återkomma till något eleven övat på tidigare under samma arbetspass. Följ både svårigheter och framsteg. Behåll nuvarande matematikskript och elevens möjlighet att välja stöd eller utmaning.
 
@@ -38,10 +40,27 @@ Komplettera J17-05–07. Låt Jafla ibland återkomma till något eleven övat p
 
 Använd exemplen endast när elevens faktiska steg ger stöd för formuleringen. Prova även en elev som klarar allt från början. Dokumentera både när Jafla ska återkoppla och när Jafla ska vara tyst. Testa nytt pass på delad dator, byte till projektor och tillbaka, omladdning, återställning, bakåtnavigering och två flikar. Kontrollera att inget följer med till nästa elev efter nollställning och att minnesfunktionen inte skriver eller skickar elevdata. Lägg bevisen i överlämningen.
 
-## Jafla 1.8 · separat planeringspunkt för Sol
+## Jafla 1.8 · Sol levererar fungerande lokalt minne till Luna
 
-- [ ] Beskriv hur ett lokalt minne mellan lektioner och kapitel skulle kunna erbjuda repetition efter några dagar eller veckor och uppmärksamma framsteg. Exempelvis kan eleven återanvända SI-lektionens volymomvandling i Densitet. Beskriv även hur eleven kan se, rätta, stänga av och radera minnet, hur automatisk gallring ska fungera och hur delade enheter skyddas.
-- [ ] Dokumentera ändamål, minsta datamängd, åtkomst, lagringstid och risker. Låt huvudmannen med dataskyddsombudets stöd bedöma rättslig grund, regler för lokal lagring och behov av konsekvensbedömning före aktivering. Ingen beständig historik, elevinloggning eller synk mellan lektioner i denna PR. J17-07 gäller fortsatt. Beslut om 1.8 hanteras separat från publiceringen av 1.7.
+Jacob har valt att minnet av Jaflas förklaringar ska ligga på elevens egen dator. Sol ska bygga, integrera, prova och lämna över en körbar version i alla tre piloter i denna PR. En plan eller en fristående demonstration räcker inte. Denna order ersätter den tidigare planeringspunkten. J17-07 får ett avgränsat undantag för lokal lagring av förklaringsminnet i 1.8. Behåll 1.7 som fungerande grundläge. Håll aktivering för elever separat från leverans till Luna.
+
+### Funktion och didaktik
+
+- [ ] **J18-01.** Dela en versionsstyrd lokal modul mellan de tre pilotlektionerna på samma webbursprung i samma webbläsarprofil. Minnet ska fungera efter sidbyte, stängning och omstart. Inga konton, serverprofiler, identifierare för personer eller enheter, externa tjänster eller egen molnsynk. Förklara att en annan webbläsare eller profil får ett eget minne och att rensade webbplatsdata kan ta bort det.
+- [ ] **J18-02.** Spara bara en fördefinierad ämneskod och kod för senast faktiskt visade förklaringssteg, grovt datum och vid behov en begränsad markering för repetitionspåminnelse. Återskapa rubriken ur lokalt lektionsinnehåll. Spara inga råa svar, fritextfrågor, felhistorik, betyg eller omdömen. En öppnad panel räknas inte som visad förklaring. En visad förklaring bevisar varken svårighet eller behärskning. Förvara uppgifter om prestation inom det aktuella passet enligt 1.7.
+- [ ] **J18-03.** Erbjud ibland en frivillig, ämnesnära återblick efter elevens eget försök. Exempel i Densitet efter SI bild 8 är ”Vi har tidigare tittat på hur en kub byggs av lager. Vill du se hur det hjälper oss att byta volymenhet här?” Visa rätt figur och mellanled vid ja, återgå med bevarat utkast och respektera nej. Låt eleven öva på ett nytt exempel. Uppmärksamma framsteg när elevens aktuella försök ger stöd för det. Undvik att kalla tidigare hjälp ett misslyckande. Ingen återblick till ett orelaterat moment.
+- [ ] **J18-04.** Ge eleven en begriplig vy ”Jaflas minne på den här enheten” med förklarade moment, möjlighet att ta bort en felaktig post, radera allt och stänga av. Avstängning raderar minnet och stoppar fortsatt lagring. Föreslagen testinställning är automatisk gallring efter 30 dagar från senast visad förklaring. En påminnelse förlänger inte tiden. Gör tiden konfigurerbar och redovisa den för beslut.
+- [ ] **J18-05.** Avstängt som standard. Använd en separat lokal testinställning för Luna. I klassrums- och projektorläge får personlig återkoppling aldrig synas, läsas in eller skapas. Dölj direkt även vid lägesbyte, återgång och återställd flik. På delade datorer används tillfälligt läge. Lokal lagring isolerar inte två elever med samma webbläsarprofil. Förklara detta före aktivering. Dokumentera åtkomst från andra skript på samma webbursprung och pröva skyddet före elevdrift.
+- [ ] **J18-06.** Tillåt bara kända kodvärden. Hantera spärrad, full, ogiltig, utgången eller äldre lagring utan att lektionen eller matematikinmatningen slutar fungera. Radering i en flik ska slå igenom i andra öppna flikar utan att gamla poster återuppstår. Skicka aldrig minnesdata i nätverksanrop, URL, loggar eller analysverktyg.
+
+### Godkänd överlämning av 1.8
+
+Sol lämnar fungerande kod, exakt testrevision, instruktion för lokal start och avstängning, lagringsformat, gallring, riskbedömning som underlag för huvudmannen, skärmbilder och automatiska omprov. Redovisa J18-01–06 separat utöver de 57 befintliga punkterna. Testa med syntetiska elevfall i Chromium och WebKit. Luna ska själv kunna upprepa följande med en ny testprofil.
+
+1. Öppna SI bild 8, visa förklaringen om lager och stäng webbläsaren. Starta om med samma profil. Gå till Densitet bild 4 och prova återblicken efter ett eget försök. Kontrollera att figurhjälpen om materialen har kvar sitt eget innehåll.
+2. Visa förlängning av rotbråk i Ma3c och återkom till ett relevant rotuttryck. Verifiera både ja och nej, inget förtida facit och ingen irrelevant fysikpåminnelse. Prova tidsförskjuten repetition och automatisk gallring med simulerad tid.
+3. Prova ny profil, klassrum, delad dator, avstängning, enskild radering, radering i två flikar och nekad lagring. Inspektera lagringsinnehåll och nätverk. Kontrollera att ett besök utan visad förklaring inte lämnar någon ämnespost.
+4. Luna granskar, rättar och kör om testerna. Lämna 1.8 färdig för aktivering med minnet avstängt i elevdrift tills huvudmannen med dataskyddsombudets stöd har bedömt ändamål, rättslig grund, lokal lagring, åtkomst, gallring och eventuellt behov av konsekvensbedömning. Redovisa separat vad som är byggt, verifierat respektive aktiverat.
 
 ## Överlämning och publicering
 
