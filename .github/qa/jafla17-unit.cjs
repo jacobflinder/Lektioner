@@ -13,3 +13,7 @@ assert(seen.size>3);assert.equal(T.make(false,4,0,2,null).v,2700);
 const p=ctx.createJafla17Progress();assert.equal(p.level,1);p.result(true,false,1);p.result(true,false,1);assert.equal(p.level,2);p.lower();assert.equal(p.level,1);
 for(const i of [3,5,7])for(let n=3;n<15;n++){const q=T.make(false,i,n,2,null);assert(q.v>0);assert(T.checks(false,i,q).length>=3)}
 console.log('PASS J17 parser, preview, exact forms, variant generation, progression and checkpoints');
+for(const [s,status,isolated] of [['ρ=m/V','correct',false],['ρV=m','correct',true],['m=ρ/V','wrong',undefined],['ρ*V=(m/V)*V','correct',false],['m=Vρ','correct',true],['m=ρ/VV','unsupported',undefined]]){const r=ctx.Jafla17DensityEquation(s);assert.equal(r.status,status,s);if(isolated!==undefined)assert.equal(r.isolated,isolated,s)}
+assert.equal(ctx.Jafla17DensitySteps('ρ=m/V\nm=ρ/V').line,2);
+assert.equal(ctx.Jafla17DensitySteps('ρ=m/V\nρV=m\nV=m/ρ','V').isolated,true);
+console.log('PASS restricted density equation transitions');

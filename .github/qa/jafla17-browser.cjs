@@ -17,6 +17,9 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
     assert.match(await host.locator('.jf-math-feedback').innerText(),/delat densiteten/);
     await host.getByRole('button',{name:'Undersök mina mellanled'}).click();assert(await host.locator('.j15-diagnosis').isVisible());
     await host.getByRole('button',{name:'Pausa kontrollfrågorna'}).click();assert.equal(await input.inputValue(),'2/3');
+    await host.getByText('Kontrollera min formelomskrivning',{exact:true}).click();
+    const equations=host.getByLabel('Mina formelomskrivningar');await equations.fill('ρ=m/V\nm=ρ/V');await host.getByRole('button',{name:'Kontrollera mina ekvationer'}).click();assert.match(await host.innerText(),/Rad 2 har ändrat sambandet/);
+    await equations.fill('ρ=m/V\nρV=m');await host.getByRole('button',{name:'Kontrollera mina ekvationer'}).click();assert.match(await host.innerText(),/Sambandet är bevarat på alla rader/);
     await input.fill('2×3');await host.getByRole('button',{name:'Kontrollera mitt svar'}).click();assert.match(await host.locator('.jf-math-feedback').innerText(),/stämmer/);
    }
    await fs.mkdir('/tmp/j17-evidence',{recursive:true});await page.screenshot({path:'/tmp/j17-evidence/'+name+'-'+width+'.png',fullPage:true});
@@ -32,6 +35,7 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
   assert.match(await frame.locator('#feedback').innerText(),/30°/);
   await input.fill('sqrt(2)/2');await frame.getByRole('button',{name:'Kontrollera',exact:true}).click();assert.match(await frame.locator('#feedback').innerText(),/Rätt/);
   await page.locator('#jump').selectOption('7');
+  await page.locator('.slide.active [data-reveal="rationalize-two"]').click();
   await page.locator('.slide.active .j17-local-link').last().click();
   await frame.locator('#j17-local').waitFor();assert.match(await frame.locator('#j17-local').innerText(),/roten ur tre/);
   await frame.locator('#j17-local').getByRole('button',{name:'Nästa steg'}).click();assert(await frame.locator('#j17-local math mfrac').count());

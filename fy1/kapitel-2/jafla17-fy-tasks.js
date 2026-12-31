@@ -8,13 +8,13 @@ const Jafla17FyTasks=(()=>{
   const spec=(q,v,u,wrong,why,checks,form)=>({q,v,u,wrong,why,checks,form});
   if(!si&&i===4){
    const x=[2.7,1,7.8,0.8,8.9,1.2][round%6],to=harder?'kg/m³':'kg/dm³',v=harder?1000*x:x;
-   return spec('Ett ämne har densiteten '+fmt(x)+' g/cm³. Omvandla till '+to+'.',v,to,[[1000*x,'Både massa och volym måste omvandlas.']],fmt(x)+' g/cm³ = '+fmt(1000*x)+' g/dm³ = '+fmt(x)+' kg/dm³'+(harder?' = '+fmt(v)+' kg/m³':'')+'.',
+   return spec('Ett ämne har densiteten '+fmt(x)+' g/cm³. Omvandla till '+to+'.',v,to,[[harder?x:1000*x,harder?'En m³ innehåller 1 000 dm³. Multiplicera densiteten i kg/dm³ med 1 000 för att få kg/m³.':'Både massa och volym måste omvandlas.']],fmt(x)+' g/cm³ = '+fmt(1000*x)+' g/dm³ = '+fmt(x)+' kg/dm³'+(harder?' = '+fmt(v)+' kg/m³':'')+'.',
     [num('Hur många cm³ går det på 1 dm³?',1000,'cm³','Tre kanter, 10 · 10 · 10.'),num('Hur många g är 1 kg?',1000,'g','Kilo betyder tusen.')]);
   }
   if((si&&i===5)||(!si&&i===2)){
    if(harder){const q=['0,005205','0,003405','0,007105'][round%3],v=[.00521,.00341,.00711][round%3];return spec('Avrunda '+q+' g till tre värdesiffror.',v,'g',[],'Börja vid första siffran som inte är noll. Nästa siffra 5 höjer den sista behållna siffran.',[choice('Vilken siffra avgör avrundningen?',['Den första som tas bort','Den sista i talet som behålls'],0,'Titta på siffran direkt efter tredje värdesiffran.')]);}
    const raw=['0,00520','0,00340','0,00710','0,00245','0,00186','0,00653'][round%6];
-   return spec('Hur många värdesiffror har '+raw+'?',3,'utan enhet',[[2,'En nolla sist efter decimaltecknet visar precision och räknas.'],[5,'Nollor före första siffran som inte är noll anger platsvärde.']],raw+' har tre värdesiffror. Börja vid första siffran som inte är noll.',[choice('Vilka nollor anger bara storleksordning?',['De före första siffran som inte är noll','Alla nollor'],0,'Inledande nollor räknas inte.')]);
+   return spec('Hur många värdesiffror har '+raw+'?',3,'utan enhet',[[2,raw.endsWith('0')?'En nolla sist efter decimaltecknet visar precision och räknas.':'Börja på första siffran som inte är noll. Räkna alla tre siffrorna därefter, även den första.'],[5,'Nollor före första siffran som inte är noll anger platsvärde.']],raw+' har tre värdesiffror. Börja vid första siffran som inte är noll.',[choice('Vilka nollor anger bara storleksordning?',['De före första siffran som inte är noll','Alla nollor'],0,'Inledande nollor räknas inte.')]);
   }
   if(!si&&i===1){const x=18+18*k;return spec('Omvandla '+x+' km/h till m/s.',x/3.6,'m/s',[[x*3.6,'Från km/h till m/s dividerar du med 3,6.']],x+' km/h = '+fmt(x/3.6)+' m/s.',[num('Hur många sekunder är en timme?',3600,'s','60 · 60 = 3 600.'),num('Hur många meter är en kilometer?',1000,'m','Kilo betyder 1 000.')]);}
   if(!si&&i===3&&(round>=3||harder)){

@@ -27,7 +27,7 @@ Fy1 bygger på tidigare dokumenterade originalkontroller i fy1-si-systemet-gy25.
 | J17-01–02 | Ma3c fråge- och figuringångar, lokalt innehåll. Fy1:s befintliga bildkoppling bevarad. | Browserprov återstår | EJ KONTROLLERAD |
 | J17-03 | Samma sprite i Ma3c, flyttas till nytt steg, reducerad rörelse. Fy1:s arm bevarad. | Browserprov återstår | EJ KONTROLLERAD |
 | J17-04 | Genererat pilotruntime från J15, gemensam tangentbordsfunktion, tusentalsmellanrum och rötter, större exponentintervall. Enhet väljs i Fy1. | Enhetsprov PASS, visuell kontroll återstår | EJ KONTROLLERAD |
-| J17-05 | J15:s kontroll av exakta uttryck, Fy1-mellanfrågor, felmönster och bevarat eget tal vid paus. Fri algebraisk likvärdighetskontroll av flera symboliska rader är inte färdig. | DELVIS | EJ KONTROLLERAD |
+| J17-05 | J15:s kontroll av exakta uttryck, Fy1-mellanfrågor, felmönster och bevarat eget tal vid paus. Avgränsad radvis ekvationskontroll för positiva ρ, m och V kontrollerar likvärdighet och isolering. Ingen generell CAS. | DELVIS | EJ KONTROLLERAD |
 | J17-06 | Varianter, upprepat fel ger diagnostik, två självständiga förstaförsök höjer nivån. Fördjupningsvägar och befintliga öppna uppgifter bevarade. | Enhetsprov PASS, täckning och UI återstår | EJ KONTROLLERAD |
 | J17-07 | En byggkälla och pilotkopia, övriga J15-paneler oförändrade. | Genererings- och synkprov PASS, webbläsarprov återstår | EJ KONTROLLERAD |
 
@@ -35,4 +35,4 @@ Lokalt: node .github/qa/jafla17-unit.cjs; node jafla/pedagogik/sync-jafla15.mjs 
 
 ## Öppen utveckling
 
-Kravet kontroll av elevens fria symboliska mellanled behöver avgränsad ekvationskontroll. Fler verkliga nivåvarianter och visuell kontroll av varje fråga krävs innan paketet får godkännas. Bevara samtliga tidigare kontroller. Ingen generell utrullning eller elevpublicering. Rapporten är underlag för fortsatt Sol-arbete och därefter Luna.
+Avgränsad ekvationskontroll och bevarat pågående räknesvar vid tillfälligt stöd har lagts till. Ma3c:s lokala stöd hämtar nu den aktuella lektionsfiguren från föräldrasidan. Den första Chromium-körningen identifierade en dold frågeingång på bild 8; fix och regressionstest ingår i nästa revision. Fler verkliga nivåvarianter och visuell kontroll av varje fråga krävs innan paketet får godkännas. Bevara samtliga tidigare kontroller. Ingen generell utrullning eller elevpublicering. Rapporten är underlag för fortsatt Sol-arbete och därefter Luna.

@@ -181,7 +181,7 @@ window.addEventListener('message',e=>{if(e.source===frame?.contentWindow&&e.orig
 for(const [i,slide] of slides.entries()){
  if(i>=10)continue;
  function addLocal(target,kind,number,name){
-  if(!target||target.closest('.answer,.solution,[hidden]'))return;
+  if(!target||(kind==='figure'&&target.closest('.answer,.solution,[hidden]')))return;
   const btn=document.createElement('button');btn.type='button';btn.className='btn j17-local-link';btn.textContent=name;btn.setAttribute('data-focus-no-toggle','');btn.addEventListener('click',()=>{
    if(index!==i)return;
    localIntent={type:'jafla17:local',index:i,kind,number};

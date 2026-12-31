@@ -191,7 +191,7 @@
     },
     "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html": {
       "kind": "content",
-      "sourceDigest": "7ff6325ed6b2c26b0d0604a4d06f3ca19ebba0a49c57417bbca75b16e3e96867",
+      "sourceDigest": "24f1240c85c5557b717fd95f6cc843c13fe4b265413a55927985ddbdf5f990a1",
       "cardIds": [
         "ma3c-trig-exakta-trigonometriska-varden-30-60",
         "ma3c-trig-exakta-trigonometriska-varden-45",
@@ -1538,7 +1538,7 @@
     },
     "fy1/kapitel-2/si-systemet/index.html": {
       "kind": "content",
-      "sourceDigest": "1b258d12e606b5b4679cf75ed5a882adea00948d1997145fb233aca10ad79d50",
+      "sourceDigest": "dd00544bdf9f400be847ed135f7acb1ce9c4c402fdd1404517c7ab957ea6d855",
       "cardIds": [
         "fy1-si-base",
         "fy1-si-book",
@@ -1567,7 +1567,7 @@
     },
     "fy1/kapitel-2/densitet/index.html": {
       "kind": "content",
-      "sourceDigest": "e5b4321061ba3b366da1319d04d8c722332e6c3c57202db870aa6cc86cb77bd0",
+      "sourceDigest": "700b9508358c572daa033cee75bd67e1d482d2a96220c3940bc14d3c404b0907",
       "cardIds": [
         "fy1-density-book",
         "fy1-density-convert",
@@ -3312,7 +3312,7 @@
     },
     "fy1/kapitel-2/kursstart-jafla.js": {
       "kind": "content",
-      "sourceDigest": "ee0cf9f819514a7c6ad46c857bc68ae54e43524be323e2ec286a0f3c7e0e5902",
+      "sourceDigest": "ba512a1cdec37d713a9204ccea3ab46acc4fa3483e8f988020a745c2c7bcd1fc",
       "affectedLessons": [
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html"
@@ -3351,7 +3351,7 @@
     },
     "fy1/kapitel-2/jafla17-fy-tasks.js": {
       "kind": "content",
-      "sourceDigest": "263a4937534f9515678bb7c5ef096f03c9b2e3061b372e4283b4d4851501b74e",
+      "sourceDigest": "4f473417215e39a5eff37aab58d1998e743c3027a4fe38e4e59a0e4d64d8619a",
       "affectedLessons": [
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html"
