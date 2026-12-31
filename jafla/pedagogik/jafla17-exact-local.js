@@ -15,21 +15,23 @@
  ];
  const figures=['Leta efter den räta vinkeln och jämför kateterna.','Diagonalen ligger mitt emot den räta vinkeln. De båda kateterna är lika långa.','Markera vinkeln 45°. Båda sidrollerna har längden 1.','Höjden delar basen och toppvinkeln i två. Den ursprungliga sidan 2 är hypotenusa.','Byt referensvinkel mellan 30° och 60°. Samma sida byter roll från motstående till närliggande.','Jämför de två kateterna. Hypotenusan förkortas i kvoten sinus genom cosinus.','Vid 0° ligger radien längs x-axeln. Vid 90° ligger den längs y-axeln. Tangens vid 90° saknar värde eftersom cosinus är noll.','Förläng med samma rot i täljare och nämnare.','Markera vinkeln, sedan den sökta sidan. Läs hypotenusan 12 cm.',''];
  let local=null,previousHidden=true,localIndex=-1,generation=100000,holder=null;
- function close(){if(!local)return;local.remove();local=null;holder=null;$('result').hidden=previousHidden}
+ function close(restore=true){if(!local)return;local.remove();local=null;holder=null;$('actions').hidden=false;if(restore)$('result').hidden=previousHidden}
+ document.addEventListener('click',e=>{if(local&&e.target.closest('button')&&['Hitta förklaring','Alla begrepp'].includes(e.target.closest('button').textContent.trim()))close()},true);
+ document.addEventListener('keydown',e=>{if(local&&e.key==='Enter'&&e.target.id==='jafla-free-question')close()},true);
  window.addEventListener('message',e=>{
   if(e.source!==parent||e.origin!==origin)return;
   const d=e.data;
   if(d?.type==='jafla:guide-figures'&&local&&holder?.isConnected&&d.index===localIndex&&d.generation===generation){JaflaLessonBridge.render(holder,d.figures);return}
-  if(d?.type==='jafla:context'&&local&&(d.index!==localIndex||d.reset))close();
+  if(d?.type==='jafla:context'&&local&&(d.index!==localIndex||d.reset))close(false);
   if(d?.type!=='jafla17:local'||d.index!==index||index<0||index>=10)return;
   const isFigure=d.kind==='figure',ls=isFigure?[figures[index]]:questions[index]?.[d.number];
   if(!ls?.length||!ls[0])return;
-  close();localIndex=index;previousHidden=$('result').hidden;$('result').hidden=true;
+  close();localIndex=index;previousHidden=$('result').hidden;$('result').hidden=true;$('actions').hidden=true;
   local=document.createElement('section');local.className='result';local.id='j17-local';local.setAttribute('aria-label','Jafla – riktad hjälp');
   $('result').before(local);const h=document.createElement('h2');h.textContent=isFigure?'Förklara figuren':'Hjälp med frågan';local.append(h);
   const items=document.createElement('div'),nav=document.createElement('div');local.append(items,nav);
   let shown=0;const next=button('Nästa steg',()=>reveal(shown+1));const back=button('Föregående steg',()=>reveal(shown-1));const again=button('Börja om',()=>reveal(1));function reveal(count){shown=Math.max(1,Math.min(ls.length,count));items.replaceChildren();for(let i=0;i<shown;i++){const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;align-items:center;margin:8px 0';const hand=document.createElement('span');hand.className='j17-point';hand.setAttribute('aria-label','Jafla pekar');const p=document.createElement('div');p.style.minWidth='0';const line=ls[i];if(line.startsWith('@'))p.innerHTML=J15.preview(line.slice(1));else p.textContent=line;if(i===shown-1)row.append(hand);row.append(p);items.append(row)}next.hidden=shown>=ls.length;back.hidden=shown<=1;again.hidden=shown<=1}
-  nav.append(next,back,again,button('Tillbaka till Jafla',close));reveal(1);
+  nav.append(next,back,again,button('Tillbaka till Jafla',()=>close()));reveal(1);
   holder=document.createElement('div');local.insertBefore(holder,items);send('jafla:guide-figure',{index,generation:++generation});
  });
 })();

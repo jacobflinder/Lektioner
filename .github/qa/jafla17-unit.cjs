@@ -17,3 +17,8 @@ for(const [s,status,isolated] of [['ρ=m/V','correct',false],['ρV=m','correct',
 assert.equal(ctx.Jafla17DensitySteps('ρ=m/V\nm=ρ/V').line,2);
 assert.equal(ctx.Jafla17DensitySteps('ρ=m/V\nρV=m\nV=m/ρ','V').isolated,true);
 console.log('PASS restricted density equation transitions');
+
+const rounding=T.make(true,5,0,2,null);
+assert.equal(rounding.v,.0052);assert.equal(rounding.form('0,00520'),true);assert.equal(rounding.form('0,0052'),false);assert.equal(rounding.form('5,20*10^(-3)'),true);
+for(const [raw,value,unit] of [['1 000 cm^3','1 000','cm³'],['2,7 g/cm³','2,7','g/cm³'],['2/3','2/3',''],['3m/s','3','m/s']]){const r=ctx.Jafla17SplitUnit(raw);assert.equal(r.value,value);assert.equal(r.unit,unit)}
+console.log('PASS significant figure precision and typed units');

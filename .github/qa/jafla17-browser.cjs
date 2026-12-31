@@ -11,6 +11,11 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
    await host.getByRole('button',{name:'Öva själv'}).click();
    const input=host.getByRole('textbox',{name:'Beräkning'}),unit=host.getByLabel('Svarets enhet');
    await input.fill(name==='si-systemet'?'1 000':'2/3');await unit.selectOption(name==='si-systemet'?'cm³':'g');
+   const original=await input.inputValue(),originalUnit=await unit.inputValue();
+   await host.getByRole('button',{name:'Jag fattar inte',exact:true}).click();
+   await host.getByRole('button',{name:'Öva själv'}).click();assert.equal(await input.inputValue(),original);assert.equal(await unit.inputValue(),originalUnit);
+   assert.equal(await host.locator('.jf-math-preview math').count(),1);
+   assert(await host.locator('.jf-math-preview math mi[mathvariant=normal]').count());
    await host.getByRole('button',{name:'Kontrollera mitt svar'}).click();
    if(name==='si-systemet')assert.match(await host.locator('.jf-math-feedback').innerText(),/stämmer/);
    else {
@@ -22,6 +27,7 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
     await equations.fill('ρ=m/V\nρV=m');await host.getByRole('button',{name:'Kontrollera mina ekvationer'}).click();assert.match(await host.innerText(),/Sambandet är bevarat på alla rader/);
     await input.fill('2×3');await host.getByRole('button',{name:'Kontrollera mitt svar'}).click();assert.match(await host.locator('.jf-math-feedback').innerText(),/stämmer/);
    }
+   assert.equal(await host.getByRole('button',{name:'Ny uppgift',exact:true}).count(),1);assert(await input.evaluate(e=>e.readOnly));
    await fs.mkdir('/tmp/j17-evidence',{recursive:true});await page.screenshot({path:'/tmp/j17-evidence/'+name+'-'+width+'.png',fullPage:true});
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   }
@@ -37,10 +43,19 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
   await page.locator('#jump').selectOption('7');
   await page.locator('.slide.active [data-reveal="rationalize-two"]').click();
   await page.locator('.slide.active .j17-local-link').last().click();
-  await frame.locator('#j17-local').waitFor();assert.match(await frame.locator('#j17-local').innerText(),/roten ur tre/);
+  await frame.locator('#j17-local').waitFor();assert(await frame.locator('#actions').isHidden());assert.equal((await frame.locator('#exact-encouragement').innerText()).trim(),'');assert.match(await frame.locator('#j17-local').innerText(),/roten ur tre/);
   await frame.locator('#j17-local').getByRole('button',{name:'Nästa steg'}).click();assert(await frame.locator('#j17-local math mfrac').count());
   assert.equal(await frame.locator('#j17-local .j17-point').count(),1);
+  await frame.locator('#j17-local').getByRole('button',{name:'Föregående steg'}).click();assert.equal(await frame.locator('#j17-local math mfrac').count(),0);
+  await frame.locator('#j17-local').getByRole('button',{name:'Nästa steg'}).click();
   await page.screenshot({path:'/tmp/j17-evidence/exakta-'+width+'.png',fullPage:true});
+  await page.locator('#jump').selectOption('1');await frame.locator('#j17-local').waitFor({state:'detached'});
+  assert(await frame.locator('#result').isHidden());assert(await frame.locator('#actions').isVisible());
+  await page.locator('.slide.active').getByRole('button',{name:'Förklara figuren',exact:true}).click();
+  await frame.locator('#j17-local').getByRole('heading',{name:'Förklara figuren'}).waitFor();
+  await frame.locator('#j17-local .jafla-source-figures img').first().waitFor();
+  await page.screenshot({path:'/tmp/j17-evidence/exakta-figur-'+width+'.png',fullPage:true});
+  await frame.locator('#j17-local').getByRole('button',{name:'Tillbaka till Jafla'}).click();assert(await frame.locator('#actions').isVisible());
   assert.deepEqual(errors,[]);await page.close();
  }}finally{await browser.close()}
  console.log('PASS J17 browser pilots');

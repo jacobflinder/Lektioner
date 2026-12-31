@@ -699,7 +699,12 @@ const Jafla17FyTasks=(()=>{
     [num('Hur många cm³ går det på 1 dm³?',1000,'cm³','Tre kanter, 10 · 10 · 10.'),num('Hur många g är 1 kg?',1000,'g','Kilo betyder tusen.')]);
   }
   if((si&&i===5)||(!si&&i===2)){
-   if(harder){const q=['0,005205','0,003405','0,007105'][round%3],v=[.00521,.00341,.00711][round%3];return spec('Avrunda '+q+' g till tre värdesiffror.',v,'g',[],'Börja vid första siffran som inte är noll. Nästa siffra 5 höjer den sista behållna siffran.',[choice('Vilken siffra avgör avrundningen?',['Den första som tas bort','Den sista i talet som behålls'],0,'Titta på siffran direkt efter tredje värdesiffran.')]);}
+   if(harder){
+    const cases=[['0,005198',.0052,'0,00520','Nästa siffra är 8. Avrundningen gör 519 till 520. Behåll sista nollan.'],['0,003405',.00341,'0,00341','Nästa siffra är 5. Höj den sista behållna siffran.'],['0,007105',.00711,'0,00711','Nästa siffra är 5. Höj den sista behållna siffran.']];
+    const [q,v,shown,why]=cases[round%cases.length];
+    const form=raw=>{const m=String(raw).trim().match(/^([0-9]+(?:[.,][0-9]+)?)(?:[eE][+-]?\d+|\s*[·×*]\s*10\^\(?[+−-]?\d+\)?)?$/);return !!m&&m[1].replace(/[.,]/g,'').replace(/^0+/,'').length===3};
+    return spec('Avrunda '+q+' g till tre värdesiffror.',v,'g',[],why+' Skriv '+shown+' g.',[choice('Vilken siffra avgör avrundningen?',['Den första som tas bort','Den sista i talet som behålls'],0,'Titta på siffran direkt efter tredje värdesiffran.')],form);
+   }
    const raw=['0,00520','0,00340','0,00710','0,00245','0,00186','0,00653'][round%6];
    return spec('Hur många värdesiffror har '+raw+'?',3,'utan enhet',[[2,raw.endsWith('0')?'En nolla sist efter decimaltecknet visar precision och räknas.':'Börja på första siffran som inte är noll. Räkna alla tre siffrorna därefter, även den första.'],[5,'Nollor före första siffran som inte är noll anger platsvärde.']],raw+' har tre värdesiffror. Börja vid första siffran som inte är noll.',[choice('Vilka nollor anger bara storleksordning?',['De före första siffran som inte är noll','Alla nollor'],0,'Inledande nollor räknas inte.')]);
   }
@@ -908,7 +913,7 @@ function legacyPracticeSpec(i,round){
  return null
 }
 function practiceSpec(i,round,level=1){
- return Jafla17FyTasks.make(si,i,round,level,legacyPracticeSpec(i,round));
+ const q=Jafla17FyTasks.make(si,i,round,level,legacyPracticeSpec(i,round));if(!q)return q;const decimal=s=>s.replace(/(?<=\d)\.(?=\d)/g,',');return {...q,why:decimal(q.why),wrong:q.wrong.map(([n,t])=>[n,decimal(t)])};
 }
 function numericPractice(i,challenge=false){
  const progress=progress17.get(i)||createJafla17Progress();progress17.set(i,progress);
@@ -919,7 +924,7 @@ function numericPractice(i,challenge=false){
  const label=document.createElement('label');label.textContent='Skriv ditt värde eller din beräkning';const input=document.createElement('input');input.type='text';input.setAttribute('aria-label','Beräkning');input.placeholder='Till exempel 2,7 × 3';input.autocomplete='off';input.maxLength=120;label.append(input);output.append(label);
  const preview=document.createElement('div');preview.className='jf-math-preview';preview.setAttribute('aria-label','Förhandsvisning av beräkningen');output.append(preview);
  function readEntry(){return Jafla17SplitUnit(input.value)}
- function updatePreview(){draft.value=input.value;draft.unit=unit.value;const entry=readEntry(),math=calculationPreview(entry.value);preview.replaceChildren(...(math?[math]:[]));const u=entry.unit||unit.value;if(math&&u!=='Välj enhet'&&u!=='utan enhet'){const space=document.createElement('span');space.textContent=' ';preview.append(space,siEquation(u))}}
+ function updatePreview(){draft.value=input.value;draft.unit=unit.value;const entry=readEntry(),math=calculationPreview(entry.value);preview.replaceChildren(...(math?[math]:[]));const u=entry.unit||unit.value;if(math&&u!=='Välj enhet'&&u!=='utan enhet'){const space=mnode('mspace');space.setAttribute('width','0.25em');math.append(space,...siEquation(u).childNodes);math.setAttribute('display','inline');math.setAttribute('aria-label',entry.value+' '+u)}}
  input.addEventListener('input',updatePreview);
  const pad=document.createElement('div');pad.className='jf-math-pad';pad.setAttribute('aria-label','Matematikknappar');
  Jafla17Keyboard(input,pad,updatePreview,false,true);
@@ -928,7 +933,7 @@ function numericPractice(i,challenge=false){
  for(const u of ['Välj enhet','g','kg','cm³','dm³','m³','g/cm³','kg/dm³','kg/m³','m','s','m/s','km/h','mg','utan enhet']){const o=document.createElement('option');o.value=u;o.textContent=u;unit.append(o)}unitLabel.append(unit);output.append(unitLabel);unit.addEventListener('change',updatePreview);
  const feedback=document.createElement('div');feedback.className='jf-math-feedback';feedback.setAttribute('role','status');output.append(feedback);let attempts=draft.attempts,assisted=draft.assisted,finished=false;input.value=draft.value;unit.value=draft.unit;updatePreview();
  const diagnostic=mountJ15Diagnosis(math17,{steps:[]},Jafla17FyTasks.checks(si,i,spec),output,()=>{assisted=draft.assisted=true});
- control(output,'Undersök mina mellanled',()=>diagnostic.start());
+ const helpButton=control(output,'Undersök mina mellanled',()=>diagnostic.start());
  if(!si&&[3,5].includes(i)){
   const group=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Kontrollera min formelomskrivning';group.append(summary);
   const label=document.createElement('label');label.textContent='Skriv en ekvation per rad (ρ, m och V).';const entry=document.createElement('textarea');entry.rows=3;entry.maxLength=600;entry.setAttribute('aria-label','Mina formelomskrivningar');entry.placeholder='ρ=m/V';label.append(entry);group.append(label);
@@ -951,16 +956,16 @@ function numericPractice(i,challenge=false){
   if(selected==='Välj enhet'){msg('Välj också enhet för den storhet du söker.');return}
   const close=(a,b)=>Math.abs(a-b)<=1e-9*Math.max(1e-9,Math.abs(b));
   if(close(v,spec.v)&&selected===spec.u){
-   if(spec.form&&!spec.form(entry.value)){msg('Talet stämmer. Ange antalet värdesiffror som efterfrågas, även den sista nollan.');return}
-   finished=true;drafts17.delete(i);diagnostic.hide();progress.result(true,assisted,attempts+1);face(4);msg('Ditt värde och din enhet stämmer. '+spec.why);control(feedback,'Ny uppgift',()=>{practiceRound++;numericPractice(i,challenge)});return}
+   if(spec.form&&!spec.form(entry.value)){msg('Talet stämmer. Skriv svaret med exakt tre värdesiffror. En nolla efter decimaltecknet kan behövas för att visa precisionen.');return}
+   finished=true;drafts17.delete(i);diagnostic.hide();progress.result(true,assisted,attempts+1);face(4);msg('Ditt värde och din enhet stämmer. '+spec.why);input.readOnly=true;unit.disabled=true;checkButton.hidden=true;helpButton.hidden=true;compareButton.hidden=true;pad.hidden=true;return}
   attempts++;draft.attempts=attempts;progress.result(false,assisted,attempts);face(3);
   if(close(v,spec.v))msg('Talet stämmer. Den sökta storheten ska anges i '+spec.u+'. Se hur enheterna förkortas i lösningen.');
   else {const wrong=spec.wrong.filter(([w])=>Math.abs(v-w)<=Math.max(.0000001,Math.abs(w)*.0005));msg(wrong.length===1?wrong[0][1]:'Skriv gärna ett mellanled så att du kan kontrollera vilken operation du valde. Börja med vad som är givet och vad du söker.');if(attempts>=2){progress.lower();diagnostic.start()}}
   if(attempts===1)control(feedback,'Visa ett förklarande steg',()=>{assisted=draft.assisted=true;diagnostic.start()});
  }
- control(output,'Kontrollera mitt svar',check).className='jf-primary';
+ const checkButton=control(output,'Kontrollera mitt svar',check);checkButton.className='jf-primary';
  input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}});
- control(output,'Jämför med förklaringen',()=>{
+ const compareButton=control(output,'Jämför med förklaringen',()=>{
   assisted=draft.assisted=true;feedback.replaceChildren();const solution=document.createElement('p');solution.append(siMathText(spec.why));feedback.append(solution);face(5);
   control(feedback,'Jag kunde förklara',()=>{face(4);feedback.textContent='Gå vidare till en ny uppgift när du är redo.'});
   control(feedback,'Jag vill försöka igen',()=>{feedback.replaceChildren();input.focus()});
@@ -1230,6 +1235,11 @@ const css=document.createElement('style');css.textContent=`
 #fy1-kursstart-jafla nav button:first-child,#fy1-kursstart-jafla .jf-primary{background:#09616a;color:white}
 #fy1-kursstart-jafla .jf-art{max-width:23rem;background:white;padding:8px;border-radius:10px;margin:10px auto}
 #fy1-kursstart-jafla math{font-size:1.15em;margin-block:7px}
+#fy1-kursstart-jafla .jf-math-preview{min-height:1.5em;text-align:left}
+#fy1-kursstart-jafla .jf-math-preview math{display:inline-block;margin:4px 0;max-width:100%}
+#fy1-kursstart-jafla .jf-math-pad{display:flex;flex-wrap:wrap;gap:4px;margin-block:4px 10px}
+#fy1-kursstart-jafla label:has(input[aria-label='Beräkning']),#fy1-kursstart-jafla label:has(textarea[aria-label='Mina formelomskrivningar']){display:block}
+#fy1-kursstart-jafla input[aria-label='Beräkning'],#fy1-kursstart-jafla textarea[aria-label='Mina formelomskrivningar']{display:block;width:min(100%,28rem);box-sizing:border-box;font:inherit;padding:.45em;border:1px solid #9bb9bf;border-radius:6px}
 #fy1-kursstart-jafla .jafla-query{clear:both;padding-top:10px;border-top:1px solid #c5dada}
 #fy1-kursstart-jafla [aria-live]{clear:both}
 #fy1-kursstart-jafla p{margin:8px 0}

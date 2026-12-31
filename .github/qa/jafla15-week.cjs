@@ -431,8 +431,9 @@ async function verifySharedFocus(page,frame,kind,width){
      const next=frame.locator('#nav').getByRole('button',{name:'Visa nästa steg',exact:true});
      if(!await next.count())break;
      await next.click();
-     const after=await frame.locator('.solution-step').evaluateAll(a=>a.map(e=>e.innerHTML));
+     const after=await frame.locator('.solution-step').evaluateAll(a=>a.map(e=>{const c=e.cloneNode(true);c.querySelectorAll('.j17-point').forEach(p=>p.remove());return c.innerHTML}));
      assert.equal(after.length,n+1);
+     if(kind==='exact')assert.equal(await frame.locator('.solution-step').last().locator('.j17-point').count(),1,'Jafla follows the newly shown step');
      assert.deepEqual(after.slice(0,-1),previous);previous=after;
     }
     assert.ok(await frame.locator('#nav').getByRole('button',{name:'Hela lösningen visas',exact:true}).isDisabled());
@@ -500,10 +501,11 @@ async function verifySharedFocus(page,frame,kind,width){
    assert.ok([3,4,6].includes(await pose()),'Positiv gest vid rätt svar');
    assert.match(await frame.locator('#feedback').textContent(),/^Rätt!/);
    for(let j=0;j<q.steps.length;j++){
-    const before=await frame.locator('.solution-step').evaluateAll(a=>a.map(e=>e.innerHTML));
+    const before=await frame.locator('.solution-step').evaluateAll(a=>a.map(e=>{const c=e.cloneNode(true);c.querySelectorAll('.j17-point').forEach(p=>p.remove());return c.innerHTML}));
     await frame.getByRole('button',{name:'Visa nästa steg',exact:true}).click();
-    const after=await frame.locator('.solution-step').evaluateAll(a=>a.map(e=>e.innerHTML));
+    const after=await frame.locator('.solution-step').evaluateAll(a=>a.map(e=>{const c=e.cloneNode(true);c.querySelectorAll('.j17-point').forEach(p=>p.remove());return c.innerHTML}));
     assert.deepEqual(after.slice(0,-1),before);assert.equal(after.length,j+1);
+    if(kind==='exact')assert.equal(await frame.locator('.solution-step').last().locator('.j17-point').count(),1,'Jafla follows the newly shown step');
    }
    assert.ok(await frame.getByRole('button',{name:'Hela lösningen visas',exact:true}).isDisabled());
    if(i===Number(Object.keys(E.map[kind])[0])){await verifySupportOrder(frame);await verifySharedFocus(page,frame,kind,width);}

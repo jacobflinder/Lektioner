@@ -12,7 +12,12 @@ const Jafla17FyTasks=(()=>{
     [num('Hur många cm³ går det på 1 dm³?',1000,'cm³','Tre kanter, 10 · 10 · 10.'),num('Hur många g är 1 kg?',1000,'g','Kilo betyder tusen.')]);
   }
   if((si&&i===5)||(!si&&i===2)){
-   if(harder){const q=['0,005205','0,003405','0,007105'][round%3],v=[.00521,.00341,.00711][round%3];return spec('Avrunda '+q+' g till tre värdesiffror.',v,'g',[],'Börja vid första siffran som inte är noll. Nästa siffra 5 höjer den sista behållna siffran.',[choice('Vilken siffra avgör avrundningen?',['Den första som tas bort','Den sista i talet som behålls'],0,'Titta på siffran direkt efter tredje värdesiffran.')]);}
+   if(harder){
+    const cases=[['0,005198',.0052,'0,00520','Nästa siffra är 8. Avrundningen gör 519 till 520. Behåll sista nollan.'],['0,003405',.00341,'0,00341','Nästa siffra är 5. Höj den sista behållna siffran.'],['0,007105',.00711,'0,00711','Nästa siffra är 5. Höj den sista behållna siffran.']];
+    const [q,v,shown,why]=cases[round%cases.length];
+    const form=raw=>{const m=String(raw).trim().match(/^([0-9]+(?:[.,][0-9]+)?)(?:[eE][+-]?\d+|\s*[·×*]\s*10\^\(?[+−-]?\d+\)?)?$/);return !!m&&m[1].replace(/[.,]/g,'').replace(/^0+/,'').length===3};
+    return spec('Avrunda '+q+' g till tre värdesiffror.',v,'g',[],why+' Skriv '+shown+' g.',[choice('Vilken siffra avgör avrundningen?',['Den första som tas bort','Den sista i talet som behålls'],0,'Titta på siffran direkt efter tredje värdesiffran.')],form);
+   }
    const raw=['0,00520','0,00340','0,00710','0,00245','0,00186','0,00653'][round%6];
    return spec('Hur många värdesiffror har '+raw+'?',3,'utan enhet',[[2,raw.endsWith('0')?'En nolla sist efter decimaltecknet visar precision och räknas.':'Börja på första siffran som inte är noll. Räkna alla tre siffrorna därefter, även den första.'],[5,'Nollor före första siffran som inte är noll anger platsvärde.']],raw+' har tre värdesiffror. Börja vid första siffran som inte är noll.',[choice('Vilka nollor anger bara storleksordning?',['De före första siffran som inte är noll','Alla nollor'],0,'Inledande nollor räknas inte.')]);
   }
