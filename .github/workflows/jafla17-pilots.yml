@@ -1,0 +1,40 @@
+name: Jafla 1.7 pilot QA
+on:
+  pull_request:
+    paths:
+      - 'jafla/pedagogik/jafla17*'
+      - 'fy1/kapitel-2/**'
+      - 'mato1c/kapitel-4/exakta-trigonometriska-varden/**'
+      - '.github/qa/jafla17-*'
+      - '.github/workflows/jafla17-pilots.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node jafla/pedagogik/sync-jafla15.mjs --check
+          node .github/qa/jafla17-unit.cjs
+          node jafla/vecka4/build-live-source-versions.mjs --check
+      - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/j17-http.log 2>&1 &
+          curl --fail --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:8123/ >/dev/null
+          node .github/qa/jafla17-browser.cjs
+        env:
+          BROWSER: ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: j17-${{ matrix.browser }}
+          path: /tmp/j17-evidence

@@ -1,0 +1,34 @@
+/* Local entry points on the exact-value lesson. One contextual panel, no answer data from parent. */
+(()=>{
+ const questions=[
+  [['Båda spetsvinklarna är 45°.','Lika stora vinklar står mot lika långa sidor. De två kateterna är därför lika långa.']],
+  [['Kateterna är 1 och 1. Sök hypotenusan.','Använd Pythagoras: kvadrera båda kateterna och addera.','Ta den positiva kvadratroten ur summan.','@sqrt(1^2+1^2)']],
+  [['Vid 45° är båda kateterna 1. Hypotenusan är roten ur två.','Sinus är motstående katet delad med hypotenusan. Cosinus är närliggande katet delad med hypotenusan. Här blir båda kvoterna lika.','@1/sqrt(2)','Förläng täljare och nämnare med roten ur två.','@sqrt(2)/2']],
+  [['Hypotenusan är 2 och korta kateten 1.','Pythagoras ger höjdens kvadrat som hypotenusans kvadrat minus katetens kvadrat.','@2^2-1^2','Ta den positiva kvadratroten.','@sqrt(3)']],
+  [['Utgå från referensvinkeln 30°. Den korta kateten är motstående och den långa är närliggande.','Sinus är 1/2. Cosinus är roten ur tre delad med två.','Byt till 60°. Sidrollerna byter plats medan hypotenusan fortfarande är 2. Därmed byter också kvoterna plats.'],['Vid 30° är den korta kateten motstående.','Vid 60° är samma katet närliggande. Båda kvoterna är samma sida delad med samma hypotenusa.','@1/2']],
+  [['Sinus 30° är en halv och cosinus 30° är roten ur tre delad med två.','@((1/2)/(sqrt(3)/2))','Division med ett bråk är multiplikation med dess invers. Då förkortas tvåorna bort.','@1/sqrt(3)','Förläng med roten ur tre.','@sqrt(3)/3']],
+  [],
+  [['Multiplicera täljare och nämnare med samma rot. Då ändras inte bråkets värde.','@((1*sqrt(2))/(sqrt(2)*sqrt(2)))','Roten ur två gånger sig själv blir två.','@sqrt(2)/2'],['Förläng täljare och nämnare med roten ur tre.','@((1*sqrt(3))/(sqrt(3)*sqrt(3)))','Nämnaren blir 3.','@sqrt(3)/3']],
+  [['Utgå från referensvinkeln 30°. Hypotenusan är 12 cm.','Sinus är motstående katet delad med hypotenusan, alltså sin 30° = a/12. Cosinus är närliggande katet delad med hypotenusan, alltså cos 30° = b/12.','Multiplicera båda leden med 12 i varje ekvation. Använd de exakta kvoterna och beräkna sedan längderna.']],
+  [],
+  []
+ ];
+ const figures=['Leta efter den räta vinkeln och jämför kateterna.','Diagonalen ligger mitt emot den räta vinkeln. De båda kateterna är lika långa.','Markera vinkeln 45°. Båda sidrollerna har längden 1.','Höjden delar basen och toppvinkeln i två. Den ursprungliga sidan 2 är hypotenusa.','Byt referensvinkel mellan 30° och 60°. Samma sida byter roll från motstående till närliggande.','Jämför de två kateterna. Hypotenusan förkortas i kvoten sinus genom cosinus.','Vid 0° ligger radien längs x-axeln. Vid 90° ligger den längs y-axeln. Tangens vid 90° saknar värde eftersom cosinus är noll.','Förläng med samma rot i täljare och nämnare.','Markera vinkeln, sedan den sökta sidan. Läs hypotenusan 12 cm.',''];
+ let local=null,previousHidden=true,localIndex=-1;
+ function close(){if(!local)return;local.remove();local=null;$('result').hidden=previousHidden}
+ window.addEventListener('message',e=>{
+  if(e.source!==parent||e.origin!==origin)return;
+  const d=e.data;
+  if(d?.type==='jafla:context'&&local&&(d.index!==localIndex||d.reset))close();
+  if(d?.type!=='jafla17:local'||d.index!==index||index<0||index>=10)return;
+  const isFigure=d.kind==='figure',ls=isFigure?[figures[index]]:questions[index]?.[d.number];
+  if(!ls?.length||!ls[0])return;
+  close();localIndex=index;previousHidden=$('result').hidden;$('result').hidden=true;
+  local=document.createElement('section');local.className='result';local.id='j17-local';local.setAttribute('aria-label','Jafla – riktad hjälp');
+  $('result').before(local);const h=document.createElement('h2');h.textContent=isFigure?'Förklara figuren':'Hjälp med frågan';local.append(h);
+  const items=document.createElement('div'),nav=document.createElement('div');local.append(items,nav);
+  let shown=0;const next=button('Nästa steg',()=>{if(shown>=ls.length)return;items.querySelector('.j17-point')?.remove();const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;align-items:center;margin:8px 0';const hand=document.createElement('span');hand.className='j17-point';hand.setAttribute('aria-label','Jafla pekar');const p=document.createElement('div');p.style.minWidth='0';const line=ls[shown++];if(line.startsWith('@'))p.innerHTML=J15.preview(line.slice(1));else p.textContent=line;row.append(hand,p);items.append(row);next.hidden=shown>=ls.length});
+  nav.append(next,button('Tillbaka till Jafla',close));next.click();
+  if(isFigure){nav.append(button('Visa lektionsfiguren',()=>{close();choose('why','Förklara figuren')}))}
+ });
+})();
