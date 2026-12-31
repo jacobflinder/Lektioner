@@ -11,6 +11,15 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
    await page.locator('#jump').selectOption(name==='si-systemet'?'3':'3');
    assert.equal(await page.locator('#stage math mfrac').evaluateAll(nodes=>nodes.filter(n=>[...n.querySelectorAll('mi')].length>0&&[...n.querySelectorAll('mi')].every(m=>m.getAttribute('mathvariant')==='normal')&&[...n.querySelectorAll('mn')].every(m=>m.closest('msup'))&&!n.querySelector('mo')).length),0);
    if(name==='densitet'){
+    await page.locator('#jump').selectOption('5');
+    await page.locator('#jf-start-guide').click();
+    const guide=page.locator('#fy1-kursstart-jafla');
+    await guide.getByRole('button',{name:'Visa och förklara',exact:true}).click();
+    const equation=guide.locator('.jf-art math').last();
+    assert(await equation.evaluate(e=>e.style.outline.includes('solid')),'Jafla ska markera den aktuella formeln');
+    await guide.getByRole('button',{name:'Visa varför',exact:true}).click();
+    await guide.getByRole('button',{name:'Nästa steg',exact:true}).click();
+    await page.locator('#jump').selectOption('3');
     for(const mode of ['classmode','repeatmode']){
      await page.locator('#'+mode).click();
      await page.locator('#jump').selectOption('4');await page.locator('#step').click();

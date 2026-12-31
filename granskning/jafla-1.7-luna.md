@@ -2,7 +2,7 @@
 
 ## Omfattning och beslut
 
-PR #652 innehåller SI-systemet, Densitet och Exakta trigonometriska värden. Granskningen omfattar kodrevisionen med rättade enheter och peketiketter. Webbläsaromprov på den senaste kodrevisionen återstår. Se [Sols protokoll](jafla-1.7-sol-protokoll.md), [granskningsrutinen](jafla-1.7-protokoll.md) och [K01–K26](gemensam-checklista.md).
+PR #652 innehåller SI-systemet, Densitet och Exakta trigonometriska värden. Granskningen omfattar kodrevisionen med rättade enheter, peketiketter och markering av aktuellt matematiskt led i Densitet. Webbläsaromprov på den senaste kodrevisionen återstår. Se [Sols protokoll](jafla-1.7-sol-protokoll.md), [granskningsrutinen](jafla-1.7-protokoll.md) och [K01–K26](gemensam-checklista.md).
 
 **Beslut: lämnas för lärarens granskning i PR. Ingen elevpublicering eller generell standardattest.** Full färdigstatus är ännu inte styrkt. Särskilt saknas full oberoende kontroll av samtliga äldre lösningar och bokuppgifter samt avslutad bildinspektion enligt K20/K22. Se matrisen. Ingen ändring av ordinarie metod eller skyddade uppföljningar är avsedd.
 
@@ -133,3 +133,7 @@ Statusarna följer protokollets ord. PASS gäller endast när det angivna beläg
 | J17-05 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Densitetens felaktiga omskrivning upptäcks i riktat prov. Alla felkategorier och mellanled återstår. |
 | J17-06 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | 468 numeriska generatorfall passerar. Full elevprogression och Ma3c:s samtliga vägar återstår. |
 | J17-07 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Versionssynk och lokal kod kontrollerade. Fullt nätverks-, lagrings- och säkerhetsprov återstår. |
+
+## Senaste rättelsen
+
+Densitet bild 6 har en figurhjälp med enbart MathML. Jafla markerar nu det senaste matematiska ledet och riktar pekanimationen dit när utrymmet medger det. Ett riktat webbläsarprov har lagts till. Omprovet på denna revision återstår. Se J17-LUNA-15 i felloggen.

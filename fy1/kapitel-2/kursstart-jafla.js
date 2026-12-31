@@ -1297,7 +1297,12 @@ css.textContent+=`
 function control(parent,label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;parent.append(b);return b}
 const home=$('.end-controls');
 function indicate(fig,i,phase){
- const svg=fig.querySelector('svg');if(!svg){avatar.style.setProperty('display','block','important');return}
+ const svg=fig.querySelector('svg');
+ if(!svg){
+  const rows=[...fig.querySelectorAll('math')],target=rows.at(-1);
+  if(target){mark=target;mark.dataset.jaflaOutline=mark.style.outline;mark.style.outline='3px solid #08788b'}
+  return
+ }
  avatar.style.removeProperty('display');
  const targets=si?[[157,53],[156,52],[52,52],[153,54],[244,45],[157,65],[154,53],[54,89],[0,0],[150,52]]:[[58,61],[155,52],[155,52],[190,64],[52,89],null,[178,77],[132,87],[94,51],[155,52]];
  let [x,y]=targets[i];
@@ -1601,7 +1606,7 @@ function lessonHelp(i,mode='why',initial=0){
   if(phase)control(output,phase===1?'Jag fattar fortfarande inte':'Börja från grunden',()=>{simpler({currentTarget:{textContent:phase===1?'Visa ett enklare exempel':'Börja från grunden'}})});
   if(phase===2)control(output,'Nu förstår jag',()=>{tidy();face(6);para('Vill du prova utan hjälp?');control(output,'Testa om jag förstått',()=>exercise(i));control(output,'Till lektionen',closeHelp)});
   const focus=phase===2?responsePart:phase===1?newPart:null;
-  if(focus){const row=newExplanation(focus,focus.matches('math')?'answer':'text');focusOutput();beginGesture(row)}else{const fallback=newExplanation(cue);focusOutput();if(fig.querySelector('svg'))beginGesture(null,fallback);else beginGesture(fallback)}
+  if(focus){const row=newExplanation(focus,focus.matches('math')?'answer':'text');focusOutput();beginGesture(row)}else{const fallback=newExplanation(cue);focusOutput();if(fig.querySelector('svg,math'))beginGesture(null,fallback);else beginGesture(fallback)}
  }
  draw()
 }

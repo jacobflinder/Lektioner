@@ -1538,7 +1538,7 @@
     },
     "fy1/kapitel-2/si-systemet/index.html": {
       "kind": "content",
-      "sourceDigest": "9214939f597c96773c623376d11227137a8d4a722b4657d806dda81710105a8e",
+      "sourceDigest": "d006d5193881904b8d2fd251b04c4ffb31f18440176fb63d8d2bc86705d4b50c",
       "cardIds": [
         "fy1-si-base",
         "fy1-si-book",
@@ -1567,7 +1567,7 @@
     },
     "fy1/kapitel-2/densitet/index.html": {
       "kind": "content",
-      "sourceDigest": "645db24ec17ee43ae58c4344d0bfb576a710a9e14501c5515d63e1e3733a0c27",
+      "sourceDigest": "20a0d3267ed5c7775b24dd9d617b98c573b7eb6e9c60bb283805e0e3413adc5e",
       "cardIds": [
         "fy1-density-book",
         "fy1-density-convert",
@@ -3312,12 +3312,12 @@
     },
     "fy1/kapitel-2/kursstart-jafla.js": {
       "kind": "content",
-      "sourceDigest": "74571b9560abfe3c2ca5ba9cabe7fced0e0b03fdb8395c3d15542c4a22bcce4a",
+      "sourceDigest": "fb7d43c756711684e4ddb18f29c0bb200a26c9daea4d2a2b04a1d6bd613bec63",
       "affectedLessons": [
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html"
       ],
-      "note": "J17 pilot. Gemensam lokal inmatning, mellanfrågor och nya övningar. Ej lärarattest."
+      "note": "J17 pilot. Gemensam lokal inmatning, mellanfrågor och nya övningar. Densitetens formelstöd markerar aktuellt MathML-led för pekanimationen. Övrigt innehåll bevarat. Ej lärarattest."
     },
     "fy1/kapitel-2/qa/si-systemet.cjs": {
       "kind": "technical-only",
@@ -3356,7 +3356,7 @@
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html"
       ],
-      "note": "J17 pilot. Gemensam lokal inmatning, mellanfrågor och nya övningar. Ej lärarattest."
+      "note": "J17 pilot. Gemensam lokal inmatning, mellanfrågor och nya övningar. Densitetens formelstöd markerar aktuellt MathML-led för pekanimationen. Övrigt innehåll bevarat. Ej lärarattest."
     }
   },
   "exclusions": {

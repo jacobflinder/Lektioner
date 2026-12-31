@@ -723,3 +723,6 @@ I WebKit 390 gick peklinjen genom sidetiketten i Ma3c:s figurhjälp. Flyttade et
 
 ### J17-LUNA-14 · 2026-12-31 · P2 · PR 652
 WebKit 390, SI bild 11: slutkontrollens långa MathML-likheter klipptes i bildytan. Likheterna har delats i fullständiga led utan ändrade mätvärden. Bildprovet kontrollerar nu även matematikens gränser mot bildytan. Sex källkort och berörda revisionsbindningar omgranskades och synkades. Lokala struktur-, katalog-, matematik- och synkprov passerar. Omprov i webbläsare återstår.
+
+### J17-LUNA-15 · 2026-12-31 · P2 · PR 652
+Densitet bild 6: figurhjälpen består av MathML utan SVG. Jafla pekade på bildtexten i stället för det nya matematiska ledet. Markerar nu det senaste synliga uttrycket och använder samma pekanimation. Riktat webbläsarprov tillagt. Omprov på den nya kodrevisionen återstår.
