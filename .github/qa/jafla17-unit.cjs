@@ -58,3 +58,12 @@ for(const isSI of [true,false]){
  }
 }
 console.log('PASS '+audited+' independent Fy1 numeric task cases, including all 12 seeds and three levels');
+
+{
+ const fs=require('node:fs'),crypto=require('node:crypto'),base='mato1c/kapitel-4/exakta-trigonometriska-varden/';
+ const bytes=fs.readFileSync(base+'index.html');
+ const sha=crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+ const source=fs.readFileSync(base+'jafla.js','utf8');
+ assert.ok(source.includes('await blob(url)!=="'+sha+'"'),'Ma3c Jaflas källskydd måste matcha aktuell lektionsfil');
+ console.log('PASS Ma3c Jafla source guard');
+}

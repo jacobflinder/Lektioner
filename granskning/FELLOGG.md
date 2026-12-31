@@ -740,3 +740,7 @@ WebKit 390, Densitet bild 2: den sammanhängande omvandlingen från meter per mi
 ### J18-LUNA-02 · 2026-12-31 · P1 · Blockerad
 
 Ma3c Exakta trigonometriska värden hänvisar till s. 221 och 4113–4119. Lärarens plan anger s. 221, medan en extern plan för 5000+ 3c 2021 anger s. 219 och en annan uppgiftsfördelning. Planerna kan avse olika upplagor eller urval. Den aktuella bokens relevanta sidor och samtliga deluppgifter har inte kunnat verifieras. Fy1:s sid- och uppgiftsintervall stöds av kursplaneringen och tidigare källkartor, men fullständig kontroll av deluppgifterna saknas även där. Verifiera aktuell upplaga och aktuella sidor innan publiceringsgrinden K10 stängs. Ingen sid- eller metodändring görs utifrån en extern plan ensam.
+
+### J18-LUNA-03 · 2026-12-31 · P2 · Åtgärdad
+
+Webbläsarproven 53011888977 och 53011888974 upptäckte att Jaflas öppningsknapp saknades i Ma3c. Den statiska triangelrättelsen ändrade HTML-filens Git-blob, men Jaflas källskydd hade kvar det tidigare värdet. Uppdaterade källskyddet och granskningspostens digest. Ett enhetsprov binder nu skyddet till den faktiska HTML-filen. Ny webbläsarkörning krävs.

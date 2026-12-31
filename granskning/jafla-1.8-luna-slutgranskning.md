@@ -4,7 +4,7 @@
 
 **Publicering avvaktas.** Pilotkoden och minnesfunktionerna har kontrollerats riktat. K10 är blockerad och flera heltäckande kontrollkrav saknar ännu fullständigt belägg. Ingen sammanslagning eller Pages-publicering har gjorts. Denna rapport är en granskningsrapport, ingen färdigattest.
 
-Granskad kodrevision före denna rapport: `d2b5c54470065893332fb60eccc3f74a5fc1bd27`. Rapporten avser SI-systemet, Densitet och Exakta trigonometriska värden. Se [Sols överlämning](jafla-1.8-sol-overlamning.md), [tidigare Luna-kontroll](jafla-1.7-luna.md) och [K01–K26](gemensam-checklista.md). Ingen generell utrullning av 1.8 ingår.
+Granskad kodbas: `d2b5c54470065893332fb60eccc3f74a5fc1bd27`, med efterföljande rättelse J18-LUNA-03. Rapporten avser SI-systemet, Densitet och Exakta trigonometriska värden. Se [Sols överlämning](jafla-1.8-sol-overlamning.md), [tidigare Luna-kontroll](jafla-1.7-luna.md) och [K01–K26](gemensam-checklista.md). Ingen generell utrullning av 1.8 ingår.
 
 ## Källor och avgränsning
 
@@ -30,6 +30,7 @@ Sols [bildkarta](jafla-1.8-sol-overlamning.md) beskriver samtliga 33 bilder. Ord
 
 - På föregående kodrevision har Chromium och WebKit riktade prov av navigering, hjälp, egna svar och återställning. Slutrevisionens körning länkas nedan. Minnesproven omfattar webbläsaromstart, SI→Densitet, frivillig återblick, klassrum, radering mellan flikar och Ma3c:s rotbråk. Se [pilotkörningen](https://github.com/jacobflinder/Lektioner/actions/runs/53010666933).
 - Föregående kodrevision gav 107 tillstånd per bredd och motor, 856 totalt. Samtliga 32 kontaktkartor har inspekterats, kompletterat med förstorade start- och detaljvyer. Detta är inte en fullstorlekskontroll av varje tillstånd. Den ändrade statiska triangeln behöver jämföras med slutrevisionens bildartefakter.
+- [Frågeguidens omprov](https://github.com/jacobflinder/Lektioner/actions/runs/53011888977) fann att Ma3c:s Jafla inte öppnades efter triangeländringen. Källskyddets Git-blob och granskningspostens digest har rättats. Ett enhetsprov binder skyddet till aktuell HTML. Nytt webbläsarprov krävs.
 - [Jafla publicering](https://github.com/jacobflinder/Lektioner/actions/runs/53010667282) passerade på granskad kodrevision. Aktuell kursregression och bildjobb redovisas nedan. Fysisk projektor och faktisk elevprövning har inte genomförts.
 
 ## Kontrollmatris
