@@ -1884,3 +1884,26 @@ function sync(){let i=getIndex();if(i===last)return;last=i;
 new MutationObserver(sync).observe($('#stage'),{subtree:true,attributes:true,attributeFilter:['aria-hidden']});
 document.querySelectorAll('.slide').forEach(el=>el.addEventListener('lesson:reset',()=>{dock();origin=null;tidy();document.querySelectorAll('.jf-link').forEach(x=>x.hidden=true);panel.hidden=true;startGuide.setAttribute('aria-expanded','false');launch.textContent='Öppna Jafla – visuell handledning';launch.setAttribute('aria-expanded','false');input.value='';input.dispatchEvent(new Event('input'));linkVisibility()}));sync();
 })();
+
+// Unit quotients use upright symbols and a solidus. Keep mathematical
+// quotients (including measured quantities) as fractions.
+(()=>{
+ if(!/\/fy1\/kapitel-2\/(si-systemet|densitet)\/(?:index\.html)?$/.test(location.pathname))return;
+ const stage=document.getElementById('stage');if(!stage)return;
+ const ns='http://www.w3.org/1998/Math/MathML';
+ const unitNames=new Set(['m','s','h','min','g','kg','cm','dm','km','mm','ms','mg','µm','Mm','l','L','ml','mL','kr','A','K','mol','cd']);
+ function unitPart(node){
+  if(node.localName==='mi')return node.getAttribute('mathvariant')==='normal'&&unitNames.has(node.textContent.trim());
+  if(node.localName==='mn')return /^\d+$/.test(node.textContent.trim())&&node.parentElement?.localName==='msup';
+  if(!['mrow','msup'].includes(node.localName))return false;
+  return node.children.length>0&&[...node.children].every(unitPart);
+ }
+ function normalize(){
+  for(const fraction of stage.querySelectorAll('math mfrac')){
+   const [a,b]=fraction.children;if(!a||!b||!unitPart(a)||!unitPart(b))continue;
+   const row=document.createElementNS(ns,'mrow'),slash=document.createElementNS(ns,'mo');
+   slash.textContent='/';row.append(a.cloneNode(true),slash,b.cloneNode(true));fraction.replaceWith(row);
+  }
+ }
+ new MutationObserver(normalize).observe(stage,{childList:true,subtree:true});normalize();
+})();

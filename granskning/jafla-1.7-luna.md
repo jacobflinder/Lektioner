@@ -10,6 +10,8 @@ PR #652 omfattar SI-systemet, Densitet och Exakta trigonometriska värden. Under
 - Webbläsarproven fångade först textens felaktiga ordning. Den korrigerades. Ett följande prov jämförde ordet med fel skiftläge. Testet korrigerades med skiftlägesoberoende jämförelse. Geometrin och texten kontrolleras fortsatt i provet.
 - Oberoende räknekontroll i .github/qa/jafla17-luna-math.py omfattar SI-dimensioner, avrundning, densitet och trigonometriska värden. 85 kontroller passerar. Det är ett begränsat matematiskt prov, inte ett fullständigt facit för alla befintliga lösningar.
 
+- SI och Densitet visar nu sammansatta enheter med upprätta enhetssymboler och snedstreck. Matematiska kvoter och kvoter av mätvärden behåller bråkstreck. Ändringen gäller de två piloternas visning.
+
 ## Kontrollunderlag
 
 Sols bildkarta och kravmatris finns i jafla-1.7-sol-protokoll.md. Ordinarie index-HTML är oförändrad från Astras bas. SI-systemet tränar bland annat längd, area och volym. Densitet skiljer massa = densitet · volym från densitet = massa/volym. För Ma3c följer härledningen Pythagoras och kvoter i de två trianglarna. Vid 90° saknar tangens värde.

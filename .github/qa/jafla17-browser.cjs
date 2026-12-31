@@ -6,6 +6,8 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
   const base='http://127.0.0.1:8123/';
   for(const name of ['si-systemet','densitet']){
    await page.goto(base+'fy1/kapitel-2/'+name+'/');
+   await page.locator('#jump').selectOption(name==='si-systemet'?'3':'3');
+   assert.equal(await page.locator('#stage math mfrac').evaluateAll(nodes=>nodes.filter(n=>[...n.querySelectorAll('mi')].length>0&&[...n.querySelectorAll('mi')].every(m=>m.getAttribute('mathvariant')==='normal')).length),0);
    await page.locator('#jump').selectOption(name==='si-systemet'?'7':'3');
    await page.locator('#jf-start-guide').click();const host=page.locator('#fy1-kursstart-jafla');
    await host.getByRole('button',{name:'Öva själv'}).click();

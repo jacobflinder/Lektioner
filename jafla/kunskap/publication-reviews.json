@@ -1538,7 +1538,7 @@
     },
     "fy1/kapitel-2/si-systemet/index.html": {
       "kind": "content",
-      "sourceDigest": "6691b5439e5376dffc8039b3bf862f0c5484f4eb5d3a1b9e55c19b7b94f7c335",
+      "sourceDigest": "88ed5d8bcf8e8f1c1be2e156602260497f3ff270fd183ec563c0da2d7e55d868",
       "cardIds": [
         "fy1-si-base",
         "fy1-si-book",
@@ -1567,7 +1567,7 @@
     },
     "fy1/kapitel-2/densitet/index.html": {
       "kind": "content",
-      "sourceDigest": "d4c7d673482f52af48807a0a78b8190ce252fa60765b1d5b29ff38e12d71ba96",
+      "sourceDigest": "971cfb346cd9a5755169539d34224a9702aa5aab20dc2bf47cdc062b07036b69",
       "cardIds": [
         "fy1-density-book",
         "fy1-density-convert",
@@ -3312,7 +3312,7 @@
     },
     "fy1/kapitel-2/kursstart-jafla.js": {
       "kind": "content",
-      "sourceDigest": "cbfc75671b0f2877fffd4dcd836af1c26a4f43534b02208230e2c2eb856be0f4",
+      "sourceDigest": "74571b9560abfe3c2ca5ba9cabe7fced0e0b03fdb8395c3d15542c4a22bcce4a",
       "affectedLessons": [
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html"
