@@ -113,10 +113,13 @@
         ${question('Aluminium har densiteten <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2,7</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">g</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math>. Skriv värdet först i <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mi mathvariant="normal">kg</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">dm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math> och sedan i <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mi mathvariant="normal">kg</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math>. Använd vatten som kontroll.')}`,
       steps: [
         `<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mspace width=".24em"/><msup><mrow><mi mathvariant="normal">dm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></math> är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1 000</mn><mspace width=".24em"/><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></math>. Byt sedan <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2 700</mn><mspace width=".24em"/><mi mathvariant="normal">g</mi></mrow></math> mot <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2,7</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math>.</p>
-        ${eq(q('2,7', gcm3), q('2 700', gdm3), q('2,7', kgdm3))}
+        ${eq(q('2,7', gcm3), q('2 700', gdm3))}
+        ${eq(q('2 700', gdm3), q('2,7', kgdm3))}
         <p>En kubikmeter innehåller 1 000 kubikdecimeter. Då blir massan per kubikmeter 1 000 gånger större.</p>
         ${eq(q('2,7', kgdm3), q('2 700', kgm3))}
-        ${eq(q('1,0', gcm3), q('1,0', kgdm3), q('1 000', kgm3))}`
+        <p>Kontrollera med vatten på samma sätt.</p>
+        ${eq(q('1,0', gcm3), q('1,0', kgdm3))}
+        ${eq(q('1,0', kgdm3), q('1 000', kgm3))}`
       ]
     },
     {

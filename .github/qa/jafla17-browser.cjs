@@ -9,6 +9,12 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
    await page.locator('#jump').selectOption(name==='si-systemet'?'3':'3');
    assert.equal(await page.locator('#stage math mfrac').evaluateAll(nodes=>nodes.filter(n=>[...n.querySelectorAll('mi')].length>0&&[...n.querySelectorAll('mi')].every(m=>m.getAttribute('mathvariant')==='normal')&&[...n.querySelectorAll('mn')].every(m=>m.closest('msup'))&&!n.querySelector('mo')).length),0);
    if(name==='densitet'){
+    for(const mode of ['classmode','repeatmode']){
+     await page.locator('#'+mode).click();
+     await page.locator('#jump').selectOption('4');await page.locator('#step').click();
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Densitetens enhetskedjor ska rymmas på skärmen');
+    }
+    await page.locator('#classmode').click();
     await page.locator('#jump').selectOption('6');await page.locator('#step').click();
     const label=page.locator('#stage svg text').filter({hasText:'startavgift'});
     assert(await label.isVisible());

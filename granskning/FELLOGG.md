@@ -708,3 +708,6 @@ I 217c4c5 var hjälpvalen samtidiga, förklaringarna korta och pekfiguren olik a
 
 ### J17-LUNA-09 · 2026-12-31 · P2 · PR 652
 Densitet bild 7: ordet startavgift låg över taxins linje i bildartefakten från fa7114886a37bf454b2e17d73c79675bcba1325d. Flyttat etiketten under linjen och ovanför x-axeln. Korrigerad SVG renderad och inspekterad separat. Nytt webbläsarprov kontrollerar etikettens läge. Lokal matematik- och synkkontroll PASS. Omprov på kodrevisionen följs i PR #652, körning 52978571230. Ingen elevpublicering.
+
+### J17-LUNA-10 · 2026-12-31 · P2 · PR 652
+WebKit 390, Densitet bild 5 i klassrum och repetition: långa enhetskedjor gav dokumentbredd 410 px. Bildartefakt 18334994185 i körning 52978220945 visar klippningen. Delade kedjorna i fullständiga likheter med bevarade enheter och lade till ett webbläsarprov av sidbredden efter öppning. Ny webbläsarkörning krävs på korrigerad kod.
