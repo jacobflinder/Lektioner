@@ -1,87 +1,129 @@
-# Lunas granskning av Jafla 1.7
+# Lunas oberoende granskning av Jafla 1.7
 
-## Omfattning
+## Omfattning och beslut
 
-PR #652 omfattar SI-systemet, Densitet och Exakta trigonometriska värden. Underlag är Astras arbetsorder, Sols protokoll, kursens instruktioner och tidigare källgranskningar. För Fy1 gäller Jacobs reservbeslut om tidigare originalkontroll. Originalfilm och bok har inte nykontrollerats här. Ma3c:s tidigare dokumenterade originalkontroll har begränsningar enligt källkartan.
+PR #652 innehåller SI-systemet, Densitet och Exakta trigonometriska värden. Granskningen gäller kodrevisionen med taxigrafens rättade etikett. Dokumentationsändringar efter koden ändrar inte lektionerna. Se [Sols protokoll](jafla-1.7-sol-protokoll.md), [granskningsrutinen](jafla-1.7-protokoll.md) och [K01–K26](gemensam-checklista.md).
 
-## Rättelser
+**Beslut: lämnas för lärarens granskning i PR. Ingen elevpublicering eller generell standardattest.** Full färdigstatus är ännu inte styrkt. Särskilt saknas full oberoende kontroll av samtliga äldre lösningar och bokuppgifter samt avslutad bildinspektion enligt K20/K22. Se matrisen. Ingen ändring av ordinarie metod eller skyddade uppföljningar är avsedd.
 
-- J17-SOL-08: Ma3c:s figurhjälp visar nu kvadratens konstruktion och den liksidiga triangelns höjd stegvis. Diagonalen respektive höjden markeras när de införs. Texten följer respektive steg. Tidigare kopierades den aktuella lektionsbildens figur även när den ännu saknade de delar som förklaringen nämnde.
-- Webbläsarproven fångade först textens felaktiga ordning. Den korrigerades. Ett följande prov jämförde ordet med fel skiftläge. Testet korrigerades med skiftlägesoberoende jämförelse. Geometrin och texten kontrolleras fortsatt i provet.
-- Oberoende räknekontroll i .github/qa/jafla17-luna-math.py omfattar SI-dimensioner, avrundning, densitet och trigonometriska värden. 85 kontroller passerar. Det är ett begränsat matematiskt prov, inte ett fullständigt facit för alla befintliga lösningar.
+## Källor och avgränsning
 
-- SI och Densitet visar nu sammansatta enheter med upprätta enhetssymboler och snedstreck. Matematiska kvoter och kvoter av mätvärden behåller bråkstreck. Ändringen gäller de två piloternas visning.
+- Fy1: Jacobs tidigare medgivande till tidigare originalkontroll gäller SI-systemet och Densitet. Se fy1-si-systemet-gy25.md, fy1-densitet-gy25.md och fy1-luna-jafla-650.md. Originalfilm och aktuell bokupplaga har inte nykontrollerats här.
+- Ma3c: tidigare dokumenterad innehållskarta i ma3c-vt27/vecka-02-03/exakta-varden-overlamning.md. Ingen ny direkt originalfilm eller bokkontroll. Beslut om ny metodavvikelse krävs om en konflikt upptäcks.
+- De tre ordinarie index-HTML-filerna är identiska med Astras bas 34d1b4884a10cdfa097260188f8dde7157a55ffc. Det styrker att grundtexten bevarats, men räcker inte ensamt för att verifiera alla ursprungliga källor eller interaktioner.
 
-## Kontrollunderlag
+## Oberoende räkneprov
 
-Sols bildkarta och kravmatris finns i jafla-1.7-sol-protokoll.md. Ordinarie index-HTML är oförändrad från Astras bas. SI-systemet tränar bland annat längd, area och volym. Densitet skiljer massa = densitet · volym från densitet = massa/volym. För Ma3c följer härledningen Pythagoras och kvoter i de två trianglarna. Vid 90° saknar tangens värde.
+- SI bild 4: 300 Mm/s · 0,10 ms = 300 · 10⁶ m/s · 0,10 · 10⁻³ s = 30 000 m = 30 km. Prefixen måste omvandlas innan talen multipliceras.
+- SI bild 8 och Densitet bild 4: 1 dm³ = (10 cm)³ = 1 000 cm³ = 1 l. Därför är 1 cm³ = 0,001 l = 1 ml. Längd, area och volym har faktorerna 10, 100 och 1 000.
+- Densitet bild 5: 2,7 g/cm³ = 2,7 kg/dm³ = 2 700 kg/m³. Bild 6: ρ = m/V ger ρV = m och V = m/ρ när V och ρ är positiva. 2,7 g/cm³ · 20 cm³ = 54 g. Bild 8: 54 g/20 cm³ = 2,7 g/cm³.
+- Ma3c bild 2: kvadrat med sida 1 ger diagonal √2. Bild 4: liksidig triangel med sida 2 ger höjd √(2² − 1²) = √3. Bild 5: sin 30° = 1/2, cos 30° = √3/2, och rollerna byts vid 60°. Bild 6: tan 30° = (1/2)/(√3/2) = √3/3. Vid 90° är cos 90° = 0, så tangens är odefinierad. Bild 9: kateterna är 12 · 1/2 = 6 cm och 12 · √3/2 = 6√3 cm.
+- `python .github/qa/jafla17-luna-math.py` ger 85 kontroller. `node .github/qa/jafla17-unit.cjs` ger 468 oberoende numeriska Fy1-fall samt parser-, precisions- och begränsade ekvationsprov. Dessa ersätter inte omräkning av varje äldre lösning.
 
-Kontroller som körts lokalt omfattar 468 numeriska fall, begränsad ekvationskontroll, enheter och precision, genereringssynk samt publiceringsregister. Se PR för aktuell webbläsarkörning. Kontrollerna avser avgränsade elevvägar.
+## Rättelser och före/efter
 
-## Bedömningsgräns
+1. Ma3c bild 2, J17-SOL-08. Före beskrev figurhjälpen diagonalen innan den syntes. Efter byggs kvadrat och diagonal stegvis med markering av det nya objektet. Motsvarande höjd i den liksidiga triangeln visas när den införs. Riktade prov kontrollerar nästa/föregående steg och markerat objekt.
+2. Densitet bild 7, J17-LUNA-09. På den inspekterade bilden låg ordet startavgift över taxins linje. Etiketten flyttades under linjen och ovanför x-axeln i densitet.js. Den korrigerade SVG:n renderades separat och inspekterades. Ett webbläsarprov för etikettens läge har lagts till. Omprov på den nya kodrevisionen krävs.
+3. SI och Densitet. Sammansatta enheter visas upprätt på samma rad med snedstreck. Storhetskvoter behåller bråkstreck. Hjälpen för literfrågan visar kubens tre dimensioner och följs av en egen fråga. Se Sols protokoll för tidigare rättelser och testbevis.
 
-Fullständig oberoende granskning av samtliga K01–26, J15-01–24 och J17-01–07 i alla tre lektioners samtliga visnings- och interaktionstillstånd är ännu inte belagd. Särskilt kvarstår visuell kontroll av övriga figurvägars exakta pekmål och samtliga lösningskedjor, bokhänvisningar och skyddade vyer. Ingen generell standardattest eller elevpublicering har gjorts. Förhandsvisningarna finns i PR-grenen och kan köras enligt Sols protokoll.
+## Bildvis kontroll
 
-## Lunas kontrollmatris
+Startvyer och öppnade steg jämfördes i de insamlade skärmbilderna. Tabellen beskriver de centrala innehållspunkterna och vad som kontrollerades. Bok- och originalanknytning har den begränsning som anges ovan. K betyder klassrum och R repetition. Ordinarie aktiviteter och skyddade uppföljningar har jämförts i index mot basen.
 
-P betyder kontrollerat inom det angivna beläggets omfattning. E betyder ej fullständigt kontrollerat. Å betyder att åtgärd återstår. Matrisen gäller SI, Densitet och Ma3c var för sig. Ett E kräver fortsatt granskning före färdigstatus. Fullständiga kravtexter finns i gemensam checklista och Jafla 1.5/1.7.
+| Bild | SI-systemet | Densitet | Exakta trigonometriska värden |
+|---|---|---|---|
+| 1 | K/R startfråga och tre mål; negativ exponent i stöd. | K/R lika volym, olika massa; förutsägelse före stöd. | Två lika vinklar och kateter; start och mål. |
+| 2 | Sju grundenheter; fartens kvot och enhet. | Fart med meter och sekunder; omvandling 3,6. | Kvadrat, diagonal och Pythagoras; riktat konstruktionsprov. |
+| 3 | Prefix, ms och m/s, skillnad på M och m. | Värdesiffror och betydelsen av avslutande noll. | Sinus och cosinus vid 45°, exakt kvot. |
+| 4 | Ljusets sträcka, s = vt; dimensionskontroll. | Literfrågan skild från materialkuberna. | Halv liksidig triangel, höjd √3. |
+| 5 | Storlek och fart i modellval. | Omvandling av densitet med volymenhet. | Sidroller vid 30° och 60°. |
+| 6 | Värdesiffror och eget svar. | Multiplikation ger massa, division ger volym. | Tangens som sinus delat med cosinus. |
+| 7 | Grundpotensform och prefix. | Proportionalitet och taxins startavgift; etikett rättad. | Tabell, 0° och 90° samt odefinierad tangens. |
+| 8 | Längd, area, volym och faktor per dimension. | Lutning Δm/ΔV och jämförbara axlar. | Förlängning av rotbråk i separata stödfrågor. |
+| 9 | Socrative, ingen automatisk facitvisning. | Mätaktivitet med våg och linjal. | Exakta sidlängder och elevens metodval. |
+| 10 | Bokarbete och läxa. | Bokarbete och läxa. | Frivilligt minnesstöd. |
+| 11 | Individuell målkontroll med tre mål. | Individuell målkontroll med tre mål. | Bokarbete och mål. |
 
-| Krav | SI | Densitet | Ma3c | Lunas belägg och återstående kontroll |
+## Test och faktisk bildinspektion
+
+- Lokalt passerar parser- och räkneproven, sju genererade kopior och 205 versionsbindningar över 1 415 poster.
+- [Riktad pilotmatris](https://github.com/jacobflinder/Lektioner/actions/runs/52978220945) på fa7114886a37bf454b2e17d73c79675bcba1325d: Chromium och WebKit PASS. Den prövar fyra bredder, elevsvar, återgång, ekvationsfel, figurens nästa/föregående steg och lokala frågor. Den nya grafetiketten ingick inte i den revisionen.
+- Samma körnings bildartefakter innehåller 107 tillstånd per avslutad kombination, med start, steg, detalj och vissa avslöjanden. Chromium 390/768/1280/1920 och WebKit 768/1280 var klara vid granskningen. Bilder i klassrum och repetition samt Ma3c:s lektion har inspekterats i urval. Särskilt granskades konstruktionssteg, kuber, enheter och taxigraf. Inspektionen täcker inte varje bild och representativt tillstånd i alla åtta kombinationer.
+- [Omprov på korrigerad kod](https://github.com/jacobflinder/Lektioner/actions/runs/52978571230) är ännu inte slutfört vid denna notering. Körningen omfattar även den nya etikettkontrollen. Den ska kontrolleras på rätt SHA före slutgrind.
+- Ingen fysisk projektor, verklig elevprövning eller verifiering av nya Pages-resurser har gjorts. Klassrumsprövning och lärarens beslut om standarden redovisas separat.
+
+## Kontrollmatris
+
+Statusarna följer protokollets ord. PASS gäller endast när det angivna belägget täcker kravet. EJ KONTROLLERAD anger att delprov finns men att hela kravet saknar belägg. Förkortningarna SI, D och M avser respektive pilot.
+
+### K
+
+| Krav | SI | D | M | Belägg och begränsning |
 |---|---|---|---|---|
-| K01 | E | E | E | Tidigare dokumenterade källkontroller och index jämförda. Ny original- och bokkontroll saknas. |
-| K02 | E | E | E | Ordinarie index oförändrade mot Astra. Full metodjämförelse mot original återstår. |
-| K03 | E | E | E | 85 oberoende räknekontroller och 468 generatorfall. Alla äldre lösningar återstår. |
-| K04 | E | E | E | Kontrollerat kubomvandling, densitetens omskrivning och Pythagoras. Samtliga härledningar återstår. |
-| K05 | P | P | P | Mål och slutkontroll bevarade i index jämfört med basen. |
-| K06 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| K07 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| K08 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| K09 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| K10 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| K11 | P | P | P | Ordinarie aktiviteter och bokanvisningar bevarade i oförändrade index. |
-| K12 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| K13 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| K14 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| K15 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| K16 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| K17 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| K18 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| K19 | E | E | E | Riktade webbläsarprov och tidigare skärmbilder. Full visuell granskning av alla tillstånd återstår. |
-| K20 | E | E | E | Riktade webbläsarprov och tidigare skärmbilder. Full visuell granskning av alla tillstånd återstår. |
-| K21 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| K22 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| K23 | P | P | P | Lokal byggkälla och versionsbindning kontrollerade med synk- och registerprov. |
-| K24 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| K25 | E | E | E | PR är utkast. Ingen sammanslagning eller Pages-publicering. Slutgrind öppen. |
-| K26 | E | E | E | PR är utkast. Ingen sammanslagning eller Pages-publicering. Slutgrind öppen. |
-| J15-01 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| J15-02 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| J15-03 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| J15-04 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| J15-05 | E | E | E | Egna svar och riktade webbläsarprov. Alla gamla uppgiftsfall återstår. |
-| J15-06 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| J15-07 | E | E | E | Avgränsad ekvationskontroll och precision provade. Fri lösning och alla felvägar återstår. |
-| J15-08 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| J15-09 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| J15-10 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| J15-11 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| J15-12 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| J15-13 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| J15-14 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| J15-15 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| J15-16 | E | E | E | Ma3c:s konstruktion rättad. Övriga figurers fullständiga granskning återstår. |
-| J15-17 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| J15-18 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| J15-19 | E | E | E | 468 numeriska generatorfall kontrollerade. Full progression och alla elevvägar återstår. |
-| J15-20 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| J15-21 | P | P | P | Lokal byggkälla och versionsbindning kontrollerade med synk- och registerprov. |
-| J15-22 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| J15-23 | E | E | E | Riktade webbläsarprov och tidigare skärmbilder. Full visuell granskning av alla tillstånd återstår. |
-| J15-24 | E | E | E | PR är utkast. Ingen sammanslagning eller Pages-publicering. Slutgrind öppen. |
-| J17-01 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| J17-02 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| J17-03 | E | E | E | Kvadrat och triangel har stegbilder med markering. Övriga pekmål och rörelse återstår. |
-| J17-04 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
-| J17-05 | E | E | E | Avgränsad ekvationskontroll och precision provade. Fri lösning och alla felvägar återstår. |
-| J17-06 | E | E | E | 468 numeriska generatorfall kontrollerade. Full progression och alla elevvägar återstår. |
-| J17-07 | E | E | E | Fullständig kontroll enligt kravtexten återstår. |
+| K01 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Källkarta och bas jämförda. Tidigare Fy1-beslut gäller; ny bokkontroll och direkt Ma3c-originalkontroll saknas. |
+| K02 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Index är byteidentiska med basen. Sambanden i stödet är riktade till de etablerade metoderna. Full originaljämförelse saknas. |
+| K03 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Oberoende prov 85 och 468 generatorfall passerar. Samtliga äldre uppgifter och lösningar är inte omräknade. |
+| K04 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Kubens tre dimensioner, densitetens omskrivning och de två specialtrianglarna omräknade. Alla äldre härledningar saknar nytt belägg. |
+| K05 | PASS | PASS | PASS | Bild 1 och 11 i Fy1 visar tre mål och motsvarande kontroll. Ma3c har mål på bild 1 och uppgifter på bild 11; visas i bildproven. |
+| K06 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Båda Fy1 har tänketid och gemensam modell. Ma3c har beslut före lösning. Alla lärar- och elevvägar återstår. |
+| K07 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Riktade prov av felsvar och skyddad vy passerar. Alla svarsalternativ och återkopplingsvägar är inte provade. |
+| K08 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Kub, densitet och rotbråk har sammanhängande steg. Äldre lösningskedjor är inte fullständigt omräknade. |
+| K09 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Upprätta enheter och matematiska bråk kontrollerade i riktade fall. Alla etiketter, dynamiska värden och svar kräver inspektion. |
+| K10 | BLOCKERAD | BLOCKERAD | BLOCKERAD | Bokhänvisningar är bevarade från basen. Aktuell upplaga och samtliga uppgifter har inte verifierats mot boken. |
+| K11 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Socrative på SI 9, mätaktivitet på D 9 och bokarbete på M 11 bevarade. Aktivitetskod och originalens alla moment ej nyverifierade. |
+| K12 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Startbilder och centrala figurer har inspekterats. Bildvis behovsprövning av samtliga interaktioner återstår. |
+| K13 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Kvadratens diagonal, triangelns höjd och lika volymer kontrollerade. Övriga geometriska lägen behöver full kontroll. |
+| K14 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Ljusets enheter, densitetens lutning och sidrollerna vid 30°/60° jämförda i riktade fall. Alla modellfall återstår. |
+| K15 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Ma3c:s diagonal och höjd byggs stegvis; tidigare led finns kvar. Samtliga lösningsvägar är inte inspekterade. |
+| K16 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Reglage och modeller bevarade. Alla ändlägen, mellanlägen och kombinationer har inte omprovats visuellt. |
+| K17 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Återgång och stegning provas i riktad matris med reducerad rörelse. Normal rörelse och alla återställningar återstår. |
+| K18 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Gemensam fokusfunktion är synkroniserad. Full visuell kontroll av 20/100-procentslägena och tangentbord återstår. |
+| K19 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Bildurval i fyra bredder inspekterat. Taxietikettens överlappning rättad. Full inspektion i samtliga kombinationer återstår. |
+| K20 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Bildinsamling omfattar 107 tillstånd per bredd och motor. Inspektion gjord i urval. Alla åtta kombinationer och representativa tillstånd är ännu inte färdiggranskade. |
+| K21 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Riktad pilotmatris omfattar klick, hjälp, återgång och figursteg. Alla diskreta kontroller, länkar och inmatningssätt återstår. |
+| K22 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Index identiska mot Astra; ändrade JS- och stödfiler jämförda. Full rendering av alla relevanta interaktioner återstår. |
+| K23 | PASS | PASS | PASS | Versionsbindning och synk kontrollerade lokalt, 205 bindningar över 1 415 poster och sju genererade kopior. Ingen ny AI-attest. |
+| K24 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | J17-SOL-08 och J17-LUNA-09 loggade. Kvarstående kontrollgränser redovisas här; slutrevisionens omprov krävs. |
+| K25 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | PR är utkast. Relevant full regression på slutrevisionen, main och Pages återstår. Ingen sammanslagning. |
+| K26 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Denna rapport och Sols karta finns. Fullständig slutgrind, publicerad revision och lärarens beslut återstår. |
+
+### J15-
+
+| Krav | SI | D | M | Belägg och begränsning |
+|---|---|---|---|---|
+| J15-01 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | 33-bildskarta finns, med källbegränsningarna ovan. |
+| J15-02 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Ordinarie index oförändrade. Nya steg använder etablerade samband. Direkt originaljämförelse saknas. |
+| J15-03 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Literomvandling, omskrivning och rotbråk förklaras med varför. Alla hjälpsvar ej lästa. |
+| J15-04 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Riktade hjälpval och skyddade vyer testade. Alla hjälpval på varje bild återstår. |
+| J15-05 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Egna svar provas i riktade pilotvägar och generatorfall. Full kontroll av alla svarsmängder återstår. |
+| J15-06 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Parser och MathML-förhandsvisning kontrollerade. Beröring och samtliga renderade notationer återstår. |
+| J15-07 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Riktade ekvations-, enhets- och precisionsprov passerar. Alla relevanta domän- och ekvivalensfall återstår. |
+| J15-08 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Lokala prov av syntax, parentes och division med noll. Alla felvägar i renderad vy är inte provade. |
+| J15-09 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Felmönster för densitet och trigonometriska kvoter finns. Full felsvarsmatris saknas. |
+| J15-10 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Rätt svar prövas före felkandidat i lokala prov. Tvetydiga fall behöver fullständig genomgång. |
+| J15-11 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Densitetens formelomskrivning och Ma3c:s sidroll har riktade följdfrågor. Alla oväntade fel återstår. |
+| J15-12 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Riktad hjälp till mellanled och förkunskap finns. Alla stöd- och omförsöksvägar återstår. |
+| J15-13 | PASS | PASS | EJ KONTROLLERAD | Återgång med bevarat svar och enhet prövad i Fy1. Ma3c och alla avbrottslägen återstår. |
+| J15-14 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Tidigare steg behålls i de inspekterade förklaringarna. Samtliga kedjor återstår. |
+| J15-15 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Skyddade uppföljningar jämförda med basen; facitdöljning i alla interaktionslägen återstår. |
+| J15-16 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Kuber, graf och specialtrianglar har riktade figurer. Full behovsinventering per bild återstår. |
+| J15-17 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Pythagoras och densitetsgrafens etikett kontrollerade. Alla figurers geometri återstår. |
+| J15-18 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Gemensam modell och återställning finns. Ändlägen och kombinationer behöver full omkontroll. |
+| J15-19 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | 468 Fy1-fall över 12 startvärden och tre nivåer passerar. Full progression i alla pilotvägar återstår. |
+| J15-20 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Rätt med stöd skiljs från eget försök i riktade prov. Alla övergångar till ny uppgift återstår. |
+| J15-21 | PASS | PASS | PASS | Sju genererade kopior och källbindning kontrollerade med synk- och registerprov. |
+| J15-22 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Lokal begränsad parser och inga nya externa anrop i ändringarna. Full nätverks- och lagringskontroll återstår. |
+| J15-23 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Riktad fyrbreddsmatris och inspekterade bildurval finns. Full K20-inspektion återstår. |
+| J15-24 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Fellogg och kodprov finns. Slutgrind och lärarens beslut om standarden återstår. |
+
+### J17-
+
+| Krav | SI | D | M | Belägg och begränsning |
+|---|---|---|---|---|
+| J17-01 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Lokala frågor, figurer och återgång har riktade webbläsarprov. Alla ingångar och fokuslägen återstår. |
+| J17-02 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Riktade frågor om liter, prefix och rotbråk kontrollerade. Alla sök- och hjälpsvar är inte genomlästa. |
+| J17-03 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Ma3c:s konstruktionssteg har särskilda markeringar. Pekmål efter all rullning, ändrad bredd och reducerad rörelse återstår. Ma3c:s tidigare brist är rättad i kod. |
+| J17-04 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Parser, symboler, precision och MathML prövade lokalt och i urval i webbläsare. Full visuell notation återstår. |
+| J17-05 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Densitetens felaktiga omskrivning upptäcks i riktat prov. Alla felkategorier och mellanled återstår. |
+| J17-06 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | 468 numeriska generatorfall passerar. Full elevprogression och Ma3c:s samtliga vägar återstår. |
+| J17-07 | EJ KONTROLLERAD | EJ KONTROLLERAD | EJ KONTROLLERAD | Versionssynk och lokal kod kontrollerade. Fullt nätverks-, lagrings- och säkerhetsprov återstår. |
