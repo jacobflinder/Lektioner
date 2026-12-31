@@ -4,7 +4,7 @@
 
 PR #652 innehåller SI-systemet, Densitet och Exakta trigonometriska värden. Granskningen omfattar kodrevisionen med rättade enheter, peketiketter och markering av aktuellt matematiskt led i Densitet. Riktade webbläsarprov och bildinsamling passerade på kodrevision bdaa1c4622f0cf0db4bc3764a476cab5c9f6e96b. Fullständig manuell bild- och källkontroll återstår. Se [Sols protokoll](jafla-1.7-sol-protokoll.md), [granskningsrutinen](jafla-1.7-protokoll.md) och [K01–K26](gemensam-checklista.md).
 
-**Beslut: lämnas för lärarens granskning i PR. Ingen elevpublicering eller generell standardattest.** Full färdigstatus är ännu inte styrkt. Särskilt saknas full oberoende kontroll av samtliga äldre lösningar och bokuppgifter samt avslutad bildinspektion enligt K20/K22. Se matrisen. Ingen ändring av ordinarie metod eller skyddade uppföljningar är avsedd.
+**Beslut: piloterna publiceras på ordinarie adresser för Jacobs granskning. Ingen generell standardattest.** Full färdigstatus är ännu inte styrkt. Särskilt saknas full oberoende kontroll av samtliga äldre lösningar och bokuppgifter samt avslutad bildinspektion enligt K20/K22. Se matrisen. Ingen ändring av ordinarie metod eller skyddade uppföljningar är avsedd.
 
 ## Källor och avgränsning
 
@@ -146,3 +146,13 @@ WebKit 390 i körning 52983438184 hittade även en för lång hastighetsomvandli
 - Faktiska bilder granskades i urval, däribland WebKit 390 för start och steg, WebKit 768 för Densitets klassrumsbilder, WebKit 1920 för Ma3c:s klassrumsbilder samt jämförande vyer i WebKit 1280 och Chromium 1920. Detta är inte fullständig manuell inspektion av alla 856 tillstånd. K20 förblir därför öppen.
 - [Riktad Fy1 MathML-QA](https://github.com/jacobflinder/Lektioner/actions/runs/52986158006) passerade. [Bred Fy1-kurskontroll](https://github.com/jacobflinder/Lektioner/actions/runs/52986158034) pågick vid rapporteringen. Kontrollera dess slutresultat före ett publiceringsbeslut.
 - Tre lokala interaktiva förhandsvisningar kan köras från det separata förhandsvisningspaketet. PR-diffen innehåller de ursprungliga lektionsfilerna. Ingen Pages-publicering eller generell standardattest har gjorts.
+
+## Publiceringskontroll
+
+Jacob bad att få granska efter publicering. [PR #652](https://github.com/jacobflinder/Lektioner/pull/652) sammanslogs som `13173275e40755877c4986402a3456a90efa32f5`. Följande ordinarie Pages-adresser svarade med filer som byte för byte överensstämde med den granskade revisionen.
+
+- [SI-systemet](https://jacobflinder.github.io/Lektioner/fy1/kapitel-2/si-systemet/)
+- [Densitet](https://jacobflinder.github.io/Lektioner/fy1/kapitel-2/densitet/)
+- [Exakta trigonometriska värden](https://jacobflinder.github.io/Lektioner/mato1c/kapitel-4/exakta-trigonometriska-varden/)
+
+Kontrollen omfattade de tre indexfilerna, SI- och densitetsskripten, kursstartens Jafla och uppgiftsdata, Ma3c:s Jafla och lektionsutkast samt tre gemensamma Jafla 1.7-skript. Publicering för lärargranskning innebär att återstående manuella kontroller och beslut om generell standard kvarstår.
