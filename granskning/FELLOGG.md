@@ -726,3 +726,6 @@ WebKit 390, SI bild 11: slutkontrollens långa MathML-likheter klipptes i bildyt
 
 ### J17-LUNA-15 · 2026-12-31 · P2 · PR 652
 Densitet bild 6: figurhjälpen består av MathML utan SVG. Jafla pekade på bildtexten i stället för det nya matematiska ledet. Markerar nu det senaste synliga uttrycket och använder samma pekanimation. Riktat webbläsarprov tillagt. Omprov på den nya kodrevisionen återstår.
+
+### J17-LUNA-16 · 2026-12-31 · P3 · PR 652
+Riktat webbläsarprov: samma bild valdes i två lägen utan återställning. När steget redan var öppet doldes nästa steg-knappen och testet fick timeout. Provet återställer nu bilden före varje öppning. Omprov krävs.

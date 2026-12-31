@@ -22,7 +22,7 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
     await page.locator('#jump').selectOption('3');
     for(const mode of ['classmode','repeatmode']){
      await page.locator('#'+mode).click();
-     await page.locator('#jump').selectOption('4');await page.locator('#step').click();
+     await page.locator('#jump').selectOption('4');await page.locator('#reset').click();await page.locator('#step').click();
      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Densitetens enhetskedjor ska rymmas på skärmen');
     }
     await page.locator('#classmode').click();
