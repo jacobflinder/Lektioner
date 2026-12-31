@@ -72,8 +72,8 @@
    add('path',{d:'M0 '+target[1]+' H'+target[0],stroke:'#a34a24','stroke-width':2,'stroke-dasharray':'4 4',fill:'none','data-construction-mark':''});
    add('circle',{cx:target[0],cy:target[1],r:6,fill:'none',stroke:'#a34a24','stroke-width':3});
    const avatar=document.createElement('span');avatar.className='j17-point';avatar.setAttribute('role','img');avatar.setAttribute('aria-label','Jafla pekar på den markerade delen');avatar.style.cssText='float:none;flex:none;width:60px;height:60px';
-   holder.dataset.construction='';holder.style.cssText='display:flex;align-items:center;gap:4px';
-   svg.style.cssText='width:calc(100% - 64px);max-width:380px;display:block;margin:auto';
+   holder.dataset.construction='';holder.style.cssText='display:flex;align-items:center;justify-content:center;gap:4px';
+   svg.style.cssText='width:calc(100% - 64px);max-width:380px;display:block;margin:0';
    holder.replaceChildren(avatar,svg);
   }
   let shown=0;const next=button('Nästa steg',()=>reveal(shown+1));const back=button('Föregående steg',()=>reveal(shown-1));const again=button('Börja om',()=>reveal(1));function reveal(count){shown=Math.max(1,Math.min(ls.length,count));items.replaceChildren();for(let i=0;i<shown;i++){const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;align-items:center;margin:8px 0';const hand=document.createElement('span');hand.className='j17-point';hand.setAttribute('aria-label','Jafla pekar');const p=document.createElement('div');p.style.minWidth='0';const line=ls[i];if(line.startsWith('@'))p.innerHTML=J15.preview(line.slice(1));else if(line.startsWith('#')&&sym[line.slice(1)])p.innerHTML='<math display="block">'+sym[line.slice(1)]+'</math>';else p.textContent=line;if(i===shown-1&&!(isFigure&&[1,3].includes(index)))row.append(hand);row.append(p);items.append(row)}drawConstruction(shown);next.hidden=shown>=ls.length;back.hidden=shown<=1;again.hidden=shown<=1}
