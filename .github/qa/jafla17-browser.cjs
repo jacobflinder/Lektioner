@@ -24,6 +24,7 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
     assert.match(await guide.locator('.jf-math-feedback').innerText(),/Ditt värde stämmer/);
     await guide.getByRole('button',{name:'Ny uppgift',exact:true}).click();
     assert.equal(await guide.getByLabel('Svarets enhet').count(),0);
+    await page.goto(base+'fy1/kapitel-2/si-systemet/');
    }
    if(name==='densitet'){
     await page.locator('#jump').selectOption('5');
