@@ -747,3 +747,5 @@ Webbläsarproven 53011888977 och 53011888974 upptäckte att Jaflas öppningsknap
 ### J18-LUNA-04 · 2026-12-31 · P2 · Åtgärdad
 
 Pilotproven i Chromium och WebKit i körning 53014004596 valde första triangelns SVG, som hör till kvadratbilden, när den liksidiga reservfiguren skulle mätas. Provet avgränsas nu till bilden ”Den halva liksidiga triangeln”. Ett lokalt geometriprov ger sidlängderna 290, 289,9997 och 289,9997. Ny körning i båda webbläsarna krävs.
+
+Omprovet [53016567041](https://github.com/jacobflinder/Lektioner/actions/runs/53016567041) passerade i Chromium och WebKit. Rättelsen av testets urval är verifierad.

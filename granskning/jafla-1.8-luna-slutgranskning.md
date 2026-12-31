@@ -122,3 +122,13 @@ Status avser alla tre piloter var för sig. EJ KONTROLLERAD betyder att ett delp
 ## Senaste rättelse av pilotprovet
 
 Pilotkörning 53014004596 nådde Ma3c men testet mätte kvadratbildens triangel i stället för den liksidiga triangeln. Testet avgränsas nu till rätt bild. Det lokala geometriprovet passerar. Omkörning i Chromium och WebKit krävs före publicering.
+
+## Omprov och sista inspektion
+
+På kodrevision `ab097628582071b5f0ce5967cf9bd185fde22f5d` passerade [pilotproven](https://github.com/jacobflinder/Lektioner/actions/runs/53016567041), [frågeguiden](https://github.com/jacobflinder/Lektioner/actions/runs/53016567073) och [publiceringssynken](https://github.com/jacobflinder/Lektioner/actions/runs/53016566961). Pilotproven omfattar båda webbläsarna och fyra bredder. Den liksidiga triangeln kontrollerades i både reservbild och konstruktion. Det beständiga minnet och återblickarna provades i separata webbläsarprov.
+
+Samtliga 856 aktuella JPEG-bilder jämfördes med de tidigare inspekterade kontaktkartornas originalbilder. Alla 856 var byteidentiska. De ändrade reservkoordinaterna kontrollerades dessutom numeriskt och figuren inspekterades i mobil- och projektorvy. Ingen fullstorleksinspektion av alla bilder har gjorts.
+
+En genomläsning av alla 33 bilders synliga uppgifter, lösningar och återkoppling gav inga ytterligare påvisade räknefel. De 85 matematikproven och 468 generatorfallen passerade. Detta verifierar inte innehållet i de externa bokuppgifterna eller varje möjlig återkopplingsväg. SI- och densitetslektionernas HTML och innehålls-JavaScript samt Ma3c:s vidareutvecklingsskript är byteidentiska med PR-basen `9eb1cb44d18d967437f01461885761dd9732914e`. Ma3c:s HTML har endast den redovisade figurändringen. Jaflastödet har ändrats separat.
+
+K10 förblir blockerad. K03, K04, K20 och K22 har delbelägg enligt matrisen och saknar fullständig verifiering av samtliga krav. Ingen publicering har genomförts.
