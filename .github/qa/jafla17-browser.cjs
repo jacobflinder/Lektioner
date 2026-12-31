@@ -8,6 +8,13 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
    await page.goto(base+'fy1/kapitel-2/'+name+'/');
    await page.locator('#jump').selectOption(name==='si-systemet'?'3':'3');
    assert.equal(await page.locator('#stage math mfrac').evaluateAll(nodes=>nodes.filter(n=>[...n.querySelectorAll('mi')].length>0&&[...n.querySelectorAll('mi')].every(m=>m.getAttribute('mathvariant')==='normal')&&[...n.querySelectorAll('mn')].every(m=>m.closest('msup'))&&!n.querySelector('mo')).length),0);
+   if(name==='densitet'){
+    await page.locator('#jump').selectOption('6');await page.locator('#step').click();
+    const label=page.locator('#stage svg text').filter({hasText:'startavgift'});
+    assert(await label.isVisible());
+    const geometry=await label.evaluate(e=>({top:e.getBBox().y,baseline:Number(e.getAttribute('y'))}));
+    assert(geometry.top>90 && geometry.baseline<118,'Startavgift ska ligga under grafen och över x-axeln');
+   }
    await page.locator('#jump').selectOption(name==='si-systemet'?'7':'3');
    await page.locator('#jf-start-guide').click();const host=page.locator('#fy1-kursstart-jafla');
    await host.getByRole('button',{name:'Öva själv'}).click();
