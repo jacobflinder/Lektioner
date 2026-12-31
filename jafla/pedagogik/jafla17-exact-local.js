@@ -23,7 +23,7 @@
  };
  const figures=[
   ['Börja med kvadratens två lika långa sidor.','Dra diagonalen. Den delar kvadraten i två rätvinkliga trianglar.','Den räta vinkeln är 90°. De andra två vinklarna är lika och summerar till 90°, alltså är de 45° vardera.'],
-  ['Leta efter den räta vinkeln. De två sidor som möts där är kateterna.','Båda kateterna har längden 1. Sidan mitt emot den räta vinkeln är hypotenusan.','Pythagoras ger d² = 1² + 1² = 2. Ta den positiva roten eftersom d är en längd.','@sqrt(2)'],
+  ['Börja med kvadratens två lika långa sidor. De är 1.','Diagonalen delar kvadraten i två rätvinkliga trianglar. Sidan mitt emot den räta vinkeln är hypotenusan d.','De två kateterna är lika långa, så de spetsiga vinklarna är 45°. Pythagoras ger d² = 1² + 1² = 2. Ta den positiva roten.','@sqrt(2)'],
   ['Välj vinkeln 45°. Sidan mitt emot vinkeln är motstående katet.','Den andra kateten möter vinkeln och är närliggande. Hypotenusan ligger mitt emot den räta vinkeln.','Båda kateterna är 1 och hypotenusan är √2. Därför blir sinus och cosinus lika.','@sqrt(2)/2'],
   ['Leta efter den liksidiga triangelns tre sidor. Alla är 2.','Höjden delar basen i två delar med längden 1. Deltrianglarna är rätvinkliga.','I den ena deltriangeln är 2 hypotenusan och h en katet. Pythagoras ger h² = 2² − 1² = 3.','@sqrt(3)'],
   ['Välj vinkeln 30° och följ sidan mitt emot den. Den är 1.','Den närliggande kateten är √3 och hypotenusan är 2. Sinus är 1/2 och cosinus är √3/2.','Vid 60° byter kateterna roller. Hypotenusan är fortfarande 2.'],
