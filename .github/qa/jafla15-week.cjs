@@ -506,7 +506,7 @@ async function verifySharedFocus(page,frame,kind,width){
     await preview.locator('[aria-label="Vinkel 2"] math').waitFor();
    }else if(q.unit){
     await input.fill(q.expected+q.unit);
-    await preview.locator('math mi[mathvariant="normal"]').waitFor();
+    await preview.locator('math mi[mathvariant="normal"]').first().waitFor();
    }else await input.fill(q.expected);
    await frame.getByRole('button',{name:'Kontrollera',exact:true}).click();
    assert.ok([3,4,6].includes(await pose()),'Positiv gest vid rätt svar');
@@ -635,7 +635,7 @@ async function verifySharedFocus(page,frame,kind,width){
    throw error;
   }
   await verifyDialogue(nf,input,E.diagnose(q,'newton',i,0,1));
-  await input.fill(q.expected+' '+q.unit);await nf.locator('.j15-preview math mi[mathvariant="normal"]').waitFor();await nf.getByRole('button',{name:'Kontrollera',exact:true}).click();
+  await input.fill(q.expected+' '+q.unit);await nf.locator('.j15-preview math mi[mathvariant="normal"]').first().waitFor();await nf.getByRole('button',{name:'Kontrollera',exact:true}).click();
   assert.match(await feedback.textContent(),/^Rätt!/);
   for(let j=0;j<q.steps.length;j++){
    const before=await nf.locator('#math .solution-step').evaluateAll(a=>a.map(e=>e.innerHTML));
