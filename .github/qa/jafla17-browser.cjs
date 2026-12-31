@@ -2,7 +2,9 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
 (async()=>{
  const engine=process.env.BROWSER==='webkit'?webkit:chromium,browser=await engine.launch();
  try{for(const width of [390,768,1280,1920]){
-  const page=await browser.newPage({viewport:{width,height:800},reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const page=await browser.newPage({viewport:{width,height:800},reducedMotion:'reduce'}),errors=[],external=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('request',r=>{const url=r.url();if(!url.startsWith('http://127.0.0.1:8123/')&&!/^(data:|blob:|about:)/.test(url))external.push(url)});
   const base='http://127.0.0.1:8123/';
   for(const name of ['si-systemet','densitet']){
    await page.goto(base+'fy1/kapitel-2/'+name+'/');
@@ -110,7 +112,7 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
     await frame.locator('#j17-local').getByRole('button',{name:'Tillbaka till Jafla'}).click();
    }
   }
-  assert.deepEqual(errors,[]);await page.close();
+  assert.deepEqual(errors,[]);assert.deepEqual(external,[],'Piloten får inte skicka elevsvar eller ladda externa resurser');await page.close();
  }}finally{await browser.close()}
  console.log('PASS J17 browser pilots');
 })().catch(e=>{console.error(e);process.exit(1)});
