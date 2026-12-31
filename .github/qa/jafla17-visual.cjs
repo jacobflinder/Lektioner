@@ -49,7 +49,7 @@ const settle=p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestA
      }else{
       const reveals=slide.locator('[data-reveal]:visible');
       for(let k=0;k<await reveals.count();k++){
-       const button=reveals.nth(k);await button.click();await capture(prefix+'-reveal'+k,'.slide.active');
+       const button=reveals.nth(k);if(!await button.isEnabled()){const decision=slide.locator('[data-exact-attempt=correct]:visible');if(await decision.count()){await decision.click();await capture(prefix+'-decision','.slide.active')}else continue}if(!await button.isEnabled())continue;await button.click();await capture(prefix+'-reveal'+k,'.slide.active');
       }
      }
      const summaries=slide.locator('details > summary:visible');
