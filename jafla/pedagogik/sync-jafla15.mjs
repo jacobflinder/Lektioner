@@ -3,6 +3,7 @@
  * --check reports stale copies without writing. 
  */
 import fs from 'node:fs';
+import {pilotRuntime,pilotUI,pilotPoint,generateFy} from './jafla17-build.mjs';
 const runtime=fs.readFileSync('jafla/pedagogik/jafla15-runtime.js','utf8');
 const ui=fs.readFileSync('jafla/pedagogik/jafla15-ui-template.js','utf8');
 const focusSource=fs.readFileSync('gemensamt/fokuslage.js','utf8');
@@ -71,7 +72,8 @@ for(const [path,kind] of panels){
  const html=fs.readFileSync(path,'utf8');
  const start=html.indexOf('/* Jafla 1.5:'),end=html.indexOf('function context(',start);
  if(start<0||end<=start)throw Error('Missing Jafla runtime anchors: '+path);
- const out=syncLocal(syncFocus(html.slice(0,start)+runtime+'\n'+ui.replace('__J15_LESSON_KIND__',JSON.stringify(kind))+html.slice(end)),kind);
+ let out=syncLocal(syncFocus(html.slice(0,start)+(kind==='exact'?pilotRuntime(runtime):runtime)+'\n'+(kind==='exact'?pilotUI(ui):ui).replace('__J15_LESSON_KIND__',JSON.stringify(kind))+html.slice(end)),kind);
+ if(kind==='exact')out=pilotPoint(out);
  if(process.argv.includes('--check')){if(comparableFocusWhitespace(out)!==comparableFocusWhitespace(html))throw Error('Outdated Jafla inline copy: '+path)}
  else if(out!==html)fs.writeFileSync(path,out);
 }
@@ -84,4 +86,5 @@ if(start<0||end<=start)throw Error('Missing Newton integration');
 const out=syncLocal(syncFocus(newtonHTML.slice(0,start)+runtime+'\n'+newtonModule+'\n'+newtonUI+'\n'+(focusStart>=0?'\n':'')+newtonHTML.slice(end)),'newton');
 if(process.argv.includes('--check')){if(comparableFocusWhitespace(out)!==comparableFocusWhitespace(newtonHTML))throw Error('Outdated Newton inline copy')}
 else if(out!==newtonHTML)fs.writeFileSync(newtonPath,out);
+generateFy(runtime,process.argv.includes('--check'));
 console.log('PASS seven inline runtime/UI and shared focus copies');

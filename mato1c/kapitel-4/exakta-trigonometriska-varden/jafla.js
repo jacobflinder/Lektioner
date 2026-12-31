@@ -172,6 +172,25 @@ window.addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow|
  if(e.data?.type==='jafla:reaction'&&open&&['success','retry'].includes(e.data.kind)&&Number.isInteger(e.data.motion)&&e.data.motion>=0&&e.data.motion<3){face.src=poses[e.data.kind==='retry'?1:[3,4,6][e.data.motion]];launcher.dataset.reaction=String(e.data.motion);clearTimeout(launcher.reactionTimer);launcher.reactionTimer=setTimeout(()=>{if(open)face.src=poses[1];delete launcher.dataset.reaction},1500)}
  if(e.data?.type==='jafla:height'&&Number.isInteger(e.data.height)&&e.data.height>=120&&e.data.height<=24000){frame.style.height=e.data.height+'px';}
 });
+// Local help has its own intent; the parent sends only a validated index.
+let localIntent=null;
+function dispatchLocal(){
+ if(localIntent&&open&&ready&&localIntent.index===index){frame.contentWindow.postMessage(localIntent,'*');localIntent=null}
+}
+window.addEventListener('message',e=>{if(e.source===frame?.contentWindow&&e.origin==='null'&&e.data?.type==='jafla:ready')dispatchLocal()});
+for(const [i,slide] of slides.entries()){
+ if(i>=10)continue;
+ function addLocal(target,kind,number,name){
+  if(!target||(kind==='figure'&&target.closest('.answer,.solution,[hidden]')))return;
+  const btn=document.createElement('button');btn.type='button';btn.className='btn j17-local-link';btn.textContent=name;btn.setAttribute('data-focus-no-toggle','');btn.addEventListener('click',()=>{
+   if(index!==i)return;
+   localIntent={type:'jafla17:local',index:i,kind,number};
+   if(!open)show();dispatchLocal();drawer.scrollIntoView({block:'start',behavior:'instant'});
+  });if(kind==='figure')target.append(btn);else target.after(btn)
+ }
+ [...slide.querySelectorAll('.question')].forEach((q,n)=>addLocal(q,'question',n,'Hjälp mig här'));
+ const fig=slide.querySelector('figure');if(fig)addLocal(fig,'figure',0,'Förklara figuren');
+}
 launcher.addEventListener('click',show);close.addEventListener('click',()=>shut());
 drawer.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();shut()}});
 new MutationObserver(sync).observe(stage,{subtree:true,attributes:true,attributeFilter:['class']});

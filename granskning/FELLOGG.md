@@ -8,6 +8,12 @@
 
 ## Öppna fynd
 
+### J17-FY1-01 – Tal med tusentalsmellanrum och rotuttryck
+2026-12-31 · P2 · Öppen (verifierat). Fy1 kapitel 2, SI-systemet bild 8 och gemensam inmatning i Densitet. Webbstöd fy1/kapitel-2/kursstart-jafla.js, 44978e985f9915a75f4976ff41e1b9a5b7807d62, readCalculation. 1 000 och √(4) ger NaN. Eleven kan inte återanvända visat tusentalsskrivsätt. Inför delad tolkning och prov enligt J17-04. Rotstöd är ett utökat krav.
+
+### J17-FY1-02 – Ny uppgift upprepar samma omvandling
+2026-12-31 · P2 · Öppen (verifierat). Fy1 kapitel 2, Densitet bild 5, webbstöd fy1/kapitel-2/kursstart-jafla.js, 44978e985f9915a75f4976ff41e1b9a5b7807d62, practiceSpec(4, round). Fyra på varandra följande anrop ger samma fråga om 2,7 g/cm³. Ny självständig kontroll uteblir. Variera mätetalen och kontrollera facit och enhet enligt J17-06.
+
 ### FY1-KURSSTART-001 – Svårtolkad volymmodell och densitetsgraf
 - Upptäckt 2026-12-30 i Astras granskning av SI-systemet bild 8 och Densitet bild 8. Prioritet P2. Källfiler: kapitel-2/si-systemet/si-systemet.js och kapitel-2/densitet/densitet.js. Se PR #645.
 - Belägg: rutnätet visar kubens utsida men inte lager inuti; grafens enpunktsmodell gjorde ändringskvoten svår att följa. Sol lade till expanderbar lagermodell, referenspunkt, lutningstriangel och jämförelselinje.
@@ -688,3 +694,41 @@ I 217c4c5 var hjälpvalen samtidiga, förklaringarna korta och pekfiguren olik a
 - SI: hel fråga om ms och m/s gav en allmän begreppsträff. Ny stegvis jämförelse med särskild figur. Tvetydigt m ger två val.
 - SI: sista nollan får jämförelse med ledande och mellanliggande nollor. Densitet: frågan om tyngst material får exempel med olika volymer. Branthet visas med två linjer i samma skala.
 - Syntaxkontroll godkänd. Webbläsarprov för de nya fallen och publiceringskontroll följer på aktuell revision. Se fy1-luna-jafla-650.md.
+
+### J17-SOL-01–07 · 2026-12-31 · PR 652 · Sol
+- 01 P2, Ma3c bild 8, 51e959d: andra lokala frågan saknade egen ingång när föregående exempel öppnats. Rättat; båda motorerna passerade det särskilda provet 52928458859 på 6827c40.
+- 02 P2, äldre J15-regression, 6827c40: det kumulativa innehållsprovet räknade den avsiktligt flyttade avatarens DOM-element som lektionsinnehåll. Jämför fortsatt hela övriga DOM-innehållet och kräv separat rätt pekmål. Omprov på ny revision krävs.
+- 03 P2, Fy1 på 6827c40, faktiska artefakter j17-chromium/j17-webkit: enheten stod på egen rad i förhandsvisningen, dubbla knappar för ny uppgift efter rätt svar, små fält. Enheten ingår nu i samma MathML, avslutad räkneuppgift har en ny-uppgift-knapp, större inmatningsfält. Rätt svar får pekning vid nytt matematiskt led.
+- 04 P2, Ma3c på 6827c40: tidigare uppmuntran och många generella val följde med vid lokalt steg. Rensa gammal uppmuntran, dölj generella val i den lokala vägen och återställ dem efteråt. Ny fråga (bild 9, isolering av a) får egen hjälp inklusive matematiska mellanled.
+- 05 P2, SI och Densitet: korrekt numeriskt värde utan tillräcklig precision behöver särskild kontroll. Lägg till avrundningsvariant med sista nollan och exakt tre värdesiffror. 468 oberoende numeriska provfall i .github/qa/jafla17-unit.cjs passerar.
+- 06 P2, Fy1 på 049e9a5, körning 52961042924: elev som lämnade en pågående övning för en förklaring såg inte återgångsknappen. Inför explicit ”Tillbaka till min uppgift” med oförändrat värde/enhet och markering att hjälp har använts. Nytt webbläsarprov för återgång.
+- 07 P2, Ma3c bild 9, lokal operation/ekvation: de två frågorna kräver olika stöd. Separat första ledtråd, symboliskt bråk och multiplikation av båda led; steg visa/rulla tillbaka kontrolleras. Avgränsning: ingen generell fri CAS.
+- Status för 02–07: rättelser i Sols gren; omprov och visuell kontroll på slutrevisionen krävs, se J17-protokollet. Ingen publicering.
+- 08 P2, Ma3c bild 2, funktions-SHA cae0de4: den lokala figurhjälpen visar den aktuella kvadraten före diagonalen, men texten beskriver diagonal/kateter som om de redan visats. Handen står vid text, inte exakt figurdetalj. Behöver tillståndstrogen stegvis förklaring med riktad markering; kontrollera samtidigt fast navigering vid scroll. Båda motorerna har grön riktad funktionell matris 52961911997, vilket inte ersätter visuell/didaktisk rättelse. Öppen vid överlämning, STOPP för färdigstatus.
+
+### J17-LUNA-09 · 2026-12-31 · P2 · PR 652
+Densitet bild 7: ordet startavgift låg över taxins linje i bildartefakten från fa7114886a37bf454b2e17d73c79675bcba1325d. Flyttat etiketten under linjen och ovanför x-axeln. Korrigerad SVG renderad och inspekterad separat. Nytt webbläsarprov kontrollerar etikettens läge. Lokal matematik- och synkkontroll PASS. Omprov på kodrevisionen följs i PR #652, körning 52978571230. Ingen elevpublicering.
+
+### J17-LUNA-10 · 2026-12-31 · P2 · PR 652
+WebKit 390, Densitet bild 5 i klassrum och repetition: långa enhetskedjor gav dokumentbredd 410 px. Bildartefakt 18334994185 i körning 52978220945 visar klippningen. Delade kedjorna i fullständiga likheter med bevarade enheter och lade till ett webbläsarprov av sidbredden efter öppning. Ny webbläsarkörning krävs på korrigerad kod.
+
+### J17-LUNA-11 · 2026-12-31 · P2 · PR 652
+SI och Densitet: ordinarie lektionsstöd använde matematiska bråk även för rena enhetskvoter. Ändrat dessa till upprätta enheter med snedstreck i MathML. Storhetskvoter och räknebråk behålls. Lokalt prov av genererade lektionsdata, även dolda steg och sammanfattningar, passerar med .github/qa/jafla17-units.cjs. Ny webbläsarkontroll av den ändrade visningen krävs.
+
+### J17-LUNA-12 · 2026-12-31 · P2 · PR 652
+Efter ändrad enhetsnotation var tio källbundna kort och två lektionsposter inaktuella. Granskade kortens innehåll mot ändrad kod och jämförde genererad matematik före/efter med enhetskvoter normaliserade. De 103 respektive 105 uttrycken är matematiskt oförändrade. Uppdaterade källblobbar och lektionsfingeravtryck med granskningsnotis. Katalog-, sök-, publicerings- och synkprov PASS lokalt, även publiceringskontroll mot Astras bas. Inga nya AI-godkännanden.
+
+### J17-LUNA-13 · 2026-12-31 · P2 · PR 652
+I WebKit 390 gick peklinjen genom sidetiketten i Ma3c:s figurhjälp. Flyttade etiketterna i kvadrat- och triangelkonstruktionen och lade till ett webbläsarprov för varje steg. Syntax-, katalog- och synkprov passerar lokalt. Webbläsaromprov på den nya kodrevisionen återstår.
+
+### J17-LUNA-14 · 2026-12-31 · P2 · PR 652
+WebKit 390, SI bild 11: slutkontrollens långa MathML-likheter klipptes i bildytan. Likheterna har delats i fullständiga led utan ändrade mätvärden. Bildprovet kontrollerar nu även matematikens gränser mot bildytan. Sex källkort och berörda revisionsbindningar omgranskades och synkades. Lokala struktur-, katalog-, matematik- och synkprov passerar. Omprov i webbläsare återstår.
+
+### J17-LUNA-15 · 2026-12-31 · P2 · PR 652
+Densitet bild 6: figurhjälpen består av MathML utan SVG. Jafla pekade på bildtexten i stället för det nya matematiska ledet. Markerar nu det senaste synliga uttrycket och använder samma pekanimation. Riktat webbläsarprov tillagt. Omprov på den nya kodrevisionen återstår.
+
+### J17-LUNA-16 · 2026-12-31 · P3 · PR 652
+Riktat webbläsarprov: samma bild valdes i två lägen utan återställning. När steget redan var öppet doldes nästa steg-knappen och testet fick timeout. Provet återställer nu bilden före varje öppning. Omprov krävs.
+
+### J17-LUNA-17 · 2026-12-31 · P2 · PR 652
+WebKit 390, Densitet bild 2: den sammanhängande omvandlingen från meter per minut till meter per timme överskred bildytan i tre tillstånd i körning 52983438184. Delade likheten i två fullständiga likheter med samma faktorer och enheter. Fyra källkort och lektionsbindningen omgranskade och uppdaterade. Lokala matematik- och publiceringsprov passerar. Omprov i WebKit återstår.

@@ -1,0 +1,35 @@
+// The pilots share the audited J15 parser and diagnosis; generate a pilot-only
+// variant so the other five embedded panels remain byte-for-byte unchanged.
+import fs from 'node:fs';
+const replace=(s,a,b)=>{if(s.split(a).length!==2)throw Error('Missing/ambiguous J17 anchor: '+a.slice(0,60));return s.replace(a,b)};
+export function pilotRuntime(runtime){
+ let out=replace(runtime,"let s=String(raw).trim().replace(/[−–]/g", "let s=String(raw).trim().replace(/(?<![\\d.,])\\d{1,3}(?:[ \\u00a0\\u202f]\\d{3})+(?!\\d|[ \\u00a0\\u202f]+\\d)/g, v=>v.replace(/[ \\u00a0\\u202f]/g,'' )).replace(/[−–]/g");
+ out=replace(out,"if(!/^[0-6]$/.test(t||''))throw Error('range');","if(!/^\\d{1,2}$/.test(t||'')||Number(t)>20)throw Error('range');");
+ out=replace(out,"if(possible.size===1)return", "if(/^Bestäm (?:sin|cos) 45°/.test(q.prompt)&&same(a,parse('1/2')))return {status:'wrong',known:true,text:'Kan du ha läst av 30° eller 60°? Jämför vinkeln med den halva kvadratens 45°. Vilken katet och hypotenusa hör till vinkeln?'};\n if(possible.size===1)return");
+ return out+'\n'+fs.readFileSync('jafla/pedagogik/jafla17-shared.js','utf8');
+}
+export function pilotUI(ui){
+ const start=ui.indexOf('  function insert('),end=ui.indexOf("  input.addEventListener('input',refresh);",start);
+ if(start<0||end<0)throw Error('J17 keyboard anchor');
+ return ui.slice(0,start)+'  Jafla17Keyboard(input,tools,refresh,q.pairAngles);\n'+ui.slice(end);
+}
+export function pilotPoint(html){
+ const fy=fs.readFileSync('fy1/kapitel-2/kursstart-jafla.js','utf8');
+ const css=fy.match(/\.jf-gesture\{display:inline-block[^\n]+/)[0].replace(/^\.jf-gesture/,'.j17-point');
+ const style='/* J17 pointer begin */\n'+css+'\n.j17-point{float:left;margin:0 10px 6px 0}.j17-point{animation:j17-point-once 900ms steps(5,end) 1 forwards}@keyframes j17-point-once{from{background-position:0% center}to{background-position:100% center}}@media(prefers-reduced-motion:reduce){.j17-point{animation:none;background-position:100% center}}\n/* J17 pointer end */';
+ const script='/* J17 pointer JS begin */\n'+fs.readFileSync('jafla/pedagogik/jafla17-point.js','utf8')+'\n'+fs.readFileSync('jafla/pedagogik/jafla17-exact-local.js','utf8')+'\n/* J17 pointer JS end */';
+ function block(h,a,b,v,close){const i=h.indexOf(a);if(i>=0)return h.slice(0,i)+v+h.slice(h.indexOf(b,i)+b.length);const j=h.lastIndexOf(close);return h.slice(0,j)+v+'\n'+h.slice(j)}
+ return block(block(html,'/* J17 pointer begin */','/* J17 pointer end */',style,'</style>'),'/* J17 pointer JS begin */','/* J17 pointer JS end */',script,'</script>');
+}
+export function generateFy(runtime,check){
+ const path='jafla/pedagogik/jafla17-runtime.generated.js',out=pilotRuntime(runtime);
+ if(check){if(fs.readFileSync(path,'utf8')!==out)throw Error('Outdated J17 runtime')}
+ else fs.writeFileSync(path,out);
+ const fy='fy1/kapitel-2/kursstart-jafla.js',before=fs.readFileSync(fy,'utf8');
+ const start='/* J17 generated runtime begin */',end='/* J17 generated runtime end */';
+ const block=start+'\n'+out+'\n'+fs.readFileSync('fy1/kapitel-2/jafla17-fy-tasks.js','utf8')+'\n'+end+'\n';
+ const previous=before.startsWith(start)?before.slice(before.indexOf(end)+end.length+1):before;
+ const result=block+previous;
+ if(check){if(result!==before)throw Error('Outdated J17 Fy1 inline runtime')}
+ else fs.writeFileSync(fy,result);
+}

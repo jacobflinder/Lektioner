@@ -15,7 +15,7 @@
   const product = (...terms) => terms.join(op('·'));
   const space = '<mspace width=".24em"></mspace>';
   const measure = (value, units) => number(value) + space + units;
-  const speedUnit = frac(unit('m'), unit('s'));
+  const speedUnit = unit('m') + op('/') + unit('s');
   const metres = value => measure(value, unit('m'));
 
   const units = [
@@ -75,7 +75,7 @@
     {
       text: 'Skilja mellan storhet, mätetal och enhet och förklara hur en härledd enhet bildas.',
       exercises: '206 tränar SI-enheter. 204–205 använder härledda enheter för area och volym.',
-      check: 'Peka ut storhet, mätetal och enhet i <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ℓ</mi><mo>=</mo><mn>3</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math>. Vilka grundenheter bildar <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math>?'
+      check: 'Peka ut storhet, mätetal och enhet i <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ℓ</mi><mo>=</mo><mn>3</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math>. Vilka grundenheter bildar <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi mathvariant="normal">m</mi></mrow><mo>/</mo><mrow><mi mathvariant="normal">s</mi></mrow></mrow></mrow></math>?'
     },
     {
       text: 'Skriva mätvärden med grundpotensform eller prefix och ange antalet värdesiffror.',
@@ -85,7 +85,7 @@
     {
       text: 'Omvandla till passande enheter och beräkna en sträcka med hastighet och tid.',
       exercises: '201a, 202b och 202g tränar tidsomvandling. Du beräknar sträckan i frågan nedan.',
-      check: 'En vagn håller farten <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2,0</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math> i <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>250</mn><mspace width=".24em"/><mi mathvariant="normal">ms</mi></mrow></math>. Hur långt rör den sig?'
+      check: 'En vagn håller farten <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2,0</mn><mspace width=".24em"/><mrow><mrow><mi mathvariant="normal">m</mi></mrow><mo>/</mo><mrow><mi mathvariant="normal">s</mi></mrow></mrow></mrow></math> i <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>250</mn><mspace width=".24em"/><mi mathvariant="normal">ms</mi></mrow></math>. Hur långt rör den sig?'
     }
   ];
   const data = {
@@ -118,8 +118,8 @@
         title: 'Prefix visar en faktor',
         label: 'Stora och små tal',
         body: `<p>Ett prefix skrivs framför enheten och motsvarar en tiopotens. Upphöjt till noll ger faktorn ett, alltså enheten utan prefix.</p>
-          <p>Skilj mellan stora och små bokstäver. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">M</mi></mrow></math> står för mega och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">m</mi></mrow></math> framför en enhet står för milli. I <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">ms</mi></mrow></math> är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">m</mi></mrow></math> ett prefix. I <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math> är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">m</mi></mrow></math> enheten meter.</p>
-          <div class="question">Säg högt hur du läser beteckningen <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mi mathvariant="normal">Mm</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math>. Vilket tecken är prefixet?</div>`,
+          <p>Skilj mellan stora och små bokstäver. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">M</mi></mrow></math> står för mega och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">m</mi></mrow></math> framför en enhet står för milli. I <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">ms</mi></mrow></math> är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">m</mi></mrow></math> ett prefix. I <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi mathvariant="normal">m</mi></mrow><mo>/</mo><mrow><mi mathvariant="normal">s</mi></mrow></mrow></mrow></math> är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">m</mi></mrow></math> enheten meter.</p>
+          <div class="question">Säg högt hur du läser beteckningen <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi mathvariant="normal">Mm</mi></mrow><mo>/</mo><mrow><mi mathvariant="normal">s</mi></mrow></mrow></mrow></math>. Vilket tecken är prefixet?</div>`,
         side: prefixTable(prefixes.filter(([, , exponent]) => [9, 6, 3, 0, -3, -6, -9].includes(exponent))) +
           `<details class="reference"><summary>Fler prefix</summary>${prefixTable(prefixes.filter(([, , exponent]) => ![9, 6, 3, 0, -3, -6, -9].includes(exponent)))}</details>`,
         steps: ['<p>Megameter per sekund. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">M</mi></mrow></math> är prefixet mega och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">m</mi></mrow></math> är enheten meter.</p>']
@@ -127,7 +127,7 @@
       {
         title: 'Hur långt hinner ljuset?',
         label: 'Räkna med SI-enheter',
-        body: `<div class="question">Hur långt hinner ljuset på <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,10</mn><mspace width=".24em"/><mi mathvariant="normal">ms</mi></mrow></math> om hastigheten är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>300</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">Mm</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math>?</div>
+        body: `<div class="question">Hur långt hinner ljuset på <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,10</mn><mspace width=".24em"/><mi mathvariant="normal">ms</mi></mrow></math> om hastigheten är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>300</mn><mspace width=".24em"/><mrow><mrow><mi mathvariant="normal">Mm</mi></mrow><mo>/</mo><mrow><mi mathvariant="normal">s</mi></mrow></mrow></mrow></math>?</div>
           <p>Räkna på papper. Peka först ut sökt avstånd i figuren. Byt ut milli och mega mot tiopotenser, skriv sambandet för sträckan och jämför sedan mellanleden i par.</p>
           ${eq(variable('s'), product(variable('v'), variable('t')))}`,
         side: `<figure class="panel light-route">
@@ -136,7 +136,7 @@
         steps: [
           `<div class="calculation">
             ${eq(variable('t'), measure('0,10', unit('ms')), product(number('0,10'), ten(-3)) + space + unit('s'))}
-            ${eq(variable('v'), measure(300, frac(unit('Mm'), unit('s'))), product(number(300), ten(6)) + space + speedUnit)}
+            ${eq(variable('v'), measure(300, unit('Mm') + op('/') + unit('s')), product(number(300), ten(6)) + space + speedUnit)}
           </div>`,
           `<div class="calculation">
             ${eq(variable('s'), product(variable('v'), variable('t')))}
@@ -244,12 +244,15 @@
             </li>`).join('')}
           </ol>`,
         steps: [
-          '<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ℓ</mi></mrow></math> betecknar längden, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn></mrow></math> är mätetalet och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">m</mi></mrow></math> är enheten meter. Meter och sekund bildar <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math>.</p>',
+          '<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ℓ</mi></mrow></math> betecknar längden, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn></mrow></math> är mätetalet och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">m</mi></mrow></math> är enheten meter. Meter och sekund bildar <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mrow><mi mathvariant="normal">m</mi></mrow><mo>/</mo><mrow><mi mathvariant="normal">s</mi></mrow></mrow></mrow></math>.</p>',
           `<p>Tre värdesiffror. Behåll den avslutande nollan i båda skrivsätten.</p>
-          ${eq(measure('0,00520', unit('g')), product(number('5,20'), ten(-3)) + space + unit('g'), measure('5,20', unit('mg')))}`,
+          ${eq(measure('0,00520', unit('g')), product(number('5,20'), ten(-3)) + space + unit('g'))}
+          ${eq(product(number('5,20'), ten(-3)) + space + unit('g'), measure('5,20', unit('mg')))}`,
           `<div class="calculation">
-            ${eq(variable('t'), measure(250, unit('ms')), product(number(250), ten(-3)) + space + unit('s'), measure('0,250', unit('s')))}
-            ${eq(variable('s'), product(variable('v'), variable('t')), product(measure('2,0', speedUnit), measure('0,250', unit('s'))), metres('0,50'))}
+            ${eq(variable('t'), measure(250, unit('ms')), product(number(250), ten(-3)) + space + unit('s'))}
+            ${eq(variable('t'), measure('0,250', unit('s')))}
+            ${eq(variable('s'), product(variable('v'), variable('t')))}
+            ${eq(variable('s'), product(measure('2,0', speedUnit), measure('0,250', unit('s'))), metres('0,50'))}
           </div><p>Vagnen rör sig <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,50</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math>.</p>`
         ]
       }

@@ -180,8 +180,9 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     await page.locator('#jump').selectOption('6');await open();await host.getByRole('button',{name:'Öva själv'}).click();
     for(let n=0;n<3;n++){
      const question=await host.locator('.jf-math-preview').evaluate(el=>[...el.parentElement.querySelectorAll('p math')].map(x=>x.getAttribute('aria-label')).find(x=>x&&x.endsWith(' g')));
-     const values={'0,0052 g':'5,2','0,0034 g':'3,4','0,0071 g':'7,1'};
-     assert(values[question],question);await host.getByRole('textbox',{name:'Beräkning'}).fill(values[question]);
+     assert.match(question,/^\d+(?:,\d+)? g$/);
+     const expected=1000*Number(question.replace(' g','').replace(',','.'));
+     assert(Number.isFinite(expected)&&expected>0,question);await host.getByRole('textbox',{name:'Beräkning'}).fill(String(Number(expected.toPrecision(10))).replace('.',','));
      await host.getByLabel('Svarets enhet').selectOption('mg');await host.getByRole('button',{name:'Kontrollera mitt svar'}).click();
      assert.match(await host.locator('.jf-math-feedback').innerText(),/värde och din enhet stämmer/);
      await host.getByRole('button',{name:'Ny uppgift'}).last().click()
