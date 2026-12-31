@@ -48,6 +48,7 @@ Startvyer och öppnade steg jämfördes i de insamlade skärmbilderna. Tabellen 
 
 ## Test och faktisk bildinspektion
 
+- De 103 respektive 105 genererade MathML-uttrycken i SI och Densitet är välformade och matematiskt oförändrade efter normalisering av enhetsnotationen. Tio källbundna kort och två granskningsposter uppdaterades efter kontroll, utan ny AI-attest. Katalog-, sök- och publiceringsprov passerar lokalt även mot Astras bas. Se J17-LUNA-12.
 - Lokalt passerar även `node .github/qa/jafla17-units.cjs` för båda lektionernas genererade innehåll. Därutöver passerar parser- och räkneproven, sju genererade kopior och 205 versionsbindningar över 1 415 poster.
 - [Riktad pilotmatris](https://github.com/jacobflinder/Lektioner/actions/runs/52978220945) på fa7114886a37bf454b2e17d73c79675bcba1325d: Chromium och WebKit PASS. Den prövar fyra bredder, elevsvar, återgång, ekvationsfel, figurens nästa/föregående steg och lokala frågor. Den nya grafetiketten ingick inte i den revisionen.
 - Samma körnings bildartefakter innehåller 107 tillstånd per avslutad kombination, med start, steg, detalj och vissa avslöjanden. Chromium 390/768/1280/1920 och WebKit 390/768/1280 var klara vid granskningen. Bilder i klassrum och repetition samt Ma3c:s lektion har inspekterats i urval. Särskilt granskades konstruktionssteg, kuber, enheter och taxigraf. WebKit 390 visade ett överflöde på Densitet bild 5 som rättats efter insamlingen. Inspektionen täcker inte varje bild och representativt tillstånd i alla åtta kombinationer.

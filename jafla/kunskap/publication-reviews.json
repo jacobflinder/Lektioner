@@ -1538,7 +1538,7 @@
     },
     "fy1/kapitel-2/si-systemet/index.html": {
       "kind": "content",
-      "sourceDigest": "88ed5d8bcf8e8f1c1be2e156602260497f3ff270fd183ec563c0da2d7e55d868",
+      "sourceDigest": "c6f9d18733f0432e91eb7ccd5150d614afae6d366a8ffe84b67ba8d795911bac",
       "cardIds": [
         "fy1-si-base",
         "fy1-si-book",
@@ -1548,7 +1548,7 @@
         "fy1-si-prefix",
         "vt27-fy1-kapitel-2-si-systemet-start"
       ],
-      "note": "30 dec 2026: Sol har gått igenom bevarat innehåll och källkort, lagermodell/graf samt författat lokala begrepp och övningar. Tidigare dokumenterad originalkontroll gäller enligt Jacob. Browserprov och oberoende K01–K26-attest hanteras separat. Andra pilotgranskningen: enbart Jaflas frivilliga stöd; kontroll av 48 respektive 21 begrepp, inga ändringar i ordinarie lösningar eller skyddade uppföljningar. Senare lärarbeslut: modellen styrs gemensamt på projektorn under genomgång. Enskilt tänkande på papper och parsamtal bevaras; individuell modellprövning efteråt. Jafla är synlig även i klassrumsläge. Stoff, metod, uppgifter och ordning bevaras; ämnesrättat lokalt stöd och ändrade instruktioner kräver ny QA. Hjälp till literfrågan har egen stegvis beräkning, skild från materialfiguren.\nJ17 pilot 2026-12-31: endast frivilligt stöd och dess inmatning, återkoppling och lokala ingångar utvecklade. Ordinarie innehåll bevaras. Oberoende slutkontroll återstår.",
+      "note": "30 dec 2026: Sol har gått igenom bevarat innehåll och källkort, lagermodell/graf samt författat lokala begrepp och övningar. Tidigare dokumenterad originalkontroll gäller enligt Jacob. Browserprov och oberoende K01–K26-attest hanteras separat. Andra pilotgranskningen: enbart Jaflas frivilliga stöd; kontroll av 48 respektive 21 begrepp, inga ändringar i ordinarie lösningar eller skyddade uppföljningar. Senare lärarbeslut: modellen styrs gemensamt på projektorn under genomgång. Enskilt tänkande på papper och parsamtal bevaras; individuell modellprövning efteråt. Jafla är synlig även i klassrumsläge. Stoff, metod, uppgifter och ordning bevaras; ämnesrättat lokalt stöd och ändrade instruktioner kräver ny QA. Hjälp till literfrågan har egen stegvis beräkning, skild från materialfiguren.\nJ17 pilot 2026-12-31: endast frivilligt stöd och dess inmatning, återkoppling och lokala ingångar utvecklade. Ordinarie innehåll bevaras. Oberoende slutkontroll återstår. Luna 2026-12-31: omgranskat ändrade enhetsuttryck i lektionskoden. Alla genererade MathML-uttryck jämförda semantiskt före och efter normalisering av enhetsnotationen. Övriga korttexter och metoder bevarade. Ingen ny lärar- eller AI-attest.",
       "coverage": "granskning/fy1-kursstart-sol-luna.md; granskning/fy1-si-systemet-gy25.md; granskning/fy1-densitet-gy25.md. Samtliga 11 bilder per lektion; skyddade uppföljningar undantas från Jafla."
     },
     "fy1/kapitel-4/vagn-och-vikt/index.html": {
@@ -1567,7 +1567,7 @@
     },
     "fy1/kapitel-2/densitet/index.html": {
       "kind": "content",
-      "sourceDigest": "971cfb346cd9a5755169539d34224a9702aa5aab20dc2bf47cdc062b07036b69",
+      "sourceDigest": "645db24ec17ee43ae58c4344d0bfb576a710a9e14501c5515d63e1e3733a0c27",
       "cardIds": [
         "fy1-density-book",
         "fy1-density-convert",
@@ -1575,7 +1575,7 @@
         "fy1-density-slope",
         "vt27-fy1-kapitel-2-densitet-start"
       ],
-      "note": "30 dec 2026: Sol har gått igenom bevarat innehåll och källkort, lagermodell/graf samt författat lokala begrepp och övningar. Tidigare dokumenterad originalkontroll gäller enligt Jacob. Browserprov och oberoende K01–K26-attest hanteras separat. Andra pilotgranskningen: enbart Jaflas frivilliga stöd; kontroll av 48 respektive 21 begrepp, inga ändringar i ordinarie lösningar eller skyddade uppföljningar. Senare lärarbeslut: modellen styrs gemensamt på projektorn under genomgång. Enskilt tänkande på papper och parsamtal bevaras; individuell modellprövning efteråt. Jafla är synlig även i klassrumsläge. Stoff, metod, uppgifter och ordning bevaras; ämnesrättat lokalt stöd och ändrade instruktioner kräver ny QA. Hjälp till literfrågan har egen stegvis beräkning, skild från materialfiguren.\nJ17 pilot 2026-12-31: endast frivilligt stöd och dess inmatning, återkoppling och lokala ingångar utvecklade. Ordinarie innehåll bevaras. Oberoende slutkontroll återstår.",
+      "note": "30 dec 2026: Sol har gått igenom bevarat innehåll och källkort, lagermodell/graf samt författat lokala begrepp och övningar. Tidigare dokumenterad originalkontroll gäller enligt Jacob. Browserprov och oberoende K01–K26-attest hanteras separat. Andra pilotgranskningen: enbart Jaflas frivilliga stöd; kontroll av 48 respektive 21 begrepp, inga ändringar i ordinarie lösningar eller skyddade uppföljningar. Senare lärarbeslut: modellen styrs gemensamt på projektorn under genomgång. Enskilt tänkande på papper och parsamtal bevaras; individuell modellprövning efteråt. Jafla är synlig även i klassrumsläge. Stoff, metod, uppgifter och ordning bevaras; ämnesrättat lokalt stöd och ändrade instruktioner kräver ny QA. Hjälp till literfrågan har egen stegvis beräkning, skild från materialfiguren.\nJ17 pilot 2026-12-31: endast frivilligt stöd och dess inmatning, återkoppling och lokala ingångar utvecklade. Ordinarie innehåll bevaras. Oberoende slutkontroll återstår. Luna 2026-12-31: omgranskat ändrade enhetsuttryck i lektionskoden. Alla genererade MathML-uttryck jämförda semantiskt före och efter normalisering av enhetsnotationen. Övriga korttexter och metoder bevarade. Ingen ny lärar- eller AI-attest.",
       "coverage": "granskning/fy1-kursstart-sol-luna.md; granskning/fy1-si-systemet-gy25.md; granskning/fy1-densitet-gy25.md. Samtliga 11 bilder per lektion; skyddade uppföljningar undantas från Jafla."
     },
     "fy1/kapitel-3/v-t-och-a-t-grafer/index.html": {

@@ -714,3 +714,6 @@ WebKit 390, Densitet bild 5 i klassrum och repetition: långa enhetskedjor gav d
 
 ### J17-LUNA-11 · 2026-12-31 · P2 · PR 652
 SI och Densitet: ordinarie lektionsstöd använde matematiska bråk även för rena enhetskvoter. Ändrat dessa till upprätta enheter med snedstreck i MathML. Storhetskvoter och räknebråk behålls. Lokalt prov av genererade lektionsdata, även dolda steg och sammanfattningar, passerar med .github/qa/jafla17-units.cjs. Ny webbläsarkontroll av den ändrade visningen krävs.
+
+### J17-LUNA-12 · 2026-12-31 · P2 · PR 652
+Efter ändrad enhetsnotation var tio källbundna kort och två lektionsposter inaktuella. Granskade kortens innehåll mot ändrad kod och jämförde genererad matematik före/efter med enhetskvoter normaliserade. De 103 respektive 105 uttrycken är matematiskt oförändrade. Uppdaterade källblobbar och lektionsfingeravtryck med granskningsnotis. Katalog-, sök-, publicerings- och synkprov PASS lokalt, även publiceringskontroll mot Astras bas. Inga nya AI-godkännanden.
