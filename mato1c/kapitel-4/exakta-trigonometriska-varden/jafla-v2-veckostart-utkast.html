@@ -807,6 +807,7 @@ function createJafla18Memory({individual,storage=()=>localStorage,now=()=>Date.n
  function write(data){try{storage().setItem(key,JSON.stringify(data));return true}catch{return false}}
  function enable(){return individual()&&persistentAllowed()&&write({v:1,enabled:true,items:[]})}
  function disable(){try{storage().removeItem(key)}catch{}reset()}
+ function erase(){const data=read();if(data)write({v:1,enabled:true,items:[]});reset()}
  function remove(code){const data=read();if(data)write({...data,items:data.items.filter(x=>x.code!==code)});ignored.add(code)}
  function record(code,step){const data=read();if(!data||!valid(code,step))return false;shownHere.add(code);return write({...data,items:[...data.items.filter(x=>x.code!==code),{code,step,day:day()}]})}
  function reset(){session.clear();ignored.clear();shownHere.clear()}
@@ -828,7 +829,7 @@ function createJafla18Memory({individual,storage=()=>localStorage,now=()=>Date.n
  function recall(code){return individual()&&!ignored.has(code)&&!shownHere.has(code)&&!!read()?.items.some(x=>x.code===code)}
  function markHelp(code){if(!individual())return;const old=session.get(code);if(old)old.help=true}
  function dismiss(code){ignored.add(code)}
- return {key,topics,read,enable,disable,remove,record,reset,attempt,recall,dismiss,valid,markHelp};
+ return {key,topics,read,enable,disable,erase,remove,record,reset,attempt,recall,dismiss,valid,markHelp};
 }
 function mountJafla18Settings(memory,host,individual){
  const root=document.createElement('details');root.dataset.j18Settings='';root.setAttribute('data-focus-exclude','');
@@ -842,7 +843,7 @@ function mountJafla18Settings(memory,host,individual){
   const data=memory.read();
   if(!data){if(['localhost','127.0.0.1'].includes(location.hostname))btn('Aktivera lokalt testminne',()=>{if(!memory.enable())p.textContent='Lagring är inte tillgänglig. Du kan fortsätta utan lokalt minne.';else refresh()});else{const t=document.createElement('p');t.textContent='Minne mellan lektioner är avstängt i elevdrift.';body.append(t)}return}
   for(const item of data.items){const row=document.createElement('p');row.textContent=memory.topics[item.code].label+' ';body.append(row);const b=document.createElement('button');b.type='button';b.textContent='Ta bort';b.onclick=()=>{memory.remove(item.code);clearRecaps();refresh()};row.append(b)}
-  btn('Radera alla förklaringar',()=>{memory.disable();clearRecaps();refresh()});
+  btn('Radera alla förklaringar',()=>{memory.erase();clearRecaps();refresh()});
   btn('Stäng av och radera minnet',()=>{memory.disable();clearRecaps();refresh()});
  }
  root.addEventListener('toggle',()=>{if(root.open)refresh()});
@@ -861,8 +862,8 @@ function ownAnswer(){
   clear();$('heading').textContent='Träna med eget svar';$('result').hidden=false;$('face').src=poses[2];
   const taskLevel=level;let taskSerial=serial++;let q=J15.make(J15Kind,slide,taskSerial,taskLevel);
   for(let tries=0;tries<11&&q.prompt===previous;tries++){taskSerial=serial++;q=J15.make(J15Kind,slide,taskSerial,taskLevel)}
-  previous=q.prompt;
-  const explanation=document.createElement('p');explanation.textContent=q.prompt;$('explain').append(explanation);
+  previous=q.prompt; $('feedback').dataset.j18Task=String(taskSerial);
+  const explanation=document.createElement('p');explanation.textContent=q.prompt;const fraction=/^Skriv (\d+)\/√([23]) exakt med heltal i nämnaren[.]$/.exec(q.prompt);if(fraction){explanation.replaceChildren(document.createTextNode('Skriv '));const span=document.createElement('span');span.innerHTML=J15.preview(fraction[1]+'/sqrt('+fraction[2]+')');explanation.append(span,document.createTextNode(' exakt med heltal i nämnaren.'))}$('explain').append(explanation);
   $('figure').innerHTML=q.figure;
   const form=document.createElement('form');form.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:end;min-width:0';
   const label=document.createElement('label');label.style.cssText='flex:1 1 160px;min-width:0;display:grid;gap:5px';
@@ -919,7 +920,20 @@ function ownAnswer(){
  next();
 }
 
-function context(i){index=i;variant=0;lastExercise='';seenBaseExercises.clear();clear();$('result').hidden=true;$('face').src=poses[0];$('context').textContent='Bild '+(i+1)+' av '+data.length+' · '+data[i].title;$('actions').replaceChildren();for(const [label,key] of buttons){if((key==='easier'&&!data[i].problems[0].length)||(key==='challenge'&&!data[i].problems[2].length)||(key==='quiz'&&data[i].problems[1].length<2))continue;$('actions').append(button(label,()=>choose(key,label)))}if([2,4].includes(i))$('actions').append(button('Undersök sambandet',()=>exploreModel("exact")));if(J15.map[J15Kind]?.[i])$('actions').append(button('Träna med eget svar',ownAnswer));}
+
+ window.addEventListener('message',e=>{
+  if(e.source!==parent||e.origin!==origin)return;
+  const d=e.data,feedback=$('feedback');
+  if(d?.type==='jafla18:clear'){feedback.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove());return}
+  if(d?.type!=='jafla18:recall'||d.index!==index||String(d.task)!==feedback.dataset.j18Task||![2,3].includes(d.root)||feedback.hidden||!['praise','offer'].every(k=>typeof d[k]==='boolean'))return;
+  feedback.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove());
+  if(!d.praise&&!d.offer)return;
+  const box=document.createElement('div');box.dataset.j18Recall='';box.style.cssText='margin-top:8px;padding:8px;border:1px solid #aac2c6;border-radius:8px;background:#fff';
+  const p=document.createElement('p');p.textContent=d.praise?'Nu klarade du en ny uppgift själv efter tidigare stöd. Bra jobbat!':'Vill du se igen varför vi får förlänga med roten ur '+(d.root===2?'två':'tre')+'?';box.append(p);
+  if(d.offer){const yes=button('Visa återblick',()=>{const t=document.createElement('p');t.textContent='Multiplicera med 1 skrivet som samma positiva rot i täljare och nämnare. Då bevaras värdet i bråket.';box.append(t);const formula=document.createElement('div');const hand=document.createElement('span');hand.className='j17-point';hand.setAttribute('aria-label','Jafla pekar');formula.append(hand);const m=document.createElement('span');m.innerHTML='<math><mfrac><msqrt><mn>'+d.root+'</mn></msqrt><msqrt><mn>'+d.root+'</mn></msqrt></mfrac><mo>=</mo><mn>1</mn></math>';formula.append(m);box.append(formula);yes.disabled=true});box.append(yes)}
+  box.append(button('Stäng återblick',()=>box.remove()));feedback.append(box);
+ });
+ function context(i){index=i;variant=0;lastExercise='';seenBaseExercises.clear();clear();$('result').hidden=true;$('face').src=poses[0];$('context').textContent='Bild '+(i+1)+' av '+data.length+' · '+data[i].title;$('actions').replaceChildren();for(const [label,key] of buttons){if((key==='easier'&&!data[i].problems[0].length)||(key==='challenge'&&!data[i].problems[2].length)||(key==='quiz'&&data[i].problems[1].length<2))continue;$('actions').append(button(label,()=>choose(key,label)))}if([2,4].includes(i))$('actions').append(button('Undersök sambandet',()=>exploreModel("exact")));if(J15.map[J15Kind]?.[i])$('actions').append(button('Träna med eget svar',ownAnswer));}
 
 function exploreModel(kind){
  clear();$('heading').textContent='Undersök sambandet';$('result').hidden=false;$('face').src=poses[1];

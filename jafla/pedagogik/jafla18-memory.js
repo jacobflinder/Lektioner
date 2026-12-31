@@ -9,6 +9,7 @@ function createJafla18Memory({individual,storage=()=>localStorage,now=()=>Date.n
  function write(data){try{storage().setItem(key,JSON.stringify(data));return true}catch{return false}}
  function enable(){return individual()&&persistentAllowed()&&write({v:1,enabled:true,items:[]})}
  function disable(){try{storage().removeItem(key)}catch{}reset()}
+ function erase(){const data=read();if(data)write({v:1,enabled:true,items:[]});reset()}
  function remove(code){const data=read();if(data)write({...data,items:data.items.filter(x=>x.code!==code)});ignored.add(code)}
  function record(code,step){const data=read();if(!data||!valid(code,step))return false;shownHere.add(code);return write({...data,items:[...data.items.filter(x=>x.code!==code),{code,step,day:day()}]})}
  function reset(){session.clear();ignored.clear();shownHere.clear()}
@@ -30,7 +31,7 @@ function createJafla18Memory({individual,storage=()=>localStorage,now=()=>Date.n
  function recall(code){return individual()&&!ignored.has(code)&&!shownHere.has(code)&&!!read()?.items.some(x=>x.code===code)}
  function markHelp(code){if(!individual())return;const old=session.get(code);if(old)old.help=true}
  function dismiss(code){ignored.add(code)}
- return {key,topics,read,enable,disable,remove,record,reset,attempt,recall,dismiss,valid,markHelp};
+ return {key,topics,read,enable,disable,erase,remove,record,reset,attempt,recall,dismiss,valid,markHelp};
 }
 function mountJafla18Settings(memory,host,individual){
  const root=document.createElement('details');root.dataset.j18Settings='';root.setAttribute('data-focus-exclude','');
@@ -44,7 +45,7 @@ function mountJafla18Settings(memory,host,individual){
   const data=memory.read();
   if(!data){if(['localhost','127.0.0.1'].includes(location.hostname))btn('Aktivera lokalt testminne',()=>{if(!memory.enable())p.textContent='Lagring är inte tillgänglig. Du kan fortsätta utan lokalt minne.';else refresh()});else{const t=document.createElement('p');t.textContent='Minne mellan lektioner är avstängt i elevdrift.';body.append(t)}return}
   for(const item of data.items){const row=document.createElement('p');row.textContent=memory.topics[item.code].label+' ';body.append(row);const b=document.createElement('button');b.type='button';b.textContent='Ta bort';b.onclick=()=>{memory.remove(item.code);clearRecaps();refresh()};row.append(b)}
-  btn('Radera alla förklaringar',()=>{memory.disable();clearRecaps();refresh()});
+  btn('Radera alla förklaringar',()=>{memory.erase();clearRecaps();refresh()});
   btn('Stäng av och radera minnet',()=>{memory.disable();clearRecaps();refresh()});
  }
  root.addEventListener('toggle',()=>{if(root.open)refresh()});

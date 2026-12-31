@@ -12,9 +12,24 @@ export function pilotUI(ui){
  const start=ui.indexOf('  function insert('),end=ui.indexOf("  input.addEventListener('input',refresh);",start);
  if(start<0||end<0)throw Error('J17 keyboard anchor');
  let result=ui.slice(0,start)+'  Jafla17Keyboard(input,tools,refresh,q.pairAngles);\n'+ui.slice(end);
+ result=replace(result,"  previous=q.prompt;","  previous=q.prompt; $('feedback').dataset.j18Task=String(taskSerial);");
  result=replace(result,"   attempts++;","   attempts++;\n   const root=slide===2?2:slide===5&&/30°/.test(q.prompt)?3:slide===7?Number(/√([23])/.exec(q.prompt)?.[1]):0;\n   if(root===2||root===3)send('jafla18:attempt',{index:slide,root,task:taskSerial,correct:a.status==='correct',known:a.known===true,assisted:usedHelp,first:attempts===1});");
  result=replace(result,"   revealed++;","   if([2,5,7].includes(slide)&&/förläng|nämnaren.*rot/i.test(s.title+' '+s.body))send('jafla18:shown',{index:slide,code:'radical',step:Math.min(7,revealed)});\n   revealed++;");
- return result;
+ result=replace(result,"explanation.textContent=q.prompt;$('explain').append(explanation);","explanation.textContent=q.prompt;const fraction=/^Skriv (\\d+)\\/√([23]) exakt med heltal i nämnaren[.]$/.exec(q.prompt);if(fraction){explanation.replaceChildren(document.createTextNode('Skriv '));const span=document.createElement('span');span.innerHTML=J15.preview(fraction[1]+'/sqrt('+fraction[2]+')');explanation.append(span,document.createTextNode(' exakt med heltal i nämnaren.'))}$('explain').append(explanation);");
+ return result+String.raw`
+ window.addEventListener('message',e=>{
+  if(e.source!==parent||e.origin!==origin)return;
+  const d=e.data,feedback=$('feedback');
+  if(d?.type==='jafla18:clear'){feedback.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove());return}
+  if(d?.type!=='jafla18:recall'||d.index!==index||String(d.task)!==feedback.dataset.j18Task||![2,3].includes(d.root)||feedback.hidden||!['praise','offer'].every(k=>typeof d[k]==='boolean'))return;
+  feedback.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove());
+  if(!d.praise&&!d.offer)return;
+  const box=document.createElement('div');box.dataset.j18Recall='';box.style.cssText='margin-top:8px;padding:8px;border:1px solid #aac2c6;border-radius:8px;background:#fff';
+  const p=document.createElement('p');p.textContent=d.praise?'Nu klarade du en ny uppgift själv efter tidigare stöd. Bra jobbat!':'Vill du se igen varför vi får förlänga med roten ur '+(d.root===2?'två':'tre')+'?';box.append(p);
+  if(d.offer){const yes=button('Visa återblick',()=>{const t=document.createElement('p');t.textContent='Multiplicera med 1 skrivet som samma positiva rot i täljare och nämnare. Då bevaras värdet i bråket.';box.append(t);const formula=document.createElement('div');const hand=document.createElement('span');hand.className='j17-point';hand.setAttribute('aria-label','Jafla pekar');formula.append(hand);const m=document.createElement('span');m.innerHTML='<math><mfrac><msqrt><mn>'+d.root+'</mn></msqrt><msqrt><mn>'+d.root+'</mn></msqrt></mfrac><mo>=</mo><mn>1</mn></math>';formula.append(m);box.append(formula);yes.disabled=true});box.append(yes)}
+  box.append(button('Stäng återblick',()=>box.remove()));feedback.append(box);
+ });
+ `;
 }
 export function pilotPoint(html){
  const fy=fs.readFileSync('fy1/kapitel-2/kursstart-jafla.js','utf8');

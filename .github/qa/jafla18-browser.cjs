@@ -23,9 +23,9 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
   await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).items.some(x=>x.code==='radical'),key);
   await page.reload();await page.locator('#jump').selectOption('7');await page.locator('#jafla-launch').click();frame=page.frameLocator('#jafla-drawer iframe');
   await frame.getByRole('button',{name:'Träna med eget svar'}).click();await frame.getByRole('textbox').last().fill('1');await frame.getByRole('button',{name:'Kontrollera',exact:true}).click();
-  await page.getByRole('button',{name:'Visa återblick'}).waitFor();await page.getByRole('button',{name:'Visa återblick'}).click();assert.equal(await page.locator('[data-j18-recall] math').count(),1);
+  await frame.getByRole('button',{name:'Visa återblick'}).waitFor();await frame.getByRole('button',{name:'Visa återblick'}).click();assert.equal(await frame.locator('#feedback [data-j18-recall] math').count(),1);assert.equal(await frame.locator('#feedback [data-j18-recall] .j17-point').count(),1);
   await page.screenshot({path:'/tmp/j17-evidence/j18-ma3c.png',fullPage:true});
-  await page.locator('#mode').click();assert(await page.locator('#jafla-drawer [data-j18-settings]').isHidden());assert.equal(await page.locator('[data-j18-recall]').count(),0);
+  await page.locator('#mode').click();assert(await page.locator('#jafla-drawer [data-j18-settings]').isHidden());assert.equal(await frame.locator('[data-j18-recall]').count(),0);
   console.log('PASS J18 SI→Densitet restart, voluntary recall, classroom and deletion; Ma3c radical recall');
  }finally{if(ctx)await ctx.close();await fs.rm(dir,{recursive:true,force:true})}
 })().catch(e=>{console.error(e);process.exit(1)});

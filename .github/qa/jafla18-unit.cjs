@@ -10,7 +10,7 @@ b.dismiss('volume');assert(!b.recall('volume'));assert(make().recall('volume'));
 individual=false;const before=map.get(a.key);assert.equal(b.read(),null);assert(!b.record('radical',2));assert.equal(map.get(a.key),before);individual=true;
 b.remove('volume');assert(!make().recall('volume'));a.record('radical',3);now+=30*86400000;assert(!make().recall('radical'));assert.equal(JSON.parse(map.get(a.key)).items.length,0);
 map.set(a.key,JSON.stringify({v:1,enabled:true,items:[null,{code:'bad',step:1,day:100},{code:'radical',step:2,day:130,raw:'never retain'}]}));assert(make().recall('radical'));assert(!map.get(a.key).includes('raw'));
-b.disable();assert(!a.record('volume',1));assert.equal(map.size,0);
+b.erase();assert.equal(JSON.parse(map.get(a.key)).items.length,0);assert(a.record('volume',1));b.disable();assert(!a.record('volume',1));assert.equal(map.size,0);
 allowed=false;assert(!a.enable());assert(!a.record('volume',1));allowed=true;
 const blocked=factory({individual:()=>true,storage:()=>{throw Error('disabled')}});assert(!blocked.enable());assert.equal(blocked.read(),null);
 const c=make();assert(!c.attempt('density',1,{correct:false,known:true,first:true}).suggest);assert(!c.attempt('density',1,{correct:false,known:true}).suggest);c.markHelp('density');assert(c.attempt('density',2,{correct:true,first:true}).praise);assert(c.attempt('density',3,{correct:true,first:true}).mastered);

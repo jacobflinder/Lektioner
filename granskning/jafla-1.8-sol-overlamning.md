@@ -115,3 +115,7 @@ Tidigare Luna-belägg listas som historiska i källrapporten. Denna revision få
 - J18-SOL-05: lokal miljö saknar körbar Chromium och WebKit. Browserprov har lagts till i CI men är inte bekräftade i denna rapport.
 
 **Publiceringsgrind:** Luna måste kontrollera kvarstående punkter, korrigera fynd samt köra hela browser- och visuella matrisen. Ingen elevpublicering eller standardattest från Sol.
+
+## Uppföljning av omprov
+- Funktionsrevision b714aec74ccdb59c68fc7acb6fe494cfad49c0a0: Chromium, jobb 164098732908, PASS J17 samtliga tre piloter och fyra bredder, samt J18 SI→Densitet efter webbläsaromstart, återblick, klassrum, radering, Ma3c rotbråksåterblick. Skärmbilder inspekterade. Fynd: återblicken i Ma3c låg efter hela ramen. Rättad i nästa kodrevision så att den ligger direkt under elevens aktuella återkoppling med pekanimation och MathML. Radera alla förklaringar behåller den lokala testinställningen; stäng av raderar och inaktiverar. Promptens rotbråk återges som MathML. Lokala omprov passerar. Ny browserkörning krävs för rättelserna.
+- Publiceringsregistret uppdaterat för delade källor och berörda pilotlektioner. Övriga två Ma3c-paneler är byteidentiska. Katalog, sökprov, policyprov och aktuell registerkontroll passerar lokalt utan AI-godkännanden.
