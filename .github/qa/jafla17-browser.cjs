@@ -59,6 +59,21 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
   }
   await page.goto(base+'mato1c/kapitel-4/exakta-trigonometriska-varden/?larare=1');
   await page.locator('#jafla-launch').waitFor();
+  // Check the fallback SVG and the rendered construction independently.
+  const source=await fs.readFile('mato1c/kapitel-4/exakta-trigonometriska-varden/index.html','utf8');
+  const triangleSlide=source.match(/<section[^>]*data-title="Den halva liksidiga triangeln"[\s\S]*?<\/section>/)?.[0];
+  assert(triangleSlide,'Bilden med den liksidiga triangeln ska finnas');
+  const match=triangleSlide.match(/class="triangle-outline" d="M (\d+) (\d+) L (\d+) (\d+) L (\d+) ([\d.]+) Z"/);
+  assert(match,'Liksidig triangel ska ha mätbara hörn');
+  const [,x1,y1,x2,y2,x3,y3]=match.map(Number);
+  const lengths=[Math.hypot(x2-x1,y2-y1),Math.hypot(x3-x2,y3-y2),Math.hypot(x1-x3,y1-y3)];
+  assert(Math.max(...lengths)/Math.min(...lengths)<1.001,'Reservfiguren ska vara liksidig');
+  await page.locator('#jump').selectOption('3');
+  const sides=await page.locator('.slide.active figure svg').evaluate(svg=>{
+   const p=svg.querySelector('path'),l=p.getTotalLength(),pts=[0,1/3,2/3].map(t=>p.getPointAtLength(t*l));
+   return pts.map((a,i)=>Math.hypot(a.x-pts[(i+1)%3].x,a.y-pts[(i+1)%3].y));
+  });
+  assert(Math.max(...sides)/Math.min(...sides)<1.002,'Den stegvisa triangeln ska vara liksidig');
   await page.locator('#jump').selectOption('2');
   await page.locator('#jafla-launch').click();
   const frame=page.frameLocator('#jafla-drawer iframe');

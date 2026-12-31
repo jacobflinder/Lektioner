@@ -1,3 +1,62 @@
+/* J18 shared memory begin */
+/* Local explanation memory. No network, identifiers or raw answers. */
+function createJafla18Memory({individual,storage=()=>localStorage,now=()=>Date.now(),ttl=30,persistentAllowed=()=>true}){
+ const key='jafla18.explanations.v1', day=()=>Math.floor(now()/86400000);
+ const topics={volume:{label:'Volymenheter – kant, lager och kub',max:2},radical:{label:'Förlänga bråk med en rot',max:7},prefix:{label:'Prefix och enheter',max:4},precision:{label:'Värdesiffror',max:3},density:{label:'Densitet och formelomskrivning',max:5},slope:{label:'Densitet och lutning',max:4}};
+ const valid=(code,step)=>Object.hasOwn(topics,code)&&Number.isInteger(step)&&step>=0&&step<=topics[code].max;
+ let session=new Map(),ignored=new Set(),shownHere=new Set();
+ const read=()=>{if(!individual()||!persistentAllowed())return null;try{const stored=storage().getItem(key);if(stored===null)return {v:1,enabled:true,items:[]};const raw=JSON.parse(stored);if(raw?.v!==1||raw.enabled!==true||!Array.isArray(raw.items))return null;
+ const items=raw.items.filter(x=>x&&valid(x.code,x.step)&&Number.isInteger(x.day)&&x.day<=day()&&day()-x.day<ttl).map(({code,step,day})=>({code,step,day}));const clean={v:1,enabled:true,items:[...new Map(items.map(x=>[x.code,x])).values()]};if(JSON.stringify(raw)!==JSON.stringify(clean))write(clean);return clean}catch{return null}};
+ function write(data){try{storage().setItem(key,JSON.stringify(data));return true}catch{return false}}
+ function enable(){return individual()&&persistentAllowed()&&write({v:1,enabled:true,items:[]})}
+ function disable(){try{storage().setItem(key,JSON.stringify({v:1,enabled:false,items:[]}))}catch{}reset()}
+ function erase(){const data=read();if(data)write({v:1,enabled:true,items:[]});reset()}
+ function remove(code){const data=read();if(data)write({...data,items:data.items.filter(x=>x.code!==code)});ignored.add(code)}
+ function record(code,step){const data=read();if(!data||!valid(code,step))return false;shownHere.add(code);return write({...data,items:[...data.items.filter(x=>x.code!==code),{code,step,day:day()}]})}
+ function reset(){session.clear();ignored.clear();shownHere.clear()}
+ function attempt(code,task,{correct,assisted=false,known=false,first=false}){
+  if(!individual()||!Object.hasOwn(topics,code))return {};
+  const old=session.get(code)||{task:null,errors:0,help:false,streak:0,offered:false};
+  const different=old.task!==null&&old.task!==task;
+  const priorHelp=old.help,priorErrors=old.errors;
+  if(correct&&first&&!assisted){if(different||old.task===null)old.streak++;old.errors=0}
+  else if(!correct){old.streak=0;if(known)old.errors++}
+  else old.streak=0;
+  if(assisted)old.help=true;
+  const praise=!!(correct&&first&&!assisted&&different&&priorHelp);
+  const suggest=!!(different&&priorErrors>=2&&old.streak<2&&!old.offered&&!ignored.has(code));
+  if(suggest)old.offered=true;
+  if(old.streak>=2){old.help=false;old.errors=0;ignored.add(code)}
+  old.task=task;session.set(code,old);return {praise,suggest,mastered:old.streak>=2}
+ }
+ function recall(code){return individual()&&!ignored.has(code)&&!shownHere.has(code)&&!!read()?.items.some(x=>x.code===code)}
+ function markHelp(code){if(!individual())return;const old=session.get(code);if(old)old.help=true}
+ function dismiss(code){ignored.add(code)}
+ return {key,topics,read,enable,disable,erase,remove,record,reset,attempt,recall,dismiss,valid,markHelp};
+}
+function mountJafla18Settings(memory,host,individual){
+ const root=document.createElement('details');root.dataset.j18Settings='';root.setAttribute('data-focus-exclude','');
+ const summary=document.createElement('summary');summary.textContent='Jaflas minne på den här enheten';root.append(summary);
+ const body=document.createElement('div');root.append(body);host.append(root);
+ const btn=(name,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=fn;body.append(b);return b};
+ function clearRecaps(){document.querySelectorAll("[data-j18-recall]").forEach(x=>x.remove())}
+ function refresh(){root.hidden=!individual();body.replaceChildren();if(root.hidden){root.open=false;return}
+  const p=document.createElement('p');p.textContent='Tillfälligt minne under arbetspasset. Nollställ när du byter elev. Minnet för visade förklaringar är på i individuellt läge och finns endast i din webbläsarprofil. En annan webbläsare eller profil har eget minne. Rensade webbplatsdata tar bort minnet. Använd inte på delad dator. Poster gallras efter 30 dagar.';body.append(p);
+  btn('Nollställ arbetspassets minne',()=>{memory.reset();clearRecaps();refresh()});
+  const data=memory.read();
+  if(!data){const t=document.createElement('p');t.textContent='Minnet är avstängt eller lagringen är otillgänglig.';body.append(t);btn('Slå på lokalt minne',()=>{if(!memory.enable())t.textContent='Lagring är inte tillgänglig.';else refresh()});return}
+  for(const item of data.items){const row=document.createElement('p');row.textContent=memory.topics[item.code].label+' ';body.append(row);const b=document.createElement('button');b.type='button';b.textContent='Ta bort';b.onclick=()=>{memory.remove(item.code);clearRecaps();refresh()};row.append(b)}
+  btn('Radera alla förklaringar',()=>{memory.erase();clearRecaps();refresh()});
+  btn('Stäng av och radera minnet',()=>{memory.disable();clearRecaps();refresh()});
+ }
+ root.addEventListener('toggle',()=>{if(root.open)refresh()});
+ addEventListener('storage',e=>{if(e.key===memory.key||e.key===null){memory.reset();document.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove());refresh()}});
+ addEventListener('pagehide',()=>{memory.reset();document.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove())});
+ new MutationObserver(()=>{if(!individual()){memory.reset();document.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove());if(!root.hidden)refresh()}else if(root.hidden)refresh()}).observe(document.body,{attributes:true,attributeFilter:['class']});
+ refresh();return refresh
+}
+
+/* J18 shared memory end */
 /* Only existing lesson controls and visible, authored figures. */
 (function(root){
 'use strict';
@@ -144,7 +203,7 @@ const titleOf=s=>s?(s.dataset.title):'';
 if(!stage||!nav||slides.map(titleOf).join('\u0000')!==titles.join('\u0000'))return;
 // Exact draft source guard; fail closed if lesson content changes.
 try{const url=new URL(location.href);url.search='';url.hash='';const enc=new TextEncoder();async function blob(path,strip=[]){const response=await fetch(path,{cache:'no-store',credentials:'omit',redirect:'error'});if(!response.ok)throw Error('source unavailable');let source=await response.text();for(const tag of strip){if(source.split(tag).length!==2)throw Error('source differs');source=source.replace(tag,'');}const bytes=enc.encode(source),prefix=enc.encode('blob '+bytes.length+'\0'),joined=new Uint8Array(prefix.length+bytes.length);joined.set(prefix);joined.set(bytes,prefix.length);return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',joined)),b=>b.toString(16).padStart(2,'0')).join('');}
-if(await blob(url)!=="1237b8a19516ddfee765703997faf4194c7f8587")return;
+if(await blob(url)!=="47213cec423af99cbddec9150a6c45d73dc69448")return;
 for(const [p,sha] of [["vidareutveckling.js","caa025e1476a00e91455efd7a93780eac1eca11b"]])if(await blob(new URL(p,url))!==sha)return;
 }catch{return;}
 const launcher=document.createElement('button');launcher.type='button';launcher.id='jafla-launch';launcher.setAttribute('data-focus-exclude','');launcher.setAttribute('aria-controls','jafla-drawer');launcher.setAttribute('aria-expanded','false');
@@ -154,19 +213,38 @@ const header=document.createElement('div');header.className='jafla-drawer-head';
 const close=document.createElement('button');close.type='button';close.className='jafla-close';close.textContent='Stäng';close.setAttribute('aria-label','Stäng Jafla');header.append(heading,close);drawer.append(header);const host=document.createElement('section');host.id='jafla-inline';host.setAttribute('data-focus-exclude','');host.setAttribute('aria-label','Jafla – frivillig hjälp');host.append(launcher,drawer);nav.after(host);
 const setNavSpace=()=>document.documentElement.style.setProperty('--jafla-nav-height',Math.ceil(nav.getBoundingClientRect().height)+'px');new ResizeObserver(setNavSpace).observe(nav);setNavSpace();
 let frame=null,index=-1,ready=false,open=false;
+const j18Individual=()=>!document.body.classList.contains('classroom');
+const j18=createJafla18Memory({individual:j18Individual,persistentAllowed:()=>true});
+const refreshMemory=mountJafla18Settings(j18,drawer,j18Individual);
+function memoryMessage(d){
+ if(!open||!j18Individual()||d.index!==index||![2,5,7].includes(index))return;
+ if(d.type==='jafla18:shown'&&d.code==='radical'&&j18.valid(d.code,d.step)){j18.record(d.code,d.step);refreshMemory();return}
+ if(d.type!=='jafla18:attempt'||![2,3].includes(d.root)||!Number.isInteger(d.task)||d.task<0||d.task>10000||!['correct','known','assisted','first'].every(k=>typeof d[k]==='boolean'))return;
+ const result=j18.attempt('radical',index+':'+d.task,d);
+ const offer=!result.mastered&&(result.suggest||j18.recall('radical'));
+ if(offer)j18.dismiss('radical');
+ frame?.contentWindow?.postMessage({type:'jafla18:recall',index,task:d.task,root:d.root,praise:!!result.praise,offer:!!offer},'*');
+}
+
 function send(reset=false){if(open&&ready&&index>=0&&frame?.contentWindow)frame.contentWindow.postMessage({type:'jafla:context',index,reset},'*')}
+function clearFrameRecall(){frame?.contentWindow?.postMessage({type:'jafla18:clear'},'*')}
+drawer.addEventListener('click',e=>{if(['Nollställ arbetspassets minne','Radera alla förklaringar','Stäng av och radera minnet','Ta bort'].includes(e.target.textContent))clearFrameRecall();if(e.target.textContent==='Nollställ arbetspassets minne')send(true)});
+addEventListener('storage',e=>{if(e.key===j18.key||e.key===null)clearFrameRecall()});
+addEventListener('pagehide',()=>{if(frame){frame.remove();frame=null;ready=false;open=false;drawer.hidden=true;launcher.setAttribute('aria-expanded','false')}});
+new MutationObserver(()=>{if(!j18Individual()&&frame){clearFrameRecall();send(true);}}).observe(document.body,{attributes:true,attributeFilter:['class']});
 function shut(focus=true){if(!open)return;open=false;drawer.hidden=true;launcher.setAttribute('aria-expanded','false');face.src=poses[0];if(focus){launcher.focus({preventScroll:true});launcher.scrollIntoView({block:'nearest',behavior:'instant'})}}
 function sync(){const current=stage.querySelector('.slide.active'),n=slides.indexOf(current);const title=titleOf(current);
  if(!Number.isInteger(n)||n<0||n>=titles.length||title!==titles[n]){host.hidden=true;index=-1;shut(false);return}
- const changed=n!==index;index=n;host.hidden=false;
+ const changed=n!==index;if(changed)drawer.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove());index=n;host.hidden=false;
  if(changed)send(true)
 }
 function show(){sync();if(index<0)return;if(open){shut();return}open=true;drawer.hidden=false;launcher.setAttribute('aria-expanded','true');face.src=poses[1];
  if(!frame){frame=document.createElement('iframe');frame.title='Jafla – hjälp för aktuell lektionsbild';frame.setAttribute('sandbox','allow-scripts');frame.setAttribute('referrerpolicy','no-referrer');drawer.append(frame);frame.src='jafla-v2-veckostart-utkast.html';}
- else send();
+ else send(!j18Individual());
  close.focus({preventScroll:true});host.scrollIntoView({block:'start',behavior:'instant'});
 }
 window.addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow||e.origin!=='null')return;
+ if(typeof e.data?.type==='string'&&e.data.type.startsWith('jafla18:'))memoryMessage(e.data);
  if(e.data?.type==='jafla:ready'){ready=true;send(true)}
  if(e.data?.type==='jafla:close')shut();
  if(e.data?.type==='jafla:reaction'&&open&&['success','retry'].includes(e.data.kind)&&Number.isInteger(e.data.motion)&&e.data.motion>=0&&e.data.motion<3){face.src=poses[e.data.kind==='retry'?1:[3,4,6][e.data.motion]];launcher.dataset.reaction=String(e.data.motion);clearTimeout(launcher.reactionTimer);launcher.reactionTimer=setTimeout(()=>{if(open)face.src=poses[1];delete launcher.dataset.reaction},1500)}

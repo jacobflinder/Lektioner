@@ -685,6 +685,63 @@ function Jafla17SplitUnit(raw){
  return {value:s,unit:''};
 }
 
+/* Local explanation memory. No network, identifiers or raw answers. */
+function createJafla18Memory({individual,storage=()=>localStorage,now=()=>Date.now(),ttl=30,persistentAllowed=()=>true}){
+ const key='jafla18.explanations.v1', day=()=>Math.floor(now()/86400000);
+ const topics={volume:{label:'Volymenheter – kant, lager och kub',max:2},radical:{label:'Förlänga bråk med en rot',max:7},prefix:{label:'Prefix och enheter',max:4},precision:{label:'Värdesiffror',max:3},density:{label:'Densitet och formelomskrivning',max:5},slope:{label:'Densitet och lutning',max:4}};
+ const valid=(code,step)=>Object.hasOwn(topics,code)&&Number.isInteger(step)&&step>=0&&step<=topics[code].max;
+ let session=new Map(),ignored=new Set(),shownHere=new Set();
+ const read=()=>{if(!individual()||!persistentAllowed())return null;try{const stored=storage().getItem(key);if(stored===null)return {v:1,enabled:true,items:[]};const raw=JSON.parse(stored);if(raw?.v!==1||raw.enabled!==true||!Array.isArray(raw.items))return null;
+ const items=raw.items.filter(x=>x&&valid(x.code,x.step)&&Number.isInteger(x.day)&&x.day<=day()&&day()-x.day<ttl).map(({code,step,day})=>({code,step,day}));const clean={v:1,enabled:true,items:[...new Map(items.map(x=>[x.code,x])).values()]};if(JSON.stringify(raw)!==JSON.stringify(clean))write(clean);return clean}catch{return null}};
+ function write(data){try{storage().setItem(key,JSON.stringify(data));return true}catch{return false}}
+ function enable(){return individual()&&persistentAllowed()&&write({v:1,enabled:true,items:[]})}
+ function disable(){try{storage().setItem(key,JSON.stringify({v:1,enabled:false,items:[]}))}catch{}reset()}
+ function erase(){const data=read();if(data)write({v:1,enabled:true,items:[]});reset()}
+ function remove(code){const data=read();if(data)write({...data,items:data.items.filter(x=>x.code!==code)});ignored.add(code)}
+ function record(code,step){const data=read();if(!data||!valid(code,step))return false;shownHere.add(code);return write({...data,items:[...data.items.filter(x=>x.code!==code),{code,step,day:day()}]})}
+ function reset(){session.clear();ignored.clear();shownHere.clear()}
+ function attempt(code,task,{correct,assisted=false,known=false,first=false}){
+  if(!individual()||!Object.hasOwn(topics,code))return {};
+  const old=session.get(code)||{task:null,errors:0,help:false,streak:0,offered:false};
+  const different=old.task!==null&&old.task!==task;
+  const priorHelp=old.help,priorErrors=old.errors;
+  if(correct&&first&&!assisted){if(different||old.task===null)old.streak++;old.errors=0}
+  else if(!correct){old.streak=0;if(known)old.errors++}
+  else old.streak=0;
+  if(assisted)old.help=true;
+  const praise=!!(correct&&first&&!assisted&&different&&priorHelp);
+  const suggest=!!(different&&priorErrors>=2&&old.streak<2&&!old.offered&&!ignored.has(code));
+  if(suggest)old.offered=true;
+  if(old.streak>=2){old.help=false;old.errors=0;ignored.add(code)}
+  old.task=task;session.set(code,old);return {praise,suggest,mastered:old.streak>=2}
+ }
+ function recall(code){return individual()&&!ignored.has(code)&&!shownHere.has(code)&&!!read()?.items.some(x=>x.code===code)}
+ function markHelp(code){if(!individual())return;const old=session.get(code);if(old)old.help=true}
+ function dismiss(code){ignored.add(code)}
+ return {key,topics,read,enable,disable,erase,remove,record,reset,attempt,recall,dismiss,valid,markHelp};
+}
+function mountJafla18Settings(memory,host,individual){
+ const root=document.createElement('details');root.dataset.j18Settings='';root.setAttribute('data-focus-exclude','');
+ const summary=document.createElement('summary');summary.textContent='Jaflas minne på den här enheten';root.append(summary);
+ const body=document.createElement('div');root.append(body);host.append(root);
+ const btn=(name,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=fn;body.append(b);return b};
+ function clearRecaps(){document.querySelectorAll("[data-j18-recall]").forEach(x=>x.remove())}
+ function refresh(){root.hidden=!individual();body.replaceChildren();if(root.hidden){root.open=false;return}
+  const p=document.createElement('p');p.textContent='Tillfälligt minne under arbetspasset. Nollställ när du byter elev. Minnet för visade förklaringar är på i individuellt läge och finns endast i din webbläsarprofil. En annan webbläsare eller profil har eget minne. Rensade webbplatsdata tar bort minnet. Använd inte på delad dator. Poster gallras efter 30 dagar.';body.append(p);
+  btn('Nollställ arbetspassets minne',()=>{memory.reset();clearRecaps();refresh()});
+  const data=memory.read();
+  if(!data){const t=document.createElement('p');t.textContent='Minnet är avstängt eller lagringen är otillgänglig.';body.append(t);btn('Slå på lokalt minne',()=>{if(!memory.enable())t.textContent='Lagring är inte tillgänglig.';else refresh()});return}
+  for(const item of data.items){const row=document.createElement('p');row.textContent=memory.topics[item.code].label+' ';body.append(row);const b=document.createElement('button');b.type='button';b.textContent='Ta bort';b.onclick=()=>{memory.remove(item.code);clearRecaps();refresh()};row.append(b)}
+  btn('Radera alla förklaringar',()=>{memory.erase();clearRecaps();refresh()});
+  btn('Stäng av och radera minnet',()=>{memory.disable();clearRecaps();refresh()});
+ }
+ root.addEventListener('toggle',()=>{if(root.open)refresh()});
+ addEventListener('storage',e=>{if(e.key===memory.key||e.key===null){memory.reset();document.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove());refresh()}});
+ addEventListener('pagehide',()=>{memory.reset();document.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove())});
+ new MutationObserver(()=>{if(!individual()){memory.reset();document.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove());if(!root.hidden)refresh()}else if(root.hidden)refresh()}).observe(document.body,{attributes:true,attributeFilter:['class']});
+ refresh();return refresh
+}
+
 /* Lesson-specific tasks and intermediate checkpoints for the two Fy1 pilots. */
 const Jafla17FyTasks=(()=>{
  const fmt=x=>String(Number(x.toFixed(9))).replace('.',',');
@@ -845,6 +902,20 @@ const avatar=document.createElement('img');avatar.width=84;avatar.height=84;avat
 const face=n=>{avatar.src='../../../jafla/avatar/pose-'+n+'.jpg'};face(4);
 const nav=document.createElement('nav');nav.setAttribute('aria-label','Välj hjälp');nav.style.cssText='display:flex;flex-wrap:wrap;gap:6px';panel.append(nav);
 const output=document.createElement('div');output.setAttribute('aria-live','polite');panel.append(output);let mark=null;
+const memoryIndividual=()=>document.body.classList.contains('repeat');
+const j18=createJafla18Memory({individual:memoryIndividual,persistentAllowed:()=>true});
+const refreshMemory=mountJafla18Settings(j18,panel,memoryIndividual);
+const codeFor=i=>si?({2:'prefix',5:'precision',7:'volume'})[i]:({3:'density',4:'density',5:'density',7:'slope'})[i];
+function memoryReminder(i,feedback,outcome){
+ let code=codeFor(i);if(!code||!memoryIndividual())return;
+ if(!si&&i===3&&!outcome.praise&&!outcome.suggest&&j18.recall('volume'))code='volume';
+ if(outcome.praise){const p=document.createElement('p');p.dataset.j18Recall='';p.textContent=!si&&i===3?'Nu multiplicerade du densiteten med volymen på egen hand. Hur kan du se på enheten att svaret är en massa?':'Nu klarade du en ny uppgift själv efter tidigare stöd. Bra jobbat!';feedback.append(p)}
+ if(outcome.mastered||!(outcome.suggest||j18.recall(code)))return;
+ j18.dismiss(code);
+ const card=document.createElement('div');card.dataset.j18Recall='';card.style.cssText='padding:8px;border:1px solid #aac2c6;border-radius:8px';const p=document.createElement('p');p.textContent=code==='volume'?'Vi har tittat på hur en kub byggs av lager. Vill du se hur det hjälper med volymenheten?':'Vill du återkomma till förklaringen av '+j18.topics[code].label.toLowerCase()+'?';card.append(p);
+ control(card,'Visa återblick',()=>{if(!memoryIndividual())return;if(code==='volume'){if(si)siQuestionHelp(i);else litreQuestionHelp()}else if(si)siQuestionHelp(i);else lessonHelp(i)});
+ control(card,'Inte nu',()=>card.remove());feedback.append(card)
+}
 // A single six-frame pointing gesture, rendered locally as a one-shot sprite.
 // It is the same avatar, moving its arm toward the selected detail.
 const gesture=document.createElement('span');gesture.className='jf-gesture';gesture.hidden=true;gesture.setAttribute('role','img');gesture.setAttribute('aria-label','Jafla pekar mot den markerade detaljen');panel.insertBefore(gesture,nav);
@@ -890,6 +961,11 @@ let currentFigureBlock=null;
 let practiceRound=0;
 const math17=createJafla15();
 const progress17=new Map(),drafts17=new Map();
+function resetLocalProgress(){progress17.clear();drafts17.clear();j18.reset();if(output.querySelector('.jf-math-preview')||output.querySelector('[data-j17-return]'))tidy()}
+addEventListener('pagehide',resetLocalProgress);
+new MutationObserver(()=>{if(!memoryIndividual())resetLocalProgress()}).observe(document.body,{attributes:true,attributeFilter:['class']});
+panel.addEventListener('click',e=>{if(e.target.textContent==='Nollställ arbetspassets minne')resetLocalProgress()});
+
 function readCalculation(text){try{return math17.val(math17.parse(text))}catch{return NaN}}
 function calculationPreview(value){
  try{const t=document.createElement('template');t.innerHTML=math17.preview(value);const math=t.content.firstElementChild;math.setAttribute('aria-label',value);return math}catch{return null}
@@ -968,11 +1044,11 @@ function numericPractice(i,challenge=false){
   const close=(a,b)=>Math.abs(a-b)<=1e-9*Math.max(1e-9,Math.abs(b));
   if(close(v,spec.v)&&selected===spec.u){
    if(spec.form&&!spec.form(entry.value)){msg('Talet stämmer. Skriv svaret med exakt tre värdesiffror. En nolla efter decimaltecknet kan behövas för att visa precisionen.');return}
-   finished=true;drafts17.delete(i);diagnostic.hide();progress.result(true,assisted,attempts+1);face(4);msg('Ditt värde och din enhet stämmer.');const last=practiceExplanation(feedback,spec.why);beginGesture(newExplanation(last,'answer'));input.readOnly=true;unit.disabled=true;checkButton.hidden=true;helpButton.hidden=true;compareButton.hidden=true;pad.hidden=true;return}
+   finished=true;drafts17.delete(i);diagnostic.hide();progress.result(true,assisted,attempts+1);const memoryOutcome=j18.attempt(codeFor(i),i+':'+practiceRound,{correct:true,assisted,first:attempts===0});face(4);msg('Ditt värde och din enhet stämmer.');const last=practiceExplanation(feedback,spec.why);beginGesture(newExplanation(last,'answer'));input.readOnly=true;unit.disabled=true;checkButton.hidden=true;helpButton.hidden=true;compareButton.hidden=true;pad.hidden=true;memoryReminder(i,feedback,memoryOutcome);return}
   attempts++;draft.attempts=attempts;progress.result(false,assisted,attempts);face(3);
   if(close(v,spec.v))msg('Talet stämmer. Den sökta storheten ska anges i '+spec.u+'. Se hur enheterna förkortas i lösningen.');
-  else {const wrong=spec.wrong.filter(([w])=>Math.abs(v-w)<=Math.max(.0000001,Math.abs(w)*.0005));msg(wrong.length===1?wrong[0][1]:'Skriv gärna ett mellanled så att du kan kontrollera vilken operation du valde. Börja med vad som är givet och vad du söker.');if(attempts>=2){progress.lower();diagnostic.start()}}
-  if(attempts===1)control(feedback,'Visa ett förklarande steg',()=>{assisted=draft.assisted=true;diagnostic.start()});
+  else {const wrong=spec.wrong.filter(([w])=>Math.abs(v-w)<=Math.max(.0000001,Math.abs(w)*.0005));const outcome=j18.attempt(codeFor(i),i+':'+practiceRound,{correct:false,known:wrong.length===1,assisted,first:attempts===1});msg(wrong.length===1?wrong[0][1]:'Skriv gärna ett mellanled så att du kan kontrollera vilken operation du valde. Börja med vad som är givet och vad du söker.');if(attempts>=2){progress.lower();diagnostic.start()}memoryReminder(i,feedback,outcome)}
+  if(attempts===1)control(feedback,'Visa ett förklarande steg',()=>{assisted=draft.assisted=true;j18.markHelp(codeFor(i));diagnostic.start()});
  }
  const checkButton=control(output,'Kontrollera mitt svar',check);checkButton.className='jf-primary';
  input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}});
@@ -1451,9 +1527,9 @@ const siQuestionSteps={
   ['Kontrollera tecknet','En negativ exponent ger här ett positivt tal mindre än ett. Produkten med motsvarande positiva tiopotens är ett.','10³ · 10⁻³ = 1']
  ],
  2:[
-  ['Läs enheten','I Mm/s betyder snedstrecket ”per sekund”. Titta sedan på de två bokstäverna framför strecket.',''],
+  ['Läs enheten','I m/s står m för meter och snedstrecket betyder per sekund. I ms står m först som prefix: milli, en tusendel. Vilken enhet hör bokstaven ihop med? Ett ensamt m behöver sitt sammanhang – det kan också vara en storhetssymbol.',''],
   ['Skilj prefix från enhet','Stora M är prefixet mega. Lilla m är symbolen för meter. Tillsammans betyder Mm megameter.',''],
-  ['Sätt in faktorn','En megameter är en miljon meter. Hastigheten uttrycks därför i en miljon meter per sekund.','1 Mm = 10⁶ m']
+  ['Sätt in faktorn','En megameter är en miljon meter. Jämför ms, m/s och Mm/s: i första fallet tid, i de två andra hastighet. Vilket m är ett prefix?','1 Mm/s = 10⁶ m/s']
  ],
  3:[
   ['Gör om tiden','Milli betyder en tusendel. Multiplicera därför 0,10 med 10⁻³ för att få tiden i sekunder.','0,10 ms = 0,10 · 10⁻³ s'],
@@ -1469,7 +1545,7 @@ const siQuestionSteps={
  ],
  5:[
   ['Hitta första värdesiffran','Nollorna före femman i 0,0052 anger storleksordningen. Börja räkna vid femman. Då återstår 5 och 2.',''],
-  ['Räkna den sista nollan','I 0,00520 står en nolla efter tvåan. Den anger att värdet skrivits med en extra värdesiffra. Talvärdet är fortfarande detsamma.',''],
+  ['Räkna den sista nollan','I 0,00520 står en nolla efter tvåan. Den anger att värdet skrivits med en extra värdesiffra. Talvärdet är fortfarande detsamma. Båda motsvarar 5,2 mg; den mer precisa skrivningen är 5,20 mg.',''],
   ['Räkna nollan i mitten','I 0,00502 ligger en nolla mellan 5 och 2. Den måste vara med för att talet ska behålla sitt värde. Därför blir antalen 2, 3 och 3.','']
  ],
  6:[
@@ -1505,7 +1581,7 @@ function siQuestionHelp(i){
   else control(output,'Pröva själv',()=>exercise(i)).className='jf-primary';
   if(phase)control(output,'Tillbaka',()=>{phase--;draw()});
   control(output,'Visa igen',()=>{phase=0;draw()});
-  const focus=newExplanation(output.querySelector('[data-jf-current] math:last-of-type')||output.querySelector('[data-jf-current]'),phase===siQuestionSteps[i].length-1?'answer':'text');focusOutput();beginGesture(focus)
+  const focus=newExplanation(output.querySelector('[data-jf-current] math:last-of-type')||output.querySelector('[data-jf-current]'),phase===siQuestionSteps[i].length-1?'answer':'text');focusOutput();beginGesture(focus);if(codeFor(i))j18.record(codeFor(i),Math.min(phase,2));refreshMemory()
  }
  draw()
 }
@@ -1554,7 +1630,18 @@ function siFigureHelp(i,block){
 document.addEventListener('click',e=>{const shape=e.target.closest('[data-shape]');if(shape&&currentFigureBlock?.contains(shape)&&!panel.hidden)queueMicrotask(()=>{if(currentFigureBlock&&!panel.hidden)siFigureHelp(getIndex(),currentFigureBlock)})});
 function litreQuestionHelp(initial=0){
  if(si||getIndex()!==3)return;
- tidy();let phase=initial;
+ tidy();let phase=initial,round=0;
+ function volumePractice(){
+  clear();const n=2+round++%8;para('Hur många kubikcentimeter ryms i '+n+' dm³?');
+  const label=document.createElement('label');label.textContent='Beräkning i cm³ ';const input=document.createElement('input');input.setAttribute('aria-label','Antal kubikcentimeter');input.autocomplete='off';input.maxLength=120;label.append(input);output.append(label);
+  const preview=document.createElement('div');preview.className='jf-math-preview';output.append(preview);
+  const update=()=>{const math=calculationPreview(input.value);preview.replaceChildren(...(math?[math]:[]))};input.addEventListener('input',update);
+  const pad=document.createElement('div');pad.className='jf-math-pad';output.append(pad);Jafla17Keyboard(input,pad,update,false,true);
+  const feedback=para('');control(output,'Kontrollera',()=>{const v=readCalculation(input.value);const correct=v===n*1000;
+   feedback.replaceChildren(siMathText(correct?'Precis! '+n+' gånger 1 000 småkuber.':!Number.isFinite(v)?'Skriv ett tal eller en beräkning.':v===n*100?'Du har räknat ett lager. Hur många lager finns på höjden?':v===n*10?'Du har räknat längs en kant. Hur många kuber ryms i ett lager?':'Utgå från 1 dm³ = 1 000 cm³ och multiplicera med antalet kubikdecimeter.'));face(correct?4:3);
+   if(correct&&!output.querySelector('[data-j18-new-volume]')){input.readOnly=true;const btn=control(output,'Ny uppgift',volumePractice);btn.dataset.j18NewVolume=''}
+  });control(output,'Tillbaka',()=>draw());focusOutput()
+ }
  function draw(){
   clear();output.classList.add('jf-story');nav.hidden=true;face(phase===2?4:2);
   const title=document.createElement('strong');title.textContent='Hur stor del av en liter är 1 cm³?';output.append(title);
@@ -1568,15 +1655,16 @@ function litreQuestionHelp(initial=0){
   if(phase>=2)art+='<text x="215" y="105" text-anchor="middle" font-size="14" fill="#173b48">10 lager</text><text x="215" y="126" text-anchor="middle" font-size="14" fill="#006757">= 1 000 kuber</text>';
   fig.innerHTML='<svg viewBox="0 0 310 160" role="img" aria-label="Kub med kanten 10 centimeter'+(phase?' och hundra rutor i ett lager':'')+'" style="width:100%;display:block">'+art+'</svg>';
   const cap=document.createElement('figcaption');cap.textContent='Varje liten kub har kanten 1 cm och volymen 1 cm³. Bilden visar ett av kubens lager.';fig.append(cap);output.append(fig);
-  const texts=['En liter är 1 dm³. En kub med kanten 1 dm har kanten 10 cm. Hur många centimeter ryms längs en kant?','Längs en kant ryms 10 småkuber. Ett lager har 10 rader med 10 kuber i varje rad. Det blir 10 · 10 = 100 kuber.','Kuben är också 10 cm hög. Det behövs därför 10 lager med 100 kuber i varje. Totalt ryms 10 · 10 · 10 = 1 000 kuber. En kubikcentimeter är en tusendel av en liter.'];for(let n=0;n<phase;n++)para(texts[n]).className='jf-prior-step';const p=para(texts[phase]);
+  const texts=['En liter är 1 dm³. En kub med kanten 1 dm har kanten 10 cm. Hur många centimeter ryms längs en kant?','Längs en kant ryms 10 småkuber. Ett lager har 10 rader med 10 kuber i varje rad. Det blir 10 · 10 = 100 kuber.','Kuben är också 10 cm hög. Det behövs därför 10 lager med 100 kuber i varje. Totalt ryms 10 · 10 · 10 = 1 000 kuber. En kubikcentimeter är en tusendel av en liter, alltså 1 mL.'];for(let n=0;n<phase;n++)para(texts[n]).className='jf-prior-step';const p=para(texts[phase]);
   if(phase===2){
    const eq=document.createElement('div');eq.className='jf-volume-equations';eq.innerHTML='<math display="block"><mn>1</mn><mspace width=".2em"/><msup><mi mathvariant="normal">dm</mi><mn>3</mn></msup><mo>=</mo><msup><mrow><mo>(</mo><mn>10</mn><mspace width=".2em"/><mi mathvariant="normal">cm</mi><mo>)</mo></mrow><mn>3</mn></msup><mo>=</mo><msup><mn>10</mn><mn>3</mn></msup><mspace width=".2em"/><msup><mi mathvariant="normal">cm</mi><mn>3</mn></msup><mo>=</mo><mn>1000</mn><mspace width=".2em"/><msup><mi mathvariant="normal">cm</mi><mn>3</mn></msup></math><math display="block"><mn>1</mn><mspace width=".2em"/><msup><mi mathvariant="normal">cm</mi><mn>3</mn></msup><mo>=</mo><mn>0,001</mn><mspace width=".2em"/><mi mathvariant="normal">l</mi></math>';output.append(eq);
-   control(output,'Pröva själv',()=>{tidy();para('Hur många cm³ är 2 liter?');control(output,'Visa svaret',()=>para('2 · 1 000 = 2 000 cm³.'))});
+   control(output,'Pröva själv',volumePractice);
+
   }else control(output,'Nästa steg',()=>{phase++;draw()}).className='jf-primary';
   if(phase)control(output,'Tillbaka',()=>{phase--;draw()});
   control(output,'Visa igen',()=>{phase=0;draw()});
   if(phase)control(output,'Börja från grunden',()=>{phase=0;draw()});
-  const focus=newExplanation(phase===2?output.querySelector('.jf-volume-equations')||p:p,phase===2?'answer':'text');focusOutput();beginGesture(focus);
+  const focus=newExplanation(phase===2?output.querySelector('.jf-volume-equations')||p:p,phase===2?'answer':'text');focusOutput();beginGesture(focus);j18.record("volume",phase);refreshMemory();
  }
  draw()
 }
@@ -1592,6 +1680,7 @@ function lessonHelp(i,mode='why',initial=0){
   if(si&&i===3&&phase)para('0,10 ms = 0,10 · 10⁻³ s. Stora M i Mm/s betyder mega, så hastigheten är 300 · 10⁶ m/s.');
   if(si&&i===3&&phase===2){para('Multiplicera hastigheten med tiden. Sekunderna förkortas bort. Exponenterna ger 6 − 3 = 3.');const math=[...active().querySelectorAll('.step .si-math')].filter(el=>!host.contains(el));for(const eq of [...math].slice(2)){const strip=document.createElement('div');strip.style.overflowX='auto';strip.append(eq.cloneNode(true));output.append(strip)}}
   if(!si&&i===6&&phase===2)para('Samma idé gäller för massa och volym. Noll volym av materialet ger noll massa. Dubbel volym ger dubbel massa.');
+  if(phase>=1&&!si&&codeFor(i)){j18.record(codeFor(i),phase);refreshMemory()}
   if(phase===1)para(!si&&i===4?'Hur många dm³ ryms i 1 m³? Vad blir då massan?':!si&&i===3?'Vad blir massan av tre sådana aluminiumkuber? Tänk först: en kub har massan 2,7 g.':si&&i===3?'Vad blir 6 − 3 när vi samlar tiopotenserna?':si&&i===7?'Hur många lager behövs?':!si&&i===7?'Hur många gram tillkommer för varje ny kubikcentimeter?':guides[i][2]);
   if(phase===2){
    responsePart=para(b);

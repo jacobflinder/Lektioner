@@ -796,6 +796,63 @@ function Jafla17SplitUnit(raw){
  return {value:s,unit:''};
 }
 
+/* Local explanation memory. No network, identifiers or raw answers. */
+function createJafla18Memory({individual,storage=()=>localStorage,now=()=>Date.now(),ttl=30,persistentAllowed=()=>true}){
+ const key='jafla18.explanations.v1', day=()=>Math.floor(now()/86400000);
+ const topics={volume:{label:'Volymenheter – kant, lager och kub',max:2},radical:{label:'Förlänga bråk med en rot',max:7},prefix:{label:'Prefix och enheter',max:4},precision:{label:'Värdesiffror',max:3},density:{label:'Densitet och formelomskrivning',max:5},slope:{label:'Densitet och lutning',max:4}};
+ const valid=(code,step)=>Object.hasOwn(topics,code)&&Number.isInteger(step)&&step>=0&&step<=topics[code].max;
+ let session=new Map(),ignored=new Set(),shownHere=new Set();
+ const read=()=>{if(!individual()||!persistentAllowed())return null;try{const stored=storage().getItem(key);if(stored===null)return {v:1,enabled:true,items:[]};const raw=JSON.parse(stored);if(raw?.v!==1||raw.enabled!==true||!Array.isArray(raw.items))return null;
+ const items=raw.items.filter(x=>x&&valid(x.code,x.step)&&Number.isInteger(x.day)&&x.day<=day()&&day()-x.day<ttl).map(({code,step,day})=>({code,step,day}));const clean={v:1,enabled:true,items:[...new Map(items.map(x=>[x.code,x])).values()]};if(JSON.stringify(raw)!==JSON.stringify(clean))write(clean);return clean}catch{return null}};
+ function write(data){try{storage().setItem(key,JSON.stringify(data));return true}catch{return false}}
+ function enable(){return individual()&&persistentAllowed()&&write({v:1,enabled:true,items:[]})}
+ function disable(){try{storage().setItem(key,JSON.stringify({v:1,enabled:false,items:[]}))}catch{}reset()}
+ function erase(){const data=read();if(data)write({v:1,enabled:true,items:[]});reset()}
+ function remove(code){const data=read();if(data)write({...data,items:data.items.filter(x=>x.code!==code)});ignored.add(code)}
+ function record(code,step){const data=read();if(!data||!valid(code,step))return false;shownHere.add(code);return write({...data,items:[...data.items.filter(x=>x.code!==code),{code,step,day:day()}]})}
+ function reset(){session.clear();ignored.clear();shownHere.clear()}
+ function attempt(code,task,{correct,assisted=false,known=false,first=false}){
+  if(!individual()||!Object.hasOwn(topics,code))return {};
+  const old=session.get(code)||{task:null,errors:0,help:false,streak:0,offered:false};
+  const different=old.task!==null&&old.task!==task;
+  const priorHelp=old.help,priorErrors=old.errors;
+  if(correct&&first&&!assisted){if(different||old.task===null)old.streak++;old.errors=0}
+  else if(!correct){old.streak=0;if(known)old.errors++}
+  else old.streak=0;
+  if(assisted)old.help=true;
+  const praise=!!(correct&&first&&!assisted&&different&&priorHelp);
+  const suggest=!!(different&&priorErrors>=2&&old.streak<2&&!old.offered&&!ignored.has(code));
+  if(suggest)old.offered=true;
+  if(old.streak>=2){old.help=false;old.errors=0;ignored.add(code)}
+  old.task=task;session.set(code,old);return {praise,suggest,mastered:old.streak>=2}
+ }
+ function recall(code){return individual()&&!ignored.has(code)&&!shownHere.has(code)&&!!read()?.items.some(x=>x.code===code)}
+ function markHelp(code){if(!individual())return;const old=session.get(code);if(old)old.help=true}
+ function dismiss(code){ignored.add(code)}
+ return {key,topics,read,enable,disable,erase,remove,record,reset,attempt,recall,dismiss,valid,markHelp};
+}
+function mountJafla18Settings(memory,host,individual){
+ const root=document.createElement('details');root.dataset.j18Settings='';root.setAttribute('data-focus-exclude','');
+ const summary=document.createElement('summary');summary.textContent='Jaflas minne på den här enheten';root.append(summary);
+ const body=document.createElement('div');root.append(body);host.append(root);
+ const btn=(name,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=fn;body.append(b);return b};
+ function clearRecaps(){document.querySelectorAll("[data-j18-recall]").forEach(x=>x.remove())}
+ function refresh(){root.hidden=!individual();body.replaceChildren();if(root.hidden){root.open=false;return}
+  const p=document.createElement('p');p.textContent='Tillfälligt minne under arbetspasset. Nollställ när du byter elev. Minnet för visade förklaringar är på i individuellt läge och finns endast i din webbläsarprofil. En annan webbläsare eller profil har eget minne. Rensade webbplatsdata tar bort minnet. Använd inte på delad dator. Poster gallras efter 30 dagar.';body.append(p);
+  btn('Nollställ arbetspassets minne',()=>{memory.reset();clearRecaps();refresh()});
+  const data=memory.read();
+  if(!data){const t=document.createElement('p');t.textContent='Minnet är avstängt eller lagringen är otillgänglig.';body.append(t);btn('Slå på lokalt minne',()=>{if(!memory.enable())t.textContent='Lagring är inte tillgänglig.';else refresh()});return}
+  for(const item of data.items){const row=document.createElement('p');row.textContent=memory.topics[item.code].label+' ';body.append(row);const b=document.createElement('button');b.type='button';b.textContent='Ta bort';b.onclick=()=>{memory.remove(item.code);clearRecaps();refresh()};row.append(b)}
+  btn('Radera alla förklaringar',()=>{memory.erase();clearRecaps();refresh()});
+  btn('Stäng av och radera minnet',()=>{memory.disable();clearRecaps();refresh()});
+ }
+ root.addEventListener('toggle',()=>{if(root.open)refresh()});
+ addEventListener('storage',e=>{if(e.key===memory.key||e.key===null){memory.reset();document.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove());refresh()}});
+ addEventListener('pagehide',()=>{memory.reset();document.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove())});
+ new MutationObserver(()=>{if(!individual()){memory.reset();document.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove());if(!root.hidden)refresh()}else if(root.hidden)refresh()}).observe(document.body,{attributes:true,attributeFilter:['class']});
+ refresh();return refresh
+}
+
 const J15=createJafla15();
 const J15Kind="exact";
 function ownAnswer(){
@@ -805,8 +862,8 @@ function ownAnswer(){
   clear();$('heading').textContent='Träna med eget svar';$('result').hidden=false;$('face').src=poses[2];
   const taskLevel=level;let taskSerial=serial++;let q=J15.make(J15Kind,slide,taskSerial,taskLevel);
   for(let tries=0;tries<11&&q.prompt===previous;tries++){taskSerial=serial++;q=J15.make(J15Kind,slide,taskSerial,taskLevel)}
-  previous=q.prompt;
-  const explanation=document.createElement('p');explanation.textContent=q.prompt;$('explain').append(explanation);
+  previous=q.prompt; $('feedback').dataset.j18Task=String(taskSerial);
+  const explanation=document.createElement('p');explanation.textContent=q.prompt;const fraction=/^Skriv (\d+)\/√([23]) exakt med heltal i nämnaren[.]$/.exec(q.prompt);if(fraction){explanation.replaceChildren(document.createTextNode('Skriv '));const span=document.createElement('span');span.innerHTML=J15.preview(fraction[1]+'/sqrt('+fraction[2]+')');explanation.append(span,document.createTextNode(' exakt med heltal i nämnaren.'))}$('explain').append(explanation);
   $('figure').innerHTML=q.figure;
   const form=document.createElement('form');form.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:end;min-width:0';
   const label=document.createElement('label');label.style.cssText='flex:1 1 160px;min-width:0;display:grid;gap:5px';
@@ -838,6 +895,8 @@ function ownAnswer(){
    feedback(a.text);
    j15React(a.status==='correct');if(a.status==='unsupported')return;
    attempts++;
+   const root=slide===2?2:slide===5&&/30°/.test(q.prompt)?3:slide===7?Number(/√([23])/.exec(q.prompt)?.[1]):0;
+   if(root===2||root===3)send('jafla18:attempt',{index:slide,root,task:taskSerial,correct:a.status==='correct',known:a.known===true,assisted:usedHelp,first:attempts===1});
    if(a.status==='correct'){
     correct=true;diagnosis.hide();diagnoseButton.disabled=true;check.disabled=true;input.readOnly=true;tools.querySelectorAll('button').forEach(b=>b.disabled=true);
     if(attempts===1&&!usedHelp){streak++;if(streak>=2){level=Math.min(2,level+1);streak=0;feedback(a.text+' Två uppgifter utan ledtråd!')}}else{streak=0;feedback(a.text+' Pröva en ny uppgift utan ledtråd.');}
@@ -853,6 +912,7 @@ function ownAnswer(){
    if(!pair){pair=document.createElement('div');pair.className='solution-pair';const side=document.createElement('div');side.append(...$('figure').childNodes);const work=document.createElement('div');work.className='pair-steps';pair.append(side,work);$('steps').append(pair)}
    if(s.figure)pair.firstElementChild.innerHTML=s.figure;
    const article=document.createElement('article');article.className='solution-step';const title=document.createElement('h3');title.textContent='Steg '+(revealed+1)+' · '+s.title;article.append(title);const content=document.createElement('div');content.innerHTML=s.body;article.append(content);pair.lastElementChild.append(article);
+   if([2,5,7].includes(slide)&&/förläng|nämnaren.*rot/i.test(s.title+' '+s.body))send('jafla18:shown',{index:slide,code:'radical',step:Math.min(7,revealed)});
    revealed++;if(revealed===q.steps.length){reveal.disabled=true;reveal.textContent='Hela lösningen visas'}
   });
   $('nav').append(diagnoseButton,hint,reveal,button('Ny uppgift',()=>{if(!correct)streak=0;next()}),button('Till förklaringen',()=>choose('basic','Jag fattar inte')));
@@ -860,7 +920,20 @@ function ownAnswer(){
  next();
 }
 
-function context(i){index=i;variant=0;lastExercise='';seenBaseExercises.clear();clear();$('result').hidden=true;$('face').src=poses[0];$('context').textContent='Bild '+(i+1)+' av '+data.length+' · '+data[i].title;$('actions').replaceChildren();for(const [label,key] of buttons){if((key==='easier'&&!data[i].problems[0].length)||(key==='challenge'&&!data[i].problems[2].length)||(key==='quiz'&&data[i].problems[1].length<2))continue;$('actions').append(button(label,()=>choose(key,label)))}if([2,4].includes(i))$('actions').append(button('Undersök sambandet',()=>exploreModel("exact")));if(J15.map[J15Kind]?.[i])$('actions').append(button('Träna med eget svar',ownAnswer));}
+
+ window.addEventListener('message',e=>{
+  if(e.source!==parent||e.origin!==origin)return;
+  const d=e.data,feedback=$('feedback');
+  if(d?.type==='jafla18:clear'){feedback.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove());return}
+  if(d?.type!=='jafla18:recall'||d.index!==index||String(d.task)!==feedback.dataset.j18Task||![2,3].includes(d.root)||feedback.hidden||!['praise','offer'].every(k=>typeof d[k]==='boolean'))return;
+  feedback.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove());
+  if(!d.praise&&!d.offer)return;
+  const box=document.createElement('div');box.dataset.j18Recall='';box.style.cssText='margin-top:8px;padding:8px;border:1px solid #aac2c6;border-radius:8px;background:#fff';
+  const p=document.createElement('p');p.textContent=d.praise?'Nu klarade du en ny uppgift själv efter tidigare stöd. Bra jobbat!':'Vill du se igen varför vi får förlänga med roten ur '+(d.root===2?'två':'tre')+'?';box.append(p);
+  if(d.offer){const yes=button('Visa återblick',()=>{const t=document.createElement('p');t.textContent='Multiplicera med 1 skrivet som samma positiva rot i täljare och nämnare. Då bevaras värdet i bråket.';box.append(t);const formula=document.createElement('div');const m=document.createElement('span');m.innerHTML='<math><mfrac><msqrt><mn>'+d.root+'</mn></msqrt><msqrt><mn>'+d.root+'</mn></msqrt></mfrac><mo>=</mo><mn>1</mn></math>';formula.append(m);box.append(formula);yes.disabled=true});box.append(yes)}
+  box.append(button('Stäng återblick',()=>box.remove()));feedback.append(box);
+ });
+ function context(i){index=i;variant=0;lastExercise='';seenBaseExercises.clear();clear();$('result').hidden=true;$('face').src=poses[0];$('context').textContent='Bild '+(i+1)+' av '+data.length+' · '+data[i].title;$('actions').replaceChildren();for(const [label,key] of buttons){if((key==='easier'&&!data[i].problems[0].length)||(key==='challenge'&&!data[i].problems[2].length)||(key==='quiz'&&data[i].problems[1].length<2))continue;$('actions').append(button(label,()=>choose(key,label)))}if([2,4].includes(i))$('actions').append(button('Undersök sambandet',()=>exploreModel("exact")));if(J15.map[J15Kind]?.[i])$('actions').append(button('Träna med eget svar',ownAnswer));}
 
 function exploreModel(kind){
  clear();$('heading').textContent='Undersök sambandet';$('result').hidden=false;$('face').src=poses[1];
@@ -2384,7 +2457,7 @@ let previous='';new MutationObserver(()=>{const text=feedback.textContent.trim()
  const point=document.createElement('span');point.className='j17-point';point.setAttribute('role','img');point.setAttribute('aria-label','Jafla pekar mot det nya steget');
  const root=document.getElementById('result');
  if(!root)return;
- const allowed='#steps .solution-step,#explain p,#figure figure,#feedback p,#feedback,#explain math';
+ const allowed='#steps .solution-step,#explain p,#figure figure,#feedback [data-j18-recall],#feedback p,#feedback,#explain math';
  new MutationObserver(records=>{
   if(root.hidden){point.remove();return}
   let target=null;
@@ -2481,7 +2554,7 @@ let previous='';new MutationObserver(()=>{const text=feedback.textContent.trim()
    svg.style.cssText='width:calc(100% - 64px);max-width:380px;display:block;margin:0';
    holder.replaceChildren(avatar,svg);
   }
-  let shown=0;const next=button('Nästa steg',()=>reveal(shown+1));const back=button('Föregående steg',()=>reveal(shown-1));const again=button('Börja om',()=>reveal(1));function reveal(count){shown=Math.max(1,Math.min(ls.length,count));items.replaceChildren();for(let i=0;i<shown;i++){const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;align-items:center;margin:8px 0';const hand=document.createElement('span');hand.className='j17-point';hand.setAttribute('aria-label','Jafla pekar');const p=document.createElement('div');p.style.minWidth='0';const line=ls[i];if(line.startsWith('@'))p.innerHTML=J15.preview(line.slice(1));else if(line.startsWith('#')&&sym[line.slice(1)])p.innerHTML='<math display="block">'+sym[line.slice(1)]+'</math>';else p.textContent=line;if(i===shown-1&&!(isFigure&&[1,3].includes(index)))row.append(hand);row.append(p);items.append(row)}drawConstruction(shown);next.hidden=shown>=ls.length;back.hidden=shown<=1;again.hidden=shown<=1}
+  let shown=0;const next=button('Nästa steg',()=>reveal(shown+1));const back=button('Föregående steg',()=>reveal(shown-1));const again=button('Börja om',()=>reveal(1));function reveal(count){shown=Math.max(1,Math.min(ls.length,count));items.replaceChildren();for(let i=0;i<shown;i++){const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;align-items:center;margin:8px 0';const hand=document.createElement('span');hand.className='j17-point';hand.setAttribute('aria-label','Jafla pekar');const p=document.createElement('div');p.style.minWidth='0';const line=ls[i];if(line.startsWith('@'))p.innerHTML=J15.preview(line.slice(1));else if(line.startsWith('#')&&sym[line.slice(1)])p.innerHTML='<math display="block">'+sym[line.slice(1)]+'</math>';else p.textContent=line;if(i===shown-1&&!(isFigure&&[1,3].includes(index)))row.append(hand);row.append(p);items.append(row)}drawConstruction(shown);if(((index===2&&shown>=4)||(index===5&&shown>=5)||(index===7&&shown>=2))&&!isFigure)send('jafla18:shown',{index,code:'radical',step:shown-1});next.hidden=shown>=ls.length;back.hidden=shown<=1;again.hidden=shown<=1}
   holder=document.createElement('div');local.insertBefore(holder,items);
   nav.append(next,back,again,button('Tillbaka till Jafla',()=>close()));reveal(1);
   if(isFigure&&[1,3].includes(index))drawConstruction(shown);else send('jafla:guide-figure',{index,generation:++generation});

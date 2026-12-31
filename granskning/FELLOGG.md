@@ -732,3 +732,20 @@ Riktat webbläsarprov: samma bild valdes i två lägen utan återställning. Nä
 
 ### J17-LUNA-17 · 2026-12-31 · P2 · PR 652
 WebKit 390, Densitet bild 2: den sammanhängande omvandlingen från meter per minut till meter per timme överskred bildytan i tre tillstånd i körning 52983438184. Delade likheten i två fullständiga likheter med samma faktorer och enheter. Fyra källkort och lektionsbindningen omgranskade och uppdaterade. Lokala matematik- och publiceringsprov passerar. Omprov i WebKit återstår.
+
+### J18-LUNA-01 · 2026-12-31 · P2 · Åtgärdad
+- Ma3c Exakta trigonometriska värden, bild 4. Den statiska SVG-triangeln i index.html hade höjd 255 och bas 361 i stället för en liksidig proportion. Den dynamiska konstruktionen använde korrekta proportioner. Reservbilden har nu bas 290 och höjd 251,147, med flyttade etiketter. Kontrollera statisk och dynamisk geometri i browserprovet.
+- De fyra källkorten och deras källkarta är återbundna efter granskning av att endast SVG-geometrin ändrades. Vid första CI-omprovet upptäcktes den saknade kortbindningen. Lokala katalog- och publiceringsprov passerar efter rättelsen. Slutlig webbläsar- och publiceringskontroll återstår.
+
+### J18-LUNA-02 · 2026-12-31 · P1 · Blockerad
+
+Ma3c Exakta trigonometriska värden hänvisar till s. 221 och 4113–4119. Lärarens plan anger s. 221, medan en extern plan för 5000+ 3c 2021 anger s. 219 och en annan uppgiftsfördelning. Planerna kan avse olika upplagor eller urval. Den aktuella bokens relevanta sidor och samtliga deluppgifter har inte kunnat verifieras. Fy1:s sid- och uppgiftsintervall stöds av kursplaneringen och tidigare källkartor, men fullständig kontroll av deluppgifterna saknas även där. Verifiera aktuell upplaga och aktuella sidor innan publiceringsgrinden K10 stängs. Ingen sid- eller metodändring görs utifrån en extern plan ensam.
+
+### J18-LUNA-03 · 2026-12-31 · P2 · Åtgärdad
+
+Webbläsarproven 53011888977 och 53011888974 upptäckte att Jaflas öppningsknapp saknades i Ma3c. Den statiska triangelrättelsen ändrade HTML-filens Git-blob, men Jaflas källskydd hade kvar det tidigare värdet. Uppdaterade källskyddet och granskningspostens digest. Ett enhetsprov binder nu skyddet till den faktiska HTML-filen. Ny webbläsarkörning krävs.
+### J18-LUNA-04 · 2026-12-31 · P2 · Åtgärdad
+
+Pilotproven i Chromium och WebKit i körning 53014004596 valde första triangelns SVG, som hör till kvadratbilden, när den liksidiga reservfiguren skulle mätas. Provet avgränsas nu till bilden ”Den halva liksidiga triangeln”. Ett lokalt geometriprov ger sidlängderna 290, 289,9997 och 289,9997. Ny körning i båda webbläsarna krävs.
+
+Omprovet [53016567041](https://github.com/jacobflinder/Lektioner/actions/runs/53016567041) passerade i Chromium och WebKit. Rättelsen av testets urval är verifierad.
