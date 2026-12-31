@@ -19,7 +19,7 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
     await answer.fill('100');
     assert.doesNotMatch(await guide.locator('.jf-math-preview').innerText(),/cm|kg/);
     await guide.getByRole('button',{name:'Kontrollera mitt svar'}).click();
-    assert.match(await guide.locator('.jf-math-feedback').innerText(),/3 faktorer 10/);
+    assert.match(await guide.locator('.jf-math-feedback').textContent(),/3 faktorer 10/);
     await answer.fill('1000');await guide.getByRole('button',{name:'Kontrollera mitt svar'}).click();
     assert.match(await guide.locator('.jf-math-feedback').innerText(),/Ditt värde stämmer/);
     await guide.getByRole('button',{name:'Ny uppgift',exact:true}).click();
