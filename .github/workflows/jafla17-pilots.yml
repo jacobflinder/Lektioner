@@ -1,5 +1,13 @@
 name: Jafla 1.7 pilot QA
 on:
+  push:
+    branches: ['sol/jafla-1.7-piloter']
+    paths:
+      - 'jafla/pedagogik/jafla17*'
+      - 'fy1/kapitel-2/**'
+      - 'mato1c/kapitel-4/exakta-trigonometriska-varden/**'
+      - '.github/qa/jafla17-*'
+      - '.github/workflows/jafla17-pilots.yml'
   pull_request:
     paths:
       - 'jafla/pedagogik/jafla17*'
