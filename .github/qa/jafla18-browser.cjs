@@ -37,10 +37,28 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
   await host.getByRole('button',{name:'Öva själv'}).click();
   const input=host.getByRole('textbox',{name:'Beräkning'});await input.fill('2/3');await host.getByLabel('Svarets enhet').selectOption('g');await host.getByRole('button',{name:'Kontrollera mitt svar'}).click();
   assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),studentSnapshot);await page.screenshot({path:'/tmp/j17-evidence/j18-densitet.png',fullPage:true});
+  assert(!await host.getByText('Visa återblick',{exact:true}).count(),'Massuppgiften ska inte föreslå literomvandling');
+  for(const [question,heading] of [
+   ['Hur räknar jag ut massan om jag vet volymen och densiteten?','Hur beräknar vi massan?'],
+   ['Hur får jag ut volymen om jag känner massan och densiteten?','Hur får vi volymen ensam?'],
+   ['Varför delar man massan med volymen för att få densiteten?','Varför delar vi massan med volymen?'],
+   ['Hur räknar jag ut densiteten om jag vet massan och volymen?','Varför delar vi massan med volymen?']
+  ]){
+   await host.locator('#jafla-free-question').fill(question);
+   await host.getByRole('button',{name:'Hitta förklaring',exact:true}).click();
+   await host.getByText(heading,{exact:true}).waitFor({timeout:5000});
+   await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
+   assert(await host.locator('.jf-current-step math').count());
+  }
+  await page.screenshot({path:'/tmp/j17-evidence/j18-density-question.png',fullPage:true});
   await page.goto(base+'mato1c/kapitel-4/exakta-trigonometriska-varden/?larare=1');await page.locator('#jump').selectOption('7');
   await page.locator('#jafla-launch').click();await page.locator('.slide.active [data-reveal="rationalize-two"]').click();await page.locator('.slide.active .j17-local-link').last().click();
   let frame=page.frameLocator('#jafla-drawer iframe');await frame.locator('#j17-local').getByRole('button',{name:'Nästa steg'}).click();
   await page.waitForFunction(k=>{const x=JSON.parse(localStorage.getItem(k));return x?.items.some(i=>i.code==='exact7')&&x?.items.some(i=>i.code==='radical')},key);
+  await frame.locator('#j17-local').getByRole('button',{name:'Nästa steg'}).click();
+  assert.equal(await frame.locator('#j17-local .j17-point').count(),1);
+  assert(await frame.locator('#j17-local math mfrac').count()>=4);
+  await page.screenshot({path:'/tmp/j17-evidence/j18-extend.png',fullPage:true});
   const canonical=raw=>{const x=JSON.parse(raw);return {...x,items:x.items.slice().sort((a,b)=>a.code.localeCompare(b.code))}};
   const studentWithTrig=await page.evaluate(k=>localStorage.getItem(k),key);
   assert(JSON.parse(studentWithTrig).items.some(x=>x.code==='volume'));

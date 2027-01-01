@@ -954,12 +954,12 @@ function courseBridge(i){
 const codeFor=i=>si?({0:'powers',1:'speed',2:'prefix',3:'speed',4:'models',5:'precision',6:'prefix',7:'volume'})[i]:({0:'density',1:'speed',2:'precision',3:'density',4:'density',5:'density',6:'proportion',7:'slope',8:'units'})[i];
 function memoryReminder(i,feedback,outcome){
  let code=codeFor(i);if(!code||!memoryIndividual()||!j18.read())return;
- if(!si&&i===3&&!outcome.praise&&!outcome.suggest&&j18.recall('volume'))code='volume';
+ if(!si&&i===4&&!outcome.praise&&!outcome.suggest&&j18.recall('volume'))code='volume';
  if(outcome.praise){const p=document.createElement('p');p.dataset.j18Recall='';p.textContent='Nu klarade du en ny uppgift själv efter tidigare stöd. Bra jobbat! Kontrollera gärna att enheten passar den sökta storheten.';feedback.append(p)}
  if(outcome.mastered||!(outcome.suggest||j18.recall(code)))return;
  j18.dismiss(code);
  const card=document.createElement('div');card.dataset.j18Recall='';card.style.cssText='padding:8px;border:1px solid #aac2c6;border-radius:8px';const p=document.createElement('p');p.textContent=code==='volume'?'Vi har tittat på hur en kub byggs av lager. Vill du se hur det hjälper med volymenheten?':'Vill du återkomma till förklaringen av '+j18.topics[code].label.toLowerCase()+'?';card.append(p);
- control(card,'Visa återblick',()=>{if(!memoryIndividual())return;if(code==='volume'){if(si)siQuestionHelp(i);else litreQuestionHelp()}else if(si&&siQuestionSteps[i])siQuestionHelp(i);else lessonHelp(i)});
+ control(card,'Visa återblick',()=>{if(!memoryIndividual())return;if(!si&&[3,4,5].includes(i)){targetedHelp(({3:'solve-mass',4:'density-unit',5:'solve-volume'})[i],i)}else if(si&&siQuestionSteps[i])siQuestionHelp(i);else lessonHelp(i)});
  control(card,'Inte nu',()=>card.remove());feedback.append(card)
 }
 // A single six-frame pointing gesture, rendered locally as a one-shot sprite.
@@ -1373,7 +1373,7 @@ const css=document.createElement('style');css.textContent=`
 #fy1-kursstart-jafla .jf-art{max-width:23rem;background:white;padding:8px;border-radius:10px;margin:10px auto}
 #fy1-kursstart-jafla math{font-size:1.15em;margin-block:7px}
 #fy1-kursstart-jafla .jf-math-preview{min-height:1.5em;text-align:left}
-#fy1-kursstart-jafla .jf-math-preview math{display:inline-block;margin:4px 0;max-width:100%}
+#fy1-kursstart-jafla .jf-math-preview math{display:inline math;margin:4px 0;max-width:100%}
 #fy1-kursstart-jafla .jf-math-pad{display:flex;flex-wrap:wrap;gap:4px;margin-block:4px 10px}
 #fy1-kursstart-jafla label:has(input[aria-label='Beräkning']),#fy1-kursstart-jafla label:has(textarea[aria-label='Mina formelomskrivningar']){display:block}
 #fy1-kursstart-jafla input[aria-label='Beräkning'],#fy1-kursstart-jafla textarea[aria-label='Mina formelomskrivningar']{display:block;width:min(100%,28rem);box-sizing:border-box;font:inherit;padding:.45em;border:1px solid #9bb9bf;border-radius:6px}
@@ -1589,7 +1589,7 @@ function siMathText(text){
 const siQuestionSteps={
  0:[
   ['Räkna uppåt','Varje steg upp i exponenten multiplicerar talet med tio. Tre faktorer tio ger tusen.','10³ = 10 · 10 · 10 = 1 000'],
-  ['Gå åt andra hållet','När exponenten minskar med ett delar vi med tio. Från ett till exponenten minus tre blir det tre sådana divisioner.','10⁻³ = 1/10³ = 0,001'],
+  ['Gå åt andra hållet','När exponenten minskar med ett delar vi med tio. Från exponenten noll till minus tre går vi från ett till en tiondel, en hundradel och till sist en tusendel.','10⁻³ = 1/10³ = 0,001'],
   ['Kontrollera tecknet','En negativ exponent ger här ett positivt tal mindre än ett. Produkten med motsvarande positiva tiopotens är ett.','10³ · 10⁻³ = 1']
  ],
  2:[
@@ -1671,6 +1671,7 @@ function siQuestionHelp(i){
    if(n<phase)section.className='jf-prior-step';else section.dataset.jfCurrent='';
    const h=document.createElement('strong');h.textContent=heading;section.append(h);
    const p=document.createElement('p');p.append(siMathText(reason));section.append(p);
+   if(si&&i===0&&n===1)for(const e of ['10⁰ = 1','10⁻¹ = 0,1','10⁻² = 0,01']){const m=siEquation(e);m.setAttribute('display','block');section.append(m)}
    if(si&&i===3&&n===3){section.append(siEquation('300 · 0,10 = 30'),siEquation('10⁶ · 10⁻³ = 10³'))}
    if(equation){const eq=siEquation(equation);section.append(eq)}
    output.append(section)
@@ -1934,6 +1935,8 @@ function questionIntent(raw,i,isSI){
   if(/(?:sista|avslutande|slut).*noll|noll.*(?:sista|avslutande)/.test(l))return 'trailing-zero';
   if(/^(?:[Vv]ad (?:betyder|står) )?M(?: för)?[? ]*$/.test(q))return 'mega';
   if(/^(?:[Vv]ad (?:betyder|står) )?m(?: för)?[? ]*$/.test(q))return 'milli-meter';
+  if(/10\s*\^?\s*[−⁻-][¹²³123](?![⁰¹²³⁴⁵⁶⁷⁸⁹\d])|tio upphöjt till minus/.test(l))return 'negative-power';
+  if(i===7&&/(?:dm[³3]|dm\^3|kubikdecimeter)/.test(l)&&/(?:cm[³3]|cm\^3|kubikcentimeter)/.test(l))return 'dimensions';
   if(/(?:negativ|minus|invers|tusendel).*(?:exponent|10)|(?:10\s*\^?\s*[−⁻-][³²\d]+|negativ exponent).*(?:negativ|betyder|varför)/i.test(q))return 'negative-power';
   if(/försvinner|förkortas|tar ut.*sekund|sekund.*tar ut/.test(l)&&/sekund|enhet/.test(l))return 'seconds';
   if(/30\s*(?:000\s*m|km)|(?:ljus|ljuset).*(?:sträck|långt)|(?:sträck|långt).*ljus/.test(l))return 'light';
@@ -1941,12 +1944,20 @@ function questionIntent(raw,i,isSI){
   if(/5[,.]2\s*mg|(?:gram|\bg\b).*(?:milligram|\bmg\b)|(?:milligram|\bmg\b).*(?:gram|\bg\b)/.test(l))return 'milligram';
   if(/(?:1000|1\s000|tusen).*(?:100|hundra)|(?:100|hundra).*(?:1000|1\s000|tusen)|(?:kubik|dm³|dm3|cm³|cm3).*(?:varför|hur många)/.test(l)&&i===7)return 'dimensions';
  }else{
-  if(/(?:tyngst|tyngre|störst massa|större massa)/.test(l)&&/densitet/.test(l))return 'mass-density';
-  if(/liter|\bl\b/.test(l)&&/cm[³3]|kubikcentimeter/.test(l))return 'litre';
-  if(/(?:delar|halverar|skär|kapar).*(?:kloss|bit|material|volym)|(?:densitet).*(?:delar|halverar|skär|kapar)/.test(l))return 'split';
+  const cubic=/(?:cm[³3]|cm\^3|kubikcentimeter)/.test(l);
   if(/g\s*\/\s*cm[³3].*kg\s*\/\s*m[³3]|kg\s*\/\s*m[³3].*g\s*\/\s*cm[³3]/.test(l))return 'density-unit';
-  if(/(?:massan|massa|\bm\b).*ensam|(?:beräkna|räkna ut|bestämma|får|löser).*\bmassan\b|varför.*multiplicera.*densitet/.test(l)&&!/volymen.*ensam/.test(l))return 'solve-mass';
-  if(/(?:får|löser|räknar|bestämmer|beräkna).*\b(?:ut )?(?:v|volymen|volym)\b|\b(?:v|volymen|volym)\b.*ensam/.test(l))return 'solve-volume';
+  if(cubic&&/liter|\bl\b|dm[³3]|dm\^3|kubikdecimeter/.test(l)&&!/kg|g\s*\//.test(l))return 'litre';
+  if(/(?:tyngst|tyngre|störst massa|större massa)/.test(l)&&/densitet/.test(l))return 'mass-density';
+  // A cut in a physical object is different from dividing two quantities.
+  if(/(?:delar|halverar|skär|kapar|delas|halveras) (?:vi |man |jag )?(?:en |ett |samma |den )?(?:kloss|bit|material|på mitten|i två)|(?:kloss|bit|material).{0,25}(?:delas|halveras|kapas|skärs)|halverar (?:både )?(?:massan och )?volymen/.test(l))return 'split';
+  if(/(?:delar|dividerar|dela|dividera|delat)\s+(?:(?:vi|man|jag) )?(?:massan?|m) (?:med|genom) (?:volym(?:en)?|v)\b|massan? (?:delad|delat|dividerad) med volym/.test(l))return 'solve-density';
+  if(/(?:delar|dividerar|dela|dividera) (?:vi |man |jag )?(?:massan?|m) med (?:densitet|ρ)/.test(l))return 'solve-volume';
+  if(/varför.*multiplicera.*(?:densitet.*volym|volym.*densitet)/.test(l))return 'solve-mass';
+  // Only match the requested quantity next to a question verb, not later givens.
+  const goal=l.match(/(?:räkn(?:a|ar)|beräkn(?:a|ar)|bestäm(?:ma|mer)?|få(?:r)?|ta(?:r)? fram|lös(?:a|er)?|sök(?:a|er)?|hitta(?:r)?|vad (?:är|blir)|hur (?:stor|hög) (?:är|blir))\s+(?:(?:jag|vi|man|du|ut|fram|själva|då|på)\s+)*(massan?|volym(?:en)?|densitet(?:en)?|rho|ρ|m|v)(?![a-zåäö])/u)
+   ||l.match(/(?:^|\s)(massan?|volym(?:en)?|densitet(?:en)?|rho|ρ|m|v)\s+(?:ensam|söks|ska beräknas)/u);
+  if(goal)return /^(?:m|massa)/.test(goal[1])?'solve-mass':/^v/.test(goal[1])?'solve-volume':'solve-density';
+  if(/varför.*multiplicera.*densitet/.test(l))return 'solve-mass';
   if(/lutning.*densitet|densitet.*lutning|delar.*27.*10/.test(l))return 'slope';
   if(/origo|(?:linjen|grafen).*noll/.test(l))return 'origin';
   if(/brant|(?:lutning).*(?:större|högre)/.test(l))return 'steep';
@@ -1954,8 +1965,13 @@ function questionIntent(raw,i,isSI){
  return null
 }
 const targeted={
- 'solve-mass':[5,'Hur beräknar vi massan?',[
-  ['Utgå från definitionen','Densitet är massa per volymenhet. Vi söker massan, inte densiteten.','ρ = m/V'],
+ 'solve-density':[3,'Varför delar vi massan med volymen?',[
+  ['Vad betyder per?', 'Vi vill veta hur många gram som hör till en enda kubikcentimeter. Tänk dig en homogen kloss med massan 12 g och volymen 4 cm³.','ρ = m/V'],
+  ['Fördela massan lika','De fyra lika stora kuberna är av samma material. Därför har de samma massa. Vi delar 12 gram lika mellan fyra kuber.','ρ = 12 g / 4 cm³ = 3 g/cm³'],
+  ['Kontrollera med hela klossen','Varje kub har massan 3 g. Fyra sådana kuber ska ge tillbaka den ursprungliga massan.','m = ρ · V = 3 g/cm³ · 4 cm³ = 12 g']
+ ]],
+ 'solve-mass':[3,'Hur beräknar vi massan?',[
+  ['Utgå från definitionen','Densiteten anger massan per kubikcentimeter. För att få hela massan räknar vi ihop bidraget från varje kubikcentimeter.','ρ = m/V'],
   ['Gör samma sak i båda leden','Multiplicera båda leden med V. På höger sida förkortas V bort när V är större än noll.','ρ · V = (m/V) · V = m'],
   ['Beräkna massan','Varje kubikcentimeter av materialet bidrar med 2,7 g. Tre kuber har därför massan 8,1 g.','m = ρ · V = 2,7 g/cm³ · 3 cm³ = 8,1 g']
  ]],
@@ -1964,13 +1980,18 @@ const targeted={
  'mass-density':[3,'Har den tyngsta alltid högst densitet?',[['Jämför volymerna','En stor bit kan ha större massa även om materialet har lägre densitet. Jämför först lika stora volymer.',''],['Jämför lika stora kuber','En kubikcentimeter aluminium har massan ungefär 2,7 g. En kubikcentimeter vatten har massan ungefär 1 g. Aluminium har högre densitet.','ρ = m/V'],['Pröva olika stora bitar','Fem kubikcentimeter vatten har massan ungefär 5 g. En kubikcentimeter aluminium har massan ungefär 2,7 g. Vattnet har större massa här, trots lägre densitet.','']]],
  'mega':[2,'Vad betyder stora M?',[['Läs prefixet','Stora M i Mm/s betyder mega, en miljon. Lilla m står för meter.','1 Mm = 10⁶ m'],['Läs hela enheten','Snedstrecket läses per. En megameter per sekund är en miljon meter per sekund.','1 Mm/s = 10⁶ m/s']]],
  'milli-meter':[2,'Vad betyder lilla m?',[['Jämför positionen','I m/s står m för meter, men i ms står m direkt före sekund och betyder milli.','1 ms = 10⁻³ s'],['Läs snedstrecket','I m/s står m för meter och s för sekund. Snedstrecket betyder per.','m/s']]],
- 'negative-power':[0,'Är en negativ exponent ett negativt tal?',[['Räkna tre faktorer tio','Tre faktorer tio ger tusen.','10³ = 10 · 10 · 10 = 1 000'],['Vänd på sambandet','Den negativa exponenten betyder att vi tar inversen. Talet är positivt och mindre än ett.','10⁻³ = 1/10³ = 0,001']]],
+ 'negative-power':[0,'Varför blir talet mindre när exponenten minskar?',[
+  ['Följ mönstret','När exponenten minskar med ett delar vi med tio. Från tio kommer vi först till ett.','10⁰ = 10 / 10 = 1'],
+  ['Fortsätt förbi noll','Vi delar ett med tio och får en tiondel. Minustecknet hör till exponenten.','10⁻¹ = 1/10 = 0,1'],
+  ['Dela med tio igen','En tiondel delad med tio är en hundradel.','10⁻² = 1/10² = 0,01'],
+  ['En tusendel','Tre divisioner med tio ger samma resultat som att dela ett med tusen.','10⁻³ = 1/10³ = 0,001']
+ ]],
  'seconds':[3,'Varför försvinner sekunderna?',[['Se enheterna','Hastigheten anger meter per sekund. Tiden anger antal sekunder.','s = v · t'],['Förkorta sekunderna','I produkten multipliceras meter per sekund med sekunder. Sekunderna tar ut varandra eftersom samma enhet står i täljare och nämnare.','(m/s) · s = m']]],
  'leading-zero':[5,'Varför räknas inte den första nollan?',[['Visa platsvärdet','De ledande nollorna berättar hur liten massan är. Skriv om talet på grundpotensform så syns värdesiffrorna.','0,0052 g = 5,2 · 10⁻³ g'],['Jämför slutnollan','Den sista nollan i 0,00520 anger ytterligare en värdesiffra. Talvärdet är samma men det andra mätvärdet är angivet med fler siffror.','0,00520 g = 5,20 · 10⁻³ g']]],
  'milligram':[6,'Hur får vi 5,2 mg?',[['Byt enhet','Milli betyder en tusendel. Ett milligram är en tusendels gram.','1 mg = 10⁻³ g'],['Samma massa','Skriv först 0,0052 gram på grundpotensform. Eftersom ett milligram är en tusendels gram behövs tusen gånger fler milligram.','0,0052 g = 5,2 · 10⁻³ g = 5,2 mg']]],
  'split':[3,'Vad händer med densiteten när klossen delas?',[['Utgå från ett homogent material','En kloss har massan 12 g och volymen 4 cm³. Varje kubikcentimeter har samma massa.',''],['Dela i två lika stora bitar','Varje bit får halva massan och halva volymen. Densiteten är fortfarande tre gram per kubikcentimeter.','ρ = 3 g/cm³']]],
  'density-unit':[4,'Hur byter vi densitetsenhet?',[['Byt massa och volym','Ett tusental kubikcentimeter fyller en kubikdecimeter. Tusen gram är ett kilogram.','1 g/cm³ = 1 kg/dm³'],['Byt till kubikmeter','En kubikmeter innehåller tusen kubikdecimeter. Därför innehåller den tusen gånger så stor massa av samma material.','1 kg/dm³ = 1 000 kg/m³']]],
- 'solve-volume':[5,'Hur får vi volymen ensam?',[['Börja med definitionen','Volymen står i nämnaren. Multiplicera båda leden med V.','ρ = m/V'],['Massan blir ensam','Om massan söks kan vi stanna här och skriva m = ρV.','ρV = m'],['Dela båda leden med densiteten','Då blir V ensam. Gram dividerat med gram per kubikcentimeter ger kubikcentimeter.','V = m/ρ']]],
+ 'solve-volume':[5,'Hur får vi volymen ensam?',[['Börja med definitionen','Volymen står i nämnaren. Multiplicera båda leden med V.','ρ = m/V'],['Volymen står nu i en produkt','På höger sida förkortas volymen bort. På vänster sida multipliceras volymen med densiteten.','ρV = m'],['Dela båda leden med densiteten','Då blir V ensam. Gram dividerat med gram per kubikcentimeter ger kubikcentimeter.','V = m/ρ'],['Hur många kuber räcker massan till?','Varje kubikcentimeter har massan 2 g. I 6 g ryms tre sådana delar.','V = 6 g / (2 g/cm³) = 3 cm³']]],
  'slope':[7,'Varför är lutningen densiteten?',[['Jämför två punkter','Välj två skilda volymer av samma homogena material. I vårt separata aluminiumexempel ger 10 cm³ massan 27 g och 20 cm³ massan 54 g.','m = ρV'],['Subtrahera sambanden','Densiteten är samma i båda punkterna. Subtrahera massorna och bryt ut den gemensamma densiteten.','m₂ − m₁ = ρ(V₂ − V₁)'],['Dela med volymändringen','De extra 27 grammen hör till de extra 10 kubikcentimetrarna. Dela ändringarna. Då har du densiteten.','ρ = Δm/ΔV']]],
  'origin':[7,'Varför går linjen genom origo?',[['Noll volym','Vid noll volym finns inget material. Materialets massa blir noll.','m = ρV'],['Skilj material från behållare','Om vi väger en tom behållare också kan den ha massa. Då måste behållarens massa räknas bort innan vi använder modellen.','']]],
  'steep':[7,'Varför är grafen brantare?',[['Samma volymändring','Jämför två material med samma axelskalor och samma volymökning.',''],['Olika massaändring','Materialet som får störst massaökning per kubikcentimeter har störst densitet. Dess linje är brantare.','ρ = Δm/ΔV']]]
@@ -1980,13 +2001,25 @@ function openTargeted(key){
  if(getIndex()!==item[0]){Fy1Lesson.show(item[0]);last=item[0];guide.context(last);showHelp();const b=active()?.querySelector('.jf-link');if(b){origin=b;dock(b)}}
  targetedHelp(key)
 }
-function targetedHelp(key){
+function targetedHelp(key,returnTo=null){
  const item=targeted[key];if(!item)return;
  const [i,title,steps]=item;tidy();let phase=0;
  function draw(){
   clear();output.classList.add('jf-story');nav.hidden=true;face(phase===steps.length-1?4:2);recordCourse(i);
   const h=document.createElement('strong');h.textContent=title;output.append(h);
   const art=diagram(i,Math.min(phase,2));
+  if(key==='solve-density'||key==='solve-volume'){
+   const density=key==='solve-density',count=density?4:3;
+   art.replaceChildren(tiles(Array(count).fill(density?(phase?'3 g':'? g'):'2 g')));
+   const cap=document.createElement('figcaption');cap.textContent=density?'Fyra kuber på 1 cm³ vardera har tillsammans massan 12 g.':'Varje kub har volymen 1 cm³ och massan 2 g.';art.append(cap)
+  }
+  if(key==='negative-power'){
+   const chain=document.createElement('div');chain.style.cssText='display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px';
+   for(const v of ['1','0,1','0,01','0,001'].slice(0,phase+1)){
+    if(chain.childNodes.length)chain.append(' → ');chain.append(siEquation(v))
+   }
+   const caption=document.createElement('figcaption');caption.textContent='Börja på ett. Varje pil betyder att du delar med tio.';art.replaceChildren(chain,caption)
+  }
   if(key==='solve-mass'){art.replaceChildren(tiles(['2,7 g','2,7 g','2,7 g']));const cap=document.createElement('figcaption');cap.textContent='Varje kub har volymen 1 cm³.';art.append(cap)}
   if(key==='compare-ms'){
    art.innerHTML='<svg viewBox="0 0 310 105" role="img" aria-label="Jämförelse av millisekund, meter per sekund och megameter per sekund" style="width:100%;display:block;font:16px system-ui">'+
@@ -2018,6 +2051,8 @@ function targetedHelp(key){
    const section=document.createElement('div');section.className=n===phase?'jf-current-step':'jf-prior-step';
    const label=document.createElement('strong');label.textContent=steps[n][0];section.append(label);
    const p=document.createElement('p');p.append(siMathText(steps[n][1]));section.append(p);
+   if(key==='solve-volume'&&n===1)section.append(siEquation('ρ · V = (m/V) · V'),document.createElement('br'));
+   if(key==='solve-volume'&&n===2)section.append(siEquation('(ρ · V) / ρ = m/ρ'),document.createElement('br'));
    if(key==='split'&&n===0)section.append(siEquation('12 g / 4 cm³'));
    if(key==='split'&&n===1)section.append(siEquation('6 g / 2 cm³'));
    if(key==='slope'&&n===2)section.append(siEquation('27 g / 10 cm³'),siEquation('ρ = 2,7 g/cm³'));
@@ -2025,10 +2060,10 @@ function targetedHelp(key){
    output.append(section);current=section
   }
   if(phase<steps.length-1)control(output,'Nästa steg',()=>{phase++;draw()}).className='jf-primary';
-  else control(output,'Pröva själv',()=>exercise(i)).className='jf-primary';
+  else if(returnTo===null)control(output,key==='solve-density'?'Öva på att beräkna massa':'Pröva själv',()=>exercise(i)).className='jf-primary';
   if(phase)control(output,'Tillbaka',()=>{phase--;draw()});
   control(output,'Visa igen',()=>{phase=0;draw()});
-  const focus=newExplanation(current.querySelector('math:last-of-type')||current,phase===steps.length-1?'answer':'text');focusOutput();beginGesture(focus)
+  const focus=newExplanation(Array.from(current.children).filter(el=>el.localName==='math').at(-1)||current,phase===steps.length-1?'answer':'text');focusOutput();beginGesture(focus)
  }
  draw()
 }

@@ -768,3 +768,9 @@ Strukturkontroll av 8 063 MathML-uttryck i 232 registrerade lektionssidor fann e
 - 06 P2 Ma3c bild 2–6 och 8: Pythagoras tydlig likhet med sökt längd, kvoter vid båda vinklarna, full symbolisk tangenshärledning, invers och förlängning med 1. Konstruktionens sista nya räknesteg får egen pekgest, figuren lämnas utan gammalt pekmål.
 - 07 P2 J18 kursminne: nytt uttryckligt lärarbeslut. Separat lokalt kursminne Fy1/Ma3c för visade avsnitt, ingen elevaktivitet registreras där. Elevminne oförändrat separat. Enhetsprov kontrollerar avgränsning, radering, läge och otillåtna koder; browseromprov behövs.
 Se granskning/jafla-1.8-sol-kvalitet-20270101.md.
+
+## J18-20270101-FRÅGA · tre piloter efter #658
+2027-01-01. Webbversion bbadeea1. Åtgärdad, renderat omprov i pilotmatrisen.
+- P1 Fy1 kap 2 Densitet bild 4/6, kursstart-jafla.js. Fyra frågor om massa, volym och densitet gav fel förklaring när givna storheter eller ordet delar styrde valet. Koppla verb till sökt storhet, visa enhetskub och kontrollräkning, skilj fysisk delning från division. Återblick till liter vid massafel flyttad till enhetsbyte.
+- P2 Fy1 kap 2 SI bild 1/8, samma fil. Omvänd ordföljd missade tiopotens eller kubikenhet. Visa divisioner från ett och värdet efter varje steg. Justera förhandsvisningens MathML så enheten följer bråket.
+- P2 Ma3c kap 4 Exakta värden bild 3/5/6/8, jafla17-exact-local.js. Bråk i löptext och hopp i rotförlängning. Visa kvoter och hela multiplikationen i MathML. Metod och ordinarie bilder bevarade. Kontroll i jafla17-unit och jafla18-browser.

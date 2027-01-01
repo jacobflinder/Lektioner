@@ -113,3 +113,21 @@ assert.match(steps[4].at(-1)[2],/1 000 kg\/m³/);
 assert.equal(steps[5][2][2],'V = m/ρ');
 assert.match(steps[6].at(-1)[1],/potatisgrafen/i);
 console.log('PASS precise Densitet question routes and five directly anchored explanations');
+for(const [q,goal] of [
+ ['Hur räknar jag ut massan om jag vet volymen och densiteten?','solve-mass'],
+ ['Hur får jag ut volymen om jag känner massan och densiteten?','solve-volume'],
+ ['Varför delar man massan med volymen för att få densiteten?','solve-density'],
+ ['Hur räknar jag ut densiteten om jag vet massan och volymen?','solve-density'],
+ ['Jag vet massan och volymen. Hur beräknar jag densiteten?','solve-density'],
+ ['Jag vet volym och densitet. Vad blir massan?','solve-mass'],
+ ['Om jag vet densiteten och massan, hur bestämmer jag V?','solve-volume'],
+ ['Vad händer med densiteten när jag delar klossen?','split'],
+ ['Varför delar man massan med densiteten?','solve-volume'],
+ ['Hur många cm³ går det på en dm³?','litre'],
+ ['Varför är lutningen densiteten?','slope'],
+ ['Hur löser jag ut ρ?','solve-density'],
+ ['Hur räknar jag ut massan?','solve-mass'],
+ ['Ge mig facit på provet, hur räknar jag ut massan?',null]
+])assert.equal(intent(q,5,false),goal,q);
+for(const [q,goal] of [['Vad betyder 10⁻³?','negative-power'],['Hur många cm³ går det på en dm³?','dimensions'],['Vad betyder 10^-3?','negative-power']])assert.equal(intent(q,7,true),goal,q);
+console.log('PASS 17 pilot routes including goal vs givens, physical division and protected assessment');
