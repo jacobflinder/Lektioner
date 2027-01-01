@@ -100,7 +100,7 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
   await page.locator('#jump').selectOption('7');
   await page.locator('.slide.active [data-reveal="rationalize-two"]').click();
   await page.locator('.slide.active .j17-local-link').last().click();
-  await frame.locator('#j17-local').waitFor();assert(await frame.locator('#actions').isHidden());assert.equal((await frame.locator('#exact-encouragement').innerText()).trim(),'');assert.match(await frame.locator('#j17-local').innerText(),/roten ur tre/);
+  await frame.locator('#j17-local').waitFor();assert(await frame.locator('#actions').isHidden());assert.equal((await frame.locator('#exact-encouragement').innerText()).trim(),'');assert.match(await frame.locator('#j17-local').innerText(),/roten ur tre/i);assert.match(await frame.locator('#j17-local').innerText(),/skilt från noll/);
   await frame.locator('#j17-local').getByRole('button',{name:'Nästa steg'}).click();assert(await frame.locator('#j17-local math mfrac').count());
   assert.equal(await frame.locator('#j17-local .j17-point').count(),1);
   const mathLayout=await frame.locator('#j17-local math').first().evaluate(math=>{
