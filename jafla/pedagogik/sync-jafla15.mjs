@@ -40,6 +40,7 @@ function syncFocus(html){
 }
 
 const week2Figures=fs.readFileSync('gemensamt/lektionsfigurer-vecka2.js','utf8');
+const fy1Questions=fs.readFileSync('jafla/pedagogik/fy1-question-support.js','utf8');
 const localGuide=fs.readFileSync('jafla/pedagogik/jafla-local-guide.js','utf8');
 const localBridge=fs.readFileSync('jafla/pedagogik/jafla-lesson-bridge.js','utf8');
 const localCSS=fs.readFileSync('jafla/pedagogik/jafla-local-guide.css','utf8');
@@ -60,7 +61,8 @@ function syncLocal(html,kind){
  if(kind==='circle')adapter=adapter.replace('concepts:window.Week2Figures?.concepts(kind),','concepts:[...(window.Week2Figures?.concepts(kind)||[]),...data.flatMap(t=>t.concepts||[])],').replace('figureFor:window.Week2Figures?c=>window.Week2Figures.figure(kind,c.term):undefined,','figureFor:window.UnitCircleSupport?.figureFor,');
  if(kind==='triangle')adapter=adapter.replace('concepts:window.Week2Figures?.concepts(kind),','concepts:data.flatMap(t=>t.concepts||[]),').replace('figureFor:window.Week2Figures?c=>window.Week2Figures.figure(kind,c.term):undefined,','figureFor:window.Ma3cTriangleSupport?.figureFor,');
  const figures=['nuclear','decay','triangle','exact','circle'].includes(kind)?week2Figures+'\n':'';
- const js='/* Jafla local guide begin */\n'+figures+localGuide+'\n'+localBridge+'\n'+adapter+'\n/* Jafla local guide end */';
+ const scopedGuide=['nuclear','decay','newton'].includes(kind)?localGuide:localGuide.replace(/  \/\/ A specific authored Fy1 question[\s\S]*?(?=  \/\/ En uttrycklig fråga)/,'');
+ const js='/* Jafla local guide begin */\n'+figures+(['nuclear','decay','newton'].includes(kind)?fy1Questions+'\n':'')+scopedGuide+'\n'+localBridge+'\n'+adapter+'\n/* Jafla local guide end */';
  const css='/* Jafla local CSS begin */\n'+localCSS+'\n/* Jafla local CSS end */';
  function replaceBlock(h,start,end,value,closing){const a=h.indexOf(start);if(a>=0){const b=h.indexOf(end,a)+end.length;return h.slice(0,a)+value+h.slice(b)}const i=h.lastIndexOf(closing);return h.slice(0,i)+'\n'+value+'\n'+h.slice(i)}
  html=replaceBlock(html,'/* Jafla local CSS begin */','/* Jafla local CSS end */',css,'</style>');

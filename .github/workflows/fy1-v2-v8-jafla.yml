@@ -1,0 +1,41 @@
+name: Fy1 vecka 2–8 Jafla
+on:
+  pull_request:
+    paths:
+      - 'fy1/**'
+      - 'jafla/**'
+      - '.github/qa/fy1-v2-v8-*'
+      - '.github/workflows/fy1-v2-v8-jafla.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        width: [390, 768, 1280, 1920]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node .github/qa/fy1-v2-v8-jafla.cjs
+          node jafla/pedagogik/sync-jafla15.mjs --check
+          node jafla/vecka4/build-live-source-versions.mjs --check
+      - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/fy1-http.log 2>&1 &
+          curl --fail --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:8123/
+          node .github/qa/fy1-v2-v8-browser.cjs
+        env:
+          BROWSER: ${{ matrix.browser }}
+          WIDTH: ${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fy1-v28-${{ matrix.browser }}-${{ matrix.width }}
+          path: /tmp/fy1-v28

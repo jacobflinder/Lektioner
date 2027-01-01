@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const { n, v, o, u, f, p, quantity: q, math, eq, mul, question, picture, graph, socrative, publish, inline, speed, meters, seconds } = window.Fy1Motion;
-  const kmh = f(u('km'), u('h'));
+  const kmh = u('km')+o('/')+u('h');
   const position = v('s'), time = v('t'), velocity = v('v');
   const velocityAverage = '<msub><mi>v</mi><mtext>m</mtext></msub>';
   const dividedChanges = f(o('Δ') + position, o('Δ') + time);
@@ -38,8 +38,8 @@
       model.querySelector('#train-relative-backward').toggleAttribute('hidden',forward);
       ground.toggleAttribute('hidden',!shown);
       arrow.setAttribute('d','M138 155H'+tip+' m-9-5 9 5-9 5');
-      model.querySelector('#train-ground-label div').innerHTML=inline(q(speed,f(u('m'),u('s'))));
-      result.innerHTML=shown?inline(n(15)+o(forward?'+':'−')+n(5)+o('=')+q(speed,f(u('m'),u('s'))))+' framåt mot marken.':'';
+      model.querySelector('#train-ground-label div').innerHTML=inline(q(speed,u('m')+o('/')+u('s')));
+      result.innerHTML=shown?inline(n(15)+o(forward?'+':'−')+n(5)+o('=')+q(speed,u('m')+o('/')+u('s')))+' framåt mot marken.':'';
       button.textContent=shown?'Dölj mot marken':'Visa mot marken';
     }
     select.addEventListener('change',()=>{shown=false;update();});

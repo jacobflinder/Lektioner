@@ -4,7 +4,7 @@
   const content = window.Fy1Chapter2;
   const { n, u, f, p } = content;
   const m = u('m'), s = u('s');
-  const speed = f(m, s), acceleration = f(m, p(s, n(2)));
+  const speed = m + content.o('/') + s, acceleration = m + content.o('/') + p(s, n(2));
   const format = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 2 });
   const decimal = value => format.format(value);
   const inline = content => `<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow>${content}</mrow></math>`;

@@ -3,7 +3,7 @@
 
   const { n, v, o, u, f, quantity: q, eq, mul, question, table, publish } = window.Fy1Chapter2;
   const seconds = u('s');
-  const speedUnit = f(u('m'), seconds);
+  const speedUnit = u('m') + o('/') + seconds;
   const celsius = o('°') + u('C');
   const goals = [
     {

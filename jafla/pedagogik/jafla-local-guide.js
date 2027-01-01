@@ -295,6 +295,29 @@ function mount({host,kind,rows,concepts,figureFor,getIndex,request,display,openL
   menu?.close();
   if(!ready()){feedback.replaceChildren(el('p','Öppna en giltig lektionsbild först.'));return}
   pending=null;question=input.value.trim();queryMode=modeOf(question);const r=rank(kind,rows,question,getIndex());feedback.replaceChildren();
+  // A specific authored Fy1 question takes priority over a generic slide match.
+  const specific=r.reason!=='protected'&&question.length<=350&&root.Fy1QuestionSupport?.find(kind,fold(question),rows);
+  if(specific&&queryMode!=='practice'){
+   const [slide,, ,title,steps]=specific;
+   const body=el('div');body.className='jafla-specific-explanation';
+   body.append(el('strong',title),el('p','Vi tar det steg för steg.'));
+   const go=el('button','Till bild '+slide);go.type='button';go.onclick=()=>select(slide-1,'explain');body.append(go);
+   const sequence=el('div');sequence.className='stages';body.append(sequence);
+   let step=0;
+   const next=el('button','Visa första steget');next.type='button';
+   next.onclick=()=>{
+    sequence.querySelectorAll('.jafla-specific-pointer').forEach(n=>n.remove());
+    const line=el('div'),p=el('p',steps[step]);line.append(p);
+    const equation=root.Fy1QuestionSupport.math(title,step);
+    if(equation){const box=el('div');box.innerHTML=equation;line.append(box)}
+    face?.([3,4,6][step%3]);
+    const avatar=doc.querySelector('#face,header img,#avatar img');
+    if(avatar?.src){const pointer=el('span');pointer.className='jafla-specific-pointer';pointer.style.cssText='display:flex;align-items:center;gap:6px;max-width:100%;color:#08788b';const image=el('img');image.src=avatar.src;image.alt='Jafla';image.style.cssText='width:44px;height:44px;object-fit:contain';pointer.append(image,el('span','→ Titta på det nya steget'));line.prepend(pointer);
+     if(!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches)pointer.animate([{transform:'translateX(-4px)'},{transform:'translateX(0)'}],{duration:280});}
+    sequence.append(line);step++;next.disabled=step===steps.length;next.textContent=next.disabled?'Alla steg visas':'Visa nästa steg';
+   };
+   body.append(next);feedback.append(body);shownIndex=getIndex();if(face)face(1);return;
+  }
   // En uttrycklig fråga från bildens begreppskort har en entydig källa.
   const authoredQuestion=items.find(c=>fold(c.question)===fold(question));
   if(menu&&r.reason!=='protected'&&authoredQuestion){menu.explain(authoredQuestion);return;}
