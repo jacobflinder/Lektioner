@@ -3392,7 +3392,7 @@
         "246"
       ],
       "path": "fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js",
-      "blob": "92df4688b1c13ca4f48639280fbdb5e7b22d82fd",
+      "blob": "29d04321dda38a96d0cbea32580df9bb3b4169e1",
       "location": "Bild 7",
       "url": "fy1/kapitel-2/storheter-och-enheter/#bild-7",
       "body": "Läs s. 36–40. Alla uppgifter 238–246 på s. 40. Använd arbetsgången planera, genomföra, analysera och presentera. Gör klart resten hemma. Repetera vid behov SI-enheter, densitet och mätnoggrannhet.",
@@ -3412,7 +3412,7 @@
         "tidtagarur"
       ],
       "path": "fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js",
-      "blob": "92df4688b1c13ca4f48639280fbdb5e7b22d82fd",
+      "blob": "29d04321dda38a96d0cbea32580df9bb3b4169e1",
       "location": "Bild 1, Bild 2, Bild 3, Bild 4",
       "url": "fy1/kapitel-2/storheter-och-enheter/#bild-1",
       "body": "Mät minst fyra storheter som ingår i SI. Längd, tid, massa och temperatur är fyra exempel. Välj instrument efter storhet, mätområde och skalsteg. Längd: linjal, lägg föremålets kant vid nollmarkeringen. Tid: tidtagarur, bestäm start- och stopphändelser. Massa: nollställ vågen. Temperatur: vänta tills avläsningen stabiliseras. Elektrisk ström, substansmängd och ljusstyrka är svårare att mäta i klassrummet. Välj dem bara om ni har passande instrument. Om ni väljer en annan SI-storhet skriver ni vilken enhet och vilket instrument ni använder. Anteckna vad som mäts, instrument, storhet, mätetal och enhet. Upprepa en mätning och jämför. Exempel på redovisning i lektionen: s=8,5 cm, t=600 s, m=200 g, T=7 °C. Termometern kan visa °C trots att SI-grundenheten är K.",
@@ -3625,7 +3625,7 @@
         "pythagoras"
       ],
       "path": "fy1/kapitel-3/hastighet/hastighet.js",
-      "blob": "4ca7e7c17e6a893e382564598bf849c424adb6cc",
+      "blob": "f25dc96076c178fa2cdc1e81c22db8e73e5c863e",
       "location": "Sträcka och förflyttning",
       "url": "fy1/kapitel-3/hastighet/",
       "body": "Sträckan följer hela vägen och är inte negativ. Förflyttningen går från start till slut och har storlek och riktning. Rita först vägen och sedan pilen direkt från start till slut. Lektionens exempel: 3 m åt höger och 4 m rakt uppåt. Sträckan = 3+4 = 7 m. Förflyttningens längd c fås ur den rätvinkliga triangeln: c²=3²+4²=9+16=25; c=√25 m=5 m. Riktningen är från startpunkten till slutpunkten, längs diagonalen.",
@@ -3721,7 +3721,7 @@
         "tecken"
       ],
       "path": "fy1/kapitel-3/hastighet/hastighet.js",
-      "blob": "4ca7e7c17e6a893e382564598bf849c424adb6cc",
+      "blob": "f25dc96076c178fa2cdc1e81c22db8e73e5c863e",
       "location": "Fart på tåget",
       "url": "fy1/kapitel-3/hastighet/",
       "body": "Ange vad hastigheten är relativ till. Välj tågets färdriktning som positiv. Tåget har hastigheten 15 m/s mot marken och personen springer med farten 5 m/s relativt tåget. Framåt: v=15+5=20 m/s mot marken, framåt. Bakåt: v=15−5=10 m/s mot marken, fortfarande framåt. Rita två pilar och jämför deras riktningar innan tecknen sätts.",
@@ -3740,7 +3740,7 @@
         "tidsskillnad"
       ],
       "path": "fy1/kapitel-3/hastighet/hastighet.js",
-      "blob": "4ca7e7c17e6a893e382564598bf849c424adb6cc",
+      "blob": "f25dc96076c178fa2cdc1e81c22db8e73e5c863e",
       "location": "Mät ljudets hastighet",
       "url": "fy1/kapitel-3/hastighet/",
       "body": "Lärarens demonstration: två telefoner med Phyphox akustiska stoppur, avstånd d mellan mikrofonerna. En kort klapp nära den första mobilen startar den först, sedan en klapp nära den andra mobilen stoppar den andra först. Skillnaden mellan telefonernas uppmätta tidsintervall är ljudets färdtid två gånger över avståndet d. Därför v=2d/Δt. Använd skillnaden mellan mättiderna, inte hela tiden mellan klapparna. Förutsäg vilken telefon som mäter det längre tidsintervallet. Se uppställningen och den länkade instruktionen i lektionen.",
@@ -3758,7 +3758,7 @@
         "318"
       ],
       "path": "fy1/kapitel-3/hastighet/hastighet.js",
-      "blob": "4ca7e7c17e6a893e382564598bf849c424adb6cc",
+      "blob": "f25dc96076c178fa2cdc1e81c22db8e73e5c863e",
       "location": "Gör metoden till din egen; Bokarbete",
       "url": "fy1/kapitel-3/hastighet/",
       "body": "Läs s. 47–51 och använd SI-tabellen s. 20 vid behov. Välj några uppgifter bland 301–318 på s. 50–51, både en räkneuppgift om hastighet och en där riktningen påverkar svaret. Grupparbete vid whiteboard med turordning och egna anteckningar. Uppgift 302 används för att pröva samma metod som fotbollsexemplet; bokens värden och lösning importeras inte. Ordinarie Socrative enligt lektionen. Observera att just denna lektion anger ett urval, inte alla uppgifter.",
@@ -3777,7 +3777,7 @@
         "enhetsomvandling"
       ],
       "path": "fy1/kapitel-3/hastighet/hastighet.js",
-      "blob": "4ca7e7c17e6a893e382564598bf849c424adb6cc",
+      "blob": "f25dc96076c178fa2cdc1e81c22db8e73e5c863e",
       "location": "Hur snabbt och åt vilket håll?; Hastighet och tillryggalagd sträcka; Hur lång tid tar fotbollsskottet?",
       "url": "fy1/kapitel-3/hastighet/",
       "body": "Medelhastigheten för rörelse i en riktning är vₘ=Δs/Δt, där Δs är ändring i läge. Momentanhastighet hör till en tidpunkt. Vid konstant hastighet från start gäller s=v·t. Från km/h till m/s divideras mätetalet med 3,6; åt andra hållet multipliceras det med 3,6. Lektionens egna fotbollsexempel: s=10,0 m, v=103,4 km/h. v≈(103,4/3,6) m/s≈28,72 m/s. Från s=v·t fås s/v=(v·t)/v=t. t≈10,0 m/(28,72 m/s)≈0,35 s. Bollen antas hålla samma hastighet över den korta sträckan. Rita figur, skriv givet och sökt före uträkningen.",
@@ -3893,7 +3893,7 @@
         "phet"
       ],
       "path": "fy1/kapitel-3/hastighet/hastighet.js",
-      "blob": "4ca7e7c17e6a893e382564598bf849c424adb6cc",
+      "blob": "f25dc96076c178fa2cdc1e81c22db8e73e5c863e",
       "location": "Lägg ihop vektorer",
       "url": "fy1/kapitel-3/hastighet/",
       "body": "En vektor har storlek och riktning. En pil får parallellförflyttas utan att vektorn ändras. Lägg den andra vektorns svans vid den första vektorns spets; summan går från första svansen till sista spetsen. Lektionens vektorer: A fem rutor höger och tio upp; B tio höger och fem ned. Summans komponenter blir 5+10=15 åt höger och 10−5=5 uppåt. Jämför med PhET Vector Addition i två dimensioner. Låt eleven rita och förutsäga innan summan visas.",
@@ -5297,7 +5297,7 @@
         "enhetsanalys"
       ],
       "path": "fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js",
-      "blob": "92df4688b1c13ca4f48639280fbdb5e7b22d82fd",
+      "blob": "29d04321dda38a96d0cbea32580df9bb3b4169e1",
       "location": "Bild 5, Bild 6",
       "url": "fy1/kapitel-2/storheter-och-enheter/#bild-5",
       "body": "Planera: rita vid behov en figur, skriv givet och sökt, välj samband och uppskattningar. Genomför: skriv sambandet före insättning, låt enheterna följa med. Analysera: kontrollera enhet, storleksordning, noggrannhet och rimliga värdesiffror. Presentera: redovisa mellanled som någon annan kan följa och ett svar som besvarar frågan. Vid konstant hastighet ger s=v·t sträcka eftersom (m/s)·s=m. Division av hastighet med tid ger däremot m/s², inte en sträcka.",
@@ -20492,7 +20492,7 @@
       },
       {
         "path": "fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js",
-        "blob": "92df4688b1c13ca4f48639280fbdb5e7b22d82fd",
+        "blob": "29d04321dda38a96d0cbea32580df9bb3b4169e1",
         "cards": [
           {
             "id": "fy1-measurement-tools",
@@ -20529,7 +20529,7 @@
     "lessons": [
       {
         "path": "fy1/kapitel-3/hastighet/hastighet.js",
-        "blob": "4ca7e7c17e6a893e382564598bf849c424adb6cc",
+        "blob": "f25dc96076c178fa2cdc1e81c22db8e73e5c863e",
         "locations": [
           {
             "title": "Hur snabbt och åt vilket håll?",
