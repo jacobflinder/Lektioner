@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 function questionReady(ready){if(!liveSource)return;const input=$('jafla-free-question'),ask=input?.closest('.jafla-query')?.querySelector('button');if(input)input.disabled=!ready;if(ask)ask.disabled=!ready;}
 const lessonId=new URL(location.href).searchParams.get('lesson'),liveSource=lessonId?.startsWith('live-')===true;
-let fyTaskSerial=0,fyLastTask=null;
+let fyTaskSerial=500000,fyLastTask=null;
 let current=null,mode=null,viewGeneration=0,serial=0,frame=null,sourceRows=[],sourceSignature='',positiveFaceIndex=0;const liveGuideRows=[];
 const encourage=()=>setFace(5),celebrate=()=>setFace([3,4,6][positiveFaceIndex++%3]);
 const origin=location.origin;

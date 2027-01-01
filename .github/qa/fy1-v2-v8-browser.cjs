@@ -55,6 +55,31 @@ const cases=[
   finally{await page.close()}
  }
 
+ // Visit every existing slide in both teaching and individual-study modes.
+ const routes=[...cases.map(c=>c[0]),'kapitel-2/si-systemet','kapitel-2/densitet'];
+ let visited=0;
+ for(const route of routes){
+  const page=await b.newPage({viewport:{width,height:850},reducedMotion:'reduce'}),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  try{
+   await page.goto(base+'fy1/'+route+'/');
+   await page.locator('#jump option').first().waitFor({state:'attached'});
+   const count=await page.locator('#jump option').count();assert(count>=7);
+   for(const mode of ['classmode','repeatmode']){
+    await page.locator('#'+mode).click();
+    for(let i=0;i<count;i++){
+     await page.locator('#jump').selectOption(String(i));const active=page.locator('.slide.active');
+     assert.equal(await active.count(),1);assert(await active.isVisible());assert((await active.innerText()).trim().length>20);
+     const invalid=await active.locator('math').evaluateAll(nodes=>nodes.filter(m=>!m.textContent.trim()).length);assert.equal(invalid,0);
+     if((width===390||width===1280)&&/karnreaktioner|aktivitet-och-halveringstid/.test(route))await page.screenshot({path:'/tmp/fy1-v28/'+route.split('/').pop()+'-'+mode+'-'+i+'.png',fullPage:true});
+     visited++;
+    }
+   }
+   assert.deepEqual(errors,[]);
+  }catch(e){failures.push(route+' slides: '+e.message);console.log('FAIL slides',route,e.message)}
+  finally{await page.close()}
+ }
+ console.log('PASS navigation visits',visited,width);
  const memoryPage=await b.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
  try{
   async function open(route,question){

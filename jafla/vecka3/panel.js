@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const lessonId=new URL(location.href).searchParams.get('lesson');
-let fyTaskSerial=0,fyLastTask=null;
+let fyTaskSerial=500000,fyLastTask=null;
 let current=null,mode=null,viewGeneration=0,serial=0,frame=null,positiveFaceIndex=0;
 const encourage=()=>setFace(5),celebrate=()=>setFace([3,4,6][positiveFaceIndex++%3]);
 const origin=location.origin;

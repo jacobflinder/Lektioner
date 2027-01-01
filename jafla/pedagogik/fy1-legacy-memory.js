@@ -58,7 +58,7 @@ function recall(i,outcome){
  pupil.dismiss(c);
  const details=document.createElement('details');details.dataset.j18Recall='';const sum=document.createElement('summary');sum.textContent='Vill du återkomma till förklaringen?';details.append(sum);
  const card=window.Fy1QuestionSupport?.cards[window.Fy1QuestionSupport.key(routeBySlug[slug])]?.find(x=>x[0]===i+1);
- if(card){card[4].forEach((step,k)=>{const p=document.createElement('p');p.textContent=step;details.append(p);const math=Fy1QuestionSupport.math(card[3],k);if(math){const d=document.createElement('div');d.innerHTML=math;details.append(d)}const fig=Fy1QuestionSupport.figure(card[3],k);if(fig){const f=document.createElement('figure');f.innerHTML=fig;details.append(f)}})}
+ if(card){card[4].forEach((step,k)=>{const p=document.createElement('p');p.textContent=step;details.append(p);const math=Fy1QuestionSupport.math(card[3],k);if(math){const d=document.createElement('div');d.innerHTML=math;details.append(d)}const fig=Fy1QuestionSupport.figure(card[3],k);if(fig){const f=document.createElement('div');f.innerHTML=fig;details.append(f)}})}
  else{const p=document.createElement('p');p.textContent='Återvänd till förklaringen för '+lesson.titles[i]+'. Börja med vad som är givet och vad du söker; jämför sedan ett mellanled i taget.';details.append(p)}
  const close=document.createElement('button');close.type='button';close.textContent='Hoppa över återblicken';close.onclick=()=>details.remove();details.append(close);box.prepend(details);
 }

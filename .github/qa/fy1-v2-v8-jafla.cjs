@@ -4,6 +4,7 @@ const guide=require('../../jafla/pedagogik/jafla-local-guide.js');
 const support=require('../../jafla/pedagogik/fy1-question-support.js');
 const rows=Array.from({length:18},(_,i)=>({title:'Bild '+(i+1),protected:false,body:''}));
 const cases=[
+ ['nuclear','Varför minskar atomnumret vid beta plus?',4],
  ['nuclear','Varför ökar atomnumret vid beta minus?',4],['decay','Gjorde vi fel om 13 tärningar blev kvar?',2],
  ['materia','Betyder 50 Bq att vi hör 50 klick varje sekund?',6],['dos','Varför delar vi med massan?',5],
  ['fusion','Hur kan kedjan vara oförändrad?',4],['medical','Varför vet vi inte exakt var det hände vid PET?',6],
@@ -27,6 +28,7 @@ for(const [id,q,slide] of cases){
 }
 assert.equal(support.find('live-vt27-fy1-kapitel-3-hastighet',guide.fold('Varför multiplicerar vi från m/s till km/h?'),rows)[3],'Omvandla till kilometer per timme');
 assert(!support.find('exact','3 6',rows));
+assert.equal(support.find('nuclear',guide.fold('Varför minskar atomnumret vid beta plus?'),rows)[3],'Laddningen vid beta plus');
 const conversion=support.math('Omvandla hastigheten',0);assert(conversion.includes('<mfrac>')&&conversion.includes('36 000')&&conversion.includes('3 600'));
 const speed=fs.readFileSync('fy1/kapitel-3/rorelse.js','utf8');
 assert(speed.includes("const speed = m + content.o('/')")&&speed.includes("acceleration = m + content.o('/')"));
