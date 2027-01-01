@@ -781,3 +781,11 @@ Se granskning/jafla-1.8-sol-kvalitet-20270101.md.
 - SI. Ordet två före frågetecken missades. Samma tolkning för svenska talord och siffror i de sex negativa exponenterna. Subtraktion och okända uttryck ska inte få ett påhittat exponentvärde.
 - Densitet. Skilj definition och enhet från räknefrågor. Tolka grafen före generella beräkningsverb. Visa avläsning, ändringar och kvot. Öva vidare på densitet med den befintliga lutningsuppgiften.
 - Alla tre. Återställ Jacobs beslut om lokalt elevminne i 30 dagar, skilt från klassens kursminne. Bara förklaringskod, steg och dag i historiken. Omprov av omstart, lägesbyte, radering och avstängning. Originalens metoder, uppgifter och ordinarie bilder är oförändrade.
+
+## Fy1 · vecka 2–8 · 2027-01-01 · Astra
+
+Bas ecfbe041556ff895cda36783b0eadffa25e3f148. [Arbetsorder och omprov](fy1-v2-v8-astra-18.md). Webbstickprov i publicerad Hastighet, bild 1 i klassrumsläge. Publik version har inte identifierats med separat commit.
+
+- FY1-V28-01 · P2 · Öppen (verifierat). Kapitel 3, Hastighet, bild 1. Öppna Jafla, skriv ”Varför delar vi med 3,6 när vi går från km/h till m/s?” och välj Hitta förklaring. Panelen jafla/vecka4/panel.html för live-vt27-fy1-kapitel-3-hastighet hittar ingen säker koppling. hastighet.js ger räkneinstruktionen. Komplettera orsak och frågeträff i lektionsstödet, prova båda riktningar och närliggande frågor.
+- FY1-V28-02 · P3 · Öppen (verifierat). Kapitel 3, Hastighet, bild 1. Fyra synliga mfrac för enheter i starttext och mål. Se fy1/kapitel-3/hastighet/hastighet.js och fy1/kapitel-3/rorelse.js rad 7, 20–21. Sätt enheter med snedstreck. Kontrollera alla fem rörelsesidor inklusive axlar och verkliga matematiska bråk.
+- FY1-V28-03 · P2 · Utreds (ej verifierat som fel i samtliga flöden). Kapitel 3, Hastighet, index.html rad 23. Till kursplaneringen pekar på #v2026-6 från direktöppnad lektion. Pröva tur och retur från #v2027-7 och bevara historisk användning. Kontrollera övriga återbesök på motsvarande sätt.
