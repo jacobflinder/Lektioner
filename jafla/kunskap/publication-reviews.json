@@ -191,7 +191,7 @@
     },
     "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html": {
       "kind": "content",
-      "sourceDigest": "a334cb97dfa3bf13f82633e79e4e4a3effac329b57cece2831e71b541a9b57fc",
+      "sourceDigest": "e298f0b089a6ef45ac564e0f5928bfacaa62166625ce0c61394614e80bc5ce7f",
       "cardIds": [
         "ma3c-trig-exakta-trigonometriska-varden-30-60",
         "ma3c-trig-exakta-trigonometriska-varden-45",
@@ -3382,7 +3382,7 @@
     },
     "jafla/pedagogik/jafla17-exact-local.js": {
       "kind": "content",
-      "sourceDigest": "d1c8895981a4558266aae6adefe3004cb1cd93ed5fbf5109e7403d6652e98b17",
+      "sourceDigest": "8339bf1de77370e3d905dcad279da8afc54fa680f6ed47078edac88198e3b3a0",
       "affectedLessons": [
         "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html"
       ],
