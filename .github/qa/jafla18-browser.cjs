@@ -25,7 +25,8 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
   await host.locator('[data-j18-course-settings] summary').click();await host.getByRole('button',{name:'Radera alla förklaringar'}).click();
   assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).items.length,course),0);
   await page.locator('#repeatmode').click();assert(await host.locator('[data-j18-settings]').isVisible());
-  if(await page.locator('#jf-start-guide').getAttribute('aria-expanded')!=='true')await page.locator('#jf-start-guide').click();
+  if(await page.locator('#jf-start-guide').getAttribute('aria-expanded')==='true')await page.locator('#jf-start-guide').click();
+  await page.locator('#jf-start-guide').click();
   await host.getByRole('button',{name:'Öva själv'}).click();
   const input=host.getByRole('textbox',{name:'Beräkning'});await input.fill('2/3');await host.getByLabel('Svarets enhet').selectOption('g');await host.getByRole('button',{name:'Kontrollera mitt svar'}).click();
   assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),null);await page.screenshot({path:'/tmp/j17-evidence/j18-densitet.png',fullPage:true});
