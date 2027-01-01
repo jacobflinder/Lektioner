@@ -25,6 +25,7 @@ for(const [id,q,slide] of cases){
  assert(!support.find(id,guide.fold(q),rows.map((r,i)=>({...r,protected:i===slide-1}))),id+' protected');
  assert(!support.find(id,'vad kostar en cykel',rows),id+' unrelated');
 }
+assert.equal(support.find('live-vt27-fy1-kapitel-3-hastighet',guide.fold('Varför multiplicerar vi från m/s till km/h?'),rows)[3],'Omvandla till kilometer per timme');
 assert(!support.find('exact','3 6',rows));
 const conversion=support.math('Omvandla hastigheten',0);assert(conversion.includes('<mfrac>')&&conversion.includes('36 000')&&conversion.includes('3 600'));
 const speed=fs.readFileSync('fy1/kapitel-3/rorelse.js','utf8');

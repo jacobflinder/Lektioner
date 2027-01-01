@@ -789,3 +789,10 @@ Bas ecfbe041556ff895cda36783b0eadffa25e3f148. [Arbetsorder och omprov](fy1-v2-v8
 - FY1-V28-01 · P2 · Öppen (verifierat). Kapitel 3, Hastighet, bild 1. Öppna Jafla, skriv ”Varför delar vi med 3,6 när vi går från km/h till m/s?” och välj Hitta förklaring. Panelen jafla/vecka4/panel.html för live-vt27-fy1-kapitel-3-hastighet hittar ingen säker koppling. hastighet.js ger räkneinstruktionen. Komplettera orsak och frågeträff i lektionsstödet, prova båda riktningar och närliggande frågor.
 - FY1-V28-02 · P3 · Öppen (verifierat). Kapitel 3, Hastighet, bild 1. Fyra synliga mfrac för enheter i starttext och mål. Se fy1/kapitel-3/hastighet/hastighet.js och fy1/kapitel-3/rorelse.js rad 7, 20–21. Sätt enheter med snedstreck. Kontrollera alla fem rörelsesidor inklusive axlar och verkliga matematiska bråk.
 - FY1-V28-03 · P2 · Utreds (ej verifierat som fel i samtliga flöden). Kapitel 3, Hastighet, index.html rad 23. Till kursplaneringen pekar på #v2026-6 från direktöppnad lektion. Pröva tur och retur från #v2027-7 och bevara historisk användning. Kontrollera övriga återbesök på motsvarande sätt.
+
+### Sol · PR #662 · delrevision
+- FY1-V28-01: riktad lokal frågematchning och tre explicita beräkningsled lagda till, inklusive omvänd riktning. Node-prov PASS, webbläsarprov och dynamisk felsvars-/uppföljningskedja återstår.
+- FY1-V28-02: enhetsnotation i gemensam rörelsekod, hastighet och storheter/enheter korrigerad. Omprov av alla faktiska bilder och modeller återstår.
+- FY1-V28-03: historiska länkar oförändrade; ingen generell omdirigering som kan förstöra äldre planeringar. Utreds.
+- FY1-V28-04: P2, öppet. De äldre panelerna saknar verifierad komplett 1.8-minnesintegration. Fullständig kursgemensam vitlista, lägesisolering, återblickar och styrning behöver prövas.
+- FY1-V28-05: P2, öppet. Publication sync på ff9cd944 underkänd; källkort måste omgranskas mot ändrade undervisningskällor och nya fingeravtryck. Se Sols protokoll.

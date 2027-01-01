@@ -1,0 +1,123 @@
+# Sol · Fy1 vecka 2–8 · pågående arbetsprotokoll för PR #662
+
+**STOPP – ej slutgodkänt för publicering.** Detta är ett konkret delresultat, inte en attest. Alla 64 kontrollpunkter är upptagna för varje lektion, men inte samtliga genomförda. Bas för arbetet är Astras PR ef98b87ead02685603eca492978635a01bb3d87c. Första kodrevision ff9cd9440e8dbe61dd5dc1e944e63009449f1c97; aktuella PR-head gäller när den senare koden granskas. Inga nya bedömningslektioner, ingen publicering och ingen avsiktlig ändring av originalets metoder.
+
+Källkarta: tidigare protokoll som länkas i [Astras order](fy1-v2-v8-astra-18.md) gäller oförändrade huvudbilder. Originalkontrollen är inte nyutförd. Inga uppgiftsnummer eller tidsramar har ändrats. Utgångspunkt är didaktisk grund 2.5 och lektionsstandard 1.8.
+
+## Ändringar och delbelägg per lektion
+
+| Vecka | Lektion | Reviderad lokal förklaring | Lokalt delprov |
+|---|---|---|---|
+| 2 | [9.4](../fy1/kapitel-9/karnreaktioner/) | Laddningsbalans, okänd partikel och elektronmassan | 9.4–9.7 (48 bilder/280 min) |
+| 2 | [9.5](../fy1/kapitel-9/aktivitet-och-halveringstid/) | Slump kontra väntevärde; tre intervall; aktivitet och antal | 9.4–9.7 (48 bilder/280 min) |
+| 3 | [9.6](../fy1/kapitel-9/stralning-moter-materia/) | 50 Bq kontra detektorklick | 9.4–9.7 (48 bilder/280 min) |
+| 3 | [9.7](../fy1/kapitel-9/straldoser/) | Dos som energi per kilogram; två doser med Sv | 9.4–9.7 (48 bilder/280 min) |
+| 4 | [9.8](../fy1/kapitel-9/fusion-och-fission/) | Kedjeprincip; energi och masskillnad | 9.8–9.9 fysik |
+| 4 | [9.9](../fy1/kapitel-9/medicinska-metoder/) | PET och möjliga platser | 9.8–9.9 fysik |
+| 6 | [SI](../fy1/kapitel-2/si-systemet/) | Befintlig pilot; exponent, volymenhet, syntax | J17/J18 pilotregression |
+| 6 | [Densitet](../fy1/kapitel-2/densitet/) | Befintlig pilot; rätt sökt storhet, enheter och graf | J17/J18 pilotregression |
+| 6 | [Mätnoggrannhet](../fy1/kapitel-2/matnoggrannhet/) | Avrundningens gränser | frågematchning |
+| 6 | [Storheter](../fy1/kapitel-2/storheter-och-enheter/) | Kvotens enhet; korrigerad enhet i MathML | frågematchning |
+| 7 | [Hastighet](../fy1/kapitel-3/hastighet/) | Omvandlingsfaktor och sträcka/förflyttning; upprätta enheter | frågematchning och enhetskod |
+| 7 | [s–t](../fy1/kapitel-3/s-t-graf/) | Läge/lutning; tangent/sekant | frågematchning och enhetskod |
+| 7 | [Acceleration](../fy1/kapitel-3/acceleration/) | Hastighetens och accelerationens tecken | frågematchning och enhetskod |
+| 7 | [v–t/a–t](../fy1/kapitel-3/v-t-och-a-t-grafer/) | Area under hastighetsgrafen | frågematchning och enhetskod |
+| 7 | [Konstant a](../fy1/kapitel-3/konstant-acceleration/) | Rektangel, triangel och faktorn en halv | frågematchning och enhetskod |
+| 8 | [Newton 1](../fy1/kapitel-4/newtons-forsta-lag/) | Nollresultant och konstant hastighet | frågematchning |
+| 8 | [Newton 2](../fy1/kapitel-4/newtons-andra-lag/) | Resultanten före kraftlagen | frågematchning |
+| 8 | [Newton 3](../fy1/kapitel-4/newtons-tredje-lag/) | Kraftpar på olika kroppar | frågematchning |
+
+Vecka 5: frågestund med tre frivilliga spår i planeringen, samt studiedag. Ingen ny webblektion. Faktisk tur/retur, nästlade ledtrådar och alla elevsvar: EJ KONTROLLERAD. Vecka 6–8: gamla länkar bevarade; FY1-V28-03 fortsatt öppet i väntan på en veckokontextlösning som inte bryter historisk planering.
+
+## Kontrollmatris · varje lektions egen status
+
+**E** = EJ KONTROLLERAD fullt ut (kan ha delprov nedan). **Å** = ÅTGÄRD KRÄVS. **B** = BLOCKERAD tills webbtest/visuell kontroll kan köras. **P** = PASS för kontrollen med belägg. Lunas kolumner är EJ KONTROLLERAD för alla punkter, inte delegerade eller ifyllda i förväg. Ingen automatisk PASS från en annan lektion.
+
+| Kontroll | 9.4 | 9.5 | 9.6 | 9.7 | 9.8 | 9.9 | SI | Densitet | Mätnoggrannhet | Storheter | Hastighet | s–t | Acceleration | v–t/a–t | Konstant a | Newton 1 | Newton 2 | Newton 3 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| K01 Aktuella källor och källkarta | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K02 Metodtrohet och stoff | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K03 Oberoende ämneskontroll | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K04 Definitioner, satser, bevis och härledningar | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K05 Lektionsbåge och mål | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K06 Elevaktivitet och kognitiv belastning | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K07 Återkoppling och facitdöljning | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K08 Fullständiga lösningskedjor | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K09 Matematiktypografi och notation | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K10 Bokarbete, läxa och veckorytm | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K11 Originalets aktiviteter och praktisk undervisning | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K12 Visuellt behov även där figur saknas | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K13 Figurernas ämnesgeometri | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K14 Samband mellan figur och matematik | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K15 Successiv uppbyggnad | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K16 Dynamisk och direkt respons | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K17 Lärarstyrd animation | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K18 Pedagogiskt fokusläge | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K19 Visuell läsbarhet i undervisningsstorlek | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K20 Visningslägen och faktisk bildinspektion | B | B | B | B | B | B | B | B | B | B | B | B | B | B | B | B | B | B |
+| K21 Teknisk funktion och tillgänglighet | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K22 Före/efter och innehållsbevarande | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K23 Jafla och sampublicering | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å |
+| K24 Fellogg, rättelse och STOPP | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K25 Regression och publicering | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K26 Slutrapport och status | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å |
+| J15-01 Källkarta per bild | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-02 Metodtrohet | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-03 Elevspråk och varför | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-04 Stödvägar | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-05 Egna matematiska svar | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-06 Inmatning och läsbarhet | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-07 Exakthet, form, enhet och villkor | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-08 Osäker tolkning | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-09 Vanliga missuppfattningar | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-10 Riktad återkoppling | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-11 Oväntade svar och mellanled | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-12 Hjälp vid rätt led | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-13 Paus och återgång | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-14 Kumulativ lösning | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-15 Facitdöljning | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-16 Visuellt behov | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-17 Geometri och axlar | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-18 Interaktionens syfte | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-19 Variation och svårighet | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-20 Ny självständig uppgift | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-21 Gemensam kod och byggning | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-22 Lokal körning och integritet | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J15-23 Webbläsare och visuell kontroll | B | B | B | B | B | B | B | B | B | B | B | B | B | B | B | B | B | B |
+| J15-24 Regression och versionsbundet underlag | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J17-01 En Jafla med flera ingångar | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J17-02 Förklaring, sökning och begrepp | Å | Å | Å | Å | Å | Å | E | E | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å |
+| J17-03 Visuell handledning | Å | Å | Å | Å | Å | Å | E | E | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å |
+| J17-04 Inmatning och notation | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J17-05 Kontroll av svar och mellanled | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J17-06 Dynamisk träning | Å | Å | Å | Å | Å | Å | E | E | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å |
+| J17-07 Gemensam teknik och säkerhet | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| J18-01 Elevminne 30 dagar och lägesbyte | Å | Å | Å | Å | Å | Å | E | E | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å |
+| J18-02 Tillåtna uppgifter och separata nycklar | Å | Å | Å | Å | Å | Å | E | E | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å |
+| J18-03 Frivillig relevant återblick efter försök | Å | Å | Å | Å | Å | Å | E | E | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å |
+| J18-04 Insyn, radering och avstängning | Å | Å | Å | Å | Å | Å | E | E | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å |
+| J18-05 Återställning och delad profil | Å | Å | Å | Å | Å | Å | E | E | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å |
+| J18-06 Nekad lagring, flikar och ingen överföring | Å | Å | Å | Å | Å | Å | E | E | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å |
+| J18-07 Kursminne 365 dagar, markering och röd tråd | Å | Å | Å | Å | Å | Å | E | E | Å | Å | Å | Å | Å | Å | Å | Å | Å | Å |
+
+## Lokalt provresultat (Sol)
+
+- node .github/qa/fy1-v2-v3-didaktik.cjs – PASS 48 bilder, 280 min, modeller och ämnesfall. Inte en visuell granskning.
+- node .github/qa/fy1-v4-v5-physics.cjs – PASS utvalda massdefekt-, kedje- och bokuppgiftsfall.
+- node .github/qa/jafla17-unit.cjs och jafla17-units.cjs – PASS piloternas parser, SI/D-frågor, enheter och 468 numeriska generatorfall.
+- node .github/qa/jafla17-all-generators.cjs – PASS 3 888 gemensamma generatorfall och 384 normfall.
+- node .github/qa/jafla18-unit.cjs – PASS minnesmodul och pilotisolering; INTE bevis för äldre paneler.
+- node .github/qa/fy1-v2-v8-jafla.cjs – PASS 17 lokala frågor plus omvänd hastighetsomvandling; skyddade destinationer och orelaterade frågor, enhetskod.
+- node jafla/vecka4/check-norm-tasks.mjs – PASS 384 normvarianter.
+- node jafla/pedagogik/sync-jafla15.mjs --check och node jafla/vecka4/build-live-source-versions.mjs --check – PASS.
+- PR CI på ff9cd944: Jafla publication sync [FAIL](https://github.com/jacobflinder/Lektioner/actions/runs/53183836813), Reviewed content changed: re-review fy1-measurement-book. Uppdatera källkort och granskningsfingeravtryck efter verklig omgranskning; förnya inte godkännanden mekaniskt.
+- Browser: lokalt Chromium saknas (trasig systemlänk). [Ny matris](https://github.com/jacobflinder/Lektioner/actions/runs/53183836986) har startats på första kodrevision; resultat var ännu inte verifierat. Den testar riktade frågor på 16 äldre sidor men täcker inte alla bilder, elevflöden eller piloternas hela paket.
+
+## Kvar för genomförande före Lunas oberoende slutgranskning
+
+1. Prioritera 9.4–9.5: anslut samma kurs-/elevminne som piloterna med gemensam vitlista som inte raderar tidigare avsnitt vid växling, och lokal isolering i äldre iframe-paneler. Alltså inte ny funktion utan tillämpning av 1.8. Ingen delning av elevsvar över nät eller mellan lägen.
+2. Färdigställ exakt bildfråga, aktuell figur och stegpekning inklusive originalavatarens animerade arm. De nya frågekorten har stegvis text och i flera fall MathML men använder ännu förenklad pekmarkering; de visar inte tillräcklig figur i varje fall. Kontrollfrågor och dynamiska uppgiftsvägar ska kopplas till samma tankeknut. Gör detta i veckoordning.
+3. Rätta enheter där de ännu står som matematiska bråk. Kontrollera alla befintliga övningstyper, missuppfattningar, utkast, facitdöljning och nytt försök. Skyddade bilder ska inte ge facit genom närliggande fråga. Kontrollera också fråga med båda omvandlingsriktningarna och felaktig kvot.
+4. Omgranska kunskapskorten, katalogen, sourceDigest och delade beroenden enligt PUBLICERING.md. Avsluta fellogg FY1-V28-01–03 först efter faktiskt omprov. Behåll gamla adresser.
+5. Fullständiga 64-punktskontroller, dokumenterade per bild inklusive käll- och målkarta, i klassrum och repetition. Manuella före/efter-bilder i båda motorerna vid 390, 768, 1280, 1920 px. Inga genvägar från ett godkänt kodprov till visuellt PASS.
+6. Luna granskar därefter oberoende, räknar själv, rättar upptäckta kvalitetsbrister, kör nya regressioner och publicerar först när alla tillämpliga krav är verifierade. Inga nya funktioner.
