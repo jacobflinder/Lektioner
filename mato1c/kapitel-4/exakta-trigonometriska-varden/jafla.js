@@ -42,7 +42,7 @@ function mountJafla18Settings(memory,host,individual,currentCourseCode=()=>null)
  const btn=(name,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=fn;body.append(b);return b};
  function clearRecaps(){document.querySelectorAll(memory.course?"[data-j18-course-recap]":"[data-j18-recall]").forEach(x=>{if(memory.course){x.hidden=true;x.open=false}else x.remove()})}
  function refresh(){root.hidden=!individual();body.replaceChildren();if(root.hidden){root.open=false;return}memory.purgeLegacy();
-  const p=document.createElement('p');p.textContent=memory.course?'Kursminnet är på i klassrumsläge. Det kommer ihåg vilka förklaringar som öppnats och vilka avsnitt läraren markerat som genomgångna på den här webbläsarprofilen. Det registrerar inga elevsvar, resultat eller deltagare. Poster gallras efter '+memory.ttl+' dagar. Kursminnet är skilt från elevens minne.':'Minnet sparar enbart tidigare öppnade förklaringar, steg och dag lokalt i den här webbläsarprofilen i '+memory.ttl+' dagar. Inga elevsvar eller resultat sparas. Använd egen profil eller radera minnet vid elevbyte. Du kan stänga av minnet.';body.append(p);
+  const p=document.createElement('p');p.textContent=memory.course?'Kursminnet är på i klassrumsläge. Det kommer ihåg vilka förklaringar som öppnats och vilka avsnitt läraren markerat som genomgångna på den här webbläsarprofilen. Det registrerar inga elevsvar, resultat eller deltagare. Poster gallras efter '+memory.ttl+' dagar. Kursminnet är skilt från elevens minne.':memory.volatile?'Arbetspassets minne håller reda på öppnade förklaringar under detta pass. Det rensas när sidan laddas om eller du byter läge. Inga elevsvar eller resultat sparas.':'Minnet sparar enbart tidigare öppnade förklaringar, steg och dag lokalt i den här webbläsarprofilen i '+memory.ttl+' dagar. Inga elevsvar eller resultat sparas. Använd egen profil eller radera minnet vid elevbyte. Du kan stänga av minnet.';body.append(p);
   if(!memory.course)btn('Nollställ arbetspassets minne',()=>{memory.reset();clearRecaps();refresh()});
   const data=memory.read();
   if(!data){const t=document.createElement('p');t.textContent=memory.volatile?'Arbetspassets minne är avstängt.':'Minnet är avstängt eller lagringen är otillgänglig.';body.append(t);btn(memory.volatile?'Slå på arbetspassets minne':'Slå på lokalt minne',()=>{if(!memory.enable())t.textContent='Lagring är inte tillgänglig.';else refresh()});return}
@@ -216,7 +216,7 @@ const close=document.createElement('button');close.type='button';close.className
 const setNavSpace=()=>document.documentElement.style.setProperty('--jafla-nav-height',Math.ceil(nav.getBoundingClientRect().height)+'px');new ResizeObserver(setNavSpace).observe(nav);setNavSpace();
 let frame=null,index=-1,ready=false,open=false;
 const j18Individual=()=>!document.body.classList.contains('classroom');
-const j18=createJafla18Memory({individual:j18Individual});
+const j18=createJafla18Memory({individual:j18Individual,volatile:true});
 const refreshMemory=mountJafla18Settings(j18,drawer,j18Individual);
 const courseMode=()=>!j18Individual();
 const courseTopics=Object.fromEntries(titles.slice(0,10).map((label,i)=>['exact'+i,{label,max:1}]));

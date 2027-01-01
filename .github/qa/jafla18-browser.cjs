@@ -9,8 +9,8 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
   await page.locator('.slide.active').getByRole('button',{name:'Hjälp mig med frågan på bilden',exact:true}).first().click();
   await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
   const studentSnapshot=await page.evaluate(k=>localStorage.getItem(k),key);
-  assert(JSON.parse(studentSnapshot).items.some(x=>x.code==='volume'));
-  assert(!/answer|task|error|raw/i.test(studentSnapshot));
+  assert.equal(studentSnapshot,null);
+  assert.match(await host.locator('[data-j18-settings]').innerText(),/under detta pass/);
   await fs.mkdir('/tmp/j17-evidence',{recursive:true});await page.screenshot({path:'/tmp/j17-evidence/j18-si.png',fullPage:true});assert.deepEqual(errors,[]);
   // Classroom history persists across lessons and restarts, separately from student support.
   await page.locator('#classmode').click();await page.locator('#jump').selectOption('7');
@@ -55,21 +55,21 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
   await page.goto(base+'mato1c/kapitel-4/exakta-trigonometriska-varden/?larare=1');await page.locator('#jump').selectOption('7');
   await page.locator('#jafla-launch').click();await page.locator('.slide.active [data-reveal="rationalize-two"]').click();await page.locator('.slide.active .j17-local-link').last().click();
   let frame=page.frameLocator('#jafla-drawer iframe');await frame.locator('#j17-local').getByRole('button',{name:'Nästa steg'}).click();
-  await page.waitForFunction(k=>{const x=JSON.parse(localStorage.getItem(k));return x?.items.some(i=>i.code==='exact7')&&x?.items.some(i=>i.code==='radical')},key);
+  assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),null);
   await frame.locator('#j17-local').getByRole('button',{name:'Nästa steg'}).click();
   assert.equal(await frame.locator('#j17-local .j17-point').count(),1);
   assert(await frame.locator('#j17-local math mfrac').count()>=4);
   await page.screenshot({path:'/tmp/j17-evidence/j18-extend.png',fullPage:true});
   const canonical=raw=>{const x=JSON.parse(raw);return {...x,items:x.items.slice().sort((a,b)=>a.code.localeCompare(b.code))}};
   const studentWithTrig=await page.evaluate(k=>localStorage.getItem(k),key);
-  assert(JSON.parse(studentWithTrig).items.some(x=>x.code==='volume'));
+  assert.equal(studentWithTrig,null);
   await page.locator('#mode').click();if(!await page.locator('#jafla-drawer').isVisible())await page.locator('#jafla-launch').click();
   await page.locator('.slide.active .j17-local-link:visible').first().click();
   await page.waitForFunction(()=>JSON.parse(localStorage.getItem('jafla18.course.ma3c.v1'))?.items.some(x=>x.code==='exact7'));
   assert(await page.locator('#jafla-drawer [data-j18-course-settings]').isVisible());
   await page.screenshot({path:'/tmp/j17-evidence/j18-ma3c.png',fullPage:true});
   await page.reload();assert(await page.evaluate(()=>JSON.parse(localStorage.getItem('jafla18.course.ma3c.v1')).items.some(x=>x.code==='exact7')));
-  assert.deepEqual(canonical(await page.evaluate(k=>localStorage.getItem(k),key)),canonical(studentWithTrig));
-  console.log('PASS J18 classroom course history and deletion, restart, persistent student memory; Ma3c isolation');
+  assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),null);
+  console.log('PASS J18 classroom course history and deletion, restart, session-only student memory; Ma3c isolation');
  }finally{if(ctx)await ctx.close();await fs.rm(dir,{recursive:true,force:true})}
 })().catch(e=>{console.error(e);process.exit(1)});
