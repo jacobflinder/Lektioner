@@ -103,6 +103,13 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
   await frame.locator('#j17-local').waitFor();assert(await frame.locator('#actions').isHidden());assert.equal((await frame.locator('#exact-encouragement').innerText()).trim(),'');assert.match(await frame.locator('#j17-local').innerText(),/roten ur tre/);
   await frame.locator('#j17-local').getByRole('button',{name:'Nästa steg'}).click();assert(await frame.locator('#j17-local math mfrac').count());
   assert.equal(await frame.locator('#j17-local .j17-point').count(),1);
+  const mathLayout=await frame.locator('#j17-local math').first().evaluate(math=>{
+   const cell=math.parentElement, row=cell.parentElement;
+   return {cell:cell.getBoundingClientRect().width,row:row.getBoundingClientRect().width,
+    scroll:cell.scrollWidth,client:cell.clientWidth};
+  });
+  assert(mathLayout.cell>mathLayout.row*0.65,'Matematiska mellanled ska få plats bredvid avataren');
+  assert(mathLayout.scroll<=mathLayout.client+2,'Ett kort bråk ska inte kräva rullning');
   await frame.locator('#j17-local').getByRole('button',{name:'Föregående steg'}).click();assert.equal(await frame.locator('#j17-local math mfrac').count(),0);
   await frame.locator('#j17-local').getByRole('button',{name:'Nästa steg'}).click();
   await page.screenshot({path:'/tmp/j17-evidence/exakta-'+width+'.png',fullPage:true});
