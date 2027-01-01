@@ -145,3 +145,18 @@ assert.equal(neg.negativePowerExponent('Är 10⁻³ negativt?'),3);
 assert.equal(neg.negativePowerExponent('Vad är tio upphöjt till minus fyra?'),4);
 assert.match(neg.negativePowerSteps(3)[0][0],/Räkna tre faktorer tio/);
 console.log('PASS direct positive answer and exact exponent derivation for six negative powers');
+for(const [i,w] of ['ett','två','tre','fyra','fem','sex'].entries()){
+ for(const raw of ['Vad är tio upphöjt till minus '+w+'?', '10 upphöjt till minus '+(i+1), '10^(−'+(i+1)+')']){
+  assert.equal(intent(raw,0,true),'negative-power',raw);
+  assert.equal(neg.negativePowerExponent(raw),i+1,raw);
+ }
+}
+for(const raw of ['10 - 2','10^-23','tio upphöjt till minus sju'])assert.equal(intent(raw,0,true),null);
+for(const [q,k] of [
+ ['Vad är densitet?','density-meaning'],['Vad menas med densiteten?','density-meaning'],
+ ['Vad är densitetens enhet?','density-units'],['Vad betyder g/cm³?','density-units'],
+ ['Hur beräknar jag densiteten med hjälp av grafens lutning?','slope'],
+ ['Hur får jag ut densiteten ur diagrammet?','slope'],['Hur får jag massan om jag vet volym och densitet?','solve-mass'],
+ ['Hur räknar jag ut densiteten om jag vet massan och volymen?','solve-density']
+])assert.equal(intent(q,7,false),k,q);
+console.log('PASS Swedish number words and distinct definition, unit, graph and calculation questions');

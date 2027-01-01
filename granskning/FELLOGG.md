@@ -776,3 +776,8 @@ Se granskning/jafla-1.8-sol-kvalitet-20270101.md.
 - P2 Ma3c kap 4 Exakta värden bild 3/5/6/8, jafla17-exact-local.js. Bråk i löptext och hopp i rotförlängning. Visa kvoter och hela multiplikationen i MathML. Metod och ordinarie bilder bevarade. Kontroll i jafla17-unit och jafla18-browser.
 - Sol omprov PR #659: den tidigare kontrollen ”Är 10^-3 negativt?” underkändes eftersom första steget inte besvarade teckenfrågan. Nu visas positivt tal och exakt värde direkt med MathML, därefter en division per steg. Testet behåller sin tidigare förväntan och kontrollerar även innehåll och MathML. Sex negativa exponenter kontrolleras separat. Ingen ny funktion eller ändring av minneslägen.
 - Luna PR #659: visuell granskning visade att ett tidigare sökmeddelande kunde ligga kvar under ett riktat svar. Rensa sökresultatet när riktad hjälp öppnas. Nytt webbläsarprov ska kontrollera detta.
+
+## Piloter efter #659
+- SI. Ordet två före frågetecken missades. Samma tolkning för svenska talord och siffror i de sex negativa exponenterna. Subtraktion och okända uttryck ska inte få ett påhittat exponentvärde.
+- Densitet. Skilj definition och enhet från räknefrågor. Tolka grafen före generella beräkningsverb. Visa avläsning, ändringar och kvot. Öva vidare på densitet med den befintliga lutningsuppgiften.
+- Alla tre. Återställ Jacobs beslut om lokalt elevminne i 30 dagar, skilt från klassens kursminne. Bara förklaringskod, steg och dag i historiken. Omprov av omstart, lägesbyte, radering och avstängning. Originalens metoder, uppgifter och ordinarie bilder är oförändrade.

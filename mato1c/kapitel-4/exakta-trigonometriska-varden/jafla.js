@@ -216,7 +216,7 @@ const close=document.createElement('button');close.type='button';close.className
 const setNavSpace=()=>document.documentElement.style.setProperty('--jafla-nav-height',Math.ceil(nav.getBoundingClientRect().height)+'px');new ResizeObserver(setNavSpace).observe(nav);setNavSpace();
 let frame=null,index=-1,ready=false,open=false;
 const j18Individual=()=>!document.body.classList.contains('classroom');
-const j18=createJafla18Memory({individual:j18Individual,volatile:true});
+const j18=createJafla18Memory({individual:j18Individual});
 const refreshMemory=mountJafla18Settings(j18,drawer,j18Individual);
 const courseMode=()=>!j18Individual();
 const courseTopics=Object.fromEntries(titles.slice(0,10).map((label,i)=>['exact'+i,{label,max:1}]));
