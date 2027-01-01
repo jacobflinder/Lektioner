@@ -1,5 +1,7 @@
 # Lektionsstandard 1.7 · arbetsversion 31 december 2026
 
+> För aktuellt arbete gäller [lektionsstandard 1.8](lektionsstandard-1.8.md) och [den gemensamma arbetsmallen](lektionsmall-1.8.md). Använd detaljkraven nedan inom den ramen.
+
 Avsedd för Fy1, Fy2, Ma3c, Ma4 och Ma5. Prova först i [de tre piloterna](jafla-1.7-sol.md). Använd tillsammans med [kursreglerna](../AGENTS.md), [Jafla 1.7](../jafla/pedagogik/JAFLA-1.7.md) och [granskningen](jafla-1.7-protokoll.md). Ingen ny lärarattest.
 
 ## Före produktion

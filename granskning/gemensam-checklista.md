@@ -1,5 +1,7 @@
 # Gemensam granskningschecklista – 26 kontrollpunkter
 
+> För aktuellt arbete gäller [lektionsstandard 1.8](lektionsstandard-1.8.md) och [den gemensamma arbetsmallen](lektionsmall-1.8.md). Använd detaljkraven nedan inom den ramen.
+
 **Version 2026-12-15.** Gäller Fy1, Fy2, Ma3c/mato1c, Ma4 och Ma5. Gäller nyproduktion, pågående granskning och retroaktiv omgranskning. Samlar befintliga krav och lärarbeslutet i PR #562 till en operativ checklista; ersätter inte detaljerade kurskrav, källhierarki eller någon tidigare publiceringsgrind.
 
 **Visualisera sambandet – bygg upp förståelsen – formalisera matematiken.**
