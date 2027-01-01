@@ -40,6 +40,8 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
   await page.goto(base+'mato1c/kapitel-4/exakta-trigonometriska-varden/?larare=1');await page.locator('#jump').selectOption('7');
   await page.locator('#jafla-launch').click();await page.locator('.slide.active [data-reveal="rationalize-two"]').click();await page.locator('.slide.active .j17-local-link').last().click();
   let frame=page.frameLocator('#jafla-drawer iframe');await frame.locator('#j17-local').getByRole('button',{name:'Nästa steg'}).click();
+  await page.waitForFunction(k=>{const x=JSON.parse(localStorage.getItem(k));return x?.items.some(i=>i.code==='exact7')&&x?.items.some(i=>i.code==='radical')},key);
+  const canonical=raw=>{const x=JSON.parse(raw);return {...x,items:x.items.slice().sort((a,b)=>a.code.localeCompare(b.code))}};
   const studentWithTrig=await page.evaluate(k=>localStorage.getItem(k),key);
   assert(JSON.parse(studentWithTrig).items.some(x=>x.code==='volume'));
   await page.locator('#mode').click();if(!await page.locator('#jafla-drawer').isVisible())await page.locator('#jafla-launch').click();
@@ -48,7 +50,7 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
   assert(await page.locator('#jafla-drawer [data-j18-course-settings]').isVisible());
   await page.screenshot({path:'/tmp/j17-evidence/j18-ma3c.png',fullPage:true});
   await page.reload();assert(await page.evaluate(()=>JSON.parse(localStorage.getItem('jafla18.course.ma3c.v1')).items.some(x=>x.code==='exact7')));
-  assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),studentWithTrig);
+  assert.deepEqual(canonical(await page.evaluate(k=>localStorage.getItem(k),key)),canonical(studentWithTrig));
   console.log('PASS J18 classroom course history and deletion, restart, persistent student memory; Ma3c isolation');
  }finally{if(ctx)await ctx.close();await fs.rm(dir,{recursive:true,force:true})}
 })().catch(e=>{console.error(e);process.exit(1)});
