@@ -80,3 +80,36 @@ assert.match(thousand.wrong.find(([v])=>v===100)[1],/3 faktorer 10/);
 assert.match(thousand.why,/10 · 10 · 10 = 1000/);
 assert.match(T.powerOfTen(-3).why,/1 \/ \(10 · 10 · 10\)/);
 console.log('PASS unitless powers and specific exponent feedback');
+
+// Every numeric variant must diagnose the requested quantity, not another slide's task.
+for(const [i,expected] of [[1,'v = s/t'],[3,'s = v · t']]){
+ const q=T.make(true,i,6,2,null),c=T.checks(true,i,q)[0];
+ assert.equal(c.choices[c.correct],expected);
+}
+for(const [i,unit] of [[2,'m'],[6,'mg']])assert.equal(T.checks(true,i,T.make(true,i,6,2,null))[0].unit,unit);
+assert.match(T.checks(true,7,T.make(true,7,6,2,null))[1].prompt,/samma volym/);
+for(const i of [3,5,7])for(let n=0;n<12;n++)for(let level=0;level<3;level++){
+ ctx.si=false;const q=T.make(false,i,n,level,ctx.legacyPracticeSpec(i,n));
+ assert(q.wrong.every(([v])=>Math.abs(v-q.v)>1e-10*Math.max(Math.abs(v),Math.abs(q.v))),q.q);
+}
+console.log('PASS sought quantity, dimensionless factor and non-ambiguous density error candidates');
+
+// Free questions must use precise routes instead of a generic formula card.
+const route=fy.slice(fy.indexOf('function questionIntent('),fy.indexOf('const targeted='));
+const intent=vm.runInNewContext(route+'\nquestionIntent');
+for(const [q,i,si,expected] of [
+ ['Hur beräknar jag massan?',5,false,'solve-mass'],
+ ['Hur får jag volymen ensam?',5,false,'solve-volume'],
+ ['Hur många kubikcentimeter är en liter?',3,false,'litre'],
+ ['Varför betyder m olika i ms och m/s?',2,true,'compare-ms'],
+ ['Varför räknas sista nollan?',5,true,'trailing-zero']
+])assert.equal(intent(q,i,si),expected,q);
+assert.equal(intent('Vad är facit på provet?',5,false),null);
+const questions=fy.slice(fy.indexOf('const densityQuestionSteps='),fy.indexOf('function siQuestionHelp('));
+const steps=vm.runInNewContext(questions+'\ndensityQuestionSteps');
+assert.match(steps[1].at(-1)[2],/90 km\/h = 25 m\/s/);
+assert.match(steps[2].at(-1)[2],/10⁻⁸/);
+assert.match(steps[4].at(-1)[2],/1 000 kg\/m³/);
+assert.equal(steps[5][2][2],'V = m/ρ');
+assert.match(steps[6].at(-1)[1],/potatisgrafen/i);
+console.log('PASS precise Densitet question routes and five directly anchored explanations');

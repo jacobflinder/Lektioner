@@ -757,3 +757,14 @@ Gemensamma generatorer kunde erbjuda ett felalternativ som sammanföll med facit
 ### JAF-ALL-02 · 2026-12-31 · P2 · Åtgärdad
 
 Strukturkontroll av 8 063 MathML-uttryck i 232 registrerade lektionssidor fann en saknad sluttagg för bråket under rottecknet i stavpendelns periodformel. Taggen återställdes och villkoret små svängningar förtydligades. Kontroll av taggar och antal delar körs nu vid ändringar i lektionskatalogen. Kontrollen verifierar struktur och omfattar inte en fullständig ämnesgranskning av varje uttryck eller varje fritextsvar.
+
+### J18-SOL-20270101 · slutlig pilotkvalitet
+2027-01-01 · P1/P2 · Åtgärdad (kod- och lokala prov; ny webbrendering återstår). Bas main e45d497613497dc5c6f9b9473e3d249497978ce8. Bara de tre piloterna.
+- 01 P1 SI bild 2/4: kontrollfrågan för medelfart frågade efter sträckans samband. Ändrad till v=s/t, separat s=vt. Prefixfrågor skiljer km och mg. Bild 8 skiljer numeriskt mätetal från oförändrad fysisk volym.
+- 02 P2 SI bild 6–7: enklare exempel om värdesiffror respektive grundpotensform korrigerade; g→mg färdigställs innan m→km introduceras.
+- 03 P1 Densitet bild 6: enklare exempel visade massberäkning när volym söktes. Nu delas massan med densiteten och figuren visar antal cm³. Generatorfall med densiteten 1 kunde inte skilja rätt operation från fel operation; konflikt borttagen.
+- 04 P2 Densitet bild 2,3,5,6,7: frågeknappen öppnade en generell bildförklaring. Nu visas frågans egna räknesteg, värden och motivering. Literfrågan på bild 4 behåller separat kubförklaring. Egen fråga om massa får multiplikation, volym division. Återkoppling om små numeriska felkandidater har relativ tolerans i stället för en fast nedre gräns.
+- 05 P2 Fy1: måtts hela täljare/nämnare i MathML, samt riktad pekgest även vid visat lokalt mellanled; tidigare led bevaras. Enheter upprätt med solidus.
+- 06 P2 Ma3c bild 2–6 och 8: Pythagoras tydlig likhet med sökt längd, kvoter vid båda vinklarna, full symbolisk tangenshärledning, invers och förlängning med 1. Konstruktionens sista nya räknesteg får egen pekgest, figuren lämnas utan gammalt pekmål.
+- 07 P2 J18 kursminne: nytt uttryckligt lärarbeslut. Separat lokalt kursminne Fy1/Ma3c för visade avsnitt, ingen elevaktivitet registreras där. Elevminne oförändrat separat. Enhetsprov kontrollerar avgränsning, radering, läge och otillåtna koder; browseromprov behövs.
+Se granskning/jafla-1.8-sol-kvalitet-20270101.md.

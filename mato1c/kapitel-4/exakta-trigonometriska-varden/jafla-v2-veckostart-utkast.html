@@ -816,22 +816,23 @@ function Jafla17SplitUnit(raw){
 }
 
 /* Local explanation memory. No network, identifiers or raw answers. */
-function createJafla18Memory({individual,storage=()=>localStorage,now=()=>Date.now(),ttl=30,persistentAllowed=()=>true}){
- const key='jafla18.explanations.v1', day=()=>Math.floor(now()/86400000);
- const topics={volume:{label:'Volymenheter – kant, lager och kub',max:2},radical:{label:'Förlänga bråk med en rot',max:7},prefix:{label:'Prefix och enheter',max:4},precision:{label:'Värdesiffror',max:3},density:{label:'Densitet och formelomskrivning',max:5},slope:{label:'Densitet och lutning',max:4}};
+function createJafla18Memory({individual,storage=()=>localStorage,now=()=>Date.now(),ttl=30,persistentAllowed=()=>true,course=null,courseTopics=null,volatile=false}){
+ const key=course?'jafla18.course.'+course+'.v1':'jafla18.explanations.v1', day=()=>Math.floor(now()/86400000);
+ const topics=course?courseTopics:{volume:{label:'Volymenheter – kant, lager och kub',max:2},radical:{label:'Förlänga bråk med en rot',max:7},prefix:{label:'Prefix och enheter',max:4},precision:{label:'Värdesiffror',max:3},density:{label:'Densitet och formelomskrivning',max:5},slope:{label:'Densitet och lutning',max:4}};
  const valid=(code,step)=>Object.hasOwn(topics,code)&&Number.isInteger(step)&&step>=0&&step<=topics[code].max;
- let session=new Map(),ignored=new Set(),shownHere=new Set();
- const read=()=>{if(!individual()||!persistentAllowed())return null;try{const stored=storage().getItem(key);if(stored===null)return {v:1,enabled:true,items:[]};const raw=JSON.parse(stored);if(raw?.v!==1||raw.enabled!==true||!Array.isArray(raw.items))return null;
+ let session=new Map(),ignored=new Set(),shownHere=new Set(),temporary={v:1,enabled:true,items:[]};
+ const read=()=>{if(!individual())return null;if(volatile)return temporary.enabled?{...temporary,items:temporary.items.map(x=>({...x}))}:null;if(!persistentAllowed())return null;try{const stored=storage().getItem(key);if(stored===null)return {v:1,enabled:true,items:[]};const raw=JSON.parse(stored);if(raw?.v!==1||raw.enabled!==true||!Array.isArray(raw.items))return null;
  const items=raw.items.filter(x=>x&&valid(x.code,x.step)&&Number.isInteger(x.day)&&x.day<=day()&&day()-x.day<ttl).map(({code,step,day})=>({code,step,day}));const clean={v:1,enabled:true,items:[...new Map(items.map(x=>[x.code,x])).values()]};if(JSON.stringify(raw)!==JSON.stringify(clean))write(clean);return clean}catch{return null}};
- function write(data){try{storage().setItem(key,JSON.stringify(data));return true}catch{return false}}
- function enable(){return individual()&&persistentAllowed()&&write({v:1,enabled:true,items:[]})}
- function disable(){try{storage().setItem(key,JSON.stringify({v:1,enabled:false,items:[]}))}catch{}reset()}
+ function write(data){if(volatile){temporary=data;return true}try{storage().setItem(key,JSON.stringify(data));return true}catch{return false}}
+ function enable(){return individual()&&(volatile||persistentAllowed())&&write({v:1,enabled:true,items:[]})}
+ function disable(){write({v:1,enabled:false,items:[]});reset()}
  function erase(){const data=read();if(data)write({v:1,enabled:true,items:[]});reset()}
  function remove(code){const data=read();if(data)write({...data,items:data.items.filter(x=>x.code!==code)});ignored.add(code)}
  function record(code,step){const data=read();if(!data||!valid(code,step))return false;shownHere.add(code);return write({...data,items:[...data.items.filter(x=>x.code!==code),{code,step,day:day()}]})}
- function reset(){session.clear();ignored.clear();shownHere.clear()}
+ function reset(){session.clear();ignored.clear();shownHere.clear();if(volatile)temporary={v:1,enabled:temporary.enabled,items:[]}}
+ function purgeLegacy(){if(volatile&&individual())try{storage().removeItem(key)}catch{}}
  function attempt(code,task,{correct,assisted=false,known=false,first=false}){
-  if(!individual()||!Object.hasOwn(topics,code))return {};
+  if(course||!individual()||!Object.hasOwn(topics,code))return {};
   const old=session.get(code)||{task:null,errors:0,help:false,streak:0,offered:false};
   const different=old.task!==null&&old.task!==task;
   const priorHelp=old.help,priorErrors=old.errors;
@@ -846,21 +847,21 @@ function createJafla18Memory({individual,storage=()=>localStorage,now=()=>Date.n
   old.task=task;session.set(code,old);return {praise,suggest,mastered:old.streak>=2}
  }
  function recall(code){return individual()&&!ignored.has(code)&&!shownHere.has(code)&&!!read()?.items.some(x=>x.code===code)}
- function markHelp(code){if(!individual())return;const old=session.get(code);if(old)old.help=true}
+ function markHelp(code){if(course||!individual())return;const old=session.get(code);if(old)old.help=true}
  function dismiss(code){ignored.add(code)}
- return {key,topics,read,enable,disable,erase,remove,record,reset,attempt,recall,dismiss,valid,markHelp};
+ return {key,topics,course,ttl,volatile,read,enable,disable,erase,remove,reset,record,attempt,recall,dismiss,valid,markHelp,purgeLegacy};
 }
 function mountJafla18Settings(memory,host,individual){
- const root=document.createElement('details');root.dataset.j18Settings='';root.setAttribute('data-focus-exclude','');
- const summary=document.createElement('summary');summary.textContent='Jaflas minne på den här enheten';root.append(summary);
+ const root=document.createElement('details');if(memory.course)root.dataset.j18CourseSettings='';else root.dataset.j18Settings='';root.setAttribute('data-focus-exclude','');
+ const summary=document.createElement('summary');summary.textContent=memory.course?'Jaflas kursminne på den här enheten':'Jaflas minne under arbetspasset';root.append(summary);
  const body=document.createElement('div');root.append(body);host.append(root);
  const btn=(name,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=fn;body.append(b);return b};
  function clearRecaps(){document.querySelectorAll("[data-j18-recall]").forEach(x=>x.remove())}
- function refresh(){root.hidden=!individual();body.replaceChildren();if(root.hidden){root.open=false;return}
-  const p=document.createElement('p');p.textContent='Tillfälligt minne under arbetspasset. Nollställ när du byter elev. Minnet för visade förklaringar är på i individuellt läge och finns endast i din webbläsarprofil. En annan webbläsare eller profil har eget minne. Rensade webbplatsdata tar bort minnet. Använd inte på delad dator. Poster gallras efter 30 dagar.';body.append(p);
-  btn('Nollställ arbetspassets minne',()=>{memory.reset();clearRecaps();refresh()});
+ function refresh(){root.hidden=!individual();body.replaceChildren();if(root.hidden){root.open=false;return}memory.purgeLegacy();
+  const p=document.createElement('p');p.textContent=memory.course?'Kursminnet är på i klassrumsläge. Det kommer bara ihåg vilka lektionsavsnitt Jafla har förklarat på den här webbläsarprofilen, inte vilka elever som var med, deras svar eller resultat. Poster gallras efter '+memory.ttl+' dagar. Kursminnet är skilt från elevens minne.':'Minnet används bara under det här arbetspasset och sparas inte på enheten. Nollställ när du byter elev. När sidan laddas om försvinner minnet.';body.append(p);
+  if(!memory.course)btn('Nollställ arbetspassets minne',()=>{memory.reset();clearRecaps();refresh()});
   const data=memory.read();
-  if(!data){const t=document.createElement('p');t.textContent='Minnet är avstängt eller lagringen är otillgänglig.';body.append(t);btn('Slå på lokalt minne',()=>{if(!memory.enable())t.textContent='Lagring är inte tillgänglig.';else refresh()});return}
+  if(!data){const t=document.createElement('p');t.textContent=memory.volatile?'Arbetspassets minne är avstängt.':'Minnet är avstängt eller lagringen är otillgänglig.';body.append(t);btn(memory.volatile?'Slå på arbetspassets minne':'Slå på lokalt minne',()=>{if(!memory.enable())t.textContent='Lagring är inte tillgänglig.';else refresh()});return}
   for(const item of data.items){const row=document.createElement('p');row.textContent=memory.topics[item.code].label+' ';body.append(row);const b=document.createElement('button');b.type='button';b.textContent='Ta bort';b.onclick=()=>{memory.remove(item.code);clearRecaps();refresh()};row.append(b)}
   btn('Radera alla förklaringar',()=>{memory.erase();clearRecaps();refresh()});
   btn('Stäng av och radera minnet',()=>{memory.disable();clearRecaps();refresh()});
@@ -931,6 +932,7 @@ function ownAnswer(){
    if(!pair){pair=document.createElement('div');pair.className='solution-pair';const side=document.createElement('div');side.append(...$('figure').childNodes);const work=document.createElement('div');work.className='pair-steps';pair.append(side,work);$('steps').append(pair)}
    if(s.figure)pair.firstElementChild.innerHTML=s.figure;
    const article=document.createElement('article');article.className='solution-step';const title=document.createElement('h3');title.textContent='Steg '+(revealed+1)+' · '+s.title;article.append(title);const content=document.createElement('div');content.innerHTML=s.body;article.append(content);pair.lastElementChild.append(article);
+   send('jafla18:course-shown',{index:slide});
    if([2,5,7].includes(slide)&&/förläng|nämnaren.*rot/i.test(s.title+' '+s.body))send('jafla18:shown',{index:slide,code:'radical',step:Math.min(7,revealed)});
    revealed++;if(revealed===q.steps.length){reveal.disabled=true;reveal.textContent='Hela lösningen visas'}
   });
@@ -2499,18 +2501,28 @@ let previous='';new MutationObserver(()=>{const text=feedback.textContent.trim()
 (()=>{
  const questions=[
   [['Båda spetsvinklarna är 45°.','Lika stora vinklar står mot lika långa sidor. De två kateterna är därför lika långa.']],
-  [['Kateterna är 1 och 1. Sök hypotenusan.','Använd Pythagoras: kvadrera båda kateterna och addera.','@1^2+1^2','Summan är 2. Ta den positiva kvadratroten, eftersom hypotenusan är en längd.','@sqrt(2)']],
-  [['Vid 45° är båda kateterna 1. Hypotenusan är roten ur två.','Sinus är motstående katet delad med hypotenusan. Cosinus är närliggande katet delad med hypotenusan. Här blir båda kvoterna lika.','@1/sqrt(2)','Förläng täljare och nämnare med roten ur två.','@((1*sqrt(2))/(sqrt(2)*sqrt(2)))','Produkten i nämnaren blir 2.','@sqrt(2)/2']],
-  [['Hypotenusan är 2 och korta kateten 1.','Pythagoras ger höjdens kvadrat som hypotenusans kvadrat minus katetens kvadrat.','@2^2-1^2','Det ger 3 för höjdens kvadrat. Ta den positiva kvadratroten.','@sqrt(3)']],
-  [['Utgå från referensvinkeln 30°. Den korta kateten är motstående och den långa är närliggande.','Sinus är en halv. Cosinus är roten ur tre delad med två.','Byt till 60°. Sidrollerna byter plats medan hypotenusan fortfarande är 2. Därmed byter också kvoterna plats.'],['Vid 30° är den korta kateten motstående.','Vid 60° är samma katet närliggande. Båda kvoterna är samma sida delad med samma hypotenusa.','@1/2']],
-  [['Sinus 30° är en halv och cosinus 30° är roten ur tre delad med två.','@((1/2)/(sqrt(3)/2))','Division med ett bråk är multiplikation med dess invers. Då förkortas tvåorna bort.','@1/sqrt(3)','Förläng med roten ur tre.','@sqrt(3)/3']],
+  [['Kateterna är 1 och 1. Sök hypotenusan.','Använd Pythagoras: kvadrera båda kateterna och addera.','#pyth45','Hypotenusans kvadrat är 2. Ta den positiva kvadratroten, eftersom hypotenusan är en längd.','#dEnd']],
+  [['Vid 45° är båda kateterna 1. Hypotenusan är roten ur två.','Sinus är motstående katet delad med hypotenusan. Cosinus är närliggande katet delad med hypotenusan. Här blir båda kvoterna lika.','@1/sqrt(2)','Förläng med roten ur två. Samma positiva rot i täljare och nämnare är 1, så värdet ändras inte.','#one2','@((1*sqrt(2))/(sqrt(2)*sqrt(2)))','Produkten i nämnaren blir 2.','@sqrt(2)/2']],
+  [['Hypotenusan är 2 och korta kateten 1.','Pythagoras ger höjdens kvadrat som hypotenusans kvadrat minus katetens kvadrat.','#pyth30','Det ger 3 för höjdens kvadrat. Ta den positiva kvadratroten, eftersom höjden är en längd.','#hEnd']],
+  [['Utgå från referensvinkeln 30°. Den korta kateten är motstående och den långa är närliggande.','Sinus är motstående katet delad med hypotenusan och cosinus är närliggande katet delad med hypotenusan.','#trig30','Byt till 60°. Sidrollerna byter plats medan hypotenusan fortfarande är 2. Därmed byter också kvoterna plats.','#trig60'],['Vid 30° är den korta kateten motstående.','Vid 60° är samma katet närliggande. Båda kvoterna är samma sida delad med samma hypotenusa.','@1/2']],
+  [['Tangens är motstående katet delad med närliggande katet. Börja med definitionerna på samma triangel: a är motstående, b närliggande och c hypotenusan.','#tanDerive','#tanSimplify','Sinus 30° är en halv och cosinus 30° är roten ur tre delad med två.','@((1/2)/(sqrt(3)/2))','Division med ett bråk är multiplikation med dess invers. Då förkortas tvåorna bort.','@(1/2)*(2/sqrt(3))','@1/sqrt(3)','Förläng med roten ur tre. Vi multiplicerar med 1, så värdet ändras inte.','#one3','@sqrt(3)/3']],
   [],
-  [['Multiplicera täljare och nämnare med samma rot. Då ändras inte bråkets värde.','@((1*sqrt(2))/(sqrt(2)*sqrt(2)))','Roten ur två gånger sig själv blir två.','@sqrt(2)/2'],['Förläng täljare och nämnare med roten ur tre.','@((1*sqrt(3))/(sqrt(3)*sqrt(3)))','Nämnaren blir 3.','@sqrt(3)/3']],
+  [['Multiplicera täljare och nämnare med samma positiva rot. Det är att multiplicera med 1. Då ändras inte bråkets värde.','#one2','@((1*sqrt(2))/(sqrt(2)*sqrt(2)))','Roten ur två gånger sig själv blir två.','@sqrt(2)/2'],['Förläng täljare och nämnare med roten ur tre. Samma positiva rot över sig själv är 1.','#one3','@((1*sqrt(3))/(sqrt(3)*sqrt(3)))','Nämnaren blir 3.','@sqrt(3)/3']],
   [['Utgå från referensvinkeln 30°. Hypotenusan är 12 cm.','Sinus är motstående katet delad med hypotenusan. Cosinus är närliggande katet delad med hypotenusan. Täljaren är den sökta sidan och nämnaren är 12.','#sin','Sinus 30° är en halv, cosinus 30° är roten ur tre delad med två.','#cos','Multiplicera båda leden med 12 i varje ekvation. Beräkna kateternas längder.','#aEnd','#bEnd'],['Titta på ekvationen för sinus. Du söker a och vill få a ensam.','#aStart','Tolv finns i nämnaren. Multiplicera båda leden med 12 så att tolvorna förkortas på höger sida.','#aMultiply','Kvar blir den motstående katetens längd.','#aEnd']],
   [],
   []
  ];
  const sym={
+  pyth45:'<msup><mi>d</mi><mn>2</mn></msup><mo>=</mo><msup><mn>1</mn><mn>2</mn></msup><mo>+</mo><msup><mn>1</mn><mn>2</mn></msup><mo>=</mo><mn>2</mn>',
+  dEnd:'<mi>d</mi><mo>=</mo><msqrt><mn>2</mn></msqrt>',
+  pyth30:'<msup><mi>h</mi><mn>2</mn></msup><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo>−</mo><msup><mn>1</mn><mn>2</mn></msup><mo>=</mo><mn>3</mn>',
+  hEnd:'<mi>h</mi><mo>=</mo><msqrt><mn>3</mn></msqrt>',
+  one2:'<mfrac><msqrt><mn>2</mn></msqrt><msqrt><mn>2</mn></msqrt></mfrac><mo>=</mo><mn>1</mn>',
+  one3:'<mfrac><msqrt><mn>3</mn></msqrt><msqrt><mn>3</mn></msqrt></mfrac><mo>=</mo><mn>1</mn>',
+  tanDerive:'<mfrac><mrow><mi>sin</mi><mo>⁡</mo><mi>v</mi></mrow><mrow><mi>cos</mi><mo>⁡</mo><mi>v</mi></mrow></mfrac><mo>=</mo><mfrac><mfrac><mi>a</mi><mi>c</mi></mfrac><mfrac><mi>b</mi><mi>c</mi></mfrac></mfrac><mo>=</mo><mfrac><mi>a</mi><mi>c</mi></mfrac><mo>·</mo><mfrac><mi>c</mi><mi>b</mi></mfrac>',
+  tanSimplify:'<mfrac><mi>a</mi><mi>c</mi></mfrac><mo>·</mo><mfrac><mi>c</mi><mi>b</mi></mfrac><mo>=</mo><mfrac><mi>a</mi><mi>b</mi></mfrac><mo>=</mo><mi>tan</mi><mo>⁡</mo><mi>v</mi>',
+  trig30:'<mi>sin</mi><mo>⁡</mo><mn>30°</mn><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mspace width=".6em"/><mi>cos</mi><mo>⁡</mo><mn>30°</mn><mo>=</mo><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac>',
+  trig60:'<mi>sin</mi><mo>⁡</mo><mn>60°</mn><mo>=</mo><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac><mspace width=".6em"/><mi>cos</mi><mo>⁡</mo><mn>60°</mn><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac>',
   sin:'<mrow><mi>sin</mi><mo>⁡</mo><mn>30°</mn><mo>=</mo><mfrac><mi>a</mi><mn>12</mn></mfrac></mrow>',
   cos:'<mrow><mi>cos</mi><mo>⁡</mo><mn>30°</mn><mo>=</mo><mfrac><mi>b</mi><mn>12</mn></mfrac></mrow>',
   bEnd:'<mrow><mi>b</mi><mo>=</mo><mn>12</mn><mo>·</mo><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac><mo>=</mo><mn>6</mn><msqrt><mn>3</mn></msqrt><mspace width=".2em"/><mi mathvariant="normal">cm</mi></mrow>',
@@ -2520,11 +2532,11 @@ let previous='';new MutationObserver(()=>{const text=feedback.textContent.trim()
  };
  const figures=[
   ['Börja med kvadratens två lika långa sidor.','Dra diagonalen. Den delar kvadraten i två rätvinkliga trianglar.','Den räta vinkeln är 90°. De andra två vinklarna är lika och summerar till 90°, alltså är de 45° vardera.'],
-  ['Börja med kvadratens två lika långa sidor. De är 1.','Diagonalen delar kvadraten i två rätvinkliga trianglar. Sidan mitt emot den räta vinkeln är hypotenusan d.','De två kateterna är lika långa, så de spetsiga vinklarna är 45°. Pythagoras ger d² = 1² + 1² = 2. Ta den positiva roten.','@sqrt(2)'],
+  ['Börja med kvadratens två lika långa sidor. De är 1.','Diagonalen delar kvadraten i två rätvinkliga trianglar. Sidan mitt emot den räta vinkeln är hypotenusan d.','De två kateterna är lika långa, så de spetsiga vinklarna är 45°. Använd Pythagoras på den rätvinkliga triangeln.','#pyth45','#dEnd'],
   ['Välj vinkeln 45°. Sidan mitt emot vinkeln är motstående katet.','Den andra kateten möter vinkeln och är närliggande. Hypotenusan ligger mitt emot den räta vinkeln.','Båda kateterna är 1 och hypotenusan är √2. Därför blir sinus och cosinus lika.','@sqrt(2)/2'],
-  ['Leta efter den liksidiga triangelns tre sidor. Alla är 2.','Höjden delar basen i två delar med längden 1. Deltrianglarna är rätvinkliga.','I den ena deltriangeln är 2 hypotenusan och h en katet. Pythagoras ger h² = 2² − 1² = 3.','@sqrt(3)'],
+  ['Leta efter den liksidiga triangelns tre sidor. Alla är 2.','Höjden delar basen i två delar med längden 1. Deltrianglarna är rätvinkliga.','I den ena deltriangeln är 2 hypotenusan och h en katet. Använd Pythagoras och lös ut höjden.','#pyth30','#hEnd'],
   ['Välj vinkeln 30° och följ sidan mitt emot den. Den är 1.','Den närliggande kateten är √3 och hypotenusan är 2. Sinus är 1/2 och cosinus är √3/2.','Vid 60° byter kateterna roller. Hypotenusan är fortfarande 2.'],
-  ['Vid 30° är motstående katet 1 och närliggande katet √3.','Sinus och cosinus har samma hypotenusa i nämnaren. När vi delar dem förkortas hypotenusan bort.','@1/sqrt(3)','Förläng med √3 för att få heltal i nämnaren.','@sqrt(3)/3'],
+  ['Vid 30° är motstående katet 1 och närliggande katet √3.','Sinus och cosinus har samma hypotenusa i nämnaren. När vi delar dem förkortas hypotenusan bort.','#tanDerive','#tanSimplify','@((1/2)/(sqrt(3)/2))','@(1/2)*(2/sqrt(3))','@1/sqrt(3)','Förläng med roten ur tre för att få heltal i nämnaren.','#one3','@sqrt(3)/3'],
   ['Vid 0° ligger radien längs den vågräta axeln. Den lodräta projektionen är 0.','Vid 90° ligger radien längs den lodräta axeln. Den vågräta projektionen är 0.','Tangens är sinus delat med cosinus. Vid 90° skulle vi dela med 0, så tangens är odefinierad.'],
   ['Titta på rotuttrycket i nämnaren. Vi vill skriva nämnaren som ett heltal.','Multiplicera täljare och nämnare med samma rot. Bråkets värde ändras inte.','@sqrt(2)/2'],
   ['Markera vinkeln 30° och hypotenusan 12 cm.','Motstående katet är a och närliggande är b. Använd sinus för a och cosinus för b.','Multiplicera båda leden med 12 i respektive ekvation.','#aEnd','#bEnd'],
@@ -2565,15 +2577,15 @@ let previous='';new MutationObserver(()=>{const text=feedback.textContent.trim()
     if(step>=2){path('M160 14V205','#a34a24',4);path('M160 190H175V205');label(105,225,'1');label(215,225,'1');label(174,120,'h')}
     if(step>=3)label(179,49,'30°');
    }
-   const target=square?(step===1?[70,110]:step===2?[165,115]:[80,200]):(step===1?[105,109]:step===2?[160,110]:[160,45]);
-   add('path',{d:'M0 '+target[1]+' H'+target[0],stroke:'#a34a24','stroke-width':2,'stroke-dasharray':'4 4',fill:'none','data-construction-mark':''});
-   add('circle',{cx:target[0],cy:target[1],r:6,fill:'none',stroke:'#a34a24','stroke-width':3});
+   const target=square?(step===1?[70,110]:step===2?[165,115]:[80,200]):(step===1?[105,109]:step===2?[160,110]:[160,165]);
+   if(step<=3)add('path',{d:'M0 '+target[1]+' H'+target[0],stroke:'#a34a24','stroke-width':2,'stroke-dasharray':'4 4',fill:'none','data-construction-mark':''});
+   if(step<=3)add('circle',{cx:target[0],cy:target[1],r:6,fill:'none',stroke:'#a34a24','stroke-width':3});
    const avatar=document.createElement('span');avatar.className='j17-point';avatar.setAttribute('role','img');avatar.setAttribute('aria-label','Jafla pekar på den markerade delen');avatar.style.cssText='float:none;flex:none;width:60px;height:60px';
    holder.dataset.construction='';holder.style.cssText='display:flex;align-items:center;justify-content:center;gap:4px';
    svg.style.cssText='width:calc(100% - 64px);max-width:380px;display:block;margin:0';
-   holder.replaceChildren(avatar,svg);
+   holder.replaceChildren(...(step<=3?[avatar,svg]:[svg]));
   }
-  let shown=0;const next=button('Nästa steg',()=>reveal(shown+1));const back=button('Föregående steg',()=>reveal(shown-1));const again=button('Börja om',()=>reveal(1));function reveal(count){shown=Math.max(1,Math.min(ls.length,count));items.replaceChildren();for(let i=0;i<shown;i++){const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;align-items:center;margin:8px 0';const hand=document.createElement('span');hand.className='j17-point';hand.setAttribute('aria-label','Jafla pekar');const p=document.createElement('div');p.style.minWidth='0';const line=ls[i];if(line.startsWith('@'))p.innerHTML=J15.preview(line.slice(1));else if(line.startsWith('#')&&sym[line.slice(1)])p.innerHTML='<math display="block">'+sym[line.slice(1)]+'</math>';else p.textContent=line;if(i===shown-1&&!(isFigure&&[1,3].includes(index)))row.append(hand);row.append(p);items.append(row)}drawConstruction(shown);if(((index===2&&shown>=4)||(index===5&&shown>=5)||(index===7&&shown>=2))&&!isFigure)send('jafla18:shown',{index,code:'radical',step:shown-1});next.hidden=shown>=ls.length;back.hidden=shown<=1;again.hidden=shown<=1}
+  let shown=0;const next=button('Nästa steg',()=>reveal(shown+1));const back=button('Föregående steg',()=>reveal(shown-1));const again=button('Börja om',()=>reveal(1));function reveal(count){send('jafla18:course-shown',{index});shown=Math.max(1,Math.min(ls.length,count));items.replaceChildren();for(let i=0;i<shown;i++){const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;align-items:center;margin:8px 0';const hand=document.createElement('span');hand.className='j17-point';hand.setAttribute('aria-label','Jafla pekar');const p=document.createElement('div');p.style.minWidth='0';const line=ls[i];if(line.startsWith('@'))p.innerHTML=J15.preview(line.slice(1));else if(line.startsWith('#')&&sym[line.slice(1)])p.innerHTML='<math display="block">'+sym[line.slice(1)]+'</math>';else p.textContent=line;if(i===shown-1&&!(isFigure&&[1,3].includes(index)&&shown<=3))row.append(hand);row.append(p);items.append(row)}drawConstruction(shown);if([2,5,7].includes(index)&&/förläng|nämnaren.*rot/i.test(ls[shown-1]))send('jafla18:shown',{index,code:'radical',step:Math.min(7,shown-1)});next.hidden=shown>=ls.length;back.hidden=shown<=1;again.hidden=shown<=1}
   holder=document.createElement('div');local.insertBefore(holder,items);
   nav.append(next,back,again,button('Tillbaka till Jafla',()=>close()));reveal(1);
   if(isFigure&&[1,3].includes(index))drawConstruction(shown);else send('jafla:guide-figure',{index,generation:++generation});
