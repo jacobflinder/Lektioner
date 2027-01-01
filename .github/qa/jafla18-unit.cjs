@@ -30,3 +30,13 @@ assert(teacher.record('d3',0));assert.equal(teacher.read().items.length,2);
 classroom=false;assert.equal(teacher.read(),null);assert(!teacher.record('d3',0));classroom=true;
 teacher.erase();assert.equal(teacher.read().items.length,0);assert.equal(map.get(a.key),studentBefore);
 console.log('PASS separate, course-scoped classroom history; no pupil attempts or answers stored');
+
+// Student support is transient and never reads or writes browser storage.
+let accesses=0,active=true;
+const ephemeral=()=>factory({individual:()=>active,volatile:true,persistentAllowed:()=>false,storage:()=>{accesses++;throw Error('no storage')}});
+const live=ephemeral();assert(live.record('volume',1));assert(!live.recall('volume'));
+const next=ephemeral();assert(!next.recall('volume'));assert.equal(accesses,0);
+live.reset();assert.equal(live.read().items.length,0);
+assert(live.record('density',1));active=false;assert.equal(live.read(),null);assert(!live.record('density',1));live.purgeLegacy();assert.equal(accesses,0);
+active=true;live.disable();assert.equal(live.read(),null);assert(live.enable());assert.equal(accesses,0);
+console.log('PASS student session memory never accesses persistent storage; reset and mode isolation');
