@@ -47,6 +47,7 @@ const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright
    await host.locator('#jafla-free-question').fill(question);
    await host.getByRole('button',{name:'Hitta förklaring',exact:true}).click();
    await host.getByText(heading,{exact:true}).waitFor({timeout:5000});
+   assert(!(await host.locator('.jafla-query-results').innerText()).includes('Inga begrepp hittades'));
    await host.getByRole('button',{name:'Nästa steg',exact:true}).click();
    assert(await host.locator('.jf-current-step math').count());
   }

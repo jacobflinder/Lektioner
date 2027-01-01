@@ -2017,7 +2017,7 @@ function openTargeted(key){
 }
 function targetedHelp(key,returnTo=null,exponent=3){
  const item=targeted[key];if(!item)return;
- const [i,title,defaultSteps]=item;const steps=key==='negative-power'?negativePowerSteps(exponent):defaultSteps;tidy();let phase=0;
+ const [i,title,defaultSteps]=item;const steps=key==='negative-power'?negativePowerSteps(exponent):defaultSteps;results.replaceChildren();tidy();let phase=0;
  function draw(){
   clear();output.classList.add('jf-story');nav.hidden=true;face(phase===steps.length-1?4:2);recordCourse(i);
   const h=document.createElement('strong');h.textContent=title;output.append(h);
