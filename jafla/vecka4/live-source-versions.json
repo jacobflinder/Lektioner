@@ -3914,7 +3914,7 @@
     },
     {
       "path": "fy1/kapitel-9/karnreaktioner/jafla.js",
-      "sha256": "6c6e4228fbae3570cde6490499a32b6b832a2cd5637c916fc0384f872c2be05f"
+      "sha256": "655e0711b0de5300ac73d7aaa2d8f6586315cd9501d9f54d05f7f7c7e6122209"
     },
     {
       "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
@@ -4140,7 +4140,7 @@
     },
     {
       "path": "fy1/kapitel-2/kursstart-jafla.js",
-      "sha256": "f1e7e4519cdf57ae31dd7455d968ebcbbc53f455e59e3beba97f947ec712a210"
+      "sha256": "f83b1288adf6832ab7701ffe2d34f64921183ecd9fb073eadb2be926153cd84d"
     },
     {
       "path": "fy1/kapitel-2/si-systemet/index.html",
@@ -4164,7 +4164,7 @@
     },
     {
       "path": "jafla/pedagogik/jafla-local-guide.js",
-      "sha256": "ca3f18b7d93ecab237c6d46bc817002e4478931725b20b9b65247c674f54bc93"
+      "sha256": "2d183a6b16a67b33d4284050a4fb97fff1153c361d402afc85432edde55b7fd5"
     }
   ],
   "live-vt27-fy1-kapitel-2-densitet": [
@@ -4182,7 +4182,7 @@
     },
     {
       "path": "fy1/kapitel-2/kursstart-jafla.js",
-      "sha256": "f1e7e4519cdf57ae31dd7455d968ebcbbc53f455e59e3beba97f947ec712a210"
+      "sha256": "f83b1288adf6832ab7701ffe2d34f64921183ecd9fb073eadb2be926153cd84d"
     },
     {
       "path": "fy1/kapitel-2/lektion.js",
@@ -4202,7 +4202,7 @@
     },
     {
       "path": "jafla/pedagogik/jafla-local-guide.js",
-      "sha256": "ca3f18b7d93ecab237c6d46bc817002e4478931725b20b9b65247c674f54bc93"
+      "sha256": "2d183a6b16a67b33d4284050a4fb97fff1153c361d402afc85432edde55b7fd5"
     }
   ],
   "live-vt27-fy1-kapitel-2-matnoggrannhet": [

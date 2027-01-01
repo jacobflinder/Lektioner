@@ -31,3 +31,19 @@ const conversion=support.math('Omvandla hastigheten',0);assert(conversion.includ
 const speed=fs.readFileSync('fy1/kapitel-3/rorelse.js','utf8');
 assert(speed.includes("const speed = m + content.o('/')")&&speed.includes("acceleration = m + content.o('/')"));
 console.log('PASS '+cases.length+' lokala frågor, skyddade bilder, orelaterade frågor, MathML och enheter');
+
+const vm=require('node:vm');
+const engine=vm.runInNewContext(fs.readFileSync('jafla/pedagogik/jafla15-runtime.js','utf8')+'\ncreateJafla15()');
+let variants=0;
+for(const cards of Object.values(support.cards))for(const c of cards)for(let k=0;k<12;k++)for(let level=0;level<3;level++){
+ const q=support.makePractice(c[3],k,level);assert(q,c[3]);for(let step=0;step<3;step++)assert(support.figure(c[3],step).includes('<svg'),c[3]);
+ if(q.options){assert(q.correct>=0&&q.correct<q.options.length&&q.why,c[3]);}else{assert.equal(engine.assess(q,q.expected).status,'correct',c[3]);for(const e of q.errors)assert.notEqual(engine.assess(q,e.value).status,'correct',c[3]);for(const step of q.steps)assert(step.math.includes('<math'),c[3]);}
+ variants++;
+}
+const context=vm.createContext({});vm.runInContext(fs.readFileSync('jafla/pedagogik/jafla18-memory.js','utf8'),context);
+const storage={values:{},getItem(k){return this.values[k]??null},setItem(k,v){this.values[k]=v}};let classroom=true;
+const factory=vm.runInContext('createJafla18Memory',context),topicFactory=vm.runInContext('jaflaFy1CourseTopics',context);
+const makeCourse=()=>factory({individual:()=>classroom,course:'fy1',courseTopics:topicFactory(),ttl:365,storage:()=>storage});
+let cm=makeCourse();assert(cm.record('si7',1));assert(cm.record('fy1:karnreaktioner:3',0));assert(cm.record('fy1:aktivitet-och-halveringstid:4',1));cm=makeCourse();assert.equal(cm.read().items.length,3);assert.equal(cm.read().items.find(x=>x.code==='si7').step,1);assert(!cm.record('fy1:karnreaktioner:999',0));
+const pupil=()=>factory({individual:()=>!classroom,storage:()=>storage});assert.equal(pupil().read(),null);classroom=false;assert(pupil().record('fy1:karnreaktioner:3',2));assert.equal(makeCourse().read(),null);assert.equal(pupil().read().items.length,1);classroom=true;assert.equal(makeCourse().read().items.length,3);assert.equal(pupil().read(),null);
+console.log('PASS '+variants+' riktade varianter, ämnesspecifika figurer, MathML och separata kurs-/elevminnen med gemensam vitlista');

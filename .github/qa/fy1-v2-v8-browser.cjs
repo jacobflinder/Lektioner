@@ -37,12 +37,54 @@ const cases=[
    for(let i=0;i<2;i++)await explanation.getByRole('button',{name:'Visa nästa steg'}).click();
    assert(await explanation.getByRole('button',{name:'Alla steg visas'}).isDisabled());
    assert.equal(await explanation.locator('.stages > div').count(),3);
-   assert((await explanation.locator('.jafla-specific-pointer').count())<=1);
+   assert.equal(await explanation.locator('.fy1-point').count(),1);assert.equal(await explanation.locator('figure svg').count(),1);
    await page.screenshot({path:'/tmp/fy1-v28/'+route.split('/').pop()+'.png',fullPage:true});
+   await explanation.getByRole('button',{name:'Pröva själv',exact:true}).click();
+   await explanation.getByRole('heading',{name:'Pröva själv',exact:true}).waitFor();
+   if(route.endsWith('/hastighet')){
+    const exercise=explanation.locator('section').last(),prompt=await exercise.locator('p').first().textContent(),value=Number(prompt.match(/(\d+) km\/h/)[1]);
+    const input=exercise.getByRole('textbox').first();await input.fill(String(value*3.6));
+    await exercise.getByRole('button',{name:'Kontrollera mitt svar'}).click();await exercise.getByText(/tidsenhet/).waitFor();
+    await input.fill(String(value/3.6));await exercise.getByRole('button',{name:'Kontrollera mitt svar'}).click();await exercise.getByText(/Rätt!/).waitFor();
+    await exercise.getByRole('button',{name:'Ny uppgift'}).click();
+    assert.notEqual(await exercise.locator('p').first().textContent(),prompt);
+   }
+
    assert.deepEqual(errors,[]);console.log('PASS',width,route);
   }catch(e){failures.push(route+': '+e.message);console.log('FAIL',width,route,e.message);await page.screenshot({path:'/tmp/fy1-v28/FAIL-'+route.split('/').pop()+'.png',fullPage:true}).catch(()=>{});}
   finally{await page.close()}
  }
+
+ const memoryPage=await b.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
+ try{
+  async function open(route,question){
+   await memoryPage.goto(base+'fy1/'+route+'/');
+   await memoryPage.locator('#jafla-launch:visible,#j15-open:visible,#j15-open-v4:visible').first().click({timeout:15000});
+   await memoryPage.locator('[data-fy1-legacy-memory]').waitFor({timeout:15000});
+   const frame=memoryPage.frameLocator('#jafla-drawer iframe,#j15-dialog iframe,#j15-dialog-v4 iframe').first();
+   await frame.locator('#jafla-free-question').fill(question);await frame.getByRole('button',{name:'Hitta förklaring',exact:true}).click();
+   await frame.locator('.jafla-specific-explanation').getByRole('button',{name:'Visa första steget'}).click();
+   return frame;
+  }
+  await open('kapitel-9/karnreaktioner','Varför ökar atomnumret vid beta minus?');
+  await memoryPage.waitForFunction(()=>JSON.parse(localStorage.getItem('jafla18.course.fy1.v1')||'{}').items?.some(x=>x.code==='fy1:karnreaktioner:3'));
+  await open('kapitel-9/aktivitet-och-halveringstid','Gjorde vi fel om 13 tärningar blev kvar?');
+  await memoryPage.waitForFunction(()=>JSON.parse(localStorage.getItem('jafla18.course.fy1.v1')||'{}').items?.some(x=>x.code==='fy1:aktivitet-och-halveringstid:1'));
+  assert(await memoryPage.locator('[data-j18-course-recap]').isVisible());
+  await memoryPage.locator('#repeatmode').click();
+  await memoryPage.locator('[data-j18-settings]').waitFor({state:'visible'});
+  const frame=memoryPage.frameLocator('#jafla-drawer iframe').first();
+  await frame.locator('#jafla-free-question').fill('Gjorde vi fel om 13 tärningar blev kvar?');
+  await frame.getByRole('button',{name:'Hitta förklaring',exact:true}).click();await frame.locator('.jafla-specific-explanation').getByRole('button',{name:'Visa första steget'}).click();
+  await memoryPage.waitForFunction(()=>JSON.parse(localStorage.getItem('jafla18.explanations.v1')||'{}').items?.some(x=>x.code==='fy1:aktivitet-och-halveringstid:1'));
+  await memoryPage.locator('#classmode').click();
+  await memoryPage.locator('[data-j18-settings]').waitFor({state:'hidden'});
+  await frame.locator('.jafla-specific-explanation').waitFor({state:'detached'});
+  const c=await memoryPage.evaluate(()=>JSON.parse(localStorage.getItem('jafla18.course.fy1.v1')));assert(c.items.some(x=>x.code==='fy1:karnreaktioner:3'));assert(c.items.some(x=>x.code==='fy1:aktivitet-och-halveringstid:1'));assert(c.items.every(x=>Object.keys(x).sort().join(',')==='code,day,step'));
+  await memoryPage.goto(base+'fy1/kapitel-3/hastighet/?fran=v2027-7');await memoryPage.getByRole('link',{name:'Till kursplaneringen'}).waitFor();await memoryPage.waitForFunction(()=>document.querySelector('.crumbs a')?.hash==='#v2027-7'); 
+  console.log('PASS',width,'kursminne, elevminne, isolering, återväg');
+ }catch(e){failures.push('memory: '+e.message);await memoryPage.screenshot({path:'/tmp/fy1-v28/FAIL-memory.png',fullPage:true}).catch(()=>{});}
+ finally{await memoryPage.close()}
  }finally{await b.close()}
  assert.deepEqual(failures,[]);
 })().catch(e=>{console.error(e);process.exitCode=1});

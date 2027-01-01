@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id),engine=createJafla15();
 const params=new URLSearchParams(location.search),embedded=params.get('embedded')==='1';
 let initialRepeat=embedded&&params.get('repeat')==='1';
+let fyAttempts=0,fyCurrentTask=0;
 let lesson,topic=0,serial=Math.max(0,Number(params.get('serial'))||0),q,shown=0,assisted=false,independent=false,repeated=false,positiveFaceIndex=0;
 const positiveFaces=[3,4,6];
 const seenPrompts=new Set();
@@ -13,6 +14,7 @@ const effortWords=['Bra att du provar!','Kämpa på, vi tar nästa steg tillsamm
 const encourage=()=>{if(!['trig','area'].includes(lesson?.id)){setFace(5);return}setFace([6,5,3,4][effortIndex%4]);let note=document.getElementById('effort-note');if(!note){note=document.createElement('p');note.id='effort-note';note.setAttribute('role','status');document.querySelector('.avatar').after(note)}note.textContent=effortWords[effortIndex++%4];if(embedded)parent.postMessage({type:'j15-effort'},location.origin)};
 const celebrate=()=>setFace(positiveFaces[positiveFaceIndex++%positiveFaces.length]);
 function begin(solo=false){
+ fyAttempts=0;fyCurrentTask++;
  setFace(2);
  independent=solo;assisted=false;shown=0;q=task(lesson.id,topic,serial++);
  if(solo){for(let i=0;i<4&&seenPrompts.has(q.prompt);i++){const candidate=task(lesson.id,topic,serial++);if(!seenPrompts.has(candidate.prompt)){q=candidate;break}}}
@@ -43,11 +45,12 @@ $('answer-form').onsubmit=e=>{e.preventDefault();let result;
  $('feedback').textContent=(lesson.id==='trig'?result.text.replace(/^Rätt!/, 'Svaret stämmer.'):result.text)+(result.status==='correct'?(independent&&!assisted&&repeated?' Rätt på en tidigare visad uppgift. Motivera metoden igen.':independent&&!assisted?' Du klarade just denna uppgift utan öppnad hjälp. Motivera nu metoden.':' Gör också en ny uppgift utan hjälp.'):'');
  if(['trig','area'].includes(lesson.id))$('feedback').textContent=result.text.replace(/^Rätt!/, 'Svaret stämmer.');
  if(result.status==='unsupported')return;
+ if(embedded&&lesson.course==='Fy1')parent.postMessage({type:'j18-fy-practice-attempt',task:fyCurrentTask,correct:result.status==='correct',known:result.known===true,assisted,first:++fyAttempts===1},origin);
  if(result.status==='correct')$('check').disabled=true;
  if(independent&&result.status!=='correct'){$('support').hidden=false;independent=false;assisted=true;$('mode').textContent='Eget försök genomfört. Du kan nu använda stöd. Den här uppgiften räknas därefter som övning med hjälp.'}
 };
 $('hint').onclick=()=>{encourage();assisted=true;$('feedback').textContent=q.hint};
-$('step').onclick=()=>{encourage();assisted=true;if(shown>=q.steps.length)return;const s=q.steps[shown++],section=document.createElement('section'),h=document.createElement('h3'),p=document.createElement('p');h.textContent=shown+'. '+s.title;p.textContent=s.text;section.append(h,p);if(s.math){const div=document.createElement('div');div.innerHTML=s.math;section.append(div)}$('steps').append(section);$('step').disabled=shown===q.steps.length};
+$('step').onclick=()=>{encourage();assisted=true;if(shown>=q.steps.length)return;const s=q.steps[shown++],section=document.createElement('section'),h=document.createElement('h3'),p=document.createElement('p');h.textContent=shown+'. '+s.title;p.textContent=s.text;section.append(h,p);if(s.math){const div=document.createElement('div');div.innerHTML=s.math;section.append(div)}$('steps').append(section);if(embedded&&lesson.course==='Fy1')parent.postMessage({type:'j18-fy-practice-shown',step:Math.min(7,shown-1)},origin);if(lesson.course==='Fy1')window.Fy1QuestionSupport?.point(section);$('step').disabled=shown===q.steps.length};
 $('diagnose').onclick=()=>{if(!q.checkpoint)return;encourage();assisted=true;$('diagnosis').hidden=false;$('cp-prompt').textContent=q.checkpoint.prompt;$('cp-answer').focus()};
 $('cp-back').onclick=()=>{$('diagnosis').hidden=true;$('answer').focus()};
 $('cp-help').onclick=()=>{$('cp-feedback').textContent=q.checkpoint.help};
