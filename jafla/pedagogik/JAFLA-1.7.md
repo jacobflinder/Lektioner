@@ -1,5 +1,7 @@
 # Jafla 1.7 · hela paketet
 
+> För aktuellt arbete gäller [lektionsstandard 1.8](../../granskning/lektionsstandard-1.8.md) och [den gemensamma arbetsmallen](../../granskning/lektionsmall-1.8.md). Använd detaljkraven nedan inom den ramen.
+
 Arbetsversion 31 december 2026. [Grundkraven](kravspecifikation.md), [J15-01–24](JAFLA-1.5-KRAVSPECIFIKATION.md), lokal frågeguide, befintliga ämnesfunktioner och [K01–26](../../granskning/gemensam-checklista.md) följer med. Kraven nedan gäller tillsammans med dem. [Protokollet](../../granskning/jafla-1.7-protokoll.md) definierar hur varje funktion prövas.
 
 ## J17-01 · En Jafla med flera ingångar

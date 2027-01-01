@@ -1,12 +1,10 @@
 # Publishing lesson changes
 
-## Jafla 1.7 · arbetsversion för tre piloter
+## Fastställd lektionsstandard och Jafla 1.8 · 2027-01-01
 
-Börja med [lektionsmallen](granskning/lektionsstandard-1.7.md), [hela Jaflapaketet](jafla/pedagogik/JAFLA-1.7.md), [protokollet](granskning/jafla-1.7-protokoll.md) och [Astras arbetsorder till Sol](granskning/jafla-1.7-sol.md). Gäller utveckling av SI-systemet, Densitet och Exakta trigonometriska värden. Bevara samtliga tidigare krav och kontroller. Ingen generell övergång före Lunas granskning, Jacobs prövning och uttryckliga godkännande. Äldre referenspaket och övriga kurser behåller sina regler.
+Börja alltid med [lektionsstandarden](granskning/lektionsstandard-1.8.md), [hela Jafla 1.8](jafla/pedagogik/JAFLA-1.8.md) och [kopieringsmallen med 64 kontroller](granskning/lektionsmall-1.8.md). Gäller Fy1, Fy2, Ma3c, Ma4 och Ma5. Första tillämpning vecka 2–8. Astra kartlägger, Sol producerar och testar, Luna granskar oberoende och publicerar efter godkännande. Bevara kurskrav och STOPP-regler. Ingen automatisk ändring eller attest av äldre lektioner.
 
-## Jafla 1.8 · piloter och lokalt minne
-
-För SI-systemet, Densitet och Exakta trigonometriska värden gäller även [Jafla 1.8](jafla/pedagogik/JAFLA-1.8.md). Lärarens senare beslut innebär att lokalt minne är på i individuellt läge, med insyn, radering och avstängning. Klassrumsläget använder separat, lokalt kursminne för visade lektionsavsnitt, aldrig personligt elevminne (Jacobs beslut 2027-01-01). Delad profil delar respektive minne. Övriga krav och publiceringsgrindar kvarstår. Ingen generell utrullning följer av pilotpublicering.
+1.8 ersätter tidigare pilotbegränsningar för standardens användning. Underliggande sakkrav kvarstår. Äldre statusbesked och paketbeslut nedan avser respektive tidigare granskning.
 
 ## Jafla 1.5 – referenspaket och kravbas (2026-12-16)
 

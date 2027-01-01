@@ -1,5 +1,7 @@
 # Sols och Lunas granskningsprotokoll · Jafla 1.7
 
+> För aktuellt arbete gäller [lektionsstandard 1.8](lektionsstandard-1.8.md) och [den gemensamma arbetsmallen](lektionsmall-1.8.md). Använd detaljkraven nedan inom den ramen.
+
 Arbetsversion. Kopiera per lektion och revision. Fyll i [bildkartan](lektionsstandard-1.7.md), varje [K01–K26](gemensam-checklista.md), varje [J15-01–24](../jafla/pedagogik/JAFLA-1.5-KRAVSPECIFIKATION.md) och varje [J17-krav](../jafla/pedagogik/JAFLA-1.7.md). Sol dokumenterar först. Luna räknar själv, väljer även andra elevsvar och kontrollerar i webbläsare utan att ärva Sols status.
 
 | Lektion, bild, steg och krav-ID | Revision, källa och provdata | Förväntat och observerat | Sol och belägg | Luna och belägg | Fellogg och omprov |
