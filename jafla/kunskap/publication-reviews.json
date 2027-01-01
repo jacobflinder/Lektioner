@@ -191,7 +191,7 @@
     },
     "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html": {
       "kind": "content",
-      "sourceDigest": "e298f0b089a6ef45ac564e0f5928bfacaa62166625ce0c61394614e80bc5ce7f",
+      "sourceDigest": "45bc8e2f1cc2c0c040733b10fe7f45a36319aa46cb22540a564742ddfae74e1d",
       "cardIds": [
         "ma3c-trig-exakta-trigonometriska-varden-30-60",
         "ma3c-trig-exakta-trigonometriska-varden-45",
@@ -1538,7 +1538,7 @@
     },
     "fy1/kapitel-2/si-systemet/index.html": {
       "kind": "content",
-      "sourceDigest": "2fb394140792357ab317c6faf1d0c6c0654969a79d6ed93d538c728d16a3c0bc",
+      "sourceDigest": "51bb33be8473cc30d8aa1add3c349792c692fb368dcbff84bb64ed29c2fc8a28",
       "cardIds": [
         "fy1-si-base",
         "fy1-si-book",
@@ -1567,7 +1567,7 @@
     },
     "fy1/kapitel-2/densitet/index.html": {
       "kind": "content",
-      "sourceDigest": "37301a291ee32efe260ec82eaaf730409559184d43f21ac06ca24d710052f2d8",
+      "sourceDigest": "bda1e7ef269bccf366523d555e2e1f0cc5bdcda31daffdb5d244bf986a9f21ff",
       "cardIds": [
         "fy1-density-book",
         "fy1-density-convert",
@@ -3314,7 +3314,7 @@
     },
     "fy1/kapitel-2/kursstart-jafla.js": {
       "kind": "content",
-      "sourceDigest": "93a880215642586a381882c265f7423947fa57f6902bfdb5d5c6add184efca41",
+      "sourceDigest": "ffee3147a552730644599c241ce7f63141325224f5388c3a6d690a371b75b21d",
       "affectedLessons": [
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html"
@@ -3362,7 +3362,7 @@
     },
     "jafla/pedagogik/jafla18-memory.js": {
       "kind": "content",
-      "sourceDigest": "999286de41f54290d93a2c48de82bdcb1ef5144762eba597311a167338cb4819",
+      "sourceDigest": "c86a093c70ff58e0177352ef8633f93a1f2fbc371ba70b2591ca941a6b6356e9",
       "affectedLessons": [
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html",
@@ -3372,7 +3372,7 @@
     },
     "jafla/pedagogik/jafla17-build.mjs": {
       "kind": "content",
-      "sourceDigest": "365fe1a4ed1458542cca181897c4becf4ead46b4900f4bf248e3056643d238db",
+      "sourceDigest": "f49652e837c6b76b885d343c616ce777ad5a4911843968188abbc5b6898756c5",
       "affectedLessons": [
         "fy1/kapitel-2/si-systemet/index.html",
         "fy1/kapitel-2/densitet/index.html",
@@ -3382,7 +3382,7 @@
     },
     "jafla/pedagogik/jafla17-exact-local.js": {
       "kind": "content",
-      "sourceDigest": "8339bf1de77370e3d905dcad279da8afc54fa680f6ed47078edac88198e3b3a0",
+      "sourceDigest": "78c1f1b6508c485367759603a4351fc48ba56bc9580789f7e7c380576dc880a2",
       "affectedLessons": [
         "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html"
       ],

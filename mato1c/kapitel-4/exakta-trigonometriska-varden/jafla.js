@@ -2,17 +2,17 @@
 /* Local explanation memory. No network, identifiers or raw answers. */
 function createJafla18Memory({individual,storage=()=>localStorage,now=()=>Date.now(),ttl=30,persistentAllowed=()=>true,course=null,courseTopics=null,volatile=false}){
  const key=course?'jafla18.course.'+course+'.v1':'jafla18.explanations.v1', day=()=>Math.floor(now()/86400000);
- const topics=course?courseTopics:{volume:{label:'Volymenheter – kant, lager och kub',max:2},radical:{label:'Förlänga bråk med en rot',max:7},prefix:{label:'Prefix och enheter',max:4},precision:{label:'Värdesiffror',max:3},density:{label:'Densitet och formelomskrivning',max:5},slope:{label:'Densitet och lutning',max:4}};
+ const topics=course?courseTopics:{volume:{label:'Volymenheter – kant, lager och kub',max:2},radical:{label:'Förlänga bråk med en rot',max:7},prefix:{label:'Prefix och enheter',max:4},precision:{label:'Värdesiffror',max:3},density:{label:'Densitet och formelomskrivning',max:5},slope:{label:'Densitet och lutning',max:4},powers:{label:'Tiopotenser',max:5},speed:{label:'Hastighet och tid',max:5},units:{label:'Enheter och mätning',max:5},models:{label:'Fysikens modeller',max:5},proportion:{label:'Proportionalitet',max:5},exact0:{label:'Lika vinklar och sidor',max:0},exact1:{label:'Den halva kvadraten',max:0},exact2:{label:'Exakta värden för 45°',max:0},exact3:{label:'Den halva liksidiga triangeln',max:0},exact4:{label:'Exakta värden för 30° och 60°',max:0},exact5:{label:'Tangens ur sinus och cosinus',max:0},exact6:{label:'Exakta tabellvärden',max:0},exact7:{label:'Förlänga bråk med rot',max:0},exact8:{label:'Exakt triangelberäkning',max:0},exact9:{label:'Minnesstöd för exakta värden',max:0}};
  const valid=(code,step)=>Object.hasOwn(topics,code)&&Number.isInteger(step)&&step>=0&&step<=topics[code].max;
  let session=new Map(),ignored=new Set(),shownHere=new Set(),temporary={v:1,enabled:true,items:[]};
  const read=()=>{if(!individual())return null;if(volatile)return temporary.enabled?{...temporary,items:temporary.items.map(x=>({...x}))}:null;if(!persistentAllowed())return null;try{const stored=storage().getItem(key);if(stored===null)return {v:1,enabled:true,items:[]};const raw=JSON.parse(stored);if(raw?.v!==1||raw.enabled!==true||!Array.isArray(raw.items))return null;
  const items=raw.items.filter(x=>x&&valid(x.code,x.step)&&Number.isInteger(x.day)&&x.day<=day()&&day()-x.day<ttl).map(({code,step,day})=>({code,step,day}));const clean={v:1,enabled:true,items:[...new Map(items.map(x=>[x.code,x])).values()]};if(JSON.stringify(raw)!==JSON.stringify(clean))write(clean);return clean}catch{return null}};
  function write(data){if(volatile){temporary=data;return true}try{storage().setItem(key,JSON.stringify(data));return true}catch{return false}}
  function enable(){return individual()&&(volatile||persistentAllowed())&&write({v:1,enabled:true,items:[]})}
- function disable(){write({v:1,enabled:false,items:[]});reset()}
+ function disable(){if(!individual())return false;write({v:1,enabled:false,items:[]});reset()}
  function erase(){const data=read();if(data)write({v:1,enabled:true,items:[]});reset()}
- function remove(code){const data=read();if(data)write({...data,items:data.items.filter(x=>x.code!==code)});ignored.add(code)}
- function record(code,step){const data=read();if(!data||!valid(code,step))return false;shownHere.add(code);return write({...data,items:[...data.items.filter(x=>x.code!==code),{code,step,day:day()}]})}
+ function remove(code){if(!individual())return;const data=read();if(data)write({...data,items:data.items.filter(x=>x.code!==code)});ignored.add(code)}
+ function record(code,step){const data=read();if(!data||!valid(code,step))return false;shownHere.add(code);return write({...data,items:[...data.items.filter(x=>x.code!==code),{code,step:course?Math.max(step,data.items.find(x=>x.code===code)?.step??0):step,day:day()}]})}
  function reset(){session.clear();ignored.clear();shownHere.clear();if(volatile)temporary={v:1,enabled:temporary.enabled,items:[]}}
  function purgeLegacy(){if(volatile&&individual())try{storage().removeItem(key)}catch{}}
  function attempt(code,task,{correct,assisted=false,known=false,first=false}){
@@ -35,25 +35,26 @@ function createJafla18Memory({individual,storage=()=>localStorage,now=()=>Date.n
  function dismiss(code){ignored.add(code)}
  return {key,topics,course,ttl,volatile,read,enable,disable,erase,remove,reset,record,attempt,recall,dismiss,valid,markHelp,purgeLegacy};
 }
-function mountJafla18Settings(memory,host,individual){
+function mountJafla18Settings(memory,host,individual,currentCourseCode=()=>null){
  const root=document.createElement('details');if(memory.course)root.dataset.j18CourseSettings='';else root.dataset.j18Settings='';root.setAttribute('data-focus-exclude','');
- const summary=document.createElement('summary');summary.textContent=memory.course?'Jaflas kursminne på den här enheten':'Jaflas minne under arbetspasset';root.append(summary);
+ const summary=document.createElement('summary');summary.textContent=memory.course?'Jaflas kursminne på den här enheten':'Jaflas lokala elevminne';root.append(summary);
  const body=document.createElement('div');root.append(body);host.append(root);
  const btn=(name,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=fn;body.append(b);return b};
- function clearRecaps(){document.querySelectorAll("[data-j18-recall]").forEach(x=>x.remove())}
+ function clearRecaps(){document.querySelectorAll(memory.course?"[data-j18-course-recap]":"[data-j18-recall]").forEach(x=>{if(memory.course){x.hidden=true;x.open=false}else x.remove()})}
  function refresh(){root.hidden=!individual();body.replaceChildren();if(root.hidden){root.open=false;return}memory.purgeLegacy();
-  const p=document.createElement('p');p.textContent=memory.course?'Kursminnet är på i klassrumsläge. Det kommer bara ihåg vilka lektionsavsnitt Jafla har förklarat på den här webbläsarprofilen, inte vilka elever som var med, deras svar eller resultat. Poster gallras efter '+memory.ttl+' dagar. Kursminnet är skilt från elevens minne.':'Minnet används bara under det här arbetspasset och sparas inte på enheten. Nollställ när du byter elev. När sidan laddas om försvinner minnet.';body.append(p);
+  const p=document.createElement('p');p.textContent=memory.course?'Kursminnet är på i klassrumsläge. Det kommer ihåg vilka förklaringar som öppnats och vilka avsnitt läraren markerat som genomgångna på den här webbläsarprofilen. Det registrerar inga elevsvar, resultat eller deltagare. Poster gallras efter '+memory.ttl+' dagar. Kursminnet är skilt från elevens minne.':'Minnet sparar enbart tidigare öppnade förklaringar, steg och dag lokalt i den här webbläsarprofilen i '+memory.ttl+' dagar. Inga elevsvar eller resultat sparas. Använd egen profil eller radera minnet vid elevbyte. Du kan stänga av minnet.';body.append(p);
   if(!memory.course)btn('Nollställ arbetspassets minne',()=>{memory.reset();clearRecaps();refresh()});
   const data=memory.read();
   if(!data){const t=document.createElement('p');t.textContent=memory.volatile?'Arbetspassets minne är avstängt.':'Minnet är avstängt eller lagringen är otillgänglig.';body.append(t);btn(memory.volatile?'Slå på arbetspassets minne':'Slå på lokalt minne',()=>{if(!memory.enable())t.textContent='Lagring är inte tillgänglig.';else refresh()});return}
-  for(const item of data.items){const row=document.createElement('p');row.textContent=memory.topics[item.code].label+' ';body.append(row);const b=document.createElement('button');b.type='button';b.textContent='Ta bort';b.onclick=()=>{memory.remove(item.code);clearRecaps();refresh()};row.append(b)}
+  if(memory.course){const code=currentCourseCode();if(code&&memory.valid(code,1))btn('Markera aktuellt avsnitt som genomgånget',()=>{const current=currentCourseCode();if(current&&memory.valid(current,1))memory.record(current,1);refresh()})}
+  for(const item of data.items){const row=document.createElement('p');row.textContent=memory.topics[item.code].label+(memory.course?(item.step===1?' – genomgånget':' – förklaring öppnad'):'')+' ';body.append(row);const b=document.createElement('button');b.type='button';b.textContent='Ta bort';b.onclick=()=>{memory.remove(item.code);clearRecaps();refresh()};row.append(b)}
   btn('Radera alla förklaringar',()=>{memory.erase();clearRecaps();refresh()});
   btn('Stäng av och radera minnet',()=>{memory.disable();clearRecaps();refresh()});
  }
  root.addEventListener('toggle',()=>{if(root.open)refresh()});
- addEventListener('storage',e=>{if(e.key===memory.key||e.key===null){memory.reset();document.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove());refresh()}});
+ addEventListener('storage',e=>{if(e.key===memory.key||e.key===null){memory.reset();clearRecaps();refresh()}});
  addEventListener('pagehide',()=>{memory.reset();document.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove())});
- new MutationObserver(()=>{if(!individual()){memory.reset();document.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove());if(!root.hidden)refresh()}else if(root.hidden)refresh()}).observe(document.body,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(()=>{if(!individual()){memory.reset();clearRecaps();if(!root.hidden)refresh()}else if(root.hidden)refresh()}).observe(document.body,{attributes:true,attributeFilter:['class']});
  refresh();return refresh
 }
 
@@ -215,19 +216,30 @@ const close=document.createElement('button');close.type='button';close.className
 const setNavSpace=()=>document.documentElement.style.setProperty('--jafla-nav-height',Math.ceil(nav.getBoundingClientRect().height)+'px');new ResizeObserver(setNavSpace).observe(nav);setNavSpace();
 let frame=null,index=-1,ready=false,open=false;
 const j18Individual=()=>!document.body.classList.contains('classroom');
-const j18=createJafla18Memory({individual:j18Individual,persistentAllowed:()=>false,volatile:true});
+const j18=createJafla18Memory({individual:j18Individual});
 const refreshMemory=mountJafla18Settings(j18,drawer,j18Individual);
 const courseMode=()=>!j18Individual();
-const courseTopics=Object.fromEntries(titles.slice(0,10).map((label,i)=>['exact'+i,{label,max:0}]));
-const courseMemory=createJafla18Memory({individual:courseMode,course:'ma3c',courseTopics,ttl:180});
-const refreshCourse=mountJafla18Settings(courseMemory,drawer,courseMode);
+const courseTopics=Object.fromEntries(titles.slice(0,10).map((label,i)=>['exact'+i,{label,max:1}]));
+const courseMemory=createJafla18Memory({individual:courseMode,course:'ma3c',courseTopics,ttl:365});
+const refreshCourse=mountJafla18Settings(courseMemory,drawer,courseMode,()=>index>=0&&index<10?'exact'+index:null);
+const courseRecap=document.createElement('details');courseRecap.hidden=true;courseRecap.dataset.j18CourseRecap='';drawer.append(courseRecap);
+function refreshCourseBridge(){
+ courseRecap.hidden=true;courseRecap.replaceChildren();courseRecap.open=false;if(!courseMode())return;
+ const routes={2:[1,'Hur fick vi hypotenusan i den halva kvadraten?'],4:[3,'Hur fick vi höjden i den liksidiga triangeln?'],5:[4,'Vilka sidkvoter använde vi för sinus och cosinus?'],6:[2,'Hur tog vi fram värdena för 45°?'],7:[2,'Hur skrev vi om sinus 45° med en heltalsnämnare?'],8:[4,'Vilken sida är motstående till vinkeln 30°?']};
+ const route=routes[index],prior=route&&courseMemory.read()?.items.find(x=>x.code==='exact'+route[0]);if(!prior)return;
+ const title=document.createElement('summary');title.textContent='Knyt an till tidigare moment';
+ const p=document.createElement('p');p.textContent=(prior.step===1?'Vi har tidigare gått igenom ':'Vi har öppnat förklaringen om ')+courseTopics[prior.code].label.toLowerCase()+'. '+route[1]+' Diskutera tillsammans.';
+ courseRecap.append(title,p);courseRecap.hidden=false;
+}
+
 
 function memoryMessage(d){
  if(!open||d.index!==index)return;
- if(d.type==='jafla18:course-shown'){if(courseMode()&&index>=0&&index<10){courseMemory.record('exact'+index,0);refreshCourse()}return}
+ if(d.type==='jafla18:course-shown'){if(index>=0&&index<10){if(courseMode()){courseMemory.record('exact'+index,0);refreshCourse()}else{j18.record('exact'+index,0);refreshMemory()}}return}
  if(!j18Individual()||![2,5,7].includes(index))return;
  if(d.type==='jafla18:shown'&&d.code==='radical'&&j18.valid(d.code,d.step)){j18.record(d.code,d.step);refreshMemory();return}
  if(d.type!=='jafla18:attempt'||![2,3].includes(d.root)||!Number.isInteger(d.task)||d.task<0||d.task>10000||!['correct','known','assisted','first'].every(k=>typeof d[k]==='boolean'))return;
+ if(!j18.read())return;
  const result=j18.attempt('radical',index+':'+d.task,d);
  const offer=!result.mastered&&(result.suggest||j18.recall('radical'));
  if(offer)j18.dismiss('radical');
@@ -236,19 +248,20 @@ function memoryMessage(d){
 
 function send(reset=false){if(open&&ready&&index>=0&&frame?.contentWindow)frame.contentWindow.postMessage({type:'jafla:context',index,reset},'*')}
 function clearFrameRecall(){frame?.contentWindow?.postMessage({type:'jafla18:clear'},'*')}
-drawer.addEventListener('click',e=>{if(['Nollställ arbetspassets minne','Radera alla förklaringar','Stäng av och radera minnet','Ta bort'].includes(e.target.textContent))clearFrameRecall();if(e.target.textContent==='Nollställ arbetspassets minne')send(true)});
-addEventListener('storage',e=>{if(e.key===j18.key||e.key===null)clearFrameRecall()});
+drawer.addEventListener('click',e=>{if(['Nollställ arbetspassets minne','Radera alla förklaringar','Stäng av och radera minnet','Ta bort'].includes(e.target.textContent)){clearFrameRecall();refreshCourseBridge();}if(e.target.textContent==='Nollställ arbetspassets minne')send(true)});
+addEventListener('storage',e=>{if(e.key===j18.key||e.key===null)clearFrameRecall();if(e.key===courseMemory.key||e.key===null)refreshCourseBridge()});
 addEventListener('pagehide',()=>{if(frame){frame.remove();frame=null;ready=false;open=false;drawer.hidden=true;launcher.setAttribute('aria-expanded','false')}});
-new MutationObserver(()=>{if(!j18Individual()&&frame){clearFrameRecall();send(true);}}).observe(document.body,{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>{refreshCourseBridge();if(!j18Individual()&&frame){clearFrameRecall();send(true);}}).observe(document.body,{attributes:true,attributeFilter:['class']});
 function shut(focus=true){if(!open)return;open=false;drawer.hidden=true;launcher.setAttribute('aria-expanded','false');face.src=poses[0];if(focus){launcher.focus({preventScroll:true});launcher.scrollIntoView({block:'nearest',behavior:'instant'})}}
 function sync(){const current=stage.querySelector('.slide.active'),n=slides.indexOf(current);const title=titleOf(current);
  if(!Number.isInteger(n)||n<0||n>=titles.length||title!==titles[n]){host.hidden=true;index=-1;shut(false);return}
  const changed=n!==index;if(changed)drawer.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove());index=n;host.hidden=false;
- if(changed)send(true)
+ if(changed){refreshCourse();refreshCourseBridge();send(true)}
 }
 function show(){sync();if(index<0)return;if(open){shut();return}open=true;drawer.hidden=false;launcher.setAttribute('aria-expanded','true');face.src=poses[1];
  if(!frame){frame=document.createElement('iframe');frame.title='Jafla – hjälp för aktuell lektionsbild';frame.setAttribute('sandbox','allow-scripts');frame.setAttribute('referrerpolicy','no-referrer');drawer.append(frame);frame.src='jafla-v2-veckostart-utkast.html';}
  else send(!j18Individual());
+ refreshCourseBridge();
  close.focus({preventScroll:true});host.scrollIntoView({block:'start',behavior:'instant'});
 }
 window.addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow||e.origin!=='null')return;

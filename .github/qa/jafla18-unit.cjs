@@ -40,3 +40,13 @@ live.reset();assert.equal(live.read().items.length,0);
 assert(live.record('density',1));active=false;assert.equal(live.read(),null);assert(!live.record('density',1));live.purgeLegacy();assert.equal(accesses,0);
 active=true;live.disable();assert.equal(live.read(),null);assert(live.enable());assert.equal(accesses,0);
 console.log('PASS student session memory never accesses persistent storage; reset and mode isolation');
+
+// Teacher confirmation survives later openings. Disabled student memory does not affect course history.
+const scope={si7:{label:'Volym',max:1}};
+const t=()=>factory({individual:()=>classroom,course:'fy1',courseTopics:scope,ttl:365,storage,now:()=>now});
+const teacher2=t();assert(teacher2.record('si7',1));assert(teacher2.record('si7',0));assert.equal(t().read().items[0].step,1);
+const persisted=make();assert(persisted.enable());assert(persisted.record('volume',2));assert(make().recall('volume'));
+const saved=map.get(persisted.key);individual=false;persisted.disable();persisted.remove('volume');assert.equal(map.get(persisted.key),saved);individual=true;
+persisted.disable();assert.equal(make().read(),null);assert.equal(t().read().items[0].step,1);
+assert.deepEqual(JSON.parse(saved).items,[{code:'volume',step:2,day:130}]);
+console.log('PASS persistent local pupil history, mode-safe disable, and explicit classroom teaching marker');
