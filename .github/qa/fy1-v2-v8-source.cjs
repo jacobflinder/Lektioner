@@ -1,0 +1,23 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
+const base=process.argv[2]||'ef98b87ead02685603eca492978635a01bb3d87c';
+const c=vm.createContext({});vm.runInContext(fs.readFileSync('jafla/pedagogik/jafla18-memory.js','utf8'),c);const slugs=['si-systemet','densitet',...Object.keys(vm.runInContext('jaflaFy1MemoryLessons()',c))];
+const cat=JSON.parse(fs.readFileSync('jafla/kunskap/catalog.json'));
+const read=(p,root)=>root==='.'?fs.readFileSync(p,'utf8'):execFileSync('git',['show',root+':'+p],{encoding:'utf8'});
+function load(p,root,slug){
+ let el={},ctx={document:{querySelector:()=>el,getElementById:()=>el,addEventListener:()=>{}},console,location:{search:'',href:'https://example.test/'+p,pathname:'/'+p},URL,URLSearchParams};ctx.window=ctx;vm.createContext(ctx);
+ const html=read(p,root),scripts=[...html.matchAll(/<script[^>]+src="([^"]+)"[^>]*>/g)].map(x=>x[1].split('?')[0]);
+ for(const x of scripts){if(x.endsWith('/app.js'))break;if(!['lektion.js','rorelse.js','kraftdiagram.js','lektionsstandard.js',slug+'.js'].includes(path.basename(x)))continue;const rel=path.join(path.dirname(p),x);vm.runInContext(read(rel,root),ctx,{filename:rel});}
+ return JSON.parse(el.textContent)
+}
+const m='<mi mathvariant="normal">m</mi>',s='<mi mathvariant="normal">s</mi>',km='<mi mathvariant="normal">km</mi>',h='<mi mathvariant="normal">h</mi>',sq='<msup><mrow>'+s+'</mrow><mrow><mn>2</mn></mrow></msup>';
+function normalize(x){for(const [a,b] of [[m,s],[km,h],[m,sq]]){const escape=v=>JSON.stringify(v).slice(1,-1);x=x.replaceAll(escape('<mfrac><mrow>'+a+'</mrow><mrow>'+b+'</mrow></mfrac>'),escape(a+'<mo>/</mo>'+b))}return x}
+const order=['karnreaktioner','aktivitet-och-halveringstid','stralning-moter-materia','straldoser','fusion-och-fission','medicinska-metoder','si-systemet','densitet','matnoggrannhet','storheter-och-enheter','hastighet','s-t-graf','acceleration','v-t-och-a-t-grafer','konstant-acceleration','newtons-forsta-lag','newtons-andra-lag','newtons-tredje-lag'];
+let report='# Sol: bildvis källjämförelse, Fy1 v2–8\n\nBas: Astras arbetsorder (ef98b87), tidigare granskad webblektion enligt Jacobs beslut. Ny originalfilm/PDF har inte öppnats. Denna testning jämför hela genererade lektionsdatat, inte bara bildrubriker. Huvudbildernas mål, stoff, ordning, texter, figurer, lösningssteg, aktiviteter och bokarbete är bevarade om inte annat anges. Separata Jafla-paneler är ändrade enligt Sols protokoll; detta är en statisk källjämförelse, inte en visuell attest.\n\n';let total=0,changed=0;
+for(const slug of order){const p=cat.lessons.find(x=>x.path.startsWith('fy1/')&&x.path.endsWith('/'+slug+'/index.html')).path;
+ const a=load(p,base,slug),b=load(p,'.',slug);assert.equal(a.pages.length,b.pages.length);
+ report+='## '+b.title+'\n\nKälla: '+b.source+'; [webb](../'+p+').\n\n| Bild | Innehåll | Bas → ny revision |\n|---|---|---|\n';
+ for(let i=0;i<b.pages.length;i++){const before=JSON.stringify(a.pages[i]),after=JSON.stringify(b.pages[i]),status=before===after?'Bevarad exakt':normalize(before)===normalize(after)?'Endast enhetstypografi':'AVVIKELSE';assert.notEqual(status,'AVVIKELSE',slug+' bild '+(i+1));if(status!=='Bevarad exakt')changed++;total++;report+='| '+(i+1)+' | '+b.pages[i].title.replaceAll('|','/')+' | '+status+' |\n'}
+ report+='\n';assert.equal(normalize(JSON.stringify(a)),normalize(JSON.stringify(b)),slug+' whole data');
+}
+report+='**Resultat:** '+total+' huvudbilder. '+changed+' har endast ändrad enhetstypografi; '+(total-changed)+' är identiska i hela lektionsdatat.\n';
+if(process.argv.includes('--write'))fs.writeFileSync('granskning/fy1-v2-v8-sol-bildkarta.md',report);console.log('PASS '+total+' slides; '+changed+' only unit typography; '+(total-changed)+' identical')

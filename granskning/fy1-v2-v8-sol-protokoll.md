@@ -36,7 +36,7 @@ Vecka 5: frågestund med tre frivilliga spår i planeringen, samt studiedag. Ing
 | Kontroll | 9.4 | 9.5 | 9.6 | 9.7 | 9.8 | 9.9 | SI | Densitet | Mätnoggrannhet | Storheter | Hastighet | s–t | Acceleration | v–t/a–t | Konstant a | Newton 1 | Newton 2 | Newton 3 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | K01 Aktuella källor och källkarta | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
-| K02 Metodtrohet och stoff | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K02 Metodtrohet och stoff | P | P | P | P | P | P | P | P | P | P | P | P | P | P | P | P | P | P |
 | K03 Oberoende ämneskontroll | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
 | K04 Definitioner, satser, bevis och härledningar | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
 | K05 Lektionsbåge och mål | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
@@ -44,8 +44,8 @@ Vecka 5: frågestund med tre frivilliga spår i planeringen, samt studiedag. Ing
 | K07 Återkoppling och facitdöljning | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
 | K08 Fullständiga lösningskedjor | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
 | K09 Matematiktypografi och notation | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
-| K10 Bokarbete, läxa och veckorytm | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
-| K11 Originalets aktiviteter och praktisk undervisning | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K10 Bokarbete, läxa och veckorytm | P | P | P | P | P | P | P | P | P | P | P | P | P | P | P | P | P | P |
+| K11 Originalets aktiviteter och praktisk undervisning | P | P | P | P | P | P | P | P | P | P | P | P | P | P | P | P | P | P |
 | K12 Visuellt behov även där figur saknas | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
 | K13 Figurernas ämnesgeometri | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
 | K14 Samband mellan figur och matematik | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
@@ -137,3 +137,6 @@ Den faktiska diffen för Storheter och enheter samt Hastighet är genomgången: 
 - Kontrollerat ändringsdiffen för berörda delade resurser inklusive Ma3c/Fy2-avgränsning. Källkortens tidigare innehåll behålls; uppdaterade granskningsposter anger omfattning och återstående fullständig granskning uttryckligen. Inga lärarattester i approvals.json har lagts till. Lokalt PASS publiceringssynk mot Astra-bas: 186 versionsbundna granskningsposter, 6 ändrade lektionskataloger och 2 delade kursresurser; katalog/sökning/källkartor och policyfixture PASS.
 - 18 specificerade frågeprov och 936 testkombinationer (26 frågekort × 12 frön × 3 nivåer; konceptuppgifter kan återkomma), separata minnesnycklar och gemensam vitlista PASS. Ny webbläsarkontroll besöker varje bild i båda lägena och sparar föregranskningsunderlag för 9.4–9.5; ett navigationsprov är inte en visuell attest.
 - Fullständiga kontroller per bild och webbläsartester ska fortfarande godkännas innan Luna kan publicera. Den föregående tabellens E/Å/B-markeringar är avsiktligt inte ersatta med automatiska PASS.
+
+### Källkartans delbelägg (K02, K10, K11)
+[Fullständig bildvis jämförelse](fy1-v2-v8-sol-bildkarta.md): 186 bilder i 18 lektioner. 153 är helt identiska, 33 har enbart ändrad enhetstypografi. Hela lektionsdatat har jämförts mot Astras bas, inklusive räkneled, aktiviteter, lärarnoteringar och bokarbete. K02/K10/K11 har PASS för oförändrad tidigare kontrollerad huvudlektion enligt Jacobs mandat; Jaflas metodtrohet och funktion har egna separata kontrollpunkter. Bok- och originalfiler har inte nyöppnats. Lokalt webbläsarprov blockeras av saknad Chromium-installation och två historikprov kräver originalrepo-commits, så dessa provas i GitHub Actions.
