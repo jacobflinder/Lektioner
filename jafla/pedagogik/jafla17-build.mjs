@@ -12,7 +12,7 @@ export function pilotUI(ui){
  let result=ui.slice(0,start)+'  Jafla17Keyboard(input,tools,refresh,q.pairAngles);\n'+ui.slice(end);
  result=replace(result,"  previous=q.prompt;","  previous=q.prompt; $('feedback').dataset.j18Task=String(taskSerial);");
  result=replace(result,"   attempts++;","   attempts++;\n   const root=slide===2?2:slide===5&&/30°/.test(q.prompt)?3:slide===7?Number(/√([23])/.exec(q.prompt)?.[1]):0;\n   if(root===2||root===3)send('jafla18:attempt',{index:slide,root,task:taskSerial,correct:a.status==='correct',known:a.known===true,assisted:usedHelp,first:attempts===1});");
- result=replace(result,"   revealed++;","   if([2,5,7].includes(slide)&&/förläng|nämnaren.*rot/i.test(s.title+' '+s.body))send('jafla18:shown',{index:slide,code:'radical',step:Math.min(7,revealed)});\n   revealed++;");
+ result=replace(result,"   revealed++;","   send('jafla18:course-shown',{index:slide});\n   if([2,5,7].includes(slide)&&/förläng|nämnaren.*rot/i.test(s.title+' '+s.body))send('jafla18:shown',{index:slide,code:'radical',step:Math.min(7,revealed)});\n   revealed++;");
  result=replace(result,"explanation.textContent=q.prompt;$('explain').append(explanation);","explanation.textContent=q.prompt;const fraction=/^Skriv (\\d+)\\/√([23]) exakt med heltal i nämnaren[.]$/.exec(q.prompt);if(fraction){explanation.replaceChildren(document.createTextNode('Skriv '));const span=document.createElement('span');span.innerHTML=J15.preview(fraction[1]+'/sqrt('+fraction[2]+')');explanation.append(span,document.createTextNode(' exakt med heltal i nämnaren.'))}$('explain').append(explanation);");
  return result+String.raw`
  window.addEventListener('message',e=>{

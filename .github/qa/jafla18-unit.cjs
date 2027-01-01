@@ -16,3 +16,17 @@ const blocked=factory({individual:()=>true,storage:()=>{throw Error('disabled')}
 const c=make();assert(!c.attempt('density',1,{correct:false,known:true,first:true}).suggest);assert(!c.attempt('density',1,{correct:false,known:true}).suggest);c.markHelp('density');assert(c.attempt('density',2,{correct:true,first:true}).praise);assert(c.attempt('density',3,{correct:true,first:true}).mastered);
 c.reset();assert(!c.attempt('density',1,{correct:true,first:true}).praise);assert(!c.attempt('density',2,{correct:true,first:true}).praise);
 assert.equal(JSON.parse(map.get(a.key)).enabled,false);console.log('PASS local explanation memory: consent, whitelist, expiry, isolation, removal, denial, progress and reset');
+
+// Non-personal classroom scope: neither mode can read or mutate the other's data.
+let classroom=true;
+const courseTopics={si7:{label:'Volymenheter',max:0},d3:{label:'Densitet',max:0}};
+const classMemory=()=>factory({individual:()=>classroom,course:'fy1',courseTopics,ttl:180,storage,now:()=>now});
+const teacher=classMemory(),studentBefore=map.get(a.key);
+assert(teacher.record('si7',0));assert(!teacher.record('radical',0));assert(!teacher.record('si7',1));
+assert.equal(map.get(a.key),studentBefore);
+assert.equal(Object.keys(teacher.attempt('si7',1,{correct:false,known:true})).length,0);
+assert(classMemory().read().items.some(x=>x.code==='si7'));
+assert(teacher.record('d3',0));assert.equal(teacher.read().items.length,2);
+classroom=false;assert.equal(teacher.read(),null);assert(!teacher.record('d3',0));classroom=true;
+teacher.erase();assert.equal(teacher.read().items.length,0);assert.equal(map.get(a.key),studentBefore);
+console.log('PASS separate, course-scoped classroom history; no pupil attempts or answers stored');

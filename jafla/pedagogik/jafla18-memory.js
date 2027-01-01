@@ -1,7 +1,7 @@
 /* Local explanation memory. No network, identifiers or raw answers. */
-function createJafla18Memory({individual,storage=()=>localStorage,now=()=>Date.now(),ttl=30,persistentAllowed=()=>true}){
- const key='jafla18.explanations.v1', day=()=>Math.floor(now()/86400000);
- const topics={volume:{label:'Volymenheter – kant, lager och kub',max:2},radical:{label:'Förlänga bråk med en rot',max:7},prefix:{label:'Prefix och enheter',max:4},precision:{label:'Värdesiffror',max:3},density:{label:'Densitet och formelomskrivning',max:5},slope:{label:'Densitet och lutning',max:4}};
+function createJafla18Memory({individual,storage=()=>localStorage,now=()=>Date.now(),ttl=30,persistentAllowed=()=>true,course=null,courseTopics=null}){
+ const key=course?'jafla18.course.'+course+'.v1':'jafla18.explanations.v1', day=()=>Math.floor(now()/86400000);
+ const topics=course?courseTopics:{volume:{label:'Volymenheter – kant, lager och kub',max:2},radical:{label:'Förlänga bråk med en rot',max:7},prefix:{label:'Prefix och enheter',max:4},precision:{label:'Värdesiffror',max:3},density:{label:'Densitet och formelomskrivning',max:5},slope:{label:'Densitet och lutning',max:4}};
  const valid=(code,step)=>Object.hasOwn(topics,code)&&Number.isInteger(step)&&step>=0&&step<=topics[code].max;
  let session=new Map(),ignored=new Set(),shownHere=new Set();
  const read=()=>{if(!individual()||!persistentAllowed())return null;try{const stored=storage().getItem(key);if(stored===null)return {v:1,enabled:true,items:[]};const raw=JSON.parse(stored);if(raw?.v!==1||raw.enabled!==true||!Array.isArray(raw.items))return null;
@@ -14,7 +14,7 @@ function createJafla18Memory({individual,storage=()=>localStorage,now=()=>Date.n
  function record(code,step){const data=read();if(!data||!valid(code,step))return false;shownHere.add(code);return write({...data,items:[...data.items.filter(x=>x.code!==code),{code,step,day:day()}]})}
  function reset(){session.clear();ignored.clear();shownHere.clear()}
  function attempt(code,task,{correct,assisted=false,known=false,first=false}){
-  if(!individual()||!Object.hasOwn(topics,code))return {};
+  if(course||!individual()||!Object.hasOwn(topics,code))return {};
   const old=session.get(code)||{task:null,errors:0,help:false,streak:0,offered:false};
   const different=old.task!==null&&old.task!==task;
   const priorHelp=old.help,priorErrors=old.errors;
@@ -29,19 +29,19 @@ function createJafla18Memory({individual,storage=()=>localStorage,now=()=>Date.n
   old.task=task;session.set(code,old);return {praise,suggest,mastered:old.streak>=2}
  }
  function recall(code){return individual()&&!ignored.has(code)&&!shownHere.has(code)&&!!read()?.items.some(x=>x.code===code)}
- function markHelp(code){if(!individual())return;const old=session.get(code);if(old)old.help=true}
+ function markHelp(code){if(course||!individual())return;const old=session.get(code);if(old)old.help=true}
  function dismiss(code){ignored.add(code)}
- return {key,topics,read,enable,disable,erase,remove,record,reset,attempt,recall,dismiss,valid,markHelp};
+ return {key,topics,course,ttl,read,enable,disable,erase,remove,record,reset,attempt,recall,dismiss,valid,markHelp};
 }
 function mountJafla18Settings(memory,host,individual){
- const root=document.createElement('details');root.dataset.j18Settings='';root.setAttribute('data-focus-exclude','');
- const summary=document.createElement('summary');summary.textContent='Jaflas minne på den här enheten';root.append(summary);
+ const root=document.createElement('details');if(memory.course)root.dataset.j18CourseSettings='';else root.dataset.j18Settings='';root.setAttribute('data-focus-exclude','');
+ const summary=document.createElement('summary');summary.textContent=memory.course?'Jaflas kursminne på den här enheten':'Jaflas minne på den här enheten';root.append(summary);
  const body=document.createElement('div');root.append(body);host.append(root);
  const btn=(name,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=fn;body.append(b);return b};
  function clearRecaps(){document.querySelectorAll("[data-j18-recall]").forEach(x=>x.remove())}
  function refresh(){root.hidden=!individual();body.replaceChildren();if(root.hidden){root.open=false;return}
-  const p=document.createElement('p');p.textContent='Tillfälligt minne under arbetspasset. Nollställ när du byter elev. Minnet för visade förklaringar är på i individuellt läge och finns endast i din webbläsarprofil. En annan webbläsare eller profil har eget minne. Rensade webbplatsdata tar bort minnet. Använd inte på delad dator. Poster gallras efter 30 dagar.';body.append(p);
-  btn('Nollställ arbetspassets minne',()=>{memory.reset();clearRecaps();refresh()});
+  const p=document.createElement('p');p.textContent=memory.course?'Kursminnet är på i klassrumsläge. Det kommer bara ihåg vilka lektionsavsnitt Jafla har förklarat på den här webbläsarprofilen, inte vilka elever som var med, deras svar eller resultat. Poster gallras efter '+memory.ttl+' dagar. Kursminnet är skilt från elevens minne.':'Tillfälligt minne under arbetspasset. Nollställ när du byter elev. Minnet för visade förklaringar är på i individuellt läge och finns endast i din webbläsarprofil. En annan webbläsare eller profil har eget minne. Rensade webbplatsdata tar bort minnet. Använd inte på delad dator. Poster gallras efter 30 dagar.';body.append(p);
+  if(!memory.course)btn('Nollställ arbetspassets minne',()=>{memory.reset();clearRecaps();refresh()});
   const data=memory.read();
   if(!data){const t=document.createElement('p');t.textContent='Minnet är avstängt eller lagringen är otillgänglig.';body.append(t);btn('Slå på lokalt minne',()=>{if(!memory.enable())t.textContent='Lagring är inte tillgänglig.';else refresh()});return}
   for(const item of data.items){const row=document.createElement('p');row.textContent=memory.topics[item.code].label+' ';body.append(row);const b=document.createElement('button');b.type='button';b.textContent='Ta bort';b.onclick=()=>{memory.remove(item.code);clearRecaps();refresh()};row.append(b)}
