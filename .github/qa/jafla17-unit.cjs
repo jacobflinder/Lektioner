@@ -131,3 +131,17 @@ for(const [q,goal] of [
 ])assert.equal(intent(q,5,false),goal,q);
 for(const [q,goal] of [['Vad betyder 10⁻³?','negative-power'],['Hur många cm³ går det på en dm³?','dimensions'],['Vad betyder 10^-3?','negative-power']])assert.equal(intent(q,7,true),goal,q);
 console.log('PASS 17 pilot routes including goal vs givens, physical division and protected assessment');
+const neg=vm.runInNewContext(route+'\n({negativePowerSteps,negativePowerExponent})');
+for(let n=1;n<=6;n++){
+ const q='Är 10^-'+n+' negativt?',steps=neg.negativePowerSteps(n);
+ assert.equal(intent(q,0,true),'negative-power',q);
+ assert.equal(neg.negativePowerExponent(q),n,q);
+ assert.equal(steps.length,n+1);
+ assert.match(steps[0][1],/Talet är positivt/);
+ assert.ok(steps[0][2].endsWith('0,'+'0'.repeat(n-1)+'1'));
+ assert.ok(steps.at(-1)[2].endsWith('0,'+'0'.repeat(n-1)+'1'));
+}
+assert.equal(neg.negativePowerExponent('Är 10⁻³ negativt?'),3);
+assert.equal(neg.negativePowerExponent('Vad är tio upphöjt till minus fyra?'),4);
+assert.match(neg.negativePowerSteps(3)[0][0],/Räkna tre faktorer tio/);
+console.log('PASS direct positive answer and exact exponent derivation for six negative powers');

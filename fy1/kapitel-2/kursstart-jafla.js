@@ -1935,9 +1935,9 @@ function questionIntent(raw,i,isSI){
   if(/(?:sista|avslutande|slut).*noll|noll.*(?:sista|avslutande)/.test(l))return 'trailing-zero';
   if(/^(?:[Vv]ad (?:betyder|står) )?M(?: för)?[? ]*$/.test(q))return 'mega';
   if(/^(?:[Vv]ad (?:betyder|står) )?m(?: för)?[? ]*$/.test(q))return 'milli-meter';
-  if(/10\s*\^?\s*[−⁻-][¹²³123](?![⁰¹²³⁴⁵⁶⁷⁸⁹\d])|tio upphöjt till minus/.test(l))return 'negative-power';
+  if(/10\s*\^?\s*[−⁻-]\s*[¹²³⁴⁵⁶1-6](?![⁰¹²³⁴⁵⁶⁷⁸⁹\d])|tio upphöjt till minus/.test(l))return 'negative-power';
   if(i===7&&/(?:dm[³3]|dm\^3|kubikdecimeter)/.test(l)&&/(?:cm[³3]|cm\^3|kubikcentimeter)/.test(l))return 'dimensions';
-  if(/(?:negativ|minus|invers|tusendel).*(?:exponent|10)|(?:10\s*\^?\s*[−⁻-][³²\d]+|negativ exponent).*(?:negativ|betyder|varför)/i.test(q))return 'negative-power';
+  if(/(?:negativ|minus|invers|tusendel).*(?:exponent|10)|negativ exponent/i.test(q))return 'negative-power';
   if(/försvinner|förkortas|tar ut.*sekund|sekund.*tar ut/.test(l)&&/sekund|enhet/.test(l))return 'seconds';
   if(/30\s*(?:000\s*m|km)|(?:ljus|ljuset).*(?:sträck|långt)|(?:sträck|långt).*ljus/.test(l))return 'light';
   if(/(?:första|ledande|framför|början).*noll|noll.*(?:första|ledande|framför|början)/.test(l))return 'leading-zero';
@@ -1964,6 +1964,25 @@ function questionIntent(raw,i,isSI){
  }
  return null
 }
+// Keep the direct answer and its visual derivation tied to the same exponent.
+function negativePowerSteps(n){
+ const sup='⁰¹²³⁴⁵⁶⁷⁸⁹',decimal=k=>k===0?'1':'0,'+'0'.repeat(k-1)+'1';
+ const factors=['noll','en','två','tre','fyra','fem','sex'];
+ const label=n===1?'Räkna en faktor tio':'Räkna '+factors[n]+' faktorer tio';
+ const steps=[[label,'Talet är positivt. Minustecknet i exponenten betyder att vi tar inversen av motsvarande positiva tiopotens. Vi börjar med ett och delar med tio '+factors[n]+' '+(n===1?'gång':'gånger')+'.','10⁻'+sup[n]+' = 1 / 10'+sup[n]+' = '+decimal(n)]];
+ for(let k=1;k<=n;k++){
+  const previous=decimal(k-1),value=decimal(k);
+  steps.push([k===1?'Första divisionen':'Division '+k,'Vi delar '+previous+' med tio och får '+value+'.'+(k===n?' Nu har vi delat med tio '+factors[n]+' '+(n===1?'gång':'gånger')+'. Resultatet är positivt.':''),'10⁻'+sup[k]+' = '+previous+' / 10 = '+value])
+ }
+ return steps;
+}
+function negativePowerExponent(raw){
+ const q=raw.normalize('NFC');
+ const m=q.match(/10\s*\^?\s*[−⁻-]\s*([¹²³⁴⁵⁶1-6])(?![⁰¹²³⁴⁵⁶⁷⁸⁹\d])/);
+ if(m)return '¹²³⁴⁵⁶'.includes(m[1])?'¹²³⁴⁵⁶'.indexOf(m[1])+1:Number(m[1]);
+ const word=q.toLocaleLowerCase('sv-SE').match(/tio upphöjt till minus (ett|en|två|tre|fyra|fem|sex)\b/);
+ return word?({ett:1,en:1,två:2,tre:3,fyra:4,fem:5,sex:6})[word[1]]:3;
+}
 const targeted={
  'solve-density':[3,'Varför delar vi massan med volymen?',[
   ['Vad betyder per?', 'Vi vill veta hur många gram som hör till en enda kubikcentimeter. Tänk dig en homogen kloss med massan 12 g och volymen 4 cm³.','ρ = m/V'],
@@ -1980,12 +1999,7 @@ const targeted={
  'mass-density':[3,'Har den tyngsta alltid högst densitet?',[['Jämför volymerna','En stor bit kan ha större massa även om materialet har lägre densitet. Jämför först lika stora volymer.',''],['Jämför lika stora kuber','En kubikcentimeter aluminium har massan ungefär 2,7 g. En kubikcentimeter vatten har massan ungefär 1 g. Aluminium har högre densitet.','ρ = m/V'],['Pröva olika stora bitar','Fem kubikcentimeter vatten har massan ungefär 5 g. En kubikcentimeter aluminium har massan ungefär 2,7 g. Vattnet har större massa här, trots lägre densitet.','']]],
  'mega':[2,'Vad betyder stora M?',[['Läs prefixet','Stora M i Mm/s betyder mega, en miljon. Lilla m står för meter.','1 Mm = 10⁶ m'],['Läs hela enheten','Snedstrecket läses per. En megameter per sekund är en miljon meter per sekund.','1 Mm/s = 10⁶ m/s']]],
  'milli-meter':[2,'Vad betyder lilla m?',[['Jämför positionen','I m/s står m för meter, men i ms står m direkt före sekund och betyder milli.','1 ms = 10⁻³ s'],['Läs snedstrecket','I m/s står m för meter och s för sekund. Snedstrecket betyder per.','m/s']]],
- 'negative-power':[0,'Varför blir talet mindre när exponenten minskar?',[
-  ['Följ mönstret','När exponenten minskar med ett delar vi med tio. Från tio kommer vi först till ett.','10⁰ = 10 / 10 = 1'],
-  ['Fortsätt förbi noll','Vi delar ett med tio och får en tiondel. Minustecknet hör till exponenten.','10⁻¹ = 1/10 = 0,1'],
-  ['Dela med tio igen','En tiondel delad med tio är en hundradel.','10⁻² = 1/10² = 0,01'],
-  ['En tusendel','Tre divisioner med tio ger samma resultat som att dela ett med tusen.','10⁻³ = 1/10³ = 0,001']
- ]],
+ 'negative-power':[0,'Vad betyder en negativ exponent?',negativePowerSteps(3)],
  'seconds':[3,'Varför försvinner sekunderna?',[['Se enheterna','Hastigheten anger meter per sekund. Tiden anger antal sekunder.','s = v · t'],['Förkorta sekunderna','I produkten multipliceras meter per sekund med sekunder. Sekunderna tar ut varandra eftersom samma enhet står i täljare och nämnare.','(m/s) · s = m']]],
  'leading-zero':[5,'Varför räknas inte den första nollan?',[['Visa platsvärdet','De ledande nollorna berättar hur liten massan är. Skriv om talet på grundpotensform så syns värdesiffrorna.','0,0052 g = 5,2 · 10⁻³ g'],['Jämför slutnollan','Den sista nollan i 0,00520 anger ytterligare en värdesiffra. Talvärdet är samma men det andra mätvärdet är angivet med fler siffror.','0,00520 g = 5,20 · 10⁻³ g']]],
  'milligram':[6,'Hur får vi 5,2 mg?',[['Byt enhet','Milli betyder en tusendel. Ett milligram är en tusendels gram.','1 mg = 10⁻³ g'],['Samma massa','Skriv först 0,0052 gram på grundpotensform. Eftersom ett milligram är en tusendels gram behövs tusen gånger fler milligram.','0,0052 g = 5,2 · 10⁻³ g = 5,2 mg']]],
@@ -2001,9 +2015,9 @@ function openTargeted(key){
  if(getIndex()!==item[0]){Fy1Lesson.show(item[0]);last=item[0];guide.context(last);showHelp();const b=active()?.querySelector('.jf-link');if(b){origin=b;dock(b)}}
  targetedHelp(key)
 }
-function targetedHelp(key,returnTo=null){
+function targetedHelp(key,returnTo=null,exponent=3){
  const item=targeted[key];if(!item)return;
- const [i,title,steps]=item;tidy();let phase=0;
+ const [i,title,defaultSteps]=item;const steps=key==='negative-power'?negativePowerSteps(exponent):defaultSteps;tidy();let phase=0;
  function draw(){
   clear();output.classList.add('jf-story');nav.hidden=true;face(phase===steps.length-1?4:2);recordCourse(i);
   const h=document.createElement('strong');h.textContent=title;output.append(h);
@@ -2015,7 +2029,7 @@ function targetedHelp(key,returnTo=null){
   }
   if(key==='negative-power'){
    const chain=document.createElement('div');chain.style.cssText='display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px';
-   for(const v of ['1','0,1','0,01','0,001'].slice(0,phase+1)){
+   for(const v of Array.from({length:phase+1},(_,k)=>k===0?'1':'0,'+'0'.repeat(k-1)+'1')){
     if(chain.childNodes.length)chain.append(' → ');chain.append(siEquation(v))
    }
    const caption=document.createElement('figcaption');caption.textContent='Börja på ett. Varje pil betyder att du delar med tio.';art.replaceChildren(chain,caption)
@@ -2073,13 +2087,14 @@ function routeQuestion(e){
  const q=input.value.trim().toLocaleLowerCase('sv-SE');
  if(/\b(prov|facit|veckokoll|examination)\b/i.test(q)||!guides[getIndex()])return;
  const intent=questionIntent(input.value,getIndex(),si);
+ const exponent=intent==='negative-power'?negativePowerExponent(input.value):3;
  if(intent){
   e.preventDefault();e.stopImmediatePropagation();
   const i=intent==='light'?3:intent==='dimensions'?7:intent==='litre'?3:targeted[intent][0];
   if(i!==getIndex()){Fy1Lesson.show(i);last=i;guide.context(i);showHelp();const b=active()?.querySelector('.jf-link');if(b){origin=b;dock(b)}}
   if(intent==='light'||intent==='dimensions')siQuestionHelp(i);
   else if(intent==='litre')litreQuestionHelp();
-  else targetedHelp(intent);
+  else targetedHelp(intent,null,exponent);
   return
  }
  let term;

@@ -172,6 +172,11 @@ const base=process.env.FY1_BASE_URL||'http://127.0.0.1:8123';
     const field=host.locator('#jafla-free-question');await field.fill(question);
     if(c%2)await field.press('Enter');else await host.getByRole('button',{name:'Hitta förklaring'}).click();
     assert((await host.locator('.jf-story').innerText()).includes(expected),question);
+    if(question==='Är 10^-3 negativt?'){
+     assert.match(await host.locator('.jf-current-step').innerText(),/Talet är positivt/);
+     assert(await host.locator('.jf-current-step math mfrac').count());
+     assert.match(await host.locator('.jf-current-step math').textContent(),/0,001/);
+    }
     assert(await host.locator('.jf-new-explanation .jf-gesture').isVisible(),question);
     const next=host.getByRole('button',{name:'Nästa steg',exact:true});if(await next.count()){await next.click();assert(await host.locator('.jf-new-explanation .jf-gesture').isVisible());assert.equal(await host.locator('.jf-prior-step .jf-gesture').count(),0)}
     await host.getByRole('button',{name:'Stäng Jafla – visuell handledning'}).click();
