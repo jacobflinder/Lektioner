@@ -9,6 +9,18 @@ on:
 permissions:
   contents: read
 jobs:
+  source:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node .github/qa/fy1-v2-v8-source.cjs
+          node .github/qa/fy1-v2-v8-jafla.cjs
   browser:
     strategy:
       fail-fast: false

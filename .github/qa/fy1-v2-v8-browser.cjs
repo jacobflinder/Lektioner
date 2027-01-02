@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright');
 const fs=require('node:fs/promises');
+const {cards}=require('../../jafla/pedagogik/fy1-question-support.js');
 const base='http://127.0.0.1:8123/';
 const cases=[
  ['kapitel-9/karnreaktioner','Varför ökar atomnumret vid beta minus?','Laddningen vid beta minus'],
@@ -39,7 +40,12 @@ const cases=[
    assert.equal(await explanation.locator('.stages > div').count(),3);
    assert.equal(await explanation.locator('.fy1-point').count(),1);assert.equal(await explanation.locator('figure svg').count(),1);
    await explanation.getByRole('button',{name:'Pröva själv',exact:true}).waitFor({state:'visible'});
-   await page.waitForFunction(()=>{const f=[...document.querySelectorAll('#jafla-drawer iframe,#j15-dialog iframe,#j15-dialog-v4 iframe')].find(x=>x.getClientRects().length&&x.offsetHeight);return f&&parseInt(f.style.height)>0});
+   for(let wait=0;wait<20;wait++){
+    const panelHeight=await frame.locator('main').evaluate(el=>Math.ceil(el.getBoundingClientRect().bottom+scrollY));
+    const iframeHeight=await page.locator('#jafla-drawer:not([hidden]) iframe,#j15-dialog:not([hidden]) iframe,#j15-dialog-v4:not([hidden]) iframe').first().evaluate(f=>f.clientHeight);
+    if(iframeHeight>=panelHeight-4)break;
+    await page.waitForTimeout(100);
+   }
    await page.screenshot({path:'/tmp/fy1-v28/'+route.split('/').pop()+'.png',fullPage:true});
    await explanation.getByRole('button',{name:'Pröva själv',exact:true}).click();
    await explanation.getByRole('heading',{name:'Pröva själv',exact:true}).waitFor();
@@ -52,7 +58,19 @@ const cases=[
     assert.notEqual(await exercise.locator('p').first().textContent(),prompt);
    }
 
-   // A closed panel must also discard student drafts when returning to the projector.
+   const slug=route.split('/').pop(),kind=({'karnreaktioner':'nuclear','aktivitet-och-halveringstid':'decay','stralning-moter-materia':'materia','straldoser':'dos','fusion-och-fission':'fusion','medicinska-metoder':'medical','newtons-andra-lag':'newton'})[slug]||slug;
+   // Check every authored specific route, not only one question per lesson.
+   for(const card of cards[kind]||[]){if(card[3]===heading)continue;
+    await input.fill(card[1]);await frame.getByRole('button',{name:'Hitta förklaring',exact:true}).click();
+    await explanation.getByText(card[3],{exact:true}).waitFor();
+    await explanation.getByRole('button',{name:'Visa första steget'}).click();
+    for(let i=0;i<2;i++)await explanation.getByRole('button',{name:'Visa nästa steg'}).click();
+    assert.equal(await explanation.locator('.stages > div').count(),3);
+    assert.equal(await explanation.locator('.fy1-point').count(),1);
+    assert.equal(await explanation.locator('figure svg').count(),1);
+    if(width===390||width===1280)await explanation.screenshot({path:'/tmp/fy1-v28/'+slug+'-fraga-'+card[0]+'-'+(cards[kind].indexOf(card)+1)+'.jpg',type:'jpeg',quality:75});
+   }
+      // A closed panel must also discard student drafts when returning to the projector.
    await page.locator('#repeatmode').click();
    if(await launcher.getAttribute('aria-expanded')!=='true')await launcher.click();
    await page.locator('[data-j18-mode-pending]').waitFor({state:'detached'});

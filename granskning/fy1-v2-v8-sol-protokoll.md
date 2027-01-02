@@ -39,7 +39,7 @@ Vecka 5: frågestund med tre frivilliga spår i planeringen, samt studiedag. Ing
 | K02 Metodtrohet och stoff | P | P | P | P | P | P | P | P | P | P | P | P | P | P | P | P | P | P |
 | K03 Oberoende ämneskontroll | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
 | K04 Definitioner, satser, bevis och härledningar | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
-| K05 Lektionsbåge och mål | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
+| K05 Lektionsbåge och mål | P | P | P | P | P | P | P | P | P | P | P | P | P | P | P | P | P | P |
 | K06 Elevaktivitet och kognitiv belastning | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
 | K07 Återkoppling och facitdöljning | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
 | K08 Fullständiga lösningskedjor | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E | E |
@@ -149,3 +149,36 @@ Den faktiska diffen för Storheter och enheter samt Hastighet är genomgången: 
 - Regression i delad panel: Fy2:s äldre panel laddar inte Fy1QuestionSupport. Föregående Fy2-körningar och vecka 4 hade därför uteblivet svar. Nu kontrolleras att Fy1-modulen faktiskt finns före användning; ändringen gäller inte Fy2:s innehåll. Äldre test av kumulativa steg jämför nu själva matematiken utan den flyttbara pekaren och testar separat att pekaren finns på det nya steget. Historisk jämförelse av kärnreaktionernas launcher kontrollerar den exakta gemensamma bootstrap-kopian separat. Inga innehållsassertioner har tagits bort.
 - Fullständiga korpusprovet rapporterade en pageerror vardera för SI och Densitet (0 saknade resurser). Felsökning kräver aktuell feltext; diagnostik loggar nu den. Ingen godkänd attest för dessa fel. Ny matris sparar bilder av alla huvudslides i båda lägen för 390/1280 utöver de riktade Jafla-bilderna. Full manuell inspektion vid samtliga bredder, samtliga stödvägar och 64 punkter är fortfarande inte färdig.
 - Publiceringsgrinden kvarstår. Luna ska inte behöva tolka ett enhetstest som ett fullständigt godkännande. Ingen merge eller publicering.
+
+
+### K05 – individuell kontroll av lektionsbåge och mål
+Samtliga start- och slutbilder lästa i faktiskt genererat lektionsdata, och bildordningen avprickad i bildkartan. Alla har tre konkreta mål, en startfråga eller praktisk förutsägelse med möjlighet till tänketid, undervisning/övning för målen och egna kontrollfrågor vid avslut. Jacob styr väntetid i genomgång; repetition sker enskilt. Tabellen visar innehållet som binder ihop bågen (inte elevfacit). K05 PASS avser den pedagogiska innehållskontrollen, inte den ännu återstående visuella eller interaktiva kontrollen.
+
+| Lektion | Start och återblick | Tre kontroller vid slutet |
+|---|---|---|
+| 9.4 | Nuklidens proton- och neutrontal | Dotterkärna, massdefekt/energi, sönderfallskedja |
+| 9.5 | Tärningsförutsägelse | Kvarvarande antal i modell, aktivitet och enhet, kol-14-datering |
+| 9.6 | Samband aktivitet och GM-pulser | Växelverkan, skärmar/GM-rör, gammadämpning |
+| 9.7 | Pulsräkning kontra dos | Biologisk verkan, absorberad/ekvivalent dos, effektiv dos/risk |
+| 9.8 | Masskillnad och energi | Fissionsreglering, fusionens förutsättningar, balansering/energi |
+| 9.9 | Energi från kärnreaktioner | Röntgen/CT/MR, PET/gammakamera, behandling/dos |
+| SI | Tiopotenser | Storhet/mätetal/enhet, prefix/värdesiffror, tidsomvandling och sträcka |
+| Densitet | Lika stora trä- och metallklossar | Jämför samma volym, densitetsberäkning/enhetsbyte, lutning |
+| Mätnoggrannhet | Tidigare linjalmätning | Avrundningsintervall, värdesiffror, densitetsgränser/felmarginal |
+| Storheter | Mätprotokoll utan enhet | Instrumentval, mätvärdets notation, givet/sökt/enhetskontroll |
+| Hastighet | Enhetsbyte från kapitel 2 | Sträcka/förflyttning, omvandling och sträcka, relativ hastighet |
+| s–t | Skissa tre rörelser | Skissa graf, medelhastighet och tecken, momentan hastighet |
+| Acceleration | Två föremål släpps | Hastighetens och accelerationens tecken, acceleration, fritt fall |
+| v–t/a–t | Höjd kontra lutning | Lutning/acceleration, area med tecken, area i a–t |
+| Konstant a | Start från vila eller starthastighet | Tid ur samband, area/sträcka, tecken vid fritt fall |
+| Newton 1 | Kloss efter knuff | Kraftdiagram, vinkelrät resultant, konstant hastighet |
+| Newton 2 | Låda i vila | Accelerationens riktning, kraftlagen, bromskraft och tid |
+| Newton 3 | Kim och Robin | Kraftpar, normalkraft/motkraft, två massor med olika acceleration |
+
+### Fördjupat ämnesstöd i befintliga frågekort
+- Newton 2: befintliga mätfallet 350–244 N, 130 kg, visas nu stegvis med figurvärden, resultant och acceleration ca 0,82 m/s² samt enhet. Det är samma metod som huvudlektionen, inte nytt bokexempel.
+- Fusion: lektionens atommassevärden för deuterium, helium-3 och neutron jämförs i tre beräkningssteg. Masskillnad 0,003510 u ger ca 3,27 MeV. Förklarar det negativa tecknet i det energiavgivande mätfallet och elektronbalansen.
+- Accelerationen:  −8 m/s är en hastighetsändring; tid krävs för accelerationens storlek. Konstant acceleration: rektangel- och triangelarean härleder hela förflyttningsformeln, inklusive specialfallet start från vila (som redan behandlas i lektionen).
+- Halvering: skiljer modellens förväntade antal från ett verkligt slumputfall. Betaminus: protonantalet i **kärnan** ändras.
+- Alla 26 exakta författade frågor testade mot rätt kort. När en fråga samtidigt matchar mer än en specialförklaring återgår den till ordinarie sökstöd i stället för att godtyckligt visa ett av korten. Test av jämförelse mellan två betatyper och oberoende kontroll av räknevärdena PASS.
+- Föregående nya publiceringssynk 53254863041 PASS på c8fb156. Webbläsarprov för de nya preciseringarna och full 64-punktsgranskning återstår.

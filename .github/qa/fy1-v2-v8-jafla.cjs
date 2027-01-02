@@ -28,6 +28,17 @@ for(const [id,q,slide] of cases){
 }
 assert.equal(support.find('live-vt27-fy1-kapitel-3-hastighet',guide.fold('Varför multiplicerar vi från m/s till km/h?'),rows)[3],'Omvandla till kilometer per timme');
 assert(!support.find('exact','3 6',rows));
+let authored=0;
+for(const [kind,cards] of Object.entries(support.cards))for(const card of cards){
+ assert.equal(support.find(kind,guide.fold(card[1]),rows)?.[3],card[3],kind+' exact authored question');authored++;
+}
+assert.equal(authored,26);
+assert.equal(support.find('nuclear',guide.fold('Vad är skillnaden mellan beta plus och beta minus?'),rows),null,'ambiguous question must not receive only one decay type');
+const mf=support.math('Masskillnad och frigjord energi',2);assert(mf.includes('0,003510')&&mf.includes('3,27'));assert(Math.abs(2*2.014102-(3.016029+1.008665)-0.003510)<1e-10);
+const net=support.math('Resultanten före kraftlagen',2);assert(net.includes('106')&&net.includes('130')&&net.includes('0,82'));assert.equal(Math.round((350-244)/130*100)/100,0.82);
+assert(support.math('Rektangel och triangel',2).includes('<msup>'));
+console.log('PASS 26 exakta frågekort, dubbelträff och oberoende numeriska exempel');
+
 assert.equal(support.find('nuclear',guide.fold('Varför minskar atomnumret vid beta plus?'),rows)[3],'Laddningen vid beta plus');
 const conversion=support.math('Omvandla hastigheten',0);assert(conversion.includes('<mfrac>')&&conversion.includes('36 000')&&conversion.includes('3 600'));
 const speed=fs.readFileSync('fy1/kapitel-3/rorelse.js','utf8');
