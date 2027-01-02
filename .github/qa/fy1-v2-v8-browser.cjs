@@ -99,7 +99,7 @@ const cases=[
     assert.equal(await explanation.locator('.fy1-point').count(),1);
     assert.equal(await explanation.locator('figure svg').count(),1);
     await ensureFullPanel();
-    if(width===390||width===1280)await iframe.screenshot({path:'/tmp/fy1-v28/'+slug+'-fraga-'+card[0]+'-'+(cards[kind].indexOf(card)+1)+'.jpg',type:'jpeg',quality:75});
+    await iframe.screenshot({path:'/tmp/fy1-v28/'+slug+'-fraga-'+card[0]+'-'+(cards[kind].indexOf(card)+1)+'.jpg',type:'jpeg',quality:75});
     await exerciseFlow(card[3]);
    }
       // A closed panel must also discard student drafts when returning to the projector.
@@ -141,7 +141,7 @@ const cases=[
       await active.locator('.sim-frame').scrollIntoViewIfNeeded();
       await page.frameLocator('.slide.active .sim-frame').locator('#run').waitFor({state:'visible'});
      }
-     if(width===390||width===1280)await active.screenshot({path:'/tmp/fy1-v28/'+route.split('/').pop()+'-'+mode+'-'+i+'.jpg',type:'jpeg',quality:75});
+     await active.screenshot({path:'/tmp/fy1-v28/'+route.split('/').pop()+'-'+mode+'-'+i+'.jpg',type:'jpeg',quality:75});
      visited++;
     }
    }
