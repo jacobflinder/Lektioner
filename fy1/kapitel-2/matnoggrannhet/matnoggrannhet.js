@@ -74,7 +74,7 @@
       text: 'Avgöra vilka mätvärden som kan ge ett visst avrundat värde.',
       exercises: '224 tränar ett avrundningsintervall. 230–231 tränar intervall och mätosäkerhet.',
       check: 'En massa anges som <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>9</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math> avrundat till närmaste kilogram. Skriv intervallet för massan.',
-      answer: `<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>8,5</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math> avrundas till <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>9</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math>. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>9,5</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math> avrundas till <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>10</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math>.</p>${math(q('8,5', kg) + o('≤') + mass + o('<') + q('9,5', kg))}`
+      answer: `<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>8,5</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math> avrundas till <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>9</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math>. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>9,5</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math> avrundas till <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>10</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math>.</p>${math(q('8,5', kg) + o('≤') + mass + o('&lt;') + q('9,5', kg))}`
     },
     {
       text: 'Bestämma antalet värdesiffror och avrunda först i slutsvaret.',
@@ -85,7 +85,7 @@
     {
       text: 'Beräkna största och minsta möjliga densitet och uttrycka ett intervall som ett mittvärde med felmarginal.',
       exercises: '230 tränar mittvärde med felmarginal och 232–237 tränar densitet med mätdata. Fotbollsexemplet kombinerar delarna.',
-      check: 'Vilka värden på massa och volym ger störst densitet? Skriv intervallet <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,058</mn><mo>–</mo><mn>0,066</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">g</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math> som mittvärde med felmarginal.',
+      check: 'Vilka värden på massa och volym ger störst densitet? Skriv intervallet <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,058</mn><mo>–</mo><mn>0,066</mn><mspace width=".24em"/><mi mathvariant="normal">g</mi><mo>/</mo><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></math> som mittvärde med felmarginal.',
       answer: `<p>Största massan delad med minsta volymen ger störst densitet.</p>${eq(rho, paren(n('0,062') + o('±') + n('0,004')) + '<mspace width=".24em"></mspace>' + gcm3)}`
     }
   ];
@@ -107,7 +107,7 @@
       side: intervalModel,
       steps: [
         `<p>Massan <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>15,5</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math> avrundas upp till <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>16</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math>. Vid <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>16,5</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math> får vi i stället <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>17</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math>. Därför ingår den nedre gränsen i intervallet.</p>
-         ${math(q('15,5', kg) + o('≤') + mass + o('<') + q('16,5', kg))}
+         ${math(q('15,5', kg) + o('≤') + mass + o('&lt;') + q('16,5', kg))}
          <p>Den fyllda punkten ingår. Den öppna punkten visar den övre gränsen.</p>`
       ]
     },
@@ -160,7 +160,7 @@
          ${approx(delta, paren(n('0,0780368') + o('−') + n('0,0740877')) + gcm3).replace('class="chapter-math"', 'class="chapter-math chapter-math-long"')}
          ${approx(delta, q('0,0039491', gcm3))}
          ${approx(rho, paren(n('0,078') + o('±') + n('0,004')) + '<mspace width=".24em"></mspace>' + gcm3)}
-         <p>Densiteten ligger ungefär mellan <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,074</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">g</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,082</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">g</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math>. Mittvärdet och felmarginalen anges till samma decimalposition.</p>`
+         <p>Densiteten ligger ungefär mellan <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,074</mn><mspace width=".24em"/><mi mathvariant="normal">g</mi><mo>/</mo><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,082</mn><mspace width=".24em"/><mi mathvariant="normal">g</mi><mo>/</mo><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></math>. Mittvärdet och felmarginalen anges till samma decimalposition.</p>`
       ]
     },
     {

@@ -29,6 +29,12 @@ const review=async()=>{
    const url=route.request().url();
    if(!url.startsWith(origin+"/"))return route.abort();
    const p=new URL(url).pathname.slice(1);
+   // Extraction intentionally excludes /jafla/ and its support material. The
+   // course-local SI/density guide bootstrap depends on that excluded module.
+   // Keep the entire optional support UI out of this read-only extraction,
+   // rather than execute one half and report a misleading render exception.
+   // The live lesson's guide is exercised separately by the lesson browser QA.
+   if(p==="fy1/kapitel-2/kursstart-jafla.js"&&route.request().resourceType()==="script")return route.abort();
    if(forbiddenPath.test(p)||!/^((fy1|fy2|mato1c|ma4|ma5|gemensamt)\/)/.test(p))return route.abort();
    if(!["document","script","stylesheet","image","font","other","fetch","xhr"].includes(route.request().resourceType()))return route.abort();
    return route.continue();
@@ -113,6 +119,7 @@ const review=async()=>{
    },layout);
    const candidates=extracted.filter(s=>s.status==="candidate");
    const fingerprints=[...sources].sort().map(p=>({path:p,sha256:hash(fs.readFileSync(p))}));
+   if(errors.length||missing.size)console.log("JAFLA_RENDER_DIAGNOSTIC",lesson.path,JSON.stringify({errors,missing:[...missing]}));
    const status=candidates.length?(errors.length||missing.size?"partial-render":"candidate"):"no-candidate";
    records.push({course,lesson:lesson.path,url:lesson.url,title:lesson.title,status,sourceFingerprints:fingerprints,slides:extracted});
    summary.push({path:lesson.path,status,slides:extracted.length,candidates:candidates.length,excluded:extracted.length-candidates.length,math:candidates.reduce((n,s)=>n+s.blocks.filter(b=>b.type==="mathml"||b.type==="source-formula").length,0),figures:candidates.reduce((n,s)=>n+s.figures.length,0),pageErrors:errors.length,missingResources:missing.size,quarantinedMath:extracted.filter(s=>s.status==="quarantined-math").length,excludedTextbook:extracted.filter(s=>s.status==="excluded-textbook-exercise").length,excludedAssessment:extracted.filter(s=>s.status.startsWith("excluded-assessment")||s.status==="excluded-mixed-content"||s.status==="excluded-practice-transfer").length});

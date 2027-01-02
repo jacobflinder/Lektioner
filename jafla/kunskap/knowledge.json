@@ -3392,7 +3392,7 @@
         "246"
       ],
       "path": "fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js",
-      "blob": "92df4688b1c13ca4f48639280fbdb5e7b22d82fd",
+      "blob": "6fa033b0e544f3e333c15f8802dcef35279beefa",
       "location": "Bild 7",
       "url": "fy1/kapitel-2/storheter-och-enheter/#bild-7",
       "body": "Läs s. 36–40. Alla uppgifter 238–246 på s. 40. Använd arbetsgången planera, genomföra, analysera och presentera. Gör klart resten hemma. Repetera vid behov SI-enheter, densitet och mätnoggrannhet.",
@@ -3412,7 +3412,7 @@
         "tidtagarur"
       ],
       "path": "fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js",
-      "blob": "92df4688b1c13ca4f48639280fbdb5e7b22d82fd",
+      "blob": "6fa033b0e544f3e333c15f8802dcef35279beefa",
       "location": "Bild 1, Bild 2, Bild 3, Bild 4",
       "url": "fy1/kapitel-2/storheter-och-enheter/#bild-1",
       "body": "Mät minst fyra storheter som ingår i SI. Längd, tid, massa och temperatur är fyra exempel. Välj instrument efter storhet, mätområde och skalsteg. Längd: linjal, lägg föremålets kant vid nollmarkeringen. Tid: tidtagarur, bestäm start- och stopphändelser. Massa: nollställ vågen. Temperatur: vänta tills avläsningen stabiliseras. Elektrisk ström, substansmängd och ljusstyrka är svårare att mäta i klassrummet. Välj dem bara om ni har passande instrument. Om ni väljer en annan SI-storhet skriver ni vilken enhet och vilket instrument ni använder. Anteckna vad som mäts, instrument, storhet, mätetal och enhet. Upprepa en mätning och jämför. Exempel på redovisning i lektionen: s=8,5 cm, t=600 s, m=200 g, T=7 °C. Termometern kan visa °C trots att SI-grundenheten är K.",
@@ -3432,7 +3432,7 @@
         "bromsning"
       ],
       "path": "fy1/kapitel-3/acceleration/acceleration.js",
-      "blob": "0a9bb4bf1dbcc5194acb95a065fe48086c46339b",
+      "blob": "b848ef4c86aebae9e12370b190b697e02f560b6b",
       "location": "Hastighetsändring per sekund; Tecknet vid bromsning",
       "url": "fy1/kapitel-3/acceleration/",
       "body": "a=Δv/Δt=(v₁−v₀)/Δt. Enhet (m/s)/s=m/s². Lektionens egna vagnexempel: från 3 m/s till 15 m/s på 4 s. Δv=v₁−v₀=15−3=12 m/s. a=Δv/Δt=12 m/s/(4 s)=3 m/s². Vid konstant acceleration ökar hastigheten med 3 m/s varje sekund. Vid bromsning i positiv färdriktning är v fortfarande positiv men Δv och a negativa. Välj positiv riktning först. Inget facit till den bokuppgift som används på bilden Elevernas tur importeras.",
@@ -3450,7 +3450,7 @@
         "341"
       ],
       "path": "fy1/kapitel-3/acceleration/acceleration.js",
-      "blob": "0a9bb4bf1dbcc5194acb95a065fe48086c46339b",
+      "blob": "b848ef4c86aebae9e12370b190b697e02f560b6b",
       "location": "Bokarbete",
       "url": "fy1/kapitel-3/acceleration/",
       "body": "Läs s. 58–62 och gör alla uppgifter 329–341 på s. 62. Markera 330 om du löste den på bilden Elevernas tur. Gör klart resten hemma. Ordinarie Socrative enligt lektionen.",
@@ -3470,7 +3470,7 @@
         "tecken"
       ],
       "path": "fy1/kapitel-3/v-t-och-a-t-grafer/v-t-och-a-t-grafer.js",
-      "blob": "9bf7d65cf371cd1f3cd5ed14960be74000e81db5",
+      "blob": "a9137a73a9b99bcb9c5885b690d43b5db9a44f37",
       "location": "Läs accelerationen och räkna area; Pröva två diagram för samma rörelse",
       "url": "fy1/kapitel-3/v-t-och-a-t-grafer/",
       "body": "Höjden i a–t-grafen är acceleration. Arean med tecken är Δv, inte sträcka. Enhet (m/s²)·s=m/s. För konstant acceleration Δv=at. Lektionens rektangel: Δv₁=5 m/s²·2 s=10 m/s. Triangel under axeln: Δv₂=(−4 m/s²·3 s)/2=−6 m/s. Totalt Δv=10−6=4 m/s. Lägg hastighetsändringen till starthastigheten för att få sluthastigheten. Negativ acceleration minskar farten om v är positiv, men kan öka farten om v är negativ. I den länkade modellen med v₀=3 m/s och a=3 m/s² ger t=2 s Δv=6 m/s och Δs=3·2+3·2²/2=12 m. Välj rätt graf för rätt fråga.",
@@ -3548,7 +3548,7 @@
         "367"
       ],
       "path": "fy1/kapitel-3/konstant-acceleration/konstant-acceleration.js",
-      "blob": "61494f12e5bb6d63b889c8b29347662c47718a1c",
+      "blob": "7f65c01cadf53dd1fe451b806e1c7e9bee504b30",
       "location": "En bil närmar sig en korsning; Tre sätt att beräkna samma sträcka; Bokarbete",
       "url": "fy1/kapitel-3/konstant-acceleration/",
       "body": "Läs s. 77–82 och gör alla uppgifter 356–367 på s. 81–82. Markera 358 om du gjorde den under genomgången. Börja med figur, givet och sökt. Gör klart resten hemma. I uppgift 358 jämför lektionen hastighetsformeln för hastighet och tid samt tre metoder för sträcka: s=v₀t+at²/2, s=(v²−v₀²)/(2a) när a≠0 och s=((v₀+v)/2)t. Bokens givna värden och lösning importeras inte; metoderna finns i egna ämneskort.",
@@ -3567,7 +3567,7 @@
         "vertikalt kast"
       ],
       "path": "fy1/kapitel-3/konstant-acceleration/konstant-acceleration.js",
-      "blob": "61494f12e5bb6d63b889c8b29347662c47718a1c",
+      "blob": "7f65c01cadf53dd1fe451b806e1c7e9bee504b30",
       "location": "Fritt fall med uppåt som plus",
       "url": "fy1/kapitel-3/konstant-acceleration/",
       "body": "När luftmotståndet är försumbart och uppåt är positivt gäller a=−g=−9,82 m/s². Välj startpunkten som nollnivå. Stenen släpps från vila och t=2 s. v=v₀+at=0−9,82·2=−19,64 m/s. s=v₀t+at²/2=0+(−9,82·2²)/2=−19,64 m. Stenen är ungefär 20 m under startpunkten, med fart ungefär 20 m/s riktad nedåt. Negativ lägesändring betyder nedanför start; farten är hastighetens belopp. Accelerationen är nedåt även under uppfärd för ett vertikalt kast, då luftmotstånd försummas.",
@@ -3587,7 +3587,7 @@
         "medelhastighet"
       ],
       "path": "fy1/kapitel-3/konstant-acceleration/konstant-acceleration.js",
-      "blob": "61494f12e5bb6d63b889c8b29347662c47718a1c",
+      "blob": "7f65c01cadf53dd1fe451b806e1c7e9bee504b30",
       "location": "Från area till sträcka",
       "url": "fy1/kapitel-3/konstant-acceleration/",
       "body": "Med startpunkten som noll anger s förflyttningen från start. I lektionens fall rör sig vagnen framåt hela tiden. Rektangelns area v₀t, triangelns höjd at och bas t. Summan ger s=v₀t+(at·t)/2=v₀t+at²/2. Vid start från vila återstår at²/2; vid a=0 återstår v₀t. För konstant acceleration är medelhastigheten (v₀+v)/2, vilket ger s=((v₀+v)/2)t. Använd tecknad area om hastigheten går under tidsaxeln; förflyttning är då inte automatiskt tillryggalagd sträcka.",
@@ -3605,7 +3605,7 @@
         "rörelseformler"
       ],
       "path": "fy1/kapitel-3/konstant-acceleration/konstant-acceleration.js",
-      "blob": "61494f12e5bb6d63b889c8b29347662c47718a1c",
+      "blob": "7f65c01cadf53dd1fe451b806e1c7e9bee504b30",
       "location": "När hastigheten ändras jämnt; Från lutning till hastighet",
       "url": "fy1/kapitel-3/konstant-acceleration/",
       "body": "Vid konstant acceleration är v–t-grafen rät. v₀ är starthastighet, v hastighet efter tiden t och a konstant acceleration. Börja med a=(v−v₀)/t. Multiplicera båda led med t: v−v₀=at. Addera v₀: v=v₀+at. Vid a≠0 kan t lösas ut: t=(v−v₀)/a. Starthastigheten bestämmer grafens startvärde, accelerationen dess lutning. Vid negativ a lutar linjen nedåt.",
@@ -3625,7 +3625,7 @@
         "pythagoras"
       ],
       "path": "fy1/kapitel-3/hastighet/hastighet.js",
-      "blob": "4ca7e7c17e6a893e382564598bf849c424adb6cc",
+      "blob": "12d89ffed329deaa619defa5cdc2c6132d54505d",
       "location": "Sträcka och förflyttning",
       "url": "fy1/kapitel-3/hastighet/",
       "body": "Sträckan följer hela vägen och är inte negativ. Förflyttningen går från start till slut och har storlek och riktning. Rita först vägen och sedan pilen direkt från start till slut. Lektionens exempel: 3 m åt höger och 4 m rakt uppåt. Sträckan = 3+4 = 7 m. Förflyttningens längd c fås ur den rätvinkliga triangeln: c²=3²+4²=9+16=25; c=√25 m=5 m. Riktningen är från startpunkten till slutpunkten, längs diagonalen.",
@@ -3645,7 +3645,7 @@
         "överslag"
       ],
       "path": "fy1/kapitel-3/acceleration/acceleration.js",
-      "blob": "0a9bb4bf1dbcc5194acb95a065fe48086c46339b",
+      "blob": "b848ef4c86aebae9e12370b190b697e02f560b6b",
       "location": "Fallet sekund för sekund",
       "url": "fy1/kapitel-3/acceleration/",
       "body": "Tyngdaccelerationen g≈9,82 m/s² nära jordytan. Välj nedåt som positiv i fallmodellen: a=g; med uppåt positivt blir a=−g. Vid konstant acceleration v=v₀+at. Överslag med g≈10 m/s² och start från vila: efter 0,1,2,3 s är farterna 0,10,20,30 m/s och fallsträckorna 0,5,20,45 m. Medelfarterna under de tre ensekundsintervallen är 5,15,25 m/s, så tillkommande sträckor är 5,15,25 m. Hastigheten ökar lika mycket varje sekund, fallsträckan per sekund gör det inte. Skilj överslagets 10 från modellens 9,82.",
@@ -3664,7 +3664,7 @@
         "galilei"
       ],
       "path": "fy1/kapitel-3/acceleration/acceleration.js",
-      "blob": "0a9bb4bf1dbcc5194acb95a065fe48086c46339b",
+      "blob": "b848ef4c86aebae9e12370b190b697e02f560b6b",
       "location": "Vilket föremål kommer först?; Observera fritt fall; Påverkar massan fallet?",
       "url": "fy1/kapitel-3/acceleration/",
       "body": "Jämför föremål som släpps samtidigt från samma höjd. Nära jordytan har fritt fall samma tyngdacceleration oberoende av massa när luftmotståndet kan försummas. I luft kan föremålens form och luftmotstånd påverka fallet. Lektionens resonemang: anta att det tyngre föremålet faller snabbare utan luftmotstånd. Om det binds samman med ett lättare skulle det lättare hålla tillbaka det tyngre, men den sammanlagda massan skulle enligt antagandet ge ännu snabbare fall. De motstridiga förutsägelserna visar problemet med antagandet. Bevara skillnaden mellan förutsägelse, observation och förklaring.",
@@ -3683,7 +3683,7 @@
         "konstant acceleration"
       ],
       "path": "fy1/kapitel-3/konstant-acceleration/konstant-acceleration.js",
-      "blob": "61494f12e5bb6d63b889c8b29347662c47718a1c",
+      "blob": "7f65c01cadf53dd1fe451b806e1c7e9bee504b30",
       "location": "När tiden saknas",
       "url": "fy1/kapitel-3/konstant-acceleration/",
       "body": "Vid konstant acceleration gäller 2as=v²−v₀², där s är förflyttningen från start. Lektionens flygplan: v₀=0, v=340 km/h≈94,44 m/s och s=1,0 km=1 000 m. Sök a. a=(v²−v₀²)/(2s)≈((94,44 m/s)²−(0 m/s)²)/(2·1 000 m)≈4,5 m/s². Omvandla givna storheter först och välj sambandet eftersom tiden saknas.",
@@ -3702,7 +3702,7 @@
         "faktorisering"
       ],
       "path": "fy1/kapitel-3/konstant-acceleration/konstant-acceleration.js",
-      "blob": "61494f12e5bb6d63b889c8b29347662c47718a1c",
+      "blob": "7f65c01cadf53dd1fe451b806e1c7e9bee504b30",
       "location": "Härled sambandet utan tid",
       "url": "fy1/kapitel-3/konstant-acceleration/",
       "body": "För konstant a≠0: v=v₀+at och s=v₀t+at²/2. Från v−v₀=at fås t=(v−v₀)/a. Sätt in i sträckformeln: s=v₀(v−v₀)/a + a((v−v₀)/a)²/2. Skriv s=2v₀(v−v₀)/(2a)+a(v−v₀)²/(2a²). Förläng första termen med 2 och förkorta en faktor a ur andra: s=[2v₀(v−v₀)+(v−v₀)²]/(2a). Bryt ut (v−v₀): s=(v−v₀)(2v₀+v−v₀)/(2a)=(v−v₀)(v+v₀)/(2a). Utveckla produkten: v²+vv₀−v₀v−v₀²=v²−v₀². Därmed s=(v²−v₀²)/(2a), alltså 2as=v²−v₀². Härledningen delar med a, varför a≠0 krävs i dessa led. Bevara den algebraiska ordningen.",
@@ -3721,7 +3721,7 @@
         "tecken"
       ],
       "path": "fy1/kapitel-3/hastighet/hastighet.js",
-      "blob": "4ca7e7c17e6a893e382564598bf849c424adb6cc",
+      "blob": "12d89ffed329deaa619defa5cdc2c6132d54505d",
       "location": "Fart på tåget",
       "url": "fy1/kapitel-3/hastighet/",
       "body": "Ange vad hastigheten är relativ till. Välj tågets färdriktning som positiv. Tåget har hastigheten 15 m/s mot marken och personen springer med farten 5 m/s relativt tåget. Framåt: v=15+5=20 m/s mot marken, framåt. Bakåt: v=15−5=10 m/s mot marken, fortfarande framåt. Rita två pilar och jämför deras riktningar innan tecknen sätts.",
@@ -3740,7 +3740,7 @@
         "tidsskillnad"
       ],
       "path": "fy1/kapitel-3/hastighet/hastighet.js",
-      "blob": "4ca7e7c17e6a893e382564598bf849c424adb6cc",
+      "blob": "12d89ffed329deaa619defa5cdc2c6132d54505d",
       "location": "Mät ljudets hastighet",
       "url": "fy1/kapitel-3/hastighet/",
       "body": "Lärarens demonstration: två telefoner med Phyphox akustiska stoppur, avstånd d mellan mikrofonerna. En kort klapp nära den första mobilen startar den först, sedan en klapp nära den andra mobilen stoppar den andra först. Skillnaden mellan telefonernas uppmätta tidsintervall är ljudets färdtid två gånger över avståndet d. Därför v=2d/Δt. Använd skillnaden mellan mättiderna, inte hela tiden mellan klapparna. Förutsäg vilken telefon som mäter det längre tidsintervallet. Se uppställningen och den länkade instruktionen i lektionen.",
@@ -3758,7 +3758,7 @@
         "318"
       ],
       "path": "fy1/kapitel-3/hastighet/hastighet.js",
-      "blob": "4ca7e7c17e6a893e382564598bf849c424adb6cc",
+      "blob": "12d89ffed329deaa619defa5cdc2c6132d54505d",
       "location": "Gör metoden till din egen; Bokarbete",
       "url": "fy1/kapitel-3/hastighet/",
       "body": "Läs s. 47–51 och använd SI-tabellen s. 20 vid behov. Välj några uppgifter bland 301–318 på s. 50–51, både en räkneuppgift om hastighet och en där riktningen påverkar svaret. Grupparbete vid whiteboard med turordning och egna anteckningar. Uppgift 302 används för att pröva samma metod som fotbollsexemplet; bokens värden och lösning importeras inte. Ordinarie Socrative enligt lektionen. Observera att just denna lektion anger ett urval, inte alla uppgifter.",
@@ -3777,7 +3777,7 @@
         "enhetsomvandling"
       ],
       "path": "fy1/kapitel-3/hastighet/hastighet.js",
-      "blob": "4ca7e7c17e6a893e382564598bf849c424adb6cc",
+      "blob": "12d89ffed329deaa619defa5cdc2c6132d54505d",
       "location": "Hur snabbt och åt vilket håll?; Hastighet och tillryggalagd sträcka; Hur lång tid tar fotbollsskottet?",
       "url": "fy1/kapitel-3/hastighet/",
       "body": "Medelhastigheten för rörelse i en riktning är vₘ=Δs/Δt, där Δs är ändring i läge. Momentanhastighet hör till en tidpunkt. Vid konstant hastighet från start gäller s=v·t. Från km/h till m/s divideras mätetalet med 3,6; åt andra hållet multipliceras det med 3,6. Lektionens egna fotbollsexempel: s=10,0 m, v=103,4 km/h. v≈(103,4/3,6) m/s≈28,72 m/s. Från s=v·t fås s/v=(v·t)/v=t. t≈10,0 m/(28,72 m/s)≈0,35 s. Bollen antas hålla samma hastighet över den korta sträckan. Rita figur, skriv givet och sökt före uträkningen.",
@@ -3796,7 +3796,7 @@
         "328"
       ],
       "path": "fy1/kapitel-3/s-t-graf/s-t-graf.js",
-      "blob": "4d7ac1d43b7ffe3945b7b6501cd447a3d5f45ebe",
+      "blob": "9a69868e63fa17286eb25becb6e7743883135720",
       "location": "Bokarbete",
       "url": "fy1/kapitel-3/s-t-graf/",
       "body": "Läs s. 52–57. Gör alla uppgifter 319–328 på s. 56–57. Börja med raka grafavsnitt och fortsätt med krökta grafer. Gör klart resten hemma. Ordinarie Socrative enligt lektionen.",
@@ -3816,7 +3816,7 @@
         "rörelsesensor"
       ],
       "path": "fy1/kapitel-3/s-t-graf/s-t-graf.js",
-      "blob": "4d7ac1d43b7ffe3945b7b6501cd447a3d5f45ebe",
+      "blob": "9a69868e63fa17286eb25becb6e7743883135720",
       "location": "Vilken rörelse hör ihop med linjen?; Gå grafen; Läs lutningen",
       "url": "fy1/kapitel-3/s-t-graf/",
       "body": "Tiden t på x-axeln och läget s på y-axeln. I gångövningen väljs bort från sensorn som positiv riktning. Stigande graf betyder rörelse i positiv riktning; vågrät graf betyder oförändrat läge; fallande graf betyder rörelse i negativ riktning. Målgrafens punkter (t i s, s i m): (0;0,4), (1;0,4), (3;1,4), (5;1,4), (9;0,6), (10;0,6). Stå stilla 0–1 s, gå bort 1–3 s, stå stilla 3–5 s, gå tillbaka 5–9 s, stå stilla 9–10 s. Lutning på rakt avsnitt v=Δs/Δt. Bort: v=(1,4−0,4)m/(2 s)=0,5 m/s. Tillbaka: v=(0,6−1,4)m/(4 s)=−0,2 m/s. Negativt tecken anger riktning, inte negativ fart. Gångmodellen och rörelsesensorn finns i källlektionen.",
@@ -3835,7 +3835,7 @@
         "rät linje"
       ],
       "path": "fy1/kapitel-3/s-t-graf/s-t-graf.js",
-      "blob": "4d7ac1d43b7ffe3945b7b6501cd447a3d5f45ebe",
+      "blob": "9a69868e63fa17286eb25becb6e7743883135720",
       "location": "Din tur att välja graf; Nästa fråga handlar om förändrad hastighet",
       "url": "fy1/kapitel-3/s-t-graf/",
       "body": "Lektionens övning: start 2 m från sensorn; gå bortåt med 1 m/s i 3 s, stå still 2 s, gå tillbaka 2 m på 2 s. Lägespunkter: (0;2), (3;5), (5;5), (7;3), tid i s och läge i m. Förbind med raka linjer; första lutningen positiv, mitten noll, sista negativ. Utgå från läget, inte hastighetens storlek när grafen ritas. Nästa steg är att rita hastighet på y-axeln för att beskriva förändrad hastighet.",
@@ -3855,7 +3855,7 @@
         "derivata"
       ],
       "path": "fy1/kapitel-3/s-t-graf/s-t-graf.js",
-      "blob": "4d7ac1d43b7ffe3945b7b6501cd447a3d5f45ebe",
+      "blob": "9a69868e63fa17286eb25becb6e7743883135720",
       "location": "Medelhastighet eller ögonblickshastighet?; Dra en tangent vid 5,0 sekunder",
       "url": "fy1/kapitel-3/s-t-graf/",
       "body": "En sekants lutning mellan två punkter är medelhastigheten över intervallet. Momentanhastigheten vid en tidpunkt fås genom tangentens lutning. Rita tangenten vid den valda punkten och välj två avlästa punkter på själva tangenten, inte två godtyckliga punkter på den krökta grafen. Lektionens tangent vid t=5,0 s: avlästa punkter (2,5 s;10 m) och (7,0 s;17,5 m). Δs=17,5−10=7,5 m; Δt=7,0−2,5=4,5 s. v=Δs/Δt=7,5 m/4,5 s≈1,7 m/s. Radar nära en passage ger ett ögonblicksvärde, mätning mellan två platser medelhastighet.",
@@ -3874,7 +3874,7 @@
         "tre metoder"
       ],
       "path": "fy1/kapitel-3/v-t-och-a-t-grafer/v-t-och-a-t-grafer.js",
-      "blob": "9bf7d65cf371cd1f3cd5ed14960be74000e81db5",
+      "blob": "a9137a73a9b99bcb9c5885b690d43b5db9a44f37",
       "location": "Tre vägar till sträckan",
       "url": "fy1/kapitel-3/v-t-och-a-t-grafer/",
       "body": "Vagnen ökar jämnt från 3 till 15 m/s på 4 s, hela tiden framåt. Metod 1: vₘ=(v₀+v₁)/2=(3+15)/2 m/s=9 m/s; Δs=vₘt=9·4 m=36 m. Metod 2: rektangel Δs₁=v₀t=3·4=12 m; triangel Δs₂=(v₁−v₀)t/2=(15−3)·4/2=24 m; Δs=12+24=36 m. Metod 3: a=(15−3)/4=3 m/s², s=v₀t+at²/2=3·4+3·4²/2=12+24=36 m. De tre vägarna ingår uttryckligen i undervisningen, så eleven får jämföra dem.",
@@ -3893,7 +3893,7 @@
         "phet"
       ],
       "path": "fy1/kapitel-3/hastighet/hastighet.js",
-      "blob": "4ca7e7c17e6a893e382564598bf849c424adb6cc",
+      "blob": "12d89ffed329deaa619defa5cdc2c6132d54505d",
       "location": "Lägg ihop vektorer",
       "url": "fy1/kapitel-3/hastighet/",
       "body": "En vektor har storlek och riktning. En pil får parallellförflyttas utan att vektorn ändras. Lägg den andra vektorns svans vid den första vektorns spets; summan går från första svansen till sista spetsen. Lektionens vektorer: A fem rutor höger och tio upp; B tio höger och fem ned. Summans komponenter blir 5+10=15 åt höger och 10−5=5 uppåt. Jämför med PhET Vector Addition i två dimensioner. Låt eleven rita och förutsäga innan summan visas.",
@@ -3913,7 +3913,7 @@
         "tecknad area"
       ],
       "path": "fy1/kapitel-3/v-t-och-a-t-grafer/v-t-och-a-t-grafer.js",
-      "blob": "9bf7d65cf371cd1f3cd5ed14960be74000e81db5",
+      "blob": "a9137a73a9b99bcb9c5885b690d43b5db9a44f37",
       "location": "Area mellan v–t-grafen och tidsaxeln",
       "url": "fy1/kapitel-3/v-t-och-a-t-grafer/",
       "body": "Areans enhet blir (m/s)·s=m. Vid konstant hastighet 3 m/s under 10 s: Δs=v·t=3 m/s·10 s=30 m. Arean ovanför tidsaxeln är positiv, under den negativ. Summera areorna med tecken för förflyttning. Summera areornas belopp för tillryggalagd sträcka. För vagnen som åker upp och tillbaka har förflyttningarna olika tecken även om sträckornas belopp är ungefär lika.",
@@ -3931,7 +3931,7 @@
         "355"
       ],
       "path": "fy1/kapitel-3/v-t-och-a-t-grafer/v-t-och-a-t-grafer.js",
-      "blob": "9bf7d65cf371cd1f3cd5ed14960be74000e81db5",
+      "blob": "a9137a73a9b99bcb9c5885b690d43b5db9a44f37",
       "location": "Bokarbete",
       "url": "fy1/kapitel-3/v-t-och-a-t-grafer/",
       "body": "Läs v–t-avsnittet s. 63–72 och a–t-avsnittet s. 74–76. Gör alla uppgifter 342–351 på s. 71–73 och 352–355 på s. 76. Rita figur, skriv givet och sökt, välj samband och kontrollera rimligheten. Gör klart resten hemma.",
@@ -3951,7 +3951,7 @@
         "vagn"
       ],
       "path": "fy1/kapitel-3/v-t-och-a-t-grafer/v-t-och-a-t-grafer.js",
-      "blob": "9bf7d65cf371cd1f3cd5ed14960be74000e81db5",
+      "blob": "a9137a73a9b99bcb9c5885b690d43b5db9a44f37",
       "location": "Vad visar grafens höjd och lutning?; Förutsäg vagnens v–t-graf; Lutningen i v–t-grafen",
       "url": "fy1/kapitel-3/v-t-och-a-t-grafer/",
       "body": "Höjden i v–t-grafen är hastighet; lutningen ger acceleration. Välj uppför en svagt lutande bana som positiv riktning. Vagnens idealiserade hastighet är först positiv, sedan noll vid vändningen och därefter negativ. Accelerationen är riktad nedför under hela den del av rörelsen som studeras, även vid vändningen. Läs två punkter i den räta grafen: v₀=1,2 m/s, v₁=−1,2 m/s efter 3 s. a=Δv/Δt=(−1,2−1,2)/3 m/s²=−2,4/3 m/s²=−0,8 m/s². Vid krökt graf används tangentens lutning vid vald tidpunkt. Mätkurvans små hack kan bero på mätningen eller rörelsen. Bortse från själva stöten mot stoppet.",
@@ -3969,7 +3969,7 @@
         "becquerel"
       ],
       "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
-      "blob": "da42539f45ddedc2b47f034b454ed3051cba0dbd",
+      "blob": "ba4241c14f49a6e1837d0df0ffc6e9f014f430c2",
       "location": "Aktivitet: hur många sönderfall per sekund?",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
       "body": "A är antal sönderfall per sekund. 1 Bq=1 s⁻¹ (ett sönderfall per sekund i medeltal). Skilj kvarvarande antal moderkärnor N från aktivitet A och totalt antal sönderfall N₀−N(t).",
@@ -3987,7 +3987,7 @@
         "halveringstid"
       ],
       "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
-      "blob": "da42539f45ddedc2b47f034b454ed3051cba0dbd",
+      "blob": "ba4241c14f49a6e1837d0df0ffc6e9f014f430c2",
       "location": "Bokarbete: alla 940–950",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
       "body": "Alla 940–950 på s. 356. Teori s. 350–355. Börja med λ i rätt tidsenhet, välj N eller A, visa mellanled. Socrative enligt källan; inga frågor eller svar.",
@@ -4006,7 +4006,7 @@
         "aktivitet"
       ],
       "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
-      "blob": "da42539f45ddedc2b47f034b454ed3051cba0dbd",
+      "blob": "ba4241c14f49a6e1837d0df0ffc6e9f014f430c2",
       "location": "Från N till aktivitet: räkna hela vägen",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
       "body": "Beräkningsordning λ, A₀=λN₀, antal halveringstider, N, A=λN. A=A₀e^(−λt) följer genom insättning av N. Övning N₀=10000, T½=10 s: λ≈0,0693 s⁻¹, A₀≈693 Bq; efter 20 s N=2500, A≈173 Bq. Totalt sönderfall ΔN=N₀−N(t). Massan fås från N gånger massan per kärna.",
@@ -4023,7 +4023,7 @@
         "balansera"
       ],
       "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
-      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "blob": "3d25d36a1bb5a416d7a57c60041b4fa39ce3a9f1",
       "location": "Alfasönderfall: kärnan blir mindre",
       "url": "fy1/kapitel-9/karnreaktioner/",
       "body": "Alfapartikel är helium-4-kärna med två protoner och två neutroner, inga elektroner. Dotterkärnans A=A_före−4 och Z=Z_före−2. Kontrollera summan av masstal och laddning på båda sidor.",
@@ -4041,7 +4041,7 @@
         "sönderfallsenergi"
       ],
       "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
-      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "blob": "3d25d36a1bb5a416d7a57c60041b4fa39ce3a9f1",
       "location": "När tabellen anger atommassa",
       "url": "fy1/kapitel-9/karnreaktioner/",
       "body": "Bokför elektronerna före och efter. Vid β⁻ och elektroninfångning används skillnaden mellan neutrala moder- och dotteratommassor. Vid β⁺ dras dessutom två elektronmassor från skillnaden, Δm=m_moderatom−m_dotteratom−2m_e.",
@@ -4059,7 +4059,7 @@
         "gamma"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "81d1e3b437848b865a085051babad428944c7330",
+      "blob": "1116211e5c4d3342e19c8493930524b475ea346c",
       "location": "Hur dämpas gamma i en skärm?",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "I=I₀e^(−μx) för primärstrålning i homogen modell. Dividera med I₀ för återstående andel. μ och x måste ha motsvarande inversa respektive vanliga längdenheter. Modellen omfattar inte all spridd strålning.",
@@ -4076,7 +4076,7 @@
         "kärnreaktion"
       ],
       "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
-      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "blob": "3d25d36a1bb5a416d7a57c60041b4fa39ce3a9f1",
       "location": "Lös reaktionsformler med två kontroller",
       "url": "fy1/kapitel-9/karnreaktioner/",
       "body": "Skriv nuklider med A och Z, fyll i okänd partikel med masstals- och laddningsbalans, identifiera ämnet från Z och kontrollera båda summorna. Vid flera sönderfall: bestäm först antal alfa från ändring i A; beräkna sedan återstående ändring i Z och antal β⁻.",
@@ -4093,7 +4093,7 @@
         "beta-plus"
       ],
       "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
-      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "blob": "3d25d36a1bb5a416d7a57c60041b4fa39ce3a9f1",
       "location": "Beta: en neutron eller proton byter identitet",
       "url": "fy1/kapitel-9/karnreaktioner/",
       "body": "β⁻: neutron→proton+elektron+elektronantineutrino. A oförändrat, Z ökar med 1. β⁺: proton→neutron+positron+elektronneutrino. A oförändrat, Z minskar med 1. Betaelektronen kommer inte från elektronskalet.",
@@ -4111,7 +4111,7 @@
         "doshastighet"
       ],
       "path": "fy1/kapitel-9/straldoser/straldoser.js",
-      "blob": "457961db15b5a557c5b9b5ea5c11c4213aa5f7bb",
+      "blob": "88d3c455b38315dcc01e15b664ded47ad50e10e5",
       "location": "Vad händer med cellerna?",
       "url": "fy1/kapitel-9/straldoser/",
       "body": "Joniserande strålning kan skada celler, bland annat DNA. Skada kan repareras eller få följder. Skilj aktivitet, absorberad energi, dos och doshastighet. Vid konstant doshastighet multipliceras med tiden. Riskbedömning är statistisk, inte individuell diagnos.",
@@ -4128,7 +4128,7 @@
         "elektroninfångning"
       ],
       "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
-      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "blob": "3d25d36a1bb5a416d7a57c60041b4fa39ce3a9f1",
       "location": "Gamma och elektroninfångning",
       "url": "fy1/kapitel-9/karnreaktioner/",
       "body": "Gammaövergång förändrar kärnans energi utan ändring i A eller Z. Vid elektroninfångning fångas en elektron in och proton omvandlas till neutron med neutrino; A oförändrat och Z minskar med 1.",
@@ -4144,7 +4144,7 @@
         "kol-14-datering"
       ],
       "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
-      "blob": "da42539f45ddedc2b47f034b454ed3051cba0dbd",
+      "blob": "ba4241c14f49a6e1837d0df0ffc6e9f014f430c2",
       "location": "Kol-14: varför kan ett fynd dateras?",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
       "body": "Kol-14 bildas i atmosfären. Levande organismer tar upp kol; vid död upphör upptaget och C-14 sönderfaller vidare. T½≈5730 år. Halveringsmodellen används på återstående andel; verklig datering kalibreras.",
@@ -4162,7 +4162,7 @@
         "partiklar"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "81d1e3b437848b865a085051babad428944c7330",
+      "blob": "1116211e5c4d3342e19c8493930524b475ea346c",
       "location": "Laddade partiklar joniserar",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "Jonisation avlägsnar elektron. Alfa och protoner överför energi tätt längs banan och har ofta kort räckvidd. Beta har annan spridning och räckvidd; positron kan annihilera med elektron.",
@@ -4181,7 +4181,7 @@
         "projektioner"
       ],
       "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-      "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
+      "blob": "6f83addb140e1acedb5f205a46eb67f45aa8603e",
       "location": "CT – många röntgenbilder blir snitt",
       "url": "fy1/kapitel-9/medicinska-metoder/",
       "body": "CT använder röntgenprojektioner från flera vinklar. Datorn rekonstruerar snittbilder. Både CT och vanlig röntgen använder joniserande strålning.",
@@ -4198,7 +4198,7 @@
         "exponentialform"
       ],
       "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
-      "blob": "da42539f45ddedc2b47f034b454ed3051cba0dbd",
+      "blob": "ba4241c14f49a6e1837d0df0ffc6e9f014f430c2",
       "location": "Sönderfallskonstanten och talet e",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
       "body": "λ=ln 2/T½. N=N₀e^(−λt). Större T½ ger mindre λ. Samma tidsenhet i λ och t. För Bq krävs λ i s⁻¹. Efter logaritmer kan man motivera (1/2)^(t/T½)=e^(−ln 2·t/T½).",
@@ -4215,7 +4215,7 @@
         "aktivitetsformeln"
       ],
       "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
-      "blob": "da42539f45ddedc2b47f034b454ed3051cba0dbd",
+      "blob": "ba4241c14f49a6e1837d0df0ffc6e9f014f430c2",
       "location": "När söker vi tiden i stället?",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
       "body": "A=A₀e^(−λt) ⇒ A/A₀=e^(−λt) ⇒ ln(A/A₀)=−λt ⇒ t=−ln(A/A₀)/λ. Bestäm λ i sökt tidsenhet, kontrollera positiv tid och rimlighet genom antal halveringar.",
@@ -4234,7 +4234,7 @@
         "si-kedja"
       ],
       "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
-      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "blob": "3d25d36a1bb5a416d7a57c60041b4fa39ce3a9f1",
       "location": "Räkna hela vägen: deuterium",
       "url": "fy1/kapitel-9/karnreaktioner/",
       "body": "Jacobs huvudmetod: fria protonens och neutronens massor (1,007276+1,008665) u=2,015941 u. Kärnmassa från neutral deuteriumatom minus elektron: (2,014102−0,00054858) u=2,01355342 u. Δm=0,00238758 u. Omvandla med 1 u=1,66054·10⁻²⁷ kg, sätt in E=Δmc², omvandla J till eV genom division med 1,60218·10⁻¹⁹ J/eV och sedan MeV: cirka 2,22 MeV. Först därefter 931,49 MeV/u som kontroll.",
@@ -4252,7 +4252,7 @@
         "halveringstid"
       ],
       "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
-      "blob": "da42539f45ddedc2b47f034b454ed3051cba0dbd",
+      "blob": "ba4241c14f49a6e1837d0df0ffc6e9f014f430c2",
       "location": "Låt 20 tärningar vara 20 atomkärnor",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
       "body": "20 tärningar motsvarar moderkärnor. Ta bort 2, 4, 6 vid varje kast. Varje kvarvarande tärning har samma sannolikhet 1/2 att försvinna vid nästa kast. Förväntad halvering betyder inte exakt halvering av litet stickprov. PhET och kurvor visar samma statistiska princip.",
@@ -4269,7 +4269,7 @@
         "stråldoser"
       ],
       "path": "fy1/kapitel-9/straldoser/straldoser.js",
-      "blob": "457961db15b5a557c5b9b5ea5c11c4213aa5f7bb",
+      "blob": "88d3c455b38315dcc01e15b664ded47ad50e10e5",
       "location": "Bokarbete – alla uppgifter",
       "url": "fy1/kapitel-9/straldoser/",
       "body": "Alla 962–973 på s. 368–369. Teoristöd s. 364–367. Använd tabellvärden för strålnings- och organvikter.",
@@ -4286,7 +4286,7 @@
         "organvikter"
       ],
       "path": "fy1/kapitel-9/straldoser/straldoser.js",
-      "blob": "457961db15b5a557c5b9b5ea5c11c4213aa5f7bb",
+      "blob": "88d3c455b38315dcc01e15b664ded47ad50e10e5",
       "location": "Effektiv dos – var i kroppen?",
       "url": "fy1/kapitel-9/straldoser/",
       "body": "ε=ΣHᵢwᵢ, summera vävnadernas ekvivalenta dos multiplicerad med respektive organvikt. Använd tabellvärden från boken. Effektiv dos uttrycks i Sv och används som strålskyddsstorhet. Förenklad riskmodell gäller grupper, inte individuella medicinska riskprognoser.",
@@ -4338,7 +4338,7 @@
         "kedjereaktion"
       ],
       "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
-      "blob": "a2febe8bffee07738eed9d19a2151d7e5a4b0336",
+      "blob": "973cbb88b3627fbe644af1d13f9a8b797ccd985d",
       "location": "Fission – en kärna kan klyvas",
       "url": "fy1/kapitel-9/fusion-och-fission/",
       "body": "En tung kärna kan klyvas till lättare kärnor och frigöra neutroner och energi. Neutroner kan leda till ytterligare klyvningar. Energin har samband med skillnaden i bindningsenergi. Reaktionsprodukter kan vara radioaktiva.",
@@ -4392,7 +4392,7 @@
         "energi"
       ],
       "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
-      "blob": "a2febe8bffee07738eed9d19a2151d7e5a4b0336",
+      "blob": "973cbb88b3627fbe644af1d13f9a8b797ccd985d",
       "location": "Varifrån kommer solens energi?",
       "url": "fy1/kapitel-9/fusion-och-fission/",
       "body": "Lätta kärnor förenas. Positiva kärnor repellerar elektriskt; tillräckligt nära kan stark kärnkraft binda dem. Hög temperatur möjliggör fler nära möten. Solens energi frigörs fortlöpande; gravitation balanseras av tryck i plasman, inte en momentan explosion. Skilj solens proton-protonkedja från lektionens D+D-exempel.",
@@ -4410,7 +4410,7 @@
         "fission"
       ],
       "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
-      "blob": "a2febe8bffee07738eed9d19a2151d7e5a4b0336",
+      "blob": "973cbb88b3627fbe644af1d13f9a8b797ccd985d",
       "location": "Grupparbete – uppgifter 974–987",
       "url": "fy1/kapitel-9/fusion-och-fission/",
       "body": "Alla 974–987 på s. 375. Teoristöd s. 370–374, nuklidbalans vid behov. Individuella hänvisningar enligt publicerad lektion.",
@@ -4429,7 +4429,7 @@
         "fusionsreaktion"
       ],
       "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
-      "blob": "a2febe8bffee07738eed9d19a2151d7e5a4b0336",
+      "blob": "973cbb88b3627fbe644af1d13f9a8b797ccd985d",
       "location": "Beräkna energin vid fusion",
       "url": "fy1/kapitel-9/fusion-och-fission/",
       "body": "Balansera reaktionens A och Z. Metoden Δm=m_före−m_efter, därefter E=Δmc². När neutrala atommassor används ska elektronantalet balanseras; i lektionens reaktion är det lika på båda sidor. Här används 1 u·c²≈931,5 MeV efter att massorna summerats och differensen beräknats.",
@@ -4465,7 +4465,7 @@
         "spårämne"
       ],
       "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-      "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
+      "blob": "6f83addb140e1acedb5f205a46eb67f45aa8603e",
       "location": "Gammakamera – gamma från kroppen",
       "url": "fy1/kapitel-9/medicinska-metoder/",
       "body": "Spårämne i kroppen avger gammafotoner. Kollimator väljer riktningar och detektorn registrerar fotoner för bild av spårämnets fördelning. Skilj från PET:s samtidiga registrering av fotonpar.",
@@ -4518,7 +4518,7 @@
         "materia"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "81d1e3b437848b865a085051babad428944c7330",
+      "blob": "1116211e5c4d3342e19c8493930524b475ea346c",
       "location": "Tre sätt som gammafotoner växelverkar",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "Fotoabsorption: foton absorberas och elektron frigörs. Comptonspridning: foton ändrar riktning och överför del av sin energi till elektron. Parbildning: foton kan ge elektron och positron i närvaro av kärna. Process beror på energi och material.",
@@ -4536,7 +4536,7 @@
         "mätning"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "81d1e3b437848b865a085051babad428944c7330",
+      "blob": "1116211e5c4d3342e19c8493930524b475ea346c",
       "location": "Varför registrerar GM-röret en puls?",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "Strålning joniserar gasen. Elektroner accelereras i fältet och skapar elektronlavin, vilket ger puls. Röret skiljer inte automatiskt strålslagen; dödtid och bakgrund påverkar resultat. Jämför samma mättid, avstånd och placering, mät bakgrund. Endast läraren hanterar preparat.",
@@ -4553,7 +4553,7 @@
         "laddning"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "81d1e3b437848b865a085051babad428944c7330",
+      "blob": "1116211e5c4d3342e19c8493930524b475ea346c",
       "location": "Varför registrerar GM-röret en puls?",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "I=Q/t=Ne/t. Eget exempel: 2,0·10¹⁰ elektroner per sekund ×1,602·10⁻¹⁹ C ger cirka 3,2·10⁻⁹ A=3,2 nA.",
@@ -4569,7 +4569,7 @@
         "absorberad"
       ],
       "path": "fy1/kapitel-9/straldoser/straldoser.js",
-      "blob": "457961db15b5a557c5b9b5ea5c11c4213aa5f7bb",
+      "blob": "88d3c455b38315dcc01e15b664ded47ad50e10e5",
       "location": "Absorberad dos – energi per kilogram",
       "url": "fy1/kapitel-9/straldoser/",
       "body": "D=E/m, där E är absorberad energi, m bestrålad massa. 1 Gy=1 J/kg. Vid sökt energi lös ut E=Dm. Omvandla mGy till Gy före beräkningen. Stor massa innebär inte automatiskt mindre dos: absorberad energi kan variera.",
@@ -4587,7 +4587,7 @@
         "halveringsformeln"
       ],
       "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
-      "blob": "da42539f45ddedc2b47f034b454ed3051cba0dbd",
+      "blob": "ba4241c14f49a6e1837d0df0ffc6e9f014f430c2",
       "location": "Ett samband från halvering till halvering",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
       "body": "T½ är tiden för hälften av ett stort antal moderkärnor att sönderfalla. N=N₀(1/2)^(t/T½). Först antal halveringstider t/T½, sedan potens. Aktiviteten halveras på samma tid. Eget exempel 2400·(1/2)^(18/6)=300.",
@@ -4692,7 +4692,7 @@
         "bindningsenergi"
       ],
       "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
-      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "blob": "3d25d36a1bb5a416d7a57c60041b4fa39ce3a9f1",
       "location": "Vad menas med massdefekt?",
       "url": "fy1/kapitel-9/karnreaktioner/",
       "body": "Δm=m_före−m_efter. Vid bildning av bunden kärna är massan lägre än summan av fria nukleonmassor. E=Δmc² frigörs; motsvarande energi måste tillföras för separation. Bindningsenergi per nukleon=E_bind/A.",
@@ -4746,7 +4746,7 @@
         "materia"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "81d1e3b437848b865a085051babad428944c7330",
+      "blob": "1116211e5c4d3342e19c8493930524b475ea346c",
       "location": "Grupparbete: bokens alla uppgifter",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "Alla 951–961 inklusive 961 a–c, s. 363. Teori s. 357–362.",
@@ -4764,7 +4764,7 @@
         "metoder"
       ],
       "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-      "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
+      "blob": "6f83addb140e1acedb5f205a46eb67f45aa8603e",
       "location": "Grupparbete – uppgifter 988–998",
       "url": "fy1/kapitel-9/medicinska-metoder/",
       "body": "Alla 988–998 på s. 381. Teoristöd s. 376–380. Jämför princip, vad som registreras, joniserande/icke-joniserande och syfte.",
@@ -4781,7 +4781,7 @@
         "radiovågor"
       ],
       "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-      "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
+      "blob": "6f83addb140e1acedb5f205a46eb67f45aa8603e",
       "location": "MR – magnetfält och radiovågor",
       "url": "fy1/kapitel-9/medicinska-metoder/",
       "body": "Starkt magnetfält påverkar vätekärnors magnetiska moment. Radiovågor exciterar systemet; uppmätta signaler används för bild. MR använder inte joniserande strålning, men starkt magnetfält kräver säkerhetskontroll.",
@@ -4798,7 +4798,7 @@
         "växelverkan"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "81d1e3b437848b865a085051babad428944c7330",
+      "blob": "1116211e5c4d3342e19c8493930524b475ea346c",
       "location": "Neutroner och fyra möjliga förlopp",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "Neutroner har ingen elektrisk laddning. Elastisk spridning överför rörelseenergi; inelastisk kan excitera kärnan; infångning kan bilda annan nuklid; fission kan klyva tung kärna. Moderation är inte samma sak som absorption.",
@@ -4851,7 +4851,7 @@
         "gammafotoner"
       ],
       "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-      "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
+      "blob": "6f83addb140e1acedb5f205a46eb67f45aa8603e",
       "location": "PET – positroner och två gammafotoner",
       "url": "fy1/kapitel-9/medicinska-metoder/",
       "body": "Radioaktivt spårämne avger positroner. Annihilation med elektron kan ge två gammafotoner åt nästan motsatta håll. Samtidig detektion används för att rekonstruera spårämnets fördelning och därmed funktion.",
@@ -4887,7 +4887,7 @@
         "förgrening"
       ],
       "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
-      "blob": "da42539f45ddedc2b47f034b454ed3051cba0dbd",
+      "blob": "ba4241c14f49a6e1837d0df0ffc6e9f014f430c2",
       "location": "Kalium–argon: datera berg",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
       "body": "I slutet mineral utan ursprungligt argon används K-40 och bildat Ar-40. K-40:s halveringstid är 1,277 miljarder år i lektionen; andelen sönderfall till Ar-40 är 0,109. Bestäm totalt sönderfall från bildat Ar-40/0,109; addera kvarvarande K-40 för startantal och använd halveringslagen.",
@@ -4921,7 +4921,7 @@
         "kärnreaktioner"
       ],
       "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
-      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "blob": "3d25d36a1bb5a416d7a57c60041b4fa39ce3a9f1",
       "location": "Bokarbete: uppgifter 930–939",
       "url": "fy1/kapitel-9/karnreaktioner/",
       "body": "Alla 930–939 på s. 349. Teori s. 340–348. Kontrollera A, Z och beräkningsenheter.",
@@ -4939,7 +4939,7 @@
         "kärnkraftverk"
       ],
       "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
-      "blob": "a2febe8bffee07738eed9d19a2151d7e5a4b0336",
+      "blob": "973cbb88b3627fbe644af1d13f9a8b797ccd985d",
       "location": "Kontrollerad kedjereaktion i ett kärnkraftverk",
       "url": "fy1/kapitel-9/fusion-och-fission/",
       "body": "Moderator bromsar neutroner i många termiska reaktorer. Styrstavar absorberar neutroner och reglerar kedjan. Reaktionsenergin blir värme, som kan driva ånga och turbin. Radioaktiva restprodukter avger eftervärme även efter att fission stoppats och måste hanteras säkert.",
@@ -4956,7 +4956,7 @@
         "strålslag"
       ],
       "path": "fy1/kapitel-9/straldoser/straldoser.js",
-      "blob": "457961db15b5a557c5b9b5ea5c11c4213aa5f7bb",
+      "blob": "88d3c455b38315dcc01e15b664ded47ad50e10e5",
       "location": "Ekvivalent dos – vilken sorts strålning?",
       "url": "fy1/kapitel-9/straldoser/",
       "body": "H=D·Q i lektionens notation. Q är dimensionslös strålningsviktfaktor, 1 för gamma och beta, 20 för alfa; för neutroner beror faktorn på energi. Enhet Sv. Skilj Gy från Sv och Bq.",
@@ -4973,7 +4973,7 @@
         "sönderfall"
       ],
       "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
-      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "blob": "3d25d36a1bb5a416d7a57c60041b4fa39ce3a9f1",
       "location": "Varför är vissa kärnor instabila?",
       "url": "fy1/kapitel-9/karnreaktioner/",
       "body": "Moderkärna kan sönderfalla till dotterkärna, partiklar och frigjord energi. Nuklidkartan visar proton- och neutronantal. Neutroner kan bidra till bindning utan att öka elektrisk repulsion.",
@@ -5007,7 +5007,7 @@
         "dosfördelning"
       ],
       "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-      "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
+      "blob": "6f83addb140e1acedb5f205a46eb67f45aa8603e",
       "location": "Strålbehandling – vart tar energin vägen?",
       "url": "fy1/kapitel-9/medicinska-metoder/",
       "body": "Bilddiagnostik och behandling har olika syften. Vid behandling eftersträvas hög dos i tumör och låg dos i frisk vävnad. Gammafält kan mötas i målvolymen; elektroner har relativt kort räckvidd; protoner kan lämna mycket energi nära slutet av räckvidden (Braggtopp). D=E/m. Undervisningsmodell, inte behandlingsplanering.",
@@ -5081,7 +5081,7 @@
         "projektionsbild"
       ],
       "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-      "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
+      "blob": "6f83addb140e1acedb5f205a46eb67f45aa8603e",
       "location": "Röntgen – från elektroner till en 2D-bild",
       "url": "fy1/kapitel-9/medicinska-metoder/",
       "body": "Elektroner accelereras mot metall; bromsning och elektronövergångar kan ge röntgenfotoner. Olika vävnader dämpar olika mycket. Detektorn bygger tvådimensionell projektionsbild från genomsläppt strålning.",
@@ -5099,7 +5099,7 @@
         "237"
       ],
       "path": "fy1/kapitel-2/matnoggrannhet/matnoggrannhet.js",
-      "blob": "d32f9da7c3940e6e17eaaac0a21a1c9357d1e0d4",
+      "blob": "c17edb0d0b206b19b97bb501ef58132037163112",
       "location": "Bild 8",
       "url": "fy1/kapitel-2/matnoggrannhet/#bild-8",
       "body": "Läs s. 29–35. Alla uppgifter 224–237 på s. 34–35. Räkna vidare där du är; stryk 224, 225 eller 230 när du löst respektive uppgift under genomgången. Gör klart resten hemma. Inga bokfacit lagras.",
@@ -5119,7 +5119,7 @@
         "mätvärde"
       ],
       "path": "fy1/kapitel-2/matnoggrannhet/matnoggrannhet.js",
-      "blob": "d32f9da7c3940e6e17eaaac0a21a1c9357d1e0d4",
+      "blob": "c17edb0d0b206b19b97bb501ef58132037163112",
       "location": "Bild 6",
       "url": "fy1/kapitel-2/matnoggrannhet/#bild-6",
       "body": "Modell: fotbollen är ett klot, omkrets O=2πr och volym V=4πr³/3. O ligger 68,5–69,5 cm och m ligger 420–445 g. Största densitet: r_min=O_min/(2π)=68,5/(2π) cm≈10,9021 cm; V_min=4π(68,5/(2π))³/3 cm³≈5 427,76 cm³; ρ_max=m_max/V_min≈445/5 427,76 g/cm³≈0,0819859 g/cm³. Minsta densitet: r_max=69,5/(2π) cm≈11,0613 cm; V_max=4π(69,5/(2π))³/3 cm³≈5 668,96 cm³; ρ_min=m_min/V_max≈420/5 668,96 g/cm³≈0,0740877 g/cm³. ρ_medel=(ρ_max+ρ_min)/2≈0,0780368 g/cm³. Δρ=ρ_medel−ρ_min≈0,0039491 g/cm³. Slutsvar ρ≈(0,078±0,004) g/cm³. Mittvärde och felmarginal anges till samma decimalposition. Behåll oavrundade uttryck i räknaren.",
@@ -5139,7 +5139,7 @@
         "skalsteg"
       ],
       "path": "fy1/kapitel-2/matnoggrannhet/matnoggrannhet.js",
-      "blob": "d32f9da7c3940e6e17eaaac0a21a1c9357d1e0d4",
+      "blob": "c17edb0d0b206b19b97bb501ef58132037163112",
       "location": "Bild 1, Bild 2, Bild 3, Bild 4, Bild 5",
       "url": "fy1/kapitel-2/matnoggrannhet/#bild-1",
       "body": "Instrumentets upplösning begränsar avläsningen. Vid avrundning till närmaste heltal med vanlig avrundningsregel ingår nedre halvtalsgränsen men inte övre. Ett avrundat värde motsvarar därför ett intervall. Vid multiplikation/division av mätvärden används normalt lika många värdesiffror som mätvärdet med minst antal värdesiffror. Räkna med oavrundade värden och avrunda först slutsvaret. Ledande nollor räknas inte, nollor mellan värdesiffror räknas, avslutande nollor efter decimaltecknet anger redovisad precision. Grundpotensform gör antalet värdesiffror tydligt när avslutande nollor i heltal är tvetydiga. Inga svar på de numrerade bokuppgifterna importeras.",
@@ -5157,7 +5157,7 @@
         "intervall"
       ],
       "path": "fy1/kapitel-2/matnoggrannhet/matnoggrannhet.js",
-      "blob": "d32f9da7c3940e6e17eaaac0a21a1c9357d1e0d4",
+      "blob": "c17edb0d0b206b19b97bb501ef58132037163112",
       "location": "Bild 6, Bild 7",
       "url": "fy1/kapitel-2/matnoggrannhet/#bild-6",
       "body": "När nedre och övre gränsen är kända beräknas mittvärdet som deras summa delad med två. Felmarginalen är avståndet från mittvärdet till någon av gränserna. Redovisa mittvärde ± felmarginal i samma enhet och samma decimalposition. Kontrollera båda gränserna genom att subtrahera respektive addera felmarginalen.",
@@ -5297,7 +5297,7 @@
         "enhetsanalys"
       ],
       "path": "fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js",
-      "blob": "92df4688b1c13ca4f48639280fbdb5e7b22d82fd",
+      "blob": "6fa033b0e544f3e333c15f8802dcef35279beefa",
       "location": "Bild 5, Bild 6",
       "url": "fy1/kapitel-2/storheter-och-enheter/#bild-5",
       "body": "Planera: rita vid behov en figur, skriv givet och sökt, välj samband och uppskattningar. Genomför: skriv sambandet före insättning, låt enheterna följa med. Analysera: kontrollera enhet, storleksordning, noggrannhet och rimliga värdesiffror. Presentera: redovisa mellanled som någon annan kan följa och ett svar som besvarar frågan. Vid konstant hastighet ger s=v·t sträcka eftersom (m/s)·s=m. Division av hastighet med tid ger däremot m/s², inte en sträcka.",
@@ -20454,7 +20454,7 @@
       },
       {
         "path": "fy1/kapitel-2/matnoggrannhet/matnoggrannhet.js",
-        "blob": "d32f9da7c3940e6e17eaaac0a21a1c9357d1e0d4",
+        "blob": "c03f9b0917f0ebc44ca4356450ed44eb0adb7c4a",
         "cards": [
           {
             "id": "fy1-precision-interval",
@@ -20492,7 +20492,7 @@
       },
       {
         "path": "fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js",
-        "blob": "92df4688b1c13ca4f48639280fbdb5e7b22d82fd",
+        "blob": "6fa033b0e544f3e333c15f8802dcef35279beefa",
         "cards": [
           {
             "id": "fy1-measurement-tools",
@@ -20529,7 +20529,7 @@
     "lessons": [
       {
         "path": "fy1/kapitel-3/hastighet/hastighet.js",
-        "blob": "4ca7e7c17e6a893e382564598bf849c424adb6cc",
+        "blob": "12d89ffed329deaa619defa5cdc2c6132d54505d",
         "locations": [
           {
             "title": "Hur snabbt och åt vilket håll?",
@@ -20591,7 +20591,7 @@
       },
       {
         "path": "fy1/kapitel-3/s-t-graf/s-t-graf.js",
-        "blob": "4d7ac1d43b7ffe3945b7b6501cd447a3d5f45ebe",
+        "blob": "9a69868e63fa17286eb25becb6e7743883135720",
         "locations": [
           {
             "title": "Vilken rörelse hör ihop med linjen?",
@@ -20701,7 +20701,7 @@
       },
       {
         "path": "fy1/kapitel-3/acceleration/acceleration.js",
-        "blob": "0a9bb4bf1dbcc5194acb95a065fe48086c46339b",
+        "blob": "b848ef4c86aebae9e12370b190b697e02f560b6b",
         "locations": [
           {
             "title": "Vilket föremål kommer först?",
@@ -20751,7 +20751,7 @@
       },
       {
         "path": "fy1/kapitel-3/konstant-acceleration/konstant-acceleration.js",
-        "blob": "61494f12e5bb6d63b889c8b29347662c47718a1c",
+        "blob": "7f65c01cadf53dd1fe451b806e1c7e9bee504b30",
         "locations": [
           {
             "title": "När hastigheten ändras jämnt",
@@ -20813,7 +20813,7 @@
       },
       {
         "path": "fy1/kapitel-3/v-t-och-a-t-grafer/v-t-och-a-t-grafer.js",
-        "blob": "9bf7d65cf371cd1f3cd5ed14960be74000e81db5",
+        "blob": "a9137a73a9b99bcb9c5885b690d43b5db9a44f37",
         "locations": [
           {
             "title": "Vad visar grafens höjd och lutning?",
@@ -23848,7 +23848,7 @@
       },
       {
         "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
-        "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+        "blob": "3d25d36a1bb5a416d7a57c60041b4fa39ce3a9f1",
         "locations": [
           {
             "title": "Varför förändras en atomkärna?",
@@ -23968,7 +23968,7 @@
       },
       {
         "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
-        "blob": "da42539f45ddedc2b47f034b454ed3051cba0dbd",
+        "blob": "ba4241c14f49a6e1837d0df0ffc6e9f014f430c2",
         "locations": [
           {
             "title": "Vilken tärning sönderfaller först?",
@@ -24086,7 +24086,7 @@
       },
       {
         "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-        "blob": "81d1e3b437848b865a085051babad428944c7330",
+        "blob": "1116211e5c4d3342e19c8493930524b475ea346c",
         "locations": [
           {
             "title": "Varför knastrar GM-röret?",
@@ -24174,7 +24174,7 @@
       },
       {
         "path": "fy1/kapitel-9/straldoser/straldoser.js",
-        "blob": "457961db15b5a557c5b9b5ea5c11c4213aa5f7bb",
+        "blob": "88d3c455b38315dcc01e15b664ded47ad50e10e5",
         "locations": [
           {
             "title": "Var får vi mest strålning?",
@@ -24262,7 +24262,7 @@
       },
       {
         "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
-        "blob": "a2febe8bffee07738eed9d19a2151d7e5a4b0336",
+        "blob": "973cbb88b3627fbe644af1d13f9a8b797ccd985d",
         "locations": [
           {
             "title": "Klyvning eller sammanslagning?",
@@ -24350,7 +24350,7 @@
       },
       {
         "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-        "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
+        "blob": "6f83addb140e1acedb5f205a46eb67f45aa8603e",
         "locations": [
           {
             "title": "Hur kan vi se inuti kroppen?",

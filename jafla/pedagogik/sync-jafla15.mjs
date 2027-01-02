@@ -6,6 +6,8 @@ import fs from 'node:fs';
 import {pilotRuntime,pilotUI,pilotPoint,generateFy,generateExactMemory} from './jafla17-build.mjs';
 const runtime=fs.readFileSync('jafla/pedagogik/jafla15-runtime.js','utf8');
 const ui=fs.readFileSync('jafla/pedagogik/jafla15-ui-template.js','utf8');
+const fyUi=ui.replace('previous=q.prompt;', 'previous=q.prompt;const fyTask=Fy1QuestionSupport.taskId();').replace('attempts++;', "attempts++;Fy1QuestionSupport.notify('j18-fy-attempt',slide,{task:fyTask,correct:a.status==='correct',known:a.known===true,assisted:usedHelp,first:attempts===1});").replace('revealed++;', "Fy1QuestionSupport.point(article);Fy1QuestionSupport.notify('j18-fy-shown',slide,{step:Math.min(7,revealed)});revealed++;");
+
 const focusSource=fs.readFileSync('gemensamt/fokuslage.js','utf8');
 const exportBegin='/* Offline export cleanup begin */',exportEnd='/* Offline export cleanup end */';
 const exportStart=focusSource.indexOf(exportBegin),exportStop=focusSource.indexOf(exportEnd,exportStart);
@@ -40,6 +42,7 @@ function syncFocus(html){
 }
 
 const week2Figures=fs.readFileSync('gemensamt/lektionsfigurer-vecka2.js','utf8');
+const fy1Questions=fs.readFileSync('jafla/pedagogik/fy1-question-support.js','utf8');
 const localGuide=fs.readFileSync('jafla/pedagogik/jafla-local-guide.js','utf8');
 const localBridge=fs.readFileSync('jafla/pedagogik/jafla-lesson-bridge.js','utf8');
 const localCSS=fs.readFileSync('jafla/pedagogik/jafla-local-guide.css','utf8');
@@ -59,9 +62,11 @@ function syncLocal(html,kind){
  if(kind==='exact')adapter=adapter.replace('concepts:window.Week2Figures?.concepts(kind),','concepts:(()=>{const base=window.Week2Figures?.concepts(kind)||[];for(const c of data.flatMap(t=>t.concepts||[])){const same=base.find(x=>x.term===c.term);if(same)same.aliases=[...new Set([...(same.aliases||[]),...(c.aliases||[])])];else base.push(c)}return base})(),').replace('figureFor:window.Week2Figures?c=>window.Week2Figures.figure(kind,c.term):undefined,','figureFor:window.ExactSupport?.figureFor,');
  if(kind==='circle')adapter=adapter.replace('concepts:window.Week2Figures?.concepts(kind),','concepts:[...(window.Week2Figures?.concepts(kind)||[]),...data.flatMap(t=>t.concepts||[])],').replace('figureFor:window.Week2Figures?c=>window.Week2Figures.figure(kind,c.term):undefined,','figureFor:window.UnitCircleSupport?.figureFor,');
  if(kind==='triangle')adapter=adapter.replace('concepts:window.Week2Figures?.concepts(kind),','concepts:data.flatMap(t=>t.concepts||[]),').replace('figureFor:window.Week2Figures?c=>window.Week2Figures.figure(kind,c.term):undefined,','figureFor:window.Ma3cTriangleSupport?.figureFor,');
+ if(['nuclear','decay','newton'].includes(kind))adapter=adapter.replace(" let generation=0,sourceHolder=null,sourceIndex=-1;", " let generation=0,sourceHolder=null,sourceIndex=-1;\n let lastLegacyStep=null;new MutationObserver(()=>{const steps=document.querySelectorAll('#result .solution-step'),latest=steps[steps.length-1]||null;if(latest===lastLegacyStep)return;lastLegacyStep=latest;if(latest&&!latest.querySelector('.fy1-point')&&!latest.closest('[hidden]')){Fy1QuestionSupport.point(latest);Fy1QuestionSupport.notify('j18-fy-shown',getIndex(),{step:Math.min(7,steps.length-1)})}}).observe(document.getElementById('result'),{childList:true,subtree:true});").replace("const holder=document.createElement('div');", "Fy1QuestionSupport.notify('j18-fy-shown',i,{step:0});const holder=document.createElement('div');").replace("  if(d?.type==='jafla:guide-nav-failed')", "  if(d?.type==='j18-fy-mode'&&Number.isSafeInteger(d.token)){guide.reset();clear();sourceHolder=null;generation++;document.getElementById('result').hidden=true;parent.postMessage({type:'j18-fy-mode-ready',token:d.token},new URL(location.href).origin);return}\n  if(d?.type==='jafla:guide-nav-failed')");
  const figures=['nuclear','decay','triangle','exact','circle'].includes(kind)?week2Figures+'\n':'';
- const js='/* Jafla local guide begin */\n'+figures+localGuide+'\n'+localBridge+'\n'+adapter+'\n/* Jafla local guide end */';
- const css='/* Jafla local CSS begin */\n'+localCSS+'\n/* Jafla local CSS end */';
+ const scopedGuide=['nuclear','decay','newton'].includes(kind)?localGuide:localGuide.replace(/  \/\/ A specific authored Fy1 question[\s\S]*?(?=  \/\/ En uttrycklig fråga)/,'').replace('reset(){pending=null;shownIndex=null;question="";queryMode=null;input.value="";menu?.close();feedback.replaceChildren()},','');
+ const js='/* Jafla local guide begin */\n'+figures+(['nuclear','decay','newton'].includes(kind)?fy1Questions+'\n'+fs.readFileSync('jafla/pedagogik/jafla17-shared.js','utf8')+'\n':'')+scopedGuide+'\n'+localBridge+'\n'+adapter+'\n/* Jafla local guide end */';
+ const css='/* Jafla local CSS begin */\n'+localCSS+(['nuclear','decay','newton'].includes(kind)?'\n'+fs.readFileSync('jafla/pedagogik/fy1-point.css','utf8'):'')+'\n/* Jafla local CSS end */';
  function replaceBlock(h,start,end,value,closing){const a=h.indexOf(start);if(a>=0){const b=h.indexOf(end,a)+end.length;return h.slice(0,a)+value+h.slice(b)}const i=h.lastIndexOf(closing);return h.slice(0,i)+'\n'+value+'\n'+h.slice(i)}
  html=replaceBlock(html,'/* Jafla local CSS begin */','/* Jafla local CSS end */',css,'</style>');
  return replaceBlock(html,'/* Jafla local guide begin */','/* Jafla local guide end */',js,'</script>');
@@ -72,14 +77,14 @@ for(const [path,kind] of panels){
  const html=fs.readFileSync(path,'utf8');
  const start=html.indexOf('/* Jafla 1.5:'),end=html.indexOf('function context(',start);
  if(start<0||end<=start)throw Error('Missing Jafla runtime anchors: '+path);
- let out=syncLocal(syncFocus(html.slice(0,start)+(kind==='exact'?pilotRuntime(runtime):runtime)+'\n'+(kind==='exact'?pilotUI(ui):ui).replace('__J15_LESSON_KIND__',JSON.stringify(kind))+html.slice(end)),kind);
+ let out=syncLocal(syncFocus(html.slice(0,start)+(kind==='exact'?pilotRuntime(runtime):runtime)+'\n'+(kind==='exact'?pilotUI(ui):['nuclear','decay'].includes(kind)?fyUi:ui).replace('__J15_LESSON_KIND__',JSON.stringify(kind))+html.slice(end)),kind);
  if(kind==='exact')out=pilotPoint(out);
  if(process.argv.includes('--check')){if(comparableFocusWhitespace(out)!==comparableFocusWhitespace(html))throw Error('Outdated Jafla inline copy: '+path)}
  else if(out!==html)fs.writeFileSync(path,out);
 }
 const newtonPath='fy1/kapitel-4/newtons-andra-lag/jafla-panel.html';
 const newtonModule=fs.readFileSync('jafla/pedagogik/jafla15-newton.js','utf8');
-const newtonUI=fs.readFileSync('jafla/pedagogik/jafla15-newton-ui.js','utf8');
+const newtonUI=fs.readFileSync('jafla/pedagogik/jafla15-newton-ui.js','utf8').replace('previous=q.prompt;', 'previous=q.prompt;const fyTask=Fy1QuestionSupport.taskId();').replace('attempts++;', "attempts++;Fy1QuestionSupport.notify('j18-fy-attempt',i,{task:fyTask,correct:a.status==='correct',known:a.known===true,assisted:usedHelp,first:attempts===1});").replace('let s=q.steps[stepIndex++];', "let s=q.steps[stepIndex++];Fy1QuestionSupport.notify('j18-fy-shown',i,{step:Math.min(7,stepIndex-1)});");
 const newtonHTML=fs.readFileSync(newtonPath,'utf8');
 const start=newtonHTML.indexOf('/* Jafla 1.5:'),focusStart=newtonHTML.indexOf(focusMarker,start),end=focusStart>=0?focusStart:newtonHTML.lastIndexOf('</script>');
 if(start<0||end<=start)throw Error('Missing Newton integration');

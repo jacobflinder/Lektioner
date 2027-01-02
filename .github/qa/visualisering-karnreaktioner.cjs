@@ -59,7 +59,7 @@ async function chain(p,tag){
  const figureTag='\n<script defer src="../../../gemensamt/lektionsfigurer-vecka2.js" data-week2-kind="nuclear"></script>';
  eq(html.split(figureTag).length,2,'one additive week-2 nuclear explanation script');
  eq(html.replace(figureTag,'').replace('\n  <script src="visualisering.js"></script>',''),old(file),'exact original HTML plus reviewed visualization and figure additions');
- for(const name of ['karnreaktioner.js','beta-modell.js'])eq(await fs.readFile(root+name,'utf8'),old(root+name),'original content preserved '+name);
+ for(const name of ['karnreaktioner.js','beta-modell.js'])eq(await fs.readFile(root+name,'utf8'),name==='karnreaktioner.js'?require('./fy1-unit-spacing.cjs').expectedSpacing(old(root+name),true):old(root+name),'original content preserved '+name);
  // The separate support panel has an intentionally revised runtime and twelve
  // reviewed completions of truncated explanations on slide 2.
  const panel=await fs.readFile(root+'jafla-panel.html','utf8');
@@ -68,7 +68,12 @@ async function chain(p,tag){
  const launcher=await fs.readFile(root+'jafla.js','utf8');
  ok(launcher.startsWith(bridge+'\n'),'exact shared figure bridge prefix');
  eq(launcher.split(adapter).length,2,'one exact navigation adapter');
- eq(launcher.slice(bridge.length).replace(adapter,'').trim(),old(root+'jafla.js').trim().replace('14cb3b42','f15f80d4'),'preserved original guarded launcher with didactic lesson fingerprint');
+ const bootstrapMarker='/* Fy1 1.8 legacy memory: only the selected teaching/repetition routes. */';
+ const launcherBootstrap=launcher.slice(launcher.indexOf(bootstrapMarker)).trim();
+ const referenceBootstrap=(await fs.readFile('jafla/vecka3/launcher.js','utf8')).split(bootstrapMarker)[1];
+ eq(launcher.split(bootstrapMarker).length,2,'one scoped memory bootstrap');
+ eq(launcherBootstrap,(bootstrapMarker+referenceBootstrap).trim(),'exact shared Fy1 bootstrap');
+ eq(launcher.slice(bridge.length,launcher.indexOf(bootstrapMarker)).replace(adapter,'').trim(),old(root+'jafla.js').trim().replace('14cb3b42','aec82e40'),'preserved original guarded launcher with didactic lesson fingerprint');
 
  const supportOrder=await fs.readFile('jafla/pedagogik/jafla-support-order.js','utf8');
  const supportBlock='\n/* Jafla support order begin */\n'+supportOrder+'\n/* Jafla support order end */\n';
@@ -132,7 +137,7 @@ async function chain(p,tag){
   const tag=version+'-'+mode;
   eq(await p.locator('#stage .slide').count(),14,'14 original slides');
   const sig=await p.evaluate(()=>{let h=2166136261;for(const c of document.getElementById('lesson-data').textContent){h=Math.imul(h^c.charCodeAt(0),16777619)>>>0}return h.toString(16)});
-  eq(sig,'f15f80d4','pinned didactic lesson data fingerprint');
+  eq(sig,'aec82e40','pinned didactic lesson data fingerprint');
   for(let i=0;i<14;i++){
    await jump(p,i);await check(p,tag+' slide '+(i+1));await shot(p,tag+'-slide'+(i+1)+'-closed');
    if(version==='after'&&(i===9||i===11)){

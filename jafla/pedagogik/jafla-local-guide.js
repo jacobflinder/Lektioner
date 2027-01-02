@@ -295,6 +295,30 @@ function mount({host,kind,rows,concepts,figureFor,getIndex,request,display,openL
   menu?.close();
   if(!ready()){feedback.replaceChildren(el('p','Öppna en giltig lektionsbild först.'));return}
   pending=null;question=input.value.trim();queryMode=modeOf(question);const r=rank(kind,rows,question,getIndex());feedback.replaceChildren();
+  // A specific authored Fy1 question takes priority over a generic slide match.
+  const qfold=fold(question),definition=qfold.replace(/^(?:vad betyder|vad ar) /,'');
+  const namedConcept=menu&&items.find(c=>[c.term,...(c.aliases||[])].some(n=>fold(n)===definition));
+  if(namedConcept&&r.reason!=='protected'&&['explain','why'].includes(queryMode)&&root.Fy1QuestionSupport?.find(kind,qfold,rows)){menu.explain(namedConcept);return;}
+  const specific=r.reason!=='protected'&&question.length<=350&&root.Fy1QuestionSupport?.find(kind,qfold,rows);
+  if(specific&&queryMode!=='practice'){
+   const [slide,, ,title,steps]=specific;
+   const body=el('div');body.className='jafla-specific-explanation';
+   body.append(el('strong',title),el('p','Vi tar det steg för steg.'));
+   const go=el('button','Till bild '+slide);go.type='button';go.onclick=()=>select(slide-1,'explain');body.append(go);
+   const sequence=el('div');sequence.className='stages';body.append(sequence);
+   let step=0;
+   const next=el('button','Visa första steget');next.type='button';
+   next.onclick=()=>{
+    sequence.querySelectorAll('figure').forEach(n=>n.remove());
+    const line=el('div'),p=el('p',steps[step]);line.append(p);
+    const illustration=root.Fy1QuestionSupport.figure(title,step);if(illustration){const box=el('div');box.innerHTML=illustration;line.append(box)}
+    const equation=root.Fy1QuestionSupport.math(title,step);
+    if(equation){const box=el('div');box.innerHTML=equation;line.append(box)}
+    face?.([3,4,6][step%3]);
+    sequence.append(line);root.Fy1QuestionSupport.point(line);root.Fy1QuestionSupport.notify('j18-fy-shown',slide-1,{step});step++;next.disabled=step===steps.length;next.textContent=next.disabled?'Alla steg visas':'Visa nästa steg';
+   };
+   body.append(next);const practice=el('button','Pröva själv');practice.type='button';practice.onclick=()=>{practice.hidden=true;const exercise=el('section');body.append(exercise);root.Fy1QuestionSupport.mountPractice(exercise,title,slide-1,face)};practice.hidden=true;next.addEventListener('click',()=>{if(next.disabled)practice.hidden=false});body.append(practice);feedback.append(body);shownIndex=getIndex();if(face)face(1);return;
+  }
   // En uttrycklig fråga från bildens begreppskort har en entydig källa.
   const authoredQuestion=items.find(c=>fold(c.question)===fold(question));
   if(menu&&r.reason!=='protected'&&authoredQuestion){menu.explain(authoredQuestion);return;}
@@ -329,7 +353,7 @@ function mount({host,kind,rows,concepts,figureFor,getIndex,request,display,openL
   for(const hit of r.hits){const b=el('button','Bild '+(hit.i+1)+' · '+rows[hit.i].title);b.type='button';b.onclick=()=>select(hit.i,queryMode);feedback.append(b);}
  }
  ask.onclick=run;input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();run()}});
- return {context(i){if(lastIndex!==i){lastIndex=i;menu?.close();feedback.replaceChildren()}if(pending){if(i===pending.i)show(i,pending.mode);}else if(shownIndex!==null&&i!==shownIndex){shownIndex=null;feedback.replaceChildren();}},failed(){pending=null;feedback.replaceChildren(el('p','Bilden kunde inte öppnas. Använd lektionens bildväljare.'));}};
+ return {reset(){pending=null;shownIndex=null;question="";queryMode=null;input.value="";menu?.close();feedback.replaceChildren()},context(i){if(lastIndex!==i){lastIndex=i;menu?.close();feedback.replaceChildren()}if(pending){if(i===pending.i)show(i,pending.mode);}else if(shownIndex!==null&&i!==shownIndex){shownIndex=null;feedback.replaceChildren();}},failed(){pending=null;feedback.replaceChildren(el('p','Bilden kunde inte öppnas. Använd lektionens bildväljare.'));}};
 }
 root.JaflaLocalGuide={rank,mount,protection,fold};
 if(typeof module!=='undefined'&&module.exports)module.exports=root.JaflaLocalGuide;

@@ -179,3 +179,6 @@ for(const event of ['input','change','click'])document.addEventListener(event,()
 new MutationObserver(sync).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','aria-hidden']});
 document.addEventListener('lesson:reset',e=>{if(e.target===current()){const before=index;sync();if(index===before)send(true)}},true);sync();
 })();
+
+/* Fy1 1.8 legacy memory: only the selected teaching/repetition routes. */
+(()=>{const route=location.pathname.match(/\/fy1\/kapitel-[2349]\/([^/]+)\/(?:index\.html)?$/);if(!route||!['matnoggrannhet','storheter-och-enheter','hastighet','s-t-graf','acceleration','v-t-och-a-t-grafer','konstant-acceleration','newtons-forsta-lag','newtons-andra-lag','newtons-tredje-lag','karnreaktioner','aktivitet-och-halveringstid','stralning-moter-materia','straldoser','fusion-och-fission','medicinska-metoder','si-systemet','densitet'].includes(route[1])||document.querySelector('script[data-fy1-j18-bootstrap]'))return;const s=document.createElement('script');s.dataset.fy1J18Bootstrap='';s.src=new URL('../../../jafla/pedagogik/fy1-legacy-bootstrap.js',location.href);document.head.append(s)})();

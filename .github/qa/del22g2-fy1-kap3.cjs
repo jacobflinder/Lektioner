@@ -12,6 +12,7 @@ async function exactSource(){for(const f of ledger){
  for(const edit of f.htmlRepairs||[]){assert.equal(originalHTML.split(edit.before).length,2);originalHTML=originalHTML.replace(edit.before,()=>edit.after)}
  for(const edit of f.scriptRepairs||[]){assert.equal(originalScript.split(edit.before).length,2);originalScript=originalScript.replace(edit.before,()=>edit.after)}
  assert.equal((await fs.readFile(f.path,'utf8')).replace(' data-focus-pedagogical="fy1-kap3"','').replace(addon,''),originalHTML,f.path);
+ const wording=require('./fy1-classroom-wording.cjs').applyWording(originalScript,f.script);if(wording!==originalScript)await fs.writeFile('/tmp/before/'+f.script,wording);originalScript=wording;
  assert.equal(await fs.readFile(f.script,'utf8'),originalScript,f.script);
  if(f.htmlRepairs?.length)await fs.writeFile('/tmp/before/'+f.path,originalHTML);
  if(f.scriptRepairs?.length)await fs.writeFile('/tmp/before/'+f.script,originalScript);

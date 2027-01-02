@@ -3,12 +3,14 @@ const $=id=>document.getElementById(id),engine=createWeek4Engine();
 const params=new URLSearchParams(location.search),embedded=params.get('embedded')==='1';
 const messageTarget=location.protocol==='file:'?'*':location.origin;
 let initialRepeat=embedded&&params.get('repeat')==='1';
+let fyAttempts=0,fyCurrentTask=0;
 let lesson,topic=0,serial=Math.max(0,Number(params.get('serial'))||0),q,shown=0,assisted=false,independent=false,repeated=false;
 const seenPrompts=new Set();
 const addOption=(el,text,value)=>{const o=document.createElement('option');o.textContent=text;o.value=value;el.append(o)};
 V4.forEach(x=>addOption($('lesson'),x.course+' · '+x.title,x.id));
 const setFace=n=>{const avatar=document.querySelector(".avatar");if(avatar)avatar.src="../avatar/pose-"+n+".jpg"};
 function begin(solo=false){
+ fyAttempts=0;fyCurrentTask++;
  setFace(2);
  independent=solo;assisted=false;shown=0;q=task(lesson.id,topic,serial++);
  if(solo){for(let i=0;i<4&&seenPrompts.has(q.prompt);i++){const candidate=task(lesson.id,topic,serial++);if(!seenPrompts.has(candidate.prompt)){q=candidate;break}}}
@@ -38,11 +40,12 @@ $('answer-form').onsubmit=e=>{e.preventDefault();let result;
  setFace(result.status==='correct'?0:2);
  $('feedback').textContent=result.text+(result.status==='correct'?(independent&&!assisted&&repeated?' Rätt på en tidigare visad uppgift. Motivera metoden igen.':independent&&!assisted?' Du klarade just denna uppgift utan öppnad hjälp. Motivera nu metoden.':' Gör också en ny uppgift utan hjälp.'):'');
  if(result.status==='unsupported')return;
+ if(embedded&&lesson.course==='Fy1')parent.postMessage({type:'j18-fy-practice-attempt',task:fyCurrentTask,correct:result.status==='correct',known:result.known===true,assisted,first:++fyAttempts===1},messageTarget);
  if(result.status==='correct')$('check').disabled=true;
  if(independent&&result.status!=='correct'){$('support').hidden=false;independent=false;assisted=true;$('mode').textContent='Eget försök genomfört. Du kan nu använda stöd. Den här uppgiften räknas därefter som övning med hjälp.'}
 };
 $('hint').onclick=()=>{setFace(1);assisted=true;$('feedback').textContent=q.hint};
-$('step').onclick=()=>{setFace(1);assisted=true;if(shown>=q.steps.length)return;const s=q.steps[shown++],section=document.createElement('section'),h=document.createElement('h3'),p=document.createElement('p');h.textContent=shown+'. '+s.title;p.innerHTML=s.text;section.append(h,p);if(s.math){const div=document.createElement('div');div.className='math-lines';div.innerHTML=s.math;section.append(div)}if(s.figure)$('visual').innerHTML=s.figure;$('steps').append(section);$('step').disabled=shown===q.steps.length};
+$('step').onclick=()=>{setFace(1);assisted=true;if(shown>=q.steps.length)return;const s=q.steps[shown++],section=document.createElement('section'),h=document.createElement('h3'),p=document.createElement('p');h.textContent=shown+'. '+s.title;p.innerHTML=s.text;section.append(h,p);if(s.math){const div=document.createElement('div');div.className='math-lines';div.innerHTML=s.math;section.append(div)}if(s.figure)$('visual').innerHTML=s.figure;$('steps').append(section);if(embedded&&lesson.course==='Fy1')parent.postMessage({type:'j18-fy-practice-shown',step:Math.min(7,shown-1)},messageTarget);if(lesson.course==='Fy1')window.Fy1QuestionSupport?.point(section);$('step').disabled=shown===q.steps.length};
 $('diagnose').onclick=()=>{if(!q.checkpoint)return;setFace(1);assisted=true;$('diagnosis').hidden=false;$('cp-prompt').textContent=q.checkpoint.prompt;$('cp-answer').focus()};
 $('cp-back').onclick=()=>{$('diagnosis').hidden=true;$('answer').focus()};
 $('cp-help').onclick=()=>{$('cp-feedback').textContent=q.checkpoint.help};
