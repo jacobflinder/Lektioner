@@ -53,6 +53,10 @@ for(const cards of Object.values(support.cards))for(const c of cards)for(let k=0
  if(q.options){assert(q.correct>=0&&q.correct<q.options.length&&q.why,c[3]); assert.equal(q.hints.length,q.options.length,c[3]); assert.equal(q.hints[q.correct],'',c[3]); const wrong=q.hints.filter((_,i)=>i!==q.correct); assert(wrong.every(x=>x.length>25)&&new Set(wrong).size===wrong.length,c[3]+' individualized distractors');}else{assert.equal(engine.assess(q,q.expected).status,'correct',c[3]);for(const e of q.errors)assert.notEqual(engine.assess(q,e.value).status,'correct',c[3]);for(const step of q.steps)assert(step.math.includes('<math'),c[3]);}
  variants++;
 }
+for(const [title,answer] of [['Omvandla hastigheten','Dividera med 3,6'],['Omvandla till kilometer per timme','Multiplicera med 3,6'],['Bestäm den okända partikeln','X: neutron'],['Tre halveringstider','>300<'],['Area under hastighetsgrafen','30 m'],['Sträcka och förflyttning','Pilen 5 m']]){
+ assert(!support.figure(title,0).includes(answer),title+' answer revealed too early');
+ assert(support.figure(title,2).includes(answer),title+' missing final figure result');
+}
 const context=vm.createContext({});vm.runInContext(fs.readFileSync('jafla/pedagogik/jafla18-memory.js','utf8'),context);
 const storage={values:{},getItem(k){return this.values[k]??null},setItem(k,v){this.values[k]=v}};let classroom=true;
 const factory=vm.runInContext('createJafla18Memory',context),topicFactory=vm.runInContext('jaflaFy1CourseTopics',context);

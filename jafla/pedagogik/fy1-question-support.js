@@ -80,23 +80,23 @@ function figure(title,step){
  const a=(x1,y1,x2,y2,stroke=teal)=>l(x1,y1,x2,y2,stroke)+'<path d="M'+x2+' '+y2+' l'+(-9*Math.cos(Math.atan2(y2-y1,x2-x1)-.5))+' '+(-9*Math.sin(Math.atan2(y2-y1,x2-x1)-.5))+' M'+x2+' '+y2+' l'+(-9*Math.cos(Math.atan2(y2-y1,x2-x1)+.5))+' '+(-9*Math.sin(Math.atan2(y2-y1,x2-x1)+.5))+'" stroke="'+stroke+'" stroke-width="2.6" fill="none"/>';
  const active=i=>i===step?orange:teal;
  const cells=(labels,y=30)=>labels.map((label,i)=>r(12+i*156,y,144,60,i===step?'#fff0d9':pale,active(i))+t(84+i*156,y+35,label,15)).join('');
- const rows=(labels)=>labels.map((label,i)=>r(28,12+i*37,424,32,i===step?'#fff0d9':pale,active(i))+t(240,34+i*37,label,15)).join('');
+ const rows=(labels,reveal=labels.map((_,i)=>Math.min(i,2)))=>labels.map((label,i)=>reveal[i]>step?'':r(28,12+i*37,424,32,reveal[i]===step?'#fff0d9':pale,active(reveal[i]))+t(240,34+i*37,label,15)).join('');
  const axis=(yl,xl)=>a(48,142,48,20,ink)+a(48,142,438,142,ink)+t(53,17,yl,14,'start')+t(435,160,xl,14,'end');
  let art='',alt=title;
  switch(title){
  case 'Laddningen vid beta plus':
-  art=c(84,70,34,'#e5f3f5',active(0))+t(84,66,'p',26)+t(84,87,'+1')+a(120,70,211,70,active(0))+c(250,70,34,'#e5f3f5',active(1))+t(250,66,'n',26)+t(250,87,'0')+a(282,64,395,34,active(1))+t(412,30,'e⁺  +1',16)+a(281,82,395,108,active(1))+t(415,123,'νₑ  0',16)+t(240,151,'1 = 0 + 1 + 0',18,'middle',active(2));break;
+  art=c(84,70,34,'#e5f3f5',active(0))+t(84,66,'p',26)+t(84,87,'+1')+a(120,70,211,70,active(0))+c(250,70,34,'#e5f3f5',active(1))+t(250,66,'n',26)+t(250,87,'0')+a(282,64,395,34,active(1))+t(412,30,'e⁺  +1',16)+a(281,82,395,108,active(1))+t(415,123,'νₑ  0',16)+ (step>=2?t(240,151,'1 = 0 + 1 + 0',18,'middle',active(2)):'');break;
  case 'Laddningen vid beta minus':
-  art=c(84,70,34,'#e5f3f5',active(0))+t(84,66,'n',26)+t(84,87,'0')+a(120,70,211,70,active(0))+c(250,70,34,'#e5f3f5',active(1))+t(250,66,'p',26)+t(250,87,'+1')+a(282,64,395,34,active(1))+t(412,30,'e⁻  −1',16)+a(281,82,395,108,active(1))+t(415,123,'ν̅ₑ  0',16)+t(240,151,'0 = 1 − 1 + 0',18,'middle',active(2));break;
+  art=c(84,70,34,'#e5f3f5',active(0))+t(84,66,'n',26)+t(84,87,'0')+a(120,70,211,70,active(0))+c(250,70,34,'#e5f3f5',active(1))+t(250,66,'p',26)+t(250,87,'+1')+a(282,64,395,34,active(1))+t(412,30,'e⁻  −1',16)+a(281,82,395,108,active(1))+t(415,123,'ν̅ₑ  0',16)+ (step>=2?t(240,151,'0 = 1 − 1 + 0',18,'middle',active(2)):'');break;
  case 'Bestäm den okända partikeln':
-  art=rows(['Al-27 + He-4 → P-30 + X','A: 27 + 4 = 30 + 1','Z: 13 + 2 = 15 + 0','X: neutron']);break;
+  art=rows(['Al-27 + He-4 → P-30 + X','A: 27 + 4 = 30 + 1','Z: 13 + 2 = 15 + 0','X: neutron'],[0,1,2,2]);break;
  case 'Atomens massa och kärnans massa':
   art=c(122,75,60,'#fff',active(0))+c(111,72,17,'#e5f3f5',active(1))+t(111,78,'p')+c(142,72,17,'#e5f3f5',active(1))+t(142,78,'n')+c(165,32,8,'#fff0d9',active(0))+t(170,23,'e⁻',14)+t(122,151,'Neutral atom')+a(189,75,287,75,active(2))+t(238,61,'− elektron',14)+c(352,75,34,'#e5f3f5',active(2))+t(352,80,'p + n')+t(352,151,'Kärna');break;
  case 'Slump och förväntat värde':
   for(let i=0;i<20;i++)art+=r(30+(i%10)*43,30+Math.floor(i/10)*42,32,30,i<13?'#c9e8ea':'#fff',i<13?active(1):'#879b9f');
   art+=t(240,128,'20 från början · 13 kvar i detta exempel',16)+t(240,152,'Förväntat antal: 10',16,'middle',active(2));break;
  case 'Tre halveringstider':
-  [2400,1200,600,300].forEach((n,i)=>{art+=r(22+i*116,25,103,Math.max(14,n/2400*86),'#c9e8ea',active(Math.min(i,2)))+t(73+i*116,126,String(n),17)+t(73+i*116,151,(i*6)+' min',14)});break;
+  [2400,1200,600,300].forEach((n,i)=>{if(step===0&&i>0){art+=t(73+i*116,126,'?',17)+t(73+i*116,151,(i*6)+' min',14);return}art+=r(22+i*116,25,103,Math.max(14,n/2400*86),'#c9e8ea',active(Math.min(i,2)))+t(73+i*116,126,String(n),17)+t(73+i*116,151,(i*6)+' min',14)});break;
  case 'Antal och aktivitet':
   art=axis('N, A (relativt)','tid')+ '<path d="'+Array.from({length:41},(_,i)=>(i?'L':'M')+(48+i*9.75)+' '+(142-112*2**(-i/10))).join(' ')+'" stroke="'+active(1)+'" stroke-width="4" fill="none"/>'+l(145.5,142,145.5,86,orange,'5 4')+t(145.5,77,'halva startvärdet',14,'start')+t(288,50,'Samma relativa minskning',15);break;
  case 'Källa och detektor':
@@ -114,12 +114,12 @@ function figure(title,step){
  case 'Avrundningens gränser':
   art=a(36,80,444,80,ink)+l(90,80,390,80,active(1))+c(90,80,7,teal,active(1))+c(390,80,7,'#fff',active(2))+t(90,112,'15,50 kg',14)+t(240,112,'16 kg',14)+t(390,112,'16,50 kg',14)+t(240,53,'Avrundas till 16 kg',17);break;
  case 'Kontrollera kvotens enhet':
-  art=rows(['Sträcka: 1,2 m','Tid: 0,40 s','Sträcka / tid → m/s','Tid / sträcka → s/m']);break;
+  art=rows(['Sträcka: 1,2 m','Tid: 0,40 s','Sträcka / tid → m/s','Tid / sträcka → s/m'],[0,0,1,2]);break;
  case 'Omvandla till kilometer per timme':
  case 'Omvandla hastigheten':
-  art=rows(title==='Omvandla hastigheten'?['36 km på 1 h','36 000 m på 3 600 s','10 m på 1 s','Dividera med 3,6']:['10 m på 1 s','36 000 m på 3 600 s','36 km på 1 h','Multiplicera med 3,6']);break;
+  art=rows(title==='Omvandla hastigheten'?['36 km på 1 h','36 000 m på 3 600 s','10 m på 1 s','Dividera med 3,6']:['10 m på 1 s','36 000 m på 3 600 s','36 km på 1 h','Multiplicera med 3,6'],[0,0,1,2]);break;
  case 'Sträcka och förflyttning':
-  art=a(90,150,195,150,active(0))+a(195,150,195,10,active(0))+a(90,150,195,10,active(1))+t(142,168,'3 m')+t(220,82,'4 m')+t(126,65,'5 m',17,'middle',active(2))+t(355,70,'Vägen 7 m')+t(355,96,'Pilen 5 m');break;
+  art=a(90,150,195,150,active(0))+a(195,150,195,10,active(0))+(step>=1?a(90,150,195,10,active(1)):'')+t(142,168,'3 m')+t(220,82,'4 m')+ (step>=2?t(126,65,'5 m',17,'middle',active(2))+t(355,96,'Pilen 5 m'):'')+t(355,70,'Vägen 7 m');break;
  case 'Läge och lutning':
   art=axis('s (m)','t (s)')+l(48,69,436,69,active(1))+t(43,74,'0,4',14,'end')+t(256,51,'Samma läge hela tiden',17)+t(256,121,'Lutning = 0',17,'middle',active(2));break;
  case 'Momentan hastighet':
@@ -127,9 +127,9 @@ function figure(title,step){
  case 'Hastighetens och accelerationens tecken':
   art=a(65,49,397,49,active(0))+t(220,36,'+12 m/s')+a(65,103,176,103,active(1))+t(120,93,'+4 m/s')+a(397,120,176,120,active(2))+t(286,149,'Δv = −8 m/s');break;
  case 'Area under hastighetsgrafen':
-  art=axis('v (m/s)','t (s)')+r(48,48,325,94,'#c9e8ea',active(1))+l(48,48,373,48,active(0))+t(43,52,'3',14,'end')+t(373,158,'10',14)+t(210,98,'30 m',22,'middle',active(2));break;
+  art=axis('v (m/s)','t (s)')+(step>=1?r(48,48,325,94,'#c9e8ea',active(1)):'')+l(48,48,373,48,active(0))+t(43,52,'3',14,'end')+t(373,158,'10',14)+ (step>=2?t(210,98,'30 m',22,'middle',active(2)):'');break;
  case 'Rektangel och triangel':
-  art=axis('v (m/s)','t (s)')+r(48,92,330,50,'#c9e8ea',active(0))+'<path d="M48 92 L378 25 L378 92 Z" fill="#fff0d9" stroke="'+active(1)+'" stroke-width="2"/>'+t(210,122,'v₀t',18)+t(300,78,'½ at²',18,'middle',active(2))+t(378,158,'t',14);break;
+  art=axis('v (m/s)','t (s)')+r(48,92,330,50,'#c9e8ea',active(0))+'<path d="M48 92 L378 25 L378 92 Z" fill="#fff0d9" stroke="'+active(1)+'" stroke-width="2"/>'+t(210,122,'v₀t',18)+(step>=1?t(300,78,'½ at²',18,'middle',active(2)):'')+t(378,158,'t',14);break;
  case 'Tröghetslagen':
   art=r(183,54,112,65,pale,active(0))+t(239,90,'Kloss')+a(183,86,75,86,active(1))+a(295,86,403,86,active(1))+a(239,54,239,18,active(1))+a(239,119,239,155,active(1))+t(240,45,'N',15,'start')+t(247,151,'mg',15,'start')+t(239,17,'a = 0',16,'middle',active(2));break;
  case 'Resultanten före kraftlagen':

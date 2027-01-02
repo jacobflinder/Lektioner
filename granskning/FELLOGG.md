@@ -808,3 +808,4 @@ Bas ecfbe041556ff895cda36783b0eadffa25e3f148. [Arbetsorder och omprov](fy1-v2-v8
 - FY1-V28-04 · P2 · Åtgärdad i kod, omprov krävs. Mobilbild från 5ae42797 (53255621341) visar intern scroll i 520px iframe på äldre vecka 4-paneler. CSS vinner över height-attributet. Launcher sätter nu inline style.height som vecka 3; browserprovet assertar att hela innehållshöjden ryms.
 
 - FY1-V28-08 · P2 · Åtgärdad, omprov krävs. Begreppsuppgifter hade generell felsvarsfeedback oavsett vilket alternativ eleven valde. 50 specifika ledtrådar för 25 befintliga frågevarianter. Källprov PASS, browserprov utökat till alla 26 riktade frågekort.
+- FY1-V28-09 · P2 · Åtgärdad, omprov krävs. I vissa riktade figurer visades sista ledets svar i första steget. Successiv figursynlighet, särskilt räkneled och rörelsegeometri, rättad utan att ta bort tidigare steg. Sex uttryckliga prov och synk PASS lokalt; aktuella renderingsprov kvarstår.
