@@ -2471,7 +2471,10 @@ function mount({host,kind,rows,concepts,figureFor,getIndex,request,display,openL
   if(!ready()){feedback.replaceChildren(el('p','Öppna en giltig lektionsbild först.'));return}
   pending=null;question=input.value.trim();queryMode=modeOf(question);const r=rank(kind,rows,question,getIndex());feedback.replaceChildren();
   // A specific authored Fy1 question takes priority over a generic slide match.
-  const specific=r.reason!=='protected'&&question.length<=350&&root.Fy1QuestionSupport?.find(kind,fold(question),rows);
+  const qfold=fold(question),definition=qfold.replace(/^(?:vad betyder|vad ar) /,'');
+  const namedConcept=menu&&items.find(c=>[c.term,...(c.aliases||[])].some(n=>fold(n)===definition));
+  if(namedConcept&&r.reason!=='protected'&&['explain','why'].includes(queryMode)&&root.Fy1QuestionSupport?.find(kind,qfold,rows)){menu.explain(namedConcept);return;}
+  const specific=r.reason!=='protected'&&question.length<=350&&root.Fy1QuestionSupport?.find(kind,qfold,rows);
   if(specific&&queryMode!=='practice'){
    const [slide,, ,title,steps]=specific;
    const body=el('div');body.className='jafla-specific-explanation';
