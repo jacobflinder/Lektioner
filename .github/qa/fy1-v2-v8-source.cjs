@@ -1,4 +1,5 @@
 const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
+const {applyWording,edits}=require('./fy1-classroom-wording.cjs');
 const {expectedSpacing}=require('./fy1-unit-spacing.cjs');
 const base=process.argv[2]||'ef98b87ead02685603eca492978635a01bb3d87c';
 const c=vm.createContext({});vm.runInContext(fs.readFileSync('jafla/pedagogik/jafla18-memory.js','utf8'),c);const slugs=['si-systemet','densitet',...Object.keys(vm.runInContext('jaflaFy1MemoryLessons()',c))];
@@ -19,12 +20,12 @@ function normalize(x){
  return expectedSpacing(x,true)
 }
 const order=['karnreaktioner','aktivitet-och-halveringstid','stralning-moter-materia','straldoser','fusion-och-fission','medicinska-metoder','si-systemet','densitet','matnoggrannhet','storheter-och-enheter','hastighet','s-t-graf','acceleration','v-t-och-a-t-grafer','konstant-acceleration','newtons-forsta-lag','newtons-andra-lag','newtons-tredje-lag'];
-let report='# Sol: bildvis källjämförelse, Fy1 v2–8\n\nBas: Astras arbetsorder (ef98b87), tidigare granskad webblektion enligt Jacobs beslut. Ny originalfilm/PDF har inte öppnats. Denna testning jämför hela genererade lektionsdatat, inte bara bildrubriker. Huvudbildernas mål, stoff, ordning, texter, figurer, lösningssteg, aktiviteter och bokarbete är bevarade om inte annat anges. Separata Jafla-paneler är ändrade enligt Sols protokoll; detta är en statisk källjämförelse, inte en visuell attest.\n\n';let total=0,changed=0;
+let report='# Sol: bildvis källjämförelse, Fy1 v2–8\n\nBas: Astras arbetsorder (ef98b87), tidigare granskad webblektion enligt Jacobs beslut. Ny originalfilm/PDF har inte öppnats. Denna testning jämför hela genererade lektionsdatat, inte bara bildrubriker. Huvudbildernas mål, stoff, ordning, texter, figurer, lösningssteg, aktiviteter och bokarbete är bevarade om inte annat anges. Separata Jafla-paneler är ändrade enligt Sols protokoll; detta är en statisk källjämförelse, inte en visuell attest.\n\n';let total=0,changed=0,wording=0;
 for(const slug of order){const p=cat.lessons.find(x=>x.path.startsWith('fy1/')&&x.path.endsWith('/'+slug+'/index.html')).path;
- const a=load(p,base,slug),b=load(p,'.',slug);assert.equal(a.pages.length,b.pages.length);
+ const a=load(p,base,slug),b=load(p,'.',slug);const sourcePath=edits.find(e=>e[0].startsWith(p.replace('index.html','')))?.[0];const norm=x=>applyWording(normalize(x),sourcePath);assert.equal(a.pages.length,b.pages.length);
  report+='## '+b.title+'\n\nKälla: '+b.source+'; [webb](../'+p+').\n\n| Bild | Innehåll | Bas → ny revision |\n|---|---|---|\n';
- for(let i=0;i<b.pages.length;i++){const before=JSON.stringify(a.pages[i]),after=JSON.stringify(b.pages[i]),status=before===after?'Bevarad exakt':normalize(before)===normalize(after)?'Endast enhetstypografi':'AVVIKELSE';assert.notEqual(status,'AVVIKELSE',slug+' bild '+(i+1));if(status!=='Bevarad exakt')changed++;total++;report+='| '+(i+1)+' | '+b.pages[i].title.replaceAll('|','/')+' | '+status+' |\n'}
- report+='\n';assert.equal(normalize(JSON.stringify(a)),normalize(JSON.stringify(b)),slug+' whole data');
+ for(let i=0;i<b.pages.length;i++){const before=JSON.stringify(a.pages[i]),after=JSON.stringify(b.pages[i]),status=before===after?'Bevarad exakt':normalize(before)===normalize(after)?'Endast enhetstypografi':norm(before)===norm(after)?'Förtydligad gemensam demonstration (ev. även enhetstypografi)':'AVVIKELSE';assert.notEqual(status,'AVVIKELSE',slug+' bild '+(i+1));if(status==='Endast enhetstypografi')changed++;else if(status!=='Bevarad exakt')wording++;total++;report+='| '+(i+1)+' | '+b.pages[i].title.replaceAll('|','/')+' | '+status+' |\n'}
+ report+='\n';assert.equal(norm(JSON.stringify(a)),norm(JSON.stringify(b)),slug+' whole data');
 }
-report+='**Resultat:** '+total+' huvudbilder. '+changed+' har endast ändrad enhetstypografi; '+(total-changed)+' är identiska i hela lektionsdatat.\n';
-if(process.argv.includes('--write'))fs.writeFileSync('granskning/fy1-v2-v8-sol-bildkarta.md',report);console.log('PASS '+total+' slides; '+changed+' only unit typography; '+(total-changed)+' identical')
+report+='**Resultat:** '+total+' huvudbilder. '+changed+' har endast ändrad enhetstypografi; '+wording+' har förtydligad gemensam demonstration (ev. även enhetstypografi); '+(total-changed-wording)+' är identiska i hela lektionsdatat.\n';
+if(process.argv.includes('--write'))fs.writeFileSync('granskning/fy1-v2-v8-sol-bildkarta.md',report);console.log('PASS '+total+' slides; '+changed+' only unit typography; '+wording+' classroom wording; '+(total-changed-wording)+' identical')

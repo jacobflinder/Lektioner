@@ -57,7 +57,7 @@ Källa: Nya boken 9.6 s.357–363; 230912 Aktivitet forts (PDF/film/transkript);
 | 5 | Neutroner och fyra möjliga förlopp | Bevarad exakt |
 | 6 | GM-rör: verkligt försök + digital modell | Bevarad exakt |
 | 7 | Varför registrerar GM-röret en puls? | Endast enhetstypografi |
-| 8 | Hur dämpas gamma i en skärm? | Bevarad exakt |
+| 8 | Hur dämpas gamma i en skärm? | Förtydligad gemensam demonstration (ev. även enhetstypografi) |
 | 9 | Grupparbete: bokens alla uppgifter | Bevarad exakt |
 | 10 | Avslut: vilka mål har du arbetat med? | Bevarad exakt |
 
@@ -109,7 +109,7 @@ Källa: Original 231009 Medicinska metoder; bok 9.9 s. 376–381, uppgifter 988�
 | 6 | PET – positroner och två gammafotoner | Bevarad exakt |
 | 7 | Gammakamera – gamma från kroppen | Bevarad exakt |
 | 8 | Strålbehandling – vart tar energin vägen? | Bevarad exakt |
-| 9 | Interaktiv bilddemo – pröva alla fem metoderna | Bevarad exakt |
+| 9 | Interaktiv bilddemo – pröva alla fem metoderna | Förtydligad gemensam demonstration (ev. även enhetstypografi) |
 | 10 | Grupparbete – uppgifter 988–998 | Bevarad exakt |
 | 11 | Avslut – tre mål och självkontroll | Bevarad exakt |
 
@@ -205,7 +205,7 @@ Källa: ; [webb](../fy1/kapitel-3/s-t-graf/index.html).
 | Bild | Innehåll | Bas → ny revision |
 |---|---|---|
 | 1 | Vilken rörelse hör ihop med linjen? | Bevarad exakt |
-| 2 | Gå grafen | Bevarad exakt |
+| 2 | Gå grafen | Förtydligad gemensam demonstration (ev. även enhetstypografi) |
 | 3 | Läs lutningen | Endast enhetstypografi |
 | 4 | Medelhastighet eller ögonblickshastighet? | Bevarad exakt |
 | 5 | Dra en tangent vid 5,0 sekunder | Endast enhetstypografi |
@@ -226,7 +226,7 @@ Källa: ; [webb](../fy1/kapitel-3/acceleration/index.html).
 | 3 | Påverkar massan fallet? | Bevarad exakt |
 | 4 | Hastighetsändring per sekund | Endast enhetstypografi |
 | 5 | Tecknet vid bromsning | Endast enhetstypografi |
-| 6 | Fallet sekund för sekund | Endast enhetstypografi |
+| 6 | Fallet sekund för sekund | Förtydligad gemensam demonstration (ev. även enhetstypografi) |
 | 7 | Pröva resonemanget i Socrative | Bevarad exakt |
 | 8 | Arbeta i boken | Endast enhetstypografi |
 | 9 | Stäm av lektionsmålen | Endast enhetstypografi |
@@ -243,7 +243,7 @@ Källa: ; [webb](../fy1/kapitel-3/v-t-och-a-t-grafer/index.html).
 | 4 | Area mellan v–t-grafen och tidsaxeln | Endast enhetstypografi |
 | 5 | Tre vägar till sträckan | Endast enhetstypografi |
 | 6 | Läs accelerationen och räkna area | Endast enhetstypografi |
-| 7 | Pröva två diagram för samma rörelse | Endast enhetstypografi |
+| 7 | Pröva två diagram för samma rörelse | Förtydligad gemensam demonstration (ev. även enhetstypografi) |
 | 8 | Arbeta i boken | Bevarad exakt |
 | 9 | Stäm av lektionsmålen | Endast enhetstypografi |
 
@@ -314,4 +314,4 @@ Källa: ; [webb](../fy1/kapitel-4/newtons-tredje-lag/index.html).
 | 8 | Arbeta i boken | Bevarad exakt |
 | 9 | Stäm av lektionsmålen | Bevarad exakt |
 
-**Resultat:** 186 huvudbilder. 56 har endast ändrad enhetstypografi; 130 är identiska i hela lektionsdatat.
+**Resultat:** 186 huvudbilder. 54 har endast ändrad enhetstypografi; 5 har förtydligad gemensam demonstration (ev. även enhetstypografi); 127 är identiska i hela lektionsdatat.

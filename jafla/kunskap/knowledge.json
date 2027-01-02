@@ -3432,7 +3432,7 @@
         "bromsning"
       ],
       "path": "fy1/kapitel-3/acceleration/acceleration.js",
-      "blob": "23c860c5e6a62ddac1233958b5ffdca9a7ca9588",
+      "blob": "b848ef4c86aebae9e12370b190b697e02f560b6b",
       "location": "Hastighetsändring per sekund; Tecknet vid bromsning",
       "url": "fy1/kapitel-3/acceleration/",
       "body": "a=Δv/Δt=(v₁−v₀)/Δt. Enhet (m/s)/s=m/s². Lektionens egna vagnexempel: från 3 m/s till 15 m/s på 4 s. Δv=v₁−v₀=15−3=12 m/s. a=Δv/Δt=12 m/s/(4 s)=3 m/s². Vid konstant acceleration ökar hastigheten med 3 m/s varje sekund. Vid bromsning i positiv färdriktning är v fortfarande positiv men Δv och a negativa. Välj positiv riktning först. Inget facit till den bokuppgift som används på bilden Elevernas tur importeras.",
@@ -3450,7 +3450,7 @@
         "341"
       ],
       "path": "fy1/kapitel-3/acceleration/acceleration.js",
-      "blob": "23c860c5e6a62ddac1233958b5ffdca9a7ca9588",
+      "blob": "b848ef4c86aebae9e12370b190b697e02f560b6b",
       "location": "Bokarbete",
       "url": "fy1/kapitel-3/acceleration/",
       "body": "Läs s. 58–62 och gör alla uppgifter 329–341 på s. 62. Markera 330 om du löste den på bilden Elevernas tur. Gör klart resten hemma. Ordinarie Socrative enligt lektionen.",
@@ -3470,7 +3470,7 @@
         "tecken"
       ],
       "path": "fy1/kapitel-3/v-t-och-a-t-grafer/v-t-och-a-t-grafer.js",
-      "blob": "4ff6629029214b567d62ed46b201ecd2aa6755b3",
+      "blob": "a9137a73a9b99bcb9c5885b690d43b5db9a44f37",
       "location": "Läs accelerationen och räkna area; Pröva två diagram för samma rörelse",
       "url": "fy1/kapitel-3/v-t-och-a-t-grafer/",
       "body": "Höjden i a–t-grafen är acceleration. Arean med tecken är Δv, inte sträcka. Enhet (m/s²)·s=m/s. För konstant acceleration Δv=at. Lektionens rektangel: Δv₁=5 m/s²·2 s=10 m/s. Triangel under axeln: Δv₂=(−4 m/s²·3 s)/2=−6 m/s. Totalt Δv=10−6=4 m/s. Lägg hastighetsändringen till starthastigheten för att få sluthastigheten. Negativ acceleration minskar farten om v är positiv, men kan öka farten om v är negativ. I den länkade modellen med v₀=3 m/s och a=3 m/s² ger t=2 s Δv=6 m/s och Δs=3·2+3·2²/2=12 m. Välj rätt graf för rätt fråga.",
@@ -3645,7 +3645,7 @@
         "överslag"
       ],
       "path": "fy1/kapitel-3/acceleration/acceleration.js",
-      "blob": "23c860c5e6a62ddac1233958b5ffdca9a7ca9588",
+      "blob": "b848ef4c86aebae9e12370b190b697e02f560b6b",
       "location": "Fallet sekund för sekund",
       "url": "fy1/kapitel-3/acceleration/",
       "body": "Tyngdaccelerationen g≈9,82 m/s² nära jordytan. Välj nedåt som positiv i fallmodellen: a=g; med uppåt positivt blir a=−g. Vid konstant acceleration v=v₀+at. Överslag med g≈10 m/s² och start från vila: efter 0,1,2,3 s är farterna 0,10,20,30 m/s och fallsträckorna 0,5,20,45 m. Medelfarterna under de tre ensekundsintervallen är 5,15,25 m/s, så tillkommande sträckor är 5,15,25 m. Hastigheten ökar lika mycket varje sekund, fallsträckan per sekund gör det inte. Skilj överslagets 10 från modellens 9,82.",
@@ -3664,7 +3664,7 @@
         "galilei"
       ],
       "path": "fy1/kapitel-3/acceleration/acceleration.js",
-      "blob": "23c860c5e6a62ddac1233958b5ffdca9a7ca9588",
+      "blob": "b848ef4c86aebae9e12370b190b697e02f560b6b",
       "location": "Vilket föremål kommer först?; Observera fritt fall; Påverkar massan fallet?",
       "url": "fy1/kapitel-3/acceleration/",
       "body": "Jämför föremål som släpps samtidigt från samma höjd. Nära jordytan har fritt fall samma tyngdacceleration oberoende av massa när luftmotståndet kan försummas. I luft kan föremålens form och luftmotstånd påverka fallet. Lektionens resonemang: anta att det tyngre föremålet faller snabbare utan luftmotstånd. Om det binds samman med ett lättare skulle det lättare hålla tillbaka det tyngre, men den sammanlagda massan skulle enligt antagandet ge ännu snabbare fall. De motstridiga förutsägelserna visar problemet med antagandet. Bevara skillnaden mellan förutsägelse, observation och förklaring.",
@@ -3796,7 +3796,7 @@
         "328"
       ],
       "path": "fy1/kapitel-3/s-t-graf/s-t-graf.js",
-      "blob": "82c208cc63272ebfe174c5225ee1faa70205dc17",
+      "blob": "9a69868e63fa17286eb25becb6e7743883135720",
       "location": "Bokarbete",
       "url": "fy1/kapitel-3/s-t-graf/",
       "body": "Läs s. 52–57. Gör alla uppgifter 319–328 på s. 56–57. Börja med raka grafavsnitt och fortsätt med krökta grafer. Gör klart resten hemma. Ordinarie Socrative enligt lektionen.",
@@ -3816,7 +3816,7 @@
         "rörelsesensor"
       ],
       "path": "fy1/kapitel-3/s-t-graf/s-t-graf.js",
-      "blob": "82c208cc63272ebfe174c5225ee1faa70205dc17",
+      "blob": "9a69868e63fa17286eb25becb6e7743883135720",
       "location": "Vilken rörelse hör ihop med linjen?; Gå grafen; Läs lutningen",
       "url": "fy1/kapitel-3/s-t-graf/",
       "body": "Tiden t på x-axeln och läget s på y-axeln. I gångövningen väljs bort från sensorn som positiv riktning. Stigande graf betyder rörelse i positiv riktning; vågrät graf betyder oförändrat läge; fallande graf betyder rörelse i negativ riktning. Målgrafens punkter (t i s, s i m): (0;0,4), (1;0,4), (3;1,4), (5;1,4), (9;0,6), (10;0,6). Stå stilla 0–1 s, gå bort 1–3 s, stå stilla 3–5 s, gå tillbaka 5–9 s, stå stilla 9–10 s. Lutning på rakt avsnitt v=Δs/Δt. Bort: v=(1,4−0,4)m/(2 s)=0,5 m/s. Tillbaka: v=(0,6−1,4)m/(4 s)=−0,2 m/s. Negativt tecken anger riktning, inte negativ fart. Gångmodellen och rörelsesensorn finns i källlektionen.",
@@ -3835,7 +3835,7 @@
         "rät linje"
       ],
       "path": "fy1/kapitel-3/s-t-graf/s-t-graf.js",
-      "blob": "82c208cc63272ebfe174c5225ee1faa70205dc17",
+      "blob": "9a69868e63fa17286eb25becb6e7743883135720",
       "location": "Din tur att välja graf; Nästa fråga handlar om förändrad hastighet",
       "url": "fy1/kapitel-3/s-t-graf/",
       "body": "Lektionens övning: start 2 m från sensorn; gå bortåt med 1 m/s i 3 s, stå still 2 s, gå tillbaka 2 m på 2 s. Lägespunkter: (0;2), (3;5), (5;5), (7;3), tid i s och läge i m. Förbind med raka linjer; första lutningen positiv, mitten noll, sista negativ. Utgå från läget, inte hastighetens storlek när grafen ritas. Nästa steg är att rita hastighet på y-axeln för att beskriva förändrad hastighet.",
@@ -3855,7 +3855,7 @@
         "derivata"
       ],
       "path": "fy1/kapitel-3/s-t-graf/s-t-graf.js",
-      "blob": "82c208cc63272ebfe174c5225ee1faa70205dc17",
+      "blob": "9a69868e63fa17286eb25becb6e7743883135720",
       "location": "Medelhastighet eller ögonblickshastighet?; Dra en tangent vid 5,0 sekunder",
       "url": "fy1/kapitel-3/s-t-graf/",
       "body": "En sekants lutning mellan två punkter är medelhastigheten över intervallet. Momentanhastigheten vid en tidpunkt fås genom tangentens lutning. Rita tangenten vid den valda punkten och välj två avlästa punkter på själva tangenten, inte två godtyckliga punkter på den krökta grafen. Lektionens tangent vid t=5,0 s: avlästa punkter (2,5 s;10 m) och (7,0 s;17,5 m). Δs=17,5−10=7,5 m; Δt=7,0−2,5=4,5 s. v=Δs/Δt=7,5 m/4,5 s≈1,7 m/s. Radar nära en passage ger ett ögonblicksvärde, mätning mellan två platser medelhastighet.",
@@ -3874,7 +3874,7 @@
         "tre metoder"
       ],
       "path": "fy1/kapitel-3/v-t-och-a-t-grafer/v-t-och-a-t-grafer.js",
-      "blob": "4ff6629029214b567d62ed46b201ecd2aa6755b3",
+      "blob": "a9137a73a9b99bcb9c5885b690d43b5db9a44f37",
       "location": "Tre vägar till sträckan",
       "url": "fy1/kapitel-3/v-t-och-a-t-grafer/",
       "body": "Vagnen ökar jämnt från 3 till 15 m/s på 4 s, hela tiden framåt. Metod 1: vₘ=(v₀+v₁)/2=(3+15)/2 m/s=9 m/s; Δs=vₘt=9·4 m=36 m. Metod 2: rektangel Δs₁=v₀t=3·4=12 m; triangel Δs₂=(v₁−v₀)t/2=(15−3)·4/2=24 m; Δs=12+24=36 m. Metod 3: a=(15−3)/4=3 m/s², s=v₀t+at²/2=3·4+3·4²/2=12+24=36 m. De tre vägarna ingår uttryckligen i undervisningen, så eleven får jämföra dem.",
@@ -3913,7 +3913,7 @@
         "tecknad area"
       ],
       "path": "fy1/kapitel-3/v-t-och-a-t-grafer/v-t-och-a-t-grafer.js",
-      "blob": "4ff6629029214b567d62ed46b201ecd2aa6755b3",
+      "blob": "a9137a73a9b99bcb9c5885b690d43b5db9a44f37",
       "location": "Area mellan v–t-grafen och tidsaxeln",
       "url": "fy1/kapitel-3/v-t-och-a-t-grafer/",
       "body": "Areans enhet blir (m/s)·s=m. Vid konstant hastighet 3 m/s under 10 s: Δs=v·t=3 m/s·10 s=30 m. Arean ovanför tidsaxeln är positiv, under den negativ. Summera areorna med tecken för förflyttning. Summera areornas belopp för tillryggalagd sträcka. För vagnen som åker upp och tillbaka har förflyttningarna olika tecken även om sträckornas belopp är ungefär lika.",
@@ -3931,7 +3931,7 @@
         "355"
       ],
       "path": "fy1/kapitel-3/v-t-och-a-t-grafer/v-t-och-a-t-grafer.js",
-      "blob": "4ff6629029214b567d62ed46b201ecd2aa6755b3",
+      "blob": "a9137a73a9b99bcb9c5885b690d43b5db9a44f37",
       "location": "Bokarbete",
       "url": "fy1/kapitel-3/v-t-och-a-t-grafer/",
       "body": "Läs v–t-avsnittet s. 63–72 och a–t-avsnittet s. 74–76. Gör alla uppgifter 342–351 på s. 71–73 och 352–355 på s. 76. Rita figur, skriv givet och sökt, välj samband och kontrollera rimligheten. Gör klart resten hemma.",
@@ -3951,7 +3951,7 @@
         "vagn"
       ],
       "path": "fy1/kapitel-3/v-t-och-a-t-grafer/v-t-och-a-t-grafer.js",
-      "blob": "4ff6629029214b567d62ed46b201ecd2aa6755b3",
+      "blob": "a9137a73a9b99bcb9c5885b690d43b5db9a44f37",
       "location": "Vad visar grafens höjd och lutning?; Förutsäg vagnens v–t-graf; Lutningen i v–t-grafen",
       "url": "fy1/kapitel-3/v-t-och-a-t-grafer/",
       "body": "Höjden i v–t-grafen är hastighet; lutningen ger acceleration. Välj uppför en svagt lutande bana som positiv riktning. Vagnens idealiserade hastighet är först positiv, sedan noll vid vändningen och därefter negativ. Accelerationen är riktad nedför under hela den del av rörelsen som studeras, även vid vändningen. Läs två punkter i den räta grafen: v₀=1,2 m/s, v₁=−1,2 m/s efter 3 s. a=Δv/Δt=(−1,2−1,2)/3 m/s²=−2,4/3 m/s²=−0,8 m/s². Vid krökt graf används tangentens lutning vid vald tidpunkt. Mätkurvans små hack kan bero på mätningen eller rörelsen. Bortse från själva stöten mot stoppet.",
@@ -4059,7 +4059,7 @@
         "gamma"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "3d622185221db7fdcf5895ba0a63e20619f0e9ab",
+      "blob": "c649eab8801ae4a80bbd39a7f163a28b8b3e8e25",
       "location": "Hur dämpas gamma i en skärm?",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "I=I₀e^(−μx) för primärstrålning i homogen modell. Dividera med I₀ för återstående andel. μ och x måste ha motsvarande inversa respektive vanliga längdenheter. Modellen omfattar inte all spridd strålning.",
@@ -4111,7 +4111,7 @@
         "doshastighet"
       ],
       "path": "fy1/kapitel-9/straldoser/straldoser.js",
-      "blob": "bb4690a44dda50bf26e06f40d9c5652e8cb00368",
+      "blob": "88d3c455b38315dcc01e15b664ded47ad50e10e5",
       "location": "Vad händer med cellerna?",
       "url": "fy1/kapitel-9/straldoser/",
       "body": "Joniserande strålning kan skada celler, bland annat DNA. Skada kan repareras eller få följder. Skilj aktivitet, absorberad energi, dos och doshastighet. Vid konstant doshastighet multipliceras med tiden. Riskbedömning är statistisk, inte individuell diagnos.",
@@ -4162,7 +4162,7 @@
         "partiklar"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "3d622185221db7fdcf5895ba0a63e20619f0e9ab",
+      "blob": "c649eab8801ae4a80bbd39a7f163a28b8b3e8e25",
       "location": "Laddade partiklar joniserar",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "Jonisation avlägsnar elektron. Alfa och protoner överför energi tätt längs banan och har ofta kort räckvidd. Beta har annan spridning och räckvidd; positron kan annihilera med elektron.",
@@ -4181,7 +4181,7 @@
         "projektioner"
       ],
       "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-      "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
+      "blob": "6f83addb140e1acedb5f205a46eb67f45aa8603e",
       "location": "CT – många röntgenbilder blir snitt",
       "url": "fy1/kapitel-9/medicinska-metoder/",
       "body": "CT använder röntgenprojektioner från flera vinklar. Datorn rekonstruerar snittbilder. Både CT och vanlig röntgen använder joniserande strålning.",
@@ -4269,7 +4269,7 @@
         "stråldoser"
       ],
       "path": "fy1/kapitel-9/straldoser/straldoser.js",
-      "blob": "bb4690a44dda50bf26e06f40d9c5652e8cb00368",
+      "blob": "88d3c455b38315dcc01e15b664ded47ad50e10e5",
       "location": "Bokarbete – alla uppgifter",
       "url": "fy1/kapitel-9/straldoser/",
       "body": "Alla 962–973 på s. 368–369. Teoristöd s. 364–367. Använd tabellvärden för strålnings- och organvikter.",
@@ -4286,7 +4286,7 @@
         "organvikter"
       ],
       "path": "fy1/kapitel-9/straldoser/straldoser.js",
-      "blob": "bb4690a44dda50bf26e06f40d9c5652e8cb00368",
+      "blob": "88d3c455b38315dcc01e15b664ded47ad50e10e5",
       "location": "Effektiv dos – var i kroppen?",
       "url": "fy1/kapitel-9/straldoser/",
       "body": "ε=ΣHᵢwᵢ, summera vävnadernas ekvivalenta dos multiplicerad med respektive organvikt. Använd tabellvärden från boken. Effektiv dos uttrycks i Sv och används som strålskyddsstorhet. Förenklad riskmodell gäller grupper, inte individuella medicinska riskprognoser.",
@@ -4465,7 +4465,7 @@
         "spårämne"
       ],
       "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-      "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
+      "blob": "6f83addb140e1acedb5f205a46eb67f45aa8603e",
       "location": "Gammakamera – gamma från kroppen",
       "url": "fy1/kapitel-9/medicinska-metoder/",
       "body": "Spårämne i kroppen avger gammafotoner. Kollimator väljer riktningar och detektorn registrerar fotoner för bild av spårämnets fördelning. Skilj från PET:s samtidiga registrering av fotonpar.",
@@ -4518,7 +4518,7 @@
         "materia"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "3d622185221db7fdcf5895ba0a63e20619f0e9ab",
+      "blob": "c649eab8801ae4a80bbd39a7f163a28b8b3e8e25",
       "location": "Tre sätt som gammafotoner växelverkar",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "Fotoabsorption: foton absorberas och elektron frigörs. Comptonspridning: foton ändrar riktning och överför del av sin energi till elektron. Parbildning: foton kan ge elektron och positron i närvaro av kärna. Process beror på energi och material.",
@@ -4536,7 +4536,7 @@
         "mätning"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "3d622185221db7fdcf5895ba0a63e20619f0e9ab",
+      "blob": "c649eab8801ae4a80bbd39a7f163a28b8b3e8e25",
       "location": "Varför registrerar GM-röret en puls?",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "Strålning joniserar gasen. Elektroner accelereras i fältet och skapar elektronlavin, vilket ger puls. Röret skiljer inte automatiskt strålslagen; dödtid och bakgrund påverkar resultat. Jämför samma mättid, avstånd och placering, mät bakgrund. Endast läraren hanterar preparat.",
@@ -4553,7 +4553,7 @@
         "laddning"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "3d622185221db7fdcf5895ba0a63e20619f0e9ab",
+      "blob": "c649eab8801ae4a80bbd39a7f163a28b8b3e8e25",
       "location": "Varför registrerar GM-röret en puls?",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "I=Q/t=Ne/t. Eget exempel: 2,0·10¹⁰ elektroner per sekund ×1,602·10⁻¹⁹ C ger cirka 3,2·10⁻⁹ A=3,2 nA.",
@@ -4569,7 +4569,7 @@
         "absorberad"
       ],
       "path": "fy1/kapitel-9/straldoser/straldoser.js",
-      "blob": "bb4690a44dda50bf26e06f40d9c5652e8cb00368",
+      "blob": "88d3c455b38315dcc01e15b664ded47ad50e10e5",
       "location": "Absorberad dos – energi per kilogram",
       "url": "fy1/kapitel-9/straldoser/",
       "body": "D=E/m, där E är absorberad energi, m bestrålad massa. 1 Gy=1 J/kg. Vid sökt energi lös ut E=Dm. Omvandla mGy till Gy före beräkningen. Stor massa innebär inte automatiskt mindre dos: absorberad energi kan variera.",
@@ -4746,7 +4746,7 @@
         "materia"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "3d622185221db7fdcf5895ba0a63e20619f0e9ab",
+      "blob": "c649eab8801ae4a80bbd39a7f163a28b8b3e8e25",
       "location": "Grupparbete: bokens alla uppgifter",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "Alla 951–961 inklusive 961 a–c, s. 363. Teori s. 357–362.",
@@ -4764,7 +4764,7 @@
         "metoder"
       ],
       "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-      "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
+      "blob": "6f83addb140e1acedb5f205a46eb67f45aa8603e",
       "location": "Grupparbete – uppgifter 988–998",
       "url": "fy1/kapitel-9/medicinska-metoder/",
       "body": "Alla 988–998 på s. 381. Teoristöd s. 376–380. Jämför princip, vad som registreras, joniserande/icke-joniserande och syfte.",
@@ -4781,7 +4781,7 @@
         "radiovågor"
       ],
       "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-      "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
+      "blob": "6f83addb140e1acedb5f205a46eb67f45aa8603e",
       "location": "MR – magnetfält och radiovågor",
       "url": "fy1/kapitel-9/medicinska-metoder/",
       "body": "Starkt magnetfält påverkar vätekärnors magnetiska moment. Radiovågor exciterar systemet; uppmätta signaler används för bild. MR använder inte joniserande strålning, men starkt magnetfält kräver säkerhetskontroll.",
@@ -4798,7 +4798,7 @@
         "växelverkan"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "3d622185221db7fdcf5895ba0a63e20619f0e9ab",
+      "blob": "c649eab8801ae4a80bbd39a7f163a28b8b3e8e25",
       "location": "Neutroner och fyra möjliga förlopp",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "Neutroner har ingen elektrisk laddning. Elastisk spridning överför rörelseenergi; inelastisk kan excitera kärnan; infångning kan bilda annan nuklid; fission kan klyva tung kärna. Moderation är inte samma sak som absorption.",
@@ -4851,7 +4851,7 @@
         "gammafotoner"
       ],
       "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-      "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
+      "blob": "6f83addb140e1acedb5f205a46eb67f45aa8603e",
       "location": "PET – positroner och två gammafotoner",
       "url": "fy1/kapitel-9/medicinska-metoder/",
       "body": "Radioaktivt spårämne avger positroner. Annihilation med elektron kan ge två gammafotoner åt nästan motsatta håll. Samtidig detektion används för att rekonstruera spårämnets fördelning och därmed funktion.",
@@ -4956,7 +4956,7 @@
         "strålslag"
       ],
       "path": "fy1/kapitel-9/straldoser/straldoser.js",
-      "blob": "bb4690a44dda50bf26e06f40d9c5652e8cb00368",
+      "blob": "88d3c455b38315dcc01e15b664ded47ad50e10e5",
       "location": "Ekvivalent dos – vilken sorts strålning?",
       "url": "fy1/kapitel-9/straldoser/",
       "body": "H=D·Q i lektionens notation. Q är dimensionslös strålningsviktfaktor, 1 för gamma och beta, 20 för alfa; för neutroner beror faktorn på energi. Enhet Sv. Skilj Gy från Sv och Bq.",
@@ -5007,7 +5007,7 @@
         "dosfördelning"
       ],
       "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-      "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
+      "blob": "6f83addb140e1acedb5f205a46eb67f45aa8603e",
       "location": "Strålbehandling – vart tar energin vägen?",
       "url": "fy1/kapitel-9/medicinska-metoder/",
       "body": "Bilddiagnostik och behandling har olika syften. Vid behandling eftersträvas hög dos i tumör och låg dos i frisk vävnad. Gammafält kan mötas i målvolymen; elektroner har relativt kort räckvidd; protoner kan lämna mycket energi nära slutet av räckvidden (Braggtopp). D=E/m. Undervisningsmodell, inte behandlingsplanering.",
@@ -5081,7 +5081,7 @@
         "projektionsbild"
       ],
       "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-      "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
+      "blob": "6f83addb140e1acedb5f205a46eb67f45aa8603e",
       "location": "Röntgen – från elektroner till en 2D-bild",
       "url": "fy1/kapitel-9/medicinska-metoder/",
       "body": "Elektroner accelereras mot metall; bromsning och elektronövergångar kan ge röntgenfotoner. Olika vävnader dämpar olika mycket. Detektorn bygger tvådimensionell projektionsbild från genomsläppt strålning.",
@@ -20591,7 +20591,7 @@
       },
       {
         "path": "fy1/kapitel-3/s-t-graf/s-t-graf.js",
-        "blob": "82c208cc63272ebfe174c5225ee1faa70205dc17",
+        "blob": "9a69868e63fa17286eb25becb6e7743883135720",
         "locations": [
           {
             "title": "Vilken rörelse hör ihop med linjen?",
@@ -20701,7 +20701,7 @@
       },
       {
         "path": "fy1/kapitel-3/acceleration/acceleration.js",
-        "blob": "23c860c5e6a62ddac1233958b5ffdca9a7ca9588",
+        "blob": "b848ef4c86aebae9e12370b190b697e02f560b6b",
         "locations": [
           {
             "title": "Vilket föremål kommer först?",
@@ -20813,7 +20813,7 @@
       },
       {
         "path": "fy1/kapitel-3/v-t-och-a-t-grafer/v-t-och-a-t-grafer.js",
-        "blob": "4ff6629029214b567d62ed46b201ecd2aa6755b3",
+        "blob": "a9137a73a9b99bcb9c5885b690d43b5db9a44f37",
         "locations": [
           {
             "title": "Vad visar grafens höjd och lutning?",
@@ -24086,7 +24086,7 @@
       },
       {
         "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-        "blob": "3d622185221db7fdcf5895ba0a63e20619f0e9ab",
+        "blob": "c649eab8801ae4a80bbd39a7f163a28b8b3e8e25",
         "locations": [
           {
             "title": "Varför knastrar GM-röret?",
@@ -24174,7 +24174,7 @@
       },
       {
         "path": "fy1/kapitel-9/straldoser/straldoser.js",
-        "blob": "bb4690a44dda50bf26e06f40d9c5652e8cb00368",
+        "blob": "88d3c455b38315dcc01e15b664ded47ad50e10e5",
         "locations": [
           {
             "title": "Var får vi mest strålning?",
@@ -24350,7 +24350,7 @@
       },
       {
         "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
-        "blob": "54497562f8c364d24f8fe72653e2de80770a7d93",
+        "blob": "6f83addb140e1acedb5f205a46eb67f45aa8603e",
         "locations": [
           {
             "title": "Hur kan vi se inuti kroppen?",
