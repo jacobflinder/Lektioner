@@ -138,6 +138,7 @@ const cases=[
      assert.equal(await active.count(),1);assert(await active.isVisible());assert((await active.innerText()).trim().length>20);
      const invalid=await active.locator('math').evaluateAll(nodes=>nodes.filter(m=>!m.textContent.trim()).length);assert.equal(invalid,0);
      if(route==='kapitel-9/karnreaktioner'&&i===8){
+      await page.locator('#reset').click();
       for(let step=0;step<6;step++)await page.locator('#step').click();
       const conversion=active.locator('.step[data-step="5"]');
       await conversion.waitFor({state:'visible'});
