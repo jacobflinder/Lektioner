@@ -3,7 +3,7 @@
   "lessons": {
     "fy1/kapitel-4/newtons-andra-lag/index.html": {
       "kind": "content",
-      "sourceDigest": "ff0d62b1ba41ca1da19903b32b274360f391bfa855eec3360552e09f7d13c4cb",
+      "sourceDigest": "52061c7ca02f3a4b5683a8895014e4b84a91a1f6071e0890967737bfefb38954",
       "cardIds": [
         "fy1-force-newton2-book",
         "fy1-force-newton2-model",
@@ -32,7 +32,7 @@
     },
     "fy1/kapitel-9/karnreaktioner/index.html": {
       "kind": "content",
-      "sourceDigest": "c715bcd40c39449580399d0c92a2f959355b7f23f6c0dabbbd3c06fc000e4967",
+      "sourceDigest": "b834d5d14d2cbf54b64779a21af0490c312c56d8131ff70818dfbde3f9eba9b2",
       "cardIds": [
         "fy1-nuclear-alpha",
         "fy1-nuclear-atomic-mass",
@@ -176,7 +176,7 @@
     },
     "fy1/kapitel-9/aktivitet-och-halveringstid/index.html": {
       "kind": "content",
-      "sourceDigest": "a8e057bec87da3e8a80bc5900726471e915b4d6bcf4b84db841d5fad2920c112",
+      "sourceDigest": "18a5a0c9c64e572e6e692f406bcafdb55977cec0074f85ae0500d6f674cc3f37",
       "cardIds": [
         "fy1-nuclear-activity",
         "fy1-nuclear-activity-book",
