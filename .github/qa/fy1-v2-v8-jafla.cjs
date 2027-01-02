@@ -64,3 +64,18 @@ const makeCourse=()=>factory({individual:()=>classroom,course:'fy1',courseTopics
 let cm=makeCourse();assert(cm.record('si7',1));assert(cm.record('fy1:karnreaktioner:3',0));assert(cm.record('fy1:aktivitet-och-halveringstid:4',1));cm=makeCourse();assert.equal(cm.read().items.length,3);assert.equal(cm.read().items.find(x=>x.code==='si7').step,1);assert(!cm.record('fy1:karnreaktioner:999',0));
 const pupil=()=>factory({individual:()=>!classroom,storage:()=>storage});assert.equal(pupil().read(),null);classroom=false;assert(pupil().record('fy1:karnreaktioner:3',2));assert.equal(makeCourse().read(),null);assert.equal(pupil().read().items.length,1);classroom=true;assert.equal(makeCourse().read().items.length,3);assert.equal(pupil().read(),null);
 console.log('PASS '+variants+' riktade varianter, ämnesspecifika figurer, MathML och separata kurs-/elevminnen med gemensam vitlista');
+
+// A static week-4 launcher must be able to verify the reviewed source bytes.
+// Dynamic manifests are checked separately by build-live-source-versions --check.
+{
+ const {createHash}=require('node:crypto'),raw=fs.readFileSync('jafla/vecka4/launcher.js','utf8');
+ const pinned=JSON.parse(raw.match(/const versions=(\{[^\n]+\});/)[1]);
+ const {tag,versionedTag}=require('./jafla-v4-compat.cjs');
+ let count=0;
+ for(const [id,sources] of Object.entries(pinned))for(const source of sources){
+  const contents=fs.readFileSync(source.path,'utf8').replace(tag,'').replace(versionedTag,'');
+  const actual=createHash('sha256').update(contents,'utf8').digest('hex');
+  assert.equal(actual,source.sha256,id+' static source binding '+source.path);count++;
+ }
+ console.log('PASS '+count+' static week-4 source bindings');
+}
