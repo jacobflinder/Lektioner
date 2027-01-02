@@ -29,6 +29,12 @@ const review=async()=>{
    const url=route.request().url();
    if(!url.startsWith(origin+"/"))return route.abort();
    const p=new URL(url).pathname.slice(1);
+   // Extraction intentionally excludes /jafla/ and its support material. The
+   // course-local SI/density guide bootstrap depends on that excluded module.
+   // Keep the entire optional support UI out of this read-only extraction,
+   // rather than execute one half and report a misleading render exception.
+   // The live lesson's guide is exercised separately by the lesson browser QA.
+   if(p==="fy1/kapitel-2/kursstart-jafla.js"&&route.request().resourceType()==="script")return route.abort();
    if(forbiddenPath.test(p)||!/^((fy1|fy2|mato1c|ma4|ma5|gemensamt)\/)/.test(p))return route.abort();
    if(!["document","script","stylesheet","image","font","other","fetch","xhr"].includes(route.request().resourceType()))return route.abort();
    return route.continue();

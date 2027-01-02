@@ -182,3 +182,7 @@ Samtliga start- och slutbilder lästa i faktiskt genererat lektionsdata, och bil
 - Halvering: skiljer modellens förväntade antal från ett verkligt slumputfall. Betaminus: protonantalet i **kärnan** ändras.
 - Alla 26 exakta författade frågor testade mot rätt kort. När en fråga samtidigt matchar mer än en specialförklaring återgår den till ordinarie sökstöd i stället för att godtyckligt visa ett av korten. Test av jämförelse mellan två betatyper och oberoende kontroll av räknevärdena PASS.
 - Föregående nya publiceringssynk 53254863041 PASS på c8fb156. Webbläsarprov för de nya preciseringarna och full 64-punktsgranskning återstår.
+
+### Korpusdiagnostik 2027-01-02
+- [Korpusprov 53254863036, Fy1](https://github.com/jacobflinder/Lektioner/actions/runs/53254863036/job/164920290674): det specifika felet var `ReferenceError: JaflaLocalGuide is not defined` i SI/Densitet. Korpusverktyget blockerar avsiktligt samtliga resurser under /jafla/, men startade ändå piloternas kurslokala hjälpskript som förutsätter den blockerade modulen. Vid ren extraktion av huvudlektionen blockeras nu även just detta hjälpskript, inte själva lektionsmotorn. Ingen breddning av extraktionens vitlista, inga undantag från kravet på noll pageerrors. Det verkliga Jafla-flödet omfattas fortsatt av ordinarie webbläsarprov. Nytt korpusomprov återstår.
+- Preciseringarna av frågekorten finns på PR-head f38f9a2d; 26 exakta frågor, 936 fall och huvudbildjämförelsen PASS lokalt. Publiceringsgrinden är fortsatt aktiv.
