@@ -171,7 +171,14 @@ const cases=[
   await rendered();
  }
  async function openWeek(hash){
-  await planning.goto(base+'fy1/planering/'+hash,{waitUntil:'load'});
+  // A teacher returns to the plan and opens a week by its visible summary.
+  // Repeated goto() on a fragment after Back is a different WebKit history
+  // operation. Fresh deep links are tested independently below.
+  if(!new URL(planning.url()).pathname.endsWith('/fy1/planering/')){
+   await planning.goto(base+'fy1/planering/'+hash,{waitUntil:'load'});
+  }else if(!await planning.locator(hash).evaluate(el=>el.open)){
+   await planning.locator(hash+' > summary').click();
+  }
   await planning.waitForFunction(h=>document.querySelector(h)?.open===true,hash);
   await rendered();
  }
@@ -192,6 +199,7 @@ const cases=[
    for(const [route] of paths){
     const hash='#v2027-'+w;
     await openWeek(hash);
+    const returnUrl=planning.url();
     const link=planning.locator(hash+' a[href^="../'+route+'/"]').first();
     console.log('Planning route',width,w,route);
     await followPlanLink(link,u=>u.pathname.endsWith('/fy1/'+route+'/'));
@@ -218,7 +226,7 @@ const cases=[
      const back=planning.getByRole('link',{name:'Till kursplaneringen',exact:true});await back.waitFor();
      await planning.waitForFunction(h=>document.querySelector('.crumbs a')?.hash===h,hash);
      await followPlanLink(back,u=>u.hash===hash&&u.pathname.endsWith('/planering/'));
-    }else{await planning.goBack({waitUntil:'load'});await planning.waitForURL(u=>u.hash===hash&&u.pathname.endsWith('/planering/'),{waitUntil:'load'});await rendered();}
+    }else{await planning.goBack({waitUntil:'load'});await planning.waitForURL(u=>u.href===returnUrl,{waitUntil:'load'});await rendered();}
     console.log('Planning return ready',width,w,route);
    }
   }
