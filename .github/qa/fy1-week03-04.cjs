@@ -1,6 +1,7 @@
 const {chromium,webkit}=require('playwright');const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),{execFileSync}=require('node:child_process');const base='7a467b8861c33321fea194e36039d01469b37a59';const lessons=[['stralning-moter-materia','stralning-moter-materia.js',10],['straldoser','straldoser.js',10],['fusion-och-fission','lektion.js',10],['medicinska-metoder','lektion.js',11]];const data=s=>{const el={textContent:''};vm.runInNewContext(s,{document:{getElementById:()=>el}});return JSON.parse(el.textContent)};const norm=s=>s.replace(/\s+/g,' ').trim();const out='qa-artifacts';fs.mkdirSync(out,{recursive:true});
+const {expectedSpacing}=require('./fy1-unit-spacing.cjs');
 // Only this historical unit token changes; all mathematical fractions and other source remain pinned.
-const expectedUnitSource=s=>s.replaceAll(String.raw`<mfrac><mrow><mi mathvariant=\"normal\">C</mi></mrow><mrow><mi mathvariant=\"normal\">s</mi></mrow></mfrac>`,String.raw`<mi mathvariant=\"normal\">C</mi><mo>/</mo><mi mathvariant=\"normal\">s</mi>`);
+const expectedUnitSource=s=>expectedSpacing(s.replaceAll(String.raw`<mfrac><mrow><mi mathvariant=\"normal\">C</mi></mrow><mrow><mi mathvariant=\"normal\">s</mi></mrow></mfrac>`,String.raw`<mi mathvariant=\"normal\">C</mi><mo>/</mo><mi mathvariant=\"normal\">s</mi>`),true);
 const week4Pins={
  'fusion-och-fission':{ref:'9f8fa4de0e6b91122777d53146058941ebae1d3e',pages:[1,3,6,7,8]},
  'medicinska-metoder':{ref:'2e0c2bd74f1f62b0ebeb012dfc0821a9f8da2ccf',pages:[0,3,4,6,7,9]}

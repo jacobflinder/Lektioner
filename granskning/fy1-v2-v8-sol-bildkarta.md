@@ -15,13 +15,13 @@ Källa: Nya läroboken 9.4 s. 340–349; 230905 Kärnreaktioner, massdefekt PDF,
 | 5 | Gamma och elektroninfångning | Bevarad exakt |
 | 6 | Fler sätt att förändra en kärna | Bevarad exakt |
 | 7 | Lös reaktionsformler med två kontroller | Bevarad exakt |
-| 8 | Vad menas med massdefekt? | Bevarad exakt |
-| 9 | Räkna hela vägen: deuterium | Bevarad exakt |
-| 10 | När tabellen anger atommassa | Bevarad exakt |
+| 8 | Vad menas med massdefekt? | Endast enhetstypografi |
+| 9 | Räkna hela vägen: deuterium | Endast enhetstypografi |
+| 10 | När tabellen anger atommassa | Endast enhetstypografi |
 | 11 | Bindningsenergi, fission och fusion | Bevarad exakt |
 | 12 | Från uran-238 till bly-206 | Bevarad exakt |
 | 13 | Bokarbete: uppgifter 930–939 | Bevarad exakt |
-| 14 | Avslut: visa vad du kan | Bevarad exakt |
+| 14 | Avslut: visa vad du kan | Endast enhetstypografi |
 
 ## 9.5 Aktivitet och halveringstid
 
@@ -33,7 +33,7 @@ Källa: Lärobok 9.5 s. 350–356; Jacobs 230911 Aktivitet och 230912 Aktivitet 
 | 2 | Låt 20 tärningar vara 20 atomkärnor | Bevarad exakt |
 | 3 | En kärna eller många? Se det i PhET | Bevarad exakt |
 | 4 | Antalet moderkärnor minskar | Bevarad exakt |
-| 5 | Aktivitet: hur många sönderfall per sekund? | Bevarad exakt |
+| 5 | Aktivitet: hur många sönderfall per sekund? | Endast enhetstypografi |
 | 6 | Ett samband från halvering till halvering | Bevarad exakt |
 | 7 | Sönderfallskonstanten och talet e | Bevarad exakt |
 | 8 | Från N till aktivitet: räkna hela vägen | Bevarad exakt |
@@ -42,7 +42,7 @@ Källa: Lärobok 9.5 s. 350–356; Jacobs 230911 Aktivitet och 230912 Aktivitet 
 | 11 | Kalium–argon: datera berg | Bevarad exakt |
 | 12 | Socrative: läs av vad kurvan säger | Bevarad exakt |
 | 13 | Bokarbete: alla 940–950 | Bevarad exakt |
-| 14 | Avslut: visa vad du kan | Bevarad exakt |
+| 14 | Avslut: visa vad du kan | Endast enhetstypografi |
 
 ## 9.6 Strålning möter materia
 
@@ -69,12 +69,12 @@ Källa: Ny bok s.364–369; original 230912/230918 Stråldoser, transkription; [
 |---|---|---|
 | 1 | Var får vi mest strålning? | Bevarad exakt |
 | 2 | Tre mål för lektionen | Bevarad exakt |
-| 3 | Se filmen – världens mest radioaktiva platser | Bevarad exakt |
-| 4 | Vad händer med cellerna? | Bevarad exakt |
-| 5 | Absorberad dos – energi per kilogram | Bevarad exakt |
+| 3 | Se filmen – världens mest radioaktiva platser | Endast enhetstypografi |
+| 4 | Vad händer med cellerna? | Endast enhetstypografi |
+| 5 | Absorberad dos – energi per kilogram | Endast enhetstypografi |
 | 6 | Ekvivalent dos – vilken sorts strålning? | Bevarad exakt |
-| 7 | Effektiv dos – var i kroppen? | Bevarad exakt |
-| 8 | Erik och hans syster – räkna med absorberad dos | Bevarad exakt |
+| 7 | Effektiv dos – var i kroppen? | Endast enhetstypografi |
+| 8 | Erik och hans syster – räkna med absorberad dos | Endast enhetstypografi |
 | 9 | Bokarbete – alla uppgifter | Bevarad exakt |
 | 10 | Avslut – tre mål och dagens uppgifter | Bevarad exakt |
 
@@ -86,14 +86,14 @@ Källa: Original 231002 Fission och 231003 Fusion; bok 9.8 s. 370–375, uppgift
 |---|---|---|
 | 1 | Klyvning eller sammanslagning? | Bevarad exakt |
 | 2 | Tre mål för lektionen | Bevarad exakt |
-| 3 | Fission – en kärna kan klyvas | Bevarad exakt |
+| 3 | Fission – en kärna kan klyvas | Endast enhetstypografi |
 | 4 | Digital demo – när växer en kedjereaktion? | Bevarad exakt |
 | 5 | Kontrollerad kedjereaktion i ett kärnkraftverk | Bevarad exakt |
 | 6 | Varifrån kommer solens energi? | Bevarad exakt |
 | 7 | Digital demo – kan deuteriumkärnorna mötas? | Bevarad exakt |
-| 8 | Beräkna energin vid fusion | Bevarad exakt |
+| 8 | Beräkna energin vid fusion | Endast enhetstypografi |
 | 9 | Grupparbete – uppgifter 974–987 | Bevarad exakt |
-| 10 | Avslut – tre mål och läxan | Bevarad exakt |
+| 10 | Avslut – tre mål och läxan | Endast enhetstypografi |
 
 ## 9.9 Medicinska metoder
 
@@ -314,4 +314,4 @@ Källa: ; [webb](../fy1/kapitel-4/newtons-tredje-lag/index.html).
 | 8 | Arbeta i boken | Bevarad exakt |
 | 9 | Stäm av lektionsmålen | Bevarad exakt |
 
-**Resultat:** 186 huvudbilder. 42 har endast ändrad enhetstypografi; 144 är identiska i hela lektionsdatat.
+**Resultat:** 186 huvudbilder. 56 har endast ändrad enhetstypografi; 130 är identiska i hela lektionsdatat.

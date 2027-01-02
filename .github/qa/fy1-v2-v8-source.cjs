@@ -1,4 +1,5 @@
 const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
+const {expectedSpacing}=require('./fy1-unit-spacing.cjs');
 const base=process.argv[2]||'ef98b87ead02685603eca492978635a01bb3d87c';
 const c=vm.createContext({});vm.runInContext(fs.readFileSync('jafla/pedagogik/jafla18-memory.js','utf8'),c);const slugs=['si-systemet','densitet',...Object.keys(vm.runInContext('jaflaFy1MemoryLessons()',c))];
 const cat=JSON.parse(fs.readFileSync('jafla/kunskap/catalog.json'));
@@ -15,7 +16,7 @@ function normalize(x){
  const unit=t=>'<mi mathvariant="normal">'+t+'</mi>';
  const xml=t=>/[²³]$/.test(t)?'<msup><mrow>'+unit(t.slice(0,-1))+'</mrow><mrow><mn>'+({'²':2,'³':3}[t.slice(-1)])+'</mn></mrow></msup>':unit(t);
  for(const [a,b] of pairs){const before='<mfrac><mrow>'+xml(a)+'</mrow><mrow>'+xml(b)+'</mrow></mfrac>',after=xml(a)+'<mo>/</mo>'+xml(b);x=x.replaceAll(escape(before),escape(after));}
- return x
+ return expectedSpacing(x,true)
 }
 const order=['karnreaktioner','aktivitet-och-halveringstid','stralning-moter-materia','straldoser','fusion-och-fission','medicinska-metoder','si-systemet','densitet','matnoggrannhet','storheter-och-enheter','hastighet','s-t-graf','acceleration','v-t-och-a-t-grafer','konstant-acceleration','newtons-forsta-lag','newtons-andra-lag','newtons-tredje-lag'];
 let report='# Sol: bildvis källjämförelse, Fy1 v2–8\n\nBas: Astras arbetsorder (ef98b87), tidigare granskad webblektion enligt Jacobs beslut. Ny originalfilm/PDF har inte öppnats. Denna testning jämför hela genererade lektionsdatat, inte bara bildrubriker. Huvudbildernas mål, stoff, ordning, texter, figurer, lösningssteg, aktiviteter och bokarbete är bevarade om inte annat anges. Separata Jafla-paneler är ändrade enligt Sols protokoll; detta är en statisk källjämförelse, inte en visuell attest.\n\n';let total=0,changed=0;

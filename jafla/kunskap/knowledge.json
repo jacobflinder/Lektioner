@@ -3969,7 +3969,7 @@
         "becquerel"
       ],
       "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
-      "blob": "da42539f45ddedc2b47f034b454ed3051cba0dbd",
+      "blob": "ba4241c14f49a6e1837d0df0ffc6e9f014f430c2",
       "location": "Aktivitet: hur många sönderfall per sekund?",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
       "body": "A är antal sönderfall per sekund. 1 Bq=1 s⁻¹ (ett sönderfall per sekund i medeltal). Skilj kvarvarande antal moderkärnor N från aktivitet A och totalt antal sönderfall N₀−N(t).",
@@ -3987,7 +3987,7 @@
         "halveringstid"
       ],
       "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
-      "blob": "da42539f45ddedc2b47f034b454ed3051cba0dbd",
+      "blob": "ba4241c14f49a6e1837d0df0ffc6e9f014f430c2",
       "location": "Bokarbete: alla 940–950",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
       "body": "Alla 940–950 på s. 356. Teori s. 350–355. Börja med λ i rätt tidsenhet, välj N eller A, visa mellanled. Socrative enligt källan; inga frågor eller svar.",
@@ -4006,7 +4006,7 @@
         "aktivitet"
       ],
       "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
-      "blob": "da42539f45ddedc2b47f034b454ed3051cba0dbd",
+      "blob": "ba4241c14f49a6e1837d0df0ffc6e9f014f430c2",
       "location": "Från N till aktivitet: räkna hela vägen",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
       "body": "Beräkningsordning λ, A₀=λN₀, antal halveringstider, N, A=λN. A=A₀e^(−λt) följer genom insättning av N. Övning N₀=10000, T½=10 s: λ≈0,0693 s⁻¹, A₀≈693 Bq; efter 20 s N=2500, A≈173 Bq. Totalt sönderfall ΔN=N₀−N(t). Massan fås från N gånger massan per kärna.",
@@ -4023,7 +4023,7 @@
         "balansera"
       ],
       "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
-      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "blob": "88850411e7eb880e3e1645db223265fa22ec28cf",
       "location": "Alfasönderfall: kärnan blir mindre",
       "url": "fy1/kapitel-9/karnreaktioner/",
       "body": "Alfapartikel är helium-4-kärna med två protoner och två neutroner, inga elektroner. Dotterkärnans A=A_före−4 och Z=Z_före−2. Kontrollera summan av masstal och laddning på båda sidor.",
@@ -4041,7 +4041,7 @@
         "sönderfallsenergi"
       ],
       "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
-      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "blob": "88850411e7eb880e3e1645db223265fa22ec28cf",
       "location": "När tabellen anger atommassa",
       "url": "fy1/kapitel-9/karnreaktioner/",
       "body": "Bokför elektronerna före och efter. Vid β⁻ och elektroninfångning används skillnaden mellan neutrala moder- och dotteratommassor. Vid β⁺ dras dessutom två elektronmassor från skillnaden, Δm=m_moderatom−m_dotteratom−2m_e.",
@@ -4059,7 +4059,7 @@
         "gamma"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "300b459df09c58723253d060db2637a6eec77cac",
+      "blob": "3d622185221db7fdcf5895ba0a63e20619f0e9ab",
       "location": "Hur dämpas gamma i en skärm?",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "I=I₀e^(−μx) för primärstrålning i homogen modell. Dividera med I₀ för återstående andel. μ och x måste ha motsvarande inversa respektive vanliga längdenheter. Modellen omfattar inte all spridd strålning.",
@@ -4076,7 +4076,7 @@
         "kärnreaktion"
       ],
       "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
-      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "blob": "88850411e7eb880e3e1645db223265fa22ec28cf",
       "location": "Lös reaktionsformler med två kontroller",
       "url": "fy1/kapitel-9/karnreaktioner/",
       "body": "Skriv nuklider med A och Z, fyll i okänd partikel med masstals- och laddningsbalans, identifiera ämnet från Z och kontrollera båda summorna. Vid flera sönderfall: bestäm först antal alfa från ändring i A; beräkna sedan återstående ändring i Z och antal β⁻.",
@@ -4093,7 +4093,7 @@
         "beta-plus"
       ],
       "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
-      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "blob": "88850411e7eb880e3e1645db223265fa22ec28cf",
       "location": "Beta: en neutron eller proton byter identitet",
       "url": "fy1/kapitel-9/karnreaktioner/",
       "body": "β⁻: neutron→proton+elektron+elektronantineutrino. A oförändrat, Z ökar med 1. β⁺: proton→neutron+positron+elektronneutrino. A oförändrat, Z minskar med 1. Betaelektronen kommer inte från elektronskalet.",
@@ -4111,7 +4111,7 @@
         "doshastighet"
       ],
       "path": "fy1/kapitel-9/straldoser/straldoser.js",
-      "blob": "457961db15b5a557c5b9b5ea5c11c4213aa5f7bb",
+      "blob": "bb4690a44dda50bf26e06f40d9c5652e8cb00368",
       "location": "Vad händer med cellerna?",
       "url": "fy1/kapitel-9/straldoser/",
       "body": "Joniserande strålning kan skada celler, bland annat DNA. Skada kan repareras eller få följder. Skilj aktivitet, absorberad energi, dos och doshastighet. Vid konstant doshastighet multipliceras med tiden. Riskbedömning är statistisk, inte individuell diagnos.",
@@ -4128,7 +4128,7 @@
         "elektroninfångning"
       ],
       "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
-      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "blob": "88850411e7eb880e3e1645db223265fa22ec28cf",
       "location": "Gamma och elektroninfångning",
       "url": "fy1/kapitel-9/karnreaktioner/",
       "body": "Gammaövergång förändrar kärnans energi utan ändring i A eller Z. Vid elektroninfångning fångas en elektron in och proton omvandlas till neutron med neutrino; A oförändrat och Z minskar med 1.",
@@ -4144,7 +4144,7 @@
         "kol-14-datering"
       ],
       "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
-      "blob": "da42539f45ddedc2b47f034b454ed3051cba0dbd",
+      "blob": "ba4241c14f49a6e1837d0df0ffc6e9f014f430c2",
       "location": "Kol-14: varför kan ett fynd dateras?",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
       "body": "Kol-14 bildas i atmosfären. Levande organismer tar upp kol; vid död upphör upptaget och C-14 sönderfaller vidare. T½≈5730 år. Halveringsmodellen används på återstående andel; verklig datering kalibreras.",
@@ -4162,7 +4162,7 @@
         "partiklar"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "300b459df09c58723253d060db2637a6eec77cac",
+      "blob": "3d622185221db7fdcf5895ba0a63e20619f0e9ab",
       "location": "Laddade partiklar joniserar",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "Jonisation avlägsnar elektron. Alfa och protoner överför energi tätt längs banan och har ofta kort räckvidd. Beta har annan spridning och räckvidd; positron kan annihilera med elektron.",
@@ -4198,7 +4198,7 @@
         "exponentialform"
       ],
       "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
-      "blob": "da42539f45ddedc2b47f034b454ed3051cba0dbd",
+      "blob": "ba4241c14f49a6e1837d0df0ffc6e9f014f430c2",
       "location": "Sönderfallskonstanten och talet e",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
       "body": "λ=ln 2/T½. N=N₀e^(−λt). Större T½ ger mindre λ. Samma tidsenhet i λ och t. För Bq krävs λ i s⁻¹. Efter logaritmer kan man motivera (1/2)^(t/T½)=e^(−ln 2·t/T½).",
@@ -4215,7 +4215,7 @@
         "aktivitetsformeln"
       ],
       "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
-      "blob": "da42539f45ddedc2b47f034b454ed3051cba0dbd",
+      "blob": "ba4241c14f49a6e1837d0df0ffc6e9f014f430c2",
       "location": "När söker vi tiden i stället?",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
       "body": "A=A₀e^(−λt) ⇒ A/A₀=e^(−λt) ⇒ ln(A/A₀)=−λt ⇒ t=−ln(A/A₀)/λ. Bestäm λ i sökt tidsenhet, kontrollera positiv tid och rimlighet genom antal halveringar.",
@@ -4234,7 +4234,7 @@
         "si-kedja"
       ],
       "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
-      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "blob": "88850411e7eb880e3e1645db223265fa22ec28cf",
       "location": "Räkna hela vägen: deuterium",
       "url": "fy1/kapitel-9/karnreaktioner/",
       "body": "Jacobs huvudmetod: fria protonens och neutronens massor (1,007276+1,008665) u=2,015941 u. Kärnmassa från neutral deuteriumatom minus elektron: (2,014102−0,00054858) u=2,01355342 u. Δm=0,00238758 u. Omvandla med 1 u=1,66054·10⁻²⁷ kg, sätt in E=Δmc², omvandla J till eV genom division med 1,60218·10⁻¹⁹ J/eV och sedan MeV: cirka 2,22 MeV. Först därefter 931,49 MeV/u som kontroll.",
@@ -4252,7 +4252,7 @@
         "halveringstid"
       ],
       "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
-      "blob": "da42539f45ddedc2b47f034b454ed3051cba0dbd",
+      "blob": "ba4241c14f49a6e1837d0df0ffc6e9f014f430c2",
       "location": "Låt 20 tärningar vara 20 atomkärnor",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
       "body": "20 tärningar motsvarar moderkärnor. Ta bort 2, 4, 6 vid varje kast. Varje kvarvarande tärning har samma sannolikhet 1/2 att försvinna vid nästa kast. Förväntad halvering betyder inte exakt halvering av litet stickprov. PhET och kurvor visar samma statistiska princip.",
@@ -4269,7 +4269,7 @@
         "stråldoser"
       ],
       "path": "fy1/kapitel-9/straldoser/straldoser.js",
-      "blob": "457961db15b5a557c5b9b5ea5c11c4213aa5f7bb",
+      "blob": "bb4690a44dda50bf26e06f40d9c5652e8cb00368",
       "location": "Bokarbete – alla uppgifter",
       "url": "fy1/kapitel-9/straldoser/",
       "body": "Alla 962–973 på s. 368–369. Teoristöd s. 364–367. Använd tabellvärden för strålnings- och organvikter.",
@@ -4286,7 +4286,7 @@
         "organvikter"
       ],
       "path": "fy1/kapitel-9/straldoser/straldoser.js",
-      "blob": "457961db15b5a557c5b9b5ea5c11c4213aa5f7bb",
+      "blob": "bb4690a44dda50bf26e06f40d9c5652e8cb00368",
       "location": "Effektiv dos – var i kroppen?",
       "url": "fy1/kapitel-9/straldoser/",
       "body": "ε=ΣHᵢwᵢ, summera vävnadernas ekvivalenta dos multiplicerad med respektive organvikt. Använd tabellvärden från boken. Effektiv dos uttrycks i Sv och används som strålskyddsstorhet. Förenklad riskmodell gäller grupper, inte individuella medicinska riskprognoser.",
@@ -4338,7 +4338,7 @@
         "kedjereaktion"
       ],
       "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
-      "blob": "a2febe8bffee07738eed9d19a2151d7e5a4b0336",
+      "blob": "973cbb88b3627fbe644af1d13f9a8b797ccd985d",
       "location": "Fission – en kärna kan klyvas",
       "url": "fy1/kapitel-9/fusion-och-fission/",
       "body": "En tung kärna kan klyvas till lättare kärnor och frigöra neutroner och energi. Neutroner kan leda till ytterligare klyvningar. Energin har samband med skillnaden i bindningsenergi. Reaktionsprodukter kan vara radioaktiva.",
@@ -4392,7 +4392,7 @@
         "energi"
       ],
       "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
-      "blob": "a2febe8bffee07738eed9d19a2151d7e5a4b0336",
+      "blob": "973cbb88b3627fbe644af1d13f9a8b797ccd985d",
       "location": "Varifrån kommer solens energi?",
       "url": "fy1/kapitel-9/fusion-och-fission/",
       "body": "Lätta kärnor förenas. Positiva kärnor repellerar elektriskt; tillräckligt nära kan stark kärnkraft binda dem. Hög temperatur möjliggör fler nära möten. Solens energi frigörs fortlöpande; gravitation balanseras av tryck i plasman, inte en momentan explosion. Skilj solens proton-protonkedja från lektionens D+D-exempel.",
@@ -4410,7 +4410,7 @@
         "fission"
       ],
       "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
-      "blob": "a2febe8bffee07738eed9d19a2151d7e5a4b0336",
+      "blob": "973cbb88b3627fbe644af1d13f9a8b797ccd985d",
       "location": "Grupparbete – uppgifter 974–987",
       "url": "fy1/kapitel-9/fusion-och-fission/",
       "body": "Alla 974–987 på s. 375. Teoristöd s. 370–374, nuklidbalans vid behov. Individuella hänvisningar enligt publicerad lektion.",
@@ -4429,7 +4429,7 @@
         "fusionsreaktion"
       ],
       "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
-      "blob": "a2febe8bffee07738eed9d19a2151d7e5a4b0336",
+      "blob": "973cbb88b3627fbe644af1d13f9a8b797ccd985d",
       "location": "Beräkna energin vid fusion",
       "url": "fy1/kapitel-9/fusion-och-fission/",
       "body": "Balansera reaktionens A och Z. Metoden Δm=m_före−m_efter, därefter E=Δmc². När neutrala atommassor används ska elektronantalet balanseras; i lektionens reaktion är det lika på båda sidor. Här används 1 u·c²≈931,5 MeV efter att massorna summerats och differensen beräknats.",
@@ -4518,7 +4518,7 @@
         "materia"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "300b459df09c58723253d060db2637a6eec77cac",
+      "blob": "3d622185221db7fdcf5895ba0a63e20619f0e9ab",
       "location": "Tre sätt som gammafotoner växelverkar",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "Fotoabsorption: foton absorberas och elektron frigörs. Comptonspridning: foton ändrar riktning och överför del av sin energi till elektron. Parbildning: foton kan ge elektron och positron i närvaro av kärna. Process beror på energi och material.",
@@ -4536,7 +4536,7 @@
         "mätning"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "300b459df09c58723253d060db2637a6eec77cac",
+      "blob": "3d622185221db7fdcf5895ba0a63e20619f0e9ab",
       "location": "Varför registrerar GM-röret en puls?",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "Strålning joniserar gasen. Elektroner accelereras i fältet och skapar elektronlavin, vilket ger puls. Röret skiljer inte automatiskt strålslagen; dödtid och bakgrund påverkar resultat. Jämför samma mättid, avstånd och placering, mät bakgrund. Endast läraren hanterar preparat.",
@@ -4553,7 +4553,7 @@
         "laddning"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "300b459df09c58723253d060db2637a6eec77cac",
+      "blob": "3d622185221db7fdcf5895ba0a63e20619f0e9ab",
       "location": "Varför registrerar GM-röret en puls?",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "I=Q/t=Ne/t. Eget exempel: 2,0·10¹⁰ elektroner per sekund ×1,602·10⁻¹⁹ C ger cirka 3,2·10⁻⁹ A=3,2 nA.",
@@ -4569,7 +4569,7 @@
         "absorberad"
       ],
       "path": "fy1/kapitel-9/straldoser/straldoser.js",
-      "blob": "457961db15b5a557c5b9b5ea5c11c4213aa5f7bb",
+      "blob": "bb4690a44dda50bf26e06f40d9c5652e8cb00368",
       "location": "Absorberad dos – energi per kilogram",
       "url": "fy1/kapitel-9/straldoser/",
       "body": "D=E/m, där E är absorberad energi, m bestrålad massa. 1 Gy=1 J/kg. Vid sökt energi lös ut E=Dm. Omvandla mGy till Gy före beräkningen. Stor massa innebär inte automatiskt mindre dos: absorberad energi kan variera.",
@@ -4587,7 +4587,7 @@
         "halveringsformeln"
       ],
       "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
-      "blob": "da42539f45ddedc2b47f034b454ed3051cba0dbd",
+      "blob": "ba4241c14f49a6e1837d0df0ffc6e9f014f430c2",
       "location": "Ett samband från halvering till halvering",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
       "body": "T½ är tiden för hälften av ett stort antal moderkärnor att sönderfalla. N=N₀(1/2)^(t/T½). Först antal halveringstider t/T½, sedan potens. Aktiviteten halveras på samma tid. Eget exempel 2400·(1/2)^(18/6)=300.",
@@ -4692,7 +4692,7 @@
         "bindningsenergi"
       ],
       "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
-      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "blob": "88850411e7eb880e3e1645db223265fa22ec28cf",
       "location": "Vad menas med massdefekt?",
       "url": "fy1/kapitel-9/karnreaktioner/",
       "body": "Δm=m_före−m_efter. Vid bildning av bunden kärna är massan lägre än summan av fria nukleonmassor. E=Δmc² frigörs; motsvarande energi måste tillföras för separation. Bindningsenergi per nukleon=E_bind/A.",
@@ -4746,7 +4746,7 @@
         "materia"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "300b459df09c58723253d060db2637a6eec77cac",
+      "blob": "3d622185221db7fdcf5895ba0a63e20619f0e9ab",
       "location": "Grupparbete: bokens alla uppgifter",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "Alla 951–961 inklusive 961 a–c, s. 363. Teori s. 357–362.",
@@ -4798,7 +4798,7 @@
         "växelverkan"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "300b459df09c58723253d060db2637a6eec77cac",
+      "blob": "3d622185221db7fdcf5895ba0a63e20619f0e9ab",
       "location": "Neutroner och fyra möjliga förlopp",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "Neutroner har ingen elektrisk laddning. Elastisk spridning överför rörelseenergi; inelastisk kan excitera kärnan; infångning kan bilda annan nuklid; fission kan klyva tung kärna. Moderation är inte samma sak som absorption.",
@@ -4887,7 +4887,7 @@
         "förgrening"
       ],
       "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
-      "blob": "da42539f45ddedc2b47f034b454ed3051cba0dbd",
+      "blob": "ba4241c14f49a6e1837d0df0ffc6e9f014f430c2",
       "location": "Kalium–argon: datera berg",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
       "body": "I slutet mineral utan ursprungligt argon används K-40 och bildat Ar-40. K-40:s halveringstid är 1,277 miljarder år i lektionen; andelen sönderfall till Ar-40 är 0,109. Bestäm totalt sönderfall från bildat Ar-40/0,109; addera kvarvarande K-40 för startantal och använd halveringslagen.",
@@ -4921,7 +4921,7 @@
         "kärnreaktioner"
       ],
       "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
-      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "blob": "88850411e7eb880e3e1645db223265fa22ec28cf",
       "location": "Bokarbete: uppgifter 930–939",
       "url": "fy1/kapitel-9/karnreaktioner/",
       "body": "Alla 930–939 på s. 349. Teori s. 340–348. Kontrollera A, Z och beräkningsenheter.",
@@ -4939,7 +4939,7 @@
         "kärnkraftverk"
       ],
       "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
-      "blob": "a2febe8bffee07738eed9d19a2151d7e5a4b0336",
+      "blob": "973cbb88b3627fbe644af1d13f9a8b797ccd985d",
       "location": "Kontrollerad kedjereaktion i ett kärnkraftverk",
       "url": "fy1/kapitel-9/fusion-och-fission/",
       "body": "Moderator bromsar neutroner i många termiska reaktorer. Styrstavar absorberar neutroner och reglerar kedjan. Reaktionsenergin blir värme, som kan driva ånga och turbin. Radioaktiva restprodukter avger eftervärme även efter att fission stoppats och måste hanteras säkert.",
@@ -4956,7 +4956,7 @@
         "strålslag"
       ],
       "path": "fy1/kapitel-9/straldoser/straldoser.js",
-      "blob": "457961db15b5a557c5b9b5ea5c11c4213aa5f7bb",
+      "blob": "bb4690a44dda50bf26e06f40d9c5652e8cb00368",
       "location": "Ekvivalent dos – vilken sorts strålning?",
       "url": "fy1/kapitel-9/straldoser/",
       "body": "H=D·Q i lektionens notation. Q är dimensionslös strålningsviktfaktor, 1 för gamma och beta, 20 för alfa; för neutroner beror faktorn på energi. Enhet Sv. Skilj Gy från Sv och Bq.",
@@ -4973,7 +4973,7 @@
         "sönderfall"
       ],
       "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
-      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "blob": "88850411e7eb880e3e1645db223265fa22ec28cf",
       "location": "Varför är vissa kärnor instabila?",
       "url": "fy1/kapitel-9/karnreaktioner/",
       "body": "Moderkärna kan sönderfalla till dotterkärna, partiklar och frigjord energi. Nuklidkartan visar proton- och neutronantal. Neutroner kan bidra till bindning utan att öka elektrisk repulsion.",
@@ -23848,7 +23848,7 @@
       },
       {
         "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
-        "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+        "blob": "88850411e7eb880e3e1645db223265fa22ec28cf",
         "locations": [
           {
             "title": "Varför förändras en atomkärna?",
@@ -23968,7 +23968,7 @@
       },
       {
         "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
-        "blob": "da42539f45ddedc2b47f034b454ed3051cba0dbd",
+        "blob": "ba4241c14f49a6e1837d0df0ffc6e9f014f430c2",
         "locations": [
           {
             "title": "Vilken tärning sönderfaller först?",
@@ -24086,7 +24086,7 @@
       },
       {
         "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-        "blob": "300b459df09c58723253d060db2637a6eec77cac",
+        "blob": "3d622185221db7fdcf5895ba0a63e20619f0e9ab",
         "locations": [
           {
             "title": "Varför knastrar GM-röret?",
@@ -24174,7 +24174,7 @@
       },
       {
         "path": "fy1/kapitel-9/straldoser/straldoser.js",
-        "blob": "457961db15b5a557c5b9b5ea5c11c4213aa5f7bb",
+        "blob": "bb4690a44dda50bf26e06f40d9c5652e8cb00368",
         "locations": [
           {
             "title": "Var får vi mest strålning?",
@@ -24262,7 +24262,7 @@
       },
       {
         "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
-        "blob": "a2febe8bffee07738eed9d19a2151d7e5a4b0336",
+        "blob": "973cbb88b3627fbe644af1d13f9a8b797ccd985d",
         "locations": [
           {
             "title": "Klyvning eller sammanslagning?",

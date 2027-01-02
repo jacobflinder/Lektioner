@@ -1,11 +1,12 @@
 const { chromium, webkit } = require('playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),{execFileSync}=require('node:child_process');
+const {expectedSpacing}=require('./fy1-unit-spacing.cjs');
 const root='fy1/kapitel-9/aktivitet-och-halveringstid/', base='d0c110e37ddde50b13d3548d10fd51a910df67b6',script=root+'aktivitet-och-halveringstid.js',url='http://127.0.0.1:8765/'+root;
 const oldSource=execFileSync('git',['show',base+':'+script],{encoding:'utf8'}),oldHtml=execFileSync('git',['show',base+':'+root+'index.html'],{encoding:'utf8'});
 function read(src){const data={textContent:''};vm.runInNewContext(src,{document:{getElementById:()=>data}});return JSON.parse(data.textContent)}
-const before=read(oldSource),after=read(fs.readFileSync(script,'utf8'));
+const before=read(expectedSpacing(oldSource,true)),after=read(fs.readFileSync(script,'utf8'));
 // The explicitly reviewed didactic delta is pinned; all other historical source checks remain.
-const didactic=read(execFileSync('git',['show','2519e0cb51b7f06d60153fffac6651744d82aa5d:'+script],{encoding:'utf8'})), changed=new Set([1,3,4,5,7,11]);
+const didactic=read(expectedSpacing(execFileSync('git',['show','2519e0cb51b7f06d60153fffac6651744d82aa5d:'+script],{encoding:'utf8'}),true)), changed=new Set([1,3,4,5,7,11]);
 assert.equal(after.pages.length,14);
 function strip(s){return s.replace(/<details class="lesson-motivation"[\s\S]*?<\/details>/g,'').replace(/<div data-start-question><div class="question"><p>([\s\S]*?)<\/p><\/div><details data-start-recall>[\s\S]*?<\/details><\/div>/,'<div class="question">$1</div>').replace('<ol data-lesson-goals>','<ol>').replace(/<div class="goal-card" aria-labelledby="goals-and-exercises">[\s\S]*?<\/div>/,'')}
 for(let i=0;i<14;i++){const a=after.pages[i],b=before.pages[i];if(changed.has(i))assert.equal(a.body,didactic.pages[i].body,'Pinned didactic body '+i);else assert.equal(strip(a.body),b.body,'Original body preserved '+i);for(const k of Object.keys(b).filter(k=>k!=='body'&&k!=='teacher'))assert.deepEqual(a[k],b[k],i+' '+k);assert.ok(a.teacher.startsWith(b.teacher))}

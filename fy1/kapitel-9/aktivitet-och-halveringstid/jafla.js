@@ -145,7 +145,7 @@ if(!stage||!nav||slides.map(titleOf).join('\u0000')!==titles.join('\u0000'))retu
 // Exact draft source guard; fail closed if lesson content changes.
 try{const url=new URL(location.href);url.search='';url.hash='';const enc=new TextEncoder();async function blob(path,strip=[]){const response=await fetch(path,{cache:'no-store',credentials:'omit',redirect:'error'});if(!response.ok)throw Error('source unavailable');let source=await response.text();for(const tag of strip){if(source.split(tag).length!==2)throw Error('source differs');source=source.replace(tag,'');}const bytes=enc.encode(source),prefix=enc.encode('blob '+bytes.length+'\0'),joined=new Uint8Array(prefix.length+bytes.length);joined.set(prefix);joined.set(bytes,prefix.length);return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',joined)),b=>b.toString(16).padStart(2,'0')).join('');}
 if(await blob(url,["<link rel=\"stylesheet\" href=\"jafla.css\">","<script src=\"jafla.js\" defer></script>\n"])!=="2764576266b5896175ccc7257024209a1f622299")return;
-for(const [p,sha] of [["aktivitet-och-halveringstid.js","da42539f45ddedc2b47f034b454ed3051cba0dbd"]])if(await blob(new URL(p,url))!==sha)return;
+for(const [p,sha] of [["aktivitet-och-halveringstid.js","ba4241c14f49a6e1837d0df0ffc6e9f014f430c2"]])if(await blob(new URL(p,url))!==sha)return;
 }catch{return;}
 const launcher=document.createElement('button');launcher.type='button';launcher.id='jafla-launch';launcher.setAttribute('data-focus-exclude','');launcher.setAttribute('aria-controls','jafla-drawer');launcher.setAttribute('aria-expanded','false');
 const face=document.createElement('img');face.alt='';face.src=poses[0];const label=document.createElement('span');label.textContent='Jafla';launcher.append(face,label);
