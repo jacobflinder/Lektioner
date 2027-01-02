@@ -70,6 +70,7 @@ console.log('PASS '+variants+' riktade varianter, ämnesspecifika figurer, MathM
 {
  const {createHash}=require('node:crypto'),raw=fs.readFileSync('jafla/vecka4/launcher.js','utf8');
  const pinned=JSON.parse(raw.match(/const versions=(\{[^\n]+\});/)[1]);
+ assert.deepEqual(pinned,require('../../jafla/vecka4/sources.json').versions,'Static manifest and runtime version bindings must agree');
  const {tag,versionedTag}=require('./jafla-v4-compat.cjs');
  let count=0;
  for(const [id,sources] of Object.entries(pinned))for(const source of sources){
@@ -79,3 +80,6 @@ console.log('PASS '+variants+' riktade varianter, ämnesspecifika figurer, MathM
  }
  console.log('PASS '+count+' static week-4 source bindings');
 }
+
+// Verify generated manifests and offline copies in the source job, too.
+for(const script of ['jafla/vecka4/build-live-source-versions.mjs','jafla/pedagogik/sync-jafla15.mjs'])require('node:child_process').execFileSync(process.execPath,[script,'--check'],{stdio:'inherit'});
