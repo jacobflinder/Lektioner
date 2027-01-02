@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright');
 const fs=require('node:fs/promises');
-const {cards}=require('../../jafla/pedagogik/fy1-question-support.js');
+const {cards,makePractice}=require('../../jafla/pedagogik/fy1-question-support.js');
 const base='http://127.0.0.1:8123/';
 const cases=[
  ['kapitel-9/karnreaktioner','Varför ökar atomnumret vid beta minus?','Laddningen vid beta minus'],
@@ -55,16 +55,38 @@ const cases=[
    }
    await ensureFullPanel();
    await page.screenshot({path:'/tmp/fy1-v28/'+route.split('/').pop()+'.png',fullPage:true});
-   await explanation.getByRole('button',{name:'Pröva själv',exact:true}).click();
-   await explanation.getByRole('heading',{name:'Pröva själv',exact:true}).waitFor();
-   if(route.endsWith('/hastighet')){
-    const exercise=explanation.locator('section').last(),prompt=await exercise.locator('p').first().textContent(),value=Number(prompt.match(/(\d+) km\/h/)[1]);
-    const input=exercise.getByRole('textbox').first();await input.fill(String(value*3.6));
-    await exercise.getByRole('button',{name:'Kontrollera mitt svar'}).click();await exercise.getByText(/tidsenhet/).waitFor();
-    await input.fill(String(value/3.6));await exercise.getByRole('button',{name:'Kontrollera mitt svar'}).click();await exercise.getByText(/Rätt!/).waitFor();
+   async function exerciseFlow(title){
+    await explanation.getByRole('button',{name:'Pröva själv',exact:true}).click();
+    await explanation.getByRole('heading',{name:'Pröva själv',exact:true}).waitFor();
+    const exercise=explanation.locator('section').last(),prompt=await exercise.locator('p').first().textContent();
+    const variants=Array.from({length:36},(_,i)=>makePractice(title,i%12,Math.floor(i/12)));
+    const task=variants.find(q=>q?.prompt===prompt);assert(task,'Unexpected practice prompt: '+title+' '+prompt);
+    assert.equal(await exercise.getByRole('button',{name:'Visa nästa steg',exact:true}).count(),0,'No worked answer before an attempt');
+    if(task.options){
+     for(let i=0;i<task.options.length;i++){if(i===task.correct)continue;
+      await exercise.getByRole('button',{name:task.options[i],exact:true}).click();
+      await exercise.getByText('Inte riktigt. '+task.hints[i],{exact:true}).waitFor();
+     }
+     await exercise.getByRole('button',{name:task.options[task.correct],exact:true}).click();
+     await exercise.getByText('Rätt! '+task.why,{exact:true}).waitFor();
+    }else{
+     const answer=exercise.getByRole('textbox').first();
+     await answer.fill(task.errors[0].value);
+     await exercise.getByRole('button',{name:'Kontrollera mitt svar'}).click();
+     await exercise.getByText(/Ett möjligt tankefel:|Flera olika räknesätt/).waitFor();
+     assert(await exercise.getByLabel('Matematisk förhandsvisning').locator('math').count());
+     await exercise.getByRole('button',{name:'Visa nästa steg',exact:true}).click();
+     assert(await exercise.locator('math').count()>1);
+     await answer.fill(task.expected.replace('.',','));
+     await exercise.getByRole('button',{name:'Kontrollera mitt svar'}).click();
+     await exercise.getByText(/Rätt!/).waitFor();
+    }
     await exercise.getByRole('button',{name:'Ny uppgift'}).click();
-    assert.notEqual(await exercise.locator('p').first().textContent(),prompt);
+    const nextPrompt=await exercise.locator('p').first().textContent();
+    assert.notEqual(nextPrompt,prompt,'New exercise must change its question');
+    assert.equal(await exercise.getByText(/Rätt!|Ett möjligt tankefel:/).count(),0);
    }
+   await exerciseFlow(heading);
 
    const slug=route.split('/').pop(),kind=({'karnreaktioner':'nuclear','aktivitet-och-halveringstid':'decay','stralning-moter-materia':'materia','straldoser':'dos','fusion-och-fission':'fusion','medicinska-metoder':'medical','newtons-andra-lag':'newton'})[slug]||slug;
    // Check every authored specific route, not only one question per lesson.
@@ -78,6 +100,7 @@ const cases=[
     assert.equal(await explanation.locator('figure svg').count(),1);
     await ensureFullPanel();
     if(width===390||width===1280)await iframe.screenshot({path:'/tmp/fy1-v28/'+slug+'-fraga-'+card[0]+'-'+(cards[kind].indexOf(card)+1)+'.jpg',type:'jpeg',quality:75});
+    await exerciseFlow(card[3]);
    }
       // A closed panel must also discard student drafts when returning to the projector.
    await page.locator('#repeatmode').click();

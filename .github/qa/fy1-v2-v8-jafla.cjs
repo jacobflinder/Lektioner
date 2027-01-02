@@ -50,7 +50,7 @@ const engine=vm.runInNewContext(fs.readFileSync('jafla/pedagogik/jafla15-runtime
 let variants=0;
 for(const cards of Object.values(support.cards))for(const c of cards)for(let k=0;k<12;k++)for(let level=0;level<3;level++){
  const q=support.makePractice(c[3],k,level);assert(q,c[3]);for(let step=0;step<3;step++)assert(support.figure(c[3],step).includes('<svg'),c[3]);
- if(q.options){assert(q.correct>=0&&q.correct<q.options.length&&q.why,c[3]);}else{assert.equal(engine.assess(q,q.expected).status,'correct',c[3]);for(const e of q.errors)assert.notEqual(engine.assess(q,e.value).status,'correct',c[3]);for(const step of q.steps)assert(step.math.includes('<math'),c[3]);}
+ if(q.options){assert(q.correct>=0&&q.correct<q.options.length&&q.why,c[3]); assert.equal(q.hints.length,q.options.length,c[3]); assert.equal(q.hints[q.correct],'',c[3]); const wrong=q.hints.filter((_,i)=>i!==q.correct); assert(wrong.every(x=>x.length>25)&&new Set(wrong).size===wrong.length,c[3]+' individualized distractors');}else{assert.equal(engine.assess(q,q.expected).status,'correct',c[3]);for(const e of q.errors)assert.notEqual(engine.assess(q,e.value).status,'correct',c[3]);for(const step of q.steps)assert(step.math.includes('<math'),c[3]);}
  variants++;
 }
 const context=vm.createContext({});vm.runInContext(fs.readFileSync('jafla/pedagogik/jafla18-memory.js','utf8'),context);
