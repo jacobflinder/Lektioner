@@ -3416,8 +3416,8 @@
     },
     "jafla/pedagogik/fy1-legacy-bootstrap.js": {
       "kind": "technical-only",
-      "sourceDigest": "91c3c1e3eb717ed871c1b884c35625d47cb8002a620989145933dc6b2df15521",
-      "note": "2027-01-01 Sol: villkorad integrering av befintligt 1.8-stöd, lokala typade minneshändelser och/eller pekarstil. Ingen ny extern tjänst. Funktions- och regressionsprov dokumenteras i Sols protokoll; full visuell slutgranskning kvarstår."
+      "sourceDigest": "03cf7408ef00a3dbc6c0bd22c57c9e2f834d07e568d55cc8e139f7a8b11a01be",
+      "note": "2027-01-01 Sol: villkorad integrering av befintligt 1.8-stöd, lokala typade minneshändelser och/eller pekarstil. Ingen ny extern tjänst. Funktions- och regressionsprov dokumenteras i Sols protokoll; full visuell slutgranskning kvarstår.\n2027-01-02: explicit frågestundsretur endast från vecka 5 och tre befintliga kärnfysiklektioner. Inga ändrade standardlänkar eller ämnesdata."
     },
     "jafla/pedagogik/fy1-legacy-memory.js": {
       "kind": "technical-only",

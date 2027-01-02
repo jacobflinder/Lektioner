@@ -122,6 +122,46 @@ const cases=[
   finally{await page.close()}
  }
  console.log('PASS navigation visits',visited,width);
+ // Test the actual plan-to-lesson round trip, not just a synthetic query URL.
+ const planning=await b.newPage({viewport:{width,height:850}});
+ try{
+  for(const [w,paths] of [[2,cases.slice(0,2)],[3,cases.slice(2,4)],[4,cases.slice(4,6)],[6,[['kapitel-2/si-systemet'],['kapitel-2/densitet'],...cases.slice(6,8)]],[7,cases.slice(8,13)],[8,cases.slice(13,16)]]){
+   for(const [route] of paths){
+    const hash='#v2027-'+w;
+    await planning.goto(base+'fy1/planering/'+hash);
+    const link=planning.locator(hash+' a[href^="../'+route+'/"]').first();
+    await link.click();
+    await planning.locator('.slide.active').waitFor();
+    assert(planning.url().includes('/fy1/'+route+'/'));
+    if(w>=6){
+     const back=planning.getByRole('link',{name:'Till kursplaneringen',exact:true});await back.waitFor();
+     await planning.waitForFunction(h=>document.querySelector('.crumbs a')?.hash===h,hash);
+     await back.click();await planning.waitForURL(u=>u.hash===hash&&u.pathname.endsWith('/planering/'));
+    }else{await planning.goBack();await planning.waitForURL(u=>u.hash===hash);}
+   }
+  }
+  for(const [slug,slide] of [['aktivitet-och-halveringstid',5],['fusion-och-fission',4],['medicinska-metoder',6]]){
+   await planning.goto(base+'fy1/planering/#v2027-5');
+   const group=planning.locator('#v2027-5 .rep9');
+   await group.locator(':scope > summary').click();
+   const track=group.locator(':scope > details').filter({has:planning.locator('a[href*="'+slug+'"]')});
+   await track.locator(':scope > summary').click();
+   const hint=track.locator(':scope > details').first(),check=track.locator(':scope > details').nth(1);
+   const follow=check.locator('details');
+   assert.equal(await hint.evaluate(e=>e.open),false);assert.equal(await check.evaluate(e=>e.open),false);assert.equal(await follow.evaluate(e=>e.open),false);
+   await hint.locator('summary').click();await check.locator(':scope > summary').click();
+   assert.equal(await follow.evaluate(e=>e.open),false);
+   await follow.locator('summary').click();assert.equal(await follow.evaluate(e=>e.open),true);
+   await track.locator('a[href*="'+slug+'"]').click();await planning.locator('#jump').selectOption(String(slide-1));
+   assert(await planning.locator('.slide.active').isVisible());
+   await planning.getByRole('link',{name:'Till frågestunden i kursplaneringen',exact:true}).click();
+   await planning.waitForURL(u=>u.hash==='#v2027-5'&&u.pathname.endsWith('/planering/'));
+   assert.equal(await planning.locator('#v2027-5 .rep9').evaluate(e=>e.open),false);
+  }
+  await planning.locator('#v2027-5 .rep9 > summary').click();await planning.getByRole('link',{name:'Välj en annan del av kapitel 9'}).click();await planning.waitForURL(u=>u.pathname.endsWith('/kapitel-9/'));assert(await planning.getByRole('heading',{name:/Kapitel 9/}).isVisible());
+  console.log('PASS',width,'planering: 18 lektionslänkar och tre frivilliga spår');
+ }catch(e){failures.push('planning: '+e.message);await planning.screenshot({path:'/tmp/fy1-v28/FAIL-planning.png',fullPage:true}).catch(()=>{});}
+ finally{await planning.close()}
  const memoryPage=await b.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
  try{
   async function open(route,question){

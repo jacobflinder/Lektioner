@@ -9,6 +9,11 @@
  if(ch!=='9'&&week==='v2027-'+(Number(ch)+4)&&[...selected[ch],...(ch==='2'?['si-systemet','densitet']:[])].includes(slug)){
   for(const a of document.querySelectorAll('a[href]')){const u=new URL(a.href,location.href);if(u.origin===location.origin&&/\/fy1\/planering\/(?:index\.html)?$/.test(u.pathname)&&a.textContent.trim()==='Till kursplaneringen')a.hash=week}
  }
+ // The three voluntary study paths in week 5 return to the same question session.
+ if(ch==='9'&&week==='v2027-5'&&['aktivitet-och-halveringstid','fusion-och-fission','medicinska-metoder'].includes(slug)){
+  const crumbs=document.querySelector('.crumbs');
+  if(crumbs){const a=document.createElement('a');a.textContent='Till frågestunden i kursplaneringen';a.href=new URL('../../planering/#v2027-5',location.href);crumbs.append(document.createTextNode(' / '),a)}
+ }
  if(!selected[ch].includes(slug))return;
  const root=new URL('../../../jafla/pedagogik/',location.href);
  const load=name=>new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=new URL(name,root);script.onload=resolve;script.onerror=reject;document.head.append(script)});
