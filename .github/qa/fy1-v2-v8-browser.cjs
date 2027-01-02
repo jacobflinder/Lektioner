@@ -157,22 +157,50 @@ const cases=[
  const planErrors=[],planRequests=[];
  planning.on('pageerror',e=>planErrors.push(e.message));
  planning.on('requestfailed',r=>planRequests.push(r.url()+' '+(r.failure()?.errorText||'')));
- // For link navigation, synchronize on the destination document, not on all
- // nested media load events. The direct lesson pass above still awaits full load.
- async function followPlanLink(link,expected){
-  await Promise.all([planning.waitForURL(expected,{waitUntil:'domcontentloaded'}),link.click({noWaitAfter:true})]);
+ planning.on('crash',()=>console.log('Planning browser process crash',width,planning.url()));
+ // Model actual use: wait for a loaded document and its first rendered frames
+ // before proceeding or pressing Back. The earlier synthetic loop could leave
+ // the page while an embedded panel was still initializing.
+ async function rendered(){
+  await planning.waitForLoadState('load');
+  await planning.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
  }
+ async function followPlanLink(link,expected){
+  await link.click();
+  await planning.waitForURL(expected,{waitUntil:'load'});
+  await rendered();
+ }
+ async function openWeek(hash){
+  await planning.goto(base+'fy1/planering/'+hash,{waitUntil:'load'});
+  await planning.waitForFunction(h=>document.querySelector(h)?.open===true,hash);
+  await rendered();
+ }
+ // Independent deep-link probe: prove whether a fresh plan link to 9.6
+ // works before the round-trip chain. Do not mask a failure of either test.
+ const fresh=await planningBrowser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
+ try{
+  await fresh.goto(base+'fy1/planering/#v2027-3',{waitUntil:'load'});
+  await fresh.waitForFunction(()=>document.querySelector('#v2027-3')?.open===true);
+  await fresh.locator('#v2027-3 a[href^="../kapitel-9/stralning-moter-materia/"]').first().click();
+  await fresh.waitForURL(u=>u.pathname.endsWith('/fy1/kapitel-9/stralning-moter-materia/'),{waitUntil:'load'});
+  await fresh.locator('.slide.active').waitFor();
+  console.log('PASS fresh plan link to 9.6',width);
+ }catch(e){failures.push('fresh plan link 9.6: '+e.message);console.log('FAIL fresh plan link to 9.6',width,e.message);}
+ finally{await fresh.close();}
  try{
   for(const [w,paths] of [[2,cases.slice(0,2)],[3,cases.slice(2,4)],[4,cases.slice(4,6)],[6,[['kapitel-2/si-systemet'],['kapitel-2/densitet'],...cases.slice(6,8)]],[7,cases.slice(8,13)],[8,cases.slice(13,16)]]){
    for(const [route] of paths){
     const hash='#v2027-'+w;
-    await planning.goto(base+'fy1/planering/'+hash,{waitUntil:'domcontentloaded'});
-    await planning.waitForFunction(h=>document.querySelector(h)?.open===true,hash);
+    await openWeek(hash);
     const link=planning.locator(hash+' a[href^="../'+route+'/"]').first();
     console.log('Planning route',width,w,route);
     await followPlanLink(link,u=>u.pathname.endsWith('/fy1/'+route+'/'));
     await planning.locator('.slide.active').waitFor();
     assert(planning.url().includes('/fy1/'+route+'/'));
+    // Verify that the existing Jafla launcher is initialized, not just the
+    // first bit of lesson markup. This also covers a pending defer/iframe load.
+    await planning.locator('#jafla-launch:visible,#j15-open:visible,#j15-open-v4:visible,#jf-start-guide:visible').first().waitFor({state:'visible'});
+    console.log('Planning lesson ready',width,w,route);
     if(route==='kapitel-9/stralning-moter-materia'){
      // The actual GM demo must also load, rather than only the outer page.
      await planning.locator('#jump').selectOption('5');
@@ -190,12 +218,12 @@ const cases=[
      const back=planning.getByRole('link',{name:'Till kursplaneringen',exact:true});await back.waitFor();
      await planning.waitForFunction(h=>document.querySelector('.crumbs a')?.hash===h,hash);
      await followPlanLink(back,u=>u.hash===hash&&u.pathname.endsWith('/planering/'));
-    }else{await planning.goBack({waitUntil:'domcontentloaded'});await planning.waitForURL(u=>u.hash===hash&&u.pathname.endsWith('/planering/'),{waitUntil:'domcontentloaded'});}
+    }else{await planning.goBack({waitUntil:'load'});await planning.waitForURL(u=>u.hash===hash&&u.pathname.endsWith('/planering/'),{waitUntil:'load'});await rendered();}
+    console.log('Planning return ready',width,w,route);
    }
   }
   for(const [slug,slide] of [['aktivitet-och-halveringstid',5],['fusion-och-fission',4],['medicinska-metoder',6]]){
-   await planning.goto(base+'fy1/planering/#v2027-5',{waitUntil:'domcontentloaded'});
-   await planning.waitForFunction(()=>document.querySelector('#v2027-5')?.open===true);
+   await openWeek('#v2027-5');
    const group=planning.locator('#v2027-5 .rep9');
    await group.locator(':scope > summary').click();
    const track=group.locator(':scope > details').filter({has:planning.locator('a[href*="'+slug+'"]')});
