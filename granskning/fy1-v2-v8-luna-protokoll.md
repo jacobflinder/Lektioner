@@ -29,6 +29,8 @@ Vecka 5 innehåller tre frivilliga repetitionsspår, utan ny webblektion för An
 
 ## Rättelse och belägg
 
+I Mätnoggrannhet bild 3 och 9 var mindre-än-tecknet i MathML inte XML-kodat. De två tecknen är nu kodade som `&lt;`. Ett nytt källprov kontrollerar att samtliga 1 583 genererade MathML-uttryck är välformade. Källkortens blobbindningar, publiceringsgranskningens källdigest och live-manifestet har uppdaterats.
+
 På 9.4 bild 9 steg 6 har enheten J/eV och mellanresultatet i eV lagts till före MeV. Kontrollräkning ger 3,56·10⁻¹³ J / (1,60218·10⁻¹⁹ J/eV) ≈ 2,22·10⁶ eV = 2,22 MeV. Nio källkort granskades mot den ändrade filen. Källhash, publiceringsgranskning och live-manifest synkroniserades. Ingen ändring av piloternas innehåll.
 
 Lokalt godkända prov omfattar 186 bilder i källjämförelsen, 26 frågekort, 18 lokala frågor, 936 riktade varianter, minnesprov, 205 live-källbindningar samt katalog- och sampubliceringskontroll. Se .github/qa/fy1-v2-v8-source.cjs, .github/qa/fy1-v2-v8-jafla.cjs och jafla/kunskap/PUBLICERING.md. Dessa prov ger delbelägg, inte en fullständig pedagogisk eller visuell attest.

@@ -5099,7 +5099,7 @@
         "237"
       ],
       "path": "fy1/kapitel-2/matnoggrannhet/matnoggrannhet.js",
-      "blob": "c03f9b0917f0ebc44ca4356450ed44eb0adb7c4a",
+      "blob": "c17edb0d0b206b19b97bb501ef58132037163112",
       "location": "Bild 8",
       "url": "fy1/kapitel-2/matnoggrannhet/#bild-8",
       "body": "Läs s. 29–35. Alla uppgifter 224–237 på s. 34–35. Räkna vidare där du är; stryk 224, 225 eller 230 när du löst respektive uppgift under genomgången. Gör klart resten hemma. Inga bokfacit lagras.",
@@ -5119,7 +5119,7 @@
         "mätvärde"
       ],
       "path": "fy1/kapitel-2/matnoggrannhet/matnoggrannhet.js",
-      "blob": "c03f9b0917f0ebc44ca4356450ed44eb0adb7c4a",
+      "blob": "c17edb0d0b206b19b97bb501ef58132037163112",
       "location": "Bild 6",
       "url": "fy1/kapitel-2/matnoggrannhet/#bild-6",
       "body": "Modell: fotbollen är ett klot, omkrets O=2πr och volym V=4πr³/3. O ligger 68,5–69,5 cm och m ligger 420–445 g. Största densitet: r_min=O_min/(2π)=68,5/(2π) cm≈10,9021 cm; V_min=4π(68,5/(2π))³/3 cm³≈5 427,76 cm³; ρ_max=m_max/V_min≈445/5 427,76 g/cm³≈0,0819859 g/cm³. Minsta densitet: r_max=69,5/(2π) cm≈11,0613 cm; V_max=4π(69,5/(2π))³/3 cm³≈5 668,96 cm³; ρ_min=m_min/V_max≈420/5 668,96 g/cm³≈0,0740877 g/cm³. ρ_medel=(ρ_max+ρ_min)/2≈0,0780368 g/cm³. Δρ=ρ_medel−ρ_min≈0,0039491 g/cm³. Slutsvar ρ≈(0,078±0,004) g/cm³. Mittvärde och felmarginal anges till samma decimalposition. Behåll oavrundade uttryck i räknaren.",
@@ -5139,7 +5139,7 @@
         "skalsteg"
       ],
       "path": "fy1/kapitel-2/matnoggrannhet/matnoggrannhet.js",
-      "blob": "c03f9b0917f0ebc44ca4356450ed44eb0adb7c4a",
+      "blob": "c17edb0d0b206b19b97bb501ef58132037163112",
       "location": "Bild 1, Bild 2, Bild 3, Bild 4, Bild 5",
       "url": "fy1/kapitel-2/matnoggrannhet/#bild-1",
       "body": "Instrumentets upplösning begränsar avläsningen. Vid avrundning till närmaste heltal med vanlig avrundningsregel ingår nedre halvtalsgränsen men inte övre. Ett avrundat värde motsvarar därför ett intervall. Vid multiplikation/division av mätvärden används normalt lika många värdesiffror som mätvärdet med minst antal värdesiffror. Räkna med oavrundade värden och avrunda först slutsvaret. Ledande nollor räknas inte, nollor mellan värdesiffror räknas, avslutande nollor efter decimaltecknet anger redovisad precision. Grundpotensform gör antalet värdesiffror tydligt när avslutande nollor i heltal är tvetydiga. Inga svar på de numrerade bokuppgifterna importeras.",
@@ -5157,7 +5157,7 @@
         "intervall"
       ],
       "path": "fy1/kapitel-2/matnoggrannhet/matnoggrannhet.js",
-      "blob": "c03f9b0917f0ebc44ca4356450ed44eb0adb7c4a",
+      "blob": "c17edb0d0b206b19b97bb501ef58132037163112",
       "location": "Bild 6, Bild 7",
       "url": "fy1/kapitel-2/matnoggrannhet/#bild-6",
       "body": "När nedre och övre gränsen är kända beräknas mittvärdet som deras summa delad med två. Felmarginalen är avståndet från mittvärdet till någon av gränserna. Redovisa mittvärde ± felmarginal i samma enhet och samma decimalposition. Kontrollera båda gränserna genom att subtrahera respektive addera felmarginalen.",

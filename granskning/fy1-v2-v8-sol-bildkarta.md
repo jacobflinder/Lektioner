@@ -1,6 +1,6 @@
 # Sol: bildvis källjämförelse, Fy1 v2–8
 
-Bas: Astras arbetsorder (ef98b87), tidigare granskad webblektion enligt Jacobs beslut. Ny originalfilm/PDF har inte öppnats. Denna testning jämför hela genererade lektionsdatat, inte bara bildrubriker. Huvudbildernas mål, stoff, ordning, texter, figurer, lösningssteg, aktiviteter och bokarbete är bevarade om inte annat anges. Separata Jafla-paneler är ändrade enligt Sols protokoll; detta är en statisk källjämförelse, inte en visuell attest.
+Bas: Astras arbetsorder (ef98b87). Lunas uttryckliga rättelse av energienheter på 9.4 bild 9 kontrolleras mot en separat exakt fixtur, tidigare granskad webblektion enligt Jacobs beslut. Ny originalfilm/PDF har inte öppnats. Denna testning jämför hela genererade lektionsdatat, inte bara bildrubriker. Huvudbildernas mål, stoff, ordning, texter, figurer, lösningssteg, aktiviteter och bokarbete är bevarade om inte annat anges. Separata Jafla-paneler är ändrade enligt Sols protokoll; detta är en statisk källjämförelse, inte en visuell attest.
 
 ## 9.4 Kärnreaktioner
 
@@ -16,7 +16,7 @@ Källa: Nya läroboken 9.4 s. 340–349; 230905 Kärnreaktioner, massdefekt PDF,
 | 6 | Fler sätt att förändra en kärna | Bevarad exakt |
 | 7 | Lös reaktionsformler med två kontroller | Bevarad exakt |
 | 8 | Vad menas med massdefekt? | Endast enhetstypografi |
-| 9 | Räkna hela vägen: deuterium | Endast enhetstypografi |
+| 9 | Räkna hela vägen: deuterium | Luna: fullständig joule–eV–MeV-omvandling |
 | 10 | När tabellen anger atommassa | Endast enhetstypografi |
 | 11 | Bindningsenergi, fission och fusion | Bevarad exakt |
 | 12 | Från uran-238 till bly-206 | Bevarad exakt |
@@ -157,13 +157,13 @@ Källa: ; [webb](../fy1/kapitel-2/matnoggrannhet/index.html).
 |---|---|---|
 | 1 | Hur noga kan vi veta? | Bevarad exakt |
 | 2 | Räkna färdigt före avrundning | Bevarad exakt |
-| 3 | Vilka massor avrundas till 16 kilogram? | Bevarad exakt |
+| 3 | Vilka massor avrundas till 16 kilogram? | Korrigerad MathML-kodning av mindre än |
 | 4 | När räknas en nolla? | Bevarad exakt |
 | 5 | Värdesiffror på egen hand | Bevarad exakt |
 | 6 | Fotbollens densitetsintervall | Endast enhetstypografi |
 | 7 | Från två gränser till ett mätvärde | Bevarad exakt |
 | 8 | Arbeta i boken | Bevarad exakt |
-| 9 | Stäm av lektionsmålen | Endast enhetstypografi |
+| 9 | Stäm av lektionsmålen | Korrigerad MathML-kodning av mindre än |
 
 ## Konsten att lösa uppgifter – storheter och enheter
 
@@ -314,4 +314,4 @@ Källa: ; [webb](../fy1/kapitel-4/newtons-tredje-lag/index.html).
 | 8 | Arbeta i boken | Bevarad exakt |
 | 9 | Stäm av lektionsmålen | Bevarad exakt |
 
-**Resultat:** 186 huvudbilder. 54 har endast ändrad enhetstypografi; 5 har förtydligad gemensam demonstration (ev. även enhetstypografi); 1 har endast ändrad laddningstidpunkt; 126 är identiska i hela lektionsdatat.
+**Resultat:** 186 huvudbilder. 2 har korrigerad MathML-kodning; 52 har endast ändrad enhetstypografi; 5 har förtydligad gemensam demonstration eller dokumenterad Luna-rättelse; 1 har endast ändrad laddningstidpunkt; 1 har dokumenterad Luna-rättelse; 125 är identiska i hela lektionsdatat.

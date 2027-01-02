@@ -74,7 +74,7 @@
       text: 'Avgöra vilka mätvärden som kan ge ett visst avrundat värde.',
       exercises: '224 tränar ett avrundningsintervall. 230–231 tränar intervall och mätosäkerhet.',
       check: 'En massa anges som <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>9</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math> avrundat till närmaste kilogram. Skriv intervallet för massan.',
-      answer: `<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>8,5</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math> avrundas till <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>9</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math>. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>9,5</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math> avrundas till <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>10</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math>.</p>${math(q('8,5', kg) + o('≤') + mass + o('<') + q('9,5', kg))}`
+      answer: `<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>8,5</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math> avrundas till <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>9</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math>. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>9,5</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math> avrundas till <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>10</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math>.</p>${math(q('8,5', kg) + o('≤') + mass + o('&lt;') + q('9,5', kg))}`
     },
     {
       text: 'Bestämma antalet värdesiffror och avrunda först i slutsvaret.',
@@ -107,7 +107,7 @@
       side: intervalModel,
       steps: [
         `<p>Massan <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>15,5</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math> avrundas upp till <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>16</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math>. Vid <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>16,5</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math> får vi i stället <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>17</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math>. Därför ingår den nedre gränsen i intervallet.</p>
-         ${math(q('15,5', kg) + o('≤') + mass + o('<') + q('16,5', kg))}
+         ${math(q('15,5', kg) + o('≤') + mass + o('&lt;') + q('16,5', kg))}
          <p>Den fyllda punkten ingår. Den öppna punkten visar den övre gränsen.</p>`
       ]
     },
