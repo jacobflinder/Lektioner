@@ -55,7 +55,7 @@ Källa: Nya boken 9.6 s.357–363; 230912 Aktivitet forts (PDF/film/transkript);
 | 3 | Laddade partiklar joniserar | Bevarad exakt |
 | 4 | Tre sätt som gammafotoner växelverkar | Bevarad exakt |
 | 5 | Neutroner och fyra möjliga förlopp | Bevarad exakt |
-| 6 | GM-rör: verkligt försök + digital modell | Bevarad exakt |
+| 6 | GM-rör: verkligt försök + digital modell | Endast modellens laddningstidpunkt |
 | 7 | Varför registrerar GM-röret en puls? | Endast enhetstypografi |
 | 8 | Hur dämpas gamma i en skärm? | Förtydligad gemensam demonstration (ev. även enhetstypografi) |
 | 9 | Grupparbete: bokens alla uppgifter | Bevarad exakt |
@@ -314,4 +314,4 @@ Källa: ; [webb](../fy1/kapitel-4/newtons-tredje-lag/index.html).
 | 8 | Arbeta i boken | Bevarad exakt |
 | 9 | Stäm av lektionsmålen | Bevarad exakt |
 
-**Resultat:** 186 huvudbilder. 54 har endast ändrad enhetstypografi; 5 har förtydligad gemensam demonstration (ev. även enhetstypografi); 127 är identiska i hela lektionsdatat.
+**Resultat:** 186 huvudbilder. 54 har endast ändrad enhetstypografi; 5 har förtydligad gemensam demonstration (ev. även enhetstypografi); 1 har endast ändrad laddningstidpunkt; 126 är identiska i hela lektionsdatat.

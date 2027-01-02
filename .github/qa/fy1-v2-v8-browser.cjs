@@ -136,6 +136,10 @@ const cases=[
      await page.locator('#jump').selectOption(String(i));const active=page.locator('.slide.active');
      assert.equal(await active.count(),1);assert(await active.isVisible());assert((await active.innerText()).trim().length>20);
      const invalid=await active.locator('math').evaluateAll(nodes=>nodes.filter(m=>!m.textContent.trim()).length);assert.equal(invalid,0);
+     if(route==='kapitel-9/stralning-moter-materia'&&i===5){
+      await active.locator('.sim-frame').scrollIntoViewIfNeeded();
+      await page.frameLocator('.slide.active .sim-frame').locator('#run').waitFor({state:'visible'});
+     }
      if(width===390||width===1280)await active.screenshot({path:'/tmp/fy1-v28/'+route.split('/').pop()+'-'+mode+'-'+i+'.jpg',type:'jpeg',quality:75});
      visited++;
     }
@@ -146,7 +150,9 @@ const cases=[
  }
  console.log('PASS navigation visits',visited,width);
  // Test the actual plan-to-lesson round trip, not just a synthetic query URL.
- const planning=await b.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
+ // Test sequential navigation in a fresh browser process, independently of the 372 slide visits.
+ const planningBrowser=await engine.launch();
+ const planning=await planningBrowser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
  const planErrors=[],planRequests=[];
  planning.on('pageerror',e=>planErrors.push(e.message));
  planning.on('requestfailed',r=>planRequests.push(r.url()+' '+(r.failure()?.errorText||'')));
@@ -168,7 +174,15 @@ const cases=[
     assert(planning.url().includes('/fy1/'+route+'/'));
     if(route==='kapitel-9/stralning-moter-materia'){
      // The actual GM demo must also load, rather than only the outer page.
-     await planning.frameLocator('.sim-frame').locator('#run').waitFor({state:'attached'});
+     await planning.locator('#jump').selectOption('5');
+     await planning.locator('.slide.active .sim-frame').scrollIntoViewIfNeeded();
+     const gm=planning.frameLocator('.slide.active .sim-frame');
+     await gm.locator('#run').waitFor({state:'visible'});
+     assert(await gm.locator('#run').isDisabled());
+     await gm.locator('[data-pred="less"]').click();
+     assert(await gm.locator('#run').isEnabled());
+     await planning.locator('#reset').click();
+     assert(await gm.locator('#run').isDisabled());
     }
     if(w>=6){
      const back=planning.getByRole('link',{name:'Till kursplaneringen',exact:true});await back.waitFor();
@@ -199,7 +213,7 @@ const cases=[
   assert.deepEqual(planErrors,[]);
   console.log('PASS',width,'planering: 18 lektionslänkar och tre frivilliga spår');
  }catch(e){failures.push('planning: '+e.message);console.log('Planning failure URL',planning.url(),'errors',planErrors,'failed requests',planRequests);await planning.screenshot({path:'/tmp/fy1-v28/FAIL-planning.png',fullPage:true}).catch(()=>{});}
- finally{await planning.close()}
+ finally{await planningBrowser.close()}
  const memoryPage=await b.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
  try{
   async function open(route,question){
