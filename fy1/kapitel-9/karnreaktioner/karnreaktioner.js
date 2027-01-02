@@ -162,7 +162,9 @@
         eq(mi('E'), op('≈'), mn('3,965'), op('·'), power(mn('10'), '−30'), op('·'), power(op('(') + mn('2,998') + op('·') + power(mn('10'), '8') + op(')'), 2), tx(' J')) +
         eq(mi('E'), op('≈'), mn('3,56'), op('·'), power(mn('10'), '−13'), tx(' J')),
         '<b>6. Gör om joule till MeV:</b>' +
-        eq(mi('E'), op('≈'), f(mn('3,56') + op('·') + power(mn('10'), '−13'), mn('1,60218') + op('·') + power(mn('10'), '−19')), tx(' eV')) +
+        '<p>Dividera med energin per elektronvolt. Då blir enheten eV.</p>' +
+        eq(mn('1'), tx(' eV'), op('='), mn('1,60218'), op('·'), power(mn('10'), '−19'), tx(' J')) +
+        eq(mi('E'), op('≈'), f(mn('3,56') + op('·') + power(mn('10'), '−13') + tx(' J'), mn('1,60218') + op('·') + power(mn('10'), '−19') + tx(' J/eV')), op('≈'), mn('2,22') + op('·') + power(mn('10'), '6') + tx(' eV')) +
         eq(mi('E'), op('≈'), mn('2,22'), tx(' MeV')) +
         '<p><b>Svar:</b> Deuteriumkärnans bindningsenergi är ungefär <b>2,22 MeV</b>. För att dela kärnan i proton + neutron måste samma energi tillföras.</p>' +
         '<p class="small-context">Efter att vi har räknat med SI-enheter kan man även använda 1 u · c² ≈ 931,49 MeV som en kortare omvandling. Huvudmetoden här är den fullständiga uträkningen ovan.</p>' +
