@@ -20,8 +20,8 @@ jobs:
           node-version: '22'
       - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps chromium webkit
       - run: |
-          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/server.log 2>&1 &
-          curl --fail --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:8123/
+          git worktree add --detach /tmp/fy1-baseline "$BASE_SHA"
           node .github/qa/fy1-webkit-navigation-diagnostic.cjs
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || 'ecfbe041556ff895cda36783b0eadffa25e3f148' }}
+          BASELINE_DIR: /tmp/fy1-baseline
