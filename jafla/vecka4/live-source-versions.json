@@ -4220,7 +4220,7 @@
     },
     {
       "path": "fy1/kapitel-2/matnoggrannhet/matnoggrannhet.js",
-      "sha256": "e7af6b557cf113e03af7a0ae14d417e5a0f07dbe26aba8ccb0541f1aa5353167"
+      "sha256": "97fe25bc9e452335b0b08ffc346f7030f50d0f35b368312cef7b146122137683"
     },
     {
       "path": "gemensamt/fokuslage.js",
@@ -4250,7 +4250,7 @@
     },
     {
       "path": "fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js",
-      "sha256": "853625a98abf15ddf0ab4205c9c865d6cbc17fea4b9de127b510f65a2a94785f"
+      "sha256": "b5ef5cf0d48752c11ef6f81f2e5066d19cc580cdf50d9babc9c0fbc8a705e2ea"
     },
     {
       "path": "gemensamt/fokuslage.js",
@@ -4276,7 +4276,7 @@
     },
     {
       "path": "fy1/kapitel-3/hastighet/hastighet.js",
-      "sha256": "a3107b6cc5b4ed23d0eb3f956d053cafafaed671625fcb8e34ee636aa96fd811"
+      "sha256": "0c0cd7f910c6f6d968b7d92e3fd10ab99704807972f3cf549b49d1516e75defb"
     },
     {
       "path": "fy1/kapitel-3/hastighet/index.html",
@@ -4318,7 +4318,7 @@
     },
     {
       "path": "fy1/kapitel-3/s-t-graf/s-t-graf.js",
-      "sha256": "86898b615bb33a56ff4a9d3f66843a4a8a509d40a329c9dbf1b2cc17defb38ff"
+      "sha256": "540351c66a7b1cd662c984ea203bfad774ab8e57a9a78b31c3a66b21102e9d37"
     },
     {
       "path": "gemensamt/fokuslage.js",
@@ -4344,7 +4344,7 @@
     },
     {
       "path": "fy1/kapitel-3/acceleration/acceleration.js",
-      "sha256": "b89c48a713fded2821e4f8893adca4d269da8ab1ec965a8bc49f9623fc0e0679"
+      "sha256": "97a8067fb2f4049a02e917793f2fe8d7dad5619f8af204cf7e452678749c5282"
     },
     {
       "path": "fy1/kapitel-3/acceleration/index.html",
@@ -4386,7 +4386,7 @@
     },
     {
       "path": "fy1/kapitel-3/v-t-och-a-t-grafer/v-t-och-a-t-grafer.js",
-      "sha256": "600288dbadbc32c535b7dcb54555799ad80bfaa6d92172ba3eb16ad26c99ad57"
+      "sha256": "2084a3beb3f6b2609af7b0efd7c339df4ccdd9a4730de3d68d534d8fafe71860"
     },
     {
       "path": "gemensamt/fokuslage.js",
@@ -4450,7 +4450,7 @@
     },
     {
       "path": "fy1/kapitel-3/konstant-acceleration/konstant-acceleration.js",
-      "sha256": "548f04695a1ed27a341195ce051b86bf8a48c345beaf495a170ee2716568411b"
+      "sha256": "dc97f2fb72a99a7b81bf37a52ec7670bcd759209994c31ea1371497e283d2f6e"
     },
     {
       "path": "fy1/kapitel-3/rorelse.js",

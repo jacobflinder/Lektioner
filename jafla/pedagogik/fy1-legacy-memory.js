@@ -31,8 +31,25 @@ const bridges={
 };
 const panel=()=>Array.from(document.querySelectorAll('#jafla-drawer,#j15-dialog,#j15-dialog-v4')).find(el=>!el.hidden&&el.getClientRects().length);
 function frameFor(host){const f=host?.querySelector('iframe');if(!f)return null;const u=new URL(f.src,location.href);
- return u.origin===location.origin&&(/\/jafla\/vecka[34]\/panel\.html$/.test(u.pathname)||/\/fy1\/kapitel-[49]\/[^/]+\/(?:jafla-panel|jafla-v2-veckostart-utkast)\.html$/.test(u.pathname))?f:null}
+ return u.origin===location.origin&&((/\/jafla\/vecka[34]\/panel\.html$/.test(u.pathname)&&u.searchParams.get('lesson')===routeBySlug[slug])||(/\/fy1\/kapitel-[49]\/[^/]+\/(?:jafla-panel|jafla-v2-veckostart-utkast)\.html$/.test(u.pathname)&&u.pathname.includes('/'+slug+'/')))?f:null}
 let mounted=null,refreshP=()=>{},refreshC=()=>{},box=null,recap=null,previousMode=individual(),previousIndex=-1,epoch=0;
+const pendingModes=new Map();
+const allFrames=()=>Array.from(document.querySelectorAll('#jafla-drawer,#j15-dialog,#j15-dialog-v4')).map(frameFor).filter(Boolean);
+const originFor=f=>f.hasAttribute('sandbox')&&!f.sandbox.contains('allow-same-origin')?'null':location.origin;
+function resetPanel(f,now){
+ const old=pendingModes.get(f);if(old){clearTimeout(old.timer);f.removeEventListener('load',old.send)}
+ const token=epoch,visibility=old?.visibility??f.style.visibility,inert=old?.inert??f.inert;
+ f.style.visibility='hidden';f.inert=true;f.dataset.j18ModePending=String(token);
+ const send=()=>f.contentWindow?.postMessage({type:'j18-fy-mode',individual:now,token},originFor(f)==='null'?'*':location.origin);
+ // A panel that was still loading when the mode changed receives the reset after load.
+ const timer=setTimeout(()=>{if(pendingModes.get(f)?.token===token){f.src=f.src}},2500);
+ pendingModes.set(f,{token,visibility,inert,send,timer});f.addEventListener('load',send);send()
+}
+function finishReset(f,token){
+ const pending=pendingModes.get(f);if(!pending||pending.token!==token)return;
+ clearTimeout(pending.timer);f.removeEventListener('load',pending.send);
+ f.style.visibility=pending.visibility;f.inert=pending.inert;delete f.dataset.j18ModePending;pendingModes.delete(f)
+}
 function clearRecall(){box?.querySelectorAll('[data-j18-recall]').forEach(x=>x.remove());recap?.remove();recap=null}
 function ensure(){
  const host=panel();if(!host||!frameFor(host))return false;
@@ -64,19 +81,27 @@ function recall(i,outcome){
 }
 function syncMode(){
  const now=individual(),i=index();
- if(now!==previousMode){previousMode=now;epoch++;pupil.reset();clearRecall();if(frameFor(panel())){const f=frameFor(panel());f.contentWindow.postMessage({type:'j18-fy-mode',individual:now},f.hasAttribute('sandbox')?'*':location.origin)}}
+ if(now!==previousMode){previousMode=now;epoch++;pupil.reset();clearRecall();for(const f of allFrames())resetPanel(f,now)}
  if(i!==previousIndex){previousIndex=i;epoch++;clearRecall()}
  if(ensure()){refreshP();refreshC();if(courseMode())courseRecap()}
 }
 window.addEventListener('message',e=>{
- const host=panel(),f=frameFor(host),d=e.data;
- if(!f||e.source!==f.contentWindow||e.origin!==(f.hasAttribute('sandbox')&&!f.sandbox.contains('allow-same-origin')?'null':location.origin)||!d||!valid(d.index)||!ensure())return;
+ const d=e.data;
+ // Acknowledge the exact frame and reset token even if the drawer is closed.
+ if(d?.type==='j18-fy-mode-ready'){
+  const f=allFrames().find(f=>e.source===f.contentWindow&&e.origin===originFor(f));
+  if(f&&Number.isSafeInteger(d.token))finishReset(f,d.token);return
+ }
+ const host=panel(),f=frameFor(host);
+ if(!f||e.source!==f.contentWindow||e.origin!==originFor(f)||pendingModes.has(f)||!d||!valid(d.index)||!ensure())return;
  if(d.type==='j18-fy-shown'&&Number.isInteger(d.step)&&d.step>=0&&d.step<=7){
   if(individual()){pupil.record(code(d.index),d.step);refreshP()}else{course.record(code(d.index),0);refreshC();courseRecap()}
  }else if(d.type==='j18-fy-attempt'&&individual()&&Number.isSafeInteger(d.task)&&d.task>=0&&d.task<1000000&&['correct','known','assisted','first'].every(k=>typeof d[k]==='boolean')){
   const result=pupil.attempt(code(d.index),epoch+':'+d.task,{correct:d.correct,known:d.known,assisted:d.assisted,first:d.first});recall(d.index,result);
  }
 });
+// The mode buttons are handled before a new paint or interaction with the frame.
+new MutationObserver(()=>{if(individual()!==previousMode)syncMode()}).observe(document.body,{attributes:true,attributeFilter:['class']});
 let scheduled=false;
 new MutationObserver(records=>{if(!records.some(r=>r.type==='attributes'&&(r.target===document.body||r.target.matches('.slide,#jafla-drawer,#j15-dialog,#j15-dialog-v4'))||r.type==='childList'&&Array.from(r.addedNodes).some(n=>n.nodeType===1&&(n.matches('iframe,#jafla-drawer,#j15-dialog,#j15-dialog-v4')||n.querySelector('iframe')))))return;if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;syncMode()})}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
 addEventListener('storage',e=>{if(e.key===null||e.key===course.key||e.key===pupil.key){clearRecall();if(courseMode())courseRecap()}});

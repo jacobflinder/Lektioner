@@ -64,7 +64,7 @@ function mountPractice(kind,model){
 function sourceFigure(){const fig=document.createElement('div');fig.id='source-figure';fig.hidden=true;$('message').insertBefore(fig,$('message').querySelector('h2')?.nextSibling||null);send('j15-request-figure',{index:current.index,generation:viewGeneration})}
 function show(kind){
  if(!current||current.protected&&!['summary','prior'].includes(kind))return;
- if(!current.protected&&['summary','prior','explain','example'].includes(kind)&&Fy1QuestionSupport.cards[Fy1QuestionSupport.key(lessonId)])Fy1QuestionSupport.notify('j18-fy-shown',current.index,{step:0});
+ if(!current.protected&&['summary','prior','explain','example'].includes(kind)&&globalThis.Fy1QuestionSupport?.cards[Fy1QuestionSupport.key(lessonId)])Fy1QuestionSupport.notify('j18-fy-shown',current.index,{step:0});
  mode=kind;clear();setFace(['practice','test','challenge'].includes(kind)?2:1);const m={...J15Models[current.model],...(current.practiceTopic!==undefined?{topic:current.practiceTopic}:{})},out=$('message');
  const labels={difficult:'Vi tar det steg för steg',explain:'Förklaring till bilden',summary:'Det viktigaste här',prior:'Det här behöver du kunna',example:'Ett enklare exempel',practice:'Din egen uppgift',test:'Pröva utan hjälp',challenge:'Gå ett steg längre'};
  out.append(text('h2',labels[kind]));
@@ -73,7 +73,7 @@ function show(kind){
  if(kind==='difficult'){
   const steps=[m.prior,m.explain,current.focus];let index=0;
   const list=document.createElement('div');list.className='stages';const button=text('button','Nästa förklaring');button.type='button';
-  const next=()=>{list.append(text('p',steps[index++]));if(Fy1QuestionSupport.cards[Fy1QuestionSupport.key(lessonId)]){Fy1QuestionSupport.point(list.lastElementChild);Fy1QuestionSupport.notify('j18-fy-shown',current.index,{step:Math.min(7,index-1)})}button.disabled=index===steps.length;button.textContent=button.disabled?'Alla delar visas':'Nästa förklaring'};
+  const next=()=>{list.append(text('p',steps[index++]));if(globalThis.Fy1QuestionSupport?.cards[Fy1QuestionSupport.key(lessonId)]){Fy1QuestionSupport.point(list.lastElementChild);Fy1QuestionSupport.notify('j18-fy-shown',current.index,{step:Math.min(7,index-1)})}button.disabled=index===steps.length;button.textContent=button.disabled?'Alla delar visas':'Nästa förklaring'};
   out.append(list,button);button.onclick=()=>{celebrate();next()};next();sourceFigure();return;
  }
  if(kind==='explain'){
@@ -96,9 +96,9 @@ window.addEventListener('message',event=>{
  if(event.origin!==origin)return;
  if(event.source===parent&&event.data?.type==='j15-source-figure'&&event.data.index===current?.index&&event.data.generation===viewGeneration&&!current.protected){const fig=$('source-figure');if(fig)JaflaLessonBridge.render(fig,event.data.figures||(event.data.svg?[{svg:event.data.svg}]:[]))}
  if(event.source===parent&&event.data?.type==='j15-context'&&event.data.lesson===lessonId&&Number.isInteger(event.data.index)){const changed=current?.index!==event.data.index||event.data.reset===true;setContext(event.data.index,event.data.reset===true,event.data.title,event.data.count);if(current){if(changed)setFace(0);localGuide.context(current.index)}else localGuide.failed()}
- if(event.source===parent&&event.data?.type==='j18-fy-mode'&&Fy1QuestionSupport.cards[Fy1QuestionSupport.key(lessonId)]){practiceViews.clear();$('practice-host').replaceChildren();mode=null;clear();localGuide.reset()}
+ if(event.source===parent&&event.data?.type==='j18-fy-mode'&&Number.isSafeInteger(event.data.token)&&globalThis.Fy1QuestionSupport?.cards[Fy1QuestionSupport.key(lessonId)]){practiceViews.clear();$('practice-host').replaceChildren();mode=null;clear();localGuide.reset();parent.postMessage({type:'j18-fy-mode-ready',token:event.data.token},origin)}
  if(event.source===parent&&event.data?.type==='j15-guide-nav-failed')localGuide.failed();
- if(frame&&event.source===frame.contentWindow&&current&&!current.protected&&Fy1QuestionSupport.cards[Fy1QuestionSupport.key(lessonId)]){
+ if(frame&&event.source===frame.contentWindow&&current&&!current.protected&&globalThis.Fy1QuestionSupport?.cards[Fy1QuestionSupport.key(lessonId)]){
   const d=event.data;
   if(d?.type==='j18-fy-practice-attempt'&&Number.isSafeInteger(d.task)&&d.task>=0&&['correct','known','assisted','first'].every(k=>typeof d[k]==='boolean')){
    if(!fyLastTask||fyLastTask.frame!==frame||fyLastTask.task!==d.task){fyLastTask={frame,task:d.task};fyTaskSerial++}

@@ -56,7 +56,7 @@ Källa: Nya boken 9.6 s.357–363; 230912 Aktivitet forts (PDF/film/transkript);
 | 4 | Tre sätt som gammafotoner växelverkar | Bevarad exakt |
 | 5 | Neutroner och fyra möjliga förlopp | Bevarad exakt |
 | 6 | GM-rör: verkligt försök + digital modell | Bevarad exakt |
-| 7 | Varför registrerar GM-röret en puls? | Bevarad exakt |
+| 7 | Varför registrerar GM-röret en puls? | Endast enhetstypografi |
 | 8 | Hur dämpas gamma i en skärm? | Bevarad exakt |
 | 9 | Grupparbete: bokens alla uppgifter | Bevarad exakt |
 | 10 | Avslut: vilka mål har du arbetat med? | Bevarad exakt |
@@ -160,10 +160,10 @@ Källa: ; [webb](../fy1/kapitel-2/matnoggrannhet/index.html).
 | 3 | Vilka massor avrundas till 16 kilogram? | Bevarad exakt |
 | 4 | När räknas en nolla? | Bevarad exakt |
 | 5 | Värdesiffror på egen hand | Bevarad exakt |
-| 6 | Fotbollens densitetsintervall | Bevarad exakt |
+| 6 | Fotbollens densitetsintervall | Endast enhetstypografi |
 | 7 | Från två gränser till ett mätvärde | Bevarad exakt |
 | 8 | Arbeta i boken | Bevarad exakt |
-| 9 | Stäm av lektionsmålen | Bevarad exakt |
+| 9 | Stäm av lektionsmålen | Endast enhetstypografi |
 
 ## Konsten att lösa uppgifter – storheter och enheter
 
@@ -186,10 +186,10 @@ Källa: ; [webb](../fy1/kapitel-3/hastighet/index.html).
 
 | Bild | Innehåll | Bas → ny revision |
 |---|---|---|
-| 1 | Hur snabbt och åt vilket håll? | Bevarad exakt |
+| 1 | Hur snabbt och åt vilket håll? | Endast enhetstypografi |
 | 2 | Sträcka och förflyttning | Bevarad exakt |
 | 3 | Lägg ihop vektorer | Bevarad exakt |
-| 4 | Fart på tåget | Bevarad exakt |
+| 4 | Fart på tåget | Endast enhetstypografi |
 | 5 | Hastighet och tillryggalagd sträcka | Bevarad exakt |
 | 6 | Mät ljudets hastighet | Bevarad exakt |
 | 7 | Hur lång tid tar fotbollsskottet? | Endast enhetstypografi |
@@ -209,7 +209,7 @@ Källa: ; [webb](../fy1/kapitel-3/s-t-graf/index.html).
 | 3 | Läs lutningen | Endast enhetstypografi |
 | 4 | Medelhastighet eller ögonblickshastighet? | Bevarad exakt |
 | 5 | Dra en tangent vid 5,0 sekunder | Endast enhetstypografi |
-| 6 | Din tur att välja graf | Bevarad exakt |
+| 6 | Din tur att välja graf | Endast enhetstypografi |
 | 7 | Nästa fråga handlar om förändrad hastighet | Bevarad exakt |
 | 8 | Pröva resonemanget i Socrative | Bevarad exakt |
 | 9 | Arbeta i boken | Bevarad exakt |
@@ -228,7 +228,7 @@ Källa: ; [webb](../fy1/kapitel-3/acceleration/index.html).
 | 5 | Tecknet vid bromsning | Endast enhetstypografi |
 | 6 | Fallet sekund för sekund | Endast enhetstypografi |
 | 7 | Pröva resonemanget i Socrative | Bevarad exakt |
-| 8 | Arbeta i boken | Bevarad exakt |
+| 8 | Arbeta i boken | Endast enhetstypografi |
 | 9 | Stäm av lektionsmålen | Endast enhetstypografi |
 
 ## v–t-graf och a–t-graf
@@ -253,8 +253,8 @@ Källa: ; [webb](../fy1/kapitel-3/konstant-acceleration/index.html).
 
 | Bild | Innehåll | Bas → ny revision |
 |---|---|---|
-| 1 | När hastigheten ändras jämnt | Bevarad exakt |
-| 2 | Från lutning till hastighet | Bevarad exakt |
+| 1 | När hastigheten ändras jämnt | Endast enhetstypografi |
+| 2 | Från lutning till hastighet | Endast enhetstypografi |
 | 3 | Från area till sträcka | Endast enhetstypografi |
 | 4 | Fritt fall med uppåt som plus | Endast enhetstypografi |
 | 5 | När tiden saknas | Endast enhetstypografi |
@@ -314,4 +314,4 @@ Källa: ; [webb](../fy1/kapitel-4/newtons-tredje-lag/index.html).
 | 8 | Arbeta i boken | Bevarad exakt |
 | 9 | Stäm av lektionsmålen | Bevarad exakt |
 
-**Resultat:** 186 huvudbilder. 33 har endast ändrad enhetstypografi; 153 är identiska i hela lektionsdatat.
+**Resultat:** 186 huvudbilder. 42 har endast ändrad enhetstypografi; 144 är identiska i hela lektionsdatat.

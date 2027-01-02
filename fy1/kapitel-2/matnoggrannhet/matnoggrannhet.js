@@ -85,7 +85,7 @@
     {
       text: 'Beräkna största och minsta möjliga densitet och uttrycka ett intervall som ett mittvärde med felmarginal.',
       exercises: '230 tränar mittvärde med felmarginal och 232–237 tränar densitet med mätdata. Fotbollsexemplet kombinerar delarna.',
-      check: 'Vilka värden på massa och volym ger störst densitet? Skriv intervallet <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,058</mn><mo>–</mo><mn>0,066</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">g</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math> som mittvärde med felmarginal.',
+      check: 'Vilka värden på massa och volym ger störst densitet? Skriv intervallet <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,058</mn><mo>–</mo><mn>0,066</mn><mspace width=".24em"/><mi mathvariant="normal">g</mi><mo>/</mo><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></math> som mittvärde med felmarginal.',
       answer: `<p>Största massan delad med minsta volymen ger störst densitet.</p>${eq(rho, paren(n('0,062') + o('±') + n('0,004')) + '<mspace width=".24em"></mspace>' + gcm3)}`
     }
   ];
@@ -160,7 +160,7 @@
          ${approx(delta, paren(n('0,0780368') + o('−') + n('0,0740877')) + gcm3).replace('class="chapter-math"', 'class="chapter-math chapter-math-long"')}
          ${approx(delta, q('0,0039491', gcm3))}
          ${approx(rho, paren(n('0,078') + o('±') + n('0,004')) + '<mspace width=".24em"></mspace>' + gcm3)}
-         <p>Densiteten ligger ungefär mellan <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,074</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">g</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,082</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">g</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math>. Mittvärdet och felmarginalen anges till samma decimalposition.</p>`
+         <p>Densiteten ligger ungefär mellan <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,074</mn><mspace width=".24em"/><mi mathvariant="normal">g</mi><mo>/</mo><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,082</mn><mspace width=".24em"/><mi mathvariant="normal">g</mi><mo>/</mo><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></math>. Mittvärdet och felmarginalen anges till samma decimalposition.</p>`
       ]
     },
     {

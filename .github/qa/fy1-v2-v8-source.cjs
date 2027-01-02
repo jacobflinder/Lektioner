@@ -9,8 +9,14 @@ function load(p,root,slug){
  for(const x of scripts){if(x.endsWith('/app.js'))break;if(!['lektion.js','rorelse.js','kraftdiagram.js','lektionsstandard.js',slug+'.js'].includes(path.basename(x)))continue;const rel=path.join(path.dirname(p),x);vm.runInContext(read(rel,root),ctx,{filename:rel});}
  return JSON.parse(el.textContent)
 }
-const m='<mi mathvariant="normal">m</mi>',s='<mi mathvariant="normal">s</mi>',km='<mi mathvariant="normal">km</mi>',h='<mi mathvariant="normal">h</mi>',sq='<msup><mrow>'+s+'</mrow><mrow><mn>2</mn></mrow></msup>';
-function normalize(x){for(const [a,b] of [[m,s],[km,h],[m,sq]]){const escape=v=>JSON.stringify(v).slice(1,-1);x=x.replaceAll(escape('<mfrac><mrow>'+a+'</mrow><mrow>'+b+'</mrow></mfrac>'),escape(a+'<mo>/</mo>'+b))}return x}
+function normalize(x){
+ const pairs=[['m','s'],['km','h'],['m','s²'],['g','cm³'],['C','s']];
+ const escape=v=>JSON.stringify(v).slice(1,-1);
+ const unit=t=>'<mi mathvariant="normal">'+t+'</mi>';
+ const xml=t=>/[²³]$/.test(t)?'<msup><mrow>'+unit(t.slice(0,-1))+'</mrow><mrow><mn>'+({'²':2,'³':3}[t.slice(-1)])+'</mn></mrow></msup>':unit(t);
+ for(const [a,b] of pairs){const before='<mfrac><mrow>'+xml(a)+'</mrow><mrow>'+xml(b)+'</mrow></mfrac>',after=xml(a)+'<mo>/</mo>'+xml(b);x=x.replaceAll(escape(before),escape(after));}
+ return x
+}
 const order=['karnreaktioner','aktivitet-och-halveringstid','stralning-moter-materia','straldoser','fusion-och-fission','medicinska-metoder','si-systemet','densitet','matnoggrannhet','storheter-och-enheter','hastighet','s-t-graf','acceleration','v-t-och-a-t-grafer','konstant-acceleration','newtons-forsta-lag','newtons-andra-lag','newtons-tredje-lag'];
 let report='# Sol: bildvis källjämförelse, Fy1 v2–8\n\nBas: Astras arbetsorder (ef98b87), tidigare granskad webblektion enligt Jacobs beslut. Ny originalfilm/PDF har inte öppnats. Denna testning jämför hela genererade lektionsdatat, inte bara bildrubriker. Huvudbildernas mål, stoff, ordning, texter, figurer, lösningssteg, aktiviteter och bokarbete är bevarade om inte annat anges. Separata Jafla-paneler är ändrade enligt Sols protokoll; detta är en statisk källjämförelse, inte en visuell attest.\n\n';let total=0,changed=0;
 for(const slug of order){const p=cat.lessons.find(x=>x.path.startsWith('fy1/')&&x.path.endsWith('/'+slug+'/index.html')).path;

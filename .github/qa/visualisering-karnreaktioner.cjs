@@ -68,7 +68,12 @@ async function chain(p,tag){
  const launcher=await fs.readFile(root+'jafla.js','utf8');
  ok(launcher.startsWith(bridge+'\n'),'exact shared figure bridge prefix');
  eq(launcher.split(adapter).length,2,'one exact navigation adapter');
- eq(launcher.slice(bridge.length).replace(adapter,'').trim(),old(root+'jafla.js').trim().replace('14cb3b42','f15f80d4'),'preserved original guarded launcher with didactic lesson fingerprint');
+ const bootstrapMarker='/* Fy1 1.8 legacy memory: only the selected teaching/repetition routes. */';
+ const launcherBootstrap=launcher.slice(launcher.indexOf(bootstrapMarker)).trim();
+ const referenceBootstrap=(await fs.readFile('jafla/vecka3/launcher.js','utf8')).split(bootstrapMarker)[1];
+ eq(launcher.split(bootstrapMarker).length,2,'one scoped memory bootstrap');
+ eq(launcherBootstrap,(bootstrapMarker+referenceBootstrap).trim(),'exact shared Fy1 bootstrap');
+ eq(launcher.slice(bridge.length,launcher.indexOf(bootstrapMarker)).replace(adapter,'').trim(),old(root+'jafla.js').trim().replace('14cb3b42','f15f80d4'),'preserved original guarded launcher with didactic lesson fingerprint');
 
  const supportOrder=await fs.readFile('jafla/pedagogik/jafla-support-order.js','utf8');
  const supportBlock='\n/* Jafla support order begin */\n'+supportOrder+'\n/* Jafla support order end */\n';

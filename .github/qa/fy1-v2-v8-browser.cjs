@@ -38,6 +38,8 @@ const cases=[
    assert(await explanation.getByRole('button',{name:'Alla steg visas'}).isDisabled());
    assert.equal(await explanation.locator('.stages > div').count(),3);
    assert.equal(await explanation.locator('.fy1-point').count(),1);assert.equal(await explanation.locator('figure svg').count(),1);
+   await explanation.getByRole('button',{name:'Pröva själv',exact:true}).waitFor({state:'visible'});
+   await page.waitForFunction(()=>{const f=[...document.querySelectorAll('#jafla-drawer iframe,#j15-dialog iframe,#j15-dialog-v4 iframe')].find(x=>x.getClientRects().length&&x.offsetHeight);return f&&parseInt(f.style.height)>0});
    await page.screenshot({path:'/tmp/fy1-v28/'+route.split('/').pop()+'.png',fullPage:true});
    await explanation.getByRole('button',{name:'Pröva själv',exact:true}).click();
    await explanation.getByRole('heading',{name:'Pröva själv',exact:true}).waitFor();
@@ -50,6 +52,19 @@ const cases=[
     assert.notEqual(await exercise.locator('p').first().textContent(),prompt);
    }
 
+   // A closed panel must also discard student drafts when returning to the projector.
+   await page.locator('#repeatmode').click();
+   if(await launcher.getAttribute('aria-expanded')!=='true')await launcher.click();
+   await page.locator('[data-j18-mode-pending]').waitFor({state:'detached'});
+   await input.fill('Mitt privata utkast');
+   assert.equal(await input.inputValue(),'Mitt privata utkast');
+   if(await launcher.getAttribute('aria-expanded')==='true')await launcher.click();
+   await page.locator('#classmode').click();
+   if(await launcher.getAttribute('aria-expanded')!=='true')await launcher.click();
+   await page.locator('[data-j18-mode-pending]').waitFor({state:'detached'});
+   await input.waitFor({state:'visible'});
+   assert.equal(await input.inputValue(),'');
+   assert.equal(await explanation.count(),0);
    assert.deepEqual(errors,[]);console.log('PASS',width,route);
   }catch(e){failures.push(route+': '+e.message);console.log('FAIL',width,route,e.message);await page.screenshot({path:'/tmp/fy1-v28/FAIL-'+route.split('/').pop()+'.png',fullPage:true}).catch(()=>{});}
   finally{await page.close()}
@@ -71,7 +86,7 @@ const cases=[
      await page.locator('#jump').selectOption(String(i));const active=page.locator('.slide.active');
      assert.equal(await active.count(),1);assert(await active.isVisible());assert((await active.innerText()).trim().length>20);
      const invalid=await active.locator('math').evaluateAll(nodes=>nodes.filter(m=>!m.textContent.trim()).length);assert.equal(invalid,0);
-     if((width===390||width===1280)&&/karnreaktioner|aktivitet-och-halveringstid/.test(route))await page.screenshot({path:'/tmp/fy1-v28/'+route.split('/').pop()+'-'+mode+'-'+i+'.png',fullPage:true});
+     if(width===390||width===1280)await active.screenshot({path:'/tmp/fy1-v28/'+route.split('/').pop()+'-'+mode+'-'+i+'.jpg',type:'jpeg',quality:75});
      visited++;
     }
    }
@@ -98,12 +113,15 @@ const cases=[
   assert(await memoryPage.locator('[data-j18-course-recap]').isVisible());
   await memoryPage.locator('#repeatmode').click();
   await memoryPage.locator('[data-j18-settings]').waitFor({state:'visible'});
+  await memoryPage.locator('[data-j18-mode-pending]').waitFor({state:'detached'});
   const frame=memoryPage.frameLocator('#jafla-drawer iframe').first();
   await frame.locator('#jafla-free-question').fill('Gjorde vi fel om 13 tärningar blev kvar?');
+  assert.equal(await frame.locator('#jafla-free-question').inputValue(),'Gjorde vi fel om 13 tärningar blev kvar?');
   await frame.getByRole('button',{name:'Hitta förklaring',exact:true}).click();await frame.locator('.jafla-specific-explanation').getByRole('button',{name:'Visa första steget'}).click();
   await memoryPage.waitForFunction(()=>JSON.parse(localStorage.getItem('jafla18.explanations.v1')||'{}').items?.some(x=>x.code==='fy1:aktivitet-och-halveringstid:1'));
   await memoryPage.locator('#classmode').click();
   await memoryPage.locator('[data-j18-settings]').waitFor({state:'hidden'});
+  await memoryPage.locator('[data-j18-mode-pending]').waitFor({state:'detached'});
   await frame.locator('.jafla-specific-explanation').waitFor({state:'detached'});
   const c=await memoryPage.evaluate(()=>JSON.parse(localStorage.getItem('jafla18.course.fy1.v1')));assert(c.items.some(x=>x.code==='fy1:karnreaktioner:3'));assert(c.items.some(x=>x.code==='fy1:aktivitet-och-halveringstid:1'));assert(c.items.every(x=>Object.keys(x).sort().join(',')==='code,day,step'));
   await memoryPage.goto(base+'fy1/kapitel-3/hastighet/?fran=v2027-7');await memoryPage.getByRole('link',{name:'Till kursplaneringen'}).waitFor();await memoryPage.waitForFunction(()=>document.querySelector('.crumbs a')?.hash==='#v2027-7'); 

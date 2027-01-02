@@ -113,6 +113,7 @@ const review=async()=>{
    },layout);
    const candidates=extracted.filter(s=>s.status==="candidate");
    const fingerprints=[...sources].sort().map(p=>({path:p,sha256:hash(fs.readFileSync(p))}));
+   if(errors.length||missing.size)console.log("JAFLA_RENDER_DIAGNOSTIC",lesson.path,JSON.stringify({errors,missing:[...missing]}));
    const status=candidates.length?(errors.length||missing.size?"partial-render":"candidate"):"no-candidate";
    records.push({course,lesson:lesson.path,url:lesson.url,title:lesson.title,status,sourceFingerprints:fingerprints,slides:extracted});
    summary.push({path:lesson.path,status,slides:extracted.length,candidates:candidates.length,excluded:extracted.length-candidates.length,math:candidates.reduce((n,s)=>n+s.blocks.filter(b=>b.type==="mathml"||b.type==="source-formula").length,0),figures:candidates.reduce((n,s)=>n+s.figures.length,0),pageErrors:errors.length,missingResources:missing.size,quarantinedMath:extracted.filter(s=>s.status==="quarantined-math").length,excludedTextbook:extracted.filter(s=>s.status==="excluded-textbook-exercise").length,excludedAssessment:extracted.filter(s=>s.status.startsWith("excluded-assessment")||s.status==="excluded-mixed-content"||s.status==="excluded-practice-transfer").length});

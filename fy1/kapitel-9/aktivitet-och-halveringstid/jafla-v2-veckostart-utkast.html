@@ -2645,6 +2645,7 @@ root.JaflaLessonBridge={navigate,capture,render,boxFigure,watch};
  const getIndex=()=>index;
  const sendGuide=(type,extra={})=>parent.postMessage({type,...extra},new URL(location.href).origin);
  let generation=0,sourceHolder=null,sourceIndex=-1;
+ let lastLegacyStep=null;new MutationObserver(()=>{const steps=document.querySelectorAll('#result .solution-step'),latest=steps[steps.length-1]||null;if(latest===lastLegacyStep)return;lastLegacyStep=latest;if(latest&&!latest.querySelector('.fy1-point')&&!latest.closest('[hidden]')){Fy1QuestionSupport.point(latest);Fy1QuestionSupport.notify('j18-fy-shown',getIndex(),{step:Math.min(7,steps.length-1)})}}).observe(document.getElementById('result'),{childList:true,subtree:true});
  const originalChoose=choose;
  choose=function(...args){
   originalChoose(...args);
@@ -2665,7 +2666,7 @@ root.JaflaLessonBridge={navigate,capture,render,boxFigure,watch};
  window.addEventListener('message',e=>{
   if(e.source!==parent||e.origin!==new URL(location.href).origin)return;const d=e.data;
   if(d?.type==='jafla:context'){if(sourceIndex!==getIndex()){sourceHolder=null;generation++}guide.context(getIndex())}
-  if(d?.type==='j18-fy-mode'){guide.reset();clear();document.getElementById('result').hidden=true;return}
+  if(d?.type==='j18-fy-mode'&&Number.isSafeInteger(d.token)){guide.reset();clear();sourceHolder=null;generation++;document.getElementById('result').hidden=true;parent.postMessage({type:'j18-fy-mode-ready',token:d.token},new URL(location.href).origin);return}
   if(d?.type==='jafla:guide-nav-failed')guide.failed();
   if(d?.type==='jafla:guide-figures'&&sourceHolder?.isConnected&&d.index===sourceIndex&&sourceIndex===getIndex()&&d.generation===generation)JaflaLessonBridge.render(sourceHolder,d.figures);
  });

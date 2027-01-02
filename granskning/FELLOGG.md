@@ -796,3 +796,11 @@ Bas ecfbe041556ff895cda36783b0eadffa25e3f148. [Arbetsorder och omprov](fy1-v2-v8
 - FY1-V28-03: historiska länkar oförändrade; ingen generell omdirigering som kan förstöra äldre planeringar. Utreds.
 - FY1-V28-04: P2, öppet. De äldre panelerna saknar verifierad komplett 1.8-minnesintegration. Fullständig kursgemensam vitlista, lägesisolering, återblickar och styrning behöver prövas.
 - FY1-V28-05: P2, öppet. Publication sync på ff9cd944 underkänd; källkort måste omgranskas mot ändrade undervisningskällor och nya fingeravtryck. Se Sols protokoll.
+
+#### Fy1 v2–8, omprov 2027-01-02
+- FY1-V28-01: föregående webbläsarmatris 16/16 riktade frågor passerade i åtta kombinationer, inklusive Hastighets fråga och anpassad felsvarsuppföljning. Åtgärdad, omprov på ny revision återstår.
+- FY1-V28-02: mobilbild visar kvarvarande hårdkodade enhetsbråk. 93 rena enhetskvoter rättade i åtta källfiler. Källjämförelse PASS. Åtgärdad, visuell kontroll av nya revisionen återstår.
+- FY1-V28-04: P2, reproducerad lägesbytesrace i sex av åtta körningar (53191575204). Åtgärdad i kod: tokenkvittering, isolering även av stängt stöd, nytt test av utkast. Avvakta omprov innan stängning.
+- FY1-V28-05: föregående CI-synk PASS (53191575286), lokalt PASS efter senaste ändring. Aktuell CI-synk återstår.
+- FY1-V28-06: P2, delad Fy2-panel saknar Fy1-modulen. Villkorsstyrd åtkomst rättad, Fy2:s webbläsaromprov återstår.
+- FY1-V28-07: P2, fullständig korpus 53191575187 rapporterar en pageerror vardera i SI och Densitet. Öppen, feltext krävs; diagnostik tillagd utan att sänka kravet på komplett render.
