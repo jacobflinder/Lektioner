@@ -130,6 +130,7 @@ const cases=[
    await page.goto(base+'fy1/'+route+'/');
    await page.locator('#jump option').first().waitFor({state:'attached'});
    const count=await page.locator('#jump option').count();assert(count>=7);
+   if(route==='kapitel-9/stralning-moter-materia')assert.equal(await page.locator('.sim-frame').getAttribute('src'),null,'GM must not load before slide 6');
    for(const mode of ['classmode','repeatmode']){
     await page.locator('#'+mode).click();
     for(let i=0;i<count;i++){
@@ -178,6 +179,7 @@ const cases=[
      await planning.locator('.slide.active .sim-frame').scrollIntoViewIfNeeded();
      const gm=planning.frameLocator('.slide.active .sim-frame');
      await gm.locator('#run').waitFor({state:'visible'});
+     await planning.waitForFunction(()=>{const f=document.querySelector('.slide.active .sim-frame'),m=f?.contentDocument?.querySelector('main');return m&&f.clientHeight>=Math.ceil(m.getBoundingClientRect().height);});
      assert(await gm.locator('#run').isDisabled());
      await gm.locator('[data-pred="less"]').click();
      assert(await gm.locator('#run').isEnabled());

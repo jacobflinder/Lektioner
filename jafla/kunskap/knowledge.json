@@ -4059,7 +4059,7 @@
         "gamma"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "c649eab8801ae4a80bbd39a7f163a28b8b3e8e25",
+      "blob": "1116211e5c4d3342e19c8493930524b475ea346c",
       "location": "Hur dämpas gamma i en skärm?",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "I=I₀e^(−μx) för primärstrålning i homogen modell. Dividera med I₀ för återstående andel. μ och x måste ha motsvarande inversa respektive vanliga längdenheter. Modellen omfattar inte all spridd strålning.",
@@ -4162,7 +4162,7 @@
         "partiklar"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "c649eab8801ae4a80bbd39a7f163a28b8b3e8e25",
+      "blob": "1116211e5c4d3342e19c8493930524b475ea346c",
       "location": "Laddade partiklar joniserar",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "Jonisation avlägsnar elektron. Alfa och protoner överför energi tätt längs banan och har ofta kort räckvidd. Beta har annan spridning och räckvidd; positron kan annihilera med elektron.",
@@ -4518,7 +4518,7 @@
         "materia"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "c649eab8801ae4a80bbd39a7f163a28b8b3e8e25",
+      "blob": "1116211e5c4d3342e19c8493930524b475ea346c",
       "location": "Tre sätt som gammafotoner växelverkar",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "Fotoabsorption: foton absorberas och elektron frigörs. Comptonspridning: foton ändrar riktning och överför del av sin energi till elektron. Parbildning: foton kan ge elektron och positron i närvaro av kärna. Process beror på energi och material.",
@@ -4536,7 +4536,7 @@
         "mätning"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "c649eab8801ae4a80bbd39a7f163a28b8b3e8e25",
+      "blob": "1116211e5c4d3342e19c8493930524b475ea346c",
       "location": "Varför registrerar GM-röret en puls?",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "Strålning joniserar gasen. Elektroner accelereras i fältet och skapar elektronlavin, vilket ger puls. Röret skiljer inte automatiskt strålslagen; dödtid och bakgrund påverkar resultat. Jämför samma mättid, avstånd och placering, mät bakgrund. Endast läraren hanterar preparat.",
@@ -4553,7 +4553,7 @@
         "laddning"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "c649eab8801ae4a80bbd39a7f163a28b8b3e8e25",
+      "blob": "1116211e5c4d3342e19c8493930524b475ea346c",
       "location": "Varför registrerar GM-röret en puls?",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "I=Q/t=Ne/t. Eget exempel: 2,0·10¹⁰ elektroner per sekund ×1,602·10⁻¹⁹ C ger cirka 3,2·10⁻⁹ A=3,2 nA.",
@@ -4746,7 +4746,7 @@
         "materia"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "c649eab8801ae4a80bbd39a7f163a28b8b3e8e25",
+      "blob": "1116211e5c4d3342e19c8493930524b475ea346c",
       "location": "Grupparbete: bokens alla uppgifter",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "Alla 951–961 inklusive 961 a–c, s. 363. Teori s. 357–362.",
@@ -4798,7 +4798,7 @@
         "växelverkan"
       ],
       "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-      "blob": "c649eab8801ae4a80bbd39a7f163a28b8b3e8e25",
+      "blob": "1116211e5c4d3342e19c8493930524b475ea346c",
       "location": "Neutroner och fyra möjliga förlopp",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
       "body": "Neutroner har ingen elektrisk laddning. Elastisk spridning överför rörelseenergi; inelastisk kan excitera kärnan; infångning kan bilda annan nuklid; fission kan klyva tung kärna. Moderation är inte samma sak som absorption.",
@@ -24086,7 +24086,7 @@
       },
       {
         "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
-        "blob": "c649eab8801ae4a80bbd39a7f163a28b8b3e8e25",
+        "blob": "1116211e5c4d3342e19c8493930524b475ea346c",
         "locations": [
           {
             "title": "Varför knastrar GM-röret?",

@@ -9,6 +9,6 @@ const edits=[
 ];
 function applyWording(source,path){const edit=edits.find(e=>e[0]===path);let out=edit?source.replaceAll(edit[1],edit[2]):source;
 // Only the GM demonstration's load timing changes. Its URL, model and content are preserved.
-if(path==='fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js')out=out.replaceAll(String.raw`loading=\"eager\"`,String.raw`loading=\"lazy\"`);
+if(path==='fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js')out=out.replaceAll(String.raw`class=\"sim-frame\" src=\"demo.html\"`,String.raw`class=\"sim-frame\" data-src=\"demo.html\"`);
 return out}
 module.exports={edits,applyWording};
