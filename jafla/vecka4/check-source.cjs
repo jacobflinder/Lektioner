@@ -19,7 +19,9 @@ let files=0,slides=0;for(const [id,versions]of Object.entries(manifest.versions)
   assert.equal(crypto.createHash('sha256').update(actual).digest('hex'),source.sha256,'Reviewed extension source version '+source.path);
  }else{
   let original=cp.execFileSync('git',['show',(revisions[source.path]||manifest.base)+':'+source.path],{cwd:root,encoding:'utf8'});
-  if(revisions[source.path]){original=require('../../.github/qa/fy1-unit-spacing.cjs').expectedSpacing(original,true);original=require('../../.github/qa/fy1-classroom-wording.cjs').applyWording(original,source.path);}
+  const spacing=require('../../.github/qa/fy1-unit-spacing.cjs');
+  if(spacing.sources.has(source.path))original=spacing.expectedSpacing(original,true);
+  if(revisions[source.path])original=require('../../.github/qa/fy1-classroom-wording.cjs').applyWording(original,source.path);
   assert.equal(actual,original,'Original teaching preserved: '+source.path);
   assert.equal(crypto.createHash('sha256').update(original).digest('hex'),source.sha256);
  }if(source.path.endsWith('/index.html'))assert.equal(current.split(tag).length+current.split(versionedTag).length,3);files++}
