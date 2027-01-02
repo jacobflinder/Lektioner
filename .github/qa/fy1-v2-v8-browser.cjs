@@ -137,6 +137,15 @@ const cases=[
      await page.locator('#jump').selectOption(String(i));const active=page.locator('.slide.active');
      assert.equal(await active.count(),1);assert(await active.isVisible());assert((await active.innerText()).trim().length>20);
      const invalid=await active.locator('math').evaluateAll(nodes=>nodes.filter(m=>!m.textContent.trim()).length);assert.equal(invalid,0);
+     if(route==='kapitel-9/karnreaktioner'&&i===8){
+      for(let step=0;step<6;step++)await page.locator('#step').click();
+      const conversion=active.locator('.step[data-step="5"]');
+      await conversion.waitFor({state:'visible'});
+      const math=await conversion.locator('math').allTextContents();
+      assert(math.some(m=>m.includes('J/eV')),'Conversion must show J/eV');
+      assert(math.some(m=>m.includes('eV'))&&math.some(m=>m.includes('MeV')),'Conversion must show eV and MeV');
+      if(mode==='classmode')await active.screenshot({path:'/tmp/fy1-v28/karnreaktioner-conversion.jpg',type:'jpeg',quality:75});
+     }
      if(route==='kapitel-9/stralning-moter-materia'&&i===5){
       await active.locator('.sim-frame').scrollIntoViewIfNeeded();
       await page.frameLocator('.slide.active .sim-frame').locator('#run').waitFor({state:'visible'});
