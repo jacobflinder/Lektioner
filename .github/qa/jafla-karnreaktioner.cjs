@@ -108,10 +108,10 @@ for(const [i,t] of data.entries()){
        await f.getByRole('button',{name:'Ny variant',exact:true}).click();
      }
      let n=0;while(await f.getByRole('button',{name:'Visa nästa steg',exact:true}).count()){
-       const before=await f.locator('.solution-step').evaluateAll(s=>s.map(x=>x.innerHTML));
+       const before=await f.locator('.solution-step').evaluateAll(s=>s.map(e=>{const c=e.cloneNode(true);c.querySelectorAll('.fy1-point').forEach(p=>p.remove());return c.innerHTML}));
        await f.getByRole('button',{name:'Visa nästa steg',exact:true}).click();
-       const after=await f.locator('.solution-step').evaluateAll(s=>s.map(x=>x.innerHTML));
-       assert.deepEqual(after.slice(0,-1),before);assert.equal(after.length,before.length+1);if(++n>10)throw Error('step limit');
+       const after=await f.locator('.solution-step').evaluateAll(s=>s.map(e=>{const c=e.cloneNode(true);c.querySelectorAll('.fy1-point').forEach(p=>p.remove());return c.innerHTML}));
+       assert.deepEqual(after.slice(0,-1),before);assert.equal(after.length,before.length+1);assert.equal(await f.locator('.solution-step .fy1-point').count(),1);assert.equal(await f.locator('.solution-step').last().locator('.fy1-point').count(),1);if(++n>10)throw Error('step limit');
      }
      assert.ok(n>=2);
      assert.equal(await f.locator('.solution-pair').count(),1);

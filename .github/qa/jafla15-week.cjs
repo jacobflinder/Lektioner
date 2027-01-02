@@ -640,10 +640,11 @@ async function verifySharedFocus(page,frame,kind,width){
   await input.fill(q.expected+' '+q.unit);await nf.locator('.j15-preview math mi[mathvariant="normal"]').first().waitFor();await nf.getByRole('button',{name:'Kontrollera',exact:true}).click();
   assert.match(await feedback.textContent(),/^Rätt!/);
   for(let j=0;j<q.steps.length;j++){
-   const before=await nf.locator('#math .solution-step').evaluateAll(a=>a.map(e=>e.innerHTML));
+   const before=await nf.locator('#math .solution-step').evaluateAll(a=>a.map(e=>{const c=e.cloneNode(true);c.querySelectorAll('.fy1-point').forEach(p=>p.remove());return c.innerHTML}));
    await nf.getByRole('button',{name:'Visa nästa steg',exact:true}).click();
-   const after=await nf.locator('#math .solution-step').evaluateAll(a=>a.map(e=>e.innerHTML));
+   const after=await nf.locator('#math .solution-step').evaluateAll(a=>a.map(e=>{const c=e.cloneNode(true);c.querySelectorAll('.fy1-point').forEach(p=>p.remove());return c.innerHTML}));
    assert.deepEqual(after.slice(0,-1),before);assert.equal(after.length,j+1);
+   assert.equal(await nf.locator('#math .solution-step .fy1-point').count(),1);assert.equal(await nf.locator('#math .solution-step').last().locator('.fy1-point').count(),1);
   }
   assert.ok(await nf.getByRole('button',{name:'Hela lösningen visas',exact:true}).isDisabled());
   if(i===N.supported[0]){await verifySupportOrder(nf);await verifySharedFocus(page,nf,'newton',width);}

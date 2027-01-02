@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 const path='/fy1/kapitel-4/newtons-andra-lag/';
 function contentSnapshot(el){
  const clone=el.cloneNode(true);
+ clone.querySelectorAll('.fy1-point').forEach(p=>p.remove());
  for(const term of clone.querySelectorAll('[data-term]')){
   if(term.classList.contains('active'))term.classList.remove('active');
   if(term.getAttribute('class')==='')term.removeAttribute('class');
@@ -68,6 +69,7 @@ for(let i=0;i<10;i++){
     assert.equal(after.given,before.given,'Initial figure must remain');
     assert.deepEqual(after.steps.slice(0,-1),before.steps,'All earlier mathematics and figures must remain verbatim');
     assert.equal(after.steps.length,before.steps.length+1,'Exactly one new step appended');
+    assert.equal(await f.locator('#math .solution-step .fy1-point').count(),1);assert.equal(await f.locator('#math .solution-step').last().locator('.fy1-point').count(),1);
   }
   assert.ok(steps>=2);
   assert.ok(await f.locator('#math math').count()>0);

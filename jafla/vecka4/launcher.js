@@ -261,7 +261,7 @@ dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.
 window.addEventListener('message',e=>{if(e.source!==frame.contentWindow||e.origin!==location.origin)return;
  if(e.data?.type==='j15-ready'){ready=true;sync();send()}
  if(e.data?.type==='j15-close')close();
- if(e.data?.type==='j15-height'&&Number.isFinite(e.data.height)&&!dialog.hidden)frame.height=Math.max(300,Math.min(24000,Math.ceil(e.data.height)));
+ if(e.data?.type==='j15-height'&&Number.isFinite(e.data.height)&&!dialog.hidden)frame.style.height=Math.max(300,Math.min(24000,Math.ceil(e.data.height)))+'px';
  if(e.data?.type==='j15-request-figure'&&e.data.index===index&&Number.isInteger(e.data.generation)){stopFigureWatch();figureRequest={index,generation:e.data.generation};stopFigureWatch=JaflaLessonBridge.watch(current(),snapshot);snapshot()}
  if(e.data?.type==='j15-guide-nav'&&verified&&!dialog.hidden){
   const target=e.data.index,serial=++guideNavSerial;

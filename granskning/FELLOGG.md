@@ -804,3 +804,5 @@ Bas ecfbe041556ff895cda36783b0eadffa25e3f148. [Arbetsorder och omprov](fy1-v2-v8
 - FY1-V28-05: föregående CI-synk PASS (53191575286), lokalt PASS efter senaste ändring. Aktuell CI-synk återstår.
 - FY1-V28-06: P2, delad Fy2-panel saknar Fy1-modulen. Villkorsstyrd åtkomst rättad, Fy2:s webbläsaromprov återstår.
 - FY1-V28-07: P2, fullständig korpus 53191575187 rapporterar en pageerror vardera i SI och Densitet. Öppen, feltext krävs; diagnostik tillagd utan att sänka kravet på komplett render.
+
+- FY1-V28-04 · P2 · Åtgärdad i kod, omprov krävs. Mobilbild från 5ae42797 (53255621341) visar intern scroll i 520px iframe på äldre vecka 4-paneler. CSS vinner över height-attributet. Launcher sätter nu inline style.height som vecka 3; browserprovet assertar att hela innehållshöjden ryms.

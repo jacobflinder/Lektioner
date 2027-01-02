@@ -40,12 +40,20 @@ const cases=[
    assert.equal(await explanation.locator('.stages > div').count(),3);
    assert.equal(await explanation.locator('.fy1-point').count(),1);assert.equal(await explanation.locator('figure svg').count(),1);
    await explanation.getByRole('button',{name:'Pröva själv',exact:true}).waitFor({state:'visible'});
-   for(let wait=0;wait<20;wait++){
-    const panelHeight=await frame.locator('main').evaluate(el=>Math.ceil(el.getBoundingClientRect().bottom+scrollY));
-    const iframeHeight=await page.locator('#jafla-drawer:not([hidden]) iframe,#j15-dialog:not([hidden]) iframe,#j15-dialog-v4:not([hidden]) iframe').first().evaluate(f=>f.clientHeight);
-    if(iframeHeight>=panelHeight-4)break;
-    await page.waitForTimeout(100);
+   const iframe=page.locator('#jafla-drawer:not([hidden]) iframe,#j15-dialog:not([hidden]) iframe,#j15-dialog-v4:not([hidden]) iframe').first();
+   async function ensureFullPanel(){
+    for(let wait=0;wait<50;wait++){
+     const panelHeight=await frame.locator('main').evaluate(el=>Math.ceil(el.getBoundingClientRect().bottom+scrollY));
+     const iframeHeight=await iframe.evaluate(f=>f.clientHeight);
+     if(iframeHeight>=panelHeight-4){
+      await frame.locator('main').evaluate(()=>window.scrollTo(0,0));
+      return;
+     }
+     await page.waitForTimeout(100);
+    }
+    assert.fail('Jafla iframe is shorter than its content');
    }
+   await ensureFullPanel();
    await page.screenshot({path:'/tmp/fy1-v28/'+route.split('/').pop()+'.png',fullPage:true});
    await explanation.getByRole('button',{name:'Pröva själv',exact:true}).click();
    await explanation.getByRole('heading',{name:'Pröva själv',exact:true}).waitFor();
@@ -68,7 +76,8 @@ const cases=[
     assert.equal(await explanation.locator('.stages > div').count(),3);
     assert.equal(await explanation.locator('.fy1-point').count(),1);
     assert.equal(await explanation.locator('figure svg').count(),1);
-    if(width===390||width===1280)await explanation.screenshot({path:'/tmp/fy1-v28/'+slug+'-fraga-'+card[0]+'-'+(cards[kind].indexOf(card)+1)+'.jpg',type:'jpeg',quality:75});
+    await ensureFullPanel();
+    if(width===390||width===1280)await iframe.screenshot({path:'/tmp/fy1-v28/'+slug+'-fraga-'+card[0]+'-'+(cards[kind].indexOf(card)+1)+'.jpg',type:'jpeg',quality:75});
    }
       // A closed panel must also discard student drafts when returning to the projector.
    await page.locator('#repeatmode').click();
